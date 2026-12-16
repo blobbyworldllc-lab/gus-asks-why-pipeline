@@ -1,0 +1,31 @@
+{
+ "title": "The secret reason sloths climb down to poop",
+ "description": "Why do sloths climb all the way down to poop? Here's the answer.\nNew why, every day. #Shorts #Why #ScienceForKids",
+ "tags": [
+  "sloth",
+  "animals",
+  "why"
+ ],
+ "lines": [
+  "Do you know why sloths climb all the way down a tree just to poop? It's a secret jungle trick!",
+  "Once a week, a sloth creeps down... slowly... and wait... tiny moths hiding in its fur lay eggs in the poop...",
+  "Boom! Scientists think the baby moths fly back into its fur and help green algae grow, so the sloth gets a snack and camouflage. The smell also helps sloths find each other. Now you know!"
+ ],
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "Why climb down to poop?"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "Moths lay eggs in it..."
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 8,
+   "caption": "BOOM! Moths, algae, snack!"
+  }
+ ]
+}

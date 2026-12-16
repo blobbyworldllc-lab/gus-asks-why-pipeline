@@ -55,7 +55,7 @@ def gates():
         sys.modules.setdefault(m, types.ModuleType(m))
     sys.path.insert(0, str(ROOT))
     from shorts.daily import claude_inbox as ci
-    return ci.excitement_gate, ci.topic_gate
+    return ci.excitement_gate, ci.topic_gate, ci.answer_gate
 
 
 def run(minimum, make):
@@ -75,17 +75,20 @@ Do NOT use any of these topics or anything close to them: {', '.join(used)}.
 Each script has exactly 3 short spoken lines (each under 30 words):
  line 1: a hook question that contains "Do you know" or "why" or "how" and ends with "?"
  line 2: build-up that contains "..." and the word "wait"
- line 3: the reveal, starting with "Boom!" or "Pop!", and ending with "Now you know ..."
+ line 3: the reveal, starting with "Boom!" or "Pop!", that states the real answer in plain words
+  (for a "why" question say the reason with "because" or "so"), ending with "Now you know ..."
+ Never dodge: never say scientists don't know or still argue. Pick topics with a clear answer.
  Somewhere use the word "secret" or "hiding".
 Return JSON: {{"scripts":[{{"id":"short-kebab-case-id","title":"question title under 60 chars",
 "family":"...","why_views":"one line why kids will watch","lines":["...","...","..."],
 "captions":["max 5 words","max 5 words","max 5 words"]}}]}}"""
     got = ask(k, model, prompt).get("scripts", [])
     check = ask(k, model, "You are a strict science fact-checker for a kids' channel. For each script, "
-                "say ok=false if ANY claim is false, exaggerated, or not well established. Return JSON "
+                "say ok=false if ANY claim is false, exaggerated, or not well established, or if the script does not "
+                "clearly answer its own question. Return JSON "
                 '{"results":[{"id":"...","ok":true,"problem":""}]}\n' + json.dumps(got))
     ok = {r["id"] for r in check.get("results", []) if r.get("ok")}
-    egate, tgate = gates()
+    egate, tgate, agate = gates()
     n = len(have); added = []
     for s in got:
         sid = re.sub(r"[^a-z0-9-]", "", s.get("id", "").lower())[:40]
@@ -97,7 +100,7 @@ Return JSON: {{"scripts":[{{"id":"short-kebab-case-id","title":"question title u
                            for j, c in enumerate((s.get("captions") or ["", "", ""])[:3])]}
         bank["approved"].append({"id": sid, "pattern": s.get("family", ""), "why": s.get("why_views", ""), "by": "refill"})
         try:
-            egate(spec); tgate(dict(spec, id=sid + "-x"))
+            egate(spec); agate(spec); tgate(dict(spec, id=sid + "-x"))
         except SystemExit as e:
             bank["approved"].pop(); print(f"dropped {sid}: {e}"); continue
         n += 1

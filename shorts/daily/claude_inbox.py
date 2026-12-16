@@ -11,7 +11,7 @@ Scene files live beside it in inbox/. One Short per date and slot: record file
 inbox/done-<date>.json (18:30 slot) or inbox/done-<date>-<HHMM>.json blocks re-upload.
 """
 from __future__ import annotations
-import datetime as dt, json, subprocess, sys
+import datetime as dt, json, re, subprocess, sys
 from pathlib import Path
 from zoneinfo import ZoneInfo
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -47,6 +47,25 @@ def excitement_gate(spec):
         raise SystemExit(f"EXCITEMENT GATE FAILED {score}/10: {why} — rewrite, do not upload")
     return score
 
+def answer_gate(spec):
+    """HARD GATE (owner 2026-12-16, after the sloth Short never said why): the Short must
+    answer its own question in plain words. No dodging ("scientists still argue why"), and a
+    "why" question needs a reason word (because, so, to, helps, makes, means, that's why) in
+    the build-up or reveal."""
+    lines = spec["lines"]; text = " ".join(lines).lower()
+    dodges = ("still argue", "no one knows", "nobody knows", "nobody is sure", "no one is sure",
+              "is a mystery", "still a mystery", "still unknown", "scientists still",
+              "we don't know", "we do not know", "nobody really knows")
+    hit = [d for d in dodges if d in text]
+    if hit:
+        raise SystemExit(f"ANSWER GATE FAILED: the Short dodges its own question {hit} - state the answer")
+    if "why" in lines[0].lower() and not re.search(
+            r"\b(because|so|to|helps?|makes?|means|that's why|that is why|which is why|is why)\b",
+            " ".join(lines[1:]).lower()):
+        raise SystemExit("ANSWER GATE FAILED: a 'why' Short must say the reason (because / so / to ...)")
+    print("answer gate: ok")
+
+
 def topic_gate(spec):
     """HARD GATE (owner 2026-12-16): rare, high-view topics only. The topic must be on
     topics/topic_bank.json 'approved' and must not match an already-posted or weak topic."""
@@ -62,6 +81,7 @@ def topic_gate(spec):
 def main() -> int:
     spec = json.loads((INBOX / "latest.json").read_text())
     excitement_gate(spec)
+    answer_gate(spec)
     topic_gate(spec)
     date = spec["date"]; record = record_path(date, spec.get("publish_time_et", "18:30"))
     if record.exists():

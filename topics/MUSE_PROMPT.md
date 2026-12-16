@@ -6,3 +6,5 @@ Each scene: 9:16 vertical, 6 to 10 seconds, the same Gus Asks Why cartoon charac
 Save them as inbox/scene1.mp4, inbox/scene2.mp4 and inbox/scene3.mp4 (the "file" names in NEXT.json).
 Copy topics/NEXT.json to inbox/latest.json without changing it.
 Commit all four files to main in one commit and push. Do not change any other file.
+
+- The last line must state the real answer in plain words (for a "why" question, say the reason with "because" or "so"). Never say scientists still argue or nobody knows: the run refuses it.
