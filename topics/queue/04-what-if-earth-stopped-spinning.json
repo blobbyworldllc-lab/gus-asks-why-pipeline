@@ -1,0 +1,31 @@
+{
+ "title": "What if Earth suddenly stopped spinning?",
+ "description": "What if Earth suddenly stopped spinning?\nNew why, every day. #Shorts #WhatIf #ScienceForKids",
+ "tags": [
+  "what if",
+  "earth",
+  "spinning"
+ ],
+ "lines": [
+  "What if Earth suddenly stopped spinning? Do you know what would happen to you?",
+  "Right now the ground under you is zooming east... up to a thousand miles an hour... and wait, it suddenly stops...",
+  "Boom! Everything not stuck down keeps flying east, and one day would last a whole year: six months of sun, six months of night. Now you know the secret speed you never feel!"
+ ],
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "What if Earth stopped spinning?"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "You're zooming 1,000 mph east..."
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "BOOM! A day lasts a year!"
+  }
+ ]
+}

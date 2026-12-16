@@ -139,6 +139,46 @@
    "id": "axolotl-regrow",
    "pattern": "weird animal or body fact",
    "like": "starfish 962"
+  },
+  {
+   "id": "what-if-oxygen-vanished",
+   "pattern": "what if",
+   "like": "his pick: oxygen-vanishing video (Dec 16)"
+  },
+  {
+   "id": "what-if-earth-stopped-spinning",
+   "pattern": "what if",
+   "like": "his pick: oxygen-vanishing video (Dec 16)"
+  },
+  {
+   "id": "what-if-moon-disappeared",
+   "pattern": "what if",
+   "like": "his pick: oxygen-vanishing video (Dec 16)"
+  },
+  {
+   "id": "what-if-tunnel-through-earth",
+   "pattern": "what if",
+   "like": "his pick: oxygen-vanishing video (Dec 16)"
+  },
+  {
+   "id": "what-if-sun-vanished",
+   "pattern": "what if",
+   "like": "his pick: oxygen-vanishing video (Dec 16)"
+  },
+  {
+   "id": "what-if-jump-on-moon",
+   "pattern": "what if",
+   "like": "his pick: oxygen-vanishing video (Dec 16)"
+  },
+  {
+   "id": "what-if-no-friction",
+   "pattern": "what if",
+   "like": "his pick: oxygen-vanishing video (Dec 16)"
+  },
+  {
+   "id": "what-if-earth-had-rings",
+   "pattern": "what if",
+   "like": "his pick: oxygen-vanishing video (Dec 16)"
   }
  ],
  "blocked": [

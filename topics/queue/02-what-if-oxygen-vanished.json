@@ -1,0 +1,31 @@
+{
+ "title": "What if all the oxygen on Earth vanished for 5 seconds?",
+ "description": "What if all the oxygen on Earth vanished for 5 seconds?\nNew why, every day. #Shorts #WhatIf #ScienceForKids",
+ "tags": [
+  "what if",
+  "oxygen",
+  "earth"
+ ],
+ "lines": [
+  "What if all the oxygen on Earth vanished for just five seconds? Do you know what would happen?",
+  "Oxygen is hiding inside the air... inside water... even inside rocks... and wait, it all disappears at once...",
+  "Boom! The air suddenly gets thinner, sunlight burns because the ozone shield is gone, and the oceans would split into hydrogen gas. Now you know oxygen holds our world together!"
+ ],
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "What if oxygen vanished?"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "Oxygen is in air, water, rocks..."
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "BOOM! Our world falls apart!"
+  }
+ ]
+}

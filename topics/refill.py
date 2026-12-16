@@ -1,0 +1,116 @@
+"""Keep the topic queue stocked with new scripts, no human and no Claude (owner 2026-12-16).
+
+When topics/queue/ holds fewer than --min scripts, ask a cheap Gemini text model for new
+scripts in the channel's winning topic families, have a second Gemini call fact-check each one,
+then keep only scripts that pass the fact check, the excitement gate and the topic gate.
+Kept topics are added to topic_bank.json 'approved' and appended to the queue in rank order.
+Never blocks the day's Shorts: any failure just prints and exits 0.
+
+Usage: python topics/refill.py [--min 8] [--make 6]
+Cost: two short text calls per batch, well under 1 cent."""
+import argparse, json, os, re, sys, types
+from pathlib import Path
+import requests
+
+ROOT = Path(__file__).resolve().parents[1]
+API = "https://generativelanguage.googleapis.com/v1beta"
+TEXT_MODELS = ["gemini-2.5-flash", "gemini-flash-latest", "gemini-2.0-flash"]
+FAMILIES = [
+    "WHAT IF: a big imaginary change to Earth, space or the body, answered with real science "
+    "(like: what if all oxygen vanished for 5 seconds, what if Earth stopped spinning, what if the Moon disappeared)",
+    "WEIRD ANIMAL BODY OR DEFENSE: a real, surprising animal trick (like wombat cube poop, a toad, a rattlesnake rattle)",
+    "EVERYDAY BODY REASON: why your own body does something odd (like wrinkly fingers in the bath)",
+    "HIDDEN REASON BEHIND AN EVERYDAY OBJECT (like why airplane windows have a tiny hole)",
+]
+
+
+def key():
+    sec = json.loads(os.environ.get("ALL_SECRETS", "{}"))
+    k = sec.get("GEMINI_API_KEY") or ((sec.get("GEMINI_API_KEYS") or "").replace(",", " ").split() or [""])[0]
+    if not k:
+        raise RuntimeError("no GEMINI_API_KEY")
+    return k
+
+
+def ask(k, model, prompt):
+    r = requests.post(f"{API}/models/{model}:generateContent", headers={"x-goog-api-key": k}, timeout=120,
+                      json={"contents": [{"parts": [{"text": prompt}]}],
+                            "generationConfig": {"responseMimeType": "application/json", "temperature": 0.9}})
+    r.raise_for_status()
+    return json.loads(r.json()["candidates"][0]["content"]["parts"][0]["text"])
+
+
+def pick_model(k):
+    r = requests.get(f"{API}/models", headers={"x-goog-api-key": k}, params={"pageSize": 1000}, timeout=30)
+    r.raise_for_status()
+    have = {m["name"].split("/")[-1] for m in r.json().get("models", [])}
+    for m in TEXT_MODELS:
+        if m in have:
+            return m
+    raise RuntimeError(f"no text model among {TEXT_MODELS}")
+
+
+def gates():
+    for m in ("numpy", "soundfile"):
+        sys.modules.setdefault(m, types.ModuleType(m))
+    sys.path.insert(0, str(ROOT))
+    from shorts.daily import claude_inbox as ci
+    return ci.excitement_gate, ci.topic_gate
+
+
+def run(minimum, make):
+    q = ROOT / "topics" / "queue"
+    have = sorted(q.glob("*.json"))
+    if len(have) >= minimum:
+        print(f"queue has {len(have)} scripts, no refill"); return
+    bank_p = ROOT / "topics" / "topic_bank.json"
+    bank = json.loads(bank_p.read_text())
+    used = [t["id"] for t in bank["approved"]] + bank["blocked"]
+    k = key(); model = pick_model(k)
+    prompt = f"""You write 20-second YouTube Shorts scripts for kids aged 6-12, channel "Gus Asks Why".
+Write {make + 4} NEW scripts, mixing these topic families (about half WHAT IF):
+{chr(10).join('- ' + f for f in FAMILIES)}
+Every fact must be true and widely accepted science. No made-up numbers. Kid-safe, no scary death or gore.
+Do NOT use any of these topics or anything close to them: {', '.join(used)}.
+Each script has exactly 3 short spoken lines (each under 30 words):
+ line 1: a hook question that contains "Do you know" or "why" or "how" and ends with "?"
+ line 2: build-up that contains "..." and the word "wait"
+ line 3: the reveal, starting with "Boom!" or "Pop!", and ending with "Now you know ..."
+ Somewhere use the word "secret" or "hiding".
+Return JSON: {{"scripts":[{{"id":"short-kebab-case-id","title":"question title under 60 chars",
+"family":"...","why_views":"one line why kids will watch","lines":["...","...","..."],
+"captions":["max 5 words","max 5 words","max 5 words"]}}]}}"""
+    got = ask(k, model, prompt).get("scripts", [])
+    check = ask(k, model, "You are a strict science fact-checker for a kids' channel. For each script, "
+                "say ok=false if ANY claim is false, exaggerated, or not well established. Return JSON "
+                '{"results":[{"id":"...","ok":true,"problem":""}]}\n' + json.dumps(got))
+    ok = {r["id"] for r in check.get("results", []) if r.get("ok")}
+    egate, tgate = gates()
+    n = len(have); added = []
+    for s in got:
+        sid = re.sub(r"[^a-z0-9-]", "", s.get("id", "").lower())[:40]
+        if len(added) >= make or not sid or sid not in ok or sid in used or len(s.get("lines", [])) != 3:
+            continue
+        spec = {"title": s["title"], "description": s["title"] + "\nNew why, every day. #Shorts #ScienceForKids",
+                "tags": ["why", "science for kids", s.get("family", "")[:20]], "lines": s["lines"],
+                "scenes": [{"file": f"scene{j+1}.mp4", "seconds": 7, "caption": c[:40]}
+                           for j, c in enumerate((s.get("captions") or ["", "", ""])[:3])]}
+        bank["approved"].append({"id": sid, "pattern": s.get("family", ""), "why": s.get("why_views", ""), "by": "refill"})
+        try:
+            egate(spec); tgate(dict(spec, id=sid + "-x"))
+        except SystemExit as e:
+            bank["approved"].pop(); print(f"dropped {sid}: {e}"); continue
+        n += 1
+        (q / f"{n:02d}-{sid}.json").write_text(json.dumps(spec, indent=1))
+        added.append(sid); used.append(sid)
+    bank_p.write_text(json.dumps(bank, indent=1) + "\n")
+    print(f"refill with {model}: {len(got)} written, {len(ok)} passed fact check, added {added}")
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(); ap.add_argument("--min", type=int, default=8); ap.add_argument("--make", type=int, default=6)
+    a = ap.parse_args()
+    try:
+        run(a.min, a.make)
+    except Exception as e:  # never block the day's Shorts
+        print(f"refill skipped: {e}")

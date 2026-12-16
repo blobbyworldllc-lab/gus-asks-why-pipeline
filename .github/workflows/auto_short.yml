@@ -32,6 +32,10 @@ jobs:
         if: ${{ inputs.mode == 'probe' }}
         env: {ALL_SECRETS: "${{ toJSON(secrets) }}"}
         run: python shorts/gemini_scenes.py --probe
+      - name: Top up the topic queue (Gemini writes and fact-checks, under 1 cent)
+        if: ${{ inputs.mode != 'probe' }}
+        env: {ALL_SECRETS: "${{ toJSON(secrets) }}"}
+        run: python topics/refill.py --min 8 --make 6
       - name: For each slot pick topic, draw scenes, check, narrate, upload, schedule
         if: ${{ inputs.mode != 'probe' }}
         env:
