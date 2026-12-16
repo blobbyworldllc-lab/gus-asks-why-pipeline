@@ -1,21 +1,31 @@
-"""Pick today's Short from topics/queue/ and write topics/NEXT.json for Muse.
-Muse reads NEXT.json, draws one scene per entry in 'scenes' (scene_prompt says what to
-show, matching that narration line), then pushes the scene files plus NEXT.json copied to
-inbox/latest.json. The daily run then narrates, stitches, uploads and schedules it."""
-import datetime as dt, json
+"""Pick the next Short for one publish slot and write topics/NEXT.json.
+
+The queue (topics/queue/) is in rank order: the file name starts with its rank (01-, 02-, ...).
+Usage: python topics/next.py --slot 12:00 [--date YYYY-MM-DD]
+Exits 3 (no work) when that date and slot already has a Short. The picked script is moved
+to topics/used/ by topics/used.py after a successful upload, so a failed day retries it."""
+import argparse, datetime as dt, json, sys
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
-today = dt.datetime.now(ZoneInfo("America/New_York")).date().isoformat()
-done = {p.stem[5:] for p in (ROOT / "inbox").glob("done-*.json")}
+ap = argparse.ArgumentParser()
+ap.add_argument("--slot", default="18:30")
+ap.add_argument("--date", default=dt.datetime.now(ZoneInfo("America/New_York")).date().isoformat())
+a = ap.parse_args()
+rec = ROOT / "inbox" / (f"done-{a.date}.json" if a.slot == "18:30" else f"done-{a.date}-{a.slot.replace(':', '')}.json")
+if rec.exists():
+    print(f"{a.date} {a.slot} already has a Short"); sys.exit(3)
 queue = sorted((ROOT / "topics" / "queue").glob("*.json"))
-pick = next((q for q in queue if q.name[:10] >= today and q.name[:10] not in done), None)
-if pick is None:
+if not queue:
     raise SystemExit("topic queue is empty: add scripts to topics/queue/")
+pick = queue[0]
 spec = json.loads(pick.read_text())
+topic = pick.stem.split("-", 1)[1]
+spec.update({"id": f"{topic}-{a.date}-{a.slot.replace(':', '')}", "date": a.date,
+             "publish_time_et": a.slot, "queue_file": pick.name})
 for sc, line in zip(spec["scenes"], spec["lines"]):
     sc["scene_prompt"] = (f"Gus Asks Why cartoon style, same Gus face every scene, 9:16 vertical, "
                           f"bright pastel, clear motion. Show exactly this: {line} No text in the picture.")
 (ROOT / "topics" / "NEXT.json").write_text(json.dumps(spec, indent=1))
-print(f"NEXT = {pick.name}")
+print(f"NEXT = {pick.name} for {a.date} {a.slot}")

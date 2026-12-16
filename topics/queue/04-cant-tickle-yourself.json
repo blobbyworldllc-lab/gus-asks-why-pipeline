@@ -1,0 +1,31 @@
+{
+ "title": "Do you know why you can't tickle yourself?",
+ "description": "Do you know why you can't tickle yourself?\nNew why, every day. #Shorts #Why #ScienceForKids",
+ "tags": [
+  "tickle",
+  "body",
+  "why"
+ ],
+ "lines": [
+  "Do you know why you can't tickle yourself? Your brain is hiding a secret trick!",
+  "When your own fingers move... your brain already knows exactly where they will land... so it waits for no surprise.",
+  "Boom! No surprise, no giggles. Only someone else can sneak past your brain. Now you know why tickling needs a friend!"
+ ],
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "Why can't you tickle yourself?"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "Your brain already knows..."
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "BOOM! No surprise, no giggles!"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "title": "Do you know how cats always land on their feet?",
+ "description": "Do you know how cats always land on their feet?\nNew why, every day. #Shorts #Why #ScienceForKids",
+ "tags": [
+  "cat",
+  "animals",
+  "why"
+ ],
+ "lines": [
+  "Do you know how cats always land on their feet? They have a secret twisting trick!",
+  "When a cat falls... it spins its front half first... then whips its back half around... super fast.",
+  "Boom! Feet down, back bent like a spring to soften the landing. Now you know the cat's magic flip!"
+ ],
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "How do cats land on their feet?"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "Front half twists, then the back"
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "BOOM! Feet first!"
+  }
+ ]
+}

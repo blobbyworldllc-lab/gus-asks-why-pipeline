@@ -7,8 +7,8 @@ record, analytics. Old code-drawn emoji pipeline stays kill-switched in run_dail
 
 inbox/latest.json: {id, date, title, description, tags, lines:[...],
   scenes:[{file, seconds, caption}], publish_time_et:"18:30"}
-Scene files live beside it in inbox/. Exactly one Short per date: record file
-inbox/done-<date>.json blocks re-upload.
+Scene files live beside it in inbox/. One Short per date and slot: record file
+inbox/done-<date>.json (18:30 slot) or inbox/done-<date>-<HHMM>.json blocks re-upload.
 """
 from __future__ import annotations
 import datetime as dt, json, subprocess, sys
@@ -20,6 +20,11 @@ import numpy as np, soundfile as sf  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 INBOX = ROOT / "inbox"
+
+
+def record_path(date: str, time_et: str = "18:30") -> Path:
+    """One record per date and publish slot; the 18:30 slot keeps the original name."""
+    return INBOX / (f"done-{date}.json" if time_et == "18:30" else f"done-{date}-{time_et.replace(':', '')}.json")
 
 
 def excitement_gate(spec):
@@ -58,9 +63,9 @@ def main() -> int:
     spec = json.loads((INBOX / "latest.json").read_text())
     excitement_gate(spec)
     topic_gate(spec)
-    date = spec["date"]; record = INBOX / f"done-{date}.json"
+    date = spec["date"]; record = record_path(date, spec.get("publish_time_et", "18:30"))
     if record.exists():
-        print(f"{date} already done, one Short/day — skipping"); return 0
+        print(f"{date} {spec.get('publish_time_et', '18:30')} already done — skipping"); return 0
     work = ROOT / "daily" / date; work.mkdir(parents=True, exist_ok=True)
     # narration (GitHub load)
     parts, spans, t = [], [], 0.0

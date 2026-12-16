@@ -1,0 +1,31 @@
+{
+ "title": "Do you know which animal has three hearts and blue blood?",
+ "description": "Do you know which animal has three hearts and blue blood?\nNew why, every day. #Shorts #Why #ScienceForKids",
+ "tags": [
+  "octopus",
+  "ocean",
+  "why"
+ ],
+ "lines": [
+  "Do you know which animal has three hearts and blue blood? It is hiding a secret in its body!",
+  "Two hearts pump blood to its gills... and the third pushes blood to the rest of its body...",
+  "Boom! Its blood is blue because it carries copper instead of iron. Now you know the octopus is a real-life alien of the sea!"
+ ],
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "Three hearts? Blue blood?"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "Two for the gills, one for the body"
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "BOOM! Blue copper blood!"
+  }
+ ]
+}

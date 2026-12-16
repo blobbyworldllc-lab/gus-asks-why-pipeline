@@ -1,0 +1,31 @@
+{
+ "title": "Do you know why ice cream gives you brain freeze?",
+ "description": "Do you know why ice cream gives you brain freeze?\nNew why, every day. #Shorts #Why #ScienceForKids",
+ "tags": [
+  "brain freeze",
+  "body",
+  "why"
+ ],
+ "lines": [
+  "Do you know why ice cream gives you brain freeze? It is a secret alarm in your mouth!",
+  "Cold ice cream chills the roof of your mouth... the blood vessels there swell up fast... and a nerve sends a warning...",
+  "Boom! Your brain feels it in your forehead. Press your warm tongue on the roof of your mouth to stop it. Now you know the brain freeze fix!"
+ ],
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "Why does brain freeze happen?"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "The roof of your mouth gets cold"
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "BOOM! Warm tongue fix!"
+  }
+ ]
+}

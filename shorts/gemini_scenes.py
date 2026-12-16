@@ -85,8 +85,10 @@ def main(argv: list[str]) -> int:
     if not models:
         raise SystemExit("this Gemini key has no image model")
     spec = json.loads((ROOT / "topics" / "NEXT.json").read_text())
-    if (ROOT / "inbox" / f"done-{spec['date']}.json").exists():
-        print(f"{spec['date']} already done"); return 0
+    t = spec.get("publish_time_et", "18:30")
+    rec = ROOT / "inbox" / (f"done-{spec['date']}.json" if t == "18:30" else f"done-{spec['date']}-{t.replace(':', '')}.json")
+    if rec.exists():
+        print(f"{spec['date']} {t} already done"); return 0
     work = ROOT / "daily" / "scenes"; work.mkdir(parents=True, exist_ok=True)
     last_err = None
     for model in models:

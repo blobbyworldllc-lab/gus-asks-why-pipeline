@@ -1,0 +1,31 @@
+{
+ "title": "Do you know why bananas are curved?",
+ "description": "Do you know why bananas are curved?\nNew why, every day. #Shorts #Why #ScienceForKids",
+ "tags": [
+  "banana",
+  "plants",
+  "why"
+ ],
+ "lines": [
+  "Do you know why bananas are curved? They are hiding a secret race to the sun!",
+  "Baby bananas first grow pointing down... then they start to turn... and reach up... toward the sunlight...",
+  "Boom! That turn bends every banana into a curve. Now you know bananas grow toward the sun!"
+ ],
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "Why are bananas curved?"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "They turn toward the light"
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "BOOM! Sun-seeking curve!"
+  }
+ ]
+}
