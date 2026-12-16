@@ -37,7 +37,8 @@ def image_models(k: str) -> list[str]:
     r = requests.get(f"{API}/models", headers={"x-goog-api-key": k}, params={"pageSize": 1000}, timeout=30)
     r.raise_for_status()
     names = [m["name"].split("/", 1)[1] for m in r.json().get("models", [])
-             if "generateContent" in m.get("supportedGenerationMethods", []) and "image" in m["name"]]
+             if "generateContent" in m.get("supportedGenerationMethods", []) and "image" in m["name"]
+             and "pro" not in m["name"]]          # flash only: keeps cost near 4 cents a picture (owner okayed ~12c/day)
     return sorted(names, key=lambda n: PREFERRED.index(n) if n in PREFERRED else 99)
 
 
