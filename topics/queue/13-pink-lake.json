@@ -1,0 +1,38 @@
+{
+ "title": "Do you know why a lake in Australia is bubblegum pink?",
+ "description": "Do you know why a lake in Australia is bubblegum pink?\nNew why, every day. #Shorts #Why #ScienceForKids",
+ "tags": [
+  "why",
+  "science for kids",
+  "pink lake"
+ ],
+ "lines": [
+  "Do you know why a lake in Australia is bubblegum pink? Its secret is hiding in the water!",
+  "Lake Hillier sits right next to the blue ocean... but its water is super salty... wait for it...",
+  "Boom! Tiny salt-loving living things in the water make a pink-red color, so the whole lake turns pink. Now you know the secret of the pink lake!"
+ ],
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "A PINK lake?"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "Super salty water..."
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "BOOM! Tiny pink helpers!"
+  }
+ ],
+ "facts": [
+  "Lake Hillier is on Middle Island off Western Australia, beside the ocean.",
+  "It is very salty, and salt-loving algae (Dunaliella salina) and microbes live in it.",
+  "They make red-pink pigments, which give the lake its pink color."
+ ],
+ "why_views": "strange place mystery, like Death Valley rocks (1K)",
+ "subject": "places"
+}

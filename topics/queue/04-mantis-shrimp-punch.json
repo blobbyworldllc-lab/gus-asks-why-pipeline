@@ -1,0 +1,32 @@
+{
+ "title": "Do you know which shrimp punches as fast as a bullet?",
+ "description": "Do you know which tiny shrimp punches as fast as a bullet?\nNew why, every day. #Shorts #Why #ScienceForKids",
+ "tags": [
+  "mantis shrimp",
+  "ocean",
+  "why"
+ ],
+ "lines": [
+  "Do you know which tiny shrimp punches as fast as a bullet? It is hiding a secret super-fist!",
+  "The mantis shrimp pulls back its club... locks it like a spring... and waits...",
+  "Boom! It strikes so fast the water bursts into bubbles, and it can even crack aquarium glass. Now you know the boxer of the sea!"
+ ],
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "A shrimp that punches?"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "Pull back... lock..."
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "BOOM! Glass-cracking punch!"
+  }
+ ],
+ "subject": "animals"
+}

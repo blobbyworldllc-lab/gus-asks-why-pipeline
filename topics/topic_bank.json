@@ -251,6 +251,76 @@
    "why": "strange place mystery, like Death Valley rocks (1K)",
    "like": "Death Valley rocks (1K",
    "by": "channel review Dec 17"
+  },
+  {
+   "id": "honey-never-spoils",
+   "title": "Do you know why honey never goes bad?",
+   "pattern": "food",
+   "why": "food: surprising reason",
+   "by": "variety Dec 17"
+  },
+  {
+   "id": "velcro-burrs",
+   "title": "Do you know how a dog walk led to Velcro?",
+   "pattern": "inventions",
+   "why": "inventions: surprising reason",
+   "by": "variety Dec 17"
+  },
+  {
+   "id": "moon-same-face",
+   "title": "Do you know why we always see the same side of the Moon?",
+   "pattern": "space",
+   "why": "space: surprising reason",
+   "by": "variety Dec 17"
+  },
+  {
+   "id": "phone-hello",
+   "title": "Do you know why we say hello on the phone?",
+   "pattern": "history",
+   "why": "history: surprising reason",
+   "by": "variety Dec 17"
+  },
+  {
+   "id": "bread-holes",
+   "title": "Do you know why bread is full of tiny holes?",
+   "pattern": "food",
+   "why": "food: surprising reason",
+   "by": "variety Dec 17"
+  },
+  {
+   "id": "sixty-minutes",
+   "title": "Do you know why an hour has 60 minutes?",
+   "pattern": "history",
+   "why": "history: surprising reason",
+   "by": "variety Dec 17"
+  },
+  {
+   "id": "mars-red",
+   "title": "Do you know why Mars is red?",
+   "pattern": "space",
+   "why": "space: surprising reason",
+   "by": "variety Dec 17"
+  },
+  {
+   "id": "slinky-accident",
+   "title": "Do you know how the Slinky was invented by accident?",
+   "pattern": "inventions",
+   "why": "inventions: surprising reason",
+   "by": "variety Dec 17"
+  },
+  {
+   "id": "dead-sea-float",
+   "title": "Do you know why you float so easily in the Dead Sea?",
+   "pattern": "places",
+   "why": "places: surprising reason",
+   "by": "variety Dec 17"
+  },
+  {
+   "id": "popsicle-accident",
+   "title": "Do you know how a kid invented the Popsicle?",
+   "pattern": "inventions",
+   "why": "inventions: surprising reason",
+   "by": "variety Dec 17"
   }
  ],
  "blocked": [

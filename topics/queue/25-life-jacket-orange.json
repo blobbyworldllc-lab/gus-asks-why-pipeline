@@ -1,0 +1,38 @@
+{
+ "title": "Do you know why life jackets are bright orange?",
+ "description": "Do you know why life jackets are bright orange?\nNew why, every day. #Shorts #Why #ScienceForKids",
+ "tags": [
+  "why",
+  "science for kids",
+  "life jacket orange"
+ ],
+ "lines": [
+  "Do you know why life jackets and lifeboats are always bright orange? There's a secret rescue reason!",
+  "Out at sea, almost everything is blue water and gray waves... so wait for it...",
+  "Pop! Orange stands out more than almost any color against blue water, so rescuers can spot you fast, even from a helicopter. Now you know the secret of rescue orange!"
+ ],
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "Why always orange?"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "Blue sea... gray waves..."
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "POP! Easy to spot!"
+  }
+ ],
+ "facts": [
+  "Life jackets, lifeboats and rescue gear use a bright orange often called international orange.",
+  "Orange is nearly the opposite of blue, so it stands out strongly against the sea and sky.",
+  "That makes a person in the water easier to find from boats and aircraft."
+ ],
+ "why_views": "everyday object reason, like lighthouse colors (1.3K)",
+ "subject": "everyday things"
+}

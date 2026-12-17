@@ -1,0 +1,38 @@
+{
+ "title": "Do you know why Mars is red?",
+ "description": "Do you know why Mars is red?\nNew why, every day. #Shorts #Why #ScienceForKids",
+ "tags": [
+  "why",
+  "science for kids",
+  "space"
+ ],
+ "lines": [
+  "Do you know why Mars looks red? The secret is all over its ground!",
+  "Mars is covered in dust and rocks... and those have lots of iron in them... wait for it...",
+  "Boom! The iron has turned to rust, just like an old bike left in the rain, so the whole planet looks red. Now you know the secret of the red planet!"
+ ],
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "Why is Mars RED?"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "Dust full of iron..."
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "BOOM! A rusty planet!"
+  }
+ ],
+ "facts": [
+  "Mars' surface dust and rocks contain a lot of iron.",
+  "That iron has combined with oxygen to form iron oxide, which is rust.",
+  "Rust is reddish, so Mars looks red."
+ ],
+ "why_views": "space: surprising reason behind something kids know",
+ "subject": "space"
+}

@@ -1,0 +1,32 @@
+{
+ "title": "What if friction disappeared?",
+ "description": "What if friction disappeared?\nNew why, every day. #Shorts #WhatIf #ScienceForKids",
+ "tags": [
+  "what if",
+  "friction",
+  "physics"
+ ],
+ "lines": [
+  "What if friction suddenly disappeared? Do you know what would happen when you tried to walk?",
+  "Friction is the secret grip between your shoes and the floor... and between every knot and every nail... wait, it's gone...",
+  "Boom! Your feet slide out, shoelaces untie, nails slip out of walls, and anything moving could slide on forever. Now you know friction holds everything in place!"
+ ],
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "What if friction vanished?"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "The secret grip is gone..."
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "BOOM! Everything slides!"
+  }
+ ],
+ "subject": "what if"
+}

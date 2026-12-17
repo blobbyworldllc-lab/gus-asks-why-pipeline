@@ -1,0 +1,38 @@
+{
+ "title": "Do you know why an hour has 60 minutes?",
+ "description": "Do you know why an hour has 60 minutes?\nNew why, every day. #Shorts #Why #ScienceForKids",
+ "tags": [
+  "why",
+  "science for kids",
+  "history"
+ ],
+ "lines": [
+  "Do you know why an hour has 60 minutes and not 100? The secret is thousands of years old!",
+  "Long ago in ancient Babylon, people didn't count in tens like us... they counted in sixties... wait for it...",
+  "Boom! Sixty splits evenly into lots of numbers, so it was easy to share, and we still use their way for minutes and seconds. Now you know why an hour has 60 minutes!"
+ ],
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "Why 60 minutes?"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "They counted in sixties..."
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "BOOM! Easy to split!"
+  }
+ ],
+ "facts": [
+  "The ancient Babylonians (and Sumerians before them) used a counting system based on 60.",
+  "60 can be divided evenly by 2, 3, 4, 5, 6, 10, 12, 15, 20 and 30.",
+  "That base-60 system still survives in 60 minutes per hour and 60 seconds per minute."
+ ],
+ "why_views": "history: surprising reason behind something kids know",
+ "subject": "history"
+}

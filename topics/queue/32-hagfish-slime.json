@@ -1,0 +1,32 @@
+{
+ "title": "Do you know which fish can fill a bucket with slime in seconds?",
+ "description": "Do you know which fish can fill a whole bucket with slime in seconds?\nNew why, every day. #Shorts #Why #ScienceForKids",
+ "tags": [
+  "hagfish",
+  "ocean",
+  "why"
+ ],
+ "lines": [
+  "Do you know which fish can fill a whole bucket with slime in seconds? Its secret weapon is goo!",
+  "When a shark bites the hagfish... tiny threads shoot out... and they grab the water... and grow...",
+  "Burst! A huge cloud of slime clogs the shark's gills, and it spits the hagfish out. Now you know the slimiest escape in the sea!"
+ ],
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "A bucket of super goo?"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "Threads grab the water..."
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "BURST! Shark spits it out!"
+  }
+ ],
+ "subject": "animals"
+}

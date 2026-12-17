@@ -1,0 +1,32 @@
+{
+ "title": "What if the Moon disappeared?",
+ "description": "What if the Moon disappeared?\nNew why, every day. #Shorts #WhatIf #ScienceForKids",
+ "tags": [
+  "what if",
+  "moon",
+  "ocean"
+ ],
+ "lines": [
+  "What if the Moon disappeared tonight? Do you know what we would lose?",
+  "The Moon's gravity tugs on the oceans... pulling the water up... and wait, the tug is gone...",
+  "Boom! Tides would shrink to tiny ripples, nights would be much darker, and Earth's tilt could slowly wobble over thousands of years. Now you know the Moon's secret job!"
+ ],
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "What if the Moon vanished?"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "The Moon tugs the oceans..."
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "BOOM! Tiny tides, dark nights!"
+  }
+ ],
+ "subject": "what if"
+}

@@ -1,0 +1,38 @@
+{
+ "title": "Do you know how a dog walk led to Velcro?",
+ "description": "Do you know how a dog walk led to Velcro?\nNew why, every day. #Shorts #Why #ScienceForKids",
+ "tags": [
+  "why",
+  "science for kids",
+  "inventions"
+ ],
+ "lines": [
+  "Do you know how a walk with a dog gave us Velcro? The secret was stuck in its fur!",
+  "In 1941, an engineer named George found prickly seed burrs stuck all over his dog... he looked at them under a microscope... wait for it...",
+  "Boom! Each burr had hundreds of tiny hooks that grabbed onto loops of fur, so he copied it with hooks and loops of fabric. Now you know where Velcro came from!"
+ ],
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "Burrs on a dog?"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "Under the microscope..."
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "BOOM! Tiny hooks!"
+  }
+ ],
+ "facts": [
+  "Swiss engineer George de Mestral noticed burrs stuck to his dog after a walk in 1941.",
+  "Under a microscope he saw tiny hooks catching on loops in fur and cloth.",
+  "He copied that idea to invent the hook-and-loop fastener he named Velcro."
+ ],
+ "why_views": "inventions: surprising reason behind something kids know",
+ "subject": "inventions"
+}

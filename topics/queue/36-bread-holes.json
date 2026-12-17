@@ -1,0 +1,38 @@
+{
+ "title": "Do you know why bread is full of tiny holes?",
+ "description": "Do you know why bread is full of tiny holes?\nNew why, every day. #Shorts #Why #ScienceForKids",
+ "tags": [
+  "why",
+  "science for kids",
+  "food"
+ ],
+ "lines": [
+  "Do you know why bread is full of tiny holes? Tiny living helpers are hiding in it!",
+  "Bakers mix in yeast, which is alive... and it eats the sugar in the dough... wait for it...",
+  "Pop! The yeast makes bubbles of gas that puff up the dough, and baking locks the bubbles in place, so bread is full of holes. Now you know the secret of fluffy bread!"
+ ],
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "Why all the holes?"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "Yeast eats sugar..."
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "POP! Gas bubbles!"
+  }
+ ],
+ "facts": [
+  "Yeast is a tiny living fungus that eats sugar in dough.",
+  "It gives off carbon dioxide gas, which makes bubbles that the stretchy dough traps.",
+  "Baking sets the bread around the bubbles, leaving the holes."
+ ],
+ "why_views": "food: surprising reason behind something kids know",
+ "subject": "food"
+}

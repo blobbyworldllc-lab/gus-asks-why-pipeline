@@ -1,0 +1,32 @@
+{
+ "title": "What if the Sun disappeared?",
+ "description": "What if the Sun disappeared?\nNew why, every day. #Shorts #WhatIf #ScienceForKids",
+ "tags": [
+  "what if",
+  "sun",
+  "light"
+ ],
+ "lines": [
+  "What if the Sun disappeared right now? Do you know how long it would take you to notice?",
+  "Sunlight takes time to travel to us... about eight minutes... so the Sun would still be shining in your sky... wait for it...",
+  "Boom! Eight minutes later it goes dark, and Earth zooms off in a straight line through space. Now you know sunlight is a secret message from the past!"
+ ],
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "What if the Sun vanished?"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "Light takes 8 minutes to reach us..."
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "BOOM! Dark, 8 minutes later!"
+  }
+ ],
+ "subject": "what if"
+}

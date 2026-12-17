@@ -36,7 +36,8 @@ def entry(path: Path, status: str, **extra) -> dict:
     return {"file": str(path.relative_to(T)), "title": s.get("title", ""), "status": status,
             "lines": s.get("lines", []),
             "scenes": [{"caption": sc.get("caption", ""), "seconds": sc.get("seconds")} for sc in s.get("scenes", [])],
-            "tags": s.get("tags", []), "facts": s.get("facts", []), "why_views": s.get("why_views", ""), **extra}
+            "tags": s.get("tags", []), "facts": s.get("facts", []), "why_views": s.get("why_views", ""),
+            "subject": s.get("subject", ""), **extra}
 
 
 def build() -> dict:
@@ -118,9 +119,9 @@ def md(db: dict) -> str:
     out += ["", "## Next to generate (in order)", "",
             "The daily run makes these from the top, two a day (12:00 PM and 6:30 PM ET). Before a new idea is "
             "added it is checked against every idea below and above, so nothing repeats.", "",
-            "| # | Planned | Slot (ET) | Title | Why it should get views | File |", "|---|---|---|---|---|---|"]
+            "| # | Planned | Slot (ET) | Subject | Title | Why it should get views | File |", "|---|---|---|---|---|---|---|"]
     for x in nxt:
-        out.append(f"| {x['order']} | {x['planned_date']} | {x['slot']} | {x['title']} | {x.get('why_views', '')} | `{x['file']}` |")
+        out.append(f"| {x['order']} | {x['planned_date']} | {x['slot']} | {x.get('subject', '')} | {x['title']} | {x.get('why_views', '')} | `{x['file']}` |")
     vids = db.get("channel", {}).get("videos", {})
     if vids:
         allv = sorted(vids.items(), key=lambda kv: -kv[1].get("views", 0))

@@ -1,0 +1,38 @@
+{
+ "title": "Do you know how a kid invented the Popsicle?",
+ "description": "Do you know how a kid invented the Popsicle?\nNew why, every day. #Shorts #Why #ScienceForKids",
+ "tags": [
+  "why",
+  "science for kids",
+  "inventions"
+ ],
+ "lines": [
+  "Do you know how an 11-year-old kid invented the Popsicle by accident? The secret was a cold night!",
+  "In 1905, a boy named Frank left a cup of fruity soda water outside with a stirring stick in it... wait for it...",
+  "Boom! It froze solid overnight with the stick stuck inside, so he pulled it out and had the first ice pop. Now you know the Popsicle's secret!"
+ ],
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "A kid invented it?"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "Left outside overnight..."
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "BOOM! Frozen on a stick!"
+  }
+ ],
+ "facts": [
+  "The story told by the Popsicle company: in 1905, 11-year-old Frank Epperson left a drink with a stirring stick outside on a cold night.",
+  "It froze, and he ate it off the stick.",
+  "He later patented frozen ice pops on a stick in 1923."
+ ],
+ "why_views": "inventions: surprising reason behind something kids know",
+ "subject": "inventions"
+}

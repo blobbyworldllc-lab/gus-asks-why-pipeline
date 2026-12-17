@@ -1,0 +1,32 @@
+{
+ "title": "Do you know which fish can zap with more power than a wall plug?",
+ "description": "Do you know which fish can zap harder than the plug in your wall?\nNew why, every day. #Shorts #Why #ScienceForKids",
+ "tags": [
+  "electric eel",
+  "animals",
+  "why"
+ ],
+ "lines": [
+  "Do you know which fish can zap harder than the plug in your wall? It is hiding a secret battery!",
+  "Its body is packed with thousands of tiny power cells... lined up... charging...",
+  "Boom! Up to eight hundred volts in one zap! And the electric eel is not even an eel, it is a knifefish. Now you know the living battery of the river!"
+ ],
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "A fish stronger than a wall plug?"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "Thousands of tiny power cells"
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "BOOM! 800 volts!"
+  }
+ ],
+ "subject": "animals"
+}

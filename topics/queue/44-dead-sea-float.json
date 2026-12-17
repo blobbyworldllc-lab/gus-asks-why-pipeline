@@ -1,0 +1,38 @@
+{
+ "title": "Do you know why you float so easily in the Dead Sea?",
+ "description": "Do you know why you float so easily in the Dead Sea?\nNew why, every day. #Shorts #Why #ScienceForKids",
+ "tags": [
+  "why",
+  "science for kids",
+  "places"
+ ],
+ "lines": [
+  "Do you know why people float in the Dead Sea like a beach ball? The secret is in the water!",
+  "The Dead Sea is almost ten times saltier than the ocean... so wait for it...",
+  "Boom! All that salt makes the water heavier, so it pushes up on you much harder and you bob right on top. Now you know the secret of the Dead Sea!"
+ ],
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "Floating like a ball?"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "Super salty water..."
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "BOOM! Salt pushes you up!"
+  }
+ ],
+ "facts": [
+  "The Dead Sea, between Jordan and Israel, is about ten times saltier than the ocean.",
+  "Salty water is denser (heavier for its size) than fresh water.",
+  "Denser water pushes up harder, so people float easily."
+ ],
+ "why_views": "places: surprising reason behind something kids know",
+ "subject": "places"
+}

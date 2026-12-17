@@ -15,12 +15,17 @@ import requests
 ROOT = Path(__file__).resolve().parents[1]
 API = "https://generativelanguage.googleapis.com/v1beta"
 TEXT_MODELS = ["gemini-2.5-flash", "gemini-flash-latest", "gemini-2.0-flash"]
-FAMILIES = [
-    "WHAT IF: a big imaginary change to Earth, space or the body, answered with real science "
-    "(like: what if all oxygen vanished for 5 seconds, what if Earth stopped spinning, what if the Moon disappeared)",
-    "WEIRD ANIMAL BODY OR DEFENSE: a real, surprising animal trick (like wombat cube poop, a toad, a rattlesnake rattle)",
-    "EVERYDAY BODY REASON: why your own body does something odd (like wrinkly fingers in the bath)",
-    "HIDDEN REASON BEHIND AN EVERYDAY OBJECT (like why airplane windows have a tiny hole)",
+FAMILIES = [  # owner 2026-12-17: "Everything can be there" - rotate all of these
+    "animals: a real, surprising animal trick or body part (like a beetle that sprays boiling spray)",
+    "space: the Moon, planets, Sun or stars (like why we always see the same side of the Moon)",
+    "food: why a food is the way it is (like why honey never goes bad, why bread has holes)",
+    "body: why your own body does something odd (like why you can't tickle yourself)",
+    "history: where a habit, word or rule came from (like why we say hello on the phone)",
+    "inventions: how something was invented, often by accident (like Velcro from burrs on a dog)",
+    "places: an amazing real place and why it is like that (like a pink lake, a giant crystal cave)",
+    "everyday things: the hidden reason behind an object kids see daily (like why school buses are yellow)",
+    "ships: boats, the sea and sailing (like why a steel ship floats)",
+    "what if: a big imaginary change answered with real science (like what if Earth stopped spinning)",
 ]
 
 
@@ -68,7 +73,7 @@ def run(minimum, make):
     used = [t["id"] for t in bank["approved"]] + bank["blocked"]
     k = key(); model = pick_model(k)
     prompt = f"""You write 20-second YouTube Shorts scripts for kids aged 6-12, channel "Gus Asks Why".
-Write {make + 4} NEW scripts, mixing these topic families (about half WHAT IF):
+Write {make + 4} NEW scripts, spread evenly over these subjects (each script picks ONE subject; use every subject at least once):
 {chr(10).join('- ' + f for f in FAMILIES)}
 Every fact must be true and widely accepted science. No made-up numbers. Kid-safe, no scary death or gore.
 Do NOT use any of these topics or anything close to them: {', '.join(used)}.
@@ -81,7 +86,7 @@ Each script has exactly 3 short spoken lines (each under 30 words):
  Gross things (poop, pee, vomit, blood, guts, slime) stay out of captions; the picture shows them only as a tiny cute icon.
  Somewhere use the word "secret" or "hiding".
 Return JSON: {{"scripts":[{{"id":"short-kebab-case-id","title":"question title under 60 chars",
-"family":"...","why_views":"one line why kids will watch","lines":["...","...","..."],
+"subject":"one of: animals, space, food, body, history, inventions, places, everyday things, ships, what if","why_views":"one line why kids will watch","lines":["...","...","..."],
 "captions":["max 5 words","max 5 words","max 5 words"]}}]}}"""
     got = ask(k, model, prompt).get("scripts", [])
     check = ask(k, model, "You are a strict science fact-checker for a kids' channel. For each script, "
@@ -104,10 +109,11 @@ Return JSON: {{"scripts":[{{"id":"short-kebab-case-id","title":"question title u
         if why:
             print(f"dropped {sid}: {why}"); continue
         spec = {"title": s["title"], "description": s["title"] + "\nNew why, every day. #Shorts #ScienceForKids",
-                "tags": ["why", "science for kids", s.get("family", "")[:20]], "lines": s["lines"],
+                "tags": ["why", "science for kids", s.get("subject", "")[:20]], "lines": s["lines"],
+                "subject": s.get("subject", "other"), "why_views": s.get("why_views", ""),
                 "scenes": [{"file": f"scene{j+1}.mp4", "seconds": 7, "caption": c[:40]}
                            for j, c in enumerate((s.get("captions") or ["", "", ""])[:3])]}
-        bank["approved"].append({"id": sid, "pattern": s.get("family", ""), "why": s.get("why_views", ""), "by": "refill"})
+        bank["approved"].append({"id": sid, "pattern": s.get("subject", ""), "why": s.get("why_views", ""), "by": "refill"})
         try:
             egate(spec); agate(spec); tgate(dict(spec, id=sid + "-x"))
         except SystemExit as e:
@@ -127,6 +133,12 @@ if __name__ == "__main__":
         run(a.min, a.make)
     except Exception as e:  # never block the day's Shorts
         print(f"refill skipped: {e}")
+    try:  # subjects take turns: no two of the same subject back to back (free)
+        sys.path.insert(0, str(ROOT / "topics"))
+        import rotate
+        rotate.main()
+    except Exception as e:
+        print(f"rotate skipped: {e}")
     try:  # fresh views for every Short (free YouTube API), then rebuild the database
         sys.path.insert(0, str(ROOT / "topics"))
         import stats

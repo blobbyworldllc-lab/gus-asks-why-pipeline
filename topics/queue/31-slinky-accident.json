@@ -1,0 +1,38 @@
+{
+ "title": "Do you know how the Slinky was invented by accident?",
+ "description": "Do you know how the Slinky was invented by accident?\nNew why, every day. #Shorts #Why #ScienceForKids",
+ "tags": [
+  "why",
+  "science for kids",
+  "inventions"
+ ],
+ "lines": [
+  "Do you know how the Slinky was invented by accident? The secret was a falling spring!",
+  "In 1943, an engineer named Richard was working with springs... when one fell off a shelf... wait for it...",
+  "Boom! Instead of just falling, the spring flipped end over end down onto the floor, and that gave him the idea for a toy. Now you know where the Slinky came from!"
+ ],
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "A toy by accident?"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "A spring falls..."
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "BOOM! It walks!"
+  }
+ ],
+ "facts": [
+  "In 1943 engineer Richard James knocked a spring off a shelf.",
+  "It stepped down end over end instead of just dropping.",
+  "He and his wife Betty turned it into the Slinky toy, first sold in 1945."
+ ],
+ "why_views": "inventions: surprising reason behind something kids know",
+ "subject": "inventions"
+}

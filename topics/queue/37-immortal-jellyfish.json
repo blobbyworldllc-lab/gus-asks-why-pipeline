@@ -1,0 +1,32 @@
+{
+ "title": "Do you know which animal can turn itself back into a baby?",
+ "description": "Do you know which animal can turn itself back into a baby?\nNew why, every day. #Shorts #Why #ScienceForKids",
+ "tags": [
+  "jellyfish",
+  "ocean",
+  "why"
+ ],
+ "lines": [
+  "Do you know which animal can turn itself back into a baby? It is hiding the secret of forever!",
+  "When the immortal jellyfish gets old or hurt... it sinks down... and shrinks... and changes...",
+  "Pop! It becomes a baby jellyfish again and starts its life over. Now you know the jellyfish that never has to grow old!"
+ ],
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "An animal that turns back into a baby?"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "It sinks... and shrinks..."
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "POP! A baby again!"
+  }
+ ],
+ "subject": "animals"
+}

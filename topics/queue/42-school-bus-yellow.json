@@ -1,0 +1,38 @@
+{
+ "title": "Do you know why school buses are yellow?",
+ "description": "Do you know why school buses are yellow?\nNew why, every day. #Shorts #Why #ScienceForKids",
+ "tags": [
+  "why",
+  "science for kids",
+  "school bus yellow"
+ ],
+ "lines": [
+  "Do you know why school buses are yellow? It's a secret safety color!",
+  "Back in 1939, experts in America tested lots of colors to pick the safest one... wait for it...",
+  "Boom! That yellow is super easy to spot, even out of the corner of your eye, so drivers see the bus sooner and kids stay safe. Now you know the secret of the yellow bus!"
+ ],
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "Why YELLOW?"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "Testing colors... 1939..."
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "BOOM! Easiest to spot!"
+  }
+ ],
+ "facts": [
+  "In 1939 a US conference on school buses picked one standard yellow color.",
+  "It was chosen because it is very easy to see, including at the edge of your vision.",
+  "Black lettering on it is also easy to read."
+ ],
+ "why_views": "everyday object kids see daily, like lighthouse colors (1.3K)",
+ "subject": "everyday things"
+}

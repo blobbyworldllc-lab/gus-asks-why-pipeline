@@ -1,0 +1,38 @@
+{
+ "title": "Do you know why honey never goes bad?",
+ "description": "Do you know why honey never goes bad?\nNew why, every day. #Shorts #Why #ScienceForKids",
+ "tags": [
+  "why",
+  "science for kids",
+  "food"
+ ],
+ "lines": [
+  "Do you know why honey can sit on a shelf for years and never go bad? It has a secret shield!",
+  "Germs love sweet food... but honey has almost no water in it... and wait for it...",
+  "Boom! Germs dry out and can't grow in honey, because it's so thick and sugary and bees add a tiny germ fighter too. Now you know honey's secret!"
+ ],
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "Honey never goes bad?"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "Almost no water..."
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "BOOM! Germs can't grow!"
+  }
+ ],
+ "facts": [
+  "Honey has very little water and lots of sugar, which pulls water out of germs.",
+  "It is also a little acidic, and an enzyme from bees makes a small amount of hydrogen peroxide.",
+  "Honey thousands of years old has been found in ancient Egyptian tombs, still unspoiled."
+ ],
+ "why_views": "food: surprising reason behind something kids know",
+ "subject": "food"
+}

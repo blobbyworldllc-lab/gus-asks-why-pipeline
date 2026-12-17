@@ -1,0 +1,38 @@
+{
+ "title": "Do you know why we always see the same side of the Moon?",
+ "description": "Do you know why we always see the same side of the Moon?\nNew why, every day. #Shorts #Why #ScienceForKids",
+ "tags": [
+  "why",
+  "science for kids",
+  "space"
+ ],
+ "lines": [
+  "Do you know why we always see the same side of the Moon? The other side is always hiding!",
+  "The Moon is spinning... and it's going around the Earth too... wait for it...",
+  "Boom! It spins exactly once each time it goes around us, because Earth's pull slowed its spin long ago, so the same face always points at us. Now you know the Moon's secret!"
+ ],
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "Same face every night?"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "Spinning... and circling..."
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "BOOM! One spin per trip!"
+  }
+ ],
+ "facts": [
+  "The Moon turns once on its axis in the same time it takes to orbit Earth (about 27 days).",
+  "Earth's gravity slowed the Moon's spin long ago until the two matched. This is called tidal locking.",
+  "So the same side always faces Earth."
+ ],
+ "why_views": "space: surprising reason behind something kids know",
+ "subject": "space"
+}

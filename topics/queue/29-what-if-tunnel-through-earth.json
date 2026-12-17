@@ -1,0 +1,32 @@
+{
+ "title": "What if you jumped into a tunnel through the Earth?",
+ "description": "What if you jumped into a tunnel through the Earth?\nNew why, every day. #Shorts #WhatIf #ScienceForKids",
+ "tags": [
+  "what if",
+  "earth",
+  "gravity"
+ ],
+ "lines": [
+  "What if you jumped into a tunnel straight through the Earth? Do you know how long the fall would take?",
+  "You fall faster... and faster... and at the very center you would float with no weight at all... wait...",
+  "Boom! You'd pop out the other side about 42 minutes later, then fall back again, like a giant bouncing yo-yo. Now you know the secret of the Earth tunnel!"
+ ],
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "A tunnel through Earth?"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "Faster... then floating at the center"
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "BOOM! 42 minutes to the other side!"
+  }
+ ],
+ "subject": "what if"
+}

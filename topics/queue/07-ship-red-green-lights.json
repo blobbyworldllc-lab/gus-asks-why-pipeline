@@ -1,0 +1,38 @@
+{
+ "title": "Do you know why ships have a red light and a green light?",
+ "description": "Do you know why ships have a red light and a green light?\nNew why, every day. #Shorts #Why #ScienceForKids",
+ "tags": [
+  "why",
+  "science for kids",
+  "ship red green lights"
+ ],
+ "lines": [
+  "Do you know why every ship at night has a red light on one side and a green light on the other? It's a secret sailor code!",
+  "Out on the dark sea, sailors can't see the ship itself... only its little lights... so wait for it...",
+  "Boom! Red is always on the ship's left side and green on its right, so if you see both at once, that ship is coming straight at you! Now you know the secret code of ship lights!"
+ ],
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "Red light? Green light?"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "Only lights... in the dark"
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "BOOM! Both = coming at you!"
+  }
+ ],
+ "facts": [
+  "Ships show a red sidelight on the left (port) side and a green sidelight on the right (starboard) side.",
+  "These lights are required by the international rules for preventing collisions at sea.",
+  "Seeing both red and green at once means the ship is pointed straight at you (head-on)."
+ ],
+ "why_views": "nautical sequel to port and starboard (1.3K)",
+ "subject": "ships"
+}

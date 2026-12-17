@@ -1,0 +1,38 @@
+{
+ "title": "Do you know why we say hello on the phone?",
+ "description": "Do you know why we say hello on the phone?\nNew why, every day. #Shorts #Why #ScienceForKids",
+ "tags": [
+  "why",
+  "science for kids",
+  "history"
+ ],
+ "lines": [
+  "Do you know why we say hello when we answer the phone? It's a secret from long ago!",
+  "When the first phones were invented, nobody knew what to say... the inventor Alexander Graham Bell wanted everyone to shout Ahoy... wait for it...",
+  "Boom! Thomas Edison said hello instead, and it caught on so fast that everyone used it. Now you know why we say hello!"
+ ],
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "Why say HELLO?"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "Bell wanted... AHOY!"
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "BOOM! Edison's hello won!"
+  }
+ ],
+ "facts": [
+  "When the telephone was new in the 1870s, there was no standard greeting.",
+  "Alexander Graham Bell preferred 'Ahoy', the sailors' greeting.",
+  "Thomas Edison suggested 'Hello', and it became the word everyone used."
+ ],
+ "why_views": "history: surprising reason behind something kids know",
+ "subject": "history"
+}

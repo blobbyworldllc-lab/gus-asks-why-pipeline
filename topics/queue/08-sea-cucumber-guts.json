@@ -1,0 +1,32 @@
+{
+ "title": "Do you know which animal shoots its own guts at enemies?",
+ "description": "Do you know which animal shoots its own guts at enemies?\nNew why, every day. #Shorts #Why #ScienceForKids",
+ "tags": [
+  "sea cucumber",
+  "ocean",
+  "why"
+ ],
+ "lines": [
+  "Do you know which animal shoots its own guts at enemies? Its secret escape is super weird!",
+  "When a crab attacks the sea cucumber... it squeezes hard... and wait for it...",
+  "Pop! Out shoot its insides, sticky and messy, and the crab gets tangled. Then it grows them back like magic. Now you know the grossest escape in the ocean!"
+ ],
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "It shoots out its insides?"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "Squeeze... wait for it..."
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "POP! Then it grows them back!"
+  }
+ ],
+ "subject": "animals"
+}
