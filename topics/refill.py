@@ -85,7 +85,7 @@ Each script has exactly 3 short spoken lines (each under 30 words):
  Never dodge: never say scientists don't know or still argue. Pick topics with a clear answer.
  Gross things (poop, pee, vomit, blood, guts, slime) stay out of captions; the picture shows them only as a tiny cute icon.
  Somewhere use the word "secret" or "hiding".
-Return JSON: {{"scripts":[{{"id":"short-kebab-case-id","title":"question title under 60 chars",
+Return JSON: {{"scripts":[{{"id":"short-kebab-case-id","title":"a direct Why/How question under 60 chars naming the one odd thing, like the 1K+ Shorts: Why do wombats poop in cubes? / How do Death Valley rocks move by themselves? Never start with Do you know",
 "subject":"one of: animals, space, food, body, history, inventions, places, everyday things, ships, what if","why_views":"one line why kids will watch","lines":["...","...","..."],
 "captions":["max 5 words","max 5 words","max 5 words"]}}]}}"""
     got = ask(k, model, prompt).get("scripts", [])
@@ -116,6 +116,9 @@ Return JSON: {{"scripts":[{{"id":"short-kebab-case-id","title":"question title u
         bank["approved"].append({"id": sid, "pattern": s.get("subject", ""), "why": s.get("why_views", ""), "by": "refill"})
         try:
             egate(spec); agate(spec); tgate(dict(spec, id=sid + "-x"))
+            from winner import problems
+            if problems(spec):
+                raise SystemExit("WINNER GATE: " + "; ".join(problems(spec)))
         except SystemExit as e:
             bank["approved"].pop(); print(f"dropped {sid}: {e}"); continue
         n += 1

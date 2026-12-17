@@ -101,6 +101,16 @@ def topic_gate(spec):
         raise SystemExit(f"TOPIC GATE FAILED: idea already made - {why} (see topics/DATABASE.md)")
     print("topic gate: ok")
 
+def winner_gate(spec):
+    """HARD GATE (owner 2026-12-17, no human preview any more): winning title, no textbook topic,
+    a really cool fact and a written reason it will get views. See topics/winner.py."""
+    sys.path.insert(0, str(ROOT / "topics"))
+    from winner import problems
+    bad = problems(spec)
+    if bad:
+        raise SystemExit("WINNER GATE FAILED: " + "; ".join(bad))
+    print("winner gate: ok")
+
 def make_video(spec, work: Path) -> Path:
     """Narrate, render and check one Short; returns the checked MP4 (no upload)."""
     work.mkdir(parents=True, exist_ok=True)
@@ -163,6 +173,7 @@ def main() -> int:
     answer_gate(spec)
     clean_gate(spec)
     topic_gate(spec)
+    winner_gate(spec)
     date = spec["date"]; record = record_path(date, spec.get("publish_time_et", "18:30"))
     if record.exists():
         print(f"{date} {spec.get('publish_time_et', '18:30')} already done — skipping"); return 0

@@ -26,7 +26,7 @@ def main(stem: str) -> int:
     gemini_scenes.main([])
     import claude_inbox as ci
     spec = json.loads((ROOT / "inbox" / "latest.json").read_text())
-    ci.excitement_gate(spec); ci.answer_gate(spec); ci.clean_gate(spec); ci.topic_gate(spec)
+    ci.excitement_gate(spec); ci.answer_gate(spec); ci.clean_gate(spec); ci.topic_gate(spec); ci.winner_gate(spec)
     out = ci.make_video(spec, ROOT / "daily" / "preview")
     from upload_short import channel_creds
     from google.auth.transport.requests import Request

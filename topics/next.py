@@ -25,6 +25,9 @@ from ideas import duplicate_of, topic_of
 pick = None
 for p in queue:
     why = duplicate_of(topic_of(p.name), json.loads(p.read_text()).get("title", ""))
+    if not why:   # winner gate (owner 2026-12-17): only winning, cool, non-textbook topics get made
+        from winner import problems
+        why = "; ".join(problems(json.loads(p.read_text())))
     if not why:
         pick = p; break
     (ROOT / "topics" / "rejected").mkdir(exist_ok=True)
