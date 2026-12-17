@@ -1,34 +1,64 @@
 {
- "id": "sloth-poop-2026-12-16",
- "date": "2026-12-16",
- "title": "Why do sloths climb down just to poop?",
- "description": "Do you know why sloths climb all the way down a tree just to poop?\nNew why, every day. #Shorts #Why #ScienceForKids",
+ "title": "Why does this beetle shoot boiling spray from its bottom?",
+ "description": "Do you know which beetle can shoot a boiling explosion out of its bottom?\nNew why, every day. #Shorts #Why #ScienceForKids",
  "tags": [
-  "sloth",
-  "animals",
+  "bombardier beetle",
+  "insects",
   "why"
  ],
  "lines": [
-  "Do you know why sloths climb all the way down a tree just to poop? Secret adventure!",
-  "Once a week, a sloth creeps down... slowly... to the ground. Its most dangerous trip!",
-  "Then boom! One giant poop at the bottom of its tree. Scientists still argue why. Now you know the weirdest bathroom trip!"
+  "Do you know which beetle can shoot a boiling explosion out of its bottom? Its secret is two tiny chemical tanks!",
+  "When a frog grabs it... the beetle mixes the two tanks together... and wait for it...",
+  "Boom! A spray as hot as boiling water blasts out, pop pop pop, and the frog spits it out. Now you know the beetle with a built-in cannon!"
  ],
  "scenes": [
   {
    "file": "scene1.mp4",
    "seconds": 6,
-   "caption": "Why climb down to poop?"
+   "caption": "A beetle that explodes?",
+   "scene_prompt": "Gus Asks Why cartoon style, same Gus face every scene, 9:16 vertical, bright pastel, clear motion. Show exactly this: Do you know which beetle can shoot a boiling explosion out of its bottom? Its secret is two tiny chemical tanks! No text in the picture."
   },
   {
    "file": "scene2.mp4",
    "seconds": 7,
-   "caption": "Once a week... sloooowly"
+   "caption": "Two tanks... mixing...",
+   "scene_prompt": "Gus Asks Why cartoon style, same Gus face every scene, 9:16 vertical, bright pastel, clear motion. Show exactly this: When a frog grabs it... the beetle mixes the two tanks together... and wait for it... No text in the picture."
   },
   {
    "file": "scene3.mp4",
    "seconds": 6,
-   "caption": "BOOM! Mystery poop!"
+   "caption": "BOOM! Boiling blast!",
+   "scene_prompt": "Gus Asks Why cartoon style, same Gus face every scene, 9:16 vertical, bright pastel, clear motion. Show exactly this: Boom! A spray as hot as boiling water blasts out, pop pop pop, and the frog spits it out. Now you know the beetle with a built-in cannon! No text in the picture."
   }
  ],
- "publish_time_et": "18:30"
+ "subject": "animals",
+ "draw": {
+  "theme": "forest",
+  "hook": {
+   "emoji": "\ud83e\udeb2",
+   "question": "A BEETLE THAT EXPLODES?"
+  },
+  "middle": {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "\ud83d\udc38",
+     "label": "FROG GRABS IT"
+    },
+    {
+     "emoji": "\ud83e\uddea",
+     "label": "TWO TANKS MIX"
+    }
+   ]
+  },
+  "payoff": {
+   "emoji": "\ud83d\udca5",
+   "answer": "A BOILING HOT SPRAY BLASTS OUT"
+  }
+ },
+ "why_views": "Weird animal defense, the same type as the 1K toad-and-beetle Short, with a BOOM payoff",
+ "id": "bombardier-beetle-2026-12-17-1200",
+ "date": "2026-12-17",
+ "publish_time_et": "12:00",
+ "queue_file": "01-bombardier-beetle.json"
 }

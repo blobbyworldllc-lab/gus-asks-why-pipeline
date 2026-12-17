@@ -1,37 +1,39 @@
 {
- "id": "sloth-poop-2026-12-16",
- "date": "2026-12-16",
- "title": "Do you know why sloths climb all the way down just to poop?",
- "description": "Do you know why sloths climb all the way down a tree just to poop?\nNew why, every day. #Shorts #Why #ScienceForKids",
+ "title": "What if all the oxygen on Earth vanished for 5 seconds?",
+ "description": "What if all the oxygen on Earth vanished for 5 seconds?\nNew why, every day. #Shorts #WhatIf #ScienceForKids",
  "tags": [
-  "sloth",
-  "animals",
-  "why"
+  "what if",
+  "oxygen",
+  "earth"
  ],
  "lines": [
-  "Do you know why sloths climb all the way down a tree just to poop? It is a big secret adventure!",
-  "About once a week, a sloth creeps down... slowly... all the way to the ground. It is the most dangerous trip of its week!",
-  "Then boom! One giant poop at the bottom of its tree. Scientists still argue why. Now you know the weirdest bathroom trip in the jungle!"
+  "What if all the oxygen on Earth vanished for just five seconds? Do you know what would happen?",
+  "Oxygen is hiding inside the air... inside water... even inside rocks... and wait, it all disappears at once...",
+  "Boom! The air suddenly gets thinner, sunlight burns because the ozone shield is gone, and the oceans would split into hydrogen gas. Now you know oxygen holds our world together!"
  ],
  "scenes": [
   {
    "file": "scene1.mp4",
-   "seconds": 6,
-   "caption": "Why climb down to poop?",
-   "scene_prompt": "Gus Asks Why cartoon style, same Gus face every scene, 9:16 vertical, bright pastel, clear motion. Show exactly this: Do you know why sloths climb all the way down a tree just to poop? It is a big secret adventure! No text in the picture."
+   "seconds": 7,
+   "caption": "What if oxygen vanished?",
+   "scene_prompt": "Gus Asks Why cartoon style, same Gus face every scene, 9:16 vertical, bright pastel, clear motion. Show exactly this: What if all the oxygen on Earth vanished for just five seconds? Do you know what would happen? No text in the picture."
   },
   {
    "file": "scene2.mp4",
    "seconds": 7,
-   "caption": "Once a week... sloooowly",
-   "scene_prompt": "Gus Asks Why cartoon style, same Gus face every scene, 9:16 vertical, bright pastel, clear motion. Show exactly this: About once a week, a sloth creeps down... slowly... all the way to the ground. It is the most dangerous trip of its week! No text in the picture."
+   "caption": "Oxygen is in air, water, rocks...",
+   "scene_prompt": "Gus Asks Why cartoon style, same Gus face every scene, 9:16 vertical, bright pastel, clear motion. Show exactly this: Oxygen is hiding inside the air... inside water... even inside rocks... and wait, it all disappears at once... No text in the picture."
   },
   {
    "file": "scene3.mp4",
-   "seconds": 6,
-   "caption": "BOOM! Mystery poop!",
-   "scene_prompt": "Gus Asks Why cartoon style, same Gus face every scene, 9:16 vertical, bright pastel, clear motion. Show exactly this: Then boom! One giant poop at the bottom of its tree. Scientists still argue why. Now you know the weirdest bathroom trip in the jungle! No text in the picture."
+   "seconds": 7,
+   "caption": "BOOM! Our world falls apart!",
+   "scene_prompt": "Gus Asks Why cartoon style, same Gus face every scene, 9:16 vertical, bright pastel, clear motion. Show exactly this: Boom! The air suddenly gets thinner, sunlight burns because the ozone shield is gone, and the oceans would split into hydrogen gas. Now you know oxygen holds our world together! No text in the picture."
   }
  ],
- "publish_time_et": "18:30"
+ "subject": "what if",
+ "id": "what-if-oxygen-vanished-2026-12-17-1830",
+ "date": "2026-12-17",
+ "publish_time_et": "18:30",
+ "queue_file": "02-what-if-oxygen-vanished.json"
 }
