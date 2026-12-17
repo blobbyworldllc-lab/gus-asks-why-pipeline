@@ -61,6 +61,9 @@ def draw(k: str, model: str, prompt: str, ref: bytes | None) -> bytes:
                           json=body, timeout=180)
         if r.status_code == 400 and "imageConfig" in r.text:      # older models: no aspect option
             body["generationConfig"].pop("imageConfig", None); continue
+        if r.status_code == 429 and "billing" in r.text:          # no picture quota on this key: retrying won't help
+            raise RuntimeError(f"{model}: NO PICTURE QUOTA on this Gemini key (free tier makes no pictures; "
+                               "link billing or credits to the key's project in Google AI Studio)")
         if r.status_code in (429, 500, 503) and attempt < 3:
             time.sleep(20 * (attempt + 1)); continue
         if r.status_code != 200:
