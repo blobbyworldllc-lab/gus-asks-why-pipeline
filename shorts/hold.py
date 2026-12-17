@@ -10,6 +10,9 @@ from googleapiclient.discovery import build
 
 
 def main(video_id: str) -> int:
+    if video_id.startswith("preview:"):            # unlisted preview of a queued Short, not scheduled
+        from preview import main as preview
+        return preview(video_id.split(":", 1)[1].strip())
     creds = channel_creds("Gus Asks Why")
     if not creds.valid:
         creds.refresh(Request())

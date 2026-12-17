@@ -92,16 +92,9 @@ def topic_gate(spec):
         raise SystemExit("TOPIC GATE FAILED: topic not on topics/topic_bank.json approved list")
     print("topic gate: ok")
 
-def main() -> int:
-    spec = json.loads((INBOX / "latest.json").read_text())
-    excitement_gate(spec)
-    answer_gate(spec)
-    clean_gate(spec)
-    topic_gate(spec)
-    date = spec["date"]; record = record_path(date, spec.get("publish_time_et", "18:30"))
-    if record.exists():
-        print(f"{date} {spec.get('publish_time_et', '18:30')} already done — skipping"); return 0
-    work = ROOT / "daily" / date; work.mkdir(parents=True, exist_ok=True)
+def make_video(spec, work: Path) -> Path:
+    """Narrate, render and check one Short; returns the checked MP4 (no upload)."""
+    work.mkdir(parents=True, exist_ok=True)
     # narration (GitHub load)
     parts, spans, t = [], [], 0.0
     for line in spec["lines"]:
@@ -144,6 +137,20 @@ def main() -> int:
                         "-r", str(motion.FPS), "-vsync", "cfr", "-c:v", "libx264", "-crf", "18",
                         "-pix_fmt", "yuv420p", "-c:a", "aac", "-shortest", str(out)], check=True)
     motion.check(out, starts, total, total)
+    return out
+
+
+def main() -> int:
+    spec = json.loads((INBOX / "latest.json").read_text())
+    excitement_gate(spec)
+    answer_gate(spec)
+    clean_gate(spec)
+    topic_gate(spec)
+    date = spec["date"]; record = record_path(date, spec.get("publish_time_et", "18:30"))
+    if record.exists():
+        print(f"{date} {spec.get('publish_time_et', '18:30')} already done — skipping"); return 0
+    work = ROOT / "daily" / date
+    out = make_video(spec, work)
     # upload + schedule (GitHub load), reusing channel token plumbing
     from upload_short import channel_creds
     from google.auth.transport.requests import Request
