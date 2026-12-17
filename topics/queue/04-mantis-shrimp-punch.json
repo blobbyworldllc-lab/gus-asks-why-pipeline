@@ -1,11 +1,29 @@
 {
- "title": "How does a shrimp punch as fast as a bullet?",
  "description": "Do you know which tiny shrimp punches as fast as a bullet?\nNew why, every day. #Shorts #Why #ScienceForKids",
- "tags": [
-  "mantis shrimp",
-  "ocean",
-  "why"
- ],
+ "draw": {
+  "hook": {
+   "emoji": "🦐",
+   "question": "A SHRIMP THAT PUNCHES?"
+  },
+  "middle": {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "🦐",
+     "label": "CLUB PULLS BACK"
+    },
+    {
+     "emoji": "🔒",
+     "label": "LOCKS LIKE A SPRING"
+    }
+   ]
+  },
+  "payoff": {
+   "answer": "WATER BURSTS INTO BUBBLES",
+   "emoji": "💥"
+  },
+  "theme": "reef"
+ },
  "lines": [
   "Do you know which tiny shrimp punches as fast as a bullet? It is hiding a secret super-fist!",
   "The mantis shrimp pulls back its club... locks it like a spring... and waits...",
@@ -13,21 +31,27 @@
  ],
  "scenes": [
   {
+   "caption": "A shrimp that punches?",
    "file": "scene1.mp4",
-   "seconds": 7,
-   "caption": "A shrimp that punches?"
+   "seconds": 7
   },
   {
+   "caption": "Pull back... lock...",
    "file": "scene2.mp4",
-   "seconds": 7,
-   "caption": "Pull back... lock..."
+   "seconds": 7
   },
   {
+   "caption": "BOOM! Glass-cracking punch!",
    "file": "scene3.mp4",
-   "seconds": 7,
-   "caption": "BOOM! Glass-cracking punch!"
+   "seconds": 7
   }
  ],
  "subject": "animals",
+ "tags": [
+  "mantis shrimp",
+  "ocean",
+  "why"
+ ],
+ "title": "How does a shrimp punch as fast as a bullet?",
  "why_views": "Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake)"
 }

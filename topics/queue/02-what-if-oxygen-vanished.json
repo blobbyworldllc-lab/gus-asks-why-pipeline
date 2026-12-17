@@ -1,11 +1,33 @@
 {
- "title": "What if all the oxygen on Earth vanished for 5 seconds?",
  "description": "What if all the oxygen on Earth vanished for 5 seconds?\nNew why, every day. #Shorts #WhatIf #ScienceForKids",
- "tags": [
-  "what if",
-  "oxygen",
-  "earth"
- ],
+ "draw": {
+  "hook": {
+   "emoji": "🌍",
+   "question": "OXYGEN GONE FOR 5 SECONDS?"
+  },
+  "middle": {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "💨",
+     "label": "IN THE AIR"
+    },
+    {
+     "emoji": "💧",
+     "label": "IN WATER"
+    },
+    {
+     "emoji": "🪨",
+     "label": "IN ROCKS"
+    }
+   ]
+  },
+  "payoff": {
+   "answer": "OXYGEN HOLDS OUR WORLD TOGETHER",
+   "emoji": "💥"
+  },
+  "theme": "sky"
+ },
  "lines": [
   "What if all the oxygen on Earth vanished for just five seconds? Do you know what would happen?",
   "Oxygen is hiding inside the air... inside water... even inside rocks... and wait, it all disappears at once...",
@@ -13,20 +35,27 @@
  ],
  "scenes": [
   {
+   "caption": "What if oxygen vanished?",
    "file": "scene1.mp4",
-   "seconds": 7,
-   "caption": "What if oxygen vanished?"
+   "seconds": 7
   },
   {
+   "caption": "Oxygen is in air, water, rocks...",
    "file": "scene2.mp4",
-   "seconds": 7,
-   "caption": "Oxygen is in air, water, rocks..."
+   "seconds": 7
   },
   {
+   "caption": "BOOM! Our world falls apart!",
    "file": "scene3.mp4",
-   "seconds": 7,
-   "caption": "BOOM! Our world falls apart!"
+   "seconds": 7
   }
  ],
- "subject": "what if"
+ "subject": "what if",
+ "tags": [
+  "what if",
+  "oxygen",
+  "earth"
+ ],
+ "title": "What if all the oxygen on Earth vanished for 5 seconds?",
+ "why_views": "what if: a huge imaginary change answered with real science, like the oxygen-vanishing video picked Dec 16"
 }
