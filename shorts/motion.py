@@ -44,7 +44,7 @@ def render(pictures: list[Path], starts: list[float], total: float, audio: Path,
     draw = ""
     for txt, a, b in captions:
         txt = txt.replace("'", "").replace(":", " -").replace("%", " percent")
-        draw += (f"{',' if draw else ''}drawtext=text='{txt}':fontsize=66:fontcolor=white:borderw=6:"
+        draw += (f"{',' if draw else ''}drawtext=text='{txt}':fontsize=70:fontcolor=0xFFD400:borderw=7:"
                  f"bordercolor=black:x=(w-text_w)/2:y=180:enable='between(t\\,{a:.3f}\\,{b:.3f})'")
     cmd = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
            "-r", str(FPS), "-i", "-", "-i", str(audio)]

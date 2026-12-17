@@ -20,9 +20,11 @@ from clean_words import GROSS  # noqa: E402  (one list for the prompt rule and t
 API = "https://generativelanguage.googleapis.com/v1beta"
 PREFERRED = ["gemini-2.5-flash-image", "gemini-2.5-flash-image-preview",
              "gemini-2.0-flash-preview-image-generation", "gemini-2.0-flash-exp-image-generation"]
-STYLE = ("Bright pastel cartoon for kids, Gus Asks Why style: Gus is a small friendly round "
-         "cartoon kid with big curious eyes, the same face and outfit in every picture. Clean simple "
-         "shapes, soft lighting, vertical 9:16 frame, subject centered with room at the top. "
+STYLE = ("Bold, bright, saturated flat cartoon for kids, Gus Asks Why style: Gus is a small cartoon "
+         "sea captain with a round white face, big round eyes, a navy blue captain's hat with a gold anchor "
+         "and a navy blue uniform with gold buttons, the same face and outfit in every picture. Strong clear "
+         "backgrounds (deep blue sea, green fields, night sky), clean simple shapes, vertical 9:16 frame, "
+         "subject centered with room at the top. "
          "Absolutely no words, letters, numbers or captions in the picture. Keep it cute and clean: "
          "never draw poop, pee, vomit, snot, blood, guts or slime in a realistic, big or gross way.")
 GROSS_RULE = ("This line mentions something gross. Do NOT make it the subject. Show it ONLY as one tiny, "

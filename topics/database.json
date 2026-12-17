@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-16 21:36 ET",
+ "updated": "2026-12-16 21:42 ET",
  "counts": {
   "posted": 1,
   "held": 1,
   "deleted": 1,
-  "queued": 29,
+  "queued": 38,
   "reserve": 2
  },
  "ideas": [
@@ -18,7 +18,8 @@
    "proof": "",
    "scripts": [
     "history/2026-12-15-1830-popcorn.json"
-   ]
+   ],
+   "views": 10
   },
   {
    "id": "onion",
@@ -57,15 +58,15 @@
    ]
   },
   {
-   "id": "what-if-oxygen-vanished",
-   "title": "What if all the oxygen on Earth vanished for 5 seconds?",
+   "id": "ship-red-green-lights",
+   "title": "Do you know why ships have a red light and a green light?",
    "status": "queued",
    "date": "2026-12-17",
    "video_id": "",
-   "why": "what if",
-   "proof": "his pick: oxygen-vanishing video (Dec 16)",
+   "why": "nautical sequel to port and starboard (1.3K)",
+   "proof": "",
    "scripts": [
-    "queue/02-what-if-oxygen-vanished.json"
+    "queue/02-ship-red-green-lights.json"
    ]
   },
   {
@@ -81,15 +82,27 @@
    ]
   },
   {
-   "id": "what-if-earth-stopped-spinning",
-   "title": "What if Earth suddenly stopped spinning?",
+   "id": "what-if-oxygen-vanished",
+   "title": "What if all the oxygen on Earth vanished for 5 seconds?",
    "status": "queued",
    "date": "2026-12-18",
    "video_id": "",
    "why": "what if",
    "proof": "his pick: oxygen-vanishing video (Dec 16)",
    "scripts": [
-    "queue/04-what-if-earth-stopped-spinning.json"
+    "queue/04-what-if-oxygen-vanished.json"
+   ]
+  },
+  {
+   "id": "airplane-window-hole",
+   "title": "Do you know why airplane windows have a tiny hole?",
+   "status": "queued",
+   "date": "2026-12-19",
+   "video_id": "",
+   "why": "clever everyday reason",
+   "proof": "airplane wing tips 1K",
+   "scripts": [
+    "queue/05-airplane-window-hole.json"
    ]
   },
   {
@@ -101,43 +114,31 @@
    "why": "weird animal or body fact",
    "proof": "rattlesnake 968",
    "scripts": [
-    "queue/05-sea-cucumber-guts.json"
+    "queue/06-sea-cucumber-guts.json"
    ]
   },
   {
-   "id": "what-if-moon-disappeared",
-   "title": "What if the Moon disappeared?",
-   "status": "queued",
-   "date": "2026-12-19",
-   "video_id": "",
-   "why": "what if",
-   "proof": "his pick: oxygen-vanishing video (Dec 16)",
-   "scripts": [
-    "queue/06-what-if-moon-disappeared.json"
-   ]
-  },
-  {
-   "id": "cant-tickle-yourself",
-   "title": "Do you know why you can't tickle yourself?",
+   "id": "sloth-poop-answer",
+   "title": "The secret reason sloths climb down to poop",
    "status": "queued",
    "date": "2026-12-20",
    "video_id": "",
-   "why": "weird animal or body fact",
-   "proof": "wrinkly fingers 1.2K",
+   "why": "",
+   "proof": "",
    "scripts": [
-    "queue/07-cant-tickle-yourself.json"
+    "queue/08-sloth-poop-answer.json"
    ]
   },
   {
-   "id": "what-if-tunnel-through-earth",
-   "title": "What if you jumped into a tunnel through the Earth?",
+   "id": "steel-ship-floats",
+   "title": "Do you know why a steel nail sinks but a giant ship floats?",
    "status": "queued",
    "date": "2026-12-20",
    "video_id": "",
-   "why": "what if",
-   "proof": "his pick: oxygen-vanishing video (Dec 16)",
+   "why": "everyday science surprise, like roller coaster (1.1K)",
+   "proof": "roller coaster (1.1K",
    "scripts": [
-    "queue/08-what-if-tunnel-through-earth.json"
+    "queue/07-steel-ship-floats.json"
    ]
   },
   {
@@ -149,247 +150,355 @@
    "why": "animal trick",
    "proof": "toad/beetle 1K",
    "scripts": [
-    "queue/09-horned-lizard-blood.json"
+    "queue/10-horned-lizard-blood.json"
    ]
   },
   {
-   "id": "sloth-poop-answer",
-   "title": "The secret reason sloths climb down to poop",
+   "id": "ship-bulb-bow",
+   "title": "Do you know why giant ships have a secret bulb under the front?",
    "status": "queued",
    "date": "2026-12-21",
    "video_id": "",
-   "why": "",
-   "proof": "",
+   "why": "hidden reason behind a machine, like airplane wing tips (1K)",
+   "proof": "airplane wing tips (1K",
    "scripts": [
-    "queue/08b-sloth-poop-answer.json"
+    "queue/09-ship-bulb-bow.json"
+   ]
+  },
+  {
+   "id": "cant-tickle-yourself",
+   "title": "Do you know why you can't tickle yourself?",
+   "status": "queued",
+   "date": "2026-12-22",
+   "video_id": "",
+   "why": "weird animal or body fact",
+   "proof": "wrinkly fingers 1.2K",
+   "scripts": [
+    "queue/11-cant-tickle-yourself.json"
+   ]
+  },
+  {
+   "id": "life-jacket-orange",
+   "title": "Do you know why life jackets are bright orange?",
+   "status": "queued",
+   "date": "2026-12-22",
+   "video_id": "",
+   "why": "everyday object reason, like lighthouse colors (1.3K)",
+   "proof": "lighthouse colors (1.3K",
+   "scripts": [
+    "queue/12-life-jacket-orange.json"
+   ]
+  },
+  {
+   "id": "pink-lake",
+   "title": "Do you know why a lake in Australia is bubblegum pink?",
+   "status": "queued",
+   "date": "2026-12-23",
+   "video_id": "",
+   "why": "strange place mystery, like Death Valley rocks (1K)",
+   "proof": "Death Valley rocks (1K",
+   "scripts": [
+    "queue/14-pink-lake.json"
+   ]
+  },
+  {
+   "id": "what-if-earth-stopped-spinning",
+   "title": "What if Earth suddenly stopped spinning?",
+   "status": "queued",
+   "date": "2026-12-23",
+   "video_id": "",
+   "why": "what if",
+   "proof": "his pick: oxygen-vanishing video (Dec 16)",
+   "scripts": [
+    "queue/13-what-if-earth-stopped-spinning.json"
    ]
   },
   {
    "id": "octopus-three-hearts",
    "title": "Do you know which animal has three hearts and blue blood?",
    "status": "queued",
-   "date": "2026-12-22",
+   "date": "2026-12-24",
    "video_id": "",
    "why": "weird animal or body fact",
    "proof": "starfish 962",
    "scripts": [
-    "queue/11-octopus-three-hearts.json"
+    "queue/15-octopus-three-hearts.json"
    ]
   },
   {
-   "id": "what-if-sun-vanished",
-   "title": "What if the Sun disappeared?",
-   "status": "queued",
-   "date": "2026-12-22",
-   "video_id": "",
-   "why": "what if",
-   "proof": "his pick: oxygen-vanishing video (Dec 16)",
-   "scripts": [
-    "queue/10-what-if-sun-vanished.json"
-   ]
-  },
-  {
-   "id": "hagfish-slime",
-   "title": "Do you know which fish can fill a bucket with slime in seconds?",
-   "status": "queued",
-   "date": "2026-12-23",
-   "video_id": "",
-   "why": "weird animal or body fact",
-   "proof": "toad 1K",
-   "scripts": [
-    "queue/13-hagfish-slime.json"
-   ]
-  },
-  {
-   "id": "what-if-jump-on-moon",
-   "title": "What if you jumped on the Moon?",
-   "status": "queued",
-   "date": "2026-12-23",
-   "video_id": "",
-   "why": "what if",
-   "proof": "his pick: oxygen-vanishing video (Dec 16)",
-   "scripts": [
-    "queue/12-what-if-jump-on-moon.json"
-   ]
-  },
-  {
-   "id": "airplane-window-hole",
-   "title": "Do you know why airplane windows have a tiny hole?",
+   "id": "ship-knots",
+   "title": "Do you know why ship speed is measured in knots?",
    "status": "queued",
    "date": "2026-12-24",
    "video_id": "",
-   "why": "clever everyday reason",
-   "proof": "airplane wing tips 1K",
+   "why": "nautical word origin, like port and starboard (1.3K)",
+   "proof": "port and starboard (1.3K",
    "scripts": [
-    "queue/15-airplane-window-hole.json"
-   ]
-  },
-  {
-   "id": "what-if-no-friction",
-   "title": "What if friction disappeared?",
-   "status": "queued",
-   "date": "2026-12-24",
-   "video_id": "",
-   "why": "what if",
-   "proof": "his pick: oxygen-vanishing video (Dec 16)",
-   "scripts": [
-    "queue/14-what-if-no-friction.json"
-   ]
-  },
-  {
-   "id": "cats-land-feet",
-   "title": "Do you know how cats always land on their feet?",
-   "status": "queued",
-   "date": "2026-12-25",
-   "video_id": "",
-   "why": "weird animal or body fact",
-   "proof": "roller coaster 1.1K",
-   "scripts": [
-    "queue/17-cats-land-feet.json"
-   ]
-  },
-  {
-   "id": "what-if-earth-had-rings",
-   "title": "What if Earth had rings like Saturn?",
-   "status": "queued",
-   "date": "2026-12-25",
-   "video_id": "",
-   "why": "what if",
-   "proof": "his pick: oxygen-vanishing video (Dec 16)",
-   "scripts": [
-    "queue/16-what-if-earth-had-rings.json"
-   ]
-  },
-  {
-   "id": "brain-freeze",
-   "title": "Do you know why ice cream gives you brain freeze?",
-   "status": "queued",
-   "date": "2026-12-26",
-   "video_id": "",
-   "why": "weird animal or body fact",
-   "proof": "wrinkly fingers 1.2K",
-   "scripts": [
-    "queue/19-brain-freeze.json"
-   ]
-  },
-  {
-   "id": "electric-eel",
-   "title": "Do you know which fish can zap with more power than a wall plug?",
-   "status": "queued",
-   "date": "2026-12-26",
-   "video_id": "",
-   "why": "weird animal or body fact",
-   "proof": "lightning 1.1K",
-   "scripts": [
-    "queue/18-electric-eel.json"
-   ]
-  },
-  {
-   "id": "hippo-red-sweat",
-   "title": "Do you know why hippos look like they sweat blood?",
-   "status": "queued",
-   "date": "2026-12-27",
-   "video_id": "",
-   "why": "strange visual",
-   "proof": "Death Valley rocks 1K",
-   "scripts": [
-    "queue/21-hippo-red-sweat.json"
-   ]
-  },
-  {
-   "id": "immortal-jellyfish",
-   "title": "Do you know which animal can turn itself back into a baby?",
-   "status": "queued",
-   "date": "2026-12-27",
-   "video_id": "",
-   "why": "weird animal or body fact",
-   "proof": "starfish 962",
-   "scripts": [
-    "queue/20-immortal-jellyfish.json"
-   ]
-  },
-  {
-   "id": "dolphins-half-brain",
-   "title": "Do you know how dolphins sleep with one eye open?",
-   "status": "queued",
-   "date": "2026-12-28",
-   "video_id": "",
-   "why": "weird animal or body fact",
-   "proof": "wombat 1.3K",
-   "scripts": [
-    "queue/23-dolphins-half-brain.json"
-   ]
-  },
-  {
-   "id": "goosebumps",
-   "title": "Do you know why you get goosebumps?",
-   "status": "queued",
-   "date": "2026-12-28",
-   "video_id": "",
-   "why": "weird animal or body fact",
-   "proof": "yawn 940",
-   "scripts": [
-    "queue/22-goosebumps.json"
-   ]
-  },
-  {
-   "id": "koala-fingerprints",
-   "title": "Do you know which animal has fingerprints just like yours?",
-   "status": "queued",
-   "date": "2026-12-29",
-   "video_id": "",
-   "why": "weird animal or body fact",
-   "proof": "wombat 1.3K",
-   "scripts": [
-    "queue/25-koala-fingerprints.json"
+    "queue/16-ship-knots.json"
    ]
   },
   {
    "id": "pistol-shrimp",
    "title": "Do you know which shrimp snaps so hard the water flashes?",
    "status": "queued",
-   "date": "2026-12-29",
+   "date": "2026-12-25",
    "video_id": "",
    "why": "explosion reveal, rare ocean fact",
    "proof": "",
    "scripts": [
-    "queue/24-pistol-shrimp.json"
+    "queue/17-pistol-shrimp.json"
+   ]
+  },
+  {
+   "id": "submarine-dive",
+   "title": "Do you know how a submarine sinks and floats back up?",
+   "status": "queued",
+   "date": "2026-12-25",
+   "video_id": "",
+   "why": "how a machine works, like microwave (1K)",
+   "proof": "microwave (1K",
+   "scripts": [
+    "queue/18-submarine-dive.json"
    ]
   },
   {
    "id": "archerfish",
    "title": "Do you know which fish shoots bugs out of the air?",
    "status": "queued",
-   "date": "2026-12-30",
+   "date": "2026-12-26",
    "video_id": "",
    "why": "animal trick",
    "proof": "rattlesnake/rat 968",
    "scripts": [
-    "queue/26-archerfish.json"
+    "queue/20-archerfish.json"
    ]
   },
   {
-   "id": "bananas-curved",
-   "title": "Do you know why bananas are curved?",
+   "id": "what-if-moon-disappeared",
+   "title": "What if the Moon disappeared?",
+   "status": "queued",
+   "date": "2026-12-26",
+   "video_id": "",
+   "why": "what if",
+   "proof": "his pick: oxygen-vanishing video (Dec 16)",
+   "scripts": [
+    "queue/19-what-if-moon-disappeared.json"
+   ]
+  },
+  {
+   "id": "electric-eel",
+   "title": "Do you know which fish can zap with more power than a wall plug?",
+   "status": "queued",
+   "date": "2026-12-27",
+   "video_id": "",
+   "why": "weird animal or body fact",
+   "proof": "lightning 1.1K",
+   "scripts": [
+    "queue/22-electric-eel.json"
+   ]
+  },
+  {
+   "id": "school-bus-yellow",
+   "title": "Do you know why school buses are yellow?",
+   "status": "queued",
+   "date": "2026-12-27",
+   "video_id": "",
+   "why": "everyday object kids see daily, like lighthouse colors (1.3K)",
+   "proof": "lighthouse colors (1.3K",
+   "scripts": [
+    "queue/21-school-bus-yellow.json"
+   ]
+  },
+  {
+   "id": "crystal-cave",
+   "title": "Do you know where crystals as long as a bus grow?",
+   "status": "queued",
+   "date": "2026-12-28",
+   "video_id": "",
+   "why": "strange place mystery, like Death Valley rocks (1K)",
+   "proof": "Death Valley rocks (1K",
+   "scripts": [
+    "queue/23-crystal-cave.json"
+   ]
+  },
+  {
+   "id": "what-if-sun-vanished",
+   "title": "What if the Sun disappeared?",
+   "status": "queued",
+   "date": "2026-12-28",
+   "video_id": "",
+   "why": "what if",
+   "proof": "his pick: oxygen-vanishing video (Dec 16)",
+   "scripts": [
+    "queue/24-what-if-sun-vanished.json"
+   ]
+  },
+  {
+   "id": "cats-land-feet",
+   "title": "Do you know how cats always land on their feet?",
+   "status": "queued",
+   "date": "2026-12-29",
+   "video_id": "",
+   "why": "weird animal or body fact",
+   "proof": "roller coaster 1.1K",
+   "scripts": [
+    "queue/25-cats-land-feet.json"
+   ]
+  },
+  {
+   "id": "hagfish-slime",
+   "title": "Do you know which fish can fill a bucket with slime in seconds?",
+   "status": "queued",
+   "date": "2026-12-29",
+   "video_id": "",
+   "why": "weird animal or body fact",
+   "proof": "toad 1K",
+   "scripts": [
+    "queue/26-hagfish-slime.json"
+   ]
+  },
+  {
+   "id": "brain-freeze",
+   "title": "Do you know why ice cream gives you brain freeze?",
    "status": "queued",
    "date": "2026-12-30",
    "video_id": "",
    "why": "weird animal or body fact",
-   "proof": "microwave 1K",
+   "proof": "wrinkly fingers 1.2K",
    "scripts": [
-    "queue/27-bananas-curved.json"
+    "queue/27-brain-freeze.json"
    ]
   },
   {
-   "id": "axolotl-regrow",
-   "title": "Do you know which animal can grow back a lost leg?",
+   "id": "what-if-tunnel-through-earth",
+   "title": "What if you jumped into a tunnel through the Earth?",
+   "status": "queued",
+   "date": "2026-12-30",
+   "video_id": "",
+   "why": "what if",
+   "proof": "his pick: oxygen-vanishing video (Dec 16)",
+   "scripts": [
+    "queue/28-what-if-tunnel-through-earth.json"
+   ]
+  },
+  {
+   "id": "hippo-red-sweat",
+   "title": "Do you know why hippos look like they sweat blood?",
+   "status": "queued",
+   "date": "2026-12-31",
+   "video_id": "",
+   "why": "strange visual",
+   "proof": "Death Valley rocks 1K",
+   "scripts": [
+    "queue/29-hippo-red-sweat.json"
+   ]
+  },
+  {
+   "id": "immortal-jellyfish",
+   "title": "Do you know which animal can turn itself back into a baby?",
    "status": "queued",
    "date": "2026-12-31",
    "video_id": "",
    "why": "weird animal or body fact",
    "proof": "starfish 962",
    "scripts": [
-    "queue/28-axolotl-regrow.json"
+    "queue/30-immortal-jellyfish.json"
+   ]
+  },
+  {
+   "id": "goosebumps",
+   "title": "Do you know why you get goosebumps?",
+   "status": "queued",
+   "date": "2027-01-01",
+   "video_id": "",
+   "why": "weird animal or body fact",
+   "proof": "yawn 940",
+   "scripts": [
+    "queue/32-goosebumps.json"
+   ]
+  },
+  {
+   "id": "what-if-jump-on-moon",
+   "title": "What if you jumped on the Moon?",
+   "status": "queued",
+   "date": "2027-01-01",
+   "video_id": "",
+   "why": "what if",
+   "proof": "his pick: oxygen-vanishing video (Dec 16)",
+   "scripts": [
+    "queue/31-what-if-jump-on-moon.json"
+   ]
+  },
+  {
+   "id": "dolphins-half-brain",
+   "title": "Do you know how dolphins sleep with one eye open?",
+   "status": "queued",
+   "date": "2027-01-02",
+   "video_id": "",
+   "why": "weird animal or body fact",
+   "proof": "wombat 1.3K",
+   "scripts": [
+    "queue/33-dolphins-half-brain.json"
+   ]
+  },
+  {
+   "id": "what-if-no-friction",
+   "title": "What if friction disappeared?",
+   "status": "queued",
+   "date": "2027-01-02",
+   "video_id": "",
+   "why": "what if",
+   "proof": "his pick: oxygen-vanishing video (Dec 16)",
+   "scripts": [
+    "queue/34-what-if-no-friction.json"
+   ]
+  },
+  {
+   "id": "koala-fingerprints",
+   "title": "Do you know which animal has fingerprints just like yours?",
+   "status": "queued",
+   "date": "2027-01-03",
+   "video_id": "",
+   "why": "weird animal or body fact",
+   "proof": "wombat 1.3K",
+   "scripts": [
+    "queue/35-koala-fingerprints.json"
+   ]
+  },
+  {
+   "id": "what-if-earth-had-rings",
+   "title": "What if Earth had rings like Saturn?",
+   "status": "queued",
+   "date": "2027-01-03",
+   "video_id": "",
+   "why": "what if",
+   "proof": "his pick: oxygen-vanishing video (Dec 16)",
+   "scripts": [
+    "queue/36-what-if-earth-had-rings.json"
+   ]
+  },
+  {
+   "id": "axolotl-regrow",
+   "title": "Do you know which animal can grow back a lost leg?",
+   "status": "queued",
+   "date": "2027-01-04",
+   "video_id": "",
+   "why": "weird animal or body fact",
+   "proof": "starfish 962",
+   "scripts": [
+    "queue/38-axolotl-regrow.json"
+   ]
+  },
+  {
+   "id": "bananas-curved",
+   "title": "Do you know why bananas are curved?",
+   "status": "queued",
+   "date": "2027-01-04",
+   "video_id": "",
+   "why": "weird animal or body fact",
+   "proof": "microwave 1K",
+   "scripts": [
+    "queue/37-bananas-curved.json"
    ]
   },
   {
@@ -906,11 +1015,14 @@
     "why",
     "science for kids"
    ],
+   "facts": [],
+   "why_views": "",
    "date": "2026-12-15",
    "slot": "18:30",
    "video_id": "9LuJ-AjdzHY",
    "note": "Re-upload; first upload d0daaXdanXY was replaced (record removed Dec 15).",
-   "topic": "popcorn"
+   "topic": "popcorn",
+   "views": 10
   },
   {
    "file": "history/2026-12-16-1830-onion.json",
@@ -940,6 +1052,8 @@
     "why",
     "science for kids"
    ],
+   "facts": [],
+   "why_views": "",
    "date": "2026-12-16",
    "slot": "18:30",
    "video_id": "6q-jBFpk74s",
@@ -974,6 +1088,8 @@
     "animals",
     "why"
    ],
+   "facts": [],
+   "why_views": "weird animal habit, like wombat cubes 1.3K",
    "date": "2026-12-16",
    "slot": "18:30",
    "video_id": "kCSLsvXADSw",
@@ -1008,43 +1124,51 @@
     "insects",
     "why"
    ],
+   "facts": [],
+   "why_views": "explosion reveal, weird animal defense",
    "order": 1,
    "planned_date": "2026-12-17",
    "slot": "12:00",
    "topic": "bombardier-beetle"
   },
   {
-   "file": "queue/02-what-if-oxygen-vanished.json",
-   "title": "What if all the oxygen on Earth vanished for 5 seconds?",
+   "file": "queue/02-ship-red-green-lights.json",
+   "title": "Do you know why ships have a red light and a green light?",
    "status": "queued",
    "lines": [
-    "What if all the oxygen on Earth vanished for just five seconds? Do you know what would happen?",
-    "Oxygen is hiding inside the air... inside water... even inside rocks... and wait, it all disappears at once...",
-    "Boom! The air suddenly gets thinner, sunlight burns because the ozone shield is gone, and the oceans would split into hydrogen gas. Now you know oxygen holds our world together!"
+    "Do you know why every ship at night has a red light on one side and a green light on the other? It's a secret sailor code!",
+    "Out on the dark sea, sailors can't see the ship itself... only its little lights... so wait for it...",
+    "Boom! Red is always on the ship's left side and green on its right, so if you see both at once, that ship is coming straight at you! Now you know the secret code of ship lights!"
    ],
    "scenes": [
     {
-     "caption": "What if oxygen vanished?",
+     "caption": "Red light? Green light?",
      "seconds": 7
     },
     {
-     "caption": "Oxygen is in air, water, rocks...",
+     "caption": "Only lights... in the dark",
      "seconds": 7
     },
     {
-     "caption": "BOOM! Our world falls apart!",
+     "caption": "BOOM! Both = coming at you!",
      "seconds": 7
     }
    ],
    "tags": [
-    "what if",
-    "oxygen",
-    "earth"
+    "why",
+    "science for kids",
+    "ship red green lights"
    ],
+   "facts": [
+    "Ships show a red sidelight on the left (port) side and a green sidelight on the right (starboard) side.",
+    "These lights are required by the international rules for preventing collisions at sea.",
+    "Seeing both red and green at once means the ship is pointed straight at you (head-on)."
+   ],
+   "why_views": "nautical sequel to port and starboard (1.3K)",
    "order": 2,
    "planned_date": "2026-12-17",
    "slot": "18:30",
-   "topic": "what-if-oxygen-vanished"
+   "topic": "ship-red-green-lights"
   },
   {
    "file": "queue/03-mantis-shrimp-punch.json",
@@ -1074,409 +1198,50 @@
     "ocean",
     "why"
    ],
+   "facts": [],
+   "why_views": "weird animal or body fact, like wombat/toad 1K+",
    "order": 3,
    "planned_date": "2026-12-18",
    "slot": "12:00",
    "topic": "mantis-shrimp-punch"
   },
   {
-   "file": "queue/04-what-if-earth-stopped-spinning.json",
-   "title": "What if Earth suddenly stopped spinning?",
+   "file": "queue/04-what-if-oxygen-vanished.json",
+   "title": "What if all the oxygen on Earth vanished for 5 seconds?",
    "status": "queued",
    "lines": [
-    "What if Earth suddenly stopped spinning? Do you know what would happen to you?",
-    "Right now the ground under you is zooming east... up to a thousand miles an hour... and wait, it suddenly stops...",
-    "Boom! Everything not stuck down keeps flying east, and one day would last a whole year: six months of sun, six months of night. Now you know the secret speed you never feel!"
+    "What if all the oxygen on Earth vanished for just five seconds? Do you know what would happen?",
+    "Oxygen is hiding inside the air... inside water... even inside rocks... and wait, it all disappears at once...",
+    "Boom! The air suddenly gets thinner, sunlight burns because the ozone shield is gone, and the oceans would split into hydrogen gas. Now you know oxygen holds our world together!"
    ],
    "scenes": [
     {
-     "caption": "What if Earth stopped spinning?",
+     "caption": "What if oxygen vanished?",
      "seconds": 7
     },
     {
-     "caption": "You're zooming 1,000 mph east...",
+     "caption": "Oxygen is in air, water, rocks...",
      "seconds": 7
     },
     {
-     "caption": "BOOM! A day lasts a year!",
+     "caption": "BOOM! Our world falls apart!",
      "seconds": 7
     }
    ],
    "tags": [
     "what if",
-    "earth",
-    "spinning"
+    "oxygen",
+    "earth"
    ],
+   "facts": [],
+   "why_views": "what if, like his pick: oxygen-vanishing video (Dec 16)",
    "order": 4,
    "planned_date": "2026-12-18",
    "slot": "18:30",
-   "topic": "what-if-earth-stopped-spinning"
+   "topic": "what-if-oxygen-vanished"
   },
   {
-   "file": "queue/05-sea-cucumber-guts.json",
-   "title": "Do you know which animal shoots its own guts at enemies?",
-   "status": "queued",
-   "lines": [
-    "Do you know which animal shoots its own guts at enemies? Its secret escape is super weird!",
-    "When a crab attacks the sea cucumber... it squeezes hard... and wait for it...",
-    "Pop! Out shoot its insides, sticky and messy, and the crab gets tangled. Then it grows them back like magic. Now you know the grossest escape in the ocean!"
-   ],
-   "scenes": [
-    {
-     "caption": "It shoots out its insides?",
-     "seconds": 7
-    },
-    {
-     "caption": "Squeeze... wait for it...",
-     "seconds": 7
-    },
-    {
-     "caption": "POP! Then it grows them back!",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "sea cucumber",
-    "ocean",
-    "why"
-   ],
-   "order": 5,
-   "planned_date": "2026-12-19",
-   "slot": "12:00",
-   "topic": "sea-cucumber-guts"
-  },
-  {
-   "file": "queue/06-what-if-moon-disappeared.json",
-   "title": "What if the Moon disappeared?",
-   "status": "queued",
-   "lines": [
-    "What if the Moon disappeared tonight? Do you know what we would lose?",
-    "The Moon's gravity tugs on the oceans... pulling the water up... and wait, the tug is gone...",
-    "Boom! Tides would shrink to tiny ripples, nights would be much darker, and Earth's tilt could slowly wobble over thousands of years. Now you know the Moon's secret job!"
-   ],
-   "scenes": [
-    {
-     "caption": "What if the Moon vanished?",
-     "seconds": 7
-    },
-    {
-     "caption": "The Moon tugs the oceans...",
-     "seconds": 7
-    },
-    {
-     "caption": "BOOM! Tiny tides, dark nights!",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "what if",
-    "moon",
-    "ocean"
-   ],
-   "order": 6,
-   "planned_date": "2026-12-19",
-   "slot": "18:30",
-   "topic": "what-if-moon-disappeared"
-  },
-  {
-   "file": "queue/07-cant-tickle-yourself.json",
-   "title": "Do you know why you can't tickle yourself?",
-   "status": "queued",
-   "lines": [
-    "Do you know why you can't tickle yourself? Your brain is hiding a secret trick!",
-    "When your own fingers move... your brain already knows exactly where they will land... so it waits for no surprise.",
-    "Boom! No surprise, no giggles. Only someone else can sneak past your brain. Now you know why tickling needs a friend!"
-   ],
-   "scenes": [
-    {
-     "caption": "Why can't you tickle yourself?",
-     "seconds": 7
-    },
-    {
-     "caption": "Your brain already knows...",
-     "seconds": 7
-    },
-    {
-     "caption": "BOOM! No surprise, no giggles!",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "tickle",
-    "body",
-    "why"
-   ],
-   "order": 7,
-   "planned_date": "2026-12-20",
-   "slot": "12:00",
-   "topic": "cant-tickle-yourself"
-  },
-  {
-   "file": "queue/08-what-if-tunnel-through-earth.json",
-   "title": "What if you jumped into a tunnel through the Earth?",
-   "status": "queued",
-   "lines": [
-    "What if you jumped into a tunnel straight through the Earth? Do you know how long the fall would take?",
-    "You fall faster... and faster... and at the very center you would float with no weight at all... wait...",
-    "Boom! You'd pop out the other side about 42 minutes later, then fall back again, like a giant bouncing yo-yo. Now you know the secret of the Earth tunnel!"
-   ],
-   "scenes": [
-    {
-     "caption": "A tunnel through Earth?",
-     "seconds": 7
-    },
-    {
-     "caption": "Faster... then floating at the center",
-     "seconds": 7
-    },
-    {
-     "caption": "BOOM! 42 minutes to the other side!",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "what if",
-    "earth",
-    "gravity"
-   ],
-   "order": 8,
-   "planned_date": "2026-12-20",
-   "slot": "18:30",
-   "topic": "what-if-tunnel-through-earth"
-  },
-  {
-   "file": "queue/08b-sloth-poop-answer.json",
-   "title": "The secret reason sloths climb down to poop",
-   "status": "queued",
-   "lines": [
-    "Do you know why sloths climb all the way down a tree just to poop? It's a secret jungle trick!",
-    "Once a week, a sloth creeps down... slowly... and wait... tiny moths hiding in its fur lay eggs in the poop...",
-    "Boom! Scientists think the baby moths fly back into its fur and help green algae grow, so the sloth gets a snack and camouflage. The smell also helps sloths find each other. Now you know!"
-   ],
-   "scenes": [
-    {
-     "caption": "Why climb all the way down?",
-     "seconds": 7
-    },
-    {
-     "caption": "Moths lay eggs in it...",
-     "seconds": 7
-    },
-    {
-     "caption": "BOOM! Moths, algae, snack!",
-     "seconds": 8
-    }
-   ],
-   "tags": [
-    "sloth",
-    "animals",
-    "why"
-   ],
-   "order": 9,
-   "planned_date": "2026-12-21",
-   "slot": "12:00",
-   "topic": "sloth-poop-answer"
-  },
-  {
-   "file": "queue/09-horned-lizard-blood.json",
-   "title": "Do you know which lizard squirts blood from its eyes?",
-   "status": "queued",
-   "lines": [
-    "Do you know which lizard can squirt blood out of its eyes? It is hiding a secret weapon!",
-    "When a coyote gets too close... the horned lizard pushes blood into its eyes... and wait for it...",
-    "Boom! A jet of blood shoots out, and it tastes awful to coyotes. Now you know the wildest defense in the desert!"
-   ],
-   "scenes": [
-    {
-     "caption": "A lizard with a secret squirt?",
-     "seconds": 6
-    },
-    {
-     "caption": "Wait for it...",
-     "seconds": 7
-    },
-    {
-     "caption": "BOOM! Coyote runs!",
-     "seconds": 6
-    }
-   ],
-   "tags": [
-    "horned lizard",
-    "animals",
-    "why"
-   ],
-   "order": 10,
-   "planned_date": "2026-12-21",
-   "slot": "18:30",
-   "topic": "horned-lizard-blood"
-  },
-  {
-   "file": "queue/10-what-if-sun-vanished.json",
-   "title": "What if the Sun disappeared?",
-   "status": "queued",
-   "lines": [
-    "What if the Sun disappeared right now? Do you know how long it would take you to notice?",
-    "Sunlight takes time to travel to us... about eight minutes... so the Sun would still be shining in your sky... wait for it...",
-    "Boom! Eight minutes later it goes dark, and Earth zooms off in a straight line through space. Now you know sunlight is a secret message from the past!"
-   ],
-   "scenes": [
-    {
-     "caption": "What if the Sun vanished?",
-     "seconds": 7
-    },
-    {
-     "caption": "Light takes 8 minutes to reach us...",
-     "seconds": 7
-    },
-    {
-     "caption": "BOOM! Dark, 8 minutes later!",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "what if",
-    "sun",
-    "light"
-   ],
-   "order": 11,
-   "planned_date": "2026-12-22",
-   "slot": "12:00",
-   "topic": "what-if-sun-vanished"
-  },
-  {
-   "file": "queue/11-octopus-three-hearts.json",
-   "title": "Do you know which animal has three hearts and blue blood?",
-   "status": "queued",
-   "lines": [
-    "Do you know which animal has three hearts and blue blood? It is hiding a secret in its body!",
-    "Two hearts pump blood to its gills... and the third pushes blood to the rest of its body...",
-    "Boom! Its blood is blue because it carries copper instead of iron. Now you know the octopus is a real-life alien of the sea!"
-   ],
-   "scenes": [
-    {
-     "caption": "Three hearts? And it's BLUE?",
-     "seconds": 7
-    },
-    {
-     "caption": "Two for the gills, one for the body",
-     "seconds": 7
-    },
-    {
-     "caption": "BOOM! Blue copper power!",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "octopus",
-    "ocean",
-    "why"
-   ],
-   "order": 12,
-   "planned_date": "2026-12-22",
-   "slot": "18:30",
-   "topic": "octopus-three-hearts"
-  },
-  {
-   "file": "queue/12-what-if-jump-on-moon.json",
-   "title": "What if you jumped on the Moon?",
-   "status": "queued",
-   "lines": [
-    "What if you jumped as high as you can on the Moon? Do you know how high you'd go?",
-    "The Moon pulls on you much less than Earth... only about one sixth as much... so you bend your knees... and wait...",
-    "Boom! You'd sail about six times higher and float down slowly, like a superhero in slow motion. Now you know the Moon's secret bounce!"
-   ],
-   "scenes": [
-    {
-     "caption": "What if you jumped on the Moon?",
-     "seconds": 7
-    },
-    {
-     "caption": "One sixth of Earth's pull...",
-     "seconds": 7
-    },
-    {
-     "caption": "BOOM! Six times higher!",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "what if",
-    "moon",
-    "gravity"
-   ],
-   "order": 13,
-   "planned_date": "2026-12-23",
-   "slot": "12:00",
-   "topic": "what-if-jump-on-moon"
-  },
-  {
-   "file": "queue/13-hagfish-slime.json",
-   "title": "Do you know which fish can fill a bucket with slime in seconds?",
-   "status": "queued",
-   "lines": [
-    "Do you know which fish can fill a whole bucket with slime in seconds? Its secret weapon is goo!",
-    "When a shark bites the hagfish... tiny threads shoot out... and they grab the water... and grow...",
-    "Burst! A huge cloud of slime clogs the shark's gills, and it spits the hagfish out. Now you know the slimiest escape in the sea!"
-   ],
-   "scenes": [
-    {
-     "caption": "A bucket of super goo?",
-     "seconds": 7
-    },
-    {
-     "caption": "Threads grab the water...",
-     "seconds": 7
-    },
-    {
-     "caption": "BURST! Shark spits it out!",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "hagfish",
-    "ocean",
-    "why"
-   ],
-   "order": 14,
-   "planned_date": "2026-12-23",
-   "slot": "18:30",
-   "topic": "hagfish-slime"
-  },
-  {
-   "file": "queue/14-what-if-no-friction.json",
-   "title": "What if friction disappeared?",
-   "status": "queued",
-   "lines": [
-    "What if friction suddenly disappeared? Do you know what would happen when you tried to walk?",
-    "Friction is the secret grip between your shoes and the floor... and between every knot and every nail... wait, it's gone...",
-    "Boom! Your feet slide out, shoelaces untie, nails slip out of walls, and anything moving could slide on forever. Now you know friction holds everything in place!"
-   ],
-   "scenes": [
-    {
-     "caption": "What if friction vanished?",
-     "seconds": 7
-    },
-    {
-     "caption": "The secret grip is gone...",
-     "seconds": 7
-    },
-    {
-     "caption": "BOOM! Everything slides!",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "what if",
-    "friction",
-    "physics"
-   ],
-   "order": 15,
-   "planned_date": "2026-12-24",
-   "slot": "12:00",
-   "topic": "what-if-no-friction"
-  },
-  {
-   "file": "queue/15-airplane-window-hole.json",
+   "file": "queue/05-airplane-window-hole.json",
    "title": "Do you know why airplane windows have a tiny hole?",
    "status": "queued",
    "lines": [
@@ -1503,277 +1268,420 @@
     "breather hole",
     "why"
    ],
-   "order": 16,
-   "planned_date": "2026-12-24",
-   "slot": "18:30",
+   "facts": [],
+   "why_views": "clever everyday reason, like airplane wing tips 1K",
+   "order": 5,
+   "planned_date": "2026-12-19",
+   "slot": "12:00",
    "topic": "airplane-window-hole"
   },
   {
-   "file": "queue/16-what-if-earth-had-rings.json",
-   "title": "What if Earth had rings like Saturn?",
+   "file": "queue/06-sea-cucumber-guts.json",
+   "title": "Do you know which animal shoots its own guts at enemies?",
    "status": "queued",
    "lines": [
-    "What if Earth had rings like Saturn? Do you know what you'd see when you looked up?",
-    "Rings are made of ice and rock... circling the middle of the planet... and wait, Earth gets its own...",
-    "Boom! A giant glowing bridge would stretch across your sky, bright even at night. Now you know rings would be Earth's secret rainbow road!"
+    "Do you know which animal shoots its own guts at enemies? Its secret escape is super weird!",
+    "When a crab attacks the sea cucumber... it squeezes hard... and wait for it...",
+    "Pop! Out shoot its insides, sticky and messy, and the crab gets tangled. Then it grows them back like magic. Now you know the grossest escape in the ocean!"
    ],
    "scenes": [
     {
-     "caption": "What if Earth had rings?",
+     "caption": "It shoots out its insides?",
      "seconds": 7
     },
     {
-     "caption": "Ice and rock circling the middle...",
+     "caption": "Squeeze... wait for it...",
      "seconds": 7
     },
     {
-     "caption": "BOOM! A giant bridge in the sky!",
+     "caption": "POP! Then it grows them back!",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "sea cucumber",
+    "ocean",
+    "why"
+   ],
+   "facts": [],
+   "why_views": "weird animal or body fact, like rattlesnake 968",
+   "order": 6,
+   "planned_date": "2026-12-19",
+   "slot": "18:30",
+   "topic": "sea-cucumber-guts"
+  },
+  {
+   "file": "queue/07-steel-ship-floats.json",
+   "title": "Do you know why a steel nail sinks but a giant ship floats?",
+   "status": "queued",
+   "lines": [
+    "Do you know why a tiny steel nail sinks, but a giant steel ship floats? The secret is hiding in its shape!",
+    "Drop a nail in water and plop, it sinks... but a ship weighs way, way more... wait for it...",
+    "Boom! A ship is hollow and full of air, so it pushes away a huge amount of water, and that water pushes back up as hard as the ship weighs, so it floats. Now you know the secret of floating ships!"
+   ],
+   "scenes": [
+    {
+     "caption": "Nail sinks... ship floats?",
+     "seconds": 7
+    },
+    {
+     "caption": "Way heavier... so why?",
+     "seconds": 7
+    },
+    {
+     "caption": "BOOM! The shape pushes water!",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science for kids",
+    "steel ship floats"
+   ],
+   "facts": [
+    "Water pushes up on anything in it with a force equal to the weight of the water it moves aside (Archimedes' principle).",
+    "A solid nail moves aside very little water, so it sinks.",
+    "A ship's hollow hull moves aside water that weighs as much as the whole ship, so it floats."
+   ],
+   "why_views": "everyday science surprise, like roller coaster (1.1K)",
+   "order": 7,
+   "planned_date": "2026-12-20",
+   "slot": "12:00",
+   "topic": "steel-ship-floats"
+  },
+  {
+   "file": "queue/08-sloth-poop-answer.json",
+   "title": "The secret reason sloths climb down to poop",
+   "status": "queued",
+   "lines": [
+    "Do you know why sloths climb all the way down a tree just to poop? It's a secret jungle trick!",
+    "Once a week, a sloth creeps down... slowly... and wait... tiny moths hiding in its fur lay eggs in the poop...",
+    "Boom! Scientists think the baby moths fly back into its fur and help green algae grow, so the sloth gets a snack and camouflage. The smell also helps sloths find each other. Now you know!"
+   ],
+   "scenes": [
+    {
+     "caption": "Why climb all the way down?",
+     "seconds": 7
+    },
+    {
+     "caption": "Moths lay eggs in it...",
+     "seconds": 7
+    },
+    {
+     "caption": "BOOM! Moths, algae, snack!",
+     "seconds": 8
+    }
+   ],
+   "tags": [
+    "sloth",
+    "animals",
+    "why"
+   ],
+   "facts": [],
+   "why_views": "",
+   "order": 8,
+   "planned_date": "2026-12-20",
+   "slot": "18:30",
+   "topic": "sloth-poop-answer"
+  },
+  {
+   "file": "queue/09-ship-bulb-bow.json",
+   "title": "Do you know why giant ships have a secret bulb under the front?",
+   "status": "queued",
+   "lines": [
+    "Do you know why giant ships have a big round bulb hiding under the water at the front?",
+    "When a ship pushes through the sea, it makes a big wave at its front... and that wave slows it down... wait for it...",
+    "Boom! The bulb makes its own little wave that cancels out much of the big one, so the ship slides through easier and saves fuel. Now you know the ship's secret nose!"
+   ],
+   "scenes": [
+    {
+     "caption": "A secret bulb?",
+     "seconds": 7
+    },
+    {
+     "caption": "A big wave... slows it",
+     "seconds": 7
+    },
+    {
+     "caption": "BOOM! Wave canceled!",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science for kids",
+    "ship bulb bow"
+   ],
+   "facts": [
+    "The round bulb under the front of many big ships is called a bulbous bow.",
+    "It makes its own wave that partly cancels the ship's bow wave.",
+    "Less wave means less push-back from the water, so the ship uses less fuel at its usual speed."
+   ],
+   "why_views": "hidden reason behind a machine, like airplane wing tips (1K)",
+   "order": 9,
+   "planned_date": "2026-12-21",
+   "slot": "12:00",
+   "topic": "ship-bulb-bow"
+  },
+  {
+   "file": "queue/10-horned-lizard-blood.json",
+   "title": "Do you know which lizard squirts blood from its eyes?",
+   "status": "queued",
+   "lines": [
+    "Do you know which lizard can squirt blood out of its eyes? It is hiding a secret weapon!",
+    "When a coyote gets too close... the horned lizard pushes blood into its eyes... and wait for it...",
+    "Boom! A jet of blood shoots out, and it tastes awful to coyotes. Now you know the wildest defense in the desert!"
+   ],
+   "scenes": [
+    {
+     "caption": "A lizard with a secret squirt?",
+     "seconds": 6
+    },
+    {
+     "caption": "Wait for it...",
+     "seconds": 7
+    },
+    {
+     "caption": "BOOM! Coyote runs!",
+     "seconds": 6
+    }
+   ],
+   "tags": [
+    "horned lizard",
+    "animals",
+    "why"
+   ],
+   "facts": [],
+   "why_views": "animal trick, like toad/beetle 1K",
+   "order": 10,
+   "planned_date": "2026-12-21",
+   "slot": "18:30",
+   "topic": "horned-lizard-blood"
+  },
+  {
+   "file": "queue/11-cant-tickle-yourself.json",
+   "title": "Do you know why you can't tickle yourself?",
+   "status": "queued",
+   "lines": [
+    "Do you know why you can't tickle yourself? Your brain is hiding a secret trick!",
+    "When your own fingers move... your brain already knows exactly where they will land... so it waits for no surprise.",
+    "Boom! No surprise, no giggles. Only someone else can sneak past your brain. Now you know why tickling needs a friend!"
+   ],
+   "scenes": [
+    {
+     "caption": "Why can't you tickle yourself?",
+     "seconds": 7
+    },
+    {
+     "caption": "Your brain already knows...",
+     "seconds": 7
+    },
+    {
+     "caption": "BOOM! No surprise, no giggles!",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "tickle",
+    "body",
+    "why"
+   ],
+   "facts": [],
+   "why_views": "weird animal or body fact, like wrinkly fingers 1.2K",
+   "order": 11,
+   "planned_date": "2026-12-22",
+   "slot": "12:00",
+   "topic": "cant-tickle-yourself"
+  },
+  {
+   "file": "queue/12-life-jacket-orange.json",
+   "title": "Do you know why life jackets are bright orange?",
+   "status": "queued",
+   "lines": [
+    "Do you know why life jackets and lifeboats are always bright orange? There's a secret rescue reason!",
+    "Out at sea, almost everything is blue water and gray waves... so wait for it...",
+    "Pop! Orange stands out more than almost any color against blue water, so rescuers can spot you fast, even from a helicopter. Now you know the secret of rescue orange!"
+   ],
+   "scenes": [
+    {
+     "caption": "Why always orange?",
+     "seconds": 7
+    },
+    {
+     "caption": "Blue sea... gray waves...",
+     "seconds": 7
+    },
+    {
+     "caption": "POP! Easy to spot!",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science for kids",
+    "life jacket orange"
+   ],
+   "facts": [
+    "Life jackets, lifeboats and rescue gear use a bright orange often called international orange.",
+    "Orange is nearly the opposite of blue, so it stands out strongly against the sea and sky.",
+    "That makes a person in the water easier to find from boats and aircraft."
+   ],
+   "why_views": "everyday object reason, like lighthouse colors (1.3K)",
+   "order": 12,
+   "planned_date": "2026-12-22",
+   "slot": "18:30",
+   "topic": "life-jacket-orange"
+  },
+  {
+   "file": "queue/13-what-if-earth-stopped-spinning.json",
+   "title": "What if Earth suddenly stopped spinning?",
+   "status": "queued",
+   "lines": [
+    "What if Earth suddenly stopped spinning? Do you know what would happen to you?",
+    "Right now the ground under you is zooming east... up to a thousand miles an hour... and wait, it suddenly stops...",
+    "Boom! Everything not stuck down keeps flying east, and one day would last a whole year: six months of sun, six months of night. Now you know the secret speed you never feel!"
+   ],
+   "scenes": [
+    {
+     "caption": "What if Earth stopped spinning?",
+     "seconds": 7
+    },
+    {
+     "caption": "You're zooming 1,000 mph east...",
+     "seconds": 7
+    },
+    {
+     "caption": "BOOM! A day lasts a year!",
      "seconds": 7
     }
    ],
    "tags": [
     "what if",
     "earth",
-    "saturn"
+    "spinning"
    ],
-   "order": 17,
-   "planned_date": "2026-12-25",
+   "facts": [],
+   "why_views": "what if, like his pick: oxygen-vanishing video (Dec 16)",
+   "order": 13,
+   "planned_date": "2026-12-23",
    "slot": "12:00",
-   "topic": "what-if-earth-had-rings"
+   "topic": "what-if-earth-stopped-spinning"
   },
   {
-   "file": "queue/17-cats-land-feet.json",
-   "title": "Do you know how cats always land on their feet?",
+   "file": "queue/14-pink-lake.json",
+   "title": "Do you know why a lake in Australia is bubblegum pink?",
    "status": "queued",
    "lines": [
-    "Do you know how cats always land on their feet? They have a secret twisting trick!",
-    "When a cat falls... it spins its front half first... then whips its back half around... super fast.",
-    "Boom! Feet down, back bent like a spring to soften the landing. Now you know the cat's magic flip!"
+    "Do you know why a lake in Australia is bubblegum pink? Its secret is hiding in the water!",
+    "Lake Hillier sits right next to the blue ocean... but its water is super salty... wait for it...",
+    "Boom! Tiny salt-loving living things in the water make a pink-red color, so the whole lake turns pink. Now you know the secret of the pink lake!"
    ],
    "scenes": [
     {
-     "caption": "How do cats land on their feet?",
+     "caption": "A PINK lake?",
      "seconds": 7
     },
     {
-     "caption": "Front half twists, then the back",
+     "caption": "Super salty water...",
      "seconds": 7
     },
     {
-     "caption": "BOOM! Feet first!",
+     "caption": "BOOM! Tiny pink helpers!",
      "seconds": 7
     }
    ],
    "tags": [
-    "cat",
-    "animals",
-    "why"
+    "why",
+    "science for kids",
+    "pink lake"
    ],
-   "order": 18,
-   "planned_date": "2026-12-25",
+   "facts": [
+    "Lake Hillier is on Middle Island off Western Australia, beside the ocean.",
+    "It is very salty, and salt-loving algae (Dunaliella salina) and microbes live in it.",
+    "They make red-pink pigments, which give the lake its pink color."
+   ],
+   "why_views": "strange place mystery, like Death Valley rocks (1K)",
+   "order": 14,
+   "planned_date": "2026-12-23",
    "slot": "18:30",
-   "topic": "cats-land-feet"
+   "topic": "pink-lake"
   },
   {
-   "file": "queue/18-electric-eel.json",
-   "title": "Do you know which fish can zap with more power than a wall plug?",
+   "file": "queue/15-octopus-three-hearts.json",
+   "title": "Do you know which animal has three hearts and blue blood?",
    "status": "queued",
    "lines": [
-    "Do you know which fish can zap harder than the plug in your wall? It is hiding a secret battery!",
-    "Its body is packed with thousands of tiny power cells... lined up... charging...",
-    "Boom! Up to eight hundred volts in one zap! And the electric eel is not even an eel, it is a knifefish. Now you know the living battery of the river!"
+    "Do you know which animal has three hearts and blue blood? It is hiding a secret in its body!",
+    "Two hearts pump blood to its gills... and the third pushes blood to the rest of its body...",
+    "Boom! Its blood is blue because it carries copper instead of iron. Now you know the octopus is a real-life alien of the sea!"
    ],
    "scenes": [
     {
-     "caption": "A fish stronger than a wall plug?",
+     "caption": "Three hearts? And it's BLUE?",
      "seconds": 7
     },
     {
-     "caption": "Thousands of tiny power cells",
+     "caption": "Two for the gills, one for the body",
      "seconds": 7
     },
     {
-     "caption": "BOOM! 800 volts!",
+     "caption": "BOOM! Blue copper power!",
      "seconds": 7
     }
    ],
    "tags": [
-    "electric eel",
-    "animals",
-    "why"
-   ],
-   "order": 19,
-   "planned_date": "2026-12-26",
-   "slot": "12:00",
-   "topic": "electric-eel"
-  },
-  {
-   "file": "queue/19-brain-freeze.json",
-   "title": "Do you know why ice cream gives you brain freeze?",
-   "status": "queued",
-   "lines": [
-    "Do you know why ice cream gives you brain freeze? It is a secret alarm in your mouth!",
-    "Cold ice cream chills the roof of your mouth... the blood vessels there swell up fast... and a nerve sends a warning...",
-    "Boom! That's why your forehead hurts: your brain feels the mouth's warning up there. Press your warm tongue on the roof of your mouth to stop it. Now you know the brain freeze fix!"
-   ],
-   "scenes": [
-    {
-     "caption": "Why does brain freeze happen?",
-     "seconds": 7
-    },
-    {
-     "caption": "The roof of your mouth gets cold",
-     "seconds": 7
-    },
-    {
-     "caption": "BOOM! Warm tongue fix!",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "brain freeze",
-    "body",
-    "why"
-   ],
-   "order": 20,
-   "planned_date": "2026-12-26",
-   "slot": "18:30",
-   "topic": "brain-freeze"
-  },
-  {
-   "file": "queue/20-immortal-jellyfish.json",
-   "title": "Do you know which animal can turn itself back into a baby?",
-   "status": "queued",
-   "lines": [
-    "Do you know which animal can turn itself back into a baby? It is hiding the secret of forever!",
-    "When the immortal jellyfish gets old or hurt... it sinks down... and shrinks... and changes...",
-    "Pop! It becomes a baby jellyfish again and starts its life over. Now you know the jellyfish that never has to grow old!"
-   ],
-   "scenes": [
-    {
-     "caption": "An animal that turns back into a baby?",
-     "seconds": 7
-    },
-    {
-     "caption": "It sinks... and shrinks...",
-     "seconds": 7
-    },
-    {
-     "caption": "POP! A baby again!",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "jellyfish",
+    "octopus",
     "ocean",
     "why"
    ],
-   "order": 21,
-   "planned_date": "2026-12-27",
+   "facts": [],
+   "why_views": "weird animal or body fact, like starfish 962",
+   "order": 15,
+   "planned_date": "2026-12-24",
    "slot": "12:00",
-   "topic": "immortal-jellyfish"
+   "topic": "octopus-three-hearts"
   },
   {
-   "file": "queue/21-hippo-red-sweat.json",
-   "title": "Do you know why hippos look like they sweat blood?",
+   "file": "queue/16-ship-knots.json",
+   "title": "Do you know why ship speed is measured in knots?",
    "status": "queued",
    "lines": [
-    "Do you know why hippos look like they sweat blood? It is hiding a secret sunscreen!",
-    "A hippo's skin pushes out a red goo... it is not blood and it is not sweat!",
-    "Boom! That goo blocks the sun and fights germs, like magic lotion. Now you know hippos make their own sunscreen!"
+    "Do you know why sailors measure a ship's speed in knots, like the knots on a rope?",
+    "Long ago, sailors threw a wooden board on a long rope off the back of the ship... the rope had knots tied at equal spaces... wait for it...",
+    "Boom! They counted how many knots slid out while a little sand timer ran, so more knots meant a faster ship. Now you know the secret behind knots!"
    ],
    "scenes": [
     {
-     "caption": "Is that hippo bleeding?",
-     "seconds": 6
-    },
-    {
-     "caption": "Not paint. Not sweat.",
+     "caption": "Speed in KNOTS?",
      "seconds": 7
     },
     {
-     "caption": "BOOM! Built-in sunscreen!",
-     "seconds": 6
+     "caption": "A rope... with knots...",
+     "seconds": 7
+    },
+    {
+     "caption": "BOOM! Count the knots!",
+     "seconds": 7
     }
    ],
    "tags": [
-    "hippo",
-    "animals",
-    "why"
+    "why",
+    "science for kids",
+    "ship knots"
    ],
-   "order": 22,
-   "planned_date": "2026-12-27",
+   "facts": [
+    "Sailors once measured speed with a chip log: a wooden board tied to a line with knots at equal spacing.",
+    "They counted the knots that ran out while a small sandglass timed a set number of seconds.",
+    "The count gave the speed, and one knot today means one nautical mile per hour."
+   ],
+   "why_views": "nautical word origin, like port and starboard (1.3K)",
+   "order": 16,
+   "planned_date": "2026-12-24",
    "slot": "18:30",
-   "topic": "hippo-red-sweat"
+   "topic": "ship-knots"
   },
   {
-   "file": "queue/22-goosebumps.json",
-   "title": "Do you know why you get goosebumps?",
-   "status": "queued",
-   "lines": [
-    "Do you know why you get goosebumps? It is a secret left over from long, long ago!",
-    "When you are cold or scared... tiny muscles in your skin pull every hair up straight...",
-    "Pop! Furry animals do this to puff up, stay warm and look bigger. We lost the fur, but kept the bumps! Now you know your skin's old trick!"
-   ],
-   "scenes": [
-    {
-     "caption": "Why do we get goosebumps?",
-     "seconds": 7
-    },
-    {
-     "caption": "Tiny muscles pull hairs up",
-     "seconds": 7
-    },
-    {
-     "caption": "POP! An old fur trick!",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "goosebumps",
-    "body",
-    "why"
-   ],
-   "order": 23,
-   "planned_date": "2026-12-28",
-   "slot": "12:00",
-   "topic": "goosebumps"
-  },
-  {
-   "file": "queue/23-dolphins-half-brain.json",
-   "title": "Do you know how dolphins sleep with one eye open?",
-   "status": "queued",
-   "lines": [
-    "Do you know how dolphins sleep with one eye open? Their secret is a half-asleep brain!",
-    "One half of the dolphin's brain goes to sleep... while the other half stays awake... watching... breathing...",
-    "Boom! Then they switch sides, so they never forget to swim up for air. Now you know the dolphin's magic nap!"
-   ],
-   "scenes": [
-    {
-     "caption": "One eye open?",
-     "seconds": 7
-    },
-    {
-     "caption": "Half asleep, half awake",
-     "seconds": 7
-    },
-    {
-     "caption": "BOOM! Then they switch!",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "dolphin",
-    "ocean",
-    "why"
-   ],
-   "order": 24,
-   "planned_date": "2026-12-28",
-   "slot": "18:30",
-   "topic": "dolphins-half-brain"
-  },
-  {
-   "file": "queue/24-pistol-shrimp.json",
+   "file": "queue/17-pistol-shrimp.json",
    "title": "Do you know which shrimp snaps so hard the water flashes?",
    "status": "queued",
    "lines": [
@@ -1800,46 +1708,89 @@
     "ocean",
     "why"
    ],
-   "order": 25,
-   "planned_date": "2026-12-29",
+   "facts": [],
+   "why_views": "explosion reveal, rare ocean fact",
+   "order": 17,
+   "planned_date": "2026-12-25",
    "slot": "12:00",
    "topic": "pistol-shrimp"
   },
   {
-   "file": "queue/25-koala-fingerprints.json",
-   "title": "Do you know which animal has fingerprints just like yours?",
+   "file": "queue/18-submarine-dive.json",
+   "title": "Do you know how a submarine sinks and floats back up?",
    "status": "queued",
    "lines": [
-    "Do you know which animal has fingerprints almost exactly like yours? It is hiding up a tree!",
-    "Under a microscope... koala fingerprints have the same swirls and loops as people's... so close that experts get mixed up...",
-    "Boom! They help koalas grip slippery gum leaves. Now you know the secret of the koala's hands!"
+    "Do you know how a submarine can sink deep down and then float back up? It has a secret!",
+    "Inside, it has giant hidden tanks... and when it wants to dive, it opens them... wait for it...",
+    "Boom! Seawater rushes into the tanks to make it heavy so it sinks, and to come up it blasts air in to push the water out, so it floats again. Now you know the submarine's secret!"
    ],
    "scenes": [
     {
-     "caption": "Fingerprints like yours?",
+     "caption": "Sink... then float?",
      "seconds": 7
     },
     {
-     "caption": "Same swirls and loops",
+     "caption": "Hidden tanks open...",
      "seconds": 7
     },
     {
-     "caption": "BOOM! Koala prints!",
+     "caption": "BOOM! Water in, air out!",
      "seconds": 7
     }
    ],
    "tags": [
-    "koala",
-    "animals",
-    "why"
+    "why",
+    "science for kids",
+    "submarine dive"
    ],
-   "order": 26,
-   "planned_date": "2026-12-29",
+   "facts": [
+    "Submarines have ballast tanks.",
+    "To dive, the tanks are flooded with seawater, making the submarine heavier.",
+    "To rise, compressed air blows the water out, making it lighter so it floats up."
+   ],
+   "why_views": "how a machine works, like microwave (1K)",
+   "order": 18,
+   "planned_date": "2026-12-25",
    "slot": "18:30",
-   "topic": "koala-fingerprints"
+   "topic": "submarine-dive"
   },
   {
-   "file": "queue/26-archerfish.json",
+   "file": "queue/19-what-if-moon-disappeared.json",
+   "title": "What if the Moon disappeared?",
+   "status": "queued",
+   "lines": [
+    "What if the Moon disappeared tonight? Do you know what we would lose?",
+    "The Moon's gravity tugs on the oceans... pulling the water up... and wait, the tug is gone...",
+    "Boom! Tides would shrink to tiny ripples, nights would be much darker, and Earth's tilt could slowly wobble over thousands of years. Now you know the Moon's secret job!"
+   ],
+   "scenes": [
+    {
+     "caption": "What if the Moon vanished?",
+     "seconds": 7
+    },
+    {
+     "caption": "The Moon tugs the oceans...",
+     "seconds": 7
+    },
+    {
+     "caption": "BOOM! Tiny tides, dark nights!",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "what if",
+    "moon",
+    "ocean"
+   ],
+   "facts": [],
+   "why_views": "what if, like his pick: oxygen-vanishing video (Dec 16)",
+   "order": 19,
+   "planned_date": "2026-12-26",
+   "slot": "12:00",
+   "topic": "what-if-moon-disappeared"
+  },
+  {
+   "file": "queue/20-archerfish.json",
    "title": "Do you know which fish shoots bugs out of the air?",
    "status": "queued",
    "lines": [
@@ -1866,13 +1817,583 @@
     "animals",
     "why"
    ],
-   "order": 27,
-   "planned_date": "2026-12-30",
-   "slot": "12:00",
+   "facts": [],
+   "why_views": "animal trick, like rattlesnake/rat 968",
+   "order": 20,
+   "planned_date": "2026-12-26",
+   "slot": "18:30",
    "topic": "archerfish"
   },
   {
-   "file": "queue/27-bananas-curved.json",
+   "file": "queue/21-school-bus-yellow.json",
+   "title": "Do you know why school buses are yellow?",
+   "status": "queued",
+   "lines": [
+    "Do you know why school buses are yellow? It's a secret safety color!",
+    "Back in 1939, experts in America tested lots of colors to pick the safest one... wait for it...",
+    "Boom! That yellow is super easy to spot, even out of the corner of your eye, so drivers see the bus sooner and kids stay safe. Now you know the secret of the yellow bus!"
+   ],
+   "scenes": [
+    {
+     "caption": "Why YELLOW?",
+     "seconds": 7
+    },
+    {
+     "caption": "Testing colors... 1939...",
+     "seconds": 7
+    },
+    {
+     "caption": "BOOM! Easiest to spot!",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science for kids",
+    "school bus yellow"
+   ],
+   "facts": [
+    "In 1939 a US conference on school buses picked one standard yellow color.",
+    "It was chosen because it is very easy to see, including at the edge of your vision.",
+    "Black lettering on it is also easy to read."
+   ],
+   "why_views": "everyday object kids see daily, like lighthouse colors (1.3K)",
+   "order": 21,
+   "planned_date": "2026-12-27",
+   "slot": "12:00",
+   "topic": "school-bus-yellow"
+  },
+  {
+   "file": "queue/22-electric-eel.json",
+   "title": "Do you know which fish can zap with more power than a wall plug?",
+   "status": "queued",
+   "lines": [
+    "Do you know which fish can zap harder than the plug in your wall? It is hiding a secret battery!",
+    "Its body is packed with thousands of tiny power cells... lined up... charging...",
+    "Boom! Up to eight hundred volts in one zap! And the electric eel is not even an eel, it is a knifefish. Now you know the living battery of the river!"
+   ],
+   "scenes": [
+    {
+     "caption": "A fish stronger than a wall plug?",
+     "seconds": 7
+    },
+    {
+     "caption": "Thousands of tiny power cells",
+     "seconds": 7
+    },
+    {
+     "caption": "BOOM! 800 volts!",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "electric eel",
+    "animals",
+    "why"
+   ],
+   "facts": [],
+   "why_views": "weird animal or body fact, like lightning 1.1K",
+   "order": 22,
+   "planned_date": "2026-12-27",
+   "slot": "18:30",
+   "topic": "electric-eel"
+  },
+  {
+   "file": "queue/23-crystal-cave.json",
+   "title": "Do you know where crystals as long as a bus grow?",
+   "status": "queued",
+   "lines": [
+    "Do you know where giant crystals as long as a school bus are hiding underground?",
+    "Deep under a mountain in Mexico, there's a cave that was filled with hot, mineral-rich water... wait for it...",
+    "Boom! For hundreds of thousands of years, the minerals in that warm water slowly stacked up into giant crystals. Now you know the secret of the Cave of the Crystals!"
+   ],
+   "scenes": [
+    {
+     "caption": "Crystals as big as a bus?",
+     "seconds": 7
+    },
+    {
+     "caption": "Hot water... deep down...",
+     "seconds": 7
+    },
+    {
+     "caption": "BOOM! Slow-grown giants!",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science for kids",
+    "crystal cave"
+   ],
+   "facts": [
+    "The Cave of the Crystals is under Naica, Mexico.",
+    "Its gypsum crystals reach about 11 meters long.",
+    "They grew very slowly in hot, mineral-rich water over hundreds of thousands of years."
+   ],
+   "why_views": "strange place mystery, like Death Valley rocks (1K)",
+   "order": 23,
+   "planned_date": "2026-12-28",
+   "slot": "12:00",
+   "topic": "crystal-cave"
+  },
+  {
+   "file": "queue/24-what-if-sun-vanished.json",
+   "title": "What if the Sun disappeared?",
+   "status": "queued",
+   "lines": [
+    "What if the Sun disappeared right now? Do you know how long it would take you to notice?",
+    "Sunlight takes time to travel to us... about eight minutes... so the Sun would still be shining in your sky... wait for it...",
+    "Boom! Eight minutes later it goes dark, and Earth zooms off in a straight line through space. Now you know sunlight is a secret message from the past!"
+   ],
+   "scenes": [
+    {
+     "caption": "What if the Sun vanished?",
+     "seconds": 7
+    },
+    {
+     "caption": "Light takes 8 minutes to reach us...",
+     "seconds": 7
+    },
+    {
+     "caption": "BOOM! Dark, 8 minutes later!",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "what if",
+    "sun",
+    "light"
+   ],
+   "facts": [],
+   "why_views": "what if, like his pick: oxygen-vanishing video (Dec 16)",
+   "order": 24,
+   "planned_date": "2026-12-28",
+   "slot": "18:30",
+   "topic": "what-if-sun-vanished"
+  },
+  {
+   "file": "queue/25-cats-land-feet.json",
+   "title": "Do you know how cats always land on their feet?",
+   "status": "queued",
+   "lines": [
+    "Do you know how cats always land on their feet? They have a secret twisting trick!",
+    "When a cat falls... it spins its front half first... then whips its back half around... super fast.",
+    "Boom! Feet down, back bent like a spring to soften the landing. Now you know the cat's magic flip!"
+   ],
+   "scenes": [
+    {
+     "caption": "How do cats land on their feet?",
+     "seconds": 7
+    },
+    {
+     "caption": "Front half twists, then the back",
+     "seconds": 7
+    },
+    {
+     "caption": "BOOM! Feet first!",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "cat",
+    "animals",
+    "why"
+   ],
+   "facts": [],
+   "why_views": "weird animal or body fact, like roller coaster 1.1K",
+   "order": 25,
+   "planned_date": "2026-12-29",
+   "slot": "12:00",
+   "topic": "cats-land-feet"
+  },
+  {
+   "file": "queue/26-hagfish-slime.json",
+   "title": "Do you know which fish can fill a bucket with slime in seconds?",
+   "status": "queued",
+   "lines": [
+    "Do you know which fish can fill a whole bucket with slime in seconds? Its secret weapon is goo!",
+    "When a shark bites the hagfish... tiny threads shoot out... and they grab the water... and grow...",
+    "Burst! A huge cloud of slime clogs the shark's gills, and it spits the hagfish out. Now you know the slimiest escape in the sea!"
+   ],
+   "scenes": [
+    {
+     "caption": "A bucket of super goo?",
+     "seconds": 7
+    },
+    {
+     "caption": "Threads grab the water...",
+     "seconds": 7
+    },
+    {
+     "caption": "BURST! Shark spits it out!",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "hagfish",
+    "ocean",
+    "why"
+   ],
+   "facts": [],
+   "why_views": "weird animal or body fact, like toad 1K",
+   "order": 26,
+   "planned_date": "2026-12-29",
+   "slot": "18:30",
+   "topic": "hagfish-slime"
+  },
+  {
+   "file": "queue/27-brain-freeze.json",
+   "title": "Do you know why ice cream gives you brain freeze?",
+   "status": "queued",
+   "lines": [
+    "Do you know why ice cream gives you brain freeze? It is a secret alarm in your mouth!",
+    "Cold ice cream chills the roof of your mouth... the blood vessels there swell up fast... and a nerve sends a warning...",
+    "Boom! That's why your forehead hurts: your brain feels the mouth's warning up there. Press your warm tongue on the roof of your mouth to stop it. Now you know the brain freeze fix!"
+   ],
+   "scenes": [
+    {
+     "caption": "Why does brain freeze happen?",
+     "seconds": 7
+    },
+    {
+     "caption": "The roof of your mouth gets cold",
+     "seconds": 7
+    },
+    {
+     "caption": "BOOM! Warm tongue fix!",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "brain freeze",
+    "body",
+    "why"
+   ],
+   "facts": [],
+   "why_views": "weird animal or body fact, like wrinkly fingers 1.2K",
+   "order": 27,
+   "planned_date": "2026-12-30",
+   "slot": "12:00",
+   "topic": "brain-freeze"
+  },
+  {
+   "file": "queue/28-what-if-tunnel-through-earth.json",
+   "title": "What if you jumped into a tunnel through the Earth?",
+   "status": "queued",
+   "lines": [
+    "What if you jumped into a tunnel straight through the Earth? Do you know how long the fall would take?",
+    "You fall faster... and faster... and at the very center you would float with no weight at all... wait...",
+    "Boom! You'd pop out the other side about 42 minutes later, then fall back again, like a giant bouncing yo-yo. Now you know the secret of the Earth tunnel!"
+   ],
+   "scenes": [
+    {
+     "caption": "A tunnel through Earth?",
+     "seconds": 7
+    },
+    {
+     "caption": "Faster... then floating at the center",
+     "seconds": 7
+    },
+    {
+     "caption": "BOOM! 42 minutes to the other side!",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "what if",
+    "earth",
+    "gravity"
+   ],
+   "facts": [],
+   "why_views": "what if, like his pick: oxygen-vanishing video (Dec 16)",
+   "order": 28,
+   "planned_date": "2026-12-30",
+   "slot": "18:30",
+   "topic": "what-if-tunnel-through-earth"
+  },
+  {
+   "file": "queue/29-hippo-red-sweat.json",
+   "title": "Do you know why hippos look like they sweat blood?",
+   "status": "queued",
+   "lines": [
+    "Do you know why hippos look like they sweat blood? It is hiding a secret sunscreen!",
+    "A hippo's skin pushes out a red goo... it is not blood and it is not sweat!",
+    "Boom! That goo blocks the sun and fights germs, like magic lotion. Now you know hippos make their own sunscreen!"
+   ],
+   "scenes": [
+    {
+     "caption": "Is that hippo bleeding?",
+     "seconds": 6
+    },
+    {
+     "caption": "Not paint. Not sweat.",
+     "seconds": 7
+    },
+    {
+     "caption": "BOOM! Built-in sunscreen!",
+     "seconds": 6
+    }
+   ],
+   "tags": [
+    "hippo",
+    "animals",
+    "why"
+   ],
+   "facts": [],
+   "why_views": "strange visual, like Death Valley rocks 1K",
+   "order": 29,
+   "planned_date": "2026-12-31",
+   "slot": "12:00",
+   "topic": "hippo-red-sweat"
+  },
+  {
+   "file": "queue/30-immortal-jellyfish.json",
+   "title": "Do you know which animal can turn itself back into a baby?",
+   "status": "queued",
+   "lines": [
+    "Do you know which animal can turn itself back into a baby? It is hiding the secret of forever!",
+    "When the immortal jellyfish gets old or hurt... it sinks down... and shrinks... and changes...",
+    "Pop! It becomes a baby jellyfish again and starts its life over. Now you know the jellyfish that never has to grow old!"
+   ],
+   "scenes": [
+    {
+     "caption": "An animal that turns back into a baby?",
+     "seconds": 7
+    },
+    {
+     "caption": "It sinks... and shrinks...",
+     "seconds": 7
+    },
+    {
+     "caption": "POP! A baby again!",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "jellyfish",
+    "ocean",
+    "why"
+   ],
+   "facts": [],
+   "why_views": "weird animal or body fact, like starfish 962",
+   "order": 30,
+   "planned_date": "2026-12-31",
+   "slot": "18:30",
+   "topic": "immortal-jellyfish"
+  },
+  {
+   "file": "queue/31-what-if-jump-on-moon.json",
+   "title": "What if you jumped on the Moon?",
+   "status": "queued",
+   "lines": [
+    "What if you jumped as high as you can on the Moon? Do you know how high you'd go?",
+    "The Moon pulls on you much less than Earth... only about one sixth as much... so you bend your knees... and wait...",
+    "Boom! You'd sail about six times higher and float down slowly, like a superhero in slow motion. Now you know the Moon's secret bounce!"
+   ],
+   "scenes": [
+    {
+     "caption": "What if you jumped on the Moon?",
+     "seconds": 7
+    },
+    {
+     "caption": "One sixth of Earth's pull...",
+     "seconds": 7
+    },
+    {
+     "caption": "BOOM! Six times higher!",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "what if",
+    "moon",
+    "gravity"
+   ],
+   "facts": [],
+   "why_views": "what if, like his pick: oxygen-vanishing video (Dec 16)",
+   "order": 31,
+   "planned_date": "2027-01-01",
+   "slot": "12:00",
+   "topic": "what-if-jump-on-moon"
+  },
+  {
+   "file": "queue/32-goosebumps.json",
+   "title": "Do you know why you get goosebumps?",
+   "status": "queued",
+   "lines": [
+    "Do you know why you get goosebumps? It is a secret left over from long, long ago!",
+    "When you are cold or scared... tiny muscles in your skin pull every hair up straight...",
+    "Pop! Furry animals do this to puff up, stay warm and look bigger. We lost the fur, but kept the bumps! Now you know your skin's old trick!"
+   ],
+   "scenes": [
+    {
+     "caption": "Why do we get goosebumps?",
+     "seconds": 7
+    },
+    {
+     "caption": "Tiny muscles pull hairs up",
+     "seconds": 7
+    },
+    {
+     "caption": "POP! An old fur trick!",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "goosebumps",
+    "body",
+    "why"
+   ],
+   "facts": [],
+   "why_views": "weird animal or body fact, like yawn 940",
+   "order": 32,
+   "planned_date": "2027-01-01",
+   "slot": "18:30",
+   "topic": "goosebumps"
+  },
+  {
+   "file": "queue/33-dolphins-half-brain.json",
+   "title": "Do you know how dolphins sleep with one eye open?",
+   "status": "queued",
+   "lines": [
+    "Do you know how dolphins sleep with one eye open? Their secret is a half-asleep brain!",
+    "One half of the dolphin's brain goes to sleep... while the other half stays awake... watching... breathing...",
+    "Boom! Then they switch sides, so they never forget to swim up for air. Now you know the dolphin's magic nap!"
+   ],
+   "scenes": [
+    {
+     "caption": "One eye open?",
+     "seconds": 7
+    },
+    {
+     "caption": "Half asleep, half awake",
+     "seconds": 7
+    },
+    {
+     "caption": "BOOM! Then they switch!",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "dolphin",
+    "ocean",
+    "why"
+   ],
+   "facts": [],
+   "why_views": "weird animal or body fact, like wombat 1.3K",
+   "order": 33,
+   "planned_date": "2027-01-02",
+   "slot": "12:00",
+   "topic": "dolphins-half-brain"
+  },
+  {
+   "file": "queue/34-what-if-no-friction.json",
+   "title": "What if friction disappeared?",
+   "status": "queued",
+   "lines": [
+    "What if friction suddenly disappeared? Do you know what would happen when you tried to walk?",
+    "Friction is the secret grip between your shoes and the floor... and between every knot and every nail... wait, it's gone...",
+    "Boom! Your feet slide out, shoelaces untie, nails slip out of walls, and anything moving could slide on forever. Now you know friction holds everything in place!"
+   ],
+   "scenes": [
+    {
+     "caption": "What if friction vanished?",
+     "seconds": 7
+    },
+    {
+     "caption": "The secret grip is gone...",
+     "seconds": 7
+    },
+    {
+     "caption": "BOOM! Everything slides!",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "what if",
+    "friction",
+    "physics"
+   ],
+   "facts": [],
+   "why_views": "what if, like his pick: oxygen-vanishing video (Dec 16)",
+   "order": 34,
+   "planned_date": "2027-01-02",
+   "slot": "18:30",
+   "topic": "what-if-no-friction"
+  },
+  {
+   "file": "queue/35-koala-fingerprints.json",
+   "title": "Do you know which animal has fingerprints just like yours?",
+   "status": "queued",
+   "lines": [
+    "Do you know which animal has fingerprints almost exactly like yours? It is hiding up a tree!",
+    "Under a microscope... koala fingerprints have the same swirls and loops as people's... so close that experts get mixed up...",
+    "Boom! They help koalas grip slippery gum leaves. Now you know the secret of the koala's hands!"
+   ],
+   "scenes": [
+    {
+     "caption": "Fingerprints like yours?",
+     "seconds": 7
+    },
+    {
+     "caption": "Same swirls and loops",
+     "seconds": 7
+    },
+    {
+     "caption": "BOOM! Koala prints!",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "koala",
+    "animals",
+    "why"
+   ],
+   "facts": [],
+   "why_views": "weird animal or body fact, like wombat 1.3K",
+   "order": 35,
+   "planned_date": "2027-01-03",
+   "slot": "12:00",
+   "topic": "koala-fingerprints"
+  },
+  {
+   "file": "queue/36-what-if-earth-had-rings.json",
+   "title": "What if Earth had rings like Saturn?",
+   "status": "queued",
+   "lines": [
+    "What if Earth had rings like Saturn? Do you know what you'd see when you looked up?",
+    "Rings are made of ice and rock... circling the middle of the planet... and wait, Earth gets its own...",
+    "Boom! A giant glowing bridge would stretch across your sky, bright even at night. Now you know rings would be Earth's secret rainbow road!"
+   ],
+   "scenes": [
+    {
+     "caption": "What if Earth had rings?",
+     "seconds": 7
+    },
+    {
+     "caption": "Ice and rock circling the middle...",
+     "seconds": 7
+    },
+    {
+     "caption": "BOOM! A giant bridge in the sky!",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "what if",
+    "earth",
+    "saturn"
+   ],
+   "facts": [],
+   "why_views": "what if, like his pick: oxygen-vanishing video (Dec 16)",
+   "order": 36,
+   "planned_date": "2027-01-03",
+   "slot": "18:30",
+   "topic": "what-if-earth-had-rings"
+  },
+  {
+   "file": "queue/37-bananas-curved.json",
    "title": "Do you know why bananas are curved?",
    "status": "queued",
    "lines": [
@@ -1899,13 +2420,15 @@
     "plants",
     "why"
    ],
-   "order": 28,
-   "planned_date": "2026-12-30",
-   "slot": "18:30",
+   "facts": [],
+   "why_views": "weird animal or body fact, like microwave 1K",
+   "order": 37,
+   "planned_date": "2027-01-04",
+   "slot": "12:00",
    "topic": "bananas-curved"
   },
   {
-   "file": "queue/28-axolotl-regrow.json",
+   "file": "queue/38-axolotl-regrow.json",
    "title": "Do you know which animal can grow back a lost leg?",
    "status": "queued",
    "lines": [
@@ -1932,9 +2455,11 @@
     "animals",
     "why"
    ],
-   "order": 29,
-   "planned_date": "2026-12-31",
-   "slot": "12:00",
+   "facts": [],
+   "why_views": "weird animal or body fact, like starfish 962",
+   "order": 38,
+   "planned_date": "2027-01-04",
+   "slot": "18:30",
    "topic": "axolotl-regrow"
   },
   {
@@ -1965,6 +2490,8 @@
     "history",
     "why"
    ],
+   "facts": [],
+   "why_views": "clever everyday reason, like wrinkly fingers 1.2K",
    "topic": "jeans-tiny-pocket"
   },
   {
@@ -1995,7 +2522,220 @@
     "engineering",
     "why"
    ],
+   "facts": [],
+   "why_views": "clever everyday reason, like port/starboard 1.3K",
    "topic": "manhole-round"
   }
- ]
+ ],
+ "channel": {
+  "checked": "2026-12-17 (channel page, rounded above 1K)",
+  "source": "public channel page",
+  "videos": {
+   "9LuJ-AjdzHY": {
+    "title": "Do you know why popcorn pops?",
+    "views": 10,
+    "order_newest_first": 1
+   },
+   "Zx2-y9X8Bt8": {
+    "title": "Why reading in a car makes you sick",
+    "views": 18,
+    "order_newest_first": 2
+   },
+   "dzSRdKjYo3A": {
+    "title": "Why is fog glued to the ground instead of floating high?",
+    "views": 40,
+    "order_newest_first": 3
+   },
+   "x3BPd_2Kous": {
+    "title": "Why does the star-nosed mole have a star on its face?",
+    "views": 47,
+    "order_newest_first": 4
+   },
+   "xwsW6rt5qZ4": {
+    "title": "Why do tiny paper cuts hurt so much worse than bigger cuts?",
+    "views": 46,
+    "order_newest_first": 5
+   },
+   "wLngxGNeaOE": {
+    "title": "Why do you suddenly twitch and feel like you're falling asleep?",
+    "views": 92,
+    "order_newest_first": 6
+   },
+   "Ov2uuHSsMZM": {
+    "title": "Why do you shiver when you have a high fever?",
+    "views": 73,
+    "order_newest_first": 7
+   },
+   "EpV-XwlsdRo": {
+    "title": "How do water bears survive extreme conditions?",
+    "views": 17,
+    "order_newest_first": 8
+   },
+   "huvS9lK5cK8": {
+    "title": "Why do your ears pop on an airplane?",
+    "views": 30,
+    "order_newest_first": 9
+   },
+   "CQlrp0JCN3Q": {
+    "title": "Why do storm clouds turn dark gray before it rains?",
+    "views": 35,
+    "order_newest_first": 10
+   },
+   "UABSTzOLu8c": {
+    "title": "Why do your feet get pins and needles when they fall asleep?",
+    "views": 192,
+    "order_newest_first": 11
+   },
+   "WbiczkweaKs": {
+    "title": "Why do people get carsick when reading?",
+    "views": 124,
+    "order_newest_first": 12
+   },
+   "r12whD5wVHw": {
+    "title": "How do fire ants weave themselves into floating living rafts?",
+    "views": 46,
+    "order_newest_first": 13
+   },
+   "AzTMcMB3OzQ": {
+    "title": "How do wood frogs freeze solid and survive?",
+    "views": 42,
+    "order_newest_first": 14
+   },
+   "0Zrx-YI3uWw": {
+    "title": "Why can't quicksand actually pull you all the way under?",
+    "views": 208,
+    "order_newest_first": 15
+   },
+   "Go66_xuVxwY": {
+    "title": "Why does it hail on hot summer days instead of during winter?",
+    "views": 49,
+    "order_newest_first": 16
+   },
+   "TZFebHWVG20": {
+    "title": "How does the ocean glow neon blue at night?",
+    "views": 167,
+    "order_newest_first": 17
+   },
+   "6MBE6p7_vtc": {
+    "title": "Why do solar flares happen on the Sun?",
+    "views": 548,
+    "order_newest_first": 18
+   },
+   "ZG64bjPmdSA": {
+    "title": "Why doesn't your stomach acid digest your own stomach?",
+    "views": 943,
+    "order_newest_first": 19
+   },
+   "CIHr7Er-eUk": {
+    "title": "Why does Australia's Uluru change colors?",
+    "views": 105,
+    "order_newest_first": 20
+   },
+   "4-Lt4SVq48w": {
+    "title": "How does a starfish with no brain find its way home?",
+    "views": 962,
+    "order_newest_first": 21
+   },
+   "WJBFZuCysoM": {
+    "title": "Why do astronauts grow taller in space?",
+    "views": 35,
+    "order_newest_first": 22
+   },
+   "Ygl1bC7zkww": {
+    "title": "Why do golf balls have dimples instead of being smooth?",
+    "views": 26,
+    "order_newest_first": 23
+   },
+   "YOP4DsEJkh4": {
+    "title": "Why do stars twinkle at night, but planets don't?",
+    "views": 242,
+    "order_newest_first": 24
+   },
+   "10usT8Nat1Y": {
+    "title": "How do chameleons actually change color?",
+    "views": 157,
+    "order_newest_first": 25
+   },
+   "eD6ajtjBAuw": {
+    "title": "Why is space pitch black when the sun is right there?",
+    "views": 194,
+    "order_newest_first": 26
+   },
+   "8qkCqbiPXk4": {
+    "title": "Why do rattlesnakes miss this tiny rat?",
+    "views": 968,
+    "order_newest_first": 27
+   },
+   "QyPVo5PbCjU": {
+    "title": "Why do toads throw up this beetle?",
+    "views": 1000,
+    "order_newest_first": 28
+   },
+   "xFPOeJ-kFv4": {
+    "title": "Why is lightning always shaped like a jagged zig-zag?",
+    "views": 1100,
+    "order_newest_first": 29
+   },
+   "xheBrI1Drj0": {
+    "title": "How do microwave ovens heat food without getting hot?",
+    "views": 1000,
+    "order_newest_first": 30
+   },
+   "Wg6L4_L9MXI": {
+    "title": "Why do we yawn when we see someone else yawn?",
+    "views": 940,
+    "order_newest_first": 31
+   },
+   "6c5nTxKnHjc": {
+    "title": "Why do airplane wings curl up at the tips?",
+    "views": 1000,
+    "order_newest_first": 32
+   },
+   "iw9KMGOmqo0": {
+    "title": "Why are flamingos pink? They aren't born that way",
+    "views": 103,
+    "order_newest_first": 33
+   },
+   "I5bymdBtnaw": {
+    "title": "How do Death Valley's rocks move by themselves?",
+    "views": 1000,
+    "order_newest_first": 34
+   },
+   "Ltx74vUPK8I": {
+    "title": "How do rangers predict Old Faithful in Yellowstone?",
+    "views": 349,
+    "order_newest_first": 35
+   },
+   "RYd40FrWInQ": {
+    "title": "How do ancient trees in Petrified Forest turn into solid rock?",
+    "views": 207,
+    "order_newest_first": 36
+   },
+   "iSSsoSIFuog": {
+    "title": "Why do your fingers wrinkle in water?",
+    "views": 1200,
+    "order_newest_first": 37
+   },
+   "g22f5GCd0OU": {
+    "title": "Why don't roller coasters fall off the track upside down?",
+    "views": 1100,
+    "order_newest_first": 38
+   },
+   "34DJFvviHSw": {
+    "title": "Why do wombats poop in cubes?",
+    "views": 1300,
+    "order_newest_first": 39
+   },
+   "tvnnZuHAZN4": {
+    "title": "Why do sailors say port and starboard, not left and right?",
+    "views": 1300,
+    "order_newest_first": 40
+   },
+   "AQsK47D1n6U": {
+    "title": "Why is every North Carolina lighthouse dressed differently?",
+    "views": 1300,
+    "order_newest_first": 41
+   }
+  }
+ }
 }

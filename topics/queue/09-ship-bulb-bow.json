@@ -1,0 +1,37 @@
+{
+ "title": "Do you know why giant ships have a secret bulb under the front?",
+ "description": "Do you know why giant ships have a secret bulb under the front?\nNew why, every day. #Shorts #Why #ScienceForKids",
+ "tags": [
+  "why",
+  "science for kids",
+  "ship bulb bow"
+ ],
+ "lines": [
+  "Do you know why giant ships have a big round bulb hiding under the water at the front?",
+  "When a ship pushes through the sea, it makes a big wave at its front... and that wave slows it down... wait for it...",
+  "Boom! The bulb makes its own little wave that cancels out much of the big one, so the ship slides through easier and saves fuel. Now you know the ship's secret nose!"
+ ],
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "A secret bulb?"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "A big wave... slows it"
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "BOOM! Wave canceled!"
+  }
+ ],
+ "facts": [
+  "The round bulb under the front of many big ships is called a bulbous bow.",
+  "It makes its own wave that partly cancels the ship's bow wave.",
+  "Less wave means less push-back from the water, so the ship uses less fuel at its usual speed."
+ ],
+ "why_views": "hidden reason behind a machine, like airplane wing tips (1K)"
+}

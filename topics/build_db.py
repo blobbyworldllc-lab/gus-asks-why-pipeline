@@ -36,7 +36,7 @@ def entry(path: Path, status: str, **extra) -> dict:
     return {"file": str(path.relative_to(T)), "title": s.get("title", ""), "status": status,
             "lines": s.get("lines", []),
             "scenes": [{"caption": sc.get("caption", ""), "seconds": sc.get("seconds")} for sc in s.get("scenes", [])],
-            "tags": s.get("tags", []), **extra}
+            "tags": s.get("tags", []), "facts": s.get("facts", []), "why_views": s.get("why_views", ""), **extra}
 
 
 def build() -> dict:
@@ -74,6 +74,11 @@ def build() -> dict:
         if cur is None or rank.get(s["status"], 9) < rank.get(cur["status"], 9):
             by_topic[t] = s
     bank_ids = {a["id"]: a for a in bank.get("approved", [])}
+    for x in scripts:
+        a = bank_ids.get(x.get("topic", ""), {})
+        if not x.get("why_views") and a:
+            x["why_views"] = ", ".join(v for v in (a.get("why") or a.get("pattern", ""),
+                                                   f"like {a['like']}" if a.get("like") else "") if v)
     for t, s in by_topic.items():
         a = bank_ids.get(t, {})
         ideas.append({"id": t, "title": s["title"], "status": s["status"],
@@ -90,11 +95,16 @@ def build() -> dict:
                           "video_id": "", "why": "", "proof": "", "scripts": []})
     order = ["posted", "held", "deleted", "queued", "reserve", "new"]
     ideas.sort(key=lambda i: (order.index(i["status"]) if i["status"] in order else 9, i["date"], i["id"]))
+    stats = load(T / "stats.json")
+    views = {v: d.get("views") for v, d in stats.get("videos", {}).items()}
+    for x in scripts + ideas:
+        if x.get("video_id") in views:
+            x["views"] = views[x["video_id"]]
     counts = {}
     for s in scripts:
         counts[s["status"]] = counts.get(s["status"], 0) + 1
     return {"updated": now.strftime("%Y-%m-%d %H:%M ET"), "counts": counts,
-            "ideas": ideas, "scripts": scripts}
+            "ideas": ideas, "scripts": scripts, "channel": stats}
 
 
 def md(db: dict) -> str:
@@ -103,6 +113,21 @@ def md(db: dict) -> str:
            "| Status | Scripts |", "|---|---|"]
     out += [f"| {k} | {v} |" for k, v in sorted(db["counts"].items())]
     order = ["posted", "held", "deleted", "queued", "reserve"]
+    nxt = [x for x in db["scripts"] if x["status"] == "queued"]
+    nxt.sort(key=lambda x: x.get("order", 0))
+    out += ["", "## Next to generate (in order)", "",
+            "The daily run makes these from the top, two a day (12:00 PM and 6:30 PM ET). Before a new idea is "
+            "added it is checked against every idea below and above, so nothing repeats.", "",
+            "| # | Planned | Slot (ET) | Title | Why it should get views | File |", "|---|---|---|---|---|---|"]
+    for x in nxt:
+        out.append(f"| {x['order']} | {x['planned_date']} | {x['slot']} | {x['title']} | {x.get('why_views', '')} | `{x['file']}` |")
+    vids = db.get("channel", {}).get("videos", {})
+    if vids:
+        allv = sorted(vids.items(), key=lambda kv: -kv[1].get("views", 0))
+        out += ["", "## Channel results", "",
+                f"Views read {db['channel'].get('checked', '')} ({db['channel'].get('source', '')}). Refreshed by itself every day.", "",
+                "| Views | Title | Video |", "|---|---|---|"]
+        out += [f"| {d.get('views', 0):,} | {d['title']} | [{v}](https://youtube.com/shorts/{v}) |" for v, d in allv]
     out += ["", "## Scripts at a glance", "",
             "| # | Status | Date | Slot (ET) | Title | Video | File |", "|---|---|---|---|---|---|---|"]
     rows = sorted(db["scripts"], key=lambda s: (order.index(s["status"]) if s["status"] in order else 9,
@@ -121,11 +146,15 @@ def md(db: dict) -> str:
                 + f" · **File:** `{s['file']}`", ""]
         if s.get("note"):
             out += [f"_{s['note']}_", ""]
+        if s.get("views") is not None:
+            out += [f"**Views:** {s['views']:,}", ""]
         out += ["| Scene | Narration | Caption |", "|---|---|---|"]
         for n, line in enumerate(s["lines"]):
             cap = s["scenes"][n]["caption"] if n < len(s["scenes"]) else ""
             out.append(f"| {n + 1} | {line.replace('|', '/')} | {cap.replace('|', '/')} |")
         out.append("")
+        if s.get("facts"):
+            out += ["**Facts:**"] + [f"- {f}" for f in s["facts"]] + [""]
     out += ["## Every idea", "",
             "No idea marked posted, held or deleted is ever made again, and neither is a near copy "
             "(`topics/ideas.py`, checked before every video).", "",

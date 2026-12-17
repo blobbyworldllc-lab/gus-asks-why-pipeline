@@ -1,0 +1,37 @@
+{
+ "title": "Do you know how a submarine sinks and floats back up?",
+ "description": "Do you know how a submarine sinks and floats back up?\nNew why, every day. #Shorts #Why #ScienceForKids",
+ "tags": [
+  "why",
+  "science for kids",
+  "submarine dive"
+ ],
+ "lines": [
+  "Do you know how a submarine can sink deep down and then float back up? It has a secret!",
+  "Inside, it has giant hidden tanks... and when it wants to dive, it opens them... wait for it...",
+  "Boom! Seawater rushes into the tanks to make it heavy so it sinks, and to come up it blasts air in to push the water out, so it floats again. Now you know the submarine's secret!"
+ ],
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "Sink... then float?"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "Hidden tanks open..."
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "BOOM! Water in, air out!"
+  }
+ ],
+ "facts": [
+  "Submarines have ballast tanks.",
+  "To dive, the tanks are flooded with seawater, making the submarine heavier.",
+  "To rise, compressed air blows the water out, making it lighter so it floats up."
+ ],
+ "why_views": "how a machine works, like microwave (1K)"
+}

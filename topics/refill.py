@@ -127,6 +127,12 @@ if __name__ == "__main__":
         run(a.min, a.make)
     except Exception as e:  # never block the day's Shorts
         print(f"refill skipped: {e}")
+    try:  # fresh views for every Short (free YouTube API), then rebuild the database
+        sys.path.insert(0, str(ROOT / "topics"))
+        import stats
+        stats.main()
+    except Exception as e:
+        print(f"stats skipped: {e}")
     try:  # new ideas go into the database as queued
         sys.path.insert(0, str(ROOT / "topics"))
         import build_db
