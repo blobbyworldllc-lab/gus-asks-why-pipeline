@@ -1,10 +1,18 @@
 {
- "checked": "2026-12-17 15:49Z",
+ "checked": "2026-12-17 17:10Z",
  "source": "YouTube Data API",
  "subscribers": 27,
  "videos": {
   "YRtxTZx8lV8": {
    "title": "Why does this beetle shoot boiling spray from its bottom?",
+   "published": "2026-12-17",
+   "privacy": "public",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  "vJWe9-y1rmU": {
+   "title": "How does a shrimp punch as fast as a bullet?",
    "published": "2026-12-17",
    "privacy": "private",
    "views": 0,
