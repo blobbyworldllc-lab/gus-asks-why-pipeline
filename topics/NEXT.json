@@ -1,39 +1,64 @@
 {
- "title": "What if all the oxygen on Earth vanished for 5 seconds?",
- "description": "What if all the oxygen on Earth vanished for 5 seconds?\nNew why, every day. #Shorts #WhatIf #ScienceForKids",
- "tags": [
-  "what if",
-  "oxygen",
-  "earth"
- ],
+ "description": "Do you know which tiny shrimp punches as fast as a bullet?\nNew why, every day. #Shorts #Why #ScienceForKids",
+ "draw": {
+  "hook": {
+   "emoji": "\ud83e\udd90",
+   "question": "A SHRIMP THAT PUNCHES?"
+  },
+  "middle": {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "\ud83e\udd90",
+     "label": "CLUB PULLS BACK"
+    },
+    {
+     "emoji": "\ud83d\udd12",
+     "label": "LOCKS LIKE A SPRING"
+    }
+   ]
+  },
+  "payoff": {
+   "answer": "WATER BURSTS INTO BUBBLES",
+   "emoji": "\ud83d\udca5"
+  },
+  "theme": "reef"
+ },
  "lines": [
-  "What if all the oxygen on Earth vanished for just five seconds? Do you know what would happen?",
-  "Oxygen is hiding inside the air... inside water... even inside rocks... and wait, it all disappears at once...",
-  "Boom! The air suddenly gets thinner, sunlight burns because the ozone shield is gone, and the oceans would split into hydrogen gas. Now you know oxygen holds our world together!"
+  "Do you know which tiny shrimp punches as fast as a bullet? It is hiding a secret super-fist!",
+  "The mantis shrimp pulls back its club... locks it like a spring... and waits...",
+  "Boom! It strikes so fast the water bursts into bubbles, and it can even crack aquarium glass. Now you know the boxer of the sea!"
  ],
  "scenes": [
   {
+   "caption": "A shrimp that punches?",
    "file": "scene1.mp4",
    "seconds": 7,
-   "caption": "What if oxygen vanished?",
-   "scene_prompt": "Gus Asks Why cartoon style, same Gus face every scene, 9:16 vertical, bright pastel, clear motion. Show exactly this: What if all the oxygen on Earth vanished for just five seconds? Do you know what would happen? No text in the picture."
+   "scene_prompt": "Gus Asks Why cartoon style, same Gus face every scene, 9:16 vertical, bright pastel, clear motion. Show exactly this: Do you know which tiny shrimp punches as fast as a bullet? It is hiding a secret super-fist! No text in the picture."
   },
   {
+   "caption": "Pull back... lock...",
    "file": "scene2.mp4",
    "seconds": 7,
-   "caption": "Oxygen is in air, water, rocks...",
-   "scene_prompt": "Gus Asks Why cartoon style, same Gus face every scene, 9:16 vertical, bright pastel, clear motion. Show exactly this: Oxygen is hiding inside the air... inside water... even inside rocks... and wait, it all disappears at once... No text in the picture."
+   "scene_prompt": "Gus Asks Why cartoon style, same Gus face every scene, 9:16 vertical, bright pastel, clear motion. Show exactly this: The mantis shrimp pulls back its club... locks it like a spring... and waits... No text in the picture."
   },
   {
+   "caption": "BOOM! Glass-cracking punch!",
    "file": "scene3.mp4",
    "seconds": 7,
-   "caption": "BOOM! Our world falls apart!",
-   "scene_prompt": "Gus Asks Why cartoon style, same Gus face every scene, 9:16 vertical, bright pastel, clear motion. Show exactly this: Boom! The air suddenly gets thinner, sunlight burns because the ozone shield is gone, and the oceans would split into hydrogen gas. Now you know oxygen holds our world together! No text in the picture."
+   "scene_prompt": "Gus Asks Why cartoon style, same Gus face every scene, 9:16 vertical, bright pastel, clear motion. Show exactly this: Boom! It strikes so fast the water bursts into bubbles, and it can even crack aquarium glass. Now you know the boxer of the sea! No text in the picture."
   }
  ],
- "subject": "what if",
- "id": "what-if-oxygen-vanished-2026-12-17-1830",
+ "subject": "animals",
+ "tags": [
+  "mantis shrimp",
+  "ocean",
+  "why"
+ ],
+ "title": "How does a shrimp punch as fast as a bullet?",
+ "why_views": "Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake)",
+ "id": "mantis-shrimp-punch-2026-12-17-1830",
  "date": "2026-12-17",
  "publish_time_et": "18:30",
- "queue_file": "02-what-if-oxygen-vanished.json"
+ "queue_file": "01-mantis-shrimp-punch.json"
 }

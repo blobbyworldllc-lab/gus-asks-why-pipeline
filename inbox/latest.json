@@ -1,64 +1,64 @@
 {
- "title": "Why does this beetle shoot boiling spray from its bottom?",
- "description": "Do you know which beetle can shoot a boiling explosion out of its bottom?\nNew why, every day. #Shorts #Why #ScienceForKids",
- "tags": [
-  "bombardier beetle",
-  "insects",
-  "why"
- ],
- "lines": [
-  "Do you know which beetle can shoot a boiling explosion out of its bottom? Its secret is two tiny chemical tanks!",
-  "When a frog grabs it... the beetle mixes the two tanks together... and wait for it...",
-  "Boom! A spray as hot as boiling water blasts out, pop pop pop, and the frog spits it out. Now you know the beetle with a built-in cannon!"
- ],
- "scenes": [
-  {
-   "file": "scene1.mp4",
-   "seconds": 6,
-   "caption": "A beetle that explodes?",
-   "scene_prompt": "Gus Asks Why cartoon style, same Gus face every scene, 9:16 vertical, bright pastel, clear motion. Show exactly this: Do you know which beetle can shoot a boiling explosion out of its bottom? Its secret is two tiny chemical tanks! No text in the picture."
-  },
-  {
-   "file": "scene2.mp4",
-   "seconds": 7,
-   "caption": "Two tanks... mixing...",
-   "scene_prompt": "Gus Asks Why cartoon style, same Gus face every scene, 9:16 vertical, bright pastel, clear motion. Show exactly this: When a frog grabs it... the beetle mixes the two tanks together... and wait for it... No text in the picture."
-  },
-  {
-   "file": "scene3.mp4",
-   "seconds": 6,
-   "caption": "BOOM! Boiling blast!",
-   "scene_prompt": "Gus Asks Why cartoon style, same Gus face every scene, 9:16 vertical, bright pastel, clear motion. Show exactly this: Boom! A spray as hot as boiling water blasts out, pop pop pop, and the frog spits it out. Now you know the beetle with a built-in cannon! No text in the picture."
-  }
- ],
- "subject": "animals",
+ "description": "Do you know which tiny shrimp punches as fast as a bullet?\nNew why, every day. #Shorts #Why #ScienceForKids",
  "draw": {
-  "theme": "forest",
   "hook": {
-   "emoji": "\ud83e\udeb2",
-   "question": "A BEETLE THAT EXPLODES?"
+   "emoji": "\ud83e\udd90",
+   "question": "A SHRIMP THAT PUNCHES?"
   },
   "middle": {
    "painter": "g_chain",
    "steps": [
     {
-     "emoji": "\ud83d\udc38",
-     "label": "FROG GRABS IT"
+     "emoji": "\ud83e\udd90",
+     "label": "CLUB PULLS BACK"
     },
     {
-     "emoji": "\ud83e\uddea",
-     "label": "TWO TANKS MIX"
+     "emoji": "\ud83d\udd12",
+     "label": "LOCKS LIKE A SPRING"
     }
    ]
   },
   "payoff": {
-   "emoji": "\ud83d\udca5",
-   "answer": "A BOILING HOT SPRAY BLASTS OUT"
-  }
+   "answer": "WATER BURSTS INTO BUBBLES",
+   "emoji": "\ud83d\udca5"
+  },
+  "theme": "reef"
  },
- "why_views": "Weird animal defense, the same type as the 1K toad-and-beetle Short, with a BOOM payoff",
- "id": "bombardier-beetle-2026-12-17-1200",
+ "lines": [
+  "Do you know which tiny shrimp punches as fast as a bullet? It is hiding a secret super-fist!",
+  "The mantis shrimp pulls back its club... locks it like a spring... and waits...",
+  "Boom! It strikes so fast the water bursts into bubbles, and it can even crack aquarium glass. Now you know the boxer of the sea!"
+ ],
+ "scenes": [
+  {
+   "caption": "A shrimp that punches?",
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "scene_prompt": "Gus Asks Why cartoon style, same Gus face every scene, 9:16 vertical, bright pastel, clear motion. Show exactly this: Do you know which tiny shrimp punches as fast as a bullet? It is hiding a secret super-fist! No text in the picture."
+  },
+  {
+   "caption": "Pull back... lock...",
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "scene_prompt": "Gus Asks Why cartoon style, same Gus face every scene, 9:16 vertical, bright pastel, clear motion. Show exactly this: The mantis shrimp pulls back its club... locks it like a spring... and waits... No text in the picture."
+  },
+  {
+   "caption": "BOOM! Glass-cracking punch!",
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "scene_prompt": "Gus Asks Why cartoon style, same Gus face every scene, 9:16 vertical, bright pastel, clear motion. Show exactly this: Boom! It strikes so fast the water bursts into bubbles, and it can even crack aquarium glass. Now you know the boxer of the sea! No text in the picture."
+  }
+ ],
+ "subject": "animals",
+ "tags": [
+  "mantis shrimp",
+  "ocean",
+  "why"
+ ],
+ "title": "How does a shrimp punch as fast as a bullet?",
+ "why_views": "Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake)",
+ "id": "mantis-shrimp-punch-2026-12-17-1830",
  "date": "2026-12-17",
- "publish_time_et": "12:00",
- "queue_file": "01-bombardier-beetle.json"
+ "publish_time_et": "18:30",
+ "queue_file": "01-mantis-shrimp-punch.json"
 }

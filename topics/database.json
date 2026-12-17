@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-17 10:37 ET",
+ "updated": "2026-12-17 10:50 ET",
  "counts": {
-  "posted": 2,
+  "posted": 3,
   "held": 1,
   "deleted": 1,
-  "queued": 47,
+  "queued": 46,
   "reserve": 2
  },
  "ideas": [
@@ -31,6 +31,19 @@
    "proof": "",
    "scripts": [
     "used/2026-12-17-1200-01-bombardier-beetle.json"
+   ],
+   "views": 0
+  },
+  {
+   "id": "01-mantis-shrimp-punch",
+   "title": "How does a shrimp punch as fast as a bullet?",
+   "status": "posted",
+   "date": "2026-12-17",
+   "video_id": "vJWe9-y1rmU",
+   "why": "",
+   "proof": "",
+   "scripts": [
+    "used/2026-12-17-1830-01-mantis-shrimp-punch.json"
    ]
   },
   {
@@ -95,15 +108,15 @@
    ]
   },
   {
-   "id": "mantis-shrimp-punch",
-   "title": "How does a shrimp punch as fast as a bullet?",
+   "id": "sea-cucumber-guts",
+   "title": "Why does the sea cucumber shoot out its own guts?",
    "status": "queued",
    "date": "2026-12-19",
    "video_id": "",
    "why": "weird animal or body fact",
-   "proof": "wombat/toad 1K+",
+   "proof": "rattlesnake 968",
    "scripts": [
-    "queue/04-mantis-shrimp-punch.json"
+    "queue/04-sea-cucumber-guts.json"
    ]
   },
   {
@@ -143,15 +156,15 @@
    ]
   },
   {
-   "id": "sea-cucumber-guts",
-   "title": "Why does the sea cucumber shoot out its own guts?",
+   "id": "sloth-poop-answer",
+   "title": "Why do sloths climb all the way down to poop?",
    "status": "queued",
    "date": "2026-12-21",
    "video_id": "",
-   "why": "weird animal or body fact",
-   "proof": "rattlesnake 968",
+   "why": "",
+   "proof": "",
    "scripts": [
-    "queue/08-sea-cucumber-guts.json"
+    "queue/08-sloth-poop-answer.json"
    ]
   },
   {
@@ -179,6 +192,18 @@
    ]
   },
   {
+   "id": "horned-lizard-blood",
+   "title": "Why does this lizard squirt blood from its eyes?",
+   "status": "queued",
+   "date": "2026-12-23",
+   "video_id": "",
+   "why": "animal trick",
+   "proof": "toad/beetle 1K",
+   "scripts": [
+    "queue/12-horned-lizard-blood.json"
+   ]
+  },
+  {
    "id": "pink-lake",
    "title": "Why is this lake in Australia bubblegum pink?",
    "status": "queued",
@@ -191,30 +216,6 @@
    ]
   },
   {
-   "id": "sloth-poop-answer",
-   "title": "Why do sloths climb all the way down to poop?",
-   "status": "queued",
-   "date": "2026-12-23",
-   "video_id": "",
-   "why": "",
-   "proof": "",
-   "scripts": [
-    "queue/12-sloth-poop-answer.json"
-   ]
-  },
-  {
-   "id": "horned-lizard-blood",
-   "title": "Why does this lizard squirt blood from its eyes?",
-   "status": "queued",
-   "date": "2026-12-24",
-   "video_id": "",
-   "why": "animal trick",
-   "proof": "toad/beetle 1K",
-   "scripts": [
-    "queue/14-horned-lizard-blood.json"
-   ]
-  },
-  {
    "id": "mars-red",
    "title": "Why is Mars red?",
    "status": "queued",
@@ -223,19 +224,31 @@
    "why": "space: surprising reason",
    "proof": "",
    "scripts": [
-    "queue/15-mars-red.json"
+    "queue/14-mars-red.json"
    ]
   },
   {
    "id": "octopus-three-hearts",
    "title": "Why does an octopus have three hearts and blue blood?",
    "status": "queued",
-   "date": "2026-12-25",
+   "date": "2026-12-24",
    "video_id": "",
    "why": "weird animal or body fact",
    "proof": "starfish 962",
    "scripts": [
-    "queue/17-octopus-three-hearts.json"
+    "queue/15-octopus-three-hearts.json"
+   ]
+  },
+  {
+   "id": "submarine-dive",
+   "title": "How does a submarine sink and float back up?",
+   "status": "queued",
+   "date": "2026-12-25",
+   "video_id": "",
+   "why": "how a machine works, like microwave (1K)",
+   "proof": "microwave (1K",
+   "scripts": [
+    "queue/17-submarine-dive.json"
    ]
   },
   {
@@ -259,19 +272,31 @@
    "why": "explosion reveal, rare ocean fact",
    "proof": "",
    "scripts": [
-    "queue/19-pistol-shrimp.json"
+    "queue/18-pistol-shrimp.json"
    ]
   },
   {
-   "id": "submarine-dive",
-   "title": "How does a submarine sink and float back up?",
+   "id": "what-if-sun-vanished",
+   "title": "What if the Sun disappeared?",
    "status": "queued",
    "date": "2026-12-26",
    "video_id": "",
-   "why": "how a machine works, like microwave (1K)",
-   "proof": "microwave (1K",
+   "why": "what if",
+   "proof": "his pick: oxygen-vanishing video (Dec 16)",
    "scripts": [
-    "queue/18-submarine-dive.json"
+    "queue/19-what-if-sun-vanished.json"
+   ]
+  },
+  {
+   "id": "archerfish",
+   "title": "How does the archerfish shoot bugs out of the air?",
+   "status": "queued",
+   "date": "2026-12-27",
+   "video_id": "",
+   "why": "animal trick",
+   "proof": "rattlesnake/rat 968",
+   "scripts": [
+    "queue/20-archerfish.json"
    ]
   },
   {
@@ -287,30 +312,6 @@
    ]
   },
   {
-   "id": "what-if-sun-vanished",
-   "title": "What if the Sun disappeared?",
-   "status": "queued",
-   "date": "2026-12-27",
-   "video_id": "",
-   "why": "what if",
-   "proof": "his pick: oxygen-vanishing video (Dec 16)",
-   "scripts": [
-    "queue/20-what-if-sun-vanished.json"
-   ]
-  },
-  {
-   "id": "archerfish",
-   "title": "How does the archerfish shoot bugs out of the air?",
-   "status": "queued",
-   "date": "2026-12-28",
-   "video_id": "",
-   "why": "animal trick",
-   "proof": "rattlesnake/rat 968",
-   "scripts": [
-    "queue/23-archerfish.json"
-   ]
-  },
-  {
    "id": "ship-knots",
    "title": "Why is ship speed measured in knots?",
    "status": "queued",
@@ -320,6 +321,30 @@
    "proof": "port and starboard (1.3K",
    "scripts": [
     "queue/22-ship-knots.json"
+   ]
+  },
+  {
+   "id": "steel-ship-floats",
+   "title": "Why does a steel nail sink but a giant steel ship float?",
+   "status": "queued",
+   "date": "2026-12-28",
+   "video_id": "",
+   "why": "everyday science surprise, like roller coaster (1.1K)",
+   "proof": "roller coaster (1.1K",
+   "scripts": [
+    "queue/23-steel-ship-floats.json"
+   ]
+  },
+  {
+   "id": "electric-eel",
+   "title": "How does an electric eel zap harder than a wall plug?",
+   "status": "queued",
+   "date": "2026-12-29",
+   "video_id": "",
+   "why": "weird animal or body fact",
+   "proof": "lightning 1.1K",
+   "scripts": [
+    "queue/24-electric-eel.json"
    ]
   },
   {
@@ -335,18 +360,6 @@
    ]
   },
   {
-   "id": "steel-ship-floats",
-   "title": "Why does a steel nail sink but a giant steel ship float?",
-   "status": "queued",
-   "date": "2026-12-29",
-   "video_id": "",
-   "why": "everyday science surprise, like roller coaster (1.1K)",
-   "proof": "roller coaster (1.1K",
-   "scripts": [
-    "queue/24-steel-ship-floats.json"
-   ]
-  },
-  {
    "id": "brain-freeze",
    "title": "Why does ice cream give you brain freeze?",
    "status": "queued",
@@ -355,31 +368,31 @@
    "why": "weird animal or body fact",
    "proof": "wrinkly fingers 1.2K",
    "scripts": [
-    "queue/27-brain-freeze.json"
-   ]
-  },
-  {
-   "id": "electric-eel",
-   "title": "How does an electric eel zap harder than a wall plug?",
-   "status": "queued",
-   "date": "2026-12-30",
-   "video_id": "",
-   "why": "weird animal or body fact",
-   "proof": "lightning 1.1K",
-   "scripts": [
-    "queue/26-electric-eel.json"
+    "queue/26-brain-freeze.json"
    ]
   },
   {
    "id": "crystal-cave",
    "title": "How did crystals as long as a bus grow in this cave?",
    "status": "queued",
-   "date": "2026-12-31",
+   "date": "2026-12-30",
    "video_id": "",
    "why": "strange place mystery, like Death Valley rocks (1K)",
    "proof": "Death Valley rocks (1K",
    "scripts": [
-    "queue/28-crystal-cave.json"
+    "queue/27-crystal-cave.json"
+   ]
+  },
+  {
+   "id": "cats-land-feet",
+   "title": "How do cats always land on their feet?",
+   "status": "queued",
+   "date": "2026-12-31",
+   "video_id": "",
+   "why": "weird animal or body fact",
+   "proof": "roller coaster 1.1K",
+   "scripts": [
+    "queue/28-cats-land-feet.json"
    ]
   },
   {
@@ -395,15 +408,15 @@
    ]
   },
   {
-   "id": "cats-land-feet",
-   "title": "How do cats always land on their feet?",
+   "id": "hagfish-slime",
+   "title": "How does a hagfish fill a bucket with slime in seconds?",
    "status": "queued",
    "date": "2027-01-01",
    "video_id": "",
    "why": "weird animal or body fact",
-   "proof": "roller coaster 1.1K",
+   "proof": "toad 1K",
    "scripts": [
-    "queue/30-cats-land-feet.json"
+    "queue/30-hagfish-slime.json"
    ]
   },
   {
@@ -419,15 +432,15 @@
    ]
   },
   {
-   "id": "hagfish-slime",
-   "title": "How does a hagfish fill a bucket with slime in seconds?",
+   "id": "hippo-red-sweat",
+   "title": "Why do hippos look like they sweat blood?",
    "status": "queued",
    "date": "2027-01-02",
    "video_id": "",
-   "why": "weird animal or body fact",
-   "proof": "toad 1K",
+   "why": "strange visual",
+   "proof": "Death Valley rocks 1K",
    "scripts": [
-    "queue/32-hagfish-slime.json"
+    "queue/33-hippo-red-sweat.json"
    ]
   },
   {
@@ -439,19 +452,19 @@
    "why": "what if",
    "proof": "his pick: oxygen-vanishing video (Dec 16)",
    "scripts": [
-    "queue/33-what-if-jump-on-moon.json"
+    "queue/32-what-if-jump-on-moon.json"
    ]
   },
   {
-   "id": "hippo-red-sweat",
-   "title": "Why do hippos look like they sweat blood?",
+   "id": "bread-holes",
+   "title": "Why is bread full of tiny holes?",
    "status": "queued",
    "date": "2027-01-03",
    "video_id": "",
-   "why": "strange visual",
-   "proof": "Death Valley rocks 1K",
+   "why": "food: surprising reason",
+   "proof": "",
    "scripts": [
-    "queue/35-hippo-red-sweat.json"
+    "queue/35-bread-holes.json"
    ]
   },
   {
@@ -467,18 +480,6 @@
    ]
   },
   {
-   "id": "bread-holes",
-   "title": "Why is bread full of tiny holes?",
-   "status": "queued",
-   "date": "2027-01-04",
-   "video_id": "",
-   "why": "food: surprising reason",
-   "proof": "",
-   "scripts": [
-    "queue/36-bread-holes.json"
-   ]
-  },
-  {
    "id": "immortal-jellyfish",
    "title": "How does this jellyfish turn itself back into a baby?",
    "status": "queued",
@@ -487,19 +488,31 @@
    "why": "weird animal or body fact",
    "proof": "starfish 962",
    "scripts": [
-    "queue/37-immortal-jellyfish.json"
+    "queue/36-immortal-jellyfish.json"
    ]
   },
   {
    "id": "sixty-minutes",
    "title": "Why does an hour have 60 minutes?",
    "status": "queued",
-   "date": "2027-01-05",
+   "date": "2027-01-04",
    "video_id": "",
    "why": "history: surprising reason",
    "proof": "",
    "scripts": [
-    "queue/38-sixty-minutes.json"
+    "queue/37-sixty-minutes.json"
+   ]
+  },
+  {
+   "id": "ship-bulb-bow",
+   "title": "Why do giant ships have a bulb under the front?",
+   "status": "queued",
+   "date": "2027-01-05",
+   "video_id": "",
+   "why": "hidden reason behind a machine, like airplane wing tips (1K)",
+   "proof": "airplane wing tips (1K",
+   "scripts": [
+    "queue/39-ship-bulb-bow.json"
    ]
   },
   {
@@ -511,7 +524,7 @@
    "why": "what if",
    "proof": "his pick: oxygen-vanishing video (Dec 16)",
    "scripts": [
-    "queue/39-what-if-no-friction.json"
+    "queue/38-what-if-no-friction.json"
    ]
   },
   {
@@ -523,19 +536,31 @@
    "why": "weird animal or body fact",
    "proof": "wombat 1.3K",
    "scripts": [
-    "queue/41-dolphins-half-brain.json"
+    "queue/40-dolphins-half-brain.json"
    ]
   },
   {
-   "id": "ship-bulb-bow",
-   "title": "Why do giant ships have a bulb under the front?",
+   "id": "school-bus-yellow",
+   "title": "Why are school buses yellow?",
    "status": "queued",
    "date": "2027-01-06",
    "video_id": "",
-   "why": "hidden reason behind a machine, like airplane wing tips (1K)",
-   "proof": "airplane wing tips (1K",
+   "why": "everyday object kids see daily, like lighthouse colors (1.3K)",
+   "proof": "lighthouse colors (1.3K",
    "scripts": [
-    "queue/40-ship-bulb-bow.json"
+    "queue/41-school-bus-yellow.json"
+   ]
+  },
+  {
+   "id": "dead-sea-float",
+   "title": "Why do you float so easily in the Dead Sea?",
+   "status": "queued",
+   "date": "2027-01-07",
+   "video_id": "",
+   "why": "places: surprising reason",
+   "proof": "",
+   "scripts": [
+    "queue/43-dead-sea-float.json"
    ]
   },
   {
@@ -547,31 +572,7 @@
    "why": "weird animal or body fact",
    "proof": "yawn 940",
    "scripts": [
-    "queue/43-goosebumps.json"
-   ]
-  },
-  {
-   "id": "school-bus-yellow",
-   "title": "Why are school buses yellow?",
-   "status": "queued",
-   "date": "2027-01-07",
-   "video_id": "",
-   "why": "everyday object kids see daily, like lighthouse colors (1.3K)",
-   "proof": "lighthouse colors (1.3K",
-   "scripts": [
-    "queue/42-school-bus-yellow.json"
-   ]
-  },
-  {
-   "id": "dead-sea-float",
-   "title": "Why do you float so easily in the Dead Sea?",
-   "status": "queued",
-   "date": "2027-01-08",
-   "video_id": "",
-   "why": "places: surprising reason",
-   "proof": "",
-   "scripts": [
-    "queue/44-dead-sea-float.json"
+    "queue/42-goosebumps.json"
    ]
   },
   {
@@ -583,19 +584,31 @@
    "why": "weird animal or body fact",
    "proof": "wombat 1.3K",
    "scripts": [
-    "queue/45-koala-fingerprints.json"
+    "queue/44-koala-fingerprints.json"
    ]
   },
   {
    "id": "velcro-burrs",
    "title": "How did a dog walk lead to Velcro?",
    "status": "queued",
-   "date": "2027-01-09",
+   "date": "2027-01-08",
    "video_id": "",
    "why": "inventions: surprising reason",
    "proof": "",
    "scripts": [
-    "queue/46-velcro-burrs.json"
+    "queue/45-velcro-burrs.json"
+   ]
+  },
+  {
+   "id": "axolotl-regrow",
+   "title": "How does the axolotl grow back a lost leg?",
+   "status": "queued",
+   "date": "2027-01-09",
+   "video_id": "",
+   "why": "weird animal or body fact",
+   "proof": "starfish 962",
+   "scripts": [
+    "queue/47-axolotl-regrow.json"
    ]
   },
   {
@@ -607,19 +620,7 @@
    "why": "what if",
    "proof": "his pick: oxygen-vanishing video (Dec 16)",
    "scripts": [
-    "queue/47-what-if-earth-had-rings.json"
-   ]
-  },
-  {
-   "id": "axolotl-regrow",
-   "title": "How does the axolotl grow back a lost leg?",
-   "status": "queued",
-   "date": "2027-01-10",
-   "video_id": "",
-   "why": "weird animal or body fact",
-   "proof": "starfish 962",
-   "scripts": [
-    "queue/48-axolotl-regrow.json"
+    "queue/46-what-if-earth-had-rings.json"
    ]
   },
   {
@@ -674,6 +675,16 @@
    "video_id": "",
    "why": "clever everyday reason",
    "proof": "",
+   "scripts": []
+  },
+  {
+   "id": "mantis-shrimp-punch",
+   "title": "",
+   "status": "new",
+   "date": "",
+   "video_id": "",
+   "why": "weird animal or body fact",
+   "proof": "wombat/toad 1K+",
    "scripts": []
   },
   {
@@ -1266,6 +1277,44 @@
    "slot": "12:00",
    "video_id": "YRtxTZx8lV8",
    "topic": "01-bombardier-beetle",
+   "note": "Uploaded with a publish time; goes public at the slot.",
+   "views": 0
+  },
+  {
+   "file": "used/2026-12-17-1830-01-mantis-shrimp-punch.json",
+   "title": "How does a shrimp punch as fast as a bullet?",
+   "status": "posted",
+   "lines": [
+    "Do you know which tiny shrimp punches as fast as a bullet? It is hiding a secret super-fist!",
+    "The mantis shrimp pulls back its club... locks it like a spring... and waits...",
+    "Boom! It strikes so fast the water bursts into bubbles, and it can even crack aquarium glass. Now you know the boxer of the sea!"
+   ],
+   "scenes": [
+    {
+     "caption": "A shrimp that punches?",
+     "seconds": 7
+    },
+    {
+     "caption": "Pull back... lock...",
+     "seconds": 7
+    },
+    {
+     "caption": "BOOM! Glass-cracking punch!",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "mantis shrimp",
+    "ocean",
+    "why"
+   ],
+   "facts": [],
+   "why_views": "Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake)",
+   "subject": "animals",
+   "date": "2026-12-17",
+   "slot": "18:30",
+   "video_id": "vJWe9-y1rmU",
+   "topic": "01-mantis-shrimp-punch",
    "note": "Uploaded with a publish time; goes public at the slot."
   },
   {
@@ -1297,7 +1346,7 @@
     "earth"
    ],
    "facts": [],
-   "why_views": "what if, like his pick: oxygen-vanishing video (Dec 16)",
+   "why_views": "what if: a huge imaginary change answered with real science, like the oxygen-vanishing video picked Dec 16",
    "subject": "what if",
    "order": 1,
    "planned_date": "2026-12-18",
@@ -1345,30 +1394,30 @@
    "topic": "popsicle-accident"
   },
   {
-   "file": "queue/04-mantis-shrimp-punch.json",
-   "title": "How does a shrimp punch as fast as a bullet?",
+   "file": "queue/04-sea-cucumber-guts.json",
+   "title": "Why does the sea cucumber shoot out its own guts?",
    "status": "queued",
    "lines": [
-    "Do you know which tiny shrimp punches as fast as a bullet? It is hiding a secret super-fist!",
-    "The mantis shrimp pulls back its club... locks it like a spring... and waits...",
-    "Boom! It strikes so fast the water bursts into bubbles, and it can even crack aquarium glass. Now you know the boxer of the sea!"
+    "Do you know which animal shoots its own guts at enemies? Its secret escape is super weird!",
+    "When a crab attacks the sea cucumber... it squeezes hard... and wait for it...",
+    "Pop! Out shoot its insides, sticky and messy, and the crab gets tangled. Then it grows them back like magic. Now you know the grossest escape in the ocean!"
    ],
    "scenes": [
     {
-     "caption": "A shrimp that punches?",
+     "caption": "It shoots out its insides?",
      "seconds": 7
     },
     {
-     "caption": "Pull back... lock...",
+     "caption": "Squeeze... wait for it...",
      "seconds": 7
     },
     {
-     "caption": "BOOM! Glass-cracking punch!",
+     "caption": "POP! Then it grows them back!",
      "seconds": 7
     }
    ],
    "tags": [
-    "mantis shrimp",
+    "sea cucumber",
     "ocean",
     "why"
    ],
@@ -1378,7 +1427,7 @@
    "order": 3,
    "planned_date": "2026-12-19",
    "slot": "12:00",
-   "topic": "mantis-shrimp-punch"
+   "topic": "sea-cucumber-guts"
   },
   {
    "file": "queue/05-honey-never-spoils.json",
@@ -1501,40 +1550,40 @@
    "topic": "ship-red-green-lights"
   },
   {
-   "file": "queue/08-sea-cucumber-guts.json",
-   "title": "Why does the sea cucumber shoot out its own guts?",
+   "file": "queue/08-sloth-poop-answer.json",
+   "title": "Why do sloths climb all the way down to poop?",
    "status": "queued",
    "lines": [
-    "Do you know which animal shoots its own guts at enemies? Its secret escape is super weird!",
-    "When a crab attacks the sea cucumber... it squeezes hard... and wait for it...",
-    "Pop! Out shoot its insides, sticky and messy, and the crab gets tangled. Then it grows them back like magic. Now you know the grossest escape in the ocean!"
+    "Do you know why sloths climb all the way down a tree just to poop? It's a secret jungle trick!",
+    "Once a week, a sloth creeps down... slowly... and wait... tiny moths hiding in its fur lay eggs in the poop...",
+    "Boom! Scientists think the baby moths fly back into its fur and help green algae grow, so the sloth gets a snack and camouflage. The smell also helps sloths find each other. Now you know!"
    ],
    "scenes": [
     {
-     "caption": "It shoots out its insides?",
+     "caption": "Why climb all the way down?",
      "seconds": 7
     },
     {
-     "caption": "Squeeze... wait for it...",
+     "caption": "Moths lay eggs in it...",
      "seconds": 7
     },
     {
-     "caption": "POP! Then it grows them back!",
-     "seconds": 7
+     "caption": "BOOM! Moths, algae, snack!",
+     "seconds": 8
     }
    ],
    "tags": [
-    "sea cucumber",
-    "ocean",
+    "sloth",
+    "animals",
     "why"
    ],
    "facts": [],
-   "why_views": "Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake)",
+   "why_views": "Weird animal habit with a clear answer, the type of the 1.3K wombat Short",
    "subject": "animals",
    "order": 7,
    "planned_date": "2026-12-21",
    "slot": "12:00",
-   "topic": "sea-cucumber-guts"
+   "topic": "sloth-poop-answer"
   },
   {
    "file": "queue/09-airplane-window-hole.json",
@@ -1645,40 +1694,40 @@
    "topic": "cant-tickle-yourself"
   },
   {
-   "file": "queue/12-sloth-poop-answer.json",
-   "title": "Why do sloths climb all the way down to poop?",
+   "file": "queue/12-horned-lizard-blood.json",
+   "title": "Why does this lizard squirt blood from its eyes?",
    "status": "queued",
    "lines": [
-    "Do you know why sloths climb all the way down a tree just to poop? It's a secret jungle trick!",
-    "Once a week, a sloth creeps down... slowly... and wait... tiny moths hiding in its fur lay eggs in the poop...",
-    "Boom! Scientists think the baby moths fly back into its fur and help green algae grow, so the sloth gets a snack and camouflage. The smell also helps sloths find each other. Now you know!"
+    "Do you know which lizard can squirt blood out of its eyes? It is hiding a secret weapon!",
+    "When a coyote gets too close... the horned lizard pushes blood into its eyes... and wait for it...",
+    "Boom! A jet of blood shoots out, and it tastes awful to coyotes. Now you know the wildest defense in the desert!"
    ],
    "scenes": [
     {
-     "caption": "Why climb all the way down?",
+     "caption": "A lizard with a secret squirt?",
+     "seconds": 6
+    },
+    {
+     "caption": "Wait for it...",
      "seconds": 7
     },
     {
-     "caption": "Moths lay eggs in it...",
-     "seconds": 7
-    },
-    {
-     "caption": "BOOM! Moths, algae, snack!",
-     "seconds": 8
+     "caption": "BOOM! Coyote runs!",
+     "seconds": 6
     }
    ],
    "tags": [
-    "sloth",
+    "horned lizard",
     "animals",
     "why"
    ],
    "facts": [],
-   "why_views": "Weird animal habit with a clear answer, the type of the 1.3K wombat Short",
+   "why_views": "Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake)",
    "subject": "animals",
    "order": 11,
    "planned_date": "2026-12-23",
    "slot": "12:00",
-   "topic": "sloth-poop-answer"
+   "topic": "horned-lizard-blood"
   },
   {
    "file": "queue/13-pink-lake.json",
@@ -1721,43 +1770,7 @@
    "topic": "pink-lake"
   },
   {
-   "file": "queue/14-horned-lizard-blood.json",
-   "title": "Why does this lizard squirt blood from its eyes?",
-   "status": "queued",
-   "lines": [
-    "Do you know which lizard can squirt blood out of its eyes? It is hiding a secret weapon!",
-    "When a coyote gets too close... the horned lizard pushes blood into its eyes... and wait for it...",
-    "Boom! A jet of blood shoots out, and it tastes awful to coyotes. Now you know the wildest defense in the desert!"
-   ],
-   "scenes": [
-    {
-     "caption": "A lizard with a secret squirt?",
-     "seconds": 6
-    },
-    {
-     "caption": "Wait for it...",
-     "seconds": 7
-    },
-    {
-     "caption": "BOOM! Coyote runs!",
-     "seconds": 6
-    }
-   ],
-   "tags": [
-    "horned lizard",
-    "animals",
-    "why"
-   ],
-   "facts": [],
-   "why_views": "Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake)",
-   "subject": "animals",
-   "order": 13,
-   "planned_date": "2026-12-24",
-   "slot": "12:00",
-   "topic": "horned-lizard-blood"
-  },
-  {
-   "file": "queue/15-mars-red.json",
+   "file": "queue/14-mars-red.json",
    "title": "Why is Mars red?",
    "status": "queued",
    "lines": [
@@ -1791,10 +1804,46 @@
    ],
    "why_views": "space: surprising reason behind something kids know",
    "subject": "space",
+   "order": 13,
+   "planned_date": "2026-12-24",
+   "slot": "12:00",
+   "topic": "mars-red"
+  },
+  {
+   "file": "queue/15-octopus-three-hearts.json",
+   "title": "Why does an octopus have three hearts and blue blood?",
+   "status": "queued",
+   "lines": [
+    "Do you know which animal has three hearts and blue blood? It is hiding a secret in its body!",
+    "Two hearts pump blood to its gills... and the third pushes blood to the rest of its body...",
+    "Boom! Its blood is blue because it carries copper instead of iron. Now you know the octopus is a real-life alien of the sea!"
+   ],
+   "scenes": [
+    {
+     "caption": "Three hearts? And it's BLUE?",
+     "seconds": 7
+    },
+    {
+     "caption": "Two for the gills, one for the body",
+     "seconds": 7
+    },
+    {
+     "caption": "BOOM! Blue copper power!",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "octopus",
+    "ocean",
+    "why"
+   ],
+   "facts": [],
+   "why_views": "Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake)",
+   "subject": "animals",
    "order": 14,
    "planned_date": "2026-12-24",
    "slot": "18:30",
-   "topic": "mars-red"
+   "topic": "octopus-three-hearts"
   },
   {
    "file": "queue/16-what-if-moon-disappeared.json",
@@ -1833,43 +1882,7 @@
    "topic": "what-if-moon-disappeared"
   },
   {
-   "file": "queue/17-octopus-three-hearts.json",
-   "title": "Why does an octopus have three hearts and blue blood?",
-   "status": "queued",
-   "lines": [
-    "Do you know which animal has three hearts and blue blood? It is hiding a secret in its body!",
-    "Two hearts pump blood to its gills... and the third pushes blood to the rest of its body...",
-    "Boom! Its blood is blue because it carries copper instead of iron. Now you know the octopus is a real-life alien of the sea!"
-   ],
-   "scenes": [
-    {
-     "caption": "Three hearts? And it's BLUE?",
-     "seconds": 7
-    },
-    {
-     "caption": "Two for the gills, one for the body",
-     "seconds": 7
-    },
-    {
-     "caption": "BOOM! Blue copper power!",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "octopus",
-    "ocean",
-    "why"
-   ],
-   "facts": [],
-   "why_views": "Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake)",
-   "subject": "animals",
-   "order": 16,
-   "planned_date": "2026-12-25",
-   "slot": "18:30",
-   "topic": "octopus-three-hearts"
-  },
-  {
-   "file": "queue/18-submarine-dive.json",
+   "file": "queue/17-submarine-dive.json",
    "title": "How does a submarine sink and float back up?",
    "status": "queued",
    "lines": [
@@ -1903,13 +1916,13 @@
    ],
    "why_views": "how a machine works, like microwave (1K)",
    "subject": "inventions",
-   "order": 17,
-   "planned_date": "2026-12-26",
-   "slot": "12:00",
+   "order": 16,
+   "planned_date": "2026-12-25",
+   "slot": "18:30",
    "topic": "submarine-dive"
   },
   {
-   "file": "queue/19-pistol-shrimp.json",
+   "file": "queue/18-pistol-shrimp.json",
    "title": "How does a tiny shrimp snap so hard the water flashes?",
    "status": "queued",
    "lines": [
@@ -1939,13 +1952,13 @@
    "facts": [],
    "why_views": "Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake)",
    "subject": "animals",
-   "order": 18,
+   "order": 17,
    "planned_date": "2026-12-26",
-   "slot": "18:30",
+   "slot": "12:00",
    "topic": "pistol-shrimp"
   },
   {
-   "file": "queue/20-what-if-sun-vanished.json",
+   "file": "queue/19-what-if-sun-vanished.json",
    "title": "What if the Sun disappeared?",
    "status": "queued",
    "lines": [
@@ -1975,10 +1988,46 @@
    "facts": [],
    "why_views": "what if, like his pick: oxygen-vanishing video (Dec 16)",
    "subject": "what if",
+   "order": 18,
+   "planned_date": "2026-12-26",
+   "slot": "18:30",
+   "topic": "what-if-sun-vanished"
+  },
+  {
+   "file": "queue/20-archerfish.json",
+   "title": "How does the archerfish shoot bugs out of the air?",
+   "status": "queued",
+   "lines": [
+    "Do you know which fish can shoot bugs right out of the air? Its secret weapon is a water gun!",
+    "The archerfish aims from under the water... waits... and squeezes its mouth like a squirt gun.",
+    "Pop! The bug splashes down and lunch is served. Now you know the sharpshooter of the river!"
+   ],
+   "scenes": [
+    {
+     "caption": "A fish that shoots bugs?",
+     "seconds": 6
+    },
+    {
+     "caption": "Aim... wait...",
+     "seconds": 7
+    },
+    {
+     "caption": "POP! Lunch!",
+     "seconds": 6
+    }
+   ],
+   "tags": [
+    "archerfish",
+    "animals",
+    "why"
+   ],
+   "facts": [],
+   "why_views": "Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake)",
+   "subject": "animals",
    "order": 19,
    "planned_date": "2026-12-27",
    "slot": "12:00",
-   "topic": "what-if-sun-vanished"
+   "topic": "archerfish"
   },
   {
    "file": "queue/21-bananas-curved.json",
@@ -2057,43 +2106,7 @@
    "topic": "ship-knots"
   },
   {
-   "file": "queue/23-archerfish.json",
-   "title": "How does the archerfish shoot bugs out of the air?",
-   "status": "queued",
-   "lines": [
-    "Do you know which fish can shoot bugs right out of the air? Its secret weapon is a water gun!",
-    "The archerfish aims from under the water... waits... and squeezes its mouth like a squirt gun.",
-    "Pop! The bug splashes down and lunch is served. Now you know the sharpshooter of the river!"
-   ],
-   "scenes": [
-    {
-     "caption": "A fish that shoots bugs?",
-     "seconds": 6
-    },
-    {
-     "caption": "Aim... wait...",
-     "seconds": 7
-    },
-    {
-     "caption": "POP! Lunch!",
-     "seconds": 6
-    }
-   ],
-   "tags": [
-    "archerfish",
-    "animals",
-    "why"
-   ],
-   "facts": [],
-   "why_views": "Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake)",
-   "subject": "animals",
-   "order": 22,
-   "planned_date": "2026-12-28",
-   "slot": "18:30",
-   "topic": "archerfish"
-  },
-  {
-   "file": "queue/24-steel-ship-floats.json",
+   "file": "queue/23-steel-ship-floats.json",
    "title": "Why does a steel nail sink but a giant steel ship float?",
    "status": "queued",
    "lines": [
@@ -2127,10 +2140,46 @@
    ],
    "why_views": "everyday science surprise, like roller coaster (1.1K)",
    "subject": "ships",
+   "order": 22,
+   "planned_date": "2026-12-28",
+   "slot": "18:30",
+   "topic": "steel-ship-floats"
+  },
+  {
+   "file": "queue/24-electric-eel.json",
+   "title": "How does an electric eel zap harder than a wall plug?",
+   "status": "queued",
+   "lines": [
+    "Do you know which fish can zap harder than the plug in your wall? It is hiding a secret battery!",
+    "Its body is packed with thousands of tiny power cells... lined up... charging...",
+    "Boom! Up to eight hundred volts in one zap! And the electric eel is not even an eel, it is a knifefish. Now you know the living battery of the river!"
+   ],
+   "scenes": [
+    {
+     "caption": "A fish stronger than a wall plug?",
+     "seconds": 7
+    },
+    {
+     "caption": "Thousands of tiny power cells",
+     "seconds": 7
+    },
+    {
+     "caption": "BOOM! 800 volts!",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "electric eel",
+    "animals",
+    "why"
+   ],
+   "facts": [],
+   "why_views": "Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake)",
+   "subject": "animals",
    "order": 23,
    "planned_date": "2026-12-29",
    "slot": "12:00",
-   "topic": "steel-ship-floats"
+   "topic": "electric-eel"
   },
   {
    "file": "queue/25-life-jacket-orange.json",
@@ -2173,43 +2222,7 @@
    "topic": "life-jacket-orange"
   },
   {
-   "file": "queue/26-electric-eel.json",
-   "title": "How does an electric eel zap harder than a wall plug?",
-   "status": "queued",
-   "lines": [
-    "Do you know which fish can zap harder than the plug in your wall? It is hiding a secret battery!",
-    "Its body is packed with thousands of tiny power cells... lined up... charging...",
-    "Boom! Up to eight hundred volts in one zap! And the electric eel is not even an eel, it is a knifefish. Now you know the living battery of the river!"
-   ],
-   "scenes": [
-    {
-     "caption": "A fish stronger than a wall plug?",
-     "seconds": 7
-    },
-    {
-     "caption": "Thousands of tiny power cells",
-     "seconds": 7
-    },
-    {
-     "caption": "BOOM! 800 volts!",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "electric eel",
-    "animals",
-    "why"
-   ],
-   "facts": [],
-   "why_views": "Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake)",
-   "subject": "animals",
-   "order": 25,
-   "planned_date": "2026-12-30",
-   "slot": "12:00",
-   "topic": "electric-eel"
-  },
-  {
-   "file": "queue/27-brain-freeze.json",
+   "file": "queue/26-brain-freeze.json",
    "title": "Why does ice cream give you brain freeze?",
    "status": "queued",
    "lines": [
@@ -2239,13 +2252,13 @@
    "facts": [],
    "why_views": "Surprising reason behind something kids feel every day, the type that got 1K+ views (wrinkly fingers, stomach acid)",
    "subject": "body",
-   "order": 26,
+   "order": 25,
    "planned_date": "2026-12-30",
-   "slot": "18:30",
+   "slot": "12:00",
    "topic": "brain-freeze"
   },
   {
-   "file": "queue/28-crystal-cave.json",
+   "file": "queue/27-crystal-cave.json",
    "title": "How did crystals as long as a bus grow in this cave?",
    "status": "queued",
    "lines": [
@@ -2279,10 +2292,46 @@
    ],
    "why_views": "strange place mystery, like Death Valley rocks (1K)",
    "subject": "places",
+   "order": 26,
+   "planned_date": "2026-12-30",
+   "slot": "18:30",
+   "topic": "crystal-cave"
+  },
+  {
+   "file": "queue/28-cats-land-feet.json",
+   "title": "How do cats always land on their feet?",
+   "status": "queued",
+   "lines": [
+    "Do you know how cats always land on their feet? They have a secret twisting trick!",
+    "When a cat falls... it spins its front half first... then whips its back half around... super fast.",
+    "Boom! Feet down, back bent like a spring to soften the landing. Now you know the cat's magic flip!"
+   ],
+   "scenes": [
+    {
+     "caption": "How do cats land on their feet?",
+     "seconds": 7
+    },
+    {
+     "caption": "Front half twists, then the back",
+     "seconds": 7
+    },
+    {
+     "caption": "BOOM! Feet first!",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "cat",
+    "animals",
+    "why"
+   ],
+   "facts": [],
+   "why_views": "Pet superpower kids see at home, odd-animal type that got 1K+ views",
+   "subject": "animals",
    "order": 27,
    "planned_date": "2026-12-31",
    "slot": "12:00",
-   "topic": "crystal-cave"
+   "topic": "cats-land-feet"
   },
   {
    "file": "queue/29-what-if-tunnel-through-earth.json",
@@ -2321,40 +2370,40 @@
    "topic": "what-if-tunnel-through-earth"
   },
   {
-   "file": "queue/30-cats-land-feet.json",
-   "title": "How do cats always land on their feet?",
+   "file": "queue/30-hagfish-slime.json",
+   "title": "How does a hagfish fill a bucket with slime in seconds?",
    "status": "queued",
    "lines": [
-    "Do you know how cats always land on their feet? They have a secret twisting trick!",
-    "When a cat falls... it spins its front half first... then whips its back half around... super fast.",
-    "Boom! Feet down, back bent like a spring to soften the landing. Now you know the cat's magic flip!"
+    "Do you know which fish can fill a whole bucket with slime in seconds? Its secret weapon is goo!",
+    "When a shark bites the hagfish... tiny threads shoot out... and they grab the water... and grow...",
+    "Burst! A huge cloud of slime clogs the shark's gills, and it spits the hagfish out. Now you know the slimiest escape in the sea!"
    ],
    "scenes": [
     {
-     "caption": "How do cats land on their feet?",
+     "caption": "A bucket of super goo?",
      "seconds": 7
     },
     {
-     "caption": "Front half twists, then the back",
+     "caption": "Threads grab the water...",
      "seconds": 7
     },
     {
-     "caption": "BOOM! Feet first!",
+     "caption": "BURST! Shark spits it out!",
      "seconds": 7
     }
    ],
    "tags": [
-    "cat",
-    "animals",
+    "hagfish",
+    "ocean",
     "why"
    ],
    "facts": [],
-   "why_views": "Pet superpower kids see at home, odd-animal type that got 1K+ views",
+   "why_views": "Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake)",
    "subject": "animals",
    "order": 29,
    "planned_date": "2027-01-01",
    "slot": "12:00",
-   "topic": "cats-land-feet"
+   "topic": "hagfish-slime"
   },
   {
    "file": "queue/31-slinky-accident.json",
@@ -2397,43 +2446,7 @@
    "topic": "slinky-accident"
   },
   {
-   "file": "queue/32-hagfish-slime.json",
-   "title": "How does a hagfish fill a bucket with slime in seconds?",
-   "status": "queued",
-   "lines": [
-    "Do you know which fish can fill a whole bucket with slime in seconds? Its secret weapon is goo!",
-    "When a shark bites the hagfish... tiny threads shoot out... and they grab the water... and grow...",
-    "Burst! A huge cloud of slime clogs the shark's gills, and it spits the hagfish out. Now you know the slimiest escape in the sea!"
-   ],
-   "scenes": [
-    {
-     "caption": "A bucket of super goo?",
-     "seconds": 7
-    },
-    {
-     "caption": "Threads grab the water...",
-     "seconds": 7
-    },
-    {
-     "caption": "BURST! Shark spits it out!",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "hagfish",
-    "ocean",
-    "why"
-   ],
-   "facts": [],
-   "why_views": "Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake)",
-   "subject": "animals",
-   "order": 31,
-   "planned_date": "2027-01-02",
-   "slot": "12:00",
-   "topic": "hagfish-slime"
-  },
-  {
-   "file": "queue/33-what-if-jump-on-moon.json",
+   "file": "queue/32-what-if-jump-on-moon.json",
    "title": "What if you jumped on the Moon?",
    "status": "queued",
    "lines": [
@@ -2463,10 +2476,46 @@
    "facts": [],
    "why_views": "what if, like his pick: oxygen-vanishing video (Dec 16)",
    "subject": "what if",
+   "order": 31,
+   "planned_date": "2027-01-02",
+   "slot": "12:00",
+   "topic": "what-if-jump-on-moon"
+  },
+  {
+   "file": "queue/33-hippo-red-sweat.json",
+   "title": "Why do hippos look like they sweat blood?",
+   "status": "queued",
+   "lines": [
+    "Do you know why hippos look like they sweat blood? It is hiding a secret sunscreen!",
+    "A hippo's skin pushes out a red goo... it is not blood and it is not sweat!",
+    "Boom! That goo blocks the sun and fights germs, like magic lotion. Now you know hippos make their own sunscreen!"
+   ],
+   "scenes": [
+    {
+     "caption": "Is that hippo bleeding?",
+     "seconds": 6
+    },
+    {
+     "caption": "Not paint. Not sweat.",
+     "seconds": 7
+    },
+    {
+     "caption": "BOOM! Built-in sunscreen!",
+     "seconds": 6
+    }
+   ],
+   "tags": [
+    "hippo",
+    "animals",
+    "why"
+   ],
+   "facts": [],
+   "why_views": "Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake)",
+   "subject": "animals",
    "order": 32,
    "planned_date": "2027-01-02",
    "slot": "18:30",
-   "topic": "what-if-jump-on-moon"
+   "topic": "hippo-red-sweat"
   },
   {
    "file": "queue/34-moon-same-face.json",
@@ -2509,43 +2558,7 @@
    "topic": "moon-same-face"
   },
   {
-   "file": "queue/35-hippo-red-sweat.json",
-   "title": "Why do hippos look like they sweat blood?",
-   "status": "queued",
-   "lines": [
-    "Do you know why hippos look like they sweat blood? It is hiding a secret sunscreen!",
-    "A hippo's skin pushes out a red goo... it is not blood and it is not sweat!",
-    "Boom! That goo blocks the sun and fights germs, like magic lotion. Now you know hippos make their own sunscreen!"
-   ],
-   "scenes": [
-    {
-     "caption": "Is that hippo bleeding?",
-     "seconds": 6
-    },
-    {
-     "caption": "Not paint. Not sweat.",
-     "seconds": 7
-    },
-    {
-     "caption": "BOOM! Built-in sunscreen!",
-     "seconds": 6
-    }
-   ],
-   "tags": [
-    "hippo",
-    "animals",
-    "why"
-   ],
-   "facts": [],
-   "why_views": "Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake)",
-   "subject": "animals",
-   "order": 34,
-   "planned_date": "2027-01-03",
-   "slot": "18:30",
-   "topic": "hippo-red-sweat"
-  },
-  {
-   "file": "queue/36-bread-holes.json",
+   "file": "queue/35-bread-holes.json",
    "title": "Why is bread full of tiny holes?",
    "status": "queued",
    "lines": [
@@ -2579,13 +2592,13 @@
    ],
    "why_views": "food: surprising reason behind something kids know",
    "subject": "food",
-   "order": 35,
-   "planned_date": "2027-01-04",
-   "slot": "12:00",
+   "order": 34,
+   "planned_date": "2027-01-03",
+   "slot": "18:30",
    "topic": "bread-holes"
   },
   {
-   "file": "queue/37-immortal-jellyfish.json",
+   "file": "queue/36-immortal-jellyfish.json",
    "title": "How does this jellyfish turn itself back into a baby?",
    "status": "queued",
    "lines": [
@@ -2615,13 +2628,13 @@
    "facts": [],
    "why_views": "Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake)",
    "subject": "animals",
-   "order": 36,
+   "order": 35,
    "planned_date": "2027-01-04",
-   "slot": "18:30",
+   "slot": "12:00",
    "topic": "immortal-jellyfish"
   },
   {
-   "file": "queue/38-sixty-minutes.json",
+   "file": "queue/37-sixty-minutes.json",
    "title": "Why does an hour have 60 minutes?",
    "status": "queued",
    "lines": [
@@ -2655,13 +2668,13 @@
    ],
    "why_views": "history: surprising reason behind something kids know",
    "subject": "history",
-   "order": 37,
-   "planned_date": "2027-01-05",
-   "slot": "12:00",
+   "order": 36,
+   "planned_date": "2027-01-04",
+   "slot": "18:30",
    "topic": "sixty-minutes"
   },
   {
-   "file": "queue/39-what-if-no-friction.json",
+   "file": "queue/38-what-if-no-friction.json",
    "title": "What if friction disappeared?",
    "status": "queued",
    "lines": [
@@ -2691,13 +2704,13 @@
    "facts": [],
    "why_views": "what if, like his pick: oxygen-vanishing video (Dec 16)",
    "subject": "what if",
-   "order": 38,
+   "order": 37,
    "planned_date": "2027-01-05",
-   "slot": "18:30",
+   "slot": "12:00",
    "topic": "what-if-no-friction"
   },
   {
-   "file": "queue/40-ship-bulb-bow.json",
+   "file": "queue/39-ship-bulb-bow.json",
    "title": "Why do giant ships have a bulb under the front?",
    "status": "queued",
    "lines": [
@@ -2731,13 +2744,13 @@
    ],
    "why_views": "hidden reason behind a machine, like airplane wing tips (1K)",
    "subject": "ships",
-   "order": 39,
-   "planned_date": "2027-01-06",
-   "slot": "12:00",
+   "order": 38,
+   "planned_date": "2027-01-05",
+   "slot": "18:30",
    "topic": "ship-bulb-bow"
   },
   {
-   "file": "queue/41-dolphins-half-brain.json",
+   "file": "queue/40-dolphins-half-brain.json",
    "title": "How do dolphins sleep with one eye open?",
    "status": "queued",
    "lines": [
@@ -2767,13 +2780,13 @@
    "facts": [],
    "why_views": "Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake)",
    "subject": "animals",
-   "order": 40,
+   "order": 39,
    "planned_date": "2027-01-06",
-   "slot": "18:30",
+   "slot": "12:00",
    "topic": "dolphins-half-brain"
   },
   {
-   "file": "queue/42-school-bus-yellow.json",
+   "file": "queue/41-school-bus-yellow.json",
    "title": "Why are school buses yellow?",
    "status": "queued",
    "lines": [
@@ -2807,13 +2820,13 @@
    ],
    "why_views": "everyday object kids see daily, like lighthouse colors (1.3K)",
    "subject": "everyday things",
-   "order": 41,
-   "planned_date": "2027-01-07",
-   "slot": "12:00",
+   "order": 40,
+   "planned_date": "2027-01-06",
+   "slot": "18:30",
    "topic": "school-bus-yellow"
   },
   {
-   "file": "queue/43-goosebumps.json",
+   "file": "queue/42-goosebumps.json",
    "title": "Why do you get goosebumps?",
    "status": "queued",
    "lines": [
@@ -2843,13 +2856,13 @@
    "facts": [],
    "why_views": "Surprising reason behind something kids feel every day, the type that got 1K+ views (wrinkly fingers, stomach acid)",
    "subject": "body",
-   "order": 42,
+   "order": 41,
    "planned_date": "2027-01-07",
-   "slot": "18:30",
+   "slot": "12:00",
    "topic": "goosebumps"
   },
   {
-   "file": "queue/44-dead-sea-float.json",
+   "file": "queue/43-dead-sea-float.json",
    "title": "Why do you float so easily in the Dead Sea?",
    "status": "queued",
    "lines": [
@@ -2883,13 +2896,13 @@
    ],
    "why_views": "places: surprising reason behind something kids know",
    "subject": "places",
-   "order": 43,
-   "planned_date": "2027-01-08",
-   "slot": "12:00",
+   "order": 42,
+   "planned_date": "2027-01-07",
+   "slot": "18:30",
    "topic": "dead-sea-float"
   },
   {
-   "file": "queue/45-koala-fingerprints.json",
+   "file": "queue/44-koala-fingerprints.json",
    "title": "Why do koalas have fingerprints just like yours?",
    "status": "queued",
    "lines": [
@@ -2919,13 +2932,13 @@
    "facts": [],
    "why_views": "Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake)",
    "subject": "animals",
-   "order": 44,
+   "order": 43,
    "planned_date": "2027-01-08",
-   "slot": "18:30",
+   "slot": "12:00",
    "topic": "koala-fingerprints"
   },
   {
-   "file": "queue/46-velcro-burrs.json",
+   "file": "queue/45-velcro-burrs.json",
    "title": "How did a dog walk lead to Velcro?",
    "status": "queued",
    "lines": [
@@ -2959,13 +2972,13 @@
    ],
    "why_views": "inventions: surprising reason behind something kids know",
    "subject": "inventions",
-   "order": 45,
-   "planned_date": "2027-01-09",
-   "slot": "12:00",
+   "order": 44,
+   "planned_date": "2027-01-08",
+   "slot": "18:30",
    "topic": "velcro-burrs"
   },
   {
-   "file": "queue/47-what-if-earth-had-rings.json",
+   "file": "queue/46-what-if-earth-had-rings.json",
    "title": "What if Earth had rings like Saturn?",
    "status": "queued",
    "lines": [
@@ -2995,13 +3008,13 @@
    "facts": [],
    "why_views": "what if, like his pick: oxygen-vanishing video (Dec 16)",
    "subject": "what if",
-   "order": 46,
+   "order": 45,
    "planned_date": "2027-01-09",
-   "slot": "18:30",
+   "slot": "12:00",
    "topic": "what-if-earth-had-rings"
   },
   {
-   "file": "queue/48-axolotl-regrow.json",
+   "file": "queue/47-axolotl-regrow.json",
    "title": "How does the axolotl grow back a lost leg?",
    "status": "queued",
    "lines": [
@@ -3031,9 +3044,9 @@
    "facts": [],
    "why_views": "Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake)",
    "subject": "animals",
-   "order": 47,
-   "planned_date": "2027-01-10",
-   "slot": "12:00",
+   "order": 46,
+   "planned_date": "2027-01-09",
+   "slot": "18:30",
    "topic": "axolotl-regrow"
   },
   {
@@ -3104,10 +3117,18 @@
   }
  ],
  "channel": {
-  "checked": "2026-12-17 15:36Z",
+  "checked": "2026-12-17 15:49Z",
   "source": "YouTube Data API",
   "subscribers": 27,
   "videos": {
+   "YRtxTZx8lV8": {
+    "title": "Why does this beetle shoot boiling spray from its bottom?",
+    "published": "2026-12-17",
+    "privacy": "private",
+    "views": 0,
+    "likes": 0,
+    "comments": 0
+   },
    "OorvwlTnkDE": {
     "title": "PREVIEW Do you know which beetle shoots a boiling explosion from its bottom?",
     "published": "2026-12-17",
