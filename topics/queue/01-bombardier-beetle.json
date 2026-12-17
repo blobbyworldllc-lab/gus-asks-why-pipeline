@@ -28,5 +28,29 @@
    "caption": "BOOM! Boiling blast!"
   }
  ],
- "subject": "animals"
+ "subject": "animals",
+ "draw": {
+  "theme": "forest",
+  "hook": {
+   "emoji": "🪲",
+   "question": "A BEETLE THAT EXPLODES?"
+  },
+  "middle": {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "🐸",
+     "label": "FROG GRABS IT"
+    },
+    {
+     "emoji": "🧪",
+     "label": "TWO TANKS MIX"
+    }
+   ]
+  },
+  "payoff": {
+   "emoji": "💥",
+   "answer": "A BOILING HOT SPRAY BLASTS OUT"
+  }
+ }
 }

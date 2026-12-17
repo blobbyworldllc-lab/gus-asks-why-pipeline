@@ -104,6 +104,14 @@ def topic_gate(spec):
 def make_video(spec, work: Path) -> Path:
     """Narrate, render and check one Short; returns the checked MP4 (no upload)."""
     work.mkdir(parents=True, exist_ok=True)
+    if spec.get("draw") and spec.get("engine", "code") == "code":
+        # Free code-drawn style (owner 2026-12-17): Captain Gus, bold colors, Twemoji, no picture API.
+        import importlib.util as _iu, shutil as _sh
+        _m = _iu.spec_from_file_location("codeart_run", ROOT / "codeart" / "run.py")
+        cr = _iu.module_from_spec(_m); _m.loader.exec_module(cr)
+        out = work / "final.mp4"
+        _sh.copy(cr.render(spec, work), out)
+        return out
     # narration (GitHub load)
     parts, spans, t = [], [], 0.0
     for line in spec["lines"]:

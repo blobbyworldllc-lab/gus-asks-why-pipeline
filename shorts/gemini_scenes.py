@@ -89,6 +89,14 @@ def animate(png: Path, mp4: Path, seconds: float, i: int) -> None:
 
 
 def main(argv: list[str]) -> int:
+    if "--probe" not in argv:
+        nxt = json.loads((ROOT / "topics" / "NEXT.json").read_text())
+        if nxt.get("draw") and nxt.get("engine", "code") == "code":
+            # code-drawn Short (owner 2026-12-17): scenes are drawn later with code, no Gemini pictures needed
+            (ROOT / "inbox").mkdir(exist_ok=True)
+            (ROOT / "inbox" / "latest.json").write_text(json.dumps(nxt, indent=1))
+            print("code-drawn Short: no Gemini pictures needed")
+            return 0
     k = key()
     models = image_models(k)
     print(f"image models on this key: {models}")

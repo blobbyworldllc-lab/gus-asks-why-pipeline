@@ -133,6 +133,12 @@ if __name__ == "__main__":
         run(a.min, a.make)
     except Exception as e:  # never block the day's Shorts
         print(f"refill skipped: {e}")
+    try:  # free code-drawn style: every queued script gets a checked draw plan (one Gemini text call)
+        sys.path.insert(0, str(ROOT / "topics"))
+        import add_draw
+        add_draw.main()
+    except Exception as e:
+        print(f"draw plans skipped: {e}")
     try:  # subjects take turns: no two of the same subject back to back (free)
         sys.path.insert(0, str(ROOT / "topics"))
         import rotate
