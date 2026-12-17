@@ -1,5 +1,6 @@
 """Hold a scheduled Gus Asks Why Short: keep it private and clear its publish time.
-The video itself is kept. Usage: python shorts/hold.py <video_id>"""
+The video itself is kept. Usage: python shorts/hold.py <video_id>
+With "delete:<video_id>" the video is deleted from the channel for good (owner's own ask only)."""
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
@@ -13,6 +14,14 @@ def main(video_id: str) -> int:
     if not creds.valid:
         creds.refresh(Request())
     yt = build("youtube", "v3", credentials=creds, cache_discovery=False)
+    if video_id.startswith("delete:"):
+        vid = video_id.split(":", 1)[1].strip()
+        if not yt.videos().list(part="id", id=vid).execute().get("items"):
+            raise SystemExit(f"{vid}: not found on the Gus Asks Why channel")
+        yt.videos().delete(id=vid).execute()
+        if yt.videos().list(part="id", id=vid).execute().get("items"):
+            raise SystemExit(f"DELETE FAILED: {vid} is still on the channel")
+        print(f"DELETED {vid}: no longer on the channel"); return 0
     got = yt.videos().list(part="status", id=video_id).execute().get("items", [])
     if not got:
         raise SystemExit(f"{video_id}: not found on the Gus Asks Why channel")

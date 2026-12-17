@@ -10,18 +10,25 @@ Usage: python shorts/gemini_scenes.py [--probe]
 Key: GEMINI_API_KEY (or the first of GEMINI_API_KEYS) from repo secrets via ALL_SECRETS.
 """
 from __future__ import annotations
-import base64, json, os, shutil, subprocess, sys, time
+import base64, json, os, re, shutil, subprocess, sys, time
 from pathlib import Path
 import requests
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "shorts"))
+from clean_words import GROSS  # noqa: E402  (one list for the prompt rule and the check)
 API = "https://generativelanguage.googleapis.com/v1beta"
 PREFERRED = ["gemini-2.5-flash-image", "gemini-2.5-flash-image-preview",
              "gemini-2.0-flash-preview-image-generation", "gemini-2.0-flash-exp-image-generation"]
 STYLE = ("Bright pastel cartoon for kids, Gus Asks Why style: Gus is a small friendly round "
          "cartoon kid with big curious eyes, the same face and outfit in every picture. Clean simple "
          "shapes, soft lighting, vertical 9:16 frame, subject centered with room at the top. "
-         "Absolutely no words, letters, numbers or captions in the picture.")
+         "Absolutely no words, letters, numbers or captions in the picture. Keep it cute and clean: "
+         "never draw poop, pee, vomit, snot, blood, guts or slime in a realistic, big or gross way.")
+GROSS_RULE = ("This line mentions something gross. Do NOT make it the subject. Show it ONLY as one tiny, "
+              "cute cartoon icon (a small smiling emoji-style swirl or droplet, under one tenth of the "
+              "picture) popping up in a corner, and keep the main picture on the animal and Gus. "
+              "Nothing realistic, wet, piled up or disgusting.")
 
 
 def key() -> str:
@@ -97,12 +104,15 @@ def main(argv: list[str]) -> int:
             for i, (sc, line) in enumerate(zip(spec["scenes"], spec["lines"])):
                 prompt = (f"{STYLE}\nScene {i+1} of {len(spec['scenes'])} of a kids science Short. "
                           f"Draw exactly what this narration line says, clearly and literally: {line}")
+                if any(w in GROSS for w in re.findall(r"[a-z]+", line.lower())):
+                    prompt += "\n" + GROSS_RULE
                 if ref:
                     prompt += "\nUse the attached picture only as the reference for Gus and the art style."
                 png = work / f"scene{i+1}.png"
                 png.write_bytes(draw(k, model, prompt, ref))
                 ref = ref or png.read_bytes()
-                animate(png, ROOT / "inbox" / sc["file"], 12, i)
+                shutil.copy(png, ROOT / "inbox" / f"scene{i+1}.png")
+                sc["image"] = f"scene{i+1}.png"
                 print(f"scene {i+1}: {model} ok")
             break
         except RuntimeError as e:

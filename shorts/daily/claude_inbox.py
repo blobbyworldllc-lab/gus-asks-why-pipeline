@@ -66,6 +66,20 @@ def answer_gate(spec):
     print("answer gate: ok")
 
 
+from clean_words import GROSS  # noqa: E402
+
+
+def clean_gate(spec):
+    """Owner 2026-12-16: gross things appear only as a tiny, quick, cute cartoon pop-up, never big
+    or lingering. Captions stay clean, and every scene picture gets the tiny-icon rule."""
+    for i, sc in enumerate(spec["scenes"]):
+        words = set(re.findall(r"[a-z]+", sc.get("caption", "").lower()))
+        hit = sorted(words & set(GROSS))
+        if hit:
+            raise SystemExit(f"CLEAN GATE FAILED: scene {i+1} caption shows {hit} - keep captions clean")
+    print("clean gate: ok")
+
+
 def topic_gate(spec):
     """HARD GATE (owner 2026-12-16): rare, high-view topics only. The topic must be on
     topics/topic_bank.json 'approved' and must not match an already-posted or weak topic."""
@@ -82,6 +96,7 @@ def main() -> int:
     spec = json.loads((INBOX / "latest.json").read_text())
     excitement_gate(spec)
     answer_gate(spec)
+    clean_gate(spec)
     topic_gate(spec)
     date = spec["date"]; record = record_path(date, spec.get("publish_time_et", "18:30"))
     if record.exists():
@@ -95,28 +110,40 @@ def main() -> int:
         parts.append(np.concatenate([a, np.zeros(int(0.3 * 24000), dtype=a.dtype)]))
     sf.write(work / "narration.wav", np.concatenate(parts), 24000)
     total = t - 0.3
-    # stitch scenes + captions (GitHub load)
-    inputs, filt = [], []
-    # Each scene lasts exactly as long as its narration line (loops if the clip is short),
-    # so the picture always matches what Gus is saying and never runs out early.
+    # stitch scenes + captions (GitHub load). Each scene starts on the exact frame its line
+    # starts and its motion is planned for exactly that length: no loops, trims or slow-downs.
     if len(spec["scenes"]) != len(spans):
         raise SystemExit(f"need one scene per narration line: {len(spec['scenes'])} scenes, {len(spans)} lines")
-    for i, (sc, (a, b)) in enumerate(zip(spec["scenes"], spans)):
-        dur = (spans[i + 1][0] - a) if i + 1 < len(spans) else (b - a)
-        inputs += ["-stream_loop", "-1", "-i", str(INBOX / sc["file"])]
-        filt.append(f"[{i}:v]trim=0:{dur:.2f},setpts=PTS-STARTPTS,scale=1080:1920,fps=30[v{i}]")
-    concat = "".join(f"[v{i}]" for i in range(len(spec["scenes"])))
-    caps = ""
-    for sc, (a, b) in zip(spec["scenes"], spans):
-        txt = sc["caption"].replace("'", "").replace(":", " -")
-        caps += (f",drawtext=text='{txt}':fontsize=66:fontcolor=white:borderw=6:bordercolor=black"
-                 f":x=(w-text_w)/2:y=180:enable='between(t\\,{a:.2f}\\,{b:.2f})'")
-    filt.append(f"{concat}concat=n={len(spec['scenes'])}:v=1:a=0{caps}[v]")
+    import motion
+    starts = [a for a, _ in spans]
+    caps = [(sc["caption"], a, b) for sc, (a, b) in zip(spec["scenes"], spans)]
     out = work / "final.mp4"
-    subprocess.run(["ffmpeg", "-v", "error", "-y", *inputs, "-i", str(work / "narration.wav"),
-                    "-filter_complex", ";".join(filt), "-map", "[v]", "-map",
-                    f"{len(spec['scenes'])}:a", "-t", f"{total:.2f}", "-c:v", "libx264",
-                    "-pix_fmt", "yuv420p", "-c:a", "aac", str(out)], check=True)
+    pics = [INBOX / sc["image"] for sc in spec["scenes"] if sc.get("image")]
+    if len(pics) == len(spec["scenes"]) and all(p.exists() for p in pics):
+        motion.render(pics, starts, total, work / "narration.wav", out, caps)
+    else:   # ready-made clips (e.g. from Muse): use them as they are, never looped or slowed
+        cuts = motion.cut_frames(starts, total)
+        inputs, filt = [], []
+        for i, sc in enumerate(spec["scenes"]):
+            n = cuts[i + 1] - cuts[i]
+            clip = INBOX / sc["file"]
+            have = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                                         "-of", "csv=p=0", str(clip)], capture_output=True, text=True).stdout or 0)
+            if have + 1e-3 < n / motion.FPS:
+                raise SystemExit(f"SCENE TOO SHORT: {sc['file']} is {have:.2f}s, its line needs {n / motion.FPS:.2f}s "
+                                 "(looping or slowing it would stutter)")
+            inputs += ["-i", str(clip)]
+            filt.append(f"[{i}:v]fps={motion.FPS},scale=1080:1920,trim=start_frame=0:end_frame={n},"
+                        f"setpts=N/{motion.FPS}/TB[v{i}]")
+        draw = "".join(f",drawtext=text='{t.replace(chr(39), '').replace(':', ' -')}':fontsize=66:"
+                       f"fontcolor=white:borderw=6:bordercolor=black:x=(w-text_w)/2:y=180:"
+                       f"enable='between(t\\,{a:.3f}\\,{b:.3f})'" for t, a, b in caps)
+        filt.append("".join(f"[v{i}]" for i in range(len(spans))) + f"concat=n={len(spans)}:v=1:a=0{draw}[v]")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", *inputs, "-i", str(work / "narration.wav"),
+                        "-filter_complex", ";".join(filt), "-map", "[v]", "-map", f"{len(spans)}:a",
+                        "-r", str(motion.FPS), "-vsync", "cfr", "-c:v", "libx264", "-crf", "18",
+                        "-pix_fmt", "yuv420p", "-c:a", "aac", "-shortest", str(out)], check=True)
+    motion.check(out, starts, total, total)
     # upload + schedule (GitHub load), reusing channel token plumbing
     from upload_short import channel_creds
     from google.auth.transport.requests import Request

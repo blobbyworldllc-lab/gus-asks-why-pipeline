@@ -78,6 +78,7 @@ Each script has exactly 3 short spoken lines (each under 30 words):
  line 3: the reveal, starting with "Boom!" or "Pop!", that states the real answer in plain words
   (for a "why" question say the reason with "because" or "so"), ending with "Now you know ..."
  Never dodge: never say scientists don't know or still argue. Pick topics with a clear answer.
+ Gross things (poop, pee, vomit, blood, guts, slime) stay out of captions; the picture shows them only as a tiny cute icon.
  Somewhere use the word "secret" or "hiding".
 Return JSON: {{"scripts":[{{"id":"short-kebab-case-id","title":"question title under 60 chars",
 "family":"...","why_views":"one line why kids will watch","lines":["...","...","..."],

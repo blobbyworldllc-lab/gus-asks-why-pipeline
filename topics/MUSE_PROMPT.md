@@ -8,3 +8,4 @@ Copy topics/NEXT.json to inbox/latest.json without changing it.
 Commit all four files to main in one commit and push. Do not change any other file.
 
 - The last line must state the real answer in plain words (for a "why" question, say the reason with "because" or "so"). Never say scientists still argue or nobody knows: the run refuses it.
+- Gross things (poop, pee, vomit, blood, guts, slime): never in a caption; in a picture only as one tiny, cute cartoon icon popping up in a corner, never big, realistic or lingering. The run refuses gross captions.
