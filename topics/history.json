@@ -1,0 +1,33 @@
+{
+ "_note": "Hand-kept facts the files alone can't show (deletions, holds, replaced uploads). build_db.py merges these into DATABASE.md / database.json. Add one entry per event.",
+ "events": [
+  {
+   "script": "history/2026-12-15-1830-popcorn.json",
+   "topic": "popcorn",
+   "date": "2026-12-15",
+   "slot": "18:30",
+   "video_id": "9LuJ-AjdzHY",
+   "status": "posted",
+   "note": "Re-upload; first upload d0daaXdanXY was replaced (record removed Dec 15)."
+  },
+  {
+   "script": "history/2026-12-16-1830-onion.json",
+   "topic": "onion",
+   "date": "2026-12-16",
+   "slot": "18:30",
+   "video_id": "6q-jBFpk74s",
+   "status": "held",
+   "note": "Owner asked to hold Dec 16 (weak, textbook topic). Kept private, no publish time."
+  },
+  {
+   "script": "used/2026-12-16-1830-sloth-poop.json",
+   "topic": "sloth-poop",
+   "date": "2026-12-16",
+   "slot": "18:30",
+   "video_id": "kCSLsvXADSw",
+   "status": "deleted",
+   "note": "Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from the channel. Redo queued as 08b-sloth-poop-answer.",
+   "redo": "sloth-poop-answer"
+  }
+ ]
+}

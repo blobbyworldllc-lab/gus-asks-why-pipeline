@@ -90,11 +90,19 @@ Return JSON: {{"scripts":[{{"id":"short-kebab-case-id","title":"question title u
                 '{"results":[{"id":"...","ok":true,"problem":""}]}\n' + json.dumps(got))
     ok = {r["id"] for r in check.get("results", []) if r.get("ok")}
     egate, tgate, agate = gates()
+    sys.path.insert(0, str(ROOT / "topics"))
+    from ideas import duplicate_of, made, topic_of
+    known = made() + [{"topic": topic_of(p.name), "title": json.loads(p.read_text()).get("title", ""),
+                       "status": "queued", "date": "", "video_id": "", "redo": ""}
+                      for d in ("queue", "reserve") for p in sorted((ROOT / "topics" / d).glob("*.json"))]
     n = len(have); added = []
     for s in got:
         sid = re.sub(r"[^a-z0-9-]", "", s.get("id", "").lower())[:40]
         if len(added) >= make or not sid or sid not in ok or sid in used or len(s.get("lines", [])) != 3:
             continue
+        why = duplicate_of(sid, s.get("title", ""), known)
+        if why:
+            print(f"dropped {sid}: {why}"); continue
         spec = {"title": s["title"], "description": s["title"] + "\nNew why, every day. #Shorts #ScienceForKids",
                 "tags": ["why", "science for kids", s.get("family", "")[:20]], "lines": s["lines"],
                 "scenes": [{"file": f"scene{j+1}.mp4", "seconds": 7, "caption": c[:40]}
@@ -107,6 +115,7 @@ Return JSON: {{"scripts":[{{"id":"short-kebab-case-id","title":"question title u
         n += 1
         (q / f"{n:02d}-{sid}.json").write_text(json.dumps(spec, indent=1))
         added.append(sid); used.append(sid)
+        known.append({"topic": sid, "title": s["title"], "status": "queued", "date": "", "video_id": "", "redo": ""})
     bank_p.write_text(json.dumps(bank, indent=1) + "\n")
     print(f"refill with {model}: {len(got)} written, {len(ok)} passed fact check, added {added}")
 
@@ -118,3 +127,9 @@ if __name__ == "__main__":
         run(a.min, a.make)
     except Exception as e:  # never block the day's Shorts
         print(f"refill skipped: {e}")
+    try:  # new ideas go into the database as queued
+        sys.path.insert(0, str(ROOT / "topics"))
+        import build_db
+        build_db.main()
+    except Exception as e:
+        print(f"database not updated: {e}")

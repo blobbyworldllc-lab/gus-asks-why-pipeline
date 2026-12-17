@@ -90,6 +90,15 @@ def topic_gate(spec):
         raise SystemExit(f"TOPIC GATE FAILED: already posted or weak topic {hit} - pick from topics/topic_bank.json")
     if not any(t["id"] in spec.get("id", "") for t in bank["approved"]):
         raise SystemExit("TOPIC GATE FAILED: topic not on topics/topic_bank.json approved list")
+    # never remake an idea already posted, held or deleted, or a near copy (topics/DATABASE.md)
+    sys.path.insert(0, str(ROOT / "topics"))
+    from ideas import duplicate_of, topic_of
+    import re as _re
+    topic = topic_of(spec["queue_file"]) if spec.get("queue_file") else \
+        _re.sub(r"-\d{4}-\d{2}-\d{2}-(\d{4}|preview|x)$", "", spec.get("id", ""))
+    why = duplicate_of(topic, spec["title"])
+    if why:
+        raise SystemExit(f"TOPIC GATE FAILED: idea already made - {why} (see topics/DATABASE.md)")
     print("topic gate: ok")
 
 def make_video(spec, work: Path) -> Path:

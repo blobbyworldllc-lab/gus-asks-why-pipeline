@@ -19,7 +19,19 @@ if rec.exists():
 queue = sorted((ROOT / "topics" / "queue").glob("*.json"))
 if not queue:
     raise SystemExit("topic queue is empty: add scripts to topics/queue/")
-pick = queue[0]
+# skip (and set aside) any script whose idea was already posted, held or deleted, or a near copy
+sys.path.insert(0, str(ROOT / "topics"))
+from ideas import duplicate_of, topic_of
+pick = None
+for p in queue:
+    why = duplicate_of(topic_of(p.name), json.loads(p.read_text()).get("title", ""))
+    if not why:
+        pick = p; break
+    (ROOT / "topics" / "rejected").mkdir(exist_ok=True)
+    p.rename(ROOT / "topics" / "rejected" / p.name)
+    print(f"skipped {p.name}: {why}")
+if pick is None:
+    raise SystemExit("every queued script copies an idea already made: add new scripts to topics/queue/")
 spec = json.loads(pick.read_text())
 topic = pick.stem.split("-", 1)[1]
 spec.update({"id": f"{topic}-{a.date}-{a.slot.replace(':', '')}", "date": a.date,
