@@ -1,12 +1,14 @@
 """Keep the topic queue stocked with new scripts, no human and no Claude (owner 2026-12-16).
 
-When topics/queue/ holds fewer than --min scripts, ask a cheap Gemini text model for new
-scripts in the channel's winning topic families, have a second Gemini call fact-check each one,
+Every day: pull views and retention (topics/stats.py), rank subjects by views x retention
+(topics/rank.py), set aside queued scripts of losing subjects while 10+ others are left, and when
+topics/queue/ holds fewer than 10 scripts (or --min, if higher) ask a cheap Gemini text model for new
+scripts: more of the winning subjects, none of the losing ones, one each of the untested ones, have a second Gemini call fact-check each one,
 then keep only scripts that pass the fact check, the excitement gate and the topic gate.
 Kept topics are added to topic_bank.json 'approved' and appended to the queue in rank order.
 Never blocks the day's Shorts: any failure just prints and exits 0.
 
-Usage: python topics/refill.py [--min 8] [--make 6]
+Usage: python topics/refill.py [--min 8] [--make 6]   (the queue floor is never below 10)
 Cost: two short text calls per batch, well under 1 cent."""
 import argparse, json, os, re, sys, types
 from pathlib import Path
@@ -63,8 +65,46 @@ def gates():
     return ci.excitement_gate, ci.topic_gate, ci.answer_gate
 
 
+FLOOR = 10   # owner 2026-12-18: keep 8-10+ scripts queued
+
+
+def plan(n: int, weights: dict, scores: dict | None = None) -> dict:
+    """Split n new scripts over subjects by weight (winners 3, testing 1, losers 0).
+
+    Winners come first and get about 3x the share; the rest of the batch goes one each to untested
+    subjects, then to tested ones with the best score."""
+    scores = scores or {}
+    live = {s: w for s, w in weights.items() if w > 0}
+    out = {s: 0 for s in live}
+    for _ in range(n):
+        s = max(live, key=lambda s: (live[s] / (out[s] + 1), out[s] == 0,
+                                     scores.get(s) is None, scores.get(s) or 0))
+        out[s] += 1
+    return {s: c for s, c in sorted(out.items(), key=lambda kv: -kv[1]) if c}
+
+
+def set_aside_losers(weights: dict, floor: int = FLOOR) -> None:
+    """Move queued scripts of losing subjects to topics/reserve/setaside-*.json while 10+ others stay
+    queued; bring them back if the subject stops losing. Nothing is deleted."""
+    q, r = ROOT / "topics" / "queue", ROOT / "topics" / "reserve"
+    r.mkdir(exist_ok=True)
+    subj = lambda p: (json.loads(p.read_text()).get("subject") or "other").strip().lower()
+    for p in sorted(r.glob("setaside-*.json")):
+        if weights.get(subj(p), 1) > 0:
+            p.rename(q / f"99-{p.name[len('setaside-'):]}"); print(f"back in queue: {p.name}")
+    have = sorted(q.glob("*.json"))
+    for p in reversed(have):
+        if len(list(q.glob("*.json"))) <= floor:
+            break
+        sj = subj(p)
+        if weights.get(sj, 1) == 0:
+            name = re.sub(r"^\d+[a-z]?-", "", p.name)
+            p.rename(r / f"setaside-{name}"); print(f"set aside (losing subject {sj}): {name}")
+
+
 def run(minimum, make):
     q = ROOT / "topics" / "queue"
+    minimum = max(minimum, FLOOR)
     have = sorted(q.glob("*.json"))
     if len(have) >= minimum:
         print(f"queue has {len(have)} scripts, no refill"); return
@@ -72,9 +112,13 @@ def run(minimum, make):
     bank = json.loads(bank_p.read_text())
     used = [t["id"] for t in bank["approved"]] + bank["blocked"]
     k = key(); model = pick_model(k)
+    sys.path.insert(0, str(ROOT / "topics"))
+    import rank
+    want = plan(make + 4, rank.weights(), rank.scores())
+    fam = {f.split(":")[0]: f for f in FAMILIES}
     prompt = f"""You write 20-second YouTube Shorts scripts for kids aged 6-12, channel "Gus Asks Why".
-Write {make + 4} NEW scripts, spread evenly over these subjects (each script picks ONE subject; use every subject at least once):
-{chr(10).join('- ' + f for f in FAMILIES)}
+Write {sum(want.values())} NEW scripts, exactly this many per subject (subjects ranked by what our viewers watch longest and most):
+{chr(10).join(f'- {c} x {fam[s]}' for s, c in want.items())}
 Every fact must be true and widely accepted science. No made-up numbers. Kid-safe, no scary death or gore.
 Do NOT use any of these topics or anything close to them: {', '.join(used)}.
 Each script has exactly 3 short spoken lines (each under 30 words):
@@ -86,7 +130,7 @@ Each script has exactly 3 short spoken lines (each under 30 words):
  Gross things (poop, pee, vomit, blood, guts, slime) stay out of captions; the picture shows them only as a tiny cute icon.
  Somewhere use the word "secret" or "hiding".
 Return JSON: {{"scripts":[{{"id":"short-kebab-case-id","title":"a direct Why/How question under 60 chars naming the one odd thing, like the 1K+ Shorts: Why do wombats poop in cubes? / How do Death Valley rocks move by themselves? Never start with Do you know",
-"subject":"one of: animals, space, food, body, history, inventions, places, everyday things, ships, what if","why_views":"one line why kids will watch","lines":["...","...","..."],
+"subject":"one of: {', '.join(want)}","why_views":"one line why kids will watch","lines":["...","...","..."],
 "captions":["max 5 words","max 5 words","max 5 words"]}}]}}"""
     got = ask(k, model, prompt).get("scripts", [])
     check = ask(k, model, "You are a strict science fact-checker for a kids' channel. For each script, "
@@ -126,37 +170,41 @@ Return JSON: {{"scripts":[{{"id":"short-kebab-case-id","title":"a direct Why/How
         added.append(sid); used.append(sid)
         known.append({"topic": sid, "title": s["title"], "status": "queued", "date": "", "video_id": "", "redo": ""})
     bank_p.write_text(json.dumps(bank, indent=1) + "\n")
+    print(f"refill plan {want}")
     print(f"refill with {model}: {len(got)} written, {len(ok)} passed fact check, added {added}")
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--min", type=int, default=8); ap.add_argument("--make", type=int, default=6)
     a = ap.parse_args()
-    try:
-        run(a.min, a.make)
-    except Exception as e:  # never block the day's Shorts
-        print(f"refill skipped: {e}")
-    try:  # free code-drawn style: every queued script gets a checked draw plan (one Gemini text call)
-        sys.path.insert(0, str(ROOT / "topics"))
-        import add_draw
-        add_draw.main()
-    except Exception as e:
-        print(f"draw plans skipped: {e}")
-    try:  # subjects take turns: no two of the same subject back to back (free)
-        sys.path.insert(0, str(ROOT / "topics"))
-        import rotate
-        rotate.main()
-    except Exception as e:
-        print(f"rotate skipped: {e}")
-    try:  # fresh views for every Short (free YouTube API), then rebuild the database
-        sys.path.insert(0, str(ROOT / "topics"))
+    sys.path.insert(0, str(ROOT / "topics"))
+    try:  # 1. fresh views and retention for every Short (free YouTube APIs)
         import stats
         stats.main()
-    except Exception as e:
+    except (Exception, SystemExit) as e:
         print(f"stats skipped: {e}")
+    try:  # 2. rank subjects by views x retention, set aside queued scripts of losing subjects
+        import rank
+        rank.main()
+        set_aside_losers(rank.weights())
+    except (Exception, SystemExit) as e:
+        print(f"ranking skipped: {e}")
+    try:  # 3. write new scripts when fewer than 10 are queued: more winners, no losers
+        run(a.min, a.make)
+    except (Exception, SystemExit) as e:  # never block the day's Shorts
+        print(f"refill skipped: {e}")
+    try:  # free code-drawn style: every queued script gets a checked draw plan (one Gemini text call)
+        import add_draw
+        add_draw.main()
+    except (Exception, SystemExit) as e:
+        print(f"draw plans skipped: {e}")
+    try:  # subjects take turns, winners more often (free)
+        import rotate
+        rotate.main()
+    except (Exception, SystemExit) as e:
+        print(f"rotate skipped: {e}")
     try:  # new ideas go into the database as queued
-        sys.path.insert(0, str(ROOT / "topics"))
         import build_db
         build_db.main()
-    except Exception as e:
+    except (Exception, SystemExit) as e:
         print(f"database not updated: {e}")

@@ -13,9 +13,26 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--slot", default="18:30")
 ap.add_argument("--date", default=dt.datetime.now(ZoneInfo("America/New_York")).date().isoformat())
 a = ap.parse_args()
-rec = ROOT / "inbox" / (f"done-{a.date}.json" if a.slot == "18:30" else f"done-{a.date}-{a.slot.replace(':', '')}.json")
-if rec.exists():
+
+
+def record(date: str, slot: str) -> Path:
+    return ROOT / "inbox" / (f"done-{date}.json" if slot == "18:30" else f"done-{date}-{slot.replace(':', '')}.json")
+
+
+if record(a.date, a.slot).exists():
     print(f"{a.date} {a.slot} already has a Short"); sys.exit(3)
+# GitHub runs the 6 AM ET schedule late (Dec 17: at 12:09 PM ET) or skips it. A slot whose time
+# has passed (or is under 20 minutes away) would get a publish time in the past, so it moves to
+# the same slot the next day instead; that day's run then builds only its other slot. No post is lost.
+ET = ZoneInfo("America/New_York")
+hh, mm = map(int, a.slot.split(":"))
+when = dt.datetime.fromisoformat(a.date).replace(hour=hh, minute=mm, tzinfo=ET)
+if when < dt.datetime.now(ET) + dt.timedelta(minutes=20):
+    nxt = (dt.date.fromisoformat(a.date) + dt.timedelta(days=1)).isoformat()
+    if record(nxt, a.slot).exists():
+        print(f"{a.date} {a.slot} is past and {nxt} {a.slot} already has a Short"); sys.exit(3)
+    print(f"{a.date} {a.slot} is already past (late run): building {nxt} {a.slot} instead")
+    a.date = nxt
 queue = sorted((ROOT / "topics" / "queue").glob("*.json"))
 if not queue:
     raise SystemExit("topic queue is empty: add scripts to topics/queue/")
