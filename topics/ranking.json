@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-18 12:58Z",
+ "checked": "2026-12-18 16:40Z",
  "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
  "method": "views vs Shorts posted within 4 days x avg % watched vs channel median; winner 2+ Shorts and score >= 1.2, loser 3+ and < 0.6",
  "subjects": {

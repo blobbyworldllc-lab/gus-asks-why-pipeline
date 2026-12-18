@@ -1,6 +1,6 @@
 # Gus Asks Why database
 
-Updated 2026-12-18 07:58 ET by `topics/build_db.py` (runs by itself after every Short and refill).
+Updated 2026-12-18 11:40 ET by `topics/build_db.py` (runs by itself after every Short and refill).
 
 | Status | Scripts |
 |---|---|
@@ -62,7 +62,7 @@ The daily run makes these from the top, two a day (12:00 PM and 6:30 PM ET). Bef
 
 ## Channel results
 
-Views read 2026-12-18 12:58Z (YouTube Data API + YouTube Analytics API). Refreshed by itself every day.
+Views read 2026-12-18 16:40Z (YouTube Data API + YouTube Analytics API). Refreshed by itself every day.
 
 | Views | Title | Video |
 |---|---|---|
@@ -82,7 +82,7 @@ Views read 2026-12-18 12:58Z (YouTube Data API + YouTube Analytics API). Refresh
 | 943 | Why doesn't your stomach acid digest your own stomach? | [ZG64bjPmdSA](https://youtube.com/shorts/ZG64bjPmdSA) |
 | 548 | Why do solar flares happen on the Sun? | [6MBE6p7_vtc](https://youtube.com/shorts/6MBE6p7_vtc) |
 | 354 | How do rangers predict Old Faithful in Yellowstone? | [Ltx74vUPK8I](https://youtube.com/shorts/Ltx74vUPK8I) |
-| 339 | Why does this beetle shoot boiling spray from its bottom? | [YRtxTZx8lV8](https://youtube.com/shorts/YRtxTZx8lV8) |
+| 347 | Why does this beetle shoot boiling spray from its bottom? | [YRtxTZx8lV8](https://youtube.com/shorts/YRtxTZx8lV8) |
 | 242 | Why do stars twinkle at night, but planets don't? | [YOP4DsEJkh4](https://youtube.com/shorts/YOP4DsEJkh4) |
 | 212 | Why can't quicksand actually pull you all the way under? | [0Zrx-YI3uWw](https://youtube.com/shorts/0Zrx-YI3uWw) |
 | 208 | How do ancient trees in Petrified Forest turn into solid rock? | [RYd40FrWInQ](https://youtube.com/shorts/RYd40FrWInQ) |
@@ -198,7 +198,7 @@ _Re-upload; first upload d0daaXdanXY was replaced (record removed Dec 15)._
 
 _Uploaded with a publish time; goes public at the slot._
 
-**Views:** 339
+**Views:** 347
 
 | Scene | Narration | Caption |
 |---|---|---|
