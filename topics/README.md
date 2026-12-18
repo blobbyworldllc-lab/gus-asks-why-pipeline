@@ -18,3 +18,13 @@ building the animation and posting it." Every Short must pass, with no Claude an
 - topic gate (`topics/ideas.py`, `topics/DATABASE.md`): no idea that was already posted, held, deleted or queued.
 - excitement gate (9/10+), answer gate (the why is answered), clean-picture gate.
 - free code-drawn style (`codeart/`): sync, layout, loudness, steady 30 fps and no duplicate frames are checked before upload.
+
+## Analytics-driven queue (2026-12-18)
+Every daily run (topics/refill.py, free, no Claude): `stats.py` pulls views plus retention (average % watched,
+YouTube Analytics API) into `stats.json` and a daily row into `stats_daily.json`; `rank.py` scores each subject by
+views (vs Shorts posted within 4 days) x retention (vs channel median) into `ranking.json` (winner: 2+ Shorts,
+score >= 1.2; loser: 3+ Shorts, score < 0.6); queued scripts of losing subjects move to `reserve/setaside-*.json`
+while 10+ others stay queued; when fewer than 10 are queued the refill writes about 3x as many winners, none of the
+losers and one each of untested subjects; `rotate.py` puts winners nearer the front.
+Retention needs the channel key re-made once with `python shorts/connect_channel.py --channel "Gus Asks Why"`.
+A late GitHub schedule no longer loses a slot: `next.py` moves a slot whose time has passed to the next day.

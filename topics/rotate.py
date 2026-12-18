@@ -15,7 +15,7 @@ def subject(spec):
     return (spec.get("subject") or "other").strip().lower()
 
 
-def order(items):
+def order(items, weights=None):
     """items: [(topic, subject)] in current order -> same items, subjects spread evenly.
 
     Each subject gets its fair share of every stretch of the queue (16 of 48 animals = about
@@ -25,10 +25,13 @@ def order(items):
     for i, (t, s) in enumerate(items):
         left.setdefault(s, []).append(t); first.setdefault(s, i)
     total = {s: len(v) for s, v in left.items()}; picked = {s: 0 for s in left}
+    w = {s: max((weights or {}).get(s, 1), 0.5) for s in left}
+    mass = sum(total[s] * w[s] for s in left)
+    share = {s: total[s] * w[s] / mass for s in left}
     n, out, last = len(items), [], None
     for step in range(1, n + 1):
         ok = [s for s in left if left[s] and s != last] or [s for s in left if left[s]]
-        s = max(ok, key=lambda s: (total[s] * step / n - picked[s], total[s], -first[s]))
+        s = max(ok, key=lambda s: (share[s] * step - picked[s], total[s], -first[s]))
         out.append((left[s].pop(0), s)); picked[s] += 1; last = s
     return out
 
@@ -36,7 +39,12 @@ def order(items):
 def main():
     files = sorted(Q.glob("*.json"))
     items = [(re.sub(r"^\d+[a-z]?-", "", p.stem), subject(json.loads(p.read_text()))) for p in files]
-    new = order(items)
+    try:
+        import rank
+        weights = rank.weights()
+    except Exception:
+        weights = None
+    new = order(items, weights)
     paths = {re.sub(r"^\d+[a-z]?-", "", p.stem): p for p in files}
     tmp = []
     for n, (t, _) in enumerate(new, 1):
