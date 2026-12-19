@@ -1,16 +1,16 @@
 {
- "checked": "2026-12-18 16:40Z",
+ "checked": "2026-12-19 15:46Z",
  "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
  "method": "views vs Shorts posted within 4 days x avg % watched vs channel median; winner 2+ Shorts and score >= 1.2, loser 3+ and < 0.6",
  "subjects": {
   "animals": {
-   "n": 10,
+   "n": 12,
    "score": 0.89,
    "status": "testing",
    "weight": 1,
-   "views": 4745,
+   "views": 5126,
    "avg_view_pct": null,
-   "best": "How does a starfish with no brain find its way home?"
+   "best": "Why does this beetle shoot boiling spray from its bottom?"
   },
   "space": {
    "n": 4,
@@ -32,10 +32,10 @@
   },
   "body": {
    "n": 10,
-   "score": 1.4,
+   "score": 1.41,
    "status": "winner",
    "weight": 3,
-   "views": 3725,
+   "views": 3726,
    "avg_view_pct": null,
    "best": "Why doesn't your stomach acid digest your own stomach?"
   },
@@ -71,7 +71,7 @@
    "score": 0.89,
    "status": "testing",
    "weight": 1,
-   "views": 1490,
+   "views": 1496,
    "avg_view_pct": null,
    "best": "Why can't quicksand actually pull you all the way under?"
   },
@@ -95,6 +95,14 @@
   }
  },
  "videos": {
+  "YRtxTZx8lV8": {
+   "title": "Why does this beetle shoot boiling spray from its bottom?",
+   "subject": "animals",
+   "views": 368,
+   "rel_views": 8.976,
+   "rel_retention": 1.0,
+   "score": 8.976
+  },
   "4-Lt4SVq48w": {
    "title": "How does a starfish with no brain find its way home?",
    "subject": "animals",
@@ -154,18 +162,18 @@
   "Ov2uuHSsMZM": {
    "title": "Why do you shiver when you have a high fever?",
    "subject": "body",
-   "views": 73,
-   "rel_views": 1.553,
+   "views": 74,
+   "rel_views": 1.574,
    "rel_retention": 1.0,
-   "score": 1.553
+   "score": 1.574
   },
   "xFPOeJ-kFv4": {
    "title": "Why is lightning always shaped like a jagged zig-zag?",
    "subject": "everyday things",
-   "views": 1149,
-   "rel_views": 1.541,
+   "views": 1151,
+   "rel_views": 1.544,
    "rel_retention": 1.0,
-   "score": 1.541
+   "score": 1.544
   },
   "QyPVo5PbCjU": {
    "title": "Why do toads throw up this beetle?",
@@ -299,9 +307,9 @@
    "title": "How do fire ants weave themselves into floating living rafts?",
    "subject": "animals",
    "views": 46,
-   "rel_views": 0.754,
+   "rel_views": 0.748,
    "rel_retention": 1.0,
-   "score": 0.754
+   "score": 0.748
   },
   "10usT8Nat1Y": {
    "title": "How do chameleons actually change color?",
@@ -311,21 +319,21 @@
    "rel_retention": 1.0,
    "score": 0.741
   },
+  "CQlrp0JCN3Q": {
+   "title": "Why do storm clouds turn dark gray before it rains?",
+   "subject": "everyday things",
+   "views": 43,
+   "rel_views": 0.699,
+   "rel_retention": 1.0,
+   "score": 0.699
+  },
   "AzTMcMB3OzQ": {
    "title": "How do wood frogs freeze solid and survive?",
    "subject": "animals",
    "views": 42,
-   "rel_views": 0.689,
+   "rel_views": 0.683,
    "rel_retention": 1.0,
-   "score": 0.689
-  },
-  "CQlrp0JCN3Q": {
-   "title": "Why do storm clouds turn dark gray before it rains?",
-   "subject": "everyday things",
-   "views": 39,
-   "rel_views": 0.639,
-   "rel_retention": 1.0,
-   "score": 0.639
+   "score": 0.683
   },
   "CIHr7Er-eUk": {
    "title": "Why does Australia's Uluru change colors?",
@@ -339,9 +347,9 @@
    "title": "Why do your ears pop on an airplane?",
    "subject": "body",
    "views": 30,
-   "rel_views": 0.492,
+   "rel_views": 0.488,
    "rel_retention": 1.0,
-   "score": 0.492
+   "score": 0.488
   },
   "Go66_xuVxwY": {
    "title": "Why does it hail on hot summer days instead of during winter?",
@@ -374,6 +382,14 @@
    "rel_views": 0.347,
    "rel_retention": 1.0,
    "score": 0.347
+  },
+  "vJWe9-y1rmU": {
+   "title": "How does a shrimp punch as fast as a bullet?",
+   "subject": "animals",
+   "views": 13,
+   "rel_views": 0.283,
+   "rel_retention": 1.0,
+   "score": 0.283
   },
   "9LuJ-AjdzHY": {
    "title": "Do you know why popcorn pops?",
