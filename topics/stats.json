@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-19 15:46Z",
+ "checked": "2026-12-20 16:02Z",
  "source": "YouTube Data API + YouTube Analytics API",
  "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
  "subscribers": 27,
@@ -16,7 +16,7 @@
    "title": "Why does this beetle shoot boiling spray from its bottom?",
    "published": "2026-12-17",
    "privacy": "public",
-   "views": 368,
+   "views": 370,
    "likes": 2,
    "comments": 0
   },
@@ -88,7 +88,7 @@
    "title": "Why do you shiver when you have a high fever?",
    "published": "2026-12-12",
    "privacy": "public",
-   "views": 74,
+   "views": 75,
    "likes": 1,
    "comments": 0
   },
