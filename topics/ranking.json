@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-20 16:02Z",
+ "checked": "2026-12-21 20:09Z",
  "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
  "method": "views vs Shorts posted within 4 days x avg % watched vs channel median; winner 2+ Shorts and score >= 1.2, loser 3+ and < 0.6",
  "subjects": {
@@ -8,7 +8,7 @@
    "score": 0.88,
    "status": "testing",
    "weight": 1,
-   "views": 5128,
+   "views": 5129,
    "avg_view_pct": null,
    "best": "Why does this beetle shoot boiling spray from its bottom?"
   },
@@ -62,7 +62,7 @@
    "score": 0.55,
    "status": "loser",
    "weight": 0,
-   "views": 1924,
+   "views": 1925,
    "avg_view_pct": null,
    "best": "How do Death Valley's rocks move by themselves?"
   },
@@ -98,10 +98,10 @@
   "YRtxTZx8lV8": {
    "title": "Why does this beetle shoot boiling spray from its bottom?",
    "subject": "animals",
-   "views": 370,
-   "rel_views": 9.024,
+   "views": 371,
+   "rel_views": 9.049,
    "rel_retention": 1.0,
-   "score": 9.024
+   "score": 9.049
   },
   "4-Lt4SVq48w": {
    "title": "How does a starfish with no brain find its way home?",
@@ -402,10 +402,10 @@
   "RYd40FrWInQ": {
    "title": "How do ancient trees in Petrified Forest turn into solid rock?",
    "subject": "places",
-   "views": 208,
-   "rel_views": 0.216,
+   "views": 209,
+   "rel_views": 0.217,
    "rel_retention": 1.0,
-   "score": 0.216
+   "score": 0.217
   },
   "eD6ajtjBAuw": {
    "title": "Why is space pitch black when the sun is right there?",

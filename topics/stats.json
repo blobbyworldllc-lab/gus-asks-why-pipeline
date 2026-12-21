@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-20 16:02Z",
+ "checked": "2026-12-21 20:09Z",
  "source": "YouTube Data API + YouTube Analytics API",
  "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
  "subscribers": 27,
@@ -16,7 +16,7 @@
    "title": "Why does this beetle shoot boiling spray from its bottom?",
    "published": "2026-12-17",
    "privacy": "public",
-   "views": 370,
+   "views": 371,
    "likes": 2,
    "comments": 0
   },
@@ -336,7 +336,7 @@
    "title": "How do ancient trees in Petrified Forest turn into solid rock?",
    "published": "2026-12-04",
    "privacy": "public",
-   "views": 208,
+   "views": 209,
    "likes": 2,
    "comments": 0
   },
