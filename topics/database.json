@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-22 12:55 ET",
+ "updated": "2026-12-22 14:27 ET",
  "counts": {
-  "posted": 3,
+  "posted": 4,
   "held": 1,
   "deleted": 1,
-  "queued": 43,
+  "queued": 42,
   "reserve": 5
  },
  "ideas": [
@@ -48,6 +48,18 @@
    "views": 13
   },
   {
+   "id": "01-sea-cucumber-guts",
+   "title": "Why does the sea cucumber shoot out its own guts?",
+   "status": "posted",
+   "date": "2026-12-22",
+   "video_id": "SRxQWBusEqw",
+   "why": "",
+   "proof": "",
+   "scripts": [
+    "used/2026-12-22-1830-01-sea-cucumber-guts.json"
+   ]
+  },
+  {
    "id": "onion",
    "title": "Do you know why onions make you cry?",
    "status": "held",
@@ -73,15 +85,15 @@
    ]
   },
   {
-   "id": "sea-cucumber-guts",
-   "title": "Why does the sea cucumber shoot out its own guts?",
+   "id": "cant-tickle-yourself",
+   "title": "Why can't you tickle yourself?",
    "status": "queued",
    "date": "2026-12-23",
    "video_id": "",
    "why": "weird animal or body fact",
-   "proof": "rattlesnake 968",
+   "proof": "wrinkly fingers 1.2K",
    "scripts": [
-    "queue/01-sea-cucumber-guts.json"
+    "queue/03-cant-tickle-yourself.json"
    ]
   },
   {
@@ -97,15 +109,15 @@
    ]
   },
   {
-   "id": "cant-tickle-yourself",
-   "title": "Why can't you tickle yourself?",
+   "id": "popsicle-accident",
+   "title": "How did a kid invent the Popsicle by accident?",
    "status": "queued",
    "date": "2026-12-24",
    "video_id": "",
-   "why": "weird animal or body fact",
-   "proof": "wrinkly fingers 1.2K",
+   "why": "inventions: surprising reason",
+   "proof": "",
    "scripts": [
-    "queue/03-cant-tickle-yourself.json"
+    "queue/05-popsicle-accident.json"
    ]
   },
   {
@@ -121,15 +133,15 @@
    ]
   },
   {
-   "id": "popsicle-accident",
-   "title": "How did a kid invent the Popsicle by accident?",
+   "id": "honey-never-spoils",
+   "title": "Why does honey never go bad?",
    "status": "queued",
    "date": "2026-12-25",
    "video_id": "",
-   "why": "inventions: surprising reason",
+   "why": "food: surprising reason",
    "proof": "",
    "scripts": [
-    "queue/05-popsicle-accident.json"
+    "queue/07-honey-never-spoils.json"
    ]
   },
   {
@@ -145,15 +157,15 @@
    ]
   },
   {
-   "id": "honey-never-spoils",
-   "title": "Why does honey never go bad?",
+   "id": "airplane-window-hole",
+   "title": "Why do airplane windows have a tiny hole?",
    "status": "queued",
    "date": "2026-12-26",
    "video_id": "",
-   "why": "food: surprising reason",
-   "proof": "",
+   "why": "clever everyday reason",
+   "proof": "airplane wing tips 1K",
    "scripts": [
-    "queue/07-honey-never-spoils.json"
+    "queue/09-airplane-window-hole.json"
    ]
   },
   {
@@ -169,15 +181,15 @@
    ]
   },
   {
-   "id": "airplane-window-hole",
-   "title": "Why do airplane windows have a tiny hole?",
+   "id": "brain-freeze",
+   "title": "Why does ice cream give you brain freeze?",
    "status": "queued",
    "date": "2026-12-27",
    "video_id": "",
-   "why": "clever everyday reason",
-   "proof": "airplane wing tips 1K",
+   "why": "weird animal or body fact",
+   "proof": "wrinkly fingers 1.2K",
    "scripts": [
-    "queue/09-airplane-window-hole.json"
+    "queue/11-brain-freeze.json"
    ]
   },
   {
@@ -193,18 +205,6 @@
    ]
   },
   {
-   "id": "brain-freeze",
-   "title": "Why does ice cream give you brain freeze?",
-   "status": "queued",
-   "date": "2026-12-28",
-   "video_id": "",
-   "why": "weird animal or body fact",
-   "proof": "wrinkly fingers 1.2K",
-   "scripts": [
-    "queue/11-brain-freeze.json"
-   ]
-  },
-  {
    "id": "horned-lizard-blood",
    "title": "Why does this lizard squirt blood from its eyes?",
    "status": "queued",
@@ -214,6 +214,30 @@
    "proof": "toad/beetle 1K",
    "scripts": [
     "queue/12-horned-lizard-blood.json"
+   ]
+  },
+  {
+   "id": "what-if-earth-stopped-spinning",
+   "title": "What if Earth suddenly stopped spinning?",
+   "status": "queued",
+   "date": "2026-12-28",
+   "video_id": "",
+   "why": "what if",
+   "proof": "his pick: oxygen-vanishing video (Dec 16)",
+   "scripts": [
+    "queue/13-what-if-earth-stopped-spinning.json"
+   ]
+  },
+  {
+   "id": "mars-red",
+   "title": "Why is Mars red?",
+   "status": "queued",
+   "date": "2026-12-29",
+   "video_id": "",
+   "why": "space: surprising reason",
+   "proof": "",
+   "scripts": [
+    "queue/15-mars-red.json"
    ]
   },
   {
@@ -229,27 +253,15 @@
    ]
   },
   {
-   "id": "what-if-earth-stopped-spinning",
-   "title": "What if Earth suddenly stopped spinning?",
-   "status": "queued",
-   "date": "2026-12-29",
-   "video_id": "",
-   "why": "what if",
-   "proof": "his pick: oxygen-vanishing video (Dec 16)",
-   "scripts": [
-    "queue/13-what-if-earth-stopped-spinning.json"
-   ]
-  },
-  {
-   "id": "mars-red",
-   "title": "Why is Mars red?",
+   "id": "goosebumps",
+   "title": "Why do you get goosebumps?",
    "status": "queued",
    "date": "2026-12-30",
    "video_id": "",
-   "why": "space: surprising reason",
-   "proof": "",
+   "why": "weird animal or body fact",
+   "proof": "yawn 940",
    "scripts": [
-    "queue/15-mars-red.json"
+    "queue/17-goosebumps.json"
    ]
   },
   {
@@ -265,15 +277,15 @@
    ]
   },
   {
-   "id": "goosebumps",
-   "title": "Why do you get goosebumps?",
+   "id": "pistol-shrimp",
+   "title": "How does a tiny shrimp snap so hard the water flashes?",
    "status": "queued",
    "date": "2026-12-31",
    "video_id": "",
-   "why": "weird animal or body fact",
-   "proof": "yawn 940",
+   "why": "explosion reveal, rare ocean fact",
+   "proof": "",
    "scripts": [
-    "queue/17-goosebumps.json"
+    "queue/19-pistol-shrimp.json"
    ]
   },
   {
@@ -289,15 +301,15 @@
    ]
   },
   {
-   "id": "pistol-shrimp",
-   "title": "How does a tiny shrimp snap so hard the water flashes?",
+   "id": "archerfish",
+   "title": "How does the archerfish shoot bugs out of the air?",
    "status": "queued",
    "date": "2027-01-01",
    "video_id": "",
-   "why": "explosion reveal, rare ocean fact",
-   "proof": "",
+   "why": "animal trick",
+   "proof": "rattlesnake/rat 968",
    "scripts": [
-    "queue/19-pistol-shrimp.json"
+    "queue/21-archerfish.json"
    ]
   },
   {
@@ -313,18 +325,6 @@
    ]
   },
   {
-   "id": "archerfish",
-   "title": "How does the archerfish shoot bugs out of the air?",
-   "status": "queued",
-   "date": "2027-01-02",
-   "video_id": "",
-   "why": "animal trick",
-   "proof": "rattlesnake/rat 968",
-   "scripts": [
-    "queue/21-archerfish.json"
-   ]
-  },
-  {
    "id": "bananas-curved",
    "title": "Why are bananas curved?",
    "status": "queued",
@@ -334,6 +334,30 @@
    "proof": "microwave 1K",
    "scripts": [
     "queue/22-bananas-curved.json"
+   ]
+  },
+  {
+   "id": "what-if-sun-vanished",
+   "title": "What if the Sun disappeared?",
+   "status": "queued",
+   "date": "2027-01-02",
+   "video_id": "",
+   "why": "what if",
+   "proof": "his pick: oxygen-vanishing video (Dec 16)",
+   "scripts": [
+    "queue/23-what-if-sun-vanished.json"
+   ]
+  },
+  {
+   "id": "life-jacket-orange",
+   "title": "Why are life jackets bright orange?",
+   "status": "queued",
+   "date": "2027-01-03",
+   "video_id": "",
+   "why": "everyday object reason, like lighthouse colors (1.3K)",
+   "proof": "lighthouse colors (1.3K",
+   "scripts": [
+    "queue/25-life-jacket-orange.json"
    ]
   },
   {
@@ -349,18 +373,6 @@
    ]
   },
   {
-   "id": "what-if-sun-vanished",
-   "title": "What if the Sun disappeared?",
-   "status": "queued",
-   "date": "2027-01-03",
-   "video_id": "",
-   "why": "what if",
-   "proof": "his pick: oxygen-vanishing video (Dec 16)",
-   "scripts": [
-    "queue/23-what-if-sun-vanished.json"
-   ]
-  },
-  {
    "id": "electric-eel",
    "title": "How does an electric eel zap harder than a wall plug?",
    "status": "queued",
@@ -373,15 +385,15 @@
    ]
   },
   {
-   "id": "life-jacket-orange",
-   "title": "Why are life jackets bright orange?",
+   "id": "moon-same-face",
+   "title": "Why do we always see the same side of the Moon?",
    "status": "queued",
    "date": "2027-01-04",
    "video_id": "",
-   "why": "everyday object reason, like lighthouse colors (1.3K)",
-   "proof": "lighthouse colors (1.3K",
+   "why": "space: surprising reason",
+   "proof": "",
    "scripts": [
-    "queue/25-life-jacket-orange.json"
+    "queue/27-moon-same-face.json"
    ]
   },
   {
@@ -397,15 +409,27 @@
    ]
   },
   {
-   "id": "moon-same-face",
-   "title": "Why do we always see the same side of the Moon?",
+   "id": "what-if-tunnel-through-earth",
+   "title": "What if you jumped into a tunnel through the Earth?",
    "status": "queued",
    "date": "2027-01-05",
    "video_id": "",
-   "why": "space: surprising reason",
-   "proof": "",
+   "why": "what if",
+   "proof": "his pick: oxygen-vanishing video (Dec 16)",
    "scripts": [
-    "queue/27-moon-same-face.json"
+    "queue/29-what-if-tunnel-through-earth.json"
+   ]
+  },
+  {
+   "id": "hagfish-slime",
+   "title": "How does a hagfish fill a bucket with slime in seconds?",
+   "status": "queued",
+   "date": "2027-01-06",
+   "video_id": "",
+   "why": "weird animal or body fact",
+   "proof": "toad 1K",
+   "scripts": [
+    "queue/31-hagfish-slime.json"
    ]
   },
   {
@@ -421,18 +445,6 @@
    ]
   },
   {
-   "id": "what-if-tunnel-through-earth",
-   "title": "What if you jumped into a tunnel through the Earth?",
-   "status": "queued",
-   "date": "2027-01-06",
-   "video_id": "",
-   "why": "what if",
-   "proof": "his pick: oxygen-vanishing video (Dec 16)",
-   "scripts": [
-    "queue/29-what-if-tunnel-through-earth.json"
-   ]
-  },
-  {
    "id": "bread-holes",
    "title": "Why is bread full of tiny holes?",
    "status": "queued",
@@ -445,15 +457,27 @@
    ]
   },
   {
-   "id": "hagfish-slime",
-   "title": "How does a hagfish fill a bucket with slime in seconds?",
+   "id": "what-if-jump-on-moon",
+   "title": "What if you jumped on the Moon?",
    "status": "queued",
    "date": "2027-01-07",
    "video_id": "",
-   "why": "weird animal or body fact",
-   "proof": "toad 1K",
+   "why": "what if",
+   "proof": "his pick: oxygen-vanishing video (Dec 16)",
    "scripts": [
-    "queue/31-hagfish-slime.json"
+    "queue/33-what-if-jump-on-moon.json"
+   ]
+  },
+  {
+   "id": "school-bus-yellow",
+   "title": "Why are school buses yellow?",
+   "status": "queued",
+   "date": "2027-01-08",
+   "video_id": "",
+   "why": "everyday object kids see daily, like lighthouse colors (1.3K)",
+   "proof": "lighthouse colors (1.3K",
+   "scripts": [
+    "queue/35-school-bus-yellow.json"
    ]
   },
   {
@@ -469,18 +493,6 @@
    ]
   },
   {
-   "id": "what-if-jump-on-moon",
-   "title": "What if you jumped on the Moon?",
-   "status": "queued",
-   "date": "2027-01-08",
-   "video_id": "",
-   "why": "what if",
-   "proof": "his pick: oxygen-vanishing video (Dec 16)",
-   "scripts": [
-    "queue/33-what-if-jump-on-moon.json"
-   ]
-  },
-  {
    "id": "hippo-red-sweat",
    "title": "Why do hippos look like they sweat blood?",
    "status": "queued",
@@ -493,15 +505,15 @@
    ]
   },
   {
-   "id": "school-bus-yellow",
-   "title": "Why are school buses yellow?",
+   "id": "velcro-burrs",
+   "title": "How did a dog walk lead to Velcro?",
    "status": "queued",
    "date": "2027-01-09",
    "video_id": "",
-   "why": "everyday object kids see daily, like lighthouse colors (1.3K)",
-   "proof": "lighthouse colors (1.3K",
+   "why": "inventions: surprising reason",
+   "proof": "",
    "scripts": [
-    "queue/35-school-bus-yellow.json"
+    "queue/37-velcro-burrs.json"
    ]
   },
   {
@@ -517,15 +529,15 @@
    ]
   },
   {
-   "id": "velcro-burrs",
-   "title": "How did a dog walk lead to Velcro?",
+   "id": "what-if-no-friction",
+   "title": "What if friction disappeared?",
    "status": "queued",
    "date": "2027-01-10",
    "video_id": "",
-   "why": "inventions: surprising reason",
-   "proof": "",
+   "why": "what if",
+   "proof": "his pick: oxygen-vanishing video (Dec 16)",
    "scripts": [
-    "queue/37-velcro-burrs.json"
+    "queue/39-what-if-no-friction.json"
    ]
   },
   {
@@ -541,15 +553,27 @@
    ]
   },
   {
-   "id": "what-if-no-friction",
-   "title": "What if friction disappeared?",
+   "id": "what-if-earth-had-rings",
+   "title": "What if Earth had rings like Saturn?",
    "status": "queued",
    "date": "2027-01-11",
    "video_id": "",
    "why": "what if",
    "proof": "his pick: oxygen-vanishing video (Dec 16)",
    "scripts": [
-    "queue/39-what-if-no-friction.json"
+    "queue/41-what-if-earth-had-rings.json"
+   ]
+  },
+  {
+   "id": "axolotl-regrow",
+   "title": "How does the axolotl grow back a lost leg?",
+   "status": "queued",
+   "date": "2027-01-12",
+   "video_id": "",
+   "why": "weird animal or body fact",
+   "proof": "starfish 962",
+   "scripts": [
+    "queue/43-axolotl-regrow.json"
    ]
   },
   {
@@ -562,30 +586,6 @@
    "proof": "wombat 1.3K",
    "scripts": [
     "queue/42-koala-fingerprints.json"
-   ]
-  },
-  {
-   "id": "what-if-earth-had-rings",
-   "title": "What if Earth had rings like Saturn?",
-   "status": "queued",
-   "date": "2027-01-12",
-   "video_id": "",
-   "why": "what if",
-   "proof": "his pick: oxygen-vanishing video (Dec 16)",
-   "scripts": [
-    "queue/41-what-if-earth-had-rings.json"
-   ]
-  },
-  {
-   "id": "axolotl-regrow",
-   "title": "How does the axolotl grow back a lost leg?",
-   "status": "queued",
-   "date": "2027-01-13",
-   "video_id": "",
-   "why": "weird animal or body fact",
-   "proof": "starfish 962",
-   "scripts": [
-    "queue/43-axolotl-regrow.json"
    ]
   },
   {
@@ -716,6 +716,16 @@
    "video_id": "",
    "why": "strange place mystery, like Death Valley rocks (1K)",
    "proof": "Death Valley rocks (1K",
+   "scripts": []
+  },
+  {
+   "id": "sea-cucumber-guts",
+   "title": "",
+   "status": "new",
+   "date": "",
+   "video_id": "",
+   "why": "weird animal or body fact",
+   "proof": "rattlesnake 968",
    "scripts": []
   },
   {
@@ -1350,9 +1360,9 @@
    "views": 13
   },
   {
-   "file": "queue/01-sea-cucumber-guts.json",
+   "file": "used/2026-12-22-1830-01-sea-cucumber-guts.json",
    "title": "Why does the sea cucumber shoot out its own guts?",
-   "status": "queued",
+   "status": "posted",
    "lines": [
     "Do you know which animal shoots its own guts at enemies? Its secret escape is super weird!",
     "When a crab attacks the sea cucumber... it squeezes hard... and wait for it...",
@@ -1380,10 +1390,11 @@
    "facts": [],
    "why_views": "Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake)",
    "subject": "animals",
-   "order": 1,
-   "planned_date": "2026-12-23",
-   "slot": "12:00",
-   "topic": "sea-cucumber-guts"
+   "date": "2026-12-22",
+   "slot": "18:30",
+   "video_id": "SRxQWBusEqw",
+   "topic": "01-sea-cucumber-guts",
+   "note": "Uploaded with a publish time; goes public at the slot."
   },
   {
    "file": "queue/02-ship-red-green-lights.json",
@@ -1420,9 +1431,9 @@
    ],
    "why_views": "nautical sequel to port and starboard (1.3K)",
    "subject": "ships",
-   "order": 2,
+   "order": 1,
    "planned_date": "2026-12-23",
-   "slot": "18:30",
+   "slot": "12:00",
    "topic": "ship-red-green-lights"
   },
   {
@@ -1456,9 +1467,9 @@
    "facts": [],
    "why_views": "Surprising reason behind something kids feel every day, the type that got 1K+ views (wrinkly fingers, stomach acid)",
    "subject": "body",
-   "order": 3,
-   "planned_date": "2026-12-24",
-   "slot": "12:00",
+   "order": 2,
+   "planned_date": "2026-12-23",
+   "slot": "18:30",
    "topic": "cant-tickle-yourself"
   },
   {
@@ -1492,9 +1503,9 @@
    "facts": [],
    "why_views": "what if: a huge imaginary change answered with real science, like the oxygen-vanishing video picked Dec 16",
    "subject": "what if",
-   "order": 4,
+   "order": 3,
    "planned_date": "2026-12-24",
-   "slot": "18:30",
+   "slot": "12:00",
    "topic": "what-if-oxygen-vanished"
   },
   {
@@ -1532,9 +1543,9 @@
    ],
    "why_views": "inventions: surprising reason behind something kids know",
    "subject": "inventions",
-   "order": 5,
-   "planned_date": "2026-12-25",
-   "slot": "12:00",
+   "order": 4,
+   "planned_date": "2026-12-24",
+   "slot": "18:30",
    "topic": "popsicle-accident"
   },
   {
@@ -1568,9 +1579,9 @@
    "facts": [],
    "why_views": "Weird animal habit with a clear answer, the type of the 1.3K wombat Short",
    "subject": "animals",
-   "order": 6,
+   "order": 5,
    "planned_date": "2026-12-25",
-   "slot": "18:30",
+   "slot": "12:00",
    "topic": "sloth-poop-answer"
   },
   {
@@ -1608,9 +1619,9 @@
    ],
    "why_views": "food: surprising reason behind something kids know",
    "subject": "food",
-   "order": 7,
-   "planned_date": "2026-12-26",
-   "slot": "12:00",
+   "order": 6,
+   "planned_date": "2026-12-25",
+   "slot": "18:30",
    "topic": "honey-never-spoils"
   },
   {
@@ -1648,9 +1659,9 @@
    ],
    "why_views": "history: surprising reason behind something kids know",
    "subject": "history",
-   "order": 8,
+   "order": 7,
    "planned_date": "2026-12-26",
-   "slot": "18:30",
+   "slot": "12:00",
    "topic": "phone-hello"
   },
   {
@@ -1684,9 +1695,9 @@
    "facts": [],
    "why_views": "Hidden detail on a thing kids have seen, the type of the 1K airplane wing tips Short",
    "subject": "everyday things",
-   "order": 9,
-   "planned_date": "2026-12-27",
-   "slot": "12:00",
+   "order": 8,
+   "planned_date": "2026-12-26",
+   "slot": "18:30",
    "topic": "airplane-window-hole"
   },
   {
@@ -1724,9 +1735,9 @@
    ],
    "why_views": "everyday science surprise, like roller coaster (1.1K)",
    "subject": "ships",
-   "order": 10,
+   "order": 9,
    "planned_date": "2026-12-27",
-   "slot": "18:30",
+   "slot": "12:00",
    "topic": "steel-ship-floats"
   },
   {
@@ -1760,9 +1771,9 @@
    "facts": [],
    "why_views": "Surprising reason behind something kids feel every day, the type that got 1K+ views (wrinkly fingers, stomach acid)",
    "subject": "body",
-   "order": 11,
-   "planned_date": "2026-12-28",
-   "slot": "12:00",
+   "order": 10,
+   "planned_date": "2026-12-27",
+   "slot": "18:30",
    "topic": "brain-freeze"
   },
   {
@@ -1796,9 +1807,9 @@
    "facts": [],
    "why_views": "Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake)",
    "subject": "animals",
-   "order": 12,
+   "order": 11,
    "planned_date": "2026-12-28",
-   "slot": "18:30",
+   "slot": "12:00",
    "topic": "horned-lizard-blood"
   },
   {
@@ -1832,9 +1843,9 @@
    "facts": [],
    "why_views": "what if, like his pick: oxygen-vanishing video (Dec 16)",
    "subject": "what if",
-   "order": 13,
-   "planned_date": "2026-12-29",
-   "slot": "12:00",
+   "order": 12,
+   "planned_date": "2026-12-28",
+   "slot": "18:30",
    "topic": "what-if-earth-stopped-spinning"
   },
   {
@@ -1868,9 +1879,9 @@
    "facts": [],
    "why_views": "Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake)",
    "subject": "animals",
-   "order": 14,
+   "order": 13,
    "planned_date": "2026-12-29",
-   "slot": "18:30",
+   "slot": "12:00",
    "topic": "octopus-three-hearts"
   },
   {
@@ -1908,9 +1919,9 @@
    ],
    "why_views": "space: surprising reason behind something kids know",
    "subject": "space",
-   "order": 15,
-   "planned_date": "2026-12-30",
-   "slot": "12:00",
+   "order": 14,
+   "planned_date": "2026-12-29",
+   "slot": "18:30",
    "topic": "mars-red"
   },
   {
@@ -1948,9 +1959,9 @@
    ],
    "why_views": "hidden reason behind a machine, like airplane wing tips (1K)",
    "subject": "ships",
-   "order": 16,
+   "order": 15,
    "planned_date": "2026-12-30",
-   "slot": "18:30",
+   "slot": "12:00",
    "topic": "ship-bulb-bow"
   },
   {
@@ -1984,9 +1995,9 @@
    "facts": [],
    "why_views": "Surprising reason behind something kids feel every day, the type that got 1K+ views (wrinkly fingers, stomach acid)",
    "subject": "body",
-   "order": 17,
-   "planned_date": "2026-12-31",
-   "slot": "12:00",
+   "order": 16,
+   "planned_date": "2026-12-30",
+   "slot": "18:30",
    "topic": "goosebumps"
   },
   {
@@ -2020,9 +2031,9 @@
    "facts": [],
    "why_views": "what if, like his pick: oxygen-vanishing video (Dec 16)",
    "subject": "what if",
-   "order": 18,
+   "order": 17,
    "planned_date": "2026-12-31",
-   "slot": "18:30",
+   "slot": "12:00",
    "topic": "what-if-moon-disappeared"
   },
   {
@@ -2056,9 +2067,9 @@
    "facts": [],
    "why_views": "Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake)",
    "subject": "animals",
-   "order": 19,
-   "planned_date": "2027-01-01",
-   "slot": "12:00",
+   "order": 18,
+   "planned_date": "2026-12-31",
+   "slot": "18:30",
    "topic": "pistol-shrimp"
   },
   {
@@ -2096,9 +2107,9 @@
    ],
    "why_views": "how a machine works, like microwave (1K)",
    "subject": "inventions",
-   "order": 20,
+   "order": 19,
    "planned_date": "2027-01-01",
-   "slot": "18:30",
+   "slot": "12:00",
    "topic": "submarine-dive"
   },
   {
@@ -2132,9 +2143,9 @@
    "facts": [],
    "why_views": "Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake)",
    "subject": "animals",
-   "order": 21,
-   "planned_date": "2027-01-02",
-   "slot": "12:00",
+   "order": 20,
+   "planned_date": "2027-01-01",
+   "slot": "18:30",
    "topic": "archerfish"
   },
   {
@@ -2168,9 +2179,9 @@
    "facts": [],
    "why_views": "Odd shape of an everyday food, the hidden-reason type that got 1K+ views",
    "subject": "food",
-   "order": 22,
+   "order": 21,
    "planned_date": "2027-01-02",
-   "slot": "18:30",
+   "slot": "12:00",
    "topic": "bananas-curved"
   },
   {
@@ -2204,9 +2215,9 @@
    "facts": [],
    "why_views": "what if, like his pick: oxygen-vanishing video (Dec 16)",
    "subject": "what if",
-   "order": 23,
-   "planned_date": "2027-01-03",
-   "slot": "12:00",
+   "order": 22,
+   "planned_date": "2027-01-02",
+   "slot": "18:30",
    "topic": "what-if-sun-vanished"
   },
   {
@@ -2244,9 +2255,9 @@
    ],
    "why_views": "nautical word origin, like port and starboard (1.3K)",
    "subject": "history",
-   "order": 24,
+   "order": 23,
    "planned_date": "2027-01-03",
-   "slot": "18:30",
+   "slot": "12:00",
    "topic": "ship-knots"
   },
   {
@@ -2284,9 +2295,9 @@
    ],
    "why_views": "everyday object reason, like lighthouse colors (1.3K)",
    "subject": "everyday things",
-   "order": 25,
-   "planned_date": "2027-01-04",
-   "slot": "12:00",
+   "order": 24,
+   "planned_date": "2027-01-03",
+   "slot": "18:30",
    "topic": "life-jacket-orange"
   },
   {
@@ -2320,9 +2331,9 @@
    "facts": [],
    "why_views": "Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake)",
    "subject": "animals",
-   "order": 26,
+   "order": 25,
    "planned_date": "2027-01-04",
-   "slot": "18:30",
+   "slot": "12:00",
    "topic": "electric-eel"
   },
   {
@@ -2360,9 +2371,9 @@
    ],
    "why_views": "space: surprising reason behind something kids know",
    "subject": "space",
-   "order": 27,
-   "planned_date": "2027-01-05",
-   "slot": "12:00",
+   "order": 26,
+   "planned_date": "2027-01-04",
+   "slot": "18:30",
    "topic": "moon-same-face"
   },
   {
@@ -2396,9 +2407,9 @@
    "facts": [],
    "why_views": "Pet superpower kids see at home, odd-animal type that got 1K+ views",
    "subject": "animals",
-   "order": 28,
+   "order": 27,
    "planned_date": "2027-01-05",
-   "slot": "18:30",
+   "slot": "12:00",
    "topic": "cats-land-feet"
   },
   {
@@ -2432,9 +2443,9 @@
    "facts": [],
    "why_views": "what if, like his pick: oxygen-vanishing video (Dec 16)",
    "subject": "what if",
-   "order": 29,
-   "planned_date": "2027-01-06",
-   "slot": "12:00",
+   "order": 28,
+   "planned_date": "2027-01-05",
+   "slot": "18:30",
    "topic": "what-if-tunnel-through-earth"
   },
   {
@@ -2472,9 +2483,9 @@
    ],
    "why_views": "inventions: surprising reason behind something kids know",
    "subject": "inventions",
-   "order": 30,
+   "order": 29,
    "planned_date": "2027-01-06",
-   "slot": "18:30",
+   "slot": "12:00",
    "topic": "slinky-accident"
   },
   {
@@ -2508,9 +2519,9 @@
    "facts": [],
    "why_views": "Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake)",
    "subject": "animals",
-   "order": 31,
-   "planned_date": "2027-01-07",
-   "slot": "12:00",
+   "order": 30,
+   "planned_date": "2027-01-06",
+   "slot": "18:30",
    "topic": "hagfish-slime"
   },
   {
@@ -2548,9 +2559,9 @@
    ],
    "why_views": "food: surprising reason behind something kids know",
    "subject": "food",
-   "order": 32,
+   "order": 31,
    "planned_date": "2027-01-07",
-   "slot": "18:30",
+   "slot": "12:00",
    "topic": "bread-holes"
   },
   {
@@ -2584,9 +2595,9 @@
    "facts": [],
    "why_views": "what if, like his pick: oxygen-vanishing video (Dec 16)",
    "subject": "what if",
-   "order": 33,
-   "planned_date": "2027-01-08",
-   "slot": "12:00",
+   "order": 32,
+   "planned_date": "2027-01-07",
+   "slot": "18:30",
    "topic": "what-if-jump-on-moon"
   },
   {
@@ -2624,9 +2635,9 @@
    ],
    "why_views": "history: surprising reason behind something kids know",
    "subject": "history",
-   "order": 34,
+   "order": 33,
    "planned_date": "2027-01-08",
-   "slot": "18:30",
+   "slot": "12:00",
    "topic": "sixty-minutes"
   },
   {
@@ -2664,9 +2675,9 @@
    ],
    "why_views": "everyday object kids see daily, like lighthouse colors (1.3K)",
    "subject": "everyday things",
-   "order": 35,
-   "planned_date": "2027-01-09",
-   "slot": "12:00",
+   "order": 34,
+   "planned_date": "2027-01-08",
+   "slot": "18:30",
    "topic": "school-bus-yellow"
   },
   {
@@ -2700,9 +2711,9 @@
    "facts": [],
    "why_views": "Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake)",
    "subject": "animals",
-   "order": 36,
+   "order": 35,
    "planned_date": "2027-01-09",
-   "slot": "18:30",
+   "slot": "12:00",
    "topic": "hippo-red-sweat"
   },
   {
@@ -2740,9 +2751,9 @@
    ],
    "why_views": "inventions: surprising reason behind something kids know",
    "subject": "inventions",
-   "order": 37,
-   "planned_date": "2027-01-10",
-   "slot": "12:00",
+   "order": 36,
+   "planned_date": "2027-01-09",
+   "slot": "18:30",
    "topic": "velcro-burrs"
   },
   {
@@ -2776,9 +2787,9 @@
    "facts": [],
    "why_views": "Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake)",
    "subject": "animals",
-   "order": 38,
+   "order": 37,
    "planned_date": "2027-01-10",
-   "slot": "18:30",
+   "slot": "12:00",
    "topic": "immortal-jellyfish"
   },
   {
@@ -2812,9 +2823,9 @@
    "facts": [],
    "why_views": "what if, like his pick: oxygen-vanishing video (Dec 16)",
    "subject": "what if",
-   "order": 39,
-   "planned_date": "2027-01-11",
-   "slot": "12:00",
+   "order": 38,
+   "planned_date": "2027-01-10",
+   "slot": "18:30",
    "topic": "what-if-no-friction"
   },
   {
@@ -2848,9 +2859,9 @@
    "facts": [],
    "why_views": "Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake)",
    "subject": "animals",
-   "order": 40,
+   "order": 39,
    "planned_date": "2027-01-11",
-   "slot": "18:30",
+   "slot": "12:00",
    "topic": "dolphins-half-brain"
   },
   {
@@ -2884,9 +2895,9 @@
    "facts": [],
    "why_views": "what if, like his pick: oxygen-vanishing video (Dec 16)",
    "subject": "what if",
-   "order": 41,
-   "planned_date": "2027-01-12",
-   "slot": "12:00",
+   "order": 40,
+   "planned_date": "2027-01-11",
+   "slot": "18:30",
    "topic": "what-if-earth-had-rings"
   },
   {
@@ -2920,9 +2931,9 @@
    "facts": [],
    "why_views": "Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake)",
    "subject": "animals",
-   "order": 42,
+   "order": 41,
    "planned_date": "2027-01-12",
-   "slot": "18:30",
+   "slot": "12:00",
    "topic": "koala-fingerprints"
   },
   {
@@ -2956,9 +2967,9 @@
    "facts": [],
    "why_views": "Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake)",
    "subject": "animals",
-   "order": 43,
-   "planned_date": "2027-01-13",
-   "slot": "12:00",
+   "order": 42,
+   "planned_date": "2027-01-12",
+   "slot": "18:30",
    "topic": "axolotl-regrow"
   },
   {
@@ -3140,7 +3151,7 @@
   }
  ],
  "channel": {
-  "checked": "2026-12-22 17:55Z",
+  "checked": "2026-12-22 19:23Z",
   "source": "YouTube Data API + YouTube Analytics API",
   "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
   "subscribers": 27,
