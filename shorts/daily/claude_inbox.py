@@ -114,6 +114,11 @@ def winner_gate(spec):
 def make_video(spec, work: Path) -> Path:
     """Narrate, render and check one Short; returns the checked MP4 (no upload)."""
     work.mkdir(parents=True, exist_ok=True)
+    # Every Short is code-drawn now (owner 2026-12-22: zero Gemini picture calls). A script with no
+    # "draw" block gets a free plan built in code from its own narration (codeart/autoplan.py).
+    sys.path.insert(0, str(ROOT / "codeart"))
+    import autoplan
+    autoplan.ensure(spec)
     if spec.get("draw") and spec.get("engine", "code") == "code":
         # Free code-drawn style (owner 2026-12-17): Captain Gus, bold colors, Twemoji, no picture API.
         import importlib.util as _iu, shutil as _sh
