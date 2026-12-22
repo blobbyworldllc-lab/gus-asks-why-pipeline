@@ -1,61 +1,65 @@
 {
- "title": "Why does the sea cucumber shoot out its own guts?",
- "description": "Do you know which animal shoots its own guts at enemies?\nNew why, every day. #Shorts #Why #ScienceForKids",
+ "title": "Why do sloths climb all the way down to poop?",
+ "description": "Why do sloths climb all the way down to poop? Here's the answer.\nNew why, every day. #Shorts #Why #ScienceForKids",
  "tags": [
-  "sea cucumber",
-  "ocean",
+  "sloth",
+  "animals",
   "why"
  ],
  "lines": [
-  "Do you know which animal shoots its own guts at enemies? Its secret escape is super weird!",
-  "When a crab attacks the sea cucumber... it squeezes hard... and wait for it...",
-  "Pop! Out shoot its insides, sticky and messy, and the crab gets tangled. Then it grows them back like magic. Now you know the grossest escape in the ocean!"
+  "Do you know why sloths climb all the way down a tree just to poop? It's a secret jungle trick!",
+  "Once a week, a sloth creeps down... slowly... and wait... tiny moths hiding in its fur lay eggs in the poop...",
+  "Boom! Scientists think the baby moths fly back into its fur and help green algae grow, so the sloth gets a snack and camouflage. The smell also helps sloths find each other. Now you know!"
  ],
  "scenes": [
   {
    "file": "scene1.mp4",
    "seconds": 7,
-   "caption": "It shoots out its insides?"
+   "caption": "Why climb all the way down?"
   },
   {
    "file": "scene2.mp4",
    "seconds": 7,
-   "caption": "Squeeze... wait for it..."
+   "caption": "Moths lay eggs in it..."
   },
   {
    "file": "scene3.mp4",
-   "seconds": 7,
-   "caption": "POP! Then it grows them back!"
+   "seconds": 8,
+   "caption": "BOOM! Moths, algae, snack!"
   }
  ],
  "subject": "animals",
- "why_views": "Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake)",
- "id": "sea-cucumber-guts-2026-12-22-1830",
- "date": "2026-12-22",
- "publish_time_et": "18:30",
- "queue_file": "01-sea-cucumber-guts.json",
+ "why_views": "Weird animal habit with a clear answer, the type of the 1.3K wombat Short",
+ "id": "sloth-poop-answer-2026-12-23-1200",
+ "date": "2026-12-23",
+ "publish_time_et": "12:00",
+ "queue_file": "01-sloth-poop-answer.json",
  "draw": {
-  "theme": "reef",
+  "theme": "forest",
   "hook": {
    "emoji": "❓",
-   "question": "ANIMAL SHOOTS ITS OWN GUTS?"
+   "question": "SLOTHS CLIMB?"
   },
   "middle": {
    "painter": "g_chain",
    "steps": [
     {
      "emoji": "👀",
-     "label": "CRAB ATTACKS THE SEA"
+     "label": "SLOTH CREEPS DOWN"
     },
     {
      "emoji": "⚡",
-     "label": "SQUEEZES HARD"
+     "label": "SLOWLY"
+    },
+    {
+     "emoji": "✨",
+     "label": "TINY MOTHS HIDING"
     }
    ]
   },
   "payoff": {
    "emoji": "💡",
-   "answer": "GROSSEST ESCAPE IN THE OCEAN"
+   "answer": "SCIENTISTS THINK THE BABY MOTHS FLY BACK"
   }
  },
  "draw_source": "autoplan",

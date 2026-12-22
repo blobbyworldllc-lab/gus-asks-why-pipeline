@@ -1,9 +1,17 @@
 {
- "checked": "2026-12-22 19:23Z",
+ "checked": "2026-12-22 19:59Z",
  "source": "YouTube Data API + YouTube Analytics API",
  "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
  "subscribers": 27,
  "videos": {
+  "SRxQWBusEqw": {
+   "title": "Why does the sea cucumber shoot out its own guts?",
+   "published": "2026-12-22",
+   "privacy": "private",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
   "vJWe9-y1rmU": {
    "title": "How does a shrimp punch as fast as a bullet?",
    "published": "2026-12-17",
@@ -48,7 +56,7 @@
    "title": "Why reading in a car makes you sick",
    "published": "2026-12-14",
    "privacy": "public",
-   "views": 20,
+   "views": 21,
    "likes": 2,
    "comments": 0
   },
