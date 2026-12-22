@@ -26,13 +26,10 @@ Scripts:
 
 
 def _emoji_ok(e: str) -> bool:
-    try:
-        sys.path.insert(0, str(ROOT / "codeart"))
-        import emoji
-        emoji.fetch(e)
-        return True
-    except Exception:
-        return False
+    """Twemoji has this icon (checked over HTTP, so it works before cairo is installed on the runner)."""
+    sys.path.insert(0, str(ROOT / "codeart"))
+    import autoplan
+    return autoplan.icon_ok(e)
 
 
 def valid(d: dict) -> str | None:
