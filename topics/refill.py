@@ -16,7 +16,8 @@ import requests
 
 ROOT = Path(__file__).resolve().parents[1]
 API = "https://generativelanguage.googleapis.com/v1beta"
-TEXT_MODELS = ["gemini-2.5-flash", "gemini-flash-latest", "gemini-2.0-flash"]
+TEXT_MODELS = ["gemini-flash-latest", "gemini-2.5-flash", "gemini-flash-lite-latest", "gemini-2.5-flash-lite",
+               "gemini-2.0-flash"]   # text only; any other listed flash text model is tried after these
 FAMILIES = [  # owner 2026-12-17: "Everything can be there" - rotate all of these
     "animals: a real, surprising animal trick or body part (like a beetle that sprays boiling spray)",
     "space: the Moon, planets, Sun or stars (like why we always see the same side of the Moon)",
@@ -39,7 +40,10 @@ def key():
     return k
 
 
-def ask(k, model, prompt):
+_TEXT_CANDIDATES: list = []   # text models this key lists, best first (filled by pick_model)
+
+
+def _ask_one(k, model, prompt):
     r = requests.post(f"{API}/models/{model}:generateContent", headers={"x-goog-api-key": k}, timeout=120,
                       json={"contents": [{"parts": [{"text": prompt}]}],
                             "generationConfig": {"responseMimeType": "application/json", "temperature": 0.9}})
@@ -47,14 +51,33 @@ def ask(k, model, prompt):
     return json.loads(r.json()["candidates"][0]["content"]["parts"][0]["text"])
 
 
+def ask(k, model, prompt):
+    """One TEXT call (never a picture model). If a listed model is retired (404 on generateContent, as
+    gemini-2.5-flash was on 2026-12-22), move on to the next text model this key lists."""
+    tried, last = [], None
+    for m in [model] + [x for x in _TEXT_CANDIDATES if x != model]:
+        try:
+            return _ask_one(k, m, prompt)
+        except requests.HTTPError as e:
+            last = e; tried.append(m)
+            if e.response is None or e.response.status_code not in (400, 403, 404):
+                raise
+            print(f"text model {m} not usable ({e.response.status_code}), trying the next one")
+    raise RuntimeError(f"no usable text model (tried {tried}): {last}")
+
+
 def pick_model(k):
     r = requests.get(f"{API}/models", headers={"x-goog-api-key": k}, params={"pageSize": 1000}, timeout=30)
     r.raise_for_status()
-    have = {m["name"].split("/")[-1] for m in r.json().get("models", [])}
-    for m in TEXT_MODELS:
-        if m in have:
-            return m
-    raise RuntimeError(f"no text model among {TEXT_MODELS}")
+    have = [m["name"].split("/")[-1] for m in r.json().get("models", [])
+            if "generateContent" in m.get("supportedGenerationMethods", [])]
+    text = [m for m in have if re.match(r"gemini-.*flash", m)
+            and not re.search(r"image|tts|audio|live|embed|vision|exp|thinking", m)]
+    ordered = [m for m in TEXT_MODELS if m in text] + sorted((m for m in text if m not in TEXT_MODELS), reverse=True)
+    if not ordered:
+        raise RuntimeError(f"no text model among {TEXT_MODELS} or any listed flash model")
+    _TEXT_CANDIDATES[:] = ordered
+    return ordered[0]
 
 
 def gates():

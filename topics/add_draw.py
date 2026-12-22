@@ -66,25 +66,49 @@ def valid(d: dict) -> str | None:
 
 
 def main() -> int:
+    """Gemini TEXT plans when the key can make them, then the free code planner (codeart/autoplan.py)
+    for every script still without one, so no queued script ever lacks a plan (owner 2026-12-22)."""
     todo = [p for p in sorted(QUEUE.glob("*.json")) if "draw" not in json.loads(p.read_text())]
     if not todo:
         print("draw plans: every queued script has one"); return 0
-    sys.path.insert(0, str(ROOT / "topics"))
-    import refill
-    k = refill.key(); model = refill.pick_model(k)
-    scripts = "\n".join(json.dumps({"file": p.name, "lines": json.loads(p.read_text())["lines"]}) for p in todo)
-    plans = refill.ask(k, model, PROMPT.format(themes=sorted(THEMES), scripts=scripts)).get("plans", [])
     added = 0
-    for plan in plans:
-        p = QUEUE / str(plan.pop("file", ""))
-        if p not in todo:
+    try:
+        sys.path.insert(0, str(ROOT / "topics"))
+        import refill
+        k = refill.key(); model = refill.pick_model(k)
+        scripts = "\n".join(json.dumps({"file": p.name, "lines": json.loads(p.read_text())["lines"]}) for p in todo)
+        plans = refill.ask(k, model, PROMPT.format(themes=sorted(THEMES), scripts=scripts)).get("plans", [])
+        for plan in plans:
+            p = QUEUE / str(plan.pop("file", ""))
+            if p not in todo:
+                continue
+            why = valid(plan)
+            if why:
+                print(f"draw plan for {p.name} dropped: {why}"); continue
+            s = json.loads(p.read_text()); s["draw"] = plan
+            p.write_text(json.dumps(s, indent=1, ensure_ascii=False) + "\n"); added += 1
+        print(f"draw plans: Gemini text added {added} of {len(todo)} with {model}")
+    except Exception as e:   # no key, retired model, quota: the free planner below still covers every script
+        print(f"draw plans: Gemini text skipped ({e}); using the free code planner")
+    sys.path.insert(0, str(ROOT / "codeart"))
+    import autoplan
+    free = 0
+    for p in todo:
+        s = json.loads(p.read_text())
+        if "draw" in s:
             continue
+        try:
+            plan = autoplan.plan(s)
+        except Exception as e:
+            print(f"free draw plan for {p.name} failed: {e}"); continue
         why = valid(plan)
+        if why:   # an icon Twemoji could not serve: fall back to the plain icons that always exist
+            plan = autoplan.safe_icons(plan); why = valid(plan)
         if why:
-            print(f"draw plan for {p.name} dropped: {why}"); continue
-        s = json.loads(p.read_text()); s["draw"] = plan
-        p.write_text(json.dumps(s, indent=1, ensure_ascii=False) + "\n"); added += 1
-    print(f"draw plans: added {added} of {len(todo)} with {model}")
+            print(f"free draw plan for {p.name} dropped: {why}"); continue
+        s["draw"] = plan; s["draw_source"] = "autoplan"
+        p.write_text(json.dumps(s, indent=1, ensure_ascii=False) + "\n"); free += 1
+    print(f"draw plans: free code planner added {free}")
     return 0
 
 

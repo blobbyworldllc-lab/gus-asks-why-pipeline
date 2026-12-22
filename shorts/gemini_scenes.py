@@ -1,141 +1,38 @@
-"""Make today's scenes with Gemini, no human (owner 2026-12-16).
+"""Get today's Short ready for the free code-drawn renderer. No Gemini picture calls, no cost.
 
-Reads topics/NEXT.json, asks a Gemini image model for one 9:16 picture per scene (scene 1's
-picture is passed back in as the character reference so Gus looks the same in every scene),
-adds slow camera motion with ffmpeg, and writes inbox/scene1..N.mp4 + inbox/latest.json.
-The existing daily run then checks, narrates, uploads and schedules.
+Owner 2026-12-22: "Switch gus-asks-why-pipeline to a $0 free code-drawn scene renderer ... zero Gemini
+image API calls". Every run since 2026-12-18 failed here with "NO PICTURE QUOTA on this Gemini key"
+because most queued scripts had no "draw" plan and fell through to Gemini pictures. That path is gone.
 
-Usage: python shorts/gemini_scenes.py [--probe]
-  --probe  only list which image models this key can use (no image is made, no cost).
-Key: GEMINI_API_KEY (or the first of GEMINI_API_KEYS) from repo secrets via ALL_SECRETS.
+Reads topics/NEXT.json, makes sure it has a "draw" plan (its own, or one built in code from its narration by
+codeart/autoplan.py), and writes inbox/latest.json. claude_inbox then draws every scene with code
+(Captain Gus, bold colors, Twemoji), narrates, checks and uploads.
+
+The file keeps its name because .github/workflows/auto_short.yml calls it (workflow files are not edited).
+Usage: python shorts/gemini_scenes.py [--probe]   (--probe only says which renderer is in use)
 """
 from __future__ import annotations
-import base64, json, os, re, shutil, subprocess, sys, time
+import json, sys
 from pathlib import Path
-import requests
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "shorts"))
-from clean_words import GROSS  # noqa: E402  (one list for the prompt rule and the check)
-API = "https://generativelanguage.googleapis.com/v1beta"
-PREFERRED = ["gemini-2.5-flash-image", "gemini-2.5-flash-image-preview",
-             "gemini-2.0-flash-preview-image-generation", "gemini-2.0-flash-exp-image-generation"]
-STYLE = ("Bold, bright, saturated flat cartoon for kids, Gus Asks Why style: Gus is a small cartoon "
-         "sea captain with a round white face, big round eyes, a navy blue captain's hat with a gold anchor "
-         "and a navy blue uniform with gold buttons, the same face and outfit in every picture. Strong clear "
-         "backgrounds (deep blue sea, green fields, night sky), clean simple shapes, vertical 9:16 frame, "
-         "subject centered with room at the top. "
-         "Absolutely no words, letters, numbers or captions in the picture. Keep it cute and clean: "
-         "never draw poop, pee, vomit, snot, blood, guts or slime in a realistic, big or gross way.")
-GROSS_RULE = ("This line mentions something gross. Do NOT make it the subject. Show it ONLY as one tiny, "
-              "cute cartoon icon (a small smiling emoji-style swirl or droplet, under one tenth of the "
-              "picture) popping up in a corner, and keep the main picture on the animal and Gus. "
-              "Nothing realistic, wet, piled up or disgusting.")
-
-
-def key() -> str:
-    sec = json.loads(os.environ.get("ALL_SECRETS", "{}"))
-    k = sec.get("GEMINI_API_KEY") or (sec.get("GEMINI_API_KEYS") or "").replace(",", " ").split()[:1]
-    k = k[0] if isinstance(k, list) and k else k
-    if not k:
-        raise SystemExit("NO GEMINI KEY: add repo secret GEMINI_API_KEY")
-    return k
-
-
-def image_models(k: str) -> list[str]:
-    r = requests.get(f"{API}/models", headers={"x-goog-api-key": k}, params={"pageSize": 1000}, timeout=30)
-    r.raise_for_status()
-    names = [m["name"].split("/", 1)[1] for m in r.json().get("models", [])
-             if "generateContent" in m.get("supportedGenerationMethods", []) and "image" in m["name"]
-             and "pro" not in m["name"]]          # flash only: keeps cost near 4 cents a picture (owner okayed ~12c/day)
-    return sorted(names, key=lambda n: PREFERRED.index(n) if n in PREFERRED else 99)
-
-
-def draw(k: str, model: str, prompt: str, ref: bytes | None) -> bytes:
-    parts = [{"text": prompt}]
-    if ref:
-        parts.append({"inline_data": {"mime_type": "image/png", "data": base64.b64encode(ref).decode()}})
-    body = {"contents": [{"parts": parts}],
-            "generationConfig": {"responseModalities": ["TEXT", "IMAGE"],
-                                 "imageConfig": {"aspectRatio": "9:16"}}}
-    for attempt in range(4):
-        r = requests.post(f"{API}/models/{model}:generateContent", headers={"x-goog-api-key": k},
-                          json=body, timeout=180)
-        if r.status_code == 400 and "imageConfig" in r.text:      # older models: no aspect option
-            body["generationConfig"].pop("imageConfig", None); continue
-        if r.status_code == 429 and "billing" in r.text:          # no picture quota on this key: retrying won't help
-            raise RuntimeError(f"{model}: NO PICTURE QUOTA on this Gemini key (free tier makes no pictures; "
-                               "link billing or credits to the key's project in Google AI Studio)")
-        if r.status_code in (429, 500, 503) and attempt < 3:
-            time.sleep(20 * (attempt + 1)); continue
-        if r.status_code != 200:
-            raise RuntimeError(f"{model}: HTTP {r.status_code} {r.text[:300]}")
-        for c in r.json().get("candidates", []):
-            for p in c.get("content", {}).get("parts", []):
-                d = p.get("inline_data") or p.get("inlineData")
-                if d and d.get("data"):
-                    return base64.b64decode(d["data"])
-        raise RuntimeError(f"{model}: no picture returned {r.text[:300]}")
-    raise RuntimeError(f"{model}: gave up after retries")
-
-
-def animate(png: Path, mp4: Path, seconds: float, i: int) -> None:
-    frames = int(seconds * 30)
-    zoom = "min(zoom+0.0009,1.18)" if i % 2 == 0 else "if(eq(on,0),1.18,max(zoom-0.0009,1.0))"
-    vf = (f"scale=2160:3840:force_original_aspect_ratio=increase,crop=2160:3840,"
-          f"zoompan=z='{zoom}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s=1080x1920:fps=30")
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-i", str(png), "-vf", vf,
-                    "-t", f"{seconds}", "-c:v", "libx264", "-pix_fmt", "yuv420p", str(mp4)], check=True)
+sys.path.insert(0, str(ROOT / "codeart"))
+import autoplan  # noqa: E402
 
 
 def main(argv: list[str]) -> int:
-    if "--probe" not in argv:
-        nxt = json.loads((ROOT / "topics" / "NEXT.json").read_text())
-        if nxt.get("draw") and nxt.get("engine", "code") == "code":
-            # code-drawn Short (owner 2026-12-17): scenes are drawn later with code, no Gemini pictures needed
-            (ROOT / "inbox").mkdir(exist_ok=True)
-            (ROOT / "inbox" / "latest.json").write_text(json.dumps(nxt, indent=1))
-            print("code-drawn Short: no Gemini pictures needed")
-            return 0
-    k = key()
-    models = image_models(k)
-    print(f"image models on this key: {models}")
     if "--probe" in argv:
+        print("renderer: free code-drawn (codeart/), no picture API, no Gemini picture calls")
         return 0
-    if not models:
-        raise SystemExit("this Gemini key has no image model")
     spec = json.loads((ROOT / "topics" / "NEXT.json").read_text())
-    t = spec.get("publish_time_et", "18:30")
-    rec = ROOT / "inbox" / (f"done-{spec['date']}.json" if t == "18:30" else f"done-{spec['date']}-{t.replace(':', '')}.json")
-    if rec.exists():
-        print(f"{spec['date']} {t} already done"); return 0
-    work = ROOT / "daily" / "scenes"; work.mkdir(parents=True, exist_ok=True)
-    last_err = None
-    for model in models:
-        try:
-            ref = None
-            for i, (sc, line) in enumerate(zip(spec["scenes"], spec["lines"])):
-                prompt = (f"{STYLE}\nScene {i+1} of {len(spec['scenes'])} of a kids science Short. "
-                          f"Draw exactly what this narration line says, clearly and literally: {line}")
-                if any(w in GROSS for w in re.findall(r"[a-z]+", line.lower())):
-                    prompt += "\n" + GROSS_RULE
-                if ref:
-                    prompt += "\nUse the attached picture only as the reference for Gus and the art style."
-                png = work / f"scene{i+1}.png"
-                png.write_bytes(draw(k, model, prompt, ref))
-                ref = ref or png.read_bytes()
-                shutil.copy(png, ROOT / "inbox" / f"scene{i+1}.png")
-                sc["image"] = f"scene{i+1}.png"
-                print(f"scene {i+1}: {model} ok")
-            break
-        except RuntimeError as e:
-            last_err = e; print(f"model failed: {e}")
-    else:
-        raise SystemExit(f"NO SCENES: every image model failed; last error: {last_err}")
-    for sc in spec["scenes"]:
+    had = bool(spec.get("draw"))
+    autoplan.ensure(spec)
+    for sc in spec.get("scenes", []):
         sc.pop("scene_prompt", None)
-    (ROOT / "inbox" / "latest.json").write_text(json.dumps(spec, indent=1))
-    shutil.copy(work / "scene1.png", ROOT / "inbox" / "scene1_ref.png")
+        sc.pop("image", None)
+    (ROOT / "inbox").mkdir(exist_ok=True)
+    (ROOT / "inbox" / "latest.json").write_text(json.dumps(spec, indent=1, ensure_ascii=False))
+    print(f"code-drawn Short: draw plan {'from the script' if had else 'built in code'}, no Gemini pictures")
     return 0
 
 
