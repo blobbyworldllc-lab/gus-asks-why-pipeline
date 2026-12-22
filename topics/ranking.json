@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-21 20:09Z",
+ "checked": "2026-12-22 17:55Z",
  "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
  "method": "views vs Shorts posted within 4 days x avg % watched vs channel median; winner 2+ Shorts and score >= 1.2, loser 3+ and < 0.6",
  "subjects": {
@@ -71,7 +71,7 @@
    "score": 0.89,
    "status": "testing",
    "weight": 1,
-   "views": 1496,
+   "views": 1495,
    "avg_view_pct": null,
    "best": "Why can't quicksand actually pull you all the way under?"
   },
@@ -322,10 +322,10 @@
   "CQlrp0JCN3Q": {
    "title": "Why do storm clouds turn dark gray before it rains?",
    "subject": "everyday things",
-   "views": 43,
-   "rel_views": 0.694,
+   "views": 42,
+   "rel_views": 0.677,
    "rel_retention": 1.0,
-   "score": 0.694
+   "score": 0.677
   },
   "AzTMcMB3OzQ": {
    "title": "How do wood frogs freeze solid and survive?",
