@@ -1,14 +1,14 @@
 {
- "checked": "2026-12-22 19:59Z",
+ "checked": "2026-12-23 17:49Z",
  "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
  "method": "views vs Shorts posted within 4 days x avg % watched vs channel median; winner 2+ Shorts and score >= 1.2, loser 3+ and < 0.6",
  "subjects": {
   "animals": {
    "n": 12,
-   "score": 0.88,
+   "score": 0.9,
    "status": "testing",
    "weight": 1,
-   "views": 5129,
+   "views": 5137,
    "avg_view_pct": null,
    "best": "Why does this beetle shoot boiling spray from its bottom?"
   },
@@ -23,19 +23,19 @@
   },
   "food": {
    "n": 2,
-   "score": 0.66,
+   "score": 0.74,
    "status": "testing",
    "weight": 1,
-   "views": 1026,
+   "views": 1034,
    "avg_view_pct": null,
    "best": "How do microwave ovens heat food without getting hot?"
   },
   "body": {
    "n": 10,
-   "score": 1.42,
+   "score": 1.39,
    "status": "winner",
    "weight": 3,
-   "views": 3728,
+   "views": 3730,
    "avg_view_pct": null,
    "best": "Why doesn't your stomach acid digest your own stomach?"
   },
@@ -62,13 +62,13 @@
    "score": 0.55,
    "status": "loser",
    "weight": 0,
-   "views": 1925,
+   "views": 1926,
    "avg_view_pct": null,
    "best": "How do Death Valley's rocks move by themselves?"
   },
   "everyday things": {
    "n": 5,
-   "score": 0.89,
+   "score": 0.85,
    "status": "testing",
    "weight": 1,
    "views": 1495,
@@ -98,10 +98,10 @@
   "YRtxTZx8lV8": {
    "title": "Why does this beetle shoot boiling spray from its bottom?",
    "subject": "animals",
-   "views": 371,
-   "rel_views": 9.049,
+   "views": 375,
+   "rel_views": 9.146,
    "rel_retention": 1.0,
-   "score": 9.049
+   "score": 9.146
   },
   "4-Lt4SVq48w": {
    "title": "How does a starfish with no brain find its way home?",
@@ -123,17 +123,17 @@
    "title": "Why can't quicksand actually pull you all the way under?",
    "subject": "everyday things",
    "views": 212,
-   "rel_views": 4.417,
+   "rel_views": 4.327,
    "rel_retention": 1.0,
-   "score": 4.417
+   "score": 4.327
   },
   "UABSTzOLu8c": {
    "title": "Why do your feet get pins and needles when they fall asleep?",
    "subject": "body",
    "views": 192,
-   "rel_views": 4.0,
+   "rel_views": 3.918,
    "rel_retention": 1.0,
-   "score": 4.0
+   "score": 3.918
   },
   "6MBE6p7_vtc": {
    "title": "Why do solar flares happen on the Sun?",
@@ -147,25 +147,17 @@
    "title": "Why do people get carsick when reading?",
    "subject": "body",
    "views": 126,
-   "rel_views": 2.625,
+   "rel_views": 2.571,
    "rel_retention": 1.0,
-   "score": 2.625
+   "score": 2.571
   },
   "wLngxGNeaOE": {
    "title": "Why do you suddenly twitch and feel like you're falling asleep?",
    "subject": "body",
    "views": 92,
-   "rel_views": 2.0,
+   "rel_views": 1.957,
    "rel_retention": 1.0,
-   "score": 2.0
-  },
-  "Ov2uuHSsMZM": {
-   "title": "Why do you shiver when you have a high fever?",
-   "subject": "body",
-   "views": 75,
-   "rel_views": 1.596,
-   "rel_retention": 1.0,
-   "score": 1.596
+   "score": 1.957
   },
   "xFPOeJ-kFv4": {
    "title": "Why is lightning always shaped like a jagged zig-zag?",
@@ -174,6 +166,14 @@
    "rel_views": 1.544,
    "rel_retention": 1.0,
    "score": 1.544
+  },
+  "Ov2uuHSsMZM": {
+   "title": "Why do you shiver when you have a high fever?",
+   "subject": "body",
+   "views": 75,
+   "rel_views": 1.531,
+   "rel_retention": 1.0,
+   "score": 1.531
   },
   "QyPVo5PbCjU": {
    "title": "Why do toads throw up this beetle?",
@@ -263,6 +263,14 @@
    "rel_retention": 1.0,
    "score": 1.068
   },
+  "x3BPd_2Kous": {
+   "title": "Why does the star-nosed mole have a star on its face?",
+   "subject": "animals",
+   "views": 49,
+   "rel_views": 1.065,
+   "rel_retention": 1.0,
+   "score": 1.065
+  },
   "TZFebHWVG20": {
    "title": "How does the ocean glow neon blue at night?",
    "subject": "places",
@@ -271,13 +279,13 @@
    "rel_retention": 1.0,
    "score": 1.064
   },
-  "x3BPd_2Kous": {
-   "title": "Why does the star-nosed mole have a star on its face?",
-   "subject": "animals",
-   "views": 47,
-   "rel_views": 1.022,
+  "xwsW6rt5qZ4": {
+   "title": "Why do tiny paper cuts hurt so much worse than bigger cuts?",
+   "subject": "body",
+   "views": 48,
+   "rel_views": 1.011,
    "rel_retention": 1.0,
-   "score": 1.022
+   "score": 1.011
   },
   "Wg6L4_L9MXI": {
    "title": "Why do we yawn when we see someone else yawn?",
@@ -287,21 +295,13 @@
    "rel_retention": 1.0,
    "score": 1.002
   },
-  "xwsW6rt5qZ4": {
-   "title": "Why do tiny paper cuts hurt so much worse than bigger cuts?",
-   "subject": "body",
-   "views": 46,
-   "rel_views": 0.989,
-   "rel_retention": 1.0,
-   "score": 0.989
-  },
   "dzSRdKjYo3A": {
    "title": "Why is fog glued to the ground instead of floating high?",
    "subject": "everyday things",
    "views": 41,
-   "rel_views": 0.891,
+   "rel_views": 0.854,
    "rel_retention": 1.0,
-   "score": 0.891
+   "score": 0.854
   },
   "r12whD5wVHw": {
    "title": "How do fire ants weave themselves into floating living rafts?",
@@ -338,10 +338,10 @@
   "CIHr7Er-eUk": {
    "title": "Why does Australia's Uluru change colors?",
    "subject": "places",
-   "views": 106,
-   "rel_views": 0.546,
+   "views": 107,
+   "rel_views": 0.552,
    "rel_retention": 1.0,
-   "score": 0.546
+   "score": 0.552
   },
   "huvS9lK5cK8": {
    "title": "Why do your ears pop on an airplane?",
@@ -355,17 +355,25 @@
    "title": "Why does it hail on hot summer days instead of during winter?",
    "subject": "everyday things",
    "views": 49,
-   "rel_views": 0.462,
+   "rel_views": 0.458,
    "rel_retention": 1.0,
-   "score": 0.462
+   "score": 0.458
   },
   "Zx2-y9X8Bt8": {
    "title": "Why reading in a car makes you sick",
    "subject": "body",
    "views": 21,
-   "rel_views": 0.457,
+   "rel_views": 0.438,
    "rel_retention": 1.0,
-   "score": 0.457
+   "score": 0.438
+  },
+  "9LuJ-AjdzHY": {
+   "title": "Do you know why popcorn pops?",
+   "subject": "food",
+   "views": 19,
+   "rel_views": 0.404,
+   "rel_retention": 1.0,
+   "score": 0.404
   },
   "Ltx74vUPK8I": {
    "title": "How do rangers predict Old Faithful in Yellowstone?",
@@ -386,18 +394,10 @@
   "vJWe9-y1rmU": {
    "title": "How does a shrimp punch as fast as a bullet?",
    "subject": "animals",
-   "views": 13,
-   "rel_views": 0.283,
+   "views": 15,
+   "rel_views": 0.312,
    "rel_retention": 1.0,
-   "score": 0.283
-  },
-  "9LuJ-AjdzHY": {
-   "title": "Do you know why popcorn pops?",
-   "subject": "food",
-   "views": 11,
-   "rel_views": 0.239,
-   "rel_retention": 1.0,
-   "score": 0.239
+   "score": 0.312
   },
   "RYd40FrWInQ": {
    "title": "How do ancient trees in Petrified Forest turn into solid rock?",

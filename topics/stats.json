@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-22 19:59Z",
+ "checked": "2026-12-23 17:49Z",
  "source": "YouTube Data API + YouTube Analytics API",
  "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
  "subscribers": 27,
@@ -7,16 +7,16 @@
   "SRxQWBusEqw": {
    "title": "Why does the sea cucumber shoot out its own guts?",
    "published": "2026-12-22",
-   "privacy": "private",
-   "views": 0,
-   "likes": 0,
+   "privacy": "public",
+   "views": 1081,
+   "likes": 4,
    "comments": 0
   },
   "vJWe9-y1rmU": {
    "title": "How does a shrimp punch as fast as a bullet?",
    "published": "2026-12-17",
    "privacy": "public",
-   "views": 13,
+   "views": 15,
    "likes": 1,
    "comments": 0
   },
@@ -24,7 +24,7 @@
    "title": "Why does this beetle shoot boiling spray from its bottom?",
    "published": "2026-12-17",
    "privacy": "public",
-   "views": 371,
+   "views": 375,
    "likes": 2,
    "comments": 0
   },
@@ -40,7 +40,7 @@
    "title": "Do you know why popcorn pops?",
    "published": "2026-12-15",
    "privacy": "public",
-   "views": 11,
+   "views": 19,
    "likes": 1,
    "comments": 0
   },
@@ -72,7 +72,7 @@
    "title": "Why does the star-nosed mole have a star on its face?",
    "published": "2026-12-14",
    "privacy": "public",
-   "views": 47,
+   "views": 49,
    "likes": 1,
    "comments": 0
   },
@@ -80,7 +80,7 @@
    "title": "Why do tiny paper cuts hurt so much worse than bigger cuts?",
    "published": "2026-12-13",
    "privacy": "public",
-   "views": 46,
+   "views": 48,
    "likes": 1,
    "comments": 0
   },
@@ -200,7 +200,7 @@
    "title": "Why does Australia's Uluru change colors?",
    "published": "2026-12-08",
    "privacy": "public",
-   "views": 106,
+   "views": 107,
    "likes": 2,
    "comments": 0
   },

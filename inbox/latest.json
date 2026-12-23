@@ -30,21 +30,21 @@
  ],
  "subject": "animals",
  "why_views": "Weird animal habit with a clear answer, the type of the 1.3K wombat Short",
- "id": "sloth-poop-answer-2026-12-23-1200",
+ "id": "sloth-poop-answer-2026-12-23-1830",
  "date": "2026-12-23",
- "publish_time_et": "12:00",
+ "publish_time_et": "18:30",
  "queue_file": "01-sloth-poop-answer.json",
  "draw": {
   "theme": "forest",
   "hook": {
-   "emoji": "❓",
+   "emoji": "🦥",
    "question": "SLOTHS CLIMB?"
   },
   "middle": {
    "painter": "g_chain",
    "steps": [
     {
-     "emoji": "👀",
+     "emoji": "🦥",
      "label": "SLOTH CREEPS DOWN"
     },
     {
@@ -52,13 +52,13 @@
      "label": "SLOWLY"
     },
     {
-     "emoji": "✨",
+     "emoji": "🦋",
      "label": "TINY MOTHS HIDING"
     }
    ]
   },
   "payoff": {
-   "emoji": "💡",
+   "emoji": "🔬",
    "answer": "SCIENTISTS THINK THE BABY MOTHS FLY BACK"
   }
  },
