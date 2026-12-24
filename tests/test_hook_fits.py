@@ -15,8 +15,9 @@ QUESTIONS = ["SLOTHS CLIMB?", "WHY?", "WWWWWWWWWWWWW?", "ANIMAL SHOOTS ITS OWN G
              "WHY DO MOMS WEAR MMMMM?", "OXYGEN ON EARTH VANISHED?", "MMMMMMMMMMMMMMMMMMMMMMMMMMM?"]
 
 
+@pytest.mark.parametrize("safe", ["", "1"])
 @pytest.mark.parametrize("q", QUESTIONS)
-def test_hook_question_stays_in_frame(q, tmp_path):
+def test_hook_question_stays_in_frame(q, safe, tmp_path):
     sys.path.insert(0, str(ROOT / "codeart"))
     import run
     spec = {"id": "hooktest", "title": "Why test?", "description": "test", "tags": [],
@@ -33,6 +34,6 @@ def test_hook_question_stays_in_frame(q, tmp_path):
     sp.write_text(json.dumps(run.build_script(spec), ensure_ascii=False))
     r = subprocess.run([sys.executable, str(ROOT / "codeart" / "make_short.py"), str(sp), "--out",
                         str(tmp_path / "o"), "--layout-check"], capture_output=True, text=True,
-                       env=dict(os.environ, PYTHONPATH=str(ROOT / "codeart")))
+                       env=dict(os.environ, PYTHONPATH=str(ROOT / "codeart"), CODEART_SAFE=safe))
     out = r.stdout + r.stderr
     assert "layout check passed" in out, out[-1500:]

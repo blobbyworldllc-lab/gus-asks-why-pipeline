@@ -111,7 +111,12 @@ def set_aside_losers(weights: dict, floor: int = FLOOR) -> None:
     queued; bring them back if the subject stops losing. Nothing is deleted."""
     q, r = ROOT / "topics" / "queue", ROOT / "topics" / "reserve"
     r.mkdir(exist_ok=True)
-    subj = lambda p: (json.loads(p.read_text()).get("subject") or "other").strip().lower()
+    sys.path.insert(0, str(ROOT / "topics"))
+    import rank
+
+    def subj(p):
+        d = json.loads(p.read_text())
+        return rank.refine((d.get("subject") or "other").strip().lower(), d.get("title", ""))
     for p in sorted(r.glob("setaside-*.json")):
         if weights.get(subj(p), 1) > 0:
             p.rename(q / f"99-{p.name[len('setaside-'):]}"); print(f"back in queue: {p.name}")
