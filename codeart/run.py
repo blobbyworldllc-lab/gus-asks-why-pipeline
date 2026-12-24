@@ -76,7 +76,8 @@ def build_script(spec: dict) -> dict:
         desc = desc.rstrip() + "\n\nAnimated with code. Narration is an AI voice. " + CREDIT
     return {"id": spec.get("id", "short"), "module": "generic", "title": spec["title"], "description": desc,
             "tags": spec.get("tags", []), "sources": spec.get("sources", []), "place": None,
-            "theme": d.get("theme", "sky"), "scenes": scenes}
+            "theme": d.get("theme", "sky"), "scenes": scenes,
+            **({"narrator": spec["narrator"]} if spec.get("narrator") else {})}   # voice test (topics/experiments.py)
 
 
 def _probe(path: Path, stream: str, entries: str) -> dict:

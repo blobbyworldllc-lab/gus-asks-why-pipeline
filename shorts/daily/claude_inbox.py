@@ -172,7 +172,12 @@ def make_video(spec, work: Path) -> Path:
     return out
 
 
+PHASE = "check"   # "upload" once the video is built: a failure after that is never the script's fault
+
+
 def main() -> int:
+    global PHASE
+    PHASE = "check"
     spec = json.loads((INBOX / "latest.json").read_text())
     excitement_gate(spec)
     answer_gate(spec)
@@ -184,6 +189,7 @@ def main() -> int:
         print(f"{date} {spec.get('publish_time_et', '18:30')} already done — skipping"); return 0
     work = ROOT / "daily" / date
     out = make_video(spec, work)
+    PHASE = "upload"
     # upload + schedule (GitHub load), reusing channel token plumbing
     from upload_short import channel_creds
     from google.auth.transport.requests import Request
@@ -217,7 +223,45 @@ def main() -> int:
     record.write_text(json.dumps({"date": date, "video_id": resp["id"],
                                   "publish_at_et": when.isoformat()}, indent=1))
     print(f"scheduled https://youtube.com/shorts/{resp['id']} at {when.isoformat()}")
+    try:   # heartbeat for the weekly review and the merge watcher (topics/health.py)
+        sys.path.insert(0, str(ROOT / "topics"))
+        import health
+        health.main()
+    except Exception as e:
+        print(f"health check skipped: {e}")
     return 0
 
+def run_with_retry(max_tries: int = 2) -> int:
+    """A script that fails a gate or its render is set aside (topics/rejected/, with the reason) and the next
+    queued script is built for the same slot, up to max_tries times (owner 2026-12-23: a posting failure gets
+    fixed without him; Dec 18-23 one failing script cost every slot). Upload failures are not retried here."""
+    for attempt in range(max_tries + 1):
+        try:
+            return main()
+        except (Exception, SystemExit) as e:
+            if isinstance(e, SystemExit) and e.code in (0, None):
+                raise
+            spec = json.loads((INBOX / "latest.json").read_text())
+            q = ROOT / "topics" / "queue" / str(spec.get("queue_file", ""))
+            if PHASE == "upload" or attempt == max_tries or not spec.get("queue_file") or not q.exists():
+                raise
+            rej = ROOT / "topics" / "rejected"
+            rej.mkdir(exist_ok=True)
+            d = json.loads(q.read_text())
+            d["rejected_why"] = f"{spec.get('date')} {spec.get('publish_time_et')}: {str(e)[:300]}"
+            (rej / q.name).write_text(json.dumps(d, indent=1, ensure_ascii=False))
+            q.unlink()
+            print(f"::warning title=Gus Asks Why script set aside::{q.name}: {str(e)[:200]} - building the next one",
+                  flush=True)
+            r = subprocess.run([sys.executable, str(ROOT / "topics" / "next.py"), "--slot",
+                                spec.get("publish_time_et", "18:30"), "--date", spec["date"]])
+            if r.returncode == 3:
+                return 0
+            if r.returncode != 0:
+                raise
+            subprocess.run([sys.executable, str(ROOT / "shorts" / "gemini_scenes.py")], check=True)
+    return 1
+
+
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(run_with_retry())

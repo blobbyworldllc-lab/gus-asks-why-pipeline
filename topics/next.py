@@ -46,12 +46,39 @@ if not queue:
 # skip (and set aside) any script whose idea was already posted, held or deleted, or a near copy
 sys.path.insert(0, str(ROOT / "topics"))
 from ideas import duplicate_of, topic_of
+def prescreen(spec: dict, p: Path, a) -> str:
+    """Quality grade (topics/quality.py) and shorts/daily/claude_inbox.py's own gates, run on the queued script
+    (owner 2026-12-23: failures get fixed without him). Empty string = it would pass."""
+    import quality
+    g = quality.grade(spec)
+    if not g["pass"]:
+        return f"quality grade {g['score']}/100 (needs {quality.PASS}): " + "; ".join(g["problems"])
+    try:
+        sys.path.insert(0, str(ROOT / "shorts" / "daily"))
+        sys.path.insert(0, str(ROOT / "shorts"))
+        import claude_inbox as ci
+    except Exception as e:          # gates unavailable here: the build still runs them
+        print(f"prescreen: build gates not loaded ({e})")
+        return ""
+    s = dict(spec, id=f"{p.stem.split('-', 1)[1]}-{a.date}-{a.slot.replace(':', '')}", queue_file=p.name)
+    for gate in (ci.excitement_gate, ci.answer_gate, ci.clean_gate, ci.topic_gate):
+        try:
+            gate(s)
+        except SystemExit as e:
+            return str(e)
+        except Exception as e:      # a gate that can't read this script: let the build decide
+            print(f"prescreen: {gate.__name__} skipped ({e})")
+    return ""
+
+
 pick = None
 for p in queue:
     why = duplicate_of(topic_of(p.name), json.loads(p.read_text()).get("title", ""))
     if not why:   # winner gate (owner 2026-12-17): only winning, cool, non-textbook topics get made
         from winner import problems
         why = "; ".join(problems(json.loads(p.read_text())))
+    if not why:   # the same gates the build runs, before building, so one bad script can't cost a slot
+        why = prescreen(json.loads(p.read_text()), p, a)
     if not why:
         pick = p; break
     (ROOT / "topics" / "rejected").mkdir(exist_ok=True)

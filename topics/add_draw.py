@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 QUEUE = ROOT / "topics" / "queue"
 THEMES = {"sky", "ocean", "desert", "forest", "night", "lab", "city", "snow", "reef"}
-PROMPT = """You plan the pictures for kids science Shorts drawn with simple code: Captain Gus (a cartoon
+PROMPT = """You plan the pictures for science Shorts drawn with simple code: Captain Gus (a cartoon
 sea captain) points at big emoji icons with short UPPERCASE labels on a bold colored backdrop.
 For EACH script below return one draw plan. The pictures must show exactly what each narration line says.
 Return JSON: {{"plans": [{{"file": <file>, "theme": one of {themes},
