@@ -57,5 +57,9 @@
   "earth"
  ],
  "title": "What if all the oxygen on Earth vanished for 5 seconds?",
- "why_views": "what if: a huge imaginary change answered with real science, like the oxygen-vanishing video picked Dec 16"
+ "why_views": "what if: a huge imaginary change answered with real science, like the oxygen-vanishing video picked Dec 16",
+ "narrator": {
+  "tts": "kokoro",
+  "voice": "af_heart"
+ }
 }
