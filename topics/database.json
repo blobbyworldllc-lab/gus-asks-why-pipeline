@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23 22:00 ET",
+ "updated": "2026-12-23 22:31 ET",
  "counts": {
   "posted": 6,
   "held": 1,
@@ -58,7 +58,7 @@
    "scripts": [
     "used/2026-12-22-1830-01-sea-cucumber-guts.json"
    ],
-   "views": 1079
+   "views": 1082
   },
   {
    "id": "01-sloth-poop-answer",
@@ -1508,7 +1508,7 @@
    "video_id": "SRxQWBusEqw",
    "topic": "01-sea-cucumber-guts",
    "note": "Uploaded with a publish time; goes public at the slot.",
-   "views": 1079
+   "views": 1082
   },
   {
    "file": "used/2026-12-24-1200-01-sloth-poop-answer.json",
@@ -3239,7 +3239,7 @@
   }
  ],
  "channel": {
-  "checked": "2026-12-24 03:00Z",
+  "checked": "2026-12-24 03:31Z",
   "source": "YouTube Data API + YouTube Analytics API",
   "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
   "subscribers": 27,
@@ -3264,8 +3264,8 @@
     "title": "Why does the sea cucumber shoot out its own guts?",
     "published": "2026-12-22",
     "privacy": "public",
-    "views": 1079,
-    "likes": 5,
+    "views": 1082,
+    "likes": 7,
     "comments": 0
    },
    "vJWe9-y1rmU": {
