@@ -144,10 +144,16 @@ def run(minimum, make):
     import rank
     want = plan(make + 4, rank.weights(), rank.scores())
     fam = {f.split(":")[0]: f for f in FAMILIES}
+    try:   # a style the next test needs (topics/experiments.py), so the queue has a script for it
+        import experiments
+        hint = experiments.writer_hint()
+        hint = hint + "\n" if hint else ""
+    except Exception:
+        hint = ""
     prompt = f"""You write 20-second YouTube Shorts scripts for kids aged 6-12, channel "Gus Asks Why".
 Write {sum(want.values())} NEW scripts, exactly this many per subject (subjects ranked by what our viewers watch longest and most):
 {chr(10).join(f'- {c} x {fam[s]}' for s, c in want.items())}
-Every fact must be true and widely accepted science. No made-up numbers. Kid-safe, no scary death or gore.
+{hint}Every fact must be true and widely accepted science. No made-up numbers. Kid-safe, no scary death or gore.
 Do NOT use any of these topics or anything close to them: {', '.join(used)}.
 Each script has exactly 3 short spoken lines (each under 30 words):
  line 1: a hook question that contains "Do you know" or "why" or "how" and ends with "?"
@@ -231,6 +237,11 @@ if __name__ == "__main__":
         rotate.main()
     except (Exception, SystemExit) as e:
         print(f"rotate skipped: {e}")
+    try:  # every factor tested on its own: pick the next two Shorts' arms, view-drop alarm (topics/experiments.py)
+        import experiments
+        experiments.main()
+    except (Exception, SystemExit) as e:
+        print(f"experiments skipped: {e}")
     try:  # new ideas go into the database as queued
         import build_db
         build_db.main()
