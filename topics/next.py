@@ -4,7 +4,7 @@ The queue (topics/queue/) is in rank order: the file name starts with its rank (
 Usage: python topics/next.py --slot 12:00 [--date YYYY-MM-DD]
 Exits 3 (no work) when that date and slot already has a Short. The picked script is moved
 to topics/used/ by topics/used.py after a successful upload, so a failed day retries it."""
-import argparse, datetime as dt, json, sys
+import argparse, datetime as dt, json, os, sys
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -33,6 +33,13 @@ if when < dt.datetime.now(ET) + dt.timedelta(minutes=20):
         print(f"{a.date} {a.slot} is past and {nxt} {a.slot} already has a Short"); sys.exit(3)
     print(f"{a.date} {a.slot} is already past (late run): building {nxt} {a.slot} instead")
     a.date = nxt
+# Before building: is the YouTube upload key still working? A dead key fails the run loudly here, with the
+# reason, instead of after the build (owner 2026-12-23: posting failures must be caught and shown, hands off).
+if os.environ.get("GITHUB_ACTIONS") == "true" and os.environ.get("ALL_SECRETS"):
+    sys.path.insert(0, str(ROOT / "shorts"))
+    import token_health
+    if token_health.gate("Gus Asks Why"):
+        sys.exit(1)
 queue = sorted((ROOT / "topics" / "queue").glob("*.json"))
 if not queue:
     raise SystemExit("topic queue is empty: add scripts to topics/queue/")
