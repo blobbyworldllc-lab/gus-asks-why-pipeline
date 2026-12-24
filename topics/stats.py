@@ -29,14 +29,15 @@ def retention(creds, start: str) -> tuple[dict, str]:
         ya = build("youtubeAnalytics", "v2", credentials=creds, cache_discovery=False)
         out = {}
         r = ya.reports().query(ids="channel==MINE", startDate=start, endDate=dt.date.today().isoformat(),
-                               metrics="views,averageViewDuration,averageViewPercentage",
+                               metrics="views,averageViewDuration,averageViewPercentage,subscribersGained",
                                dimensions="video", sort="-views", maxResults=200).execute()
         cols = [c["name"] for c in r.get("columnHeaders", [])]
         for row in r.get("rows", []) or []:
             d = dict(zip(cols, row))
             out[d["video"]] = {"avg_view_pct": round(float(d["averageViewPercentage"]), 1),
                                "avg_view_s": round(float(d["averageViewDuration"]), 1),
-                               "analytics_views": int(d["views"])}
+                               "analytics_views": int(d["views"]),
+                               "subs_gained": int(d.get("subscribersGained") or 0)}
         return out, f"ok: {len(out)} videos"
     except Exception as e:  # missing permission or API not enabled: views still update
         msg = str(e)

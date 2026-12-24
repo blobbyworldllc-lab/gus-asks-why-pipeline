@@ -247,3 +247,8 @@ if __name__ == "__main__":
         build_db.main()
     except (Exception, SystemExit) as e:
         print(f"database not updated: {e}")
+    try:  # heartbeat, health score with its fixes, revenue progress (topics/health.py)
+        import health
+        health.main()
+    except (Exception, SystemExit) as e:
+        print(f"health check skipped: {e}")
