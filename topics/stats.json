@@ -1,19 +1,19 @@
 {
- "checked": "2026-12-24 12:01Z",
+ "checked": "2026-12-24 17:37Z",
  "source": "YouTube Data API + YouTube Analytics API",
  "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
- "subscribers": 27,
+ "subscribers": 28,
  "videos": {
-  "4pxE3iY06iU": {
-   "title": "Why do ships have one red light and one green light?",
+  "1xDDqZ7FX9I": {
+   "title": "Why do sloths climb all the way down to poop?",
    "published": "2026-12-24",
-   "privacy": "private",
+   "privacy": "public",
    "views": 0,
    "likes": 0,
    "comments": 0
   },
-  "1xDDqZ7FX9I": {
-   "title": "Why do sloths climb all the way down to poop?",
+  "4pxE3iY06iU": {
+   "title": "Why do ships have one red light and one green light?",
    "published": "2026-12-24",
    "privacy": "private",
    "views": 0,
@@ -33,7 +33,7 @@
    "published": "2026-12-17",
    "privacy": "public",
    "views": 15,
-   "likes": 1,
+   "likes": 2,
    "comments": 0
   },
   "YRtxTZx8lV8": {
