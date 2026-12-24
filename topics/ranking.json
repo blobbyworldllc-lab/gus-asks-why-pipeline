@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-24 03:31Z",
+ "checked": "2026-12-24 12:01Z",
  "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
  "method": "views vs Shorts posted within 4 days x avg % watched vs channel median; winner 2+ Shorts and score >= 1.2, loser 3+ and < 0.75",
  "subjects": {
@@ -8,7 +8,7 @@
    "score": 1.37,
    "status": "winner",
    "weight": 3,
-   "views": 4843,
+   "views": 5000,
    "avg_view_pct": null,
    "best": "Why does this beetle shoot boiling spray from its bottom?"
   },
@@ -115,10 +115,10 @@
   "SRxQWBusEqw": {
    "title": "Why does the sea cucumber shoot out its own guts?",
    "subject": "weird animal defenses",
-   "views": 1082,
-   "rel_views": 5.606,
+   "views": 1239,
+   "rel_views": 6.42,
    "rel_retention": 1.0,
-   "score": 5.606
+   "score": 6.42
   },
   "4-Lt4SVq48w": {
    "title": "How does a starfish with no brain find its way home?",

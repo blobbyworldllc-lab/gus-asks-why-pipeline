@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24 03:31Z",
+ "updated": "2026-12-24 12:01Z",
  "scored_shorts": 44,
  "alarm": {
   "state": "ok",
@@ -28,7 +28,7 @@
    },
    "medium": {
     "n": 3,
-    "median": 5.606,
+    "median": 6.42,
     "status": "best"
    },
    "long": {
@@ -40,7 +40,7 @@
   "hook": {
    "do you know question": {
     "n": 4,
-    "median": 3.005,
+    "median": 3.412,
     "status": "best"
    },
    "direct question": {
@@ -141,7 +141,7 @@
   "voice": {
    "af_heart": {
     "n": 4,
-    "median": 3.005,
+    "median": 3.412,
     "status": "best"
    },
    "af_bella": {

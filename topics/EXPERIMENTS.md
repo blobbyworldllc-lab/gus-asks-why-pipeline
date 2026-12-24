@@ -13,13 +13,13 @@ Scored Shorts: 44. Retention: needs re-sign-in: channel key lacks yt-analytics.r
 | arm | Shorts | median score | status |
 |---|---|---|---|
 | short | 1 | 0.404 | testing |
-| medium | 3 | 5.606 | best |
+| medium | 3 | 6.42 | best |
 | long | 0 | - | untested |
 
 ## hook
 | arm | Shorts | median score | status |
 |---|---|---|---|
-| do you know question | 4 | 3.005 | best |
+| do you know question | 4 | 3.412 | best |
 | direct question | 0 | - | untested |
 | fact first, then question | 0 | - | untested |
 
@@ -50,7 +50,7 @@ Scored Shorts: 44. Retention: needs re-sign-in: channel key lacks yt-analytics.r
 ## voice
 | arm | Shorts | median score | status |
 |---|---|---|---|
-| af_heart | 4 | 3.005 | best |
+| af_heart | 4 | 3.412 | best |
 | af_bella | 0 | - | untested |
 
 ## Next Shorts
