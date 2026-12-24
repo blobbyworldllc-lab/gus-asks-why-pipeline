@@ -26,7 +26,7 @@ FAMILIES = [  # owner 2026-12-17: "Everything can be there" - rotate all of thes
     "history: where a habit, word or rule came from (like why we say hello on the phone)",
     "inventions: how something was invented, often by accident (like Velcro from burrs on a dog)",
     "places: an amazing real place and why it is like that (like a pink lake, a giant crystal cave)",
-    "everyday things: the hidden reason behind an object kids see daily (like why school buses are yellow)",
+    "everyday things: the hidden reason behind an object everyone sees daily (like why school buses are yellow)",
     "ships: boats, the sea and sailing (like why a steel ship floats)",
     "what if: a big imaginary change answered with real science (like what if Earth stopped spinning)",
 ]
@@ -150,10 +150,10 @@ def run(minimum, make):
         hint = hint + "\n" if hint else ""
     except Exception:
         hint = ""
-    prompt = f"""You write 20-second YouTube Shorts scripts for kids aged 6-12, channel "Gus Asks Why".
+    prompt = f"""You write 20-second YouTube Shorts scripts for a general audience of curious teens and adults, channel "Gus Asks Why" (not a kids channel).
 Write {sum(want.values())} NEW scripts, exactly this many per subject (subjects ranked by what our viewers watch longest and most):
 {chr(10).join(f'- {c} x {fam[s]}' for s, c in want.items())}
-{hint}Every fact must be true and widely accepted science. No made-up numbers. Kid-safe, no scary death or gore.
+{hint}Every fact must be true and widely accepted science. No made-up numbers. Family-friendly: no graphic death or gore.
 Do NOT use any of these topics or anything close to them: {', '.join(used)}.
 Each script has exactly 3 short spoken lines (each under 30 words):
  line 1: a hook question that contains "Do you know" or "why" or "how" and ends with "?"
@@ -164,10 +164,10 @@ Each script has exactly 3 short spoken lines (each under 30 words):
  Gross things (poop, pee, vomit, blood, guts, slime) stay out of captions; the picture shows them only as a tiny cute icon.
  Somewhere use the word "secret" or "hiding".
 Return JSON: {{"scripts":[{{"id":"short-kebab-case-id","title":"a direct Why/How question under 60 chars naming the one odd thing, like the 1K+ Shorts: Why do wombats poop in cubes? / How do Death Valley rocks move by themselves? Never start with Do you know",
-"subject":"one of: {', '.join(want)}","why_views":"one line why kids will watch","lines":["...","...","..."],
+"subject":"one of: {', '.join(want)}","why_views":"one line why viewers will watch","lines":["...","...","..."],
 "captions":["max 5 words","max 5 words","max 5 words"]}}]}}"""
     got = ask(k, model, prompt).get("scripts", [])
-    check = ask(k, model, "You are a strict science fact-checker for a kids' channel. For each script, "
+    check = ask(k, model, "You are a strict science fact-checker for a general-audience science channel. For each script, "
                 "say ok=false if ANY claim is false, exaggerated, or not well established, or if the script does not "
                 "clearly answer its own question. Return JSON "
                 '{"results":[{"id":"...","ok":true,"problem":""}]}\n' + json.dumps(got))
@@ -186,8 +186,8 @@ Return JSON: {{"scripts":[{{"id":"short-kebab-case-id","title":"a direct Why/How
         why = duplicate_of(sid, s.get("title", ""), known)
         if why:
             print(f"dropped {sid}: {why}"); continue
-        spec = {"title": s["title"], "description": s["title"] + "\nNew why, every day. #Shorts #ScienceForKids",
-                "tags": ["why", "science for kids", s.get("subject", "")[:20]], "lines": s["lines"],
+        spec = {"title": s["title"], "description": s["title"] + "\nNew why, every day. #Shorts #ScienceFacts",
+                "tags": ["why", "science facts", s.get("subject", "")[:20]], "lines": s["lines"],
                 "subject": s.get("subject", "other"), "why_views": s.get("why_views", ""),
                 "scenes": [{"file": f"scene{j+1}.mp4", "seconds": 7, "caption": c[:40]}
                            for j, c in enumerate((s.get("captions") or ["", "", ""])[:3])]}

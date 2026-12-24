@@ -77,7 +77,7 @@ def caption(rec: dict) -> str:
     title = rec.get("title", "")
     url = f"https://youtube.com/shorts/{rec['video_id']}" if rec.get("video_id") else ""
     return (f"{title}\n\nWhat should Gus ask next? Comment your question!\n{url}\n"
-            f"#GusAsksWhy #shorts #scienceforkids #didyouknow #facts").strip()
+            f"#GusAsksWhy #shorts #sciencefacts #didyouknow #facts").strip()
 
 
 def facebook_reel(sec: dict, video: Path, text: str) -> str:
