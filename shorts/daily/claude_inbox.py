@@ -229,6 +229,12 @@ def main() -> int:
         health.main()
     except Exception as e:
         print(f"health check skipped: {e}")
+    try:   # Sunday (Monday catch-up): the week's Shorts as one edited long video (topics/weekly.py)
+        sys.path.insert(0, str(ROOT / "topics"))
+        import weekly
+        weekly.run(yt, make_video=make_video)
+    except Exception as e:   # never costs the Short that just posted
+        print(f"weekly long video skipped: {e}")
     return 0
 
 def run_with_retry(max_tries: int = 2) -> int:
