@@ -1,14 +1,14 @@
 # Gus Asks Why database
 
-Updated 2026-12-23 21:01 ET by `topics/build_db.py` (runs by itself after every Short and refill).
+Updated 2026-12-23 21:18 ET by `topics/build_db.py` (runs by itself after every Short and refill).
 
 | Status | Scripts |
 |---|---|
 | deleted | 1 |
 | held | 1 |
 | posted | 6 |
-| queued | 40 |
-| reserve | 5 |
+| queued | 30 |
+| reserve | 15 |
 
 ## Next to generate (in order)
 
@@ -16,50 +16,40 @@ The daily run makes these from the top, two a day (12:00 PM and 6:30 PM ET). Bef
 
 | # | Planned | Slot (ET) | Subject | Title | Why it should get views | File |
 |---|---|---|---|---|---|---|
-| 1 | 2026-12-24 | 12:00 | body | Why can't you tickle yourself? | Surprising reason behind something kids feel every day, the type that got 1K+ views (wrinkly fingers, stomach acid) | `queue/03-cant-tickle-yourself.json` |
-| 2 | 2026-12-24 | 18:30 | what if | What if all the oxygen on Earth vanished for 5 seconds? | what if: a huge imaginary change answered with real science, like the oxygen-vanishing video picked Dec 16 | `queue/04-what-if-oxygen-vanished.json` |
-| 3 | 2026-12-25 | 12:00 | inventions | How did a kid invent the Popsicle by accident? | inventions: surprising reason behind something kids know | `queue/05-popsicle-accident.json` |
-| 4 | 2026-12-25 | 18:30 | animals | Why does this lizard squirt blood from its eyes? | Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake) | `queue/06-horned-lizard-blood.json` |
-| 5 | 2026-12-26 | 12:00 | food | Why does honey never go bad? | food: surprising reason behind something kids know | `queue/07-honey-never-spoils.json` |
-| 6 | 2026-12-26 | 18:30 | history | Why do we say hello when we answer the phone? | history: surprising reason behind something kids know | `queue/08-phone-hello.json` |
-| 7 | 2026-12-27 | 12:00 | ships | Why does a steel nail sink but a giant steel ship float? | everyday science surprise, like roller coaster (1.1K) | `queue/09-steel-ship-floats.json` |
-| 8 | 2026-12-27 | 18:30 | body | Why does ice cream give you brain freeze? | Surprising reason behind something kids feel every day, the type that got 1K+ views (wrinkly fingers, stomach acid) | `queue/10-brain-freeze.json` |
-| 9 | 2026-12-28 | 12:00 | animals | Why does an octopus have three hearts and blue blood? | Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake) | `queue/11-octopus-three-hearts.json` |
-| 10 | 2026-12-28 | 18:30 | what if | What if Earth suddenly stopped spinning? | what if, like his pick: oxygen-vanishing video (Dec 16) | `queue/12-what-if-earth-stopped-spinning.json` |
-| 11 | 2026-12-29 | 12:00 | everyday things | Why do airplane windows have a tiny hole? | Hidden detail on a thing kids have seen, the type of the 1K airplane wing tips Short | `queue/13-airplane-window-hole.json` |
-| 12 | 2026-12-29 | 18:30 | space | Why is Mars red? | space: surprising reason behind something kids know | `queue/14-mars-red.json` |
-| 13 | 2026-12-30 | 12:00 | animals | How does a tiny shrimp snap so hard the water flashes? | Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake) | `queue/15-pistol-shrimp.json` |
-| 14 | 2026-12-30 | 18:30 | ships | Why do giant ships have a bulb under the front? | hidden reason behind a machine, like airplane wing tips (1K) | `queue/16-ship-bulb-bow.json` |
-| 15 | 2026-12-31 | 12:00 | body | Why do you get goosebumps? | Surprising reason behind something kids feel every day, the type that got 1K+ views (wrinkly fingers, stomach acid) | `queue/17-goosebumps.json` |
-| 16 | 2026-12-31 | 18:30 | what if | What if the Moon disappeared? | what if, like his pick: oxygen-vanishing video (Dec 16) | `queue/18-what-if-moon-disappeared.json` |
-| 17 | 2027-01-01 | 12:00 | animals | How does the archerfish shoot bugs out of the air? | Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake) | `queue/19-archerfish.json` |
-| 18 | 2027-01-01 | 18:30 | inventions | How does a submarine sink and float back up? | how a machine works, like microwave (1K) | `queue/20-submarine-dive.json` |
-| 19 | 2027-01-02 | 12:00 | food | Why are bananas curved? | Odd shape of an everyday food, the hidden-reason type that got 1K+ views | `queue/21-bananas-curved.json` |
-| 20 | 2027-01-02 | 18:30 | animals | How does an electric eel zap harder than a wall plug? | Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake) | `queue/22-electric-eel.json` |
-| 21 | 2027-01-03 | 12:00 | what if | What if the Sun disappeared? | what if, like his pick: oxygen-vanishing video (Dec 16) | `queue/23-what-if-sun-vanished.json` |
-| 22 | 2027-01-03 | 18:30 | history | Why is ship speed measured in knots? | nautical word origin, like port and starboard (1.3K) | `queue/24-ship-knots.json` |
-| 23 | 2027-01-04 | 12:00 | everyday things | Why are life jackets bright orange? | everyday object reason, like lighthouse colors (1.3K) | `queue/25-life-jacket-orange.json` |
-| 24 | 2027-01-04 | 18:30 | animals | How do cats always land on their feet? | Pet superpower kids see at home, odd-animal type that got 1K+ views | `queue/26-cats-land-feet.json` |
-| 25 | 2027-01-05 | 12:00 | what if | What if you jumped into a tunnel through the Earth? | what if, like his pick: oxygen-vanishing video (Dec 16) | `queue/27-what-if-tunnel-through-earth.json` |
-| 26 | 2027-01-05 | 18:30 | inventions | How was the Slinky invented by accident? | inventions: surprising reason behind something kids know | `queue/28-slinky-accident.json` |
-| 27 | 2027-01-06 | 12:00 | space | Why do we always see the same side of the Moon? | space: surprising reason behind something kids know | `queue/29-moon-same-face.json` |
-| 28 | 2027-01-06 | 18:30 | animals | How does a hagfish fill a bucket with slime in seconds? | Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake) | `queue/30-hagfish-slime.json` |
-| 29 | 2027-01-07 | 12:00 | food | Why is bread full of tiny holes? | food: surprising reason behind something kids know | `queue/31-bread-holes.json` |
-| 30 | 2027-01-07 | 18:30 | history | Why does an hour have 60 minutes? | history: surprising reason behind something kids know | `queue/32-sixty-minutes.json` |
-| 31 | 2027-01-08 | 12:00 | animals | Why do hippos look like they sweat blood? | Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake) | `queue/33-hippo-red-sweat.json` |
-| 32 | 2027-01-08 | 18:30 | what if | What if you jumped on the Moon? | what if, like his pick: oxygen-vanishing video (Dec 16) | `queue/34-what-if-jump-on-moon.json` |
-| 33 | 2027-01-09 | 12:00 | everyday things | Why are school buses yellow? | everyday object kids see daily, like lighthouse colors (1.3K) | `queue/35-school-bus-yellow.json` |
-| 34 | 2027-01-09 | 18:30 | inventions | How did a dog walk lead to Velcro? | inventions: surprising reason behind something kids know | `queue/36-velcro-burrs.json` |
-| 35 | 2027-01-10 | 12:00 | animals | How does this jellyfish turn itself back into a baby? | Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake) | `queue/37-immortal-jellyfish.json` |
-| 36 | 2027-01-10 | 18:30 | what if | What if friction disappeared? | what if, like his pick: oxygen-vanishing video (Dec 16) | `queue/38-what-if-no-friction.json` |
-| 37 | 2027-01-11 | 12:00 | animals | How do dolphins sleep with one eye open? | Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake) | `queue/39-dolphins-half-brain.json` |
-| 38 | 2027-01-11 | 18:30 | what if | What if Earth had rings like Saturn? | what if, like his pick: oxygen-vanishing video (Dec 16) | `queue/40-what-if-earth-had-rings.json` |
-| 39 | 2027-01-12 | 12:00 | animals | Why do koalas have fingerprints just like yours? | Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake) | `queue/41-koala-fingerprints.json` |
-| 40 | 2027-01-12 | 18:30 | animals | How does the axolotl grow back a lost leg? | Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake) | `queue/42-axolotl-regrow.json` |
+| 1 | 2026-12-24 | 12:00 | animals | Why does this lizard squirt blood from its eyes? | Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake) | `queue/01-horned-lizard-blood.json` |
+| 2 | 2026-12-24 | 18:30 | body | Why can't you tickle yourself? | Surprising reason behind something kids feel every day, the type that got 1K+ views (wrinkly fingers, stomach acid) | `queue/02-cant-tickle-yourself.json` |
+| 3 | 2026-12-25 | 12:00 | what if | What if all the oxygen on Earth vanished for 5 seconds? | what if: a huge imaginary change answered with real science, like the oxygen-vanishing video picked Dec 16 | `queue/03-what-if-oxygen-vanished.json` |
+| 4 | 2026-12-25 | 18:30 | ships | Why does a steel nail sink but a giant steel ship float? | everyday science surprise, like roller coaster (1.1K) | `queue/04-steel-ship-floats.json` |
+| 5 | 2026-12-26 | 12:00 | inventions | How did a kid invent the Popsicle by accident? | inventions: surprising reason behind something kids know | `queue/05-popsicle-accident.json` |
+| 6 | 2026-12-26 | 18:30 | animals | How does the archerfish shoot bugs out of the air? | Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake) | `queue/06-archerfish.json` |
+| 7 | 2026-12-27 | 12:00 | food | Why does honey never go bad? | food: surprising reason behind something kids know | `queue/07-honey-never-spoils.json` |
+| 8 | 2026-12-27 | 18:30 | body | Why does ice cream give you brain freeze? | Surprising reason behind something kids feel every day, the type that got 1K+ views (wrinkly fingers, stomach acid) | `queue/08-brain-freeze.json` |
+| 9 | 2026-12-28 | 12:00 | history | Why do we say hello when we answer the phone? | history: surprising reason behind something kids know | `queue/09-phone-hello.json` |
+| 10 | 2026-12-28 | 18:30 | what if | What if Earth suddenly stopped spinning? | what if, like his pick: oxygen-vanishing video (Dec 16) | `queue/10-what-if-earth-stopped-spinning.json` |
+| 11 | 2026-12-29 | 12:00 | animals | How does an electric eel zap harder than a wall plug? | Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake) | `queue/11-electric-eel.json` |
+| 12 | 2026-12-29 | 18:30 | everyday things | Why do airplane windows have a tiny hole? | Hidden detail on a thing kids have seen, the type of the 1K airplane wing tips Short | `queue/12-airplane-window-hole.json` |
+| 13 | 2026-12-30 | 12:00 | ships | Why do giant ships have a bulb under the front? | hidden reason behind a machine, like airplane wing tips (1K) | `queue/13-ship-bulb-bow.json` |
+| 14 | 2026-12-30 | 18:30 | body | Why do you get goosebumps? | Surprising reason behind something kids feel every day, the type that got 1K+ views (wrinkly fingers, stomach acid) | `queue/14-goosebumps.json` |
+| 15 | 2026-12-31 | 12:00 | animals | How does a hagfish fill a bucket with slime in seconds? | Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake) | `queue/15-hagfish-slime.json` |
+| 16 | 2026-12-31 | 18:30 | what if | What if the Moon disappeared? | what if, like his pick: oxygen-vanishing video (Dec 16) | `queue/16-what-if-moon-disappeared.json` |
+| 17 | 2027-01-01 | 12:00 | inventions | How does a submarine sink and float back up? | how a machine works, like microwave (1K) | `queue/17-submarine-dive.json` |
+| 18 | 2027-01-01 | 18:30 | food | Why are bananas curved? | Odd shape of an everyday food, the hidden-reason type that got 1K+ views | `queue/18-bananas-curved.json` |
+| 19 | 2027-01-02 | 12:00 | history | Why is ship speed measured in knots? | nautical word origin, like port and starboard (1.3K) | `queue/19-ship-knots.json` |
+| 20 | 2027-01-02 | 18:30 | what if | What if the Sun disappeared? | what if, like his pick: oxygen-vanishing video (Dec 16) | `queue/20-what-if-sun-vanished.json` |
+| 21 | 2027-01-03 | 12:00 | everyday things | Why are life jackets bright orange? | everyday object reason, like lighthouse colors (1.3K) | `queue/21-life-jacket-orange.json` |
+| 22 | 2027-01-03 | 18:30 | inventions | How was the Slinky invented by accident? | inventions: surprising reason behind something kids know | `queue/22-slinky-accident.json` |
+| 23 | 2027-01-04 | 12:00 | what if | What if you jumped into a tunnel through the Earth? | what if, like his pick: oxygen-vanishing video (Dec 16) | `queue/23-what-if-tunnel-through-earth.json` |
+| 24 | 2027-01-04 | 18:30 | food | Why is bread full of tiny holes? | food: surprising reason behind something kids know | `queue/24-bread-holes.json` |
+| 25 | 2027-01-05 | 12:00 | history | Why does an hour have 60 minutes? | history: surprising reason behind something kids know | `queue/25-sixty-minutes.json` |
+| 26 | 2027-01-05 | 18:30 | everyday things | Why are school buses yellow? | everyday object kids see daily, like lighthouse colors (1.3K) | `queue/26-school-bus-yellow.json` |
+| 27 | 2027-01-06 | 12:00 | what if | What if you jumped on the Moon? | what if, like his pick: oxygen-vanishing video (Dec 16) | `queue/27-what-if-jump-on-moon.json` |
+| 28 | 2027-01-06 | 18:30 | inventions | How did a dog walk lead to Velcro? | inventions: surprising reason behind something kids know | `queue/28-velcro-burrs.json` |
+| 29 | 2027-01-07 | 12:00 | what if | What if friction disappeared? | what if, like his pick: oxygen-vanishing video (Dec 16) | `queue/29-what-if-no-friction.json` |
+| 30 | 2027-01-07 | 18:30 | what if | What if Earth had rings like Saturn? | what if, like his pick: oxygen-vanishing video (Dec 16) | `queue/30-what-if-earth-had-rings.json` |
 
 ## Channel results
 
-Views read 2026-12-24 01:56Z (YouTube Data API + YouTube Analytics API). Refreshed by itself every day.
+Views read 2026-12-24 02:18Z (YouTube Data API + YouTube Analytics API). Refreshed by itself every day.
 
 | Views | Title | Video |
 |---|---|---|
@@ -110,11 +100,11 @@ Views read 2026-12-24 01:56Z (YouTube Data API + YouTube Analytics API). Refresh
 | 15 | How does a shrimp punch as fast as a bullet? | [vJWe9-y1rmU](https://youtube.com/shorts/vJWe9-y1rmU) |
 | 4 | PREVIEW Do you know which beetle shoots a boiling explosion from its bottom? | [OorvwlTnkDE](https://youtube.com/shorts/OorvwlTnkDE) |
 | 4 | Why does Paris keep repainting the Eiffel Tower? | [1bo0agQRtzA](https://youtube.com/shorts/1bo0agQRtzA) |
+| 0 | Why do ships have one red light and one green light? | [4pxE3iY06iU](https://youtube.com/shorts/4pxE3iY06iU) |
+| 0 | Why do sloths climb all the way down to poop? | [1xDDqZ7FX9I](https://youtube.com/shorts/1xDDqZ7FX9I) |
 | 0 | Do you know why onions make you cry? | [6q-jBFpk74s](https://youtube.com/shorts/6q-jBFpk74s) |
 | 0 | Why is Oregon's Crater Lake so blue? | [rFFnROJUYeY](https://youtube.com/shorts/rFFnROJUYeY) |
 | 0 | Why are Hawaii's islands in a straight line? | [aw0Vxp6WEQ4](https://youtube.com/shorts/aw0Vxp6WEQ4) |
-| 0 | Why does the Pentagon in Virginia have five sides? | [drbuGht-iFE](https://youtube.com/shorts/drbuGht-iFE) |
-| 0 | Why is New York's Statue of Liberty green? | [ips_xtUVNpQ](https://youtube.com/shorts/ips_xtUVNpQ) |
 
 ## Scripts at a glance
 
@@ -128,51 +118,51 @@ Views read 2026-12-24 01:56Z (YouTube Data API + YouTube Analytics API). Refresh
 | 6 | posted | 2026-12-24 | 18:30 | Why do ships have one red light and one green light? | [4pxE3iY06iU](https://youtube.com/shorts/4pxE3iY06iU) | `used/2026-12-24-1830-02-ship-red-green-lights.json` |
 | 7 | held | 2026-12-16 | 18:30 | Do you know why onions make you cry? | [6q-jBFpk74s](https://youtube.com/shorts/6q-jBFpk74s) | `history/2026-12-16-1830-onion.json` |
 | 8 | deleted | 2026-12-16 | 18:30 | Do you know why sloths climb all the way down just to poop? | [kCSLsvXADSw](https://youtube.com/shorts/kCSLsvXADSw) | `used/2026-12-16-1830-sloth-poop.json` |
-| 9 | queued | planned 2026-12-24 | 12:00 | Why can't you tickle yourself? |  | `queue/03-cant-tickle-yourself.json` |
-| 10 | queued | planned 2026-12-24 | 18:30 | What if all the oxygen on Earth vanished for 5 seconds? |  | `queue/04-what-if-oxygen-vanished.json` |
-| 11 | queued | planned 2026-12-25 | 12:00 | How did a kid invent the Popsicle by accident? |  | `queue/05-popsicle-accident.json` |
-| 12 | queued | planned 2026-12-25 | 18:30 | Why does this lizard squirt blood from its eyes? |  | `queue/06-horned-lizard-blood.json` |
-| 13 | queued | planned 2026-12-26 | 12:00 | Why does honey never go bad? |  | `queue/07-honey-never-spoils.json` |
-| 14 | queued | planned 2026-12-26 | 18:30 | Why do we say hello when we answer the phone? |  | `queue/08-phone-hello.json` |
-| 15 | queued | planned 2026-12-27 | 12:00 | Why does a steel nail sink but a giant steel ship float? |  | `queue/09-steel-ship-floats.json` |
-| 16 | queued | planned 2026-12-27 | 18:30 | Why does ice cream give you brain freeze? |  | `queue/10-brain-freeze.json` |
-| 17 | queued | planned 2026-12-28 | 12:00 | Why does an octopus have three hearts and blue blood? |  | `queue/11-octopus-three-hearts.json` |
-| 18 | queued | planned 2026-12-28 | 18:30 | What if Earth suddenly stopped spinning? |  | `queue/12-what-if-earth-stopped-spinning.json` |
-| 19 | queued | planned 2026-12-29 | 12:00 | Why do airplane windows have a tiny hole? |  | `queue/13-airplane-window-hole.json` |
-| 20 | queued | planned 2026-12-29 | 18:30 | Why is Mars red? |  | `queue/14-mars-red.json` |
-| 21 | queued | planned 2026-12-30 | 12:00 | How does a tiny shrimp snap so hard the water flashes? |  | `queue/15-pistol-shrimp.json` |
-| 22 | queued | planned 2026-12-30 | 18:30 | Why do giant ships have a bulb under the front? |  | `queue/16-ship-bulb-bow.json` |
-| 23 | queued | planned 2026-12-31 | 12:00 | Why do you get goosebumps? |  | `queue/17-goosebumps.json` |
-| 24 | queued | planned 2026-12-31 | 18:30 | What if the Moon disappeared? |  | `queue/18-what-if-moon-disappeared.json` |
-| 25 | queued | planned 2027-01-01 | 12:00 | How does the archerfish shoot bugs out of the air? |  | `queue/19-archerfish.json` |
-| 26 | queued | planned 2027-01-01 | 18:30 | How does a submarine sink and float back up? |  | `queue/20-submarine-dive.json` |
-| 27 | queued | planned 2027-01-02 | 12:00 | Why are bananas curved? |  | `queue/21-bananas-curved.json` |
-| 28 | queued | planned 2027-01-02 | 18:30 | How does an electric eel zap harder than a wall plug? |  | `queue/22-electric-eel.json` |
-| 29 | queued | planned 2027-01-03 | 12:00 | What if the Sun disappeared? |  | `queue/23-what-if-sun-vanished.json` |
-| 30 | queued | planned 2027-01-03 | 18:30 | Why is ship speed measured in knots? |  | `queue/24-ship-knots.json` |
-| 31 | queued | planned 2027-01-04 | 12:00 | Why are life jackets bright orange? |  | `queue/25-life-jacket-orange.json` |
-| 32 | queued | planned 2027-01-04 | 18:30 | How do cats always land on their feet? |  | `queue/26-cats-land-feet.json` |
-| 33 | queued | planned 2027-01-05 | 12:00 | What if you jumped into a tunnel through the Earth? |  | `queue/27-what-if-tunnel-through-earth.json` |
-| 34 | queued | planned 2027-01-05 | 18:30 | How was the Slinky invented by accident? |  | `queue/28-slinky-accident.json` |
-| 35 | queued | planned 2027-01-06 | 12:00 | Why do we always see the same side of the Moon? |  | `queue/29-moon-same-face.json` |
-| 36 | queued | planned 2027-01-06 | 18:30 | How does a hagfish fill a bucket with slime in seconds? |  | `queue/30-hagfish-slime.json` |
-| 37 | queued | planned 2027-01-07 | 12:00 | Why is bread full of tiny holes? |  | `queue/31-bread-holes.json` |
-| 38 | queued | planned 2027-01-07 | 18:30 | Why does an hour have 60 minutes? |  | `queue/32-sixty-minutes.json` |
-| 39 | queued | planned 2027-01-08 | 12:00 | Why do hippos look like they sweat blood? |  | `queue/33-hippo-red-sweat.json` |
-| 40 | queued | planned 2027-01-08 | 18:30 | What if you jumped on the Moon? |  | `queue/34-what-if-jump-on-moon.json` |
-| 41 | queued | planned 2027-01-09 | 12:00 | Why are school buses yellow? |  | `queue/35-school-bus-yellow.json` |
-| 42 | queued | planned 2027-01-09 | 18:30 | How did a dog walk lead to Velcro? |  | `queue/36-velcro-burrs.json` |
-| 43 | queued | planned 2027-01-10 | 12:00 | How does this jellyfish turn itself back into a baby? |  | `queue/37-immortal-jellyfish.json` |
-| 44 | queued | planned 2027-01-10 | 18:30 | What if friction disappeared? |  | `queue/38-what-if-no-friction.json` |
-| 45 | queued | planned 2027-01-11 | 12:00 | How do dolphins sleep with one eye open? |  | `queue/39-dolphins-half-brain.json` |
-| 46 | queued | planned 2027-01-11 | 18:30 | What if Earth had rings like Saturn? |  | `queue/40-what-if-earth-had-rings.json` |
-| 47 | queued | planned 2027-01-12 | 12:00 | Why do koalas have fingerprints just like yours? |  | `queue/41-koala-fingerprints.json` |
-| 48 | queued | planned 2027-01-12 | 18:30 | How does the axolotl grow back a lost leg? |  | `queue/42-axolotl-regrow.json` |
-| 49 | reserve |  |  | Do you know why jeans have a tiny pocket? |  | `reserve/jeans-tiny-pocket.json` |
-| 50 | reserve |  |  | Do you know why manhole covers are round? |  | `reserve/manhole-round.json` |
-| 51 | reserve |  |  | How did crystals as long as a bus grow in this cave? |  | `reserve/setaside-crystal-cave.json` |
-| 52 | reserve |  |  | Why do you float so easily in the Dead Sea? |  | `reserve/setaside-dead-sea-float.json` |
-| 53 | reserve |  |  | Why is this lake in Australia bubblegum pink? |  | `reserve/setaside-pink-lake.json` |
+| 9 | queued | planned 2026-12-24 | 12:00 | Why does this lizard squirt blood from its eyes? |  | `queue/01-horned-lizard-blood.json` |
+| 10 | queued | planned 2026-12-24 | 18:30 | Why can't you tickle yourself? |  | `queue/02-cant-tickle-yourself.json` |
+| 11 | queued | planned 2026-12-25 | 12:00 | What if all the oxygen on Earth vanished for 5 seconds? |  | `queue/03-what-if-oxygen-vanished.json` |
+| 12 | queued | planned 2026-12-25 | 18:30 | Why does a steel nail sink but a giant steel ship float? |  | `queue/04-steel-ship-floats.json` |
+| 13 | queued | planned 2026-12-26 | 12:00 | How did a kid invent the Popsicle by accident? |  | `queue/05-popsicle-accident.json` |
+| 14 | queued | planned 2026-12-26 | 18:30 | How does the archerfish shoot bugs out of the air? |  | `queue/06-archerfish.json` |
+| 15 | queued | planned 2026-12-27 | 12:00 | Why does honey never go bad? |  | `queue/07-honey-never-spoils.json` |
+| 16 | queued | planned 2026-12-27 | 18:30 | Why does ice cream give you brain freeze? |  | `queue/08-brain-freeze.json` |
+| 17 | queued | planned 2026-12-28 | 12:00 | Why do we say hello when we answer the phone? |  | `queue/09-phone-hello.json` |
+| 18 | queued | planned 2026-12-28 | 18:30 | What if Earth suddenly stopped spinning? |  | `queue/10-what-if-earth-stopped-spinning.json` |
+| 19 | queued | planned 2026-12-29 | 12:00 | How does an electric eel zap harder than a wall plug? |  | `queue/11-electric-eel.json` |
+| 20 | queued | planned 2026-12-29 | 18:30 | Why do airplane windows have a tiny hole? |  | `queue/12-airplane-window-hole.json` |
+| 21 | queued | planned 2026-12-30 | 12:00 | Why do giant ships have a bulb under the front? |  | `queue/13-ship-bulb-bow.json` |
+| 22 | queued | planned 2026-12-30 | 18:30 | Why do you get goosebumps? |  | `queue/14-goosebumps.json` |
+| 23 | queued | planned 2026-12-31 | 12:00 | How does a hagfish fill a bucket with slime in seconds? |  | `queue/15-hagfish-slime.json` |
+| 24 | queued | planned 2026-12-31 | 18:30 | What if the Moon disappeared? |  | `queue/16-what-if-moon-disappeared.json` |
+| 25 | queued | planned 2027-01-01 | 12:00 | How does a submarine sink and float back up? |  | `queue/17-submarine-dive.json` |
+| 26 | queued | planned 2027-01-01 | 18:30 | Why are bananas curved? |  | `queue/18-bananas-curved.json` |
+| 27 | queued | planned 2027-01-02 | 12:00 | Why is ship speed measured in knots? |  | `queue/19-ship-knots.json` |
+| 28 | queued | planned 2027-01-02 | 18:30 | What if the Sun disappeared? |  | `queue/20-what-if-sun-vanished.json` |
+| 29 | queued | planned 2027-01-03 | 12:00 | Why are life jackets bright orange? |  | `queue/21-life-jacket-orange.json` |
+| 30 | queued | planned 2027-01-03 | 18:30 | How was the Slinky invented by accident? |  | `queue/22-slinky-accident.json` |
+| 31 | queued | planned 2027-01-04 | 12:00 | What if you jumped into a tunnel through the Earth? |  | `queue/23-what-if-tunnel-through-earth.json` |
+| 32 | queued | planned 2027-01-04 | 18:30 | Why is bread full of tiny holes? |  | `queue/24-bread-holes.json` |
+| 33 | queued | planned 2027-01-05 | 12:00 | Why does an hour have 60 minutes? |  | `queue/25-sixty-minutes.json` |
+| 34 | queued | planned 2027-01-05 | 18:30 | Why are school buses yellow? |  | `queue/26-school-bus-yellow.json` |
+| 35 | queued | planned 2027-01-06 | 12:00 | What if you jumped on the Moon? |  | `queue/27-what-if-jump-on-moon.json` |
+| 36 | queued | planned 2027-01-06 | 18:30 | How did a dog walk lead to Velcro? |  | `queue/28-velcro-burrs.json` |
+| 37 | queued | planned 2027-01-07 | 12:00 | What if friction disappeared? |  | `queue/29-what-if-no-friction.json` |
+| 38 | queued | planned 2027-01-07 | 18:30 | What if Earth had rings like Saturn? |  | `queue/30-what-if-earth-had-rings.json` |
+| 39 | reserve |  |  | Do you know why jeans have a tiny pocket? |  | `reserve/jeans-tiny-pocket.json` |
+| 40 | reserve |  |  | Do you know why manhole covers are round? |  | `reserve/manhole-round.json` |
+| 41 | reserve |  |  | How does the axolotl grow back a lost leg? |  | `reserve/setaside-axolotl-regrow.json` |
+| 42 | reserve |  |  | How do cats always land on their feet? |  | `reserve/setaside-cats-land-feet.json` |
+| 43 | reserve |  |  | How did crystals as long as a bus grow in this cave? |  | `reserve/setaside-crystal-cave.json` |
+| 44 | reserve |  |  | Why do you float so easily in the Dead Sea? |  | `reserve/setaside-dead-sea-float.json` |
+| 45 | reserve |  |  | How do dolphins sleep with one eye open? |  | `reserve/setaside-dolphins-half-brain.json` |
+| 46 | reserve |  |  | Why do hippos look like they sweat blood? |  | `reserve/setaside-hippo-red-sweat.json` |
+| 47 | reserve |  |  | How does this jellyfish turn itself back into a baby? |  | `reserve/setaside-immortal-jellyfish.json` |
+| 48 | reserve |  |  | Why do koalas have fingerprints just like yours? |  | `reserve/setaside-koala-fingerprints.json` |
+| 49 | reserve |  |  | Why is Mars red? |  | `reserve/setaside-mars-red.json` |
+| 50 | reserve |  |  | Why do we always see the same side of the Moon? |  | `reserve/setaside-moon-same-face.json` |
+| 51 | reserve |  |  | Why does an octopus have three hearts and blue blood? |  | `reserve/setaside-octopus-three-hearts.json` |
+| 52 | reserve |  |  | Why is this lake in Australia bubblegum pink? |  | `reserve/setaside-pink-lake.json` |
+| 53 | reserve |  |  | How does a tiny shrimp snap so hard the water flashes? |  | `reserve/setaside-pistol-shrimp.json` |
 
 ## Screenplays
 
@@ -238,6 +228,8 @@ _Uploaded with a publish time; goes public at the slot._
 
 _Uploaded with a publish time; goes public at the slot._
 
+**Views:** 0
+
 | Scene | Narration | Caption |
 |---|---|---|
 | 1 | Do you know why sloths climb all the way down a tree just to poop? It's a secret jungle trick! | Why climb all the way down? |
@@ -249,6 +241,8 @@ _Uploaded with a publish time; goes public at the slot._
 **Status:** posted · **Date:** 2026-12-24 · **Slot:** 18:30 ET · **Video:** 4pxE3iY06iU · **File:** `used/2026-12-24-1830-02-ship-red-green-lights.json`
 
 _Uploaded with a publish time; goes public at the slot._
+
+**Views:** 0
 
 | Scene | Narration | Caption |
 |---|---|---|
@@ -287,44 +281,9 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 | 2 | About once a week, a sloth creeps down... slowly... all the way to the ground. It is the most dangerous trip of its week! | Once a week... sloooowly |
 | 3 | Then boom! One giant poop at the bottom of its tree. Scientists still argue why. Now you know the weirdest bathroom trip in the jungle! | BOOM! Mystery poop! |
 
-### 9. Why can't you tickle yourself?
+### 9. Why does this lizard squirt blood from its eyes?
 
-**Status:** queued · **Date:** 2026-12-24 · **Slot:** 12:00 ET · **File:** `queue/03-cant-tickle-yourself.json`
-
-| Scene | Narration | Caption |
-|---|---|---|
-| 1 | Do you know why you can't tickle yourself? Your brain is hiding a secret trick! | Why can't you tickle yourself? |
-| 2 | When your own fingers move... your brain already knows exactly where they will land... so it waits for no surprise. | Your brain already knows... |
-| 3 | Boom! No surprise, no giggles. Only someone else can sneak past your brain. Now you know why tickling needs a friend! | BOOM! No surprise, no giggles! |
-
-### 10. What if all the oxygen on Earth vanished for 5 seconds?
-
-**Status:** queued · **Date:** 2026-12-24 · **Slot:** 18:30 ET · **File:** `queue/04-what-if-oxygen-vanished.json`
-
-| Scene | Narration | Caption |
-|---|---|---|
-| 1 | What if all the oxygen on Earth vanished for just five seconds? Do you know what would happen? | What if oxygen vanished? |
-| 2 | Oxygen is hiding inside the air... inside water... even inside rocks... and wait, it all disappears at once... | Oxygen is in air, water, rocks... |
-| 3 | Boom! The air suddenly gets thinner, sunlight burns because the ozone shield is gone, and the oceans would split into hydrogen gas. Now you know oxygen holds our world together! | BOOM! Our world falls apart! |
-
-### 11. How did a kid invent the Popsicle by accident?
-
-**Status:** queued · **Date:** 2026-12-25 · **Slot:** 12:00 ET · **File:** `queue/05-popsicle-accident.json`
-
-| Scene | Narration | Caption |
-|---|---|---|
-| 1 | Do you know how an 11-year-old kid invented the Popsicle by accident? The secret was a cold night! | A kid invented it? |
-| 2 | In 1905, a boy named Frank left a cup of fruity soda water outside with a stirring stick in it... wait for it... | Left outside overnight... |
-| 3 | Boom! It froze solid overnight with the stick stuck inside, so he pulled it out and had the first ice pop. Now you know the Popsicle's secret! | BOOM! Frozen on a stick! |
-
-**Facts:**
-- The story told by the Popsicle company: in 1905, 11-year-old Frank Epperson left a drink with a stirring stick outside on a cold night.
-- It froze, and he ate it off the stick.
-- He later patented frozen ice pops on a stick in 1923.
-
-### 12. Why does this lizard squirt blood from its eyes?
-
-**Status:** queued · **Date:** 2026-12-25 · **Slot:** 18:30 ET · **File:** `queue/06-horned-lizard-blood.json`
+**Status:** queued · **Date:** 2026-12-24 · **Slot:** 12:00 ET · **File:** `queue/01-horned-lizard-blood.json`
 
 | Scene | Narration | Caption |
 |---|---|---|
@@ -332,39 +291,29 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 | 2 | When a coyote gets too close... the horned lizard pushes blood into its eyes... and wait for it... | Wait for it... |
 | 3 | Boom! A jet of blood shoots out, and it tastes awful to coyotes. Now you know the wildest defense in the desert! | BOOM! Coyote runs! |
 
-### 13. Why does honey never go bad?
+### 10. Why can't you tickle yourself?
 
-**Status:** queued · **Date:** 2026-12-26 · **Slot:** 12:00 ET · **File:** `queue/07-honey-never-spoils.json`
-
-| Scene | Narration | Caption |
-|---|---|---|
-| 1 | Do you know why honey can sit on a shelf for years and never go bad? It has a secret shield! | Honey never goes bad? |
-| 2 | Germs love sweet food... but honey has almost no water in it... and wait for it... | Almost no water... |
-| 3 | Boom! Germs dry out and can't grow in honey, because it's so thick and sugary and bees add a tiny germ fighter too. Now you know honey's secret! | BOOM! Germs can't grow! |
-
-**Facts:**
-- Honey has very little water and lots of sugar, which pulls water out of germs.
-- It is also a little acidic, and an enzyme from bees makes a small amount of hydrogen peroxide.
-- Honey thousands of years old has been found in ancient Egyptian tombs, still unspoiled.
-
-### 14. Why do we say hello when we answer the phone?
-
-**Status:** queued · **Date:** 2026-12-26 · **Slot:** 18:30 ET · **File:** `queue/08-phone-hello.json`
+**Status:** queued · **Date:** 2026-12-24 · **Slot:** 18:30 ET · **File:** `queue/02-cant-tickle-yourself.json`
 
 | Scene | Narration | Caption |
 |---|---|---|
-| 1 | Do you know why we say hello when we answer the phone? It's a secret from long ago! | Why say HELLO? |
-| 2 | When the first phones were invented, nobody knew what to say... the inventor Alexander Graham Bell wanted everyone to shout Ahoy... wait for it... | Bell wanted... AHOY! |
-| 3 | Boom! Thomas Edison said hello instead, and it caught on so fast that everyone used it. Now you know why we say hello! | BOOM! Edison's hello won! |
+| 1 | Do you know why you can't tickle yourself? Your brain is hiding a secret trick! | Why can't you tickle yourself? |
+| 2 | When your own fingers move... your brain already knows exactly where they will land... so it waits for no surprise. | Your brain already knows... |
+| 3 | Boom! No surprise, no giggles. Only someone else can sneak past your brain. Now you know why tickling needs a friend! | BOOM! No surprise, no giggles! |
 
-**Facts:**
-- When the telephone was new in the 1870s, there was no standard greeting.
-- Alexander Graham Bell preferred 'Ahoy', the sailors' greeting.
-- Thomas Edison suggested 'Hello', and it became the word everyone used.
+### 11. What if all the oxygen on Earth vanished for 5 seconds?
 
-### 15. Why does a steel nail sink but a giant steel ship float?
+**Status:** queued · **Date:** 2026-12-25 · **Slot:** 12:00 ET · **File:** `queue/03-what-if-oxygen-vanished.json`
 
-**Status:** queued · **Date:** 2026-12-27 · **Slot:** 12:00 ET · **File:** `queue/09-steel-ship-floats.json`
+| Scene | Narration | Caption |
+|---|---|---|
+| 1 | What if all the oxygen on Earth vanished for just five seconds? Do you know what would happen? | What if oxygen vanished? |
+| 2 | Oxygen is hiding inside the air... inside water... even inside rocks... and wait, it all disappears at once... | Oxygen is in air, water, rocks... |
+| 3 | Boom! The air suddenly gets thinner, sunlight burns because the ozone shield is gone, and the oceans would split into hydrogen gas. Now you know oxygen holds our world together! | BOOM! Our world falls apart! |
+
+### 12. Why does a steel nail sink but a giant steel ship float?
+
+**Status:** queued · **Date:** 2026-12-25 · **Slot:** 18:30 ET · **File:** `queue/04-steel-ship-floats.json`
 
 | Scene | Narration | Caption |
 |---|---|---|
@@ -377,9 +326,49 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 - A solid nail moves aside very little water, so it sinks.
 - A ship's hollow hull moves aside water that weighs as much as the whole ship, so it floats.
 
+### 13. How did a kid invent the Popsicle by accident?
+
+**Status:** queued · **Date:** 2026-12-26 · **Slot:** 12:00 ET · **File:** `queue/05-popsicle-accident.json`
+
+| Scene | Narration | Caption |
+|---|---|---|
+| 1 | Do you know how an 11-year-old kid invented the Popsicle by accident? The secret was a cold night! | A kid invented it? |
+| 2 | In 1905, a boy named Frank left a cup of fruity soda water outside with a stirring stick in it... wait for it... | Left outside overnight... |
+| 3 | Boom! It froze solid overnight with the stick stuck inside, so he pulled it out and had the first ice pop. Now you know the Popsicle's secret! | BOOM! Frozen on a stick! |
+
+**Facts:**
+- The story told by the Popsicle company: in 1905, 11-year-old Frank Epperson left a drink with a stirring stick outside on a cold night.
+- It froze, and he ate it off the stick.
+- He later patented frozen ice pops on a stick in 1923.
+
+### 14. How does the archerfish shoot bugs out of the air?
+
+**Status:** queued · **Date:** 2026-12-26 · **Slot:** 18:30 ET · **File:** `queue/06-archerfish.json`
+
+| Scene | Narration | Caption |
+|---|---|---|
+| 1 | Do you know which fish can shoot bugs right out of the air? Its secret weapon is a water gun! | A fish that shoots bugs? |
+| 2 | The archerfish aims from under the water... waits... and squeezes its mouth like a squirt gun. | Aim... wait... |
+| 3 | Pop! The bug splashes down and lunch is served. Now you know the sharpshooter of the river! | POP! Lunch! |
+
+### 15. Why does honey never go bad?
+
+**Status:** queued · **Date:** 2026-12-27 · **Slot:** 12:00 ET · **File:** `queue/07-honey-never-spoils.json`
+
+| Scene | Narration | Caption |
+|---|---|---|
+| 1 | Do you know why honey can sit on a shelf for years and never go bad? It has a secret shield! | Honey never goes bad? |
+| 2 | Germs love sweet food... but honey has almost no water in it... and wait for it... | Almost no water... |
+| 3 | Boom! Germs dry out and can't grow in honey, because it's so thick and sugary and bees add a tiny germ fighter too. Now you know honey's secret! | BOOM! Germs can't grow! |
+
+**Facts:**
+- Honey has very little water and lots of sugar, which pulls water out of germs.
+- It is also a little acidic, and an enzyme from bees makes a small amount of hydrogen peroxide.
+- Honey thousands of years old has been found in ancient Egyptian tombs, still unspoiled.
+
 ### 16. Why does ice cream give you brain freeze?
 
-**Status:** queued · **Date:** 2026-12-27 · **Slot:** 18:30 ET · **File:** `queue/10-brain-freeze.json`
+**Status:** queued · **Date:** 2026-12-27 · **Slot:** 18:30 ET · **File:** `queue/08-brain-freeze.json`
 
 | Scene | Narration | Caption |
 |---|---|---|
@@ -387,19 +376,24 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 | 2 | Cold ice cream chills the roof of your mouth... the blood vessels there swell up fast... and a nerve sends a warning... | The roof of your mouth gets cold |
 | 3 | Boom! That's why your forehead hurts: your brain feels the mouth's warning up there. Press your warm tongue on the roof of your mouth to stop it. Now you know the brain freeze fix! | BOOM! Warm tongue fix! |
 
-### 17. Why does an octopus have three hearts and blue blood?
+### 17. Why do we say hello when we answer the phone?
 
-**Status:** queued · **Date:** 2026-12-28 · **Slot:** 12:00 ET · **File:** `queue/11-octopus-three-hearts.json`
+**Status:** queued · **Date:** 2026-12-28 · **Slot:** 12:00 ET · **File:** `queue/09-phone-hello.json`
 
 | Scene | Narration | Caption |
 |---|---|---|
-| 1 | Do you know which animal has three hearts and blue blood? It is hiding a secret in its body! | Three hearts? And it's BLUE? |
-| 2 | Two hearts pump blood to its gills... and the third pushes blood to the rest of its body... | Two for the gills, one for the body |
-| 3 | Boom! Its blood is blue because it carries copper instead of iron. Now you know the octopus is a real-life alien of the sea! | BOOM! Blue copper power! |
+| 1 | Do you know why we say hello when we answer the phone? It's a secret from long ago! | Why say HELLO? |
+| 2 | When the first phones were invented, nobody knew what to say... the inventor Alexander Graham Bell wanted everyone to shout Ahoy... wait for it... | Bell wanted... AHOY! |
+| 3 | Boom! Thomas Edison said hello instead, and it caught on so fast that everyone used it. Now you know why we say hello! | BOOM! Edison's hello won! |
+
+**Facts:**
+- When the telephone was new in the 1870s, there was no standard greeting.
+- Alexander Graham Bell preferred 'Ahoy', the sailors' greeting.
+- Thomas Edison suggested 'Hello', and it became the word everyone used.
 
 ### 18. What if Earth suddenly stopped spinning?
 
-**Status:** queued · **Date:** 2026-12-28 · **Slot:** 18:30 ET · **File:** `queue/12-what-if-earth-stopped-spinning.json`
+**Status:** queued · **Date:** 2026-12-28 · **Slot:** 18:30 ET · **File:** `queue/10-what-if-earth-stopped-spinning.json`
 
 | Scene | Narration | Caption |
 |---|---|---|
@@ -407,9 +401,19 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 | 2 | Right now the ground under you is zooming east... up to a thousand miles an hour... and wait, it suddenly stops... | You're zooming 1,000 mph east... |
 | 3 | Boom! Everything not stuck down keeps flying east, and one day would last a whole year: six months of sun, six months of night. Now you know the secret speed you never feel! | BOOM! A day lasts a year! |
 
-### 19. Why do airplane windows have a tiny hole?
+### 19. How does an electric eel zap harder than a wall plug?
 
-**Status:** queued · **Date:** 2026-12-29 · **Slot:** 12:00 ET · **File:** `queue/13-airplane-window-hole.json`
+**Status:** queued · **Date:** 2026-12-29 · **Slot:** 12:00 ET · **File:** `queue/11-electric-eel.json`
+
+| Scene | Narration | Caption |
+|---|---|---|
+| 1 | Do you know which fish can zap harder than the plug in your wall? It is hiding a secret battery! | A fish stronger than a wall plug? |
+| 2 | Its body is packed with thousands of tiny power cells... lined up... charging... | Thousands of tiny power cells |
+| 3 | Boom! Up to eight hundred volts in one zap! And the electric eel is not even an eel, it is a knifefish. Now you know the living battery of the river! | BOOM! 800 volts! |
+
+### 20. Why do airplane windows have a tiny hole?
+
+**Status:** queued · **Date:** 2026-12-29 · **Slot:** 18:30 ET · **File:** `queue/12-airplane-window-hole.json`
 
 | Scene | Narration | Caption |
 |---|---|---|
@@ -417,34 +421,9 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 | 2 | Wait... the window is really three panes. The hole lets air slip between them so only the outer pane takes the push. | Three panes, one tiny hole |
 | 3 | Pop! No foggy glass, no cracked middle pane. Now you know why that tiny hole is your best friend in the sky! | Pop! Clear and safe! |
 
-### 20. Why is Mars red?
+### 21. Why do giant ships have a bulb under the front?
 
-**Status:** queued · **Date:** 2026-12-29 · **Slot:** 18:30 ET · **File:** `queue/14-mars-red.json`
-
-| Scene | Narration | Caption |
-|---|---|---|
-| 1 | Do you know why Mars looks red? The secret is all over its ground! | Why is Mars RED? |
-| 2 | Mars is covered in dust and rocks... and those have lots of iron in them... wait for it... | Dust full of iron... |
-| 3 | Boom! The iron has turned to rust, just like an old bike left in the rain, so the whole planet looks red. Now you know the secret of the red planet! | BOOM! A rusty planet! |
-
-**Facts:**
-- Mars' surface dust and rocks contain a lot of iron.
-- That iron has combined with oxygen to form iron oxide, which is rust.
-- Rust is reddish, so Mars looks red.
-
-### 21. How does a tiny shrimp snap so hard the water flashes?
-
-**Status:** queued · **Date:** 2026-12-30 · **Slot:** 12:00 ET · **File:** `queue/15-pistol-shrimp.json`
-
-| Scene | Narration | Caption |
-|---|---|---|
-| 1 | Do you know which tiny shrimp snaps its claw so hard the water flashes? It is hiding a secret super-weapon! | A shrimp with a super-weapon? |
-| 2 | It cocks its giant claw... then snaps it shut so fast it makes a bubble... and the bubble pops! | Snap... bubble... |
-| 3 | Boom! For a blink, that bubble gets almost as hot as the surface of the sun, and it stuns its prey. Now you know the loudest little shrimp in the sea! | BOOM! Hot as the sun! |
-
-### 22. Why do giant ships have a bulb under the front?
-
-**Status:** queued · **Date:** 2026-12-30 · **Slot:** 18:30 ET · **File:** `queue/16-ship-bulb-bow.json`
+**Status:** queued · **Date:** 2026-12-30 · **Slot:** 12:00 ET · **File:** `queue/13-ship-bulb-bow.json`
 
 | Scene | Narration | Caption |
 |---|---|---|
@@ -457,9 +436,9 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 - It makes its own wave that partly cancels the ship's bow wave.
 - Less wave means less push-back from the water, so the ship uses less fuel at its usual speed.
 
-### 23. Why do you get goosebumps?
+### 22. Why do you get goosebumps?
 
-**Status:** queued · **Date:** 2026-12-31 · **Slot:** 12:00 ET · **File:** `queue/17-goosebumps.json`
+**Status:** queued · **Date:** 2026-12-30 · **Slot:** 18:30 ET · **File:** `queue/14-goosebumps.json`
 
 | Scene | Narration | Caption |
 |---|---|---|
@@ -467,9 +446,19 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 | 2 | When you are cold or scared... tiny muscles in your skin pull every hair up straight... | Tiny muscles pull hairs up |
 | 3 | Pop! Furry animals do this to puff up, stay warm and look bigger. We lost the fur, but kept the bumps! Now you know your skin's old trick! | POP! An old fur trick! |
 
+### 23. How does a hagfish fill a bucket with slime in seconds?
+
+**Status:** queued · **Date:** 2026-12-31 · **Slot:** 12:00 ET · **File:** `queue/15-hagfish-slime.json`
+
+| Scene | Narration | Caption |
+|---|---|---|
+| 1 | Do you know which fish can fill a whole bucket with slime in seconds? Its secret weapon is goo! | A bucket of super goo? |
+| 2 | When a shark bites the hagfish... tiny threads shoot out... and they grab the water... and grow... | Threads grab the water... |
+| 3 | Burst! A huge cloud of slime clogs the shark's gills, and it spits the hagfish out. Now you know the slimiest escape in the sea! | BURST! Shark spits it out! |
+
 ### 24. What if the Moon disappeared?
 
-**Status:** queued · **Date:** 2026-12-31 · **Slot:** 18:30 ET · **File:** `queue/18-what-if-moon-disappeared.json`
+**Status:** queued · **Date:** 2026-12-31 · **Slot:** 18:30 ET · **File:** `queue/16-what-if-moon-disappeared.json`
 
 | Scene | Narration | Caption |
 |---|---|---|
@@ -477,19 +466,9 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 | 2 | The Moon's gravity tugs on the oceans... pulling the water up... and wait, the tug is gone... | The Moon tugs the oceans... |
 | 3 | Boom! Tides would shrink to tiny ripples, nights would be much darker, and Earth's tilt could slowly wobble over thousands of years. Now you know the Moon's secret job! | BOOM! Tiny tides, dark nights! |
 
-### 25. How does the archerfish shoot bugs out of the air?
+### 25. How does a submarine sink and float back up?
 
-**Status:** queued · **Date:** 2027-01-01 · **Slot:** 12:00 ET · **File:** `queue/19-archerfish.json`
-
-| Scene | Narration | Caption |
-|---|---|---|
-| 1 | Do you know which fish can shoot bugs right out of the air? Its secret weapon is a water gun! | A fish that shoots bugs? |
-| 2 | The archerfish aims from under the water... waits... and squeezes its mouth like a squirt gun. | Aim... wait... |
-| 3 | Pop! The bug splashes down and lunch is served. Now you know the sharpshooter of the river! | POP! Lunch! |
-
-### 26. How does a submarine sink and float back up?
-
-**Status:** queued · **Date:** 2027-01-01 · **Slot:** 18:30 ET · **File:** `queue/20-submarine-dive.json`
+**Status:** queued · **Date:** 2027-01-01 · **Slot:** 12:00 ET · **File:** `queue/17-submarine-dive.json`
 
 | Scene | Narration | Caption |
 |---|---|---|
@@ -502,9 +481,9 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 - To dive, the tanks are flooded with seawater, making the submarine heavier.
 - To rise, compressed air blows the water out, making it lighter so it floats up.
 
-### 27. Why are bananas curved?
+### 26. Why are bananas curved?
 
-**Status:** queued · **Date:** 2027-01-02 · **Slot:** 12:00 ET · **File:** `queue/21-bananas-curved.json`
+**Status:** queued · **Date:** 2027-01-01 · **Slot:** 18:30 ET · **File:** `queue/18-bananas-curved.json`
 
 | Scene | Narration | Caption |
 |---|---|---|
@@ -512,29 +491,9 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 | 2 | Baby bananas first grow pointing down... then they start to turn... and reach up... toward the sunlight... | They turn toward the light |
 | 3 | Boom! That turn toward the light is why every banana bends into a curve. Now you know bananas grow toward the sun! | BOOM! Sun-seeking curve! |
 
-### 28. How does an electric eel zap harder than a wall plug?
+### 27. Why is ship speed measured in knots?
 
-**Status:** queued · **Date:** 2027-01-02 · **Slot:** 18:30 ET · **File:** `queue/22-electric-eel.json`
-
-| Scene | Narration | Caption |
-|---|---|---|
-| 1 | Do you know which fish can zap harder than the plug in your wall? It is hiding a secret battery! | A fish stronger than a wall plug? |
-| 2 | Its body is packed with thousands of tiny power cells... lined up... charging... | Thousands of tiny power cells |
-| 3 | Boom! Up to eight hundred volts in one zap! And the electric eel is not even an eel, it is a knifefish. Now you know the living battery of the river! | BOOM! 800 volts! |
-
-### 29. What if the Sun disappeared?
-
-**Status:** queued · **Date:** 2027-01-03 · **Slot:** 12:00 ET · **File:** `queue/23-what-if-sun-vanished.json`
-
-| Scene | Narration | Caption |
-|---|---|---|
-| 1 | What if the Sun disappeared right now? Do you know how long it would take you to notice? | What if the Sun vanished? |
-| 2 | Sunlight takes time to travel to us... about eight minutes... so the Sun would still be shining in your sky... wait for it... | Light takes 8 minutes to reach us... |
-| 3 | Boom! Eight minutes later it goes dark, and Earth zooms off in a straight line through space. Now you know sunlight is a secret message from the past! | BOOM! Dark, 8 minutes later! |
-
-### 30. Why is ship speed measured in knots?
-
-**Status:** queued · **Date:** 2027-01-03 · **Slot:** 18:30 ET · **File:** `queue/24-ship-knots.json`
+**Status:** queued · **Date:** 2027-01-02 · **Slot:** 12:00 ET · **File:** `queue/19-ship-knots.json`
 
 | Scene | Narration | Caption |
 |---|---|---|
@@ -547,9 +506,19 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 - They counted the knots that ran out while a small sandglass timed a set number of seconds.
 - The count gave the speed, and one knot today means one nautical mile per hour.
 
-### 31. Why are life jackets bright orange?
+### 28. What if the Sun disappeared?
 
-**Status:** queued · **Date:** 2027-01-04 · **Slot:** 12:00 ET · **File:** `queue/25-life-jacket-orange.json`
+**Status:** queued · **Date:** 2027-01-02 · **Slot:** 18:30 ET · **File:** `queue/20-what-if-sun-vanished.json`
+
+| Scene | Narration | Caption |
+|---|---|---|
+| 1 | What if the Sun disappeared right now? Do you know how long it would take you to notice? | What if the Sun vanished? |
+| 2 | Sunlight takes time to travel to us... about eight minutes... so the Sun would still be shining in your sky... wait for it... | Light takes 8 minutes to reach us... |
+| 3 | Boom! Eight minutes later it goes dark, and Earth zooms off in a straight line through space. Now you know sunlight is a secret message from the past! | BOOM! Dark, 8 minutes later! |
+
+### 29. Why are life jackets bright orange?
+
+**Status:** queued · **Date:** 2027-01-03 · **Slot:** 12:00 ET · **File:** `queue/21-life-jacket-orange.json`
 
 | Scene | Narration | Caption |
 |---|---|---|
@@ -562,29 +531,9 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 - Orange is nearly the opposite of blue, so it stands out strongly against the sea and sky.
 - That makes a person in the water easier to find from boats and aircraft.
 
-### 32. How do cats always land on their feet?
+### 30. How was the Slinky invented by accident?
 
-**Status:** queued · **Date:** 2027-01-04 · **Slot:** 18:30 ET · **File:** `queue/26-cats-land-feet.json`
-
-| Scene | Narration | Caption |
-|---|---|---|
-| 1 | Do you know how cats always land on their feet? They have a secret twisting trick! | How do cats land on their feet? |
-| 2 | When a cat falls... it spins its front half first... then whips its back half around... super fast. | Front half twists, then the back |
-| 3 | Boom! Feet down, back bent like a spring to soften the landing. Now you know the cat's magic flip! | BOOM! Feet first! |
-
-### 33. What if you jumped into a tunnel through the Earth?
-
-**Status:** queued · **Date:** 2027-01-05 · **Slot:** 12:00 ET · **File:** `queue/27-what-if-tunnel-through-earth.json`
-
-| Scene | Narration | Caption |
-|---|---|---|
-| 1 | What if you jumped into a tunnel straight through the Earth? Do you know how long the fall would take? | A tunnel through Earth? |
-| 2 | You fall faster... and faster... and at the very center you would float with no weight at all... wait... | Faster... then floating at the center |
-| 3 | Boom! You'd pop out the other side about 42 minutes later, then fall back again, like a giant bouncing yo-yo. Now you know the secret of the Earth tunnel! | BOOM! 42 minutes to the other side! |
-
-### 34. How was the Slinky invented by accident?
-
-**Status:** queued · **Date:** 2027-01-05 · **Slot:** 18:30 ET · **File:** `queue/28-slinky-accident.json`
+**Status:** queued · **Date:** 2027-01-03 · **Slot:** 18:30 ET · **File:** `queue/22-slinky-accident.json`
 
 | Scene | Narration | Caption |
 |---|---|---|
@@ -597,34 +546,19 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 - It stepped down end over end instead of just dropping.
 - He and his wife Betty turned it into the Slinky toy, first sold in 1945.
 
-### 35. Why do we always see the same side of the Moon?
+### 31. What if you jumped into a tunnel through the Earth?
 
-**Status:** queued · **Date:** 2027-01-06 · **Slot:** 12:00 ET · **File:** `queue/29-moon-same-face.json`
-
-| Scene | Narration | Caption |
-|---|---|---|
-| 1 | Do you know why we always see the same side of the Moon? The other side is always hiding! | Same face every night? |
-| 2 | The Moon is spinning... and it's going around the Earth too... wait for it... | Spinning... and circling... |
-| 3 | Boom! It spins exactly once each time it goes around us, because Earth's pull slowed its spin long ago, so the same face always points at us. Now you know the Moon's secret! | BOOM! One spin per trip! |
-
-**Facts:**
-- The Moon turns once on its axis in the same time it takes to orbit Earth (about 27 days).
-- Earth's gravity slowed the Moon's spin long ago until the two matched. This is called tidal locking.
-- So the same side always faces Earth.
-
-### 36. How does a hagfish fill a bucket with slime in seconds?
-
-**Status:** queued · **Date:** 2027-01-06 · **Slot:** 18:30 ET · **File:** `queue/30-hagfish-slime.json`
+**Status:** queued · **Date:** 2027-01-04 · **Slot:** 12:00 ET · **File:** `queue/23-what-if-tunnel-through-earth.json`
 
 | Scene | Narration | Caption |
 |---|---|---|
-| 1 | Do you know which fish can fill a whole bucket with slime in seconds? Its secret weapon is goo! | A bucket of super goo? |
-| 2 | When a shark bites the hagfish... tiny threads shoot out... and they grab the water... and grow... | Threads grab the water... |
-| 3 | Burst! A huge cloud of slime clogs the shark's gills, and it spits the hagfish out. Now you know the slimiest escape in the sea! | BURST! Shark spits it out! |
+| 1 | What if you jumped into a tunnel straight through the Earth? Do you know how long the fall would take? | A tunnel through Earth? |
+| 2 | You fall faster... and faster... and at the very center you would float with no weight at all... wait... | Faster... then floating at the center |
+| 3 | Boom! You'd pop out the other side about 42 minutes later, then fall back again, like a giant bouncing yo-yo. Now you know the secret of the Earth tunnel! | BOOM! 42 minutes to the other side! |
 
-### 37. Why is bread full of tiny holes?
+### 32. Why is bread full of tiny holes?
 
-**Status:** queued · **Date:** 2027-01-07 · **Slot:** 12:00 ET · **File:** `queue/31-bread-holes.json`
+**Status:** queued · **Date:** 2027-01-04 · **Slot:** 18:30 ET · **File:** `queue/24-bread-holes.json`
 
 | Scene | Narration | Caption |
 |---|---|---|
@@ -637,9 +571,9 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 - It gives off carbon dioxide gas, which makes bubbles that the stretchy dough traps.
 - Baking sets the bread around the bubbles, leaving the holes.
 
-### 38. Why does an hour have 60 minutes?
+### 33. Why does an hour have 60 minutes?
 
-**Status:** queued · **Date:** 2027-01-07 · **Slot:** 18:30 ET · **File:** `queue/32-sixty-minutes.json`
+**Status:** queued · **Date:** 2027-01-05 · **Slot:** 12:00 ET · **File:** `queue/25-sixty-minutes.json`
 
 | Scene | Narration | Caption |
 |---|---|---|
@@ -652,29 +586,9 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 - 60 can be divided evenly by 2, 3, 4, 5, 6, 10, 12, 15, 20 and 30.
 - That base-60 system still survives in 60 minutes per hour and 60 seconds per minute.
 
-### 39. Why do hippos look like they sweat blood?
+### 34. Why are school buses yellow?
 
-**Status:** queued · **Date:** 2027-01-08 · **Slot:** 12:00 ET · **File:** `queue/33-hippo-red-sweat.json`
-
-| Scene | Narration | Caption |
-|---|---|---|
-| 1 | Do you know why hippos look like they sweat blood? It is hiding a secret sunscreen! | Is that hippo bleeding? |
-| 2 | A hippo's skin pushes out a red goo... it is not blood and it is not sweat! | Not paint. Not sweat. |
-| 3 | Boom! That goo blocks the sun and fights germs, like magic lotion. Now you know hippos make their own sunscreen! | BOOM! Built-in sunscreen! |
-
-### 40. What if you jumped on the Moon?
-
-**Status:** queued · **Date:** 2027-01-08 · **Slot:** 18:30 ET · **File:** `queue/34-what-if-jump-on-moon.json`
-
-| Scene | Narration | Caption |
-|---|---|---|
-| 1 | What if you jumped as high as you can on the Moon? Do you know how high you'd go? | What if you jumped on the Moon? |
-| 2 | The Moon pulls on you much less than Earth... only about one sixth as much... so you bend your knees... and wait... | One sixth of Earth's pull... |
-| 3 | Boom! You'd sail about six times higher and float down slowly, like a superhero in slow motion. Now you know the Moon's secret bounce! | BOOM! Six times higher! |
-
-### 41. Why are school buses yellow?
-
-**Status:** queued · **Date:** 2027-01-09 · **Slot:** 12:00 ET · **File:** `queue/35-school-bus-yellow.json`
+**Status:** queued · **Date:** 2027-01-05 · **Slot:** 18:30 ET · **File:** `queue/26-school-bus-yellow.json`
 
 | Scene | Narration | Caption |
 |---|---|---|
@@ -687,9 +601,19 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 - It was chosen because it is very easy to see, including at the edge of your vision.
 - Black lettering on it is also easy to read.
 
-### 42. How did a dog walk lead to Velcro?
+### 35. What if you jumped on the Moon?
 
-**Status:** queued · **Date:** 2027-01-09 · **Slot:** 18:30 ET · **File:** `queue/36-velcro-burrs.json`
+**Status:** queued · **Date:** 2027-01-06 · **Slot:** 12:00 ET · **File:** `queue/27-what-if-jump-on-moon.json`
+
+| Scene | Narration | Caption |
+|---|---|---|
+| 1 | What if you jumped as high as you can on the Moon? Do you know how high you'd go? | What if you jumped on the Moon? |
+| 2 | The Moon pulls on you much less than Earth... only about one sixth as much... so you bend your knees... and wait... | One sixth of Earth's pull... |
+| 3 | Boom! You'd sail about six times higher and float down slowly, like a superhero in slow motion. Now you know the Moon's secret bounce! | BOOM! Six times higher! |
+
+### 36. How did a dog walk lead to Velcro?
+
+**Status:** queued · **Date:** 2027-01-06 · **Slot:** 18:30 ET · **File:** `queue/28-velcro-burrs.json`
 
 | Scene | Narration | Caption |
 |---|---|---|
@@ -702,19 +626,9 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 - Under a microscope he saw tiny hooks catching on loops in fur and cloth.
 - He copied that idea to invent the hook-and-loop fastener he named Velcro.
 
-### 43. How does this jellyfish turn itself back into a baby?
+### 37. What if friction disappeared?
 
-**Status:** queued · **Date:** 2027-01-10 · **Slot:** 12:00 ET · **File:** `queue/37-immortal-jellyfish.json`
-
-| Scene | Narration | Caption |
-|---|---|---|
-| 1 | Do you know which animal can turn itself back into a baby? It is hiding the secret of forever! | An animal that turns back into a baby? |
-| 2 | When the immortal jellyfish gets old or hurt... it sinks down... and shrinks... and changes... | It sinks... and shrinks... |
-| 3 | Pop! It becomes a baby jellyfish again and starts its life over. Now you know the jellyfish that never has to grow old! | POP! A baby again! |
-
-### 44. What if friction disappeared?
-
-**Status:** queued · **Date:** 2027-01-10 · **Slot:** 18:30 ET · **File:** `queue/38-what-if-no-friction.json`
+**Status:** queued · **Date:** 2027-01-07 · **Slot:** 12:00 ET · **File:** `queue/29-what-if-no-friction.json`
 
 | Scene | Narration | Caption |
 |---|---|---|
@@ -722,19 +636,9 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 | 2 | Friction is the secret grip between your shoes and the floor... and between every knot and every nail... wait, it's gone... | The secret grip is gone... |
 | 3 | Boom! Your feet slide out, shoelaces untie, nails slip out of walls, and anything moving could slide on forever. Now you know friction holds everything in place! | BOOM! Everything slides! |
 
-### 45. How do dolphins sleep with one eye open?
+### 38. What if Earth had rings like Saturn?
 
-**Status:** queued · **Date:** 2027-01-11 · **Slot:** 12:00 ET · **File:** `queue/39-dolphins-half-brain.json`
-
-| Scene | Narration | Caption |
-|---|---|---|
-| 1 | Do you know how dolphins sleep with one eye open? Their secret is a half-asleep brain! | One eye open? |
-| 2 | One half of the dolphin's brain goes to sleep... while the other half stays awake... watching... breathing... | Half asleep, half awake |
-| 3 | Boom! Then they switch sides, so they never forget to swim up for air. Now you know the dolphin's magic nap! | BOOM! Then they switch! |
-
-### 46. What if Earth had rings like Saturn?
-
-**Status:** queued · **Date:** 2027-01-11 · **Slot:** 18:30 ET · **File:** `queue/40-what-if-earth-had-rings.json`
+**Status:** queued · **Date:** 2027-01-07 · **Slot:** 18:30 ET · **File:** `queue/30-what-if-earth-had-rings.json`
 
 | Scene | Narration | Caption |
 |---|---|---|
@@ -742,27 +646,7 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 | 2 | Rings are made of ice and rock... circling the middle of the planet... and wait, Earth gets its own... | Ice and rock circling the middle... |
 | 3 | Boom! A giant glowing bridge would stretch across your sky, bright even at night. Now you know rings would be Earth's secret rainbow road! | BOOM! A giant bridge in the sky! |
 
-### 47. Why do koalas have fingerprints just like yours?
-
-**Status:** queued · **Date:** 2027-01-12 · **Slot:** 12:00 ET · **File:** `queue/41-koala-fingerprints.json`
-
-| Scene | Narration | Caption |
-|---|---|---|
-| 1 | Do you know which animal has fingerprints almost exactly like yours? It is hiding up a tree! | Fingerprints like yours? |
-| 2 | Under a microscope... koala fingerprints have the same swirls and loops as people's... so close that experts get mixed up... | Same swirls and loops |
-| 3 | Boom! They help koalas grip slippery gum leaves. Now you know the secret of the koala's hands! | BOOM! Koala prints! |
-
-### 48. How does the axolotl grow back a lost leg?
-
-**Status:** queued · **Date:** 2027-01-12 · **Slot:** 18:30 ET · **File:** `queue/42-axolotl-regrow.json`
-
-| Scene | Narration | Caption |
-|---|---|---|
-| 1 | Do you know which animal can grow back a lost leg? The axolotl has a secret healing power! | It grows back a leg? |
-| 2 | If it loses a leg... special cells rush in... build bone... muscle... and skin... | Special cells rush in... |
-| 3 | Pop! A brand new leg grows back, and it can even fix parts of its heart and brain. Now you know the little salamander with magic healing! | POP! A brand new leg! |
-
-### 49. Do you know why jeans have a tiny pocket?
+### 39. Do you know why jeans have a tiny pocket?
 
 **Status:** reserve · **File:** `reserve/jeans-tiny-pocket.json`
 
@@ -772,7 +656,7 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 | 2 | Over a hundred years ago, cowboys carried pocket watches... and needed a safe little spot for them. | Cowboys and pocket watches |
 | 3 | Boom! The watch pocket was born, and it never left. Now you know what that tiny pocket is really for! | BOOM! The watch pocket! |
 
-### 50. Do you know why manhole covers are round?
+### 40. Do you know why manhole covers are round?
 
 **Status:** reserve · **File:** `reserve/manhole-round.json`
 
@@ -782,7 +666,27 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 | 2 | A square lid can tip sideways... and drop right into the hole! A round lid can never fall through. | A square lid can fall in! |
 | 3 | Boom! It rolls easily and fits any way you drop it. Now you know the secret shape keeping streets safe! | BOOM! Round never falls! |
 
-### 51. How did crystals as long as a bus grow in this cave?
+### 41. How does the axolotl grow back a lost leg?
+
+**Status:** reserve · **File:** `reserve/setaside-axolotl-regrow.json`
+
+| Scene | Narration | Caption |
+|---|---|---|
+| 1 | Do you know which animal can grow back a lost leg? The axolotl has a secret healing power! | It grows back a leg? |
+| 2 | If it loses a leg... special cells rush in... build bone... muscle... and skin... | Special cells rush in... |
+| 3 | Pop! A brand new leg grows back, and it can even fix parts of its heart and brain. Now you know the little salamander with magic healing! | POP! A brand new leg! |
+
+### 42. How do cats always land on their feet?
+
+**Status:** reserve · **File:** `reserve/setaside-cats-land-feet.json`
+
+| Scene | Narration | Caption |
+|---|---|---|
+| 1 | Do you know how cats always land on their feet? They have a secret twisting trick! | How do cats land on their feet? |
+| 2 | When a cat falls... it spins its front half first... then whips its back half around... super fast. | Front half twists, then the back |
+| 3 | Boom! Feet down, back bent like a spring to soften the landing. Now you know the cat's magic flip! | BOOM! Feet first! |
+
+### 43. How did crystals as long as a bus grow in this cave?
 
 **Status:** reserve · **File:** `reserve/setaside-crystal-cave.json`
 
@@ -797,7 +701,7 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 - Its gypsum crystals reach about 11 meters long.
 - They grew very slowly in hot, mineral-rich water over hundreds of thousands of years.
 
-### 52. Why do you float so easily in the Dead Sea?
+### 44. Why do you float so easily in the Dead Sea?
 
 **Status:** reserve · **File:** `reserve/setaside-dead-sea-float.json`
 
@@ -812,7 +716,87 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 - Salty water is denser (heavier for its size) than fresh water.
 - Denser water pushes up harder, so people float easily.
 
-### 53. Why is this lake in Australia bubblegum pink?
+### 45. How do dolphins sleep with one eye open?
+
+**Status:** reserve · **File:** `reserve/setaside-dolphins-half-brain.json`
+
+| Scene | Narration | Caption |
+|---|---|---|
+| 1 | Do you know how dolphins sleep with one eye open? Their secret is a half-asleep brain! | One eye open? |
+| 2 | One half of the dolphin's brain goes to sleep... while the other half stays awake... watching... breathing... | Half asleep, half awake |
+| 3 | Boom! Then they switch sides, so they never forget to swim up for air. Now you know the dolphin's magic nap! | BOOM! Then they switch! |
+
+### 46. Why do hippos look like they sweat blood?
+
+**Status:** reserve · **File:** `reserve/setaside-hippo-red-sweat.json`
+
+| Scene | Narration | Caption |
+|---|---|---|
+| 1 | Do you know why hippos look like they sweat blood? It is hiding a secret sunscreen! | Is that hippo bleeding? |
+| 2 | A hippo's skin pushes out a red goo... it is not blood and it is not sweat! | Not paint. Not sweat. |
+| 3 | Boom! That goo blocks the sun and fights germs, like magic lotion. Now you know hippos make their own sunscreen! | BOOM! Built-in sunscreen! |
+
+### 47. How does this jellyfish turn itself back into a baby?
+
+**Status:** reserve · **File:** `reserve/setaside-immortal-jellyfish.json`
+
+| Scene | Narration | Caption |
+|---|---|---|
+| 1 | Do you know which animal can turn itself back into a baby? It is hiding the secret of forever! | An animal that turns back into a baby? |
+| 2 | When the immortal jellyfish gets old or hurt... it sinks down... and shrinks... and changes... | It sinks... and shrinks... |
+| 3 | Pop! It becomes a baby jellyfish again and starts its life over. Now you know the jellyfish that never has to grow old! | POP! A baby again! |
+
+### 48. Why do koalas have fingerprints just like yours?
+
+**Status:** reserve · **File:** `reserve/setaside-koala-fingerprints.json`
+
+| Scene | Narration | Caption |
+|---|---|---|
+| 1 | Do you know which animal has fingerprints almost exactly like yours? It is hiding up a tree! | Fingerprints like yours? |
+| 2 | Under a microscope... koala fingerprints have the same swirls and loops as people's... so close that experts get mixed up... | Same swirls and loops |
+| 3 | Boom! They help koalas grip slippery gum leaves. Now you know the secret of the koala's hands! | BOOM! Koala prints! |
+
+### 49. Why is Mars red?
+
+**Status:** reserve · **File:** `reserve/setaside-mars-red.json`
+
+| Scene | Narration | Caption |
+|---|---|---|
+| 1 | Do you know why Mars looks red? The secret is all over its ground! | Why is Mars RED? |
+| 2 | Mars is covered in dust and rocks... and those have lots of iron in them... wait for it... | Dust full of iron... |
+| 3 | Boom! The iron has turned to rust, just like an old bike left in the rain, so the whole planet looks red. Now you know the secret of the red planet! | BOOM! A rusty planet! |
+
+**Facts:**
+- Mars' surface dust and rocks contain a lot of iron.
+- That iron has combined with oxygen to form iron oxide, which is rust.
+- Rust is reddish, so Mars looks red.
+
+### 50. Why do we always see the same side of the Moon?
+
+**Status:** reserve · **File:** `reserve/setaside-moon-same-face.json`
+
+| Scene | Narration | Caption |
+|---|---|---|
+| 1 | Do you know why we always see the same side of the Moon? The other side is always hiding! | Same face every night? |
+| 2 | The Moon is spinning... and it's going around the Earth too... wait for it... | Spinning... and circling... |
+| 3 | Boom! It spins exactly once each time it goes around us, because Earth's pull slowed its spin long ago, so the same face always points at us. Now you know the Moon's secret! | BOOM! One spin per trip! |
+
+**Facts:**
+- The Moon turns once on its axis in the same time it takes to orbit Earth (about 27 days).
+- Earth's gravity slowed the Moon's spin long ago until the two matched. This is called tidal locking.
+- So the same side always faces Earth.
+
+### 51. Why does an octopus have three hearts and blue blood?
+
+**Status:** reserve · **File:** `reserve/setaside-octopus-three-hearts.json`
+
+| Scene | Narration | Caption |
+|---|---|---|
+| 1 | Do you know which animal has three hearts and blue blood? It is hiding a secret in its body! | Three hearts? And it's BLUE? |
+| 2 | Two hearts pump blood to its gills... and the third pushes blood to the rest of its body... | Two for the gills, one for the body |
+| 3 | Boom! Its blood is blue because it carries copper instead of iron. Now you know the octopus is a real-life alien of the sea! | BOOM! Blue copper power! |
+
+### 52. Why is this lake in Australia bubblegum pink?
 
 **Status:** reserve · **File:** `reserve/setaside-pink-lake.json`
 
@@ -826,6 +810,16 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 - Lake Hillier is on Middle Island off Western Australia, beside the ocean.
 - It is very salty, and salt-loving algae (Dunaliella salina) and microbes live in it.
 - They make red-pink pigments, which give the lake its pink color.
+
+### 53. How does a tiny shrimp snap so hard the water flashes?
+
+**Status:** reserve · **File:** `reserve/setaside-pistol-shrimp.json`
+
+| Scene | Narration | Caption |
+|---|---|---|
+| 1 | Do you know which tiny shrimp snaps its claw so hard the water flashes? It is hiding a secret super-weapon! | A shrimp with a super-weapon? |
+| 2 | It cocks its giant claw... then snaps it shut so fast it makes a bubble... and the bubble pops! | Snap... bubble... |
+| 3 | Boom! For a blink, that bubble gets almost as hot as the surface of the sun, and it stuns its prey. Now you know the loudest little shrimp in the sea! | BOOM! Hot as the sun! |
 
 ## Every idea
 
@@ -841,58 +835,68 @@ No idea marked posted, held or deleted is ever made again, and neither is a near
 | Why do ships have one red light and one green light? | posted | 2026-12-24 | [4pxE3iY06iU](https://youtube.com/shorts/4pxE3iY06iU) |  | `used/2026-12-24-1830-02-ship-red-green-lights.json` |
 | Do you know why onions make you cry? | held | 2026-12-16 | [6q-jBFpk74s](https://youtube.com/shorts/6q-jBFpk74s) |  | `history/2026-12-16-1830-onion.json` |
 | Do you know why sloths climb all the way down just to poop? | deleted | 2026-12-16 | [kCSLsvXADSw](https://youtube.com/shorts/kCSLsvXADSw) | weird animal habit | `used/2026-12-16-1830-sloth-poop.json` |
-| Why can't you tickle yourself? | queued | 2026-12-24 |  | weird animal or body fact | `queue/03-cant-tickle-yourself.json` |
-| What if all the oxygen on Earth vanished for 5 seconds? | queued | 2026-12-24 |  | what if | `queue/04-what-if-oxygen-vanished.json` |
-| Why does this lizard squirt blood from its eyes? | queued | 2026-12-25 |  | animal trick | `queue/06-horned-lizard-blood.json` |
-| How did a kid invent the Popsicle by accident? | queued | 2026-12-25 |  | inventions: surprising reason | `queue/05-popsicle-accident.json` |
-| Why does honey never go bad? | queued | 2026-12-26 |  | food: surprising reason | `queue/07-honey-never-spoils.json` |
-| Why do we say hello when we answer the phone? | queued | 2026-12-26 |  | history: surprising reason | `queue/08-phone-hello.json` |
-| Why does ice cream give you brain freeze? | queued | 2026-12-27 |  | weird animal or body fact | `queue/10-brain-freeze.json` |
-| Why does a steel nail sink but a giant steel ship float? | queued | 2026-12-27 |  | everyday science surprise, like roller coaster (1.1K) | `queue/09-steel-ship-floats.json` |
-| Why does an octopus have three hearts and blue blood? | queued | 2026-12-28 |  | weird animal or body fact | `queue/11-octopus-three-hearts.json` |
-| What if Earth suddenly stopped spinning? | queued | 2026-12-28 |  | what if | `queue/12-what-if-earth-stopped-spinning.json` |
-| Why do airplane windows have a tiny hole? | queued | 2026-12-29 |  | clever everyday reason | `queue/13-airplane-window-hole.json` |
-| Why is Mars red? | queued | 2026-12-29 |  | space: surprising reason | `queue/14-mars-red.json` |
-| How does a tiny shrimp snap so hard the water flashes? | queued | 2026-12-30 |  | explosion reveal, rare ocean fact | `queue/15-pistol-shrimp.json` |
-| Why do giant ships have a bulb under the front? | queued | 2026-12-30 |  | hidden reason behind a machine, like airplane wing tips (1K) | `queue/16-ship-bulb-bow.json` |
-| Why do you get goosebumps? | queued | 2026-12-31 |  | weird animal or body fact | `queue/17-goosebumps.json` |
-| What if the Moon disappeared? | queued | 2026-12-31 |  | what if | `queue/18-what-if-moon-disappeared.json` |
-| How does the archerfish shoot bugs out of the air? | queued | 2027-01-01 |  | animal trick | `queue/19-archerfish.json` |
-| How does a submarine sink and float back up? | queued | 2027-01-01 |  | how a machine works, like microwave (1K) | `queue/20-submarine-dive.json` |
-| Why are bananas curved? | queued | 2027-01-02 |  | weird animal or body fact | `queue/21-bananas-curved.json` |
-| How does an electric eel zap harder than a wall plug? | queued | 2027-01-02 |  | weird animal or body fact | `queue/22-electric-eel.json` |
-| Why is ship speed measured in knots? | queued | 2027-01-03 |  | nautical word origin, like port and starboard (1.3K) | `queue/24-ship-knots.json` |
-| What if the Sun disappeared? | queued | 2027-01-03 |  | what if | `queue/23-what-if-sun-vanished.json` |
-| How do cats always land on their feet? | queued | 2027-01-04 |  | weird animal or body fact | `queue/26-cats-land-feet.json` |
-| Why are life jackets bright orange? | queued | 2027-01-04 |  | everyday object reason, like lighthouse colors (1.3K) | `queue/25-life-jacket-orange.json` |
-| How was the Slinky invented by accident? | queued | 2027-01-05 |  | inventions: surprising reason | `queue/28-slinky-accident.json` |
-| What if you jumped into a tunnel through the Earth? | queued | 2027-01-05 |  | what if | `queue/27-what-if-tunnel-through-earth.json` |
-| How does a hagfish fill a bucket with slime in seconds? | queued | 2027-01-06 |  | weird animal or body fact | `queue/30-hagfish-slime.json` |
-| Why do we always see the same side of the Moon? | queued | 2027-01-06 |  | space: surprising reason | `queue/29-moon-same-face.json` |
-| Why is bread full of tiny holes? | queued | 2027-01-07 |  | food: surprising reason | `queue/31-bread-holes.json` |
-| Why does an hour have 60 minutes? | queued | 2027-01-07 |  | history: surprising reason | `queue/32-sixty-minutes.json` |
-| Why do hippos look like they sweat blood? | queued | 2027-01-08 |  | strange visual | `queue/33-hippo-red-sweat.json` |
-| What if you jumped on the Moon? | queued | 2027-01-08 |  | what if | `queue/34-what-if-jump-on-moon.json` |
-| Why are school buses yellow? | queued | 2027-01-09 |  | everyday object kids see daily, like lighthouse colors (1.3K) | `queue/35-school-bus-yellow.json` |
-| How did a dog walk lead to Velcro? | queued | 2027-01-09 |  | inventions: surprising reason | `queue/36-velcro-burrs.json` |
-| How does this jellyfish turn itself back into a baby? | queued | 2027-01-10 |  | weird animal or body fact | `queue/37-immortal-jellyfish.json` |
-| What if friction disappeared? | queued | 2027-01-10 |  | what if | `queue/38-what-if-no-friction.json` |
-| How do dolphins sleep with one eye open? | queued | 2027-01-11 |  | weird animal or body fact | `queue/39-dolphins-half-brain.json` |
-| What if Earth had rings like Saturn? | queued | 2027-01-11 |  | what if | `queue/40-what-if-earth-had-rings.json` |
-| How does the axolotl grow back a lost leg? | queued | 2027-01-12 |  | weird animal or body fact | `queue/42-axolotl-regrow.json` |
-| Why do koalas have fingerprints just like yours? | queued | 2027-01-12 |  | weird animal or body fact | `queue/41-koala-fingerprints.json` |
+| Why can't you tickle yourself? | queued | 2026-12-24 |  | weird animal or body fact | `queue/02-cant-tickle-yourself.json` |
+| Why does this lizard squirt blood from its eyes? | queued | 2026-12-24 |  | animal trick | `queue/01-horned-lizard-blood.json` |
+| Why does a steel nail sink but a giant steel ship float? | queued | 2026-12-25 |  | everyday science surprise, like roller coaster (1.1K) | `queue/04-steel-ship-floats.json` |
+| What if all the oxygen on Earth vanished for 5 seconds? | queued | 2026-12-25 |  | what if | `queue/03-what-if-oxygen-vanished.json` |
+| How does the archerfish shoot bugs out of the air? | queued | 2026-12-26 |  | animal trick | `queue/06-archerfish.json` |
+| How did a kid invent the Popsicle by accident? | queued | 2026-12-26 |  | inventions: surprising reason | `queue/05-popsicle-accident.json` |
+| Why does ice cream give you brain freeze? | queued | 2026-12-27 |  | weird animal or body fact | `queue/08-brain-freeze.json` |
+| Why does honey never go bad? | queued | 2026-12-27 |  | food: surprising reason | `queue/07-honey-never-spoils.json` |
+| Why do we say hello when we answer the phone? | queued | 2026-12-28 |  | history: surprising reason | `queue/09-phone-hello.json` |
+| What if Earth suddenly stopped spinning? | queued | 2026-12-28 |  | what if | `queue/10-what-if-earth-stopped-spinning.json` |
+| Why do airplane windows have a tiny hole? | queued | 2026-12-29 |  | clever everyday reason | `queue/12-airplane-window-hole.json` |
+| How does an electric eel zap harder than a wall plug? | queued | 2026-12-29 |  | weird animal or body fact | `queue/11-electric-eel.json` |
+| Why do you get goosebumps? | queued | 2026-12-30 |  | weird animal or body fact | `queue/14-goosebumps.json` |
+| Why do giant ships have a bulb under the front? | queued | 2026-12-30 |  | hidden reason behind a machine, like airplane wing tips (1K) | `queue/13-ship-bulb-bow.json` |
+| How does a hagfish fill a bucket with slime in seconds? | queued | 2026-12-31 |  | weird animal or body fact | `queue/15-hagfish-slime.json` |
+| What if the Moon disappeared? | queued | 2026-12-31 |  | what if | `queue/16-what-if-moon-disappeared.json` |
+| Why are bananas curved? | queued | 2027-01-01 |  | weird animal or body fact | `queue/18-bananas-curved.json` |
+| How does a submarine sink and float back up? | queued | 2027-01-01 |  | how a machine works, like microwave (1K) | `queue/17-submarine-dive.json` |
+| Why is ship speed measured in knots? | queued | 2027-01-02 |  | nautical word origin, like port and starboard (1.3K) | `queue/19-ship-knots.json` |
+| What if the Sun disappeared? | queued | 2027-01-02 |  | what if | `queue/20-what-if-sun-vanished.json` |
+| Why are life jackets bright orange? | queued | 2027-01-03 |  | everyday object reason, like lighthouse colors (1.3K) | `queue/21-life-jacket-orange.json` |
+| How was the Slinky invented by accident? | queued | 2027-01-03 |  | inventions: surprising reason | `queue/22-slinky-accident.json` |
+| Why is bread full of tiny holes? | queued | 2027-01-04 |  | food: surprising reason | `queue/24-bread-holes.json` |
+| What if you jumped into a tunnel through the Earth? | queued | 2027-01-04 |  | what if | `queue/23-what-if-tunnel-through-earth.json` |
+| Why are school buses yellow? | queued | 2027-01-05 |  | everyday object kids see daily, like lighthouse colors (1.3K) | `queue/26-school-bus-yellow.json` |
+| Why does an hour have 60 minutes? | queued | 2027-01-05 |  | history: surprising reason | `queue/25-sixty-minutes.json` |
+| How did a dog walk lead to Velcro? | queued | 2027-01-06 |  | inventions: surprising reason | `queue/28-velcro-burrs.json` |
+| What if you jumped on the Moon? | queued | 2027-01-06 |  | what if | `queue/27-what-if-jump-on-moon.json` |
+| What if Earth had rings like Saturn? | queued | 2027-01-07 |  | what if | `queue/30-what-if-earth-had-rings.json` |
+| What if friction disappeared? | queued | 2027-01-07 |  | what if | `queue/29-what-if-no-friction.json` |
 | Do you know why jeans have a tiny pocket? | reserve |  |  | clever everyday reason | `reserve/jeans-tiny-pocket.json` |
 | Do you know why manhole covers are round? | reserve |  |  | clever everyday reason | `reserve/manhole-round.json` |
+| How does the axolotl grow back a lost leg? | reserve |  |  |  | `reserve/setaside-axolotl-regrow.json` |
+| How do cats always land on their feet? | reserve |  |  |  | `reserve/setaside-cats-land-feet.json` |
 | How did crystals as long as a bus grow in this cave? | reserve |  |  |  | `reserve/setaside-crystal-cave.json` |
 | Why do you float so easily in the Dead Sea? | reserve |  |  |  | `reserve/setaside-dead-sea-float.json` |
+| How do dolphins sleep with one eye open? | reserve |  |  |  | `reserve/setaside-dolphins-half-brain.json` |
+| Why do hippos look like they sweat blood? | reserve |  |  |  | `reserve/setaside-hippo-red-sweat.json` |
+| How does this jellyfish turn itself back into a baby? | reserve |  |  |  | `reserve/setaside-immortal-jellyfish.json` |
+| Why do koalas have fingerprints just like yours? | reserve |  |  |  | `reserve/setaside-koala-fingerprints.json` |
+| Why is Mars red? | reserve |  |  |  | `reserve/setaside-mars-red.json` |
+| Why do we always see the same side of the Moon? | reserve |  |  |  | `reserve/setaside-moon-same-face.json` |
+| Why does an octopus have three hearts and blue blood? | reserve |  |  |  | `reserve/setaside-octopus-three-hearts.json` |
 | Why is this lake in Australia bubblegum pink? | reserve |  |  |  | `reserve/setaside-pink-lake.json` |
+| How does a tiny shrimp snap so hard the water flashes? | reserve |  |  |  | `reserve/setaside-pistol-shrimp.json` |
+| axolotl-regrow | new |  |  | weird animal or body fact |  |
 | bombardier-beetle | new |  |  | explosion reveal, weird animal defense |  |
+| cats-land-feet | new |  |  | weird animal or body fact |  |
 | Do you know where crystals as long as a bus grow? | new |  |  | strange place mystery, like Death Valley rocks (1K) |  |
 | Do you know why you float so easily in the Dead Sea? | new |  |  | places: surprising reason |  |
+| dolphins-half-brain | new |  |  | weird animal or body fact |  |
 | Why do flies rub their hands together? | new |  |  | weird animal habit |  |
+| Why does hippo sweat look red? | new |  |  | strange visual |  |
+| immortal-jellyfish | new |  |  | weird animal or body fact |  |
 | Why do F and J have little bumps? | new |  |  | clever everyday reason |  |
+| koala-fingerprints | new |  |  | weird animal or body fact |  |
 | mantis-shrimp-punch | new |  |  | weird animal or body fact |  |
+| Do you know why Mars is red? | new |  |  | space: surprising reason |  |
+| Do you know why we always see the same side of the Moon? | new |  |  | space: surprising reason |  |
+| octopus-three-hearts | new |  |  | weird animal or body fact |  |
 | Do you know why a lake in Australia is bubblegum pink? | new |  |  | strange place mystery, like Death Valley rocks (1K) |  |
+| pistol-shrimp | new |  |  | explosion reveal, rare ocean fact |  |
 | sea-cucumber-guts | new |  |  | weird animal or body fact |  |
 | Do you know why ships have a red light and a green light? | new |  |  | nautical sequel to port and starboard (1.3K) |  |
 | airplane wing | posted (before tracking) or weak |  |  |  |  |

@@ -1,9 +1,25 @@
 {
- "checked": "2026-12-24 01:56Z",
+ "checked": "2026-12-24 02:18Z",
  "source": "YouTube Data API + YouTube Analytics API",
  "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
  "subscribers": 27,
  "videos": {
+  "4pxE3iY06iU": {
+   "title": "Why do ships have one red light and one green light?",
+   "published": "2026-12-24",
+   "privacy": "private",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  "1xDDqZ7FX9I": {
+   "title": "Why do sloths climb all the way down to poop?",
+   "published": "2026-12-24",
+   "privacy": "private",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
   "SRxQWBusEqw": {
    "title": "Why does the sea cucumber shoot out its own guts?",
    "published": "2026-12-22",
@@ -386,22 +402,6 @@
    "privacy": "public",
    "views": 1397,
    "likes": 49,
-   "comments": 0
-  },
-  "drbuGht-iFE": {
-   "title": "Why does the Pentagon in Virginia have five sides?",
-   "published": "2026-12-02",
-   "privacy": "private",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  "ips_xtUVNpQ": {
-   "title": "Why is New York's Statue of Liberty green?",
-   "published": "2026-12-02",
-   "privacy": "private",
-   "views": 0,
-   "likes": 0,
    "comments": 0
   },
   "1bo0agQRtzA": {

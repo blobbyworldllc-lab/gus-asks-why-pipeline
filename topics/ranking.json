@@ -1,22 +1,31 @@
 {
- "checked": "2026-12-24 01:56Z",
+ "checked": "2026-12-24 02:18Z",
  "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
- "method": "views vs Shorts posted within 4 days x avg % watched vs channel median; winner 2+ Shorts and score >= 1.2, loser 3+ and < 0.6",
+ "method": "views vs Shorts posted within 4 days x avg % watched vs channel median; winner 2+ Shorts and score >= 1.2, loser 3+ and < 0.75",
  "subjects": {
-  "animals": {
-   "n": 13,
-   "score": 1.06,
-   "status": "testing",
-   "weight": 1,
-   "views": 6216,
+  "weird animal defenses": {
+   "n": 6,
+   "score": 1.37,
+   "status": "winner",
+   "weight": 3,
+   "views": 4840,
    "avg_view_pct": null,
    "best": "Why does this beetle shoot boiling spray from its bottom?"
+  },
+  "animals": {
+   "n": 7,
+   "score": 0.74,
+   "status": "loser",
+   "weight": 0,
+   "views": 1376,
+   "avg_view_pct": null,
+   "best": "How does a starfish with no brain find its way home?"
   },
   "space": {
    "n": 4,
    "score": 0.73,
-   "status": "testing",
-   "weight": 1,
+   "status": "loser",
+   "weight": 0,
    "views": 1019,
    "avg_view_pct": null,
    "best": "Why do solar flares happen on the Sun?"
@@ -97,7 +106,7 @@
  "videos": {
   "YRtxTZx8lV8": {
    "title": "Why does this beetle shoot boiling spray from its bottom?",
-   "subject": "animals",
+   "subject": "weird animal defenses",
    "views": 375,
    "rel_views": 9.146,
    "rel_retention": 1.0,
@@ -105,7 +114,7 @@
   },
   "SRxQWBusEqw": {
    "title": "Why does the sea cucumber shoot out its own guts?",
-   "subject": "animals",
+   "subject": "weird animal defenses",
    "views": 1079,
    "rel_views": 5.591,
    "rel_retention": 1.0,
@@ -185,7 +194,7 @@
   },
   "QyPVo5PbCjU": {
    "title": "Why do toads throw up this beetle?",
-   "subject": "animals",
+   "subject": "weird animal defenses",
    "views": 1031,
    "rel_views": 1.383,
    "rel_retention": 1.0,
@@ -201,7 +210,7 @@
   },
   "34DJFvviHSw": {
    "title": "Why do wombats poop in cubes?",
-   "subject": "animals",
+   "subject": "weird animal defenses",
    "views": 1372,
    "rel_views": 1.352,
    "rel_retention": 1.0,
@@ -209,7 +218,7 @@
   },
   "8qkCqbiPXk4": {
    "title": "Why do rattlesnakes miss this tiny rat?",
-   "subject": "animals",
+   "subject": "weird animal defenses",
    "views": 968,
    "rel_views": 1.298,
    "rel_retention": 1.0,
@@ -401,7 +410,7 @@
   },
   "vJWe9-y1rmU": {
    "title": "How does a shrimp punch as fast as a bullet?",
-   "subject": "animals",
+   "subject": "weird animal defenses",
    "views": 15,
    "rel_views": 0.312,
    "rel_retention": 1.0,
