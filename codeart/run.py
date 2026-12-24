@@ -146,8 +146,14 @@ def render(spec: dict, work: Path) -> Path:
     sp = work / "code_script.json"
     sp.write_text(json.dumps(script, indent=1, ensure_ascii=False))
     out_dir = work / "code"
-    subprocess.run([sys.executable, str(HERE / "make_short.py"), str(sp), "--out", str(out_dir)],
-                   check=True, env=dict(os.environ, PYTHONPATH=str(HERE)))
+    cmd = [sys.executable, str(HERE / "make_short.py"), str(sp), "--out", str(out_dir)]
+    try:
+        subprocess.run(cmd, check=True, env=dict(os.environ, PYTHONPATH=str(HERE)))
+    except subprocess.CalledProcessError:
+        # A layout check failed (e.g. the hook question ran off the frame on Dec 18-23, so nothing posted for
+        # 6 days). Re-render once in safe layout: no camera push or pan, narrower hook. Every check still runs.
+        print("render failed a check: re-rendering once in safe layout (no camera push, narrower hook)", flush=True)
+        subprocess.run(cmd, check=True, env=dict(os.environ, PYTHONPATH=str(HERE), CODEART_SAFE="1"))
     out = out_dir / f"{script['id']}.mp4"
     check(out, out_dir)
     return out

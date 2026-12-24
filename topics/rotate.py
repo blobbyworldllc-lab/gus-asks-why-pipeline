@@ -12,7 +12,12 @@ Q = ROOT / "topics" / "queue"
 
 
 def subject(spec):
-    return (spec.get("subject") or "other").strip().lower()
+    s = (spec.get("subject") or "other").strip().lower()
+    try:   # weird animal defenses are ranked as their own subject (topics/rank.py refine)
+        import rank
+        return rank.refine(s, spec.get("title", ""))
+    except Exception:
+        return s
 
 
 def order(items, weights=None):

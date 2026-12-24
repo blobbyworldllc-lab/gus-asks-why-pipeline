@@ -15,6 +15,7 @@ the frame, plus x 400-905 down to y 1530; Gus stands lower left (x < 400, y > 11
 from __future__ import annotations
 
 from contextlib import contextmanager
+import os
 
 import emoji as EM
 import layout as LY
@@ -648,6 +649,8 @@ def world(c, st, push=0.06, cy=H * 0.5, pan=None):
     """Theme backdrop + everything drawn inside, under a slow camera push (pan direction alternates by scene)."""
     c.save()
     i = st.sc.get("_i", 0)
+    if SAFE:
+        push, pan = 0.0, 0
     camera(c, st, push=push, cy=cy, pan=(12 if i % 2 else -12) if pan is None else pan)
     BACKDROPS[st.sc.get("_theme", "sky")](c, st)
     yield
@@ -682,6 +685,11 @@ def checked(fn):
 # and the camera pushes in up to ~1.1x, so 900 px went off the frame (1045 px, LayoutError 2026-12-23,
 # "SLOTHS CLIMB?"). 800 px peaks near 960 px, inside the 1064 px the layout check allows.
 HOOK_W = 800
+# Safe layout (codeart/run.py sets CODEART_SAFE=1 to re-render a Short whose first render failed a layout
+# check): no camera push or pan, and a narrower hook question, so the day's Short still posts.
+SAFE = os.environ.get("CODEART_SAFE") == "1"
+if SAFE:
+    HOOK_W = 680
 
 
 @checked

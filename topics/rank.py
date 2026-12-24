@@ -6,7 +6,7 @@ Score of one public Short (at least 2 days old):
   (left at 1 when retention isn't pulled yet).
 Score of a subject = median of its Shorts' scores. Then:
   winner  2+ Shorts, score >= 1.2   -> weight 3 (more new scripts, earlier in the queue)
-  loser   3+ Shorts, score <  0.6   -> weight 0 (no new scripts; queued ones set aside while 10+ others wait)
+  loser   3+ Shorts, score <  0.75  -> weight 0 (no new scripts; queued ones set aside while 10+ others wait)
   testing anything else             -> weight 1 (untested subjects still get tried)
 Writes topics/ranking.json. Usage: python topics/rank.py"""
 import datetime as dt, json, re, statistics
@@ -15,8 +15,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 T = ROOT / "topics"
 OUT = T / "ranking.json"
-SUBJECTS = ["animals", "space", "food", "body", "history", "inventions", "places", "everyday things", "ships", "what if"]
-WIN, LOSE, MIN_WIN_N, MIN_LOSE_N = 1.2, 0.6, 2, 3
+SUBJECTS = ["weird animal defenses", "animals", "space", "food", "body", "history", "inventions", "places", "everyday things", "ships", "what if"]
+WIN, LOSE, MIN_WIN_N, MIN_LOSE_N = 1.2, 0.75, 2, 3
 # older Shorts have no subject saved: sort them by words in the title (first match wins)
 KEYWORDS = [
     ("what if", r"\bwhat if\b|\bwhat would happen\b"),
@@ -37,11 +37,24 @@ KEYWORDS = [
 ]
 
 
+# An animal Short whose hook is a strange way it attacks, escapes or defends itself (spray, guts, punch, throw up,
+# venom, poop cubes...). Split from "animals" on 2026-12-24: these got 375-1,372 views while other animal facts
+# sat lower, so they are ranked (and written) as their own subject.
+DEFENSE = re.compile(r"\bshoots?\b|\bspray|\bguts\b|\bthrow up|\bvomit|\bpunch|\bvenom|\bpoison|\bsting|\bsquirt"
+                     r"|\bslime|\bshocks?\b|\belectric|\bzaps?\b|\bsquirts? ink|\bplay(s|ing)? dead|\bexplod|\bescape|\bdefen|\bmiss(es)? this|\bpoop in cubes|\bstinks?\b")
+
+
+def refine(subject: str, title: str) -> str:
+    if subject == "animals" and DEFENSE.search(title.lower()):
+        return "weird animal defenses"
+    return subject
+
+
 def classify(title: str) -> str:
     t = title.lower()
     for subject, pat in KEYWORDS:
         if re.search(pat, t):
-            return subject
+            return refine(subject, title)
     return "other"
 
 
@@ -80,7 +93,7 @@ def score_videos(videos: dict, today: dt.date | None = None) -> list[dict]:
         v["rel_views"] = round(v["views"] / max(base, 1), 3)
         v["rel_retention"] = round(v["avg_view_pct"] / med_pct, 3) if med_pct and v.get("avg_view_pct") else 1.0
         v["score"] = round(v["rel_views"] * v["rel_retention"], 3)
-        v["subject"] = saved.get(v["id"]) or classify(v["title"])
+        v["subject"] = refine(saved.get(v["id"]) or classify(v["title"]), v["title"])
     return pub
 
 
