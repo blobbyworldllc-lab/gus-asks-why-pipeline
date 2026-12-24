@@ -85,8 +85,27 @@ def _probe(path: Path, stream: str, entries: str) -> dict:
     return json.loads(r.stdout)
 
 
+def no_swoosh_precheck() -> None:
+    """Before any render: the mixer must drop every swoosh sound (owner 2026-12-24). Fails closed."""
+    sys.path.insert(0, str(HERE))
+    import numpy as np
+    import make_short as ms
+    rng = np.random.default_rng(0)
+    for name in sorted(ms.SWOOSH) + ["SWOOSH", "big_whoosh"]:
+        if not ms.is_swoosh(name) or ms.sfx(name, rng).size:
+            raise SystemExit(f"SWOOSH CHECK FAILED: the mixer still makes a sound for {name!r} - not rendering")
+    if ms.strip_swoosh([(0.1, "whoosh"), (0.2, "pop"), (0.3, "paint")]) != [(0.2, "pop")]:
+        raise SystemExit("SWOOSH CHECK FAILED: swoosh cues are not stripped before mixing - not rendering")
+    print("swoosh check: ok (no swoosh sounds can be mixed in)")
+
+
 def check(out: Path, work: Path) -> None:
     problems = []
+    used = json.loads((work / "sfx.json").read_text()) if (work / "sfx.json").exists() else None
+    if used is None:
+        problems.append("sfx.json missing: can't prove no swoosh sound was mixed in")
+    elif any(any(w in str(n).lower() for w in ("whoosh", "swoosh", "swish", "woosh", "paint")) for n in used):
+        problems.append(f"swoosh sound mixed in: {used}")
     sync = json.loads((work / "sync.json").read_text())
     if sync.get("passed") is not True:
         problems.append("pictures out of sync with the narration: " + "; ".join(map(str, sync.get("problems", [])[:3])))
@@ -120,6 +139,7 @@ def check(out: Path, work: Path) -> None:
 
 def render(spec: dict, work: Path) -> Path:
     ensure_deps()
+    no_swoosh_precheck()
     script = build_script(spec)
     spec["description"] = script["description"]
     work.mkdir(parents=True, exist_ok=True)

@@ -221,13 +221,48 @@ def safe_icons(d: dict, ok=lambda e: False) -> dict:
     return d
 
 
-def _fetchable(e: str) -> bool:
-    try:
-        import emoji   # codeart/emoji.py (on the path when the engine runs)
-        emoji.fetch(e)
-        return True
-    except Exception:
+TWEMOJI = ("https://raw.githubusercontent.com/jdecked/twemoji/main/assets/svg/{}.svg",
+           "https://cdn.jsdelivr.net/gh/jdecked/twemoji@latest/assets/svg/{}.svg")
+_OK: dict = {}
+
+
+def _names(ch: str) -> list[str]:
+    """Twemoji file names for an emoji (same rule as codeart/emoji.candidates, without needing cairo)."""
+    cps = [ord(x) for x in ch.strip()]
+    stripped = [cp for cp in cps if cp != 0xFE0F]
+    out = []
+    for c in ((cps if 0x200D in cps else stripped), stripped, cps):
+        n = "-".join(f"{cp:x}" for cp in c)
+        if n and n not in out:
+            out.append(n)
+    return out
+
+
+def icon_ok(e: str) -> bool:
+    """True when Twemoji has this icon. Needs no cairo, so it works before the engine's deps are installed
+    (on 2026-12-22 the cairo-based check failed for every icon on GitHub and swapped them all for plain ones)."""
+    if not isinstance(e, str) or not e.strip():
         return False
+    if e in _OK:
+        return _OK[e]
+    import urllib.request
+    ok = False
+    for name in _names(e):
+        for url in TWEMOJI:
+            try:
+                with urllib.request.urlopen(urllib.request.Request(url.format(name), method="HEAD"), timeout=15) as r:
+                    ok = r.status == 200
+            except Exception:
+                ok = False
+            if ok:
+                break
+        if ok:
+            break
+    _OK[e] = ok
+    return ok
+
+
+_fetchable = icon_ok
 
 
 def _sync_problems(spec: dict) -> list[str]:
