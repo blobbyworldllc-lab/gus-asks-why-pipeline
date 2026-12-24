@@ -34,5 +34,30 @@
   "Rust is reddish, so Mars looks red."
  ],
  "why_views": "space: surprising reason behind something kids know",
- "subject": "space"
+ "subject": "space",
+ "draw": {
+  "theme": "night",
+  "hook": {
+   "emoji": "🔴",
+   "question": "MARS LOOKS RED?"
+  },
+  "middle": {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "🔴",
+     "label": "MARS IS COVERED"
+    },
+    {
+     "emoji": "⚡",
+     "label": "LOTS OF IRON IN THEM"
+    }
+   ]
+  },
+  "payoff": {
+   "emoji": "🔴",
+   "answer": "RED PLANET"
+  }
+ },
+ "draw_source": "autoplan"
 }

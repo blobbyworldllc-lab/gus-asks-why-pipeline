@@ -29,5 +29,30 @@
   }
  ],
  "subject": "animals",
- "why_views": "Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake)"
+ "why_views": "Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake)",
+ "draw": {
+  "theme": "desert",
+  "hook": {
+   "emoji": "🦎",
+   "question": "LIZARD CAN SQUIRT BLOOD?"
+  },
+  "middle": {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "🐺",
+     "label": "COYOTE GETS TOO CLOSE"
+    },
+    {
+     "emoji": "🦎",
+     "label": "HORNED LIZARD PUSHES"
+    }
+   ]
+  },
+  "payoff": {
+   "emoji": "🛡️",
+   "answer": "WILDEST DEFENSE IN THE DESERT"
+  }
+ },
+ "draw_source": "autoplan"
 }

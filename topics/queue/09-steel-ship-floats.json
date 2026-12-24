@@ -34,5 +34,30 @@
   "A ship's hollow hull moves aside water that weighs as much as the whole ship, so it floats."
  ],
  "why_views": "everyday science surprise, like roller coaster (1.1K)",
- "subject": "ships"
+ "subject": "ships",
+ "draw": {
+  "theme": "reef",
+  "hook": {
+   "emoji": "🔩",
+   "question": "TINY STEEL NAIL SINKS?"
+  },
+  "middle": {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "🔩",
+     "label": "DROP A NAIL IN WATER"
+    },
+    {
+     "emoji": "🚢",
+     "label": "SHIP WEIGHS"
+    }
+   ]
+  },
+  "payoff": {
+   "emoji": "🛟",
+   "answer": "FLOATING SHIPS"
+  }
+ },
+ "draw_source": "autoplan"
 }

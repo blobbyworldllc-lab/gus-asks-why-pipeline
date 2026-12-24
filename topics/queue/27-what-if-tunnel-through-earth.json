@@ -28,5 +28,34 @@
    "caption": "BOOM! 42 minutes to the other side!"
   }
  ],
- "subject": "what if"
+ "subject": "what if",
+ "draw": {
+  "theme": "night",
+  "hook": {
+   "emoji": "🦘",
+   "question": "JUMPED INTO A TUNNEL?"
+  },
+  "middle": {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "⚡",
+     "label": "FALL FASTER"
+    },
+    {
+     "emoji": "👀",
+     "label": "FASTER"
+    },
+    {
+     "emoji": "🛟",
+     "label": "CENTER YOU WOULD FLOAT"
+    }
+   ]
+  },
+  "payoff": {
+   "emoji": "🌍",
+   "answer": "EARTH TUNNEL"
+  }
+ },
+ "draw_source": "autoplan"
 }

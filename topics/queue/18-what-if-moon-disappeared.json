@@ -28,5 +28,34 @@
    "caption": "BOOM! Tiny tides, dark nights!"
   }
  ],
- "subject": "what if"
+ "subject": "what if",
+ "draw": {
+  "theme": "ocean",
+  "hook": {
+   "emoji": "🌙",
+   "question": "MOON DISAPPEARED TONIGHT?"
+  },
+  "middle": {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "🌙",
+     "label": "MOON'S GRAVITY TUGS"
+    },
+    {
+     "emoji": "💧",
+     "label": "PULLING THE WATER"
+    },
+    {
+     "emoji": "✨",
+     "label": "TUG IS GONE"
+    }
+   ]
+  },
+  "payoff": {
+   "emoji": "🌙",
+   "answer": "MOON'S SECRET JOB"
+  }
+ },
+ "draw_source": "autoplan"
 }

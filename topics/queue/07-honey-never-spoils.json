@@ -34,5 +34,30 @@
   "Honey thousands of years old has been found in ancient Egyptian tombs, still unspoiled."
  ],
  "why_views": "food: surprising reason behind something kids know",
- "subject": "food"
+ "subject": "food",
+ "draw": {
+  "theme": "forest",
+  "hook": {
+   "emoji": "🍯",
+   "question": "HONEY CAN SIT ON A SHELF?"
+  },
+  "middle": {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "🦠",
+     "label": "GERMS LOVE SWEET FOOD"
+    },
+    {
+     "emoji": "🍯",
+     "label": "HONEY"
+    }
+   ]
+  },
+  "payoff": {
+   "emoji": "🦠",
+   "answer": "GERMS DRY OUT AND CAN'T GROW IN HONEY"
+  }
+ },
+ "draw_source": "autoplan"
 }

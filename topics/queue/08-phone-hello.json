@@ -34,5 +34,30 @@
   "Thomas Edison suggested 'Hello', and it became the word everyone used."
  ],
  "why_views": "history: surprising reason behind something kids know",
- "subject": "history"
+ "subject": "history",
+ "draw": {
+  "theme": "lab",
+  "hook": {
+   "emoji": "👋",
+   "question": "SAY HELLO WHEN WE ANSWER?"
+  },
+  "middle": {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "☎️",
+     "label": "PHONES WERE INVENTED"
+    },
+    {
+     "emoji": "💡",
+     "label": "INVENTOR ALEXANDER"
+    }
+   ]
+  },
+  "payoff": {
+   "emoji": "👋",
+   "answer": "SAY HELLO"
+  }
+ },
+ "draw_source": "autoplan"
 }

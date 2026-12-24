@@ -34,5 +34,24 @@
   "That makes a person in the water easier to find from boats and aircraft."
  ],
  "why_views": "everyday object reason, like lighthouse colors (1.3K)",
- "subject": "everyday things"
+ "subject": "everyday things",
+ "draw": {
+  "theme": "ocean",
+  "hook": {
+   "emoji": "🦺",
+   "question": "LIFE JACKETS AND LIFEBOATS?"
+  },
+  "middle": {
+   "painter": "g_labels",
+   "emoji": "🌊",
+   "labels": [
+    "ALMOST EVERYTHING"
+   ]
+  },
+  "payoff": {
+   "emoji": "🟠",
+   "answer": "RESCUE ORANGE"
+  }
+ },
+ "draw_source": "autoplan"
 }

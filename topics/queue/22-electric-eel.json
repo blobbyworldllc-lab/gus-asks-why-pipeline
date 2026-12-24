@@ -29,5 +29,34 @@
   }
  ],
  "subject": "animals",
- "why_views": "Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake)"
+ "why_views": "Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake)",
+ "draw": {
+  "theme": "reef",
+  "hook": {
+   "emoji": "⚡",
+   "question": "FISH CAN ZAP HARDER?"
+  },
+  "middle": {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "👀",
+     "label": "BODY IS PACKED"
+    },
+    {
+     "emoji": "⚡",
+     "label": "LINED"
+    },
+    {
+     "emoji": "✨",
+     "label": "CHARGING"
+    }
+   ]
+  },
+  "payoff": {
+   "emoji": "⚡",
+   "answer": "LIVING BATTERY OF THE RIVER"
+  }
+ },
+ "draw_source": "autoplan"
 }

@@ -34,5 +34,30 @@
   "So the same side always faces Earth."
  ],
  "why_views": "space: surprising reason behind something kids know",
- "subject": "space"
+ "subject": "space",
+ "draw": {
+  "theme": "night",
+  "hook": {
+   "emoji": "🌙",
+   "question": "ALWAYS SEE THE SAME SIDE?"
+  },
+  "middle": {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "🌙",
+     "label": "MOON IS SPINNING"
+    },
+    {
+     "emoji": "🌍",
+     "label": "GOING AROUND THE EARTH"
+    }
+   ]
+  },
+  "payoff": {
+   "emoji": "🌀",
+   "answer": "SPINS EXACTLY ONCE EACH TIME IT GOES"
+  }
+ },
+ "draw_source": "autoplan"
 }

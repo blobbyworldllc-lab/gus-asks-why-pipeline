@@ -29,5 +29,30 @@
   }
  ],
  "subject": "animals",
- "why_views": "Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake)"
+ "why_views": "Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake)",
+ "draw": {
+  "theme": "reef",
+  "hook": {
+   "emoji": "💨",
+   "question": "FISH CAN SHOOT BUGS RIGHT?"
+  },
+  "middle": {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "💧",
+     "label": "ARCHERFISH AIMS"
+    },
+    {
+     "emoji": "👄",
+     "label": "SQUEEZES ITS MOUTH"
+    }
+   ]
+  },
+  "payoff": {
+   "emoji": "💡",
+   "answer": "SHARPSHOOTER OF THE RIVER"
+  }
+ },
+ "draw_source": "autoplan"
 }

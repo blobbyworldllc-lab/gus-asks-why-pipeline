@@ -34,5 +34,30 @@
   "To rise, compressed air blows the water out, making it lighter so it floats up."
  ],
  "why_views": "how a machine works, like microwave (1K)",
- "subject": "inventions"
+ "subject": "inventions",
+ "draw": {
+  "theme": "ocean",
+  "hook": {
+   "emoji": "🌊",
+   "question": "SUBMARINE CAN SINK DEEP?"
+  },
+  "middle": {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "👀",
+     "label": "GIANT HIDDEN TANKS"
+    },
+    {
+     "emoji": "⚡",
+     "label": "WANTS TO DIVE"
+    }
+   ]
+  },
+  "payoff": {
+   "emoji": "🌊",
+   "answer": "SEAWATER RUSHES INTO THE TANKS"
+  }
+ },
+ "draw_source": "autoplan"
 }

@@ -28,5 +28,34 @@
    "caption": "BOOM! Dark, 8 minutes later!"
   }
  ],
- "subject": "what if"
+ "subject": "what if",
+ "draw": {
+  "theme": "night",
+  "hook": {
+   "emoji": "☀️",
+   "question": "SUN DISAPPEARED RIGHT?"
+  },
+  "middle": {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "☀️",
+     "label": "SUNLIGHT TAKES TIME"
+    },
+    {
+     "emoji": "⏱️",
+     "label": "ABOUT EIGHT MINUTES"
+    },
+    {
+     "emoji": "👀",
+     "label": "SUN WOULD STILL"
+    }
+   ]
+  },
+  "payoff": {
+   "emoji": "☀️",
+   "answer": "SUNLIGHT IS A SECRET MESSAGE"
+  }
+ },
+ "draw_source": "autoplan"
 }

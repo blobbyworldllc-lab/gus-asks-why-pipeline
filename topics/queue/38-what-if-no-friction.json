@@ -28,5 +28,34 @@
    "caption": "BOOM! Everything slides!"
   }
  ],
- "subject": "what if"
+ "subject": "what if",
+ "draw": {
+  "theme": "lab",
+  "hook": {
+   "emoji": "🧊",
+   "question": "FRICTION SUDDENLY?"
+  },
+  "middle": {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "🧊",
+     "label": "FRICTION IS THE SECRET"
+    },
+    {
+     "emoji": "🪢",
+     "label": "BETWEEN EVERY KNOT"
+    },
+    {
+     "emoji": "✨",
+     "label": "GONE"
+    }
+   ]
+  },
+  "payoff": {
+   "emoji": "🧊",
+   "answer": "FRICTION HOLDS EVERYTHING IN PLACE"
+  }
+ },
+ "draw_source": "autoplan"
 }

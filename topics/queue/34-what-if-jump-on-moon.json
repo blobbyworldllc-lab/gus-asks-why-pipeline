@@ -28,5 +28,34 @@
    "caption": "BOOM! Six times higher!"
   }
  ],
- "subject": "what if"
+ "subject": "what if",
+ "draw": {
+  "theme": "night",
+  "hook": {
+   "emoji": "🦘",
+   "question": "JUMPED AS HIGH AS YOU?"
+  },
+  "middle": {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "🌙",
+     "label": "MOON PULLS ON YOU"
+    },
+    {
+     "emoji": "⚡",
+     "label": "ABOUT ONE SIXTH"
+    },
+    {
+     "emoji": "✨",
+     "label": "BEND YOUR KNEES"
+    }
+   ]
+  },
+  "payoff": {
+   "emoji": "🌙",
+   "answer": "MOON'S SECRET BOUNCE"
+  }
+ },
+ "draw_source": "autoplan"
 }

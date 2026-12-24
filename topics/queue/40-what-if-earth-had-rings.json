@@ -28,5 +28,34 @@
    "caption": "BOOM! A giant bridge in the sky!"
   }
  ],
- "subject": "what if"
+ "subject": "what if",
+ "draw": {
+  "theme": "night",
+  "hook": {
+   "emoji": "🌍",
+   "question": "EARTH HAD RINGS LIKE SATURN?"
+  },
+  "middle": {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "🪐",
+     "label": "RINGS ARE MADE OF ICE"
+    },
+    {
+     "emoji": "✈️",
+     "label": "CIRCLING THE MIDDLE"
+    },
+    {
+     "emoji": "🌍",
+     "label": "EARTH GETS"
+    }
+   ]
+  },
+  "payoff": {
+   "emoji": "🪐",
+   "answer": "RINGS WOULD BE EARTH'S SECRET RAINBOW"
+  }
+ },
+ "draw_source": "autoplan"
 }

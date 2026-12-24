@@ -29,5 +29,34 @@
   }
  ],
  "subject": "animals",
- "why_views": "Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake)"
+ "why_views": "Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake)",
+ "draw": {
+  "theme": "ocean",
+  "hook": {
+   "emoji": "🐬",
+   "question": "DOLPHINS SLEEP WITH ONE EYE?"
+  },
+  "middle": {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "🐬",
+     "label": "HALF OF THE DOLPHIN'S"
+    },
+    {
+     "emoji": "⚡",
+     "label": "OTHER HALF STAYS AWAKE"
+    },
+    {
+     "emoji": "✨",
+     "label": "WATCHING"
+    }
+   ]
+  },
+  "payoff": {
+   "emoji": "🐬",
+   "answer": "DOLPHIN'S MAGIC NAP"
+  }
+ },
+ "draw_source": "autoplan"
 }

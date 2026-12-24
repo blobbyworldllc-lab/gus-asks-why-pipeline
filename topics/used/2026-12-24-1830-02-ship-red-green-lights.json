@@ -34,5 +34,30 @@
   "Seeing both red and green at once means the ship is pointed straight at you (head-on)."
  ],
  "why_views": "nautical sequel to port and starboard (1.3K)",
- "subject": "ships"
+ "subject": "ships",
+ "draw": {
+  "theme": "ocean",
+  "hook": {
+   "emoji": "🚢",
+   "question": "SHIP AT NIGHT?"
+  },
+  "middle": {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "🌑",
+     "label": "DARK SEA"
+    },
+    {
+     "emoji": "💡",
+     "label": "LITTLE LIGHTS"
+    }
+   ]
+  },
+  "payoff": {
+   "emoji": "🚢",
+   "answer": "CODE OF SHIP LIGHTS"
+  }
+ },
+ "draw_source": "autoplan"
 }

@@ -29,5 +29,34 @@
   }
  ],
  "subject": "body",
- "why_views": "Surprising reason behind something kids feel every day, the type that got 1K+ views (wrinkly fingers, stomach acid)"
+ "why_views": "Surprising reason behind something kids feel every day, the type that got 1K+ views (wrinkly fingers, stomach acid)",
+ "draw": {
+  "theme": "snow",
+  "hook": {
+   "emoji": "🧊",
+   "question": "ICE CREAM GIVES YOU BRAIN?"
+  },
+  "middle": {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "🥶",
+     "label": "COLD ICE CREAM CHILLS"
+    },
+    {
+     "emoji": "🩸",
+     "label": "BLOOD VESSELS THERE"
+    },
+    {
+     "emoji": "⚡",
+     "label": "NERVE SENDS A WARNING"
+    }
+   ]
+  },
+  "payoff": {
+   "emoji": "🧠",
+   "answer": "BRAIN FREEZE FIX"
+  }
+ },
+ "draw_source": "autoplan"
 }

@@ -1,67 +1,68 @@
 {
- "title": "Why do sloths climb all the way down to poop?",
- "description": "Why do sloths climb all the way down to poop? Here's the answer.\nNew why, every day. #Shorts #Why #ScienceForKids",
+ "title": "Why do ships have one red light and one green light?",
+ "description": "Do you know why ships have a red light and a green light?\nNew why, every day. #Shorts #Why #ScienceForKids",
  "tags": [
-  "sloth",
-  "animals",
-  "why"
+  "why",
+  "science for kids",
+  "ship red green lights"
  ],
  "lines": [
-  "Do you know why sloths climb all the way down a tree just to poop? It's a secret jungle trick!",
-  "Once a week, a sloth creeps down... slowly... and wait... tiny moths hiding in its fur lay eggs in the poop...",
-  "Boom! Scientists think the baby moths fly back into its fur and help green algae grow, so the sloth gets a snack and camouflage. The smell also helps sloths find each other. Now you know!"
+  "Do you know why every ship at night has a red light on one side and a green light on the other? It's a secret sailor code!",
+  "Out on the dark sea, sailors can't see the ship itself... only its little lights... so wait for it...",
+  "Boom! Red is always on the ship's left side and green on its right, so if you see both at once, that ship is coming straight at you! Now you know the secret code of ship lights!"
  ],
  "scenes": [
   {
    "file": "scene1.mp4",
    "seconds": 7,
-   "caption": "Why climb all the way down?"
+   "caption": "Red light? Green light?"
   },
   {
    "file": "scene2.mp4",
    "seconds": 7,
-   "caption": "Moths lay eggs in it..."
+   "caption": "Only lights... in the dark"
   },
   {
    "file": "scene3.mp4",
-   "seconds": 8,
-   "caption": "BOOM! Moths, algae, snack!"
+   "seconds": 7,
+   "caption": "BOOM! Both = coming at you!"
   }
  ],
- "subject": "animals",
- "why_views": "Weird animal habit with a clear answer, the type of the 1.3K wombat Short",
- "id": "sloth-poop-answer-2026-12-23-1830",
- "date": "2026-12-23",
- "publish_time_et": "18:30",
- "queue_file": "01-sloth-poop-answer.json",
+ "facts": [
+  "Ships show a red sidelight on the left (port) side and a green sidelight on the right (starboard) side.",
+  "These lights are required by the international rules for preventing collisions at sea.",
+  "Seeing both red and green at once means the ship is pointed straight at you (head-on)."
+ ],
+ "why_views": "nautical sequel to port and starboard (1.3K)",
+ "subject": "ships",
  "draw": {
-  "theme": "forest",
+  "theme": "ocean",
   "hook": {
-   "emoji": "🦥",
-   "question": "SLOTHS CLIMB?"
+   "emoji": "🚢",
+   "question": "SHIP AT NIGHT?"
   },
   "middle": {
    "painter": "g_chain",
    "steps": [
     {
-     "emoji": "🦥",
-     "label": "SLOTH CREEPS DOWN"
+     "emoji": "🌑",
+     "label": "DARK SEA"
     },
     {
-     "emoji": "⚡",
-     "label": "SLOWLY"
-    },
-    {
-     "emoji": "🦋",
-     "label": "TINY MOTHS HIDING"
+     "emoji": "💡",
+     "label": "LITTLE LIGHTS"
     }
    ]
   },
   "payoff": {
-   "emoji": "🔬",
-   "answer": "SCIENTISTS THINK THE BABY MOTHS FLY BACK"
+   "emoji": "🚢",
+   "answer": "CODE OF SHIP LIGHTS"
   }
  },
  "draw_source": "autoplan",
+ "id": "ship-red-green-lights-2026-12-24-1830",
+ "date": "2026-12-24",
+ "publish_time_et": "18:30",
+ "queue_file": "02-ship-red-green-lights.json",
  "engine": "code"
 }

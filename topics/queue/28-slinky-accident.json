@@ -34,5 +34,30 @@
   "He and his wife Betty turned it into the Slinky toy, first sold in 1945."
  ],
  "why_views": "inventions: surprising reason behind something kids know",
- "subject": "inventions"
+ "subject": "inventions",
+ "draw": {
+  "theme": "lab",
+  "hook": {
+   "emoji": "🌀",
+   "question": "SLINKY WAS INVENTED?"
+  },
+  "middle": {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "🌀",
+     "label": "ENGINEER NAMED RICHARD"
+    },
+    {
+     "emoji": "⚡",
+     "label": "FELL OFF A SHELF"
+    }
+   ]
+  },
+  "payoff": {
+   "emoji": "🌀",
+   "answer": "SLINKY CAME"
+  }
+ },
+ "draw_source": "autoplan"
 }

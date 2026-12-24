@@ -29,5 +29,30 @@
   }
  ],
  "subject": "animals",
- "why_views": "Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake)"
+ "why_views": "Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake)",
+ "draw": {
+  "theme": "ocean",
+  "hook": {
+   "emoji": "🦛",
+   "question": "HIPPOS LOOK LIKE THEY SWEAT?"
+  },
+  "middle": {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "🦛",
+     "label": "HIPPO'S SKIN PUSHES"
+    },
+    {
+     "emoji": "🩸",
+     "label": "BLOOD"
+    }
+   ]
+  },
+  "payoff": {
+   "emoji": "🦛",
+   "answer": "HIPPOS MAKE THEIR OWN SUNSCREEN"
+  }
+ },
+ "draw_source": "autoplan"
 }

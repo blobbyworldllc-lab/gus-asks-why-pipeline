@@ -28,5 +28,34 @@
    "caption": "BOOM! A day lasts a year!"
   }
  ],
- "subject": "what if"
+ "subject": "what if",
+ "draw": {
+  "theme": "night",
+  "hook": {
+   "emoji": "🌍",
+   "question": "EARTH SUDDENLY STOPPED?"
+  },
+  "middle": {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "👀",
+     "label": "GROUND UNDER YOU"
+    },
+    {
+     "emoji": "⏰",
+     "label": "THOUSAND MILES AN HOUR"
+    },
+    {
+     "emoji": "✨",
+     "label": "SUDDENLY STOPS"
+    }
+   ]
+  },
+  "payoff": {
+   "emoji": "⚡",
+   "answer": "SPEED YOU NEVER FEEL"
+  }
+ },
+ "draw_source": "autoplan"
 }

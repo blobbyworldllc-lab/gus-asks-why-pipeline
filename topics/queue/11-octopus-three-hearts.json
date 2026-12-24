@@ -29,5 +29,30 @@
   }
  ],
  "subject": "animals",
- "why_views": "Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake)"
+ "why_views": "Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake)",
+ "draw": {
+  "theme": "reef",
+  "hook": {
+   "emoji": "🐙",
+   "question": "ANIMAL HAS THREE HEARTS?"
+  },
+  "middle": {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "❤️",
+     "label": "TWO HEARTS PUMP BLOOD"
+    },
+    {
+     "emoji": "👉",
+     "label": "THIRD PUSHES BLOOD"
+    }
+   ]
+  },
+  "payoff": {
+   "emoji": "🐙",
+   "answer": "OCTOPUS IS A REAL-LIFE ALIEN OF THE SEA"
+  }
+ },
+ "draw_source": "autoplan"
 }

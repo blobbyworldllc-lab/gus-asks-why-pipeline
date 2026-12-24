@@ -29,5 +29,30 @@
   }
  ],
  "subject": "everyday things",
- "why_views": "Hidden detail on a thing kids have seen, the type of the 1K airplane wing tips Short"
+ "why_views": "Hidden detail on a thing kids have seen, the type of the 1K airplane wing tips Short",
+ "draw": {
+  "theme": "city",
+  "hook": {
+   "emoji": "✈️",
+   "question": "AIRPLANE WINDOWS?"
+  },
+  "middle": {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "🪟",
+     "label": "WINDOW IS REALLY THREE"
+    },
+    {
+     "emoji": "🕳️",
+     "label": "HOLE LETS AIR SLIP"
+    }
+   ]
+  },
+  "payoff": {
+   "emoji": "🕳️",
+   "answer": "TINY HOLE IS YOUR BEST FRIEND IN THE SKY"
+  }
+ },
+ "draw_source": "autoplan"
 }

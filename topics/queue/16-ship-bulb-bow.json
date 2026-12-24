@@ -34,5 +34,30 @@
   "Less wave means less push-back from the water, so the ship uses less fuel at its usual speed."
  ],
  "why_views": "hidden reason behind a machine, like airplane wing tips (1K)",
- "subject": "ships"
+ "subject": "ships",
+ "draw": {
+  "theme": "ocean",
+  "hook": {
+   "emoji": "🚢",
+   "question": "GIANT SHIPS?"
+  },
+  "middle": {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "🚢",
+     "label": "SHIP PUSHES THROUGH"
+    },
+    {
+     "emoji": "🌊",
+     "label": "WAVE SLOWS IT DOWN"
+    }
+   ]
+  },
+  "payoff": {
+   "emoji": "🚢",
+   "answer": "SHIP'S SECRET NOSE"
+  }
+ },
+ "draw_source": "autoplan"
 }

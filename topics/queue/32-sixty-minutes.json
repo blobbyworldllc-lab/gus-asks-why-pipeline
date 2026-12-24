@@ -34,5 +34,30 @@
   "That base-60 system still survives in 60 minutes per hour and 60 seconds per minute."
  ],
  "why_views": "history: surprising reason behind something kids know",
- "subject": "history"
+ "subject": "history",
+ "draw": {
+  "theme": "city",
+  "hook": {
+   "emoji": "⏰",
+   "question": "HOUR HAS 60 MINUTES?"
+  },
+  "middle": {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "👀",
+     "label": "LONG AGO IN ANCIENT"
+    },
+    {
+     "emoji": "⚡",
+     "label": "COUNTED IN SIXTIES"
+    }
+   ]
+  },
+  "payoff": {
+   "emoji": "⏰",
+   "answer": "HOUR HAS 60 MINUTES"
+  }
+ },
+ "draw_source": "autoplan"
 }

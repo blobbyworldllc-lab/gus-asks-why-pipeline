@@ -29,5 +29,34 @@
   }
  ],
  "subject": "food",
- "why_views": "Odd shape of an everyday food, the hidden-reason type that got 1K+ views"
+ "why_views": "Odd shape of an everyday food, the hidden-reason type that got 1K+ views",
+ "draw": {
+  "theme": "lab",
+  "hook": {
+   "emoji": "🍌",
+   "question": "BANANAS ARE CURVED?"
+  },
+  "middle": {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "🍌",
+     "label": "BABY BANANAS FIRST"
+    },
+    {
+     "emoji": "⭐",
+     "label": "START TO TURN"
+    },
+    {
+     "emoji": "✨",
+     "label": "REACH"
+    }
+   ]
+  },
+  "payoff": {
+   "emoji": "🍌",
+   "answer": "BANANAS GROW TOWARD THE SUN"
+  }
+ },
+ "draw_source": "autoplan"
 }

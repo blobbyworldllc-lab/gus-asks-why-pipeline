@@ -29,5 +29,30 @@
   }
  ],
  "subject": "body",
- "why_views": "Surprising reason behind something kids feel every day, the type that got 1K+ views (wrinkly fingers, stomach acid)"
+ "why_views": "Surprising reason behind something kids feel every day, the type that got 1K+ views (wrinkly fingers, stomach acid)",
+ "draw": {
+  "theme": "snow",
+  "hook": {
+   "emoji": "🥶",
+   "question": "GET GOOSEBUMPS?"
+  },
+  "middle": {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "🥶",
+     "label": "COLD OR SCARED"
+    },
+    {
+     "emoji": "✋",
+     "label": "TINY MUSCLES"
+    }
+   ]
+  },
+  "payoff": {
+   "emoji": "✋",
+   "answer": "SKIN'S OLD TRICK"
+  }
+ },
+ "draw_source": "autoplan"
 }

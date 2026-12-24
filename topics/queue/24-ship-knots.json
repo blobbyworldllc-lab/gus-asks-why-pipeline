@@ -34,5 +34,30 @@
   "The count gave the speed, and one knot today means one nautical mile per hour."
  ],
  "why_views": "nautical word origin, like port and starboard (1.3K)",
- "subject": "history"
+ "subject": "history",
+ "draw": {
+  "theme": "ocean",
+  "hook": {
+   "emoji": "🚢",
+   "question": "SAILORS MEASURE A SHIP'S?"
+  },
+  "middle": {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "⚓",
+     "label": "LONG AGO"
+    },
+    {
+     "emoji": "🪢",
+     "label": "ROPE HAD KNOTS TIED"
+    }
+   ]
+  },
+  "payoff": {
+   "emoji": "🪢",
+   "answer": "BEHIND KNOTS"
+  }
+ },
+ "draw_source": "autoplan"
 }

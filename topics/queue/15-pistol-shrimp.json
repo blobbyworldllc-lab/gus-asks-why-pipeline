@@ -29,5 +29,34 @@
   }
  ],
  "subject": "animals",
- "why_views": "Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake)"
+ "why_views": "Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake)",
+ "draw": {
+  "theme": "reef",
+  "hook": {
+   "emoji": "🦐",
+   "question": "TINY SHRIMP SNAPS ITS CLAW?"
+  },
+  "middle": {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "👀",
+     "label": "COCKS ITS GIANT CLAW"
+    },
+    {
+     "emoji": "⚡",
+     "label": "SNAPS IT SHUT"
+    },
+    {
+     "emoji": "🫧",
+     "label": "BUBBLE POPS"
+    }
+   ]
+  },
+  "payoff": {
+   "emoji": "🦐",
+   "answer": "LOUDEST LITTLE SHRIMP IN THE SEA"
+  }
+ },
+ "draw_source": "autoplan"
 }

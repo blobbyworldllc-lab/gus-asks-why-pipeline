@@ -34,5 +34,30 @@
   "He copied that idea to invent the hook-and-loop fastener he named Velcro."
  ],
  "why_views": "inventions: surprising reason behind something kids know",
- "subject": "inventions"
+ "subject": "inventions",
+ "draw": {
+  "theme": "forest",
+  "hook": {
+   "emoji": "🧷",
+   "question": "WALK WITH A DOG GAVE US?"
+  },
+  "middle": {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "🌰",
+     "label": "ENGINEER NAMED GEORGE"
+    },
+    {
+     "emoji": "⚡",
+     "label": "LOOKED AT THEM"
+    }
+   ]
+  },
+  "payoff": {
+   "emoji": "🧷",
+   "answer": "VELCRO CAME"
+  }
+ },
+ "draw_source": "autoplan"
 }
