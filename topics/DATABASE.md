@@ -1,6 +1,6 @@
 # Gus Asks Why database
 
-Updated 2026-12-23 21:30 ET by `topics/build_db.py` (runs by itself after every Short and refill).
+Updated 2026-12-23 22:00 ET by `topics/build_db.py` (runs by itself after every Short and refill).
 
 | Status | Scripts |
 |---|---|
@@ -16,9 +16,9 @@ The daily run makes these from the top, two a day (12:00 PM and 6:30 PM ET). Bef
 
 | # | Planned | Slot (ET) | Subject | Title | Why it should get views | File |
 |---|---|---|---|---|---|---|
-| 1 | 2026-12-24 | 12:00 | animals | Why does this lizard squirt blood from its eyes? | Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake) | `queue/01-horned-lizard-blood.json` |
-| 2 | 2026-12-24 | 18:30 | body | Why can't you tickle yourself? | Surprising reason behind something kids feel every day, the type that got 1K+ views (wrinkly fingers, stomach acid) | `queue/02-cant-tickle-yourself.json` |
-| 3 | 2026-12-25 | 12:00 | what if | What if all the oxygen on Earth vanished for 5 seconds? | what if: a huge imaginary change answered with real science, like the oxygen-vanishing video picked Dec 16 | `queue/03-what-if-oxygen-vanished.json` |
+| 1 | 2026-12-24 | 12:00 | animals | Why does this lizard squirt blood from its eyes? | Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake) | `queue/00a-horned-lizard-blood.json` |
+| 2 | 2026-12-24 | 18:30 | what if | What if all the oxygen on Earth vanished for 5 seconds? | what if: a huge imaginary change answered with real science, like the oxygen-vanishing video picked Dec 16 | `queue/00b-what-if-oxygen-vanished.json` |
+| 3 | 2026-12-25 | 12:00 | body | Why can't you tickle yourself? | Surprising reason behind something kids feel every day, the type that got 1K+ views (wrinkly fingers, stomach acid) | `queue/02-cant-tickle-yourself.json` |
 | 4 | 2026-12-25 | 18:30 | ships | Why does a steel nail sink but a giant steel ship float? | everyday science surprise, like roller coaster (1.1K) | `queue/04-steel-ship-floats.json` |
 | 5 | 2026-12-26 | 12:00 | inventions | How did a kid invent the Popsicle by accident? | inventions: surprising reason behind something kids know | `queue/05-popsicle-accident.json` |
 | 6 | 2026-12-26 | 18:30 | animals | How does the archerfish shoot bugs out of the air? | Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake) | `queue/06-archerfish.json` |
@@ -41,7 +41,7 @@ The daily run makes these from the top, two a day (12:00 PM and 6:30 PM ET). Bef
 | 23 | 2027-01-04 | 12:00 | what if | What if you jumped into a tunnel through the Earth? | what if, like his pick: oxygen-vanishing video (Dec 16) | `queue/23-what-if-tunnel-through-earth.json` |
 | 24 | 2027-01-04 | 18:30 | food | Why is bread full of tiny holes? | food: surprising reason behind something kids know | `queue/24-bread-holes.json` |
 | 25 | 2027-01-05 | 12:00 | history | Why does an hour have 60 minutes? | history: surprising reason behind something kids know | `queue/25-sixty-minutes.json` |
-| 26 | 2027-01-05 | 18:30 | everyday things | Why are school buses yellow? | everyday object kids see daily, like lighthouse colors (1.3K) | `queue/26-school-bus-yellow.json` |
+| 26 | 2027-01-05 | 18:30 | everyday things | Why are school buses yellow? | everyday object everyone sees daily, like lighthouse colors (1.3K) | `queue/26-school-bus-yellow.json` |
 | 27 | 2027-01-06 | 12:00 | what if | What if you jumped on the Moon? | what if, like his pick: oxygen-vanishing video (Dec 16) | `queue/27-what-if-jump-on-moon.json` |
 | 28 | 2027-01-06 | 18:30 | inventions | How did a dog walk lead to Velcro? | inventions: surprising reason behind something kids know | `queue/28-velcro-burrs.json` |
 | 29 | 2027-01-07 | 12:00 | what if | What if friction disappeared? | what if, like his pick: oxygen-vanishing video (Dec 16) | `queue/29-what-if-no-friction.json` |
@@ -49,7 +49,7 @@ The daily run makes these from the top, two a day (12:00 PM and 6:30 PM ET). Bef
 
 ## Channel results
 
-Views read 2026-12-24 02:30Z (YouTube Data API + YouTube Analytics API). Refreshed by itself every day.
+Views read 2026-12-24 03:00Z (YouTube Data API + YouTube Analytics API). Refreshed by itself every day.
 
 | Views | Title | Video |
 |---|---|---|
@@ -118,9 +118,9 @@ Views read 2026-12-24 02:30Z (YouTube Data API + YouTube Analytics API). Refresh
 | 6 | posted | 2026-12-24 | 18:30 | Why do ships have one red light and one green light? | [4pxE3iY06iU](https://youtube.com/shorts/4pxE3iY06iU) | `used/2026-12-24-1830-02-ship-red-green-lights.json` |
 | 7 | held | 2026-12-16 | 18:30 | Do you know why onions make you cry? | [6q-jBFpk74s](https://youtube.com/shorts/6q-jBFpk74s) | `history/2026-12-16-1830-onion.json` |
 | 8 | deleted | 2026-12-16 | 18:30 | Do you know why sloths climb all the way down just to poop? | [kCSLsvXADSw](https://youtube.com/shorts/kCSLsvXADSw) | `used/2026-12-16-1830-sloth-poop.json` |
-| 9 | queued | planned 2026-12-24 | 12:00 | Why does this lizard squirt blood from its eyes? |  | `queue/01-horned-lizard-blood.json` |
-| 10 | queued | planned 2026-12-24 | 18:30 | Why can't you tickle yourself? |  | `queue/02-cant-tickle-yourself.json` |
-| 11 | queued | planned 2026-12-25 | 12:00 | What if all the oxygen on Earth vanished for 5 seconds? |  | `queue/03-what-if-oxygen-vanished.json` |
+| 9 | queued | planned 2026-12-24 | 12:00 | Why does this lizard squirt blood from its eyes? |  | `queue/00a-horned-lizard-blood.json` |
+| 10 | queued | planned 2026-12-24 | 18:30 | What if all the oxygen on Earth vanished for 5 seconds? |  | `queue/00b-what-if-oxygen-vanished.json` |
+| 11 | queued | planned 2026-12-25 | 12:00 | Why can't you tickle yourself? |  | `queue/02-cant-tickle-yourself.json` |
 | 12 | queued | planned 2026-12-25 | 18:30 | Why does a steel nail sink but a giant steel ship float? |  | `queue/04-steel-ship-floats.json` |
 | 13 | queued | planned 2026-12-26 | 12:00 | How did a kid invent the Popsicle by accident? |  | `queue/05-popsicle-accident.json` |
 | 14 | queued | planned 2026-12-26 | 18:30 | How does the archerfish shoot bugs out of the air? |  | `queue/06-archerfish.json` |
@@ -283,7 +283,7 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 
 ### 9. Why does this lizard squirt blood from its eyes?
 
-**Status:** queued · **Date:** 2026-12-24 · **Slot:** 12:00 ET · **File:** `queue/01-horned-lizard-blood.json`
+**Status:** queued · **Date:** 2026-12-24 · **Slot:** 12:00 ET · **File:** `queue/00a-horned-lizard-blood.json`
 
 | Scene | Narration | Caption |
 |---|---|---|
@@ -291,25 +291,25 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 | 2 | When a coyote gets too close... the horned lizard pushes blood into its eyes... and wait for it... | Wait for it... |
 | 3 | Boom! A jet of blood shoots out, and it tastes awful to coyotes. Now you know the wildest defense in the desert! | BOOM! Coyote runs! |
 
-### 10. Why can't you tickle yourself?
+### 10. What if all the oxygen on Earth vanished for 5 seconds?
 
-**Status:** queued · **Date:** 2026-12-24 · **Slot:** 18:30 ET · **File:** `queue/02-cant-tickle-yourself.json`
-
-| Scene | Narration | Caption |
-|---|---|---|
-| 1 | Do you know why you can't tickle yourself? Your brain is hiding a secret trick! | Why can't you tickle yourself? |
-| 2 | When your own fingers move... your brain already knows exactly where they will land... so it waits for no surprise. | Your brain already knows... |
-| 3 | Boom! No surprise, no giggles. Only someone else can sneak past your brain. Now you know why tickling needs a friend! | BOOM! No surprise, no giggles! |
-
-### 11. What if all the oxygen on Earth vanished for 5 seconds?
-
-**Status:** queued · **Date:** 2026-12-25 · **Slot:** 12:00 ET · **File:** `queue/03-what-if-oxygen-vanished.json`
+**Status:** queued · **Date:** 2026-12-24 · **Slot:** 18:30 ET · **File:** `queue/00b-what-if-oxygen-vanished.json`
 
 | Scene | Narration | Caption |
 |---|---|---|
 | 1 | What if all the oxygen on Earth vanished for just five seconds? Do you know what would happen? | What if oxygen vanished? |
 | 2 | Oxygen is hiding inside the air... inside water... even inside rocks... and wait, it all disappears at once... | Oxygen is in air, water, rocks... |
 | 3 | Boom! The air suddenly gets thinner, sunlight burns because the ozone shield is gone, and the oceans would split into hydrogen gas. Now you know oxygen holds our world together! | BOOM! Our world falls apart! |
+
+### 11. Why can't you tickle yourself?
+
+**Status:** queued · **Date:** 2026-12-25 · **Slot:** 12:00 ET · **File:** `queue/02-cant-tickle-yourself.json`
+
+| Scene | Narration | Caption |
+|---|---|---|
+| 1 | Do you know why you can't tickle yourself? Your brain is hiding a secret trick! | Why can't you tickle yourself? |
+| 2 | When your own fingers move... your brain already knows exactly where they will land... so it waits for no surprise. | Your brain already knows... |
+| 3 | Boom! No surprise, no giggles. Only someone else can sneak past your brain. Now you know why tickling needs a friend! | BOOM! No surprise, no giggles! |
 
 ### 12. Why does a steel nail sink but a giant steel ship float?
 
@@ -835,10 +835,10 @@ No idea marked posted, held or deleted is ever made again, and neither is a near
 | Why do ships have one red light and one green light? | posted | 2026-12-24 | [4pxE3iY06iU](https://youtube.com/shorts/4pxE3iY06iU) |  | `used/2026-12-24-1830-02-ship-red-green-lights.json` |
 | Do you know why onions make you cry? | held | 2026-12-16 | [6q-jBFpk74s](https://youtube.com/shorts/6q-jBFpk74s) |  | `history/2026-12-16-1830-onion.json` |
 | Do you know why sloths climb all the way down just to poop? | deleted | 2026-12-16 | [kCSLsvXADSw](https://youtube.com/shorts/kCSLsvXADSw) | weird animal habit | `used/2026-12-16-1830-sloth-poop.json` |
-| Why can't you tickle yourself? | queued | 2026-12-24 |  | weird animal or body fact | `queue/02-cant-tickle-yourself.json` |
-| Why does this lizard squirt blood from its eyes? | queued | 2026-12-24 |  | animal trick | `queue/01-horned-lizard-blood.json` |
+| Why does this lizard squirt blood from its eyes? | queued | 2026-12-24 |  | animal trick | `queue/00a-horned-lizard-blood.json` |
+| What if all the oxygen on Earth vanished for 5 seconds? | queued | 2026-12-24 |  | what if | `queue/00b-what-if-oxygen-vanished.json` |
+| Why can't you tickle yourself? | queued | 2026-12-25 |  | weird animal or body fact | `queue/02-cant-tickle-yourself.json` |
 | Why does a steel nail sink but a giant steel ship float? | queued | 2026-12-25 |  | everyday science surprise, like roller coaster (1.1K) | `queue/04-steel-ship-floats.json` |
-| What if all the oxygen on Earth vanished for 5 seconds? | queued | 2026-12-25 |  | what if | `queue/03-what-if-oxygen-vanished.json` |
 | How does the archerfish shoot bugs out of the air? | queued | 2026-12-26 |  | animal trick | `queue/06-archerfish.json` |
 | How did a kid invent the Popsicle by accident? | queued | 2026-12-26 |  | inventions: surprising reason | `queue/05-popsicle-accident.json` |
 | Why does ice cream give you brain freeze? | queued | 2026-12-27 |  | weird animal or body fact | `queue/08-brain-freeze.json` |
@@ -859,7 +859,7 @@ No idea marked posted, held or deleted is ever made again, and neither is a near
 | How was the Slinky invented by accident? | queued | 2027-01-03 |  | inventions: surprising reason | `queue/22-slinky-accident.json` |
 | Why is bread full of tiny holes? | queued | 2027-01-04 |  | food: surprising reason | `queue/24-bread-holes.json` |
 | What if you jumped into a tunnel through the Earth? | queued | 2027-01-04 |  | what if | `queue/23-what-if-tunnel-through-earth.json` |
-| Why are school buses yellow? | queued | 2027-01-05 |  | everyday object kids see daily, like lighthouse colors (1.3K) | `queue/26-school-bus-yellow.json` |
+| Why are school buses yellow? | queued | 2027-01-05 |  | everyday object everyone sees daily, like lighthouse colors (1.3K) | `queue/26-school-bus-yellow.json` |
 | Why does an hour have 60 minutes? | queued | 2027-01-05 |  | history: surprising reason | `queue/25-sixty-minutes.json` |
 | How did a dog walk lead to Velcro? | queued | 2027-01-06 |  | inventions: surprising reason | `queue/28-velcro-burrs.json` |
 | What if you jumped on the Moon? | queued | 2027-01-06 |  | what if | `queue/27-what-if-jump-on-moon.json` |

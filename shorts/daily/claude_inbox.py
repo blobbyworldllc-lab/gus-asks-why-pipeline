@@ -237,6 +237,7 @@ def main() -> int:
         print(f"weekly long video skipped: {e}")
     return 0
 
+
 def run_with_retry(max_tries: int = 2) -> int:
     """A script that fails a gate or its render is set aside (topics/rejected/, with the reason) and the next
     queued script is built for the same slot, up to max_tries times (owner 2026-12-23: a posting failure gets

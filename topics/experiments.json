@@ -1,0 +1,180 @@
+{
+ "updated": "2026-12-24 03:00Z",
+ "scored_shorts": 44,
+ "alarm": {
+  "state": "ok",
+  "median_last7": 375,
+  "median_prior7": 48,
+  "change_pct": 681.2
+ },
+ "factors": {
+  "slot": {
+   "12:00": {
+    "n": 1,
+    "median": 9.146,
+    "status": "testing"
+   },
+   "18:30": {
+    "n": 3,
+    "median": 0.404,
+    "status": "best"
+   }
+  },
+  "length": {
+   "short": {
+    "n": 1,
+    "median": 0.404,
+    "status": "testing"
+   },
+   "medium": {
+    "n": 3,
+    "median": 5.591,
+    "status": "best"
+   },
+   "long": {
+    "n": 0,
+    "median": null,
+    "status": "untested"
+   }
+  },
+  "hook": {
+   "do you know question": {
+    "n": 4,
+    "median": 2.998,
+    "status": "best"
+   },
+   "direct question": {
+    "n": 0,
+    "median": null,
+    "status": "untested"
+   },
+   "fact first, then question": {
+    "n": 0,
+    "median": null,
+    "status": "untested"
+   }
+  },
+  "title": {
+   "why": {
+    "n": 32,
+    "median": 1.212,
+    "status": "best"
+   },
+   "how": {
+    "n": 11,
+    "median": 0.741,
+    "status": "live"
+   },
+   "do you know": {
+    "n": 1,
+    "median": 0.404,
+    "status": "testing"
+   },
+   "what if": {
+    "n": 0,
+    "median": null,
+    "status": "untested"
+   },
+   "other": {
+    "n": 0,
+    "median": null,
+    "status": "untested"
+   }
+  },
+  "topic": {
+   "weird animal defenses": {
+    "n": 6,
+    "median": 1.368,
+    "status": "live"
+   },
+   "animals": {
+    "n": 7,
+    "median": 0.741,
+    "status": "retired"
+   },
+   "space": {
+    "n": 4,
+    "median": 0.733,
+    "status": "retired"
+   },
+   "food": {
+    "n": 2,
+    "median": 0.74,
+    "status": "live"
+   },
+   "body": {
+    "n": 10,
+    "median": 1.387,
+    "status": "best"
+   },
+   "history": {
+    "n": 0,
+    "median": null,
+    "status": "untested"
+   },
+   "inventions": {
+    "n": 3,
+    "median": 1.068,
+    "status": "live"
+   },
+   "places": {
+    "n": 5,
+    "median": 0.552,
+    "status": "retired"
+   },
+   "everyday things": {
+    "n": 5,
+    "median": 0.854,
+    "status": "live"
+   },
+   "ships": {
+    "n": 2,
+    "median": 1.24,
+    "status": "live"
+   },
+   "what if": {
+    "n": 0,
+    "median": null,
+    "status": "untested"
+   }
+  },
+  "voice": {
+   "af_heart": {
+    "n": 4,
+    "median": 2.998,
+    "status": "best"
+   },
+   "af_bella": {
+    "n": 0,
+    "median": null,
+    "status": "untested"
+   }
+  }
+ },
+ "next": [
+  {
+   "short": 9,
+   "test_factor": null,
+   "want": {
+    "length": "medium",
+    "hook": "do you know question",
+    "title": "why",
+    "voice": "af_heart"
+   }
+  },
+  {
+   "short": 10,
+   "test_factor": "hook",
+   "want": {
+    "length": "medium",
+    "hook": "direct question",
+    "title": "why",
+    "voice": "af_heart"
+   }
+  }
+ ],
+ "picked": [
+  "horned-lizard-blood",
+  "what-if-oxygen-vanished"
+ ]
+}

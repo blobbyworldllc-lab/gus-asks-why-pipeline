@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23 21:30 ET",
+ "updated": "2026-12-23 22:00 ET",
  "counts": {
   "posted": 6,
   "held": 1,
@@ -112,18 +112,6 @@
    ]
   },
   {
-   "id": "cant-tickle-yourself",
-   "title": "Why can't you tickle yourself?",
-   "status": "queued",
-   "date": "2026-12-24",
-   "video_id": "",
-   "why": "weird animal or body fact",
-   "proof": "wrinkly fingers 1.2K",
-   "scripts": [
-    "queue/02-cant-tickle-yourself.json"
-   ]
-  },
-  {
    "id": "horned-lizard-blood",
    "title": "Why does this lizard squirt blood from its eyes?",
    "status": "queued",
@@ -132,7 +120,31 @@
    "why": "animal trick",
    "proof": "toad/beetle 1K",
    "scripts": [
-    "queue/01-horned-lizard-blood.json"
+    "queue/00a-horned-lizard-blood.json"
+   ]
+  },
+  {
+   "id": "what-if-oxygen-vanished",
+   "title": "What if all the oxygen on Earth vanished for 5 seconds?",
+   "status": "queued",
+   "date": "2026-12-24",
+   "video_id": "",
+   "why": "what if",
+   "proof": "his pick: oxygen-vanishing video (Dec 16)",
+   "scripts": [
+    "queue/00b-what-if-oxygen-vanished.json"
+   ]
+  },
+  {
+   "id": "cant-tickle-yourself",
+   "title": "Why can't you tickle yourself?",
+   "status": "queued",
+   "date": "2026-12-25",
+   "video_id": "",
+   "why": "weird animal or body fact",
+   "proof": "wrinkly fingers 1.2K",
+   "scripts": [
+    "queue/02-cant-tickle-yourself.json"
    ]
   },
   {
@@ -145,18 +157,6 @@
    "proof": "roller coaster (1.1K",
    "scripts": [
     "queue/04-steel-ship-floats.json"
-   ]
-  },
-  {
-   "id": "what-if-oxygen-vanished",
-   "title": "What if all the oxygen on Earth vanished for 5 seconds?",
-   "status": "queued",
-   "date": "2026-12-25",
-   "video_id": "",
-   "why": "what if",
-   "proof": "his pick: oxygen-vanishing video (Dec 16)",
-   "scripts": [
-    "queue/03-what-if-oxygen-vanished.json"
    ]
   },
   {
@@ -405,7 +405,7 @@
    "status": "queued",
    "date": "2027-01-05",
    "video_id": "",
-   "why": "everyday object kids see daily, like lighthouse colors (1.3K)",
+   "why": "everyday object everyone sees daily, like lighthouse colors (1.3K)",
    "proof": "lighthouse colors (1.3K",
    "scripts": [
     "queue/26-school-bus-yellow.json"
@@ -1591,7 +1591,7 @@
    "views": 0
   },
   {
-   "file": "queue/01-horned-lizard-blood.json",
+   "file": "queue/00a-horned-lizard-blood.json",
    "title": "Why does this lizard squirt blood from its eyes?",
    "status": "queued",
    "lines": [
@@ -1627,6 +1627,42 @@
    "topic": "horned-lizard-blood"
   },
   {
+   "file": "queue/00b-what-if-oxygen-vanished.json",
+   "title": "What if all the oxygen on Earth vanished for 5 seconds?",
+   "status": "queued",
+   "lines": [
+    "What if all the oxygen on Earth vanished for just five seconds? Do you know what would happen?",
+    "Oxygen is hiding inside the air... inside water... even inside rocks... and wait, it all disappears at once...",
+    "Boom! The air suddenly gets thinner, sunlight burns because the ozone shield is gone, and the oceans would split into hydrogen gas. Now you know oxygen holds our world together!"
+   ],
+   "scenes": [
+    {
+     "caption": "What if oxygen vanished?",
+     "seconds": 7
+    },
+    {
+     "caption": "Oxygen is in air, water, rocks...",
+     "seconds": 7
+    },
+    {
+     "caption": "BOOM! Our world falls apart!",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "what if",
+    "oxygen",
+    "earth"
+   ],
+   "facts": [],
+   "why_views": "what if: a huge imaginary change answered with real science, like the oxygen-vanishing video picked Dec 16",
+   "subject": "what if",
+   "order": 2,
+   "planned_date": "2026-12-24",
+   "slot": "18:30",
+   "topic": "what-if-oxygen-vanished"
+  },
+  {
    "file": "queue/02-cant-tickle-yourself.json",
    "title": "Why can't you tickle yourself?",
    "status": "queued",
@@ -1657,46 +1693,10 @@
    "facts": [],
    "why_views": "Surprising reason behind something kids feel every day, the type that got 1K+ views (wrinkly fingers, stomach acid)",
    "subject": "body",
-   "order": 2,
-   "planned_date": "2026-12-24",
-   "slot": "18:30",
-   "topic": "cant-tickle-yourself"
-  },
-  {
-   "file": "queue/03-what-if-oxygen-vanished.json",
-   "title": "What if all the oxygen on Earth vanished for 5 seconds?",
-   "status": "queued",
-   "lines": [
-    "What if all the oxygen on Earth vanished for just five seconds? Do you know what would happen?",
-    "Oxygen is hiding inside the air... inside water... even inside rocks... and wait, it all disappears at once...",
-    "Boom! The air suddenly gets thinner, sunlight burns because the ozone shield is gone, and the oceans would split into hydrogen gas. Now you know oxygen holds our world together!"
-   ],
-   "scenes": [
-    {
-     "caption": "What if oxygen vanished?",
-     "seconds": 7
-    },
-    {
-     "caption": "Oxygen is in air, water, rocks...",
-     "seconds": 7
-    },
-    {
-     "caption": "BOOM! Our world falls apart!",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "what if",
-    "oxygen",
-    "earth"
-   ],
-   "facts": [],
-   "why_views": "what if: a huge imaginary change answered with real science, like the oxygen-vanishing video picked Dec 16",
-   "subject": "what if",
    "order": 3,
    "planned_date": "2026-12-25",
    "slot": "12:00",
-   "topic": "what-if-oxygen-vanished"
+   "topic": "cant-tickle-yourself"
   },
   {
    "file": "queue/04-steel-ship-floats.json",
@@ -1723,7 +1723,7 @@
    ],
    "tags": [
     "why",
-    "science for kids",
+    "science facts",
     "steel ship floats"
    ],
    "facts": [
@@ -1763,7 +1763,7 @@
    ],
    "tags": [
     "why",
-    "science for kids",
+    "science facts",
     "inventions"
    ],
    "facts": [
@@ -1839,7 +1839,7 @@
    ],
    "tags": [
     "why",
-    "science for kids",
+    "science facts",
     "food"
    ],
    "facts": [
@@ -1915,7 +1915,7 @@
    ],
    "tags": [
     "why",
-    "science for kids",
+    "science facts",
     "history"
    ],
    "facts": [
@@ -2063,7 +2063,7 @@
    ],
    "tags": [
     "why",
-    "science for kids",
+    "science facts",
     "ship bulb bow"
    ],
    "facts": [
@@ -2211,7 +2211,7 @@
    ],
    "tags": [
     "why",
-    "science for kids",
+    "science facts",
     "submarine dive"
    ],
    "facts": [
@@ -2287,7 +2287,7 @@
    ],
    "tags": [
     "why",
-    "science for kids",
+    "science facts",
     "ship knots"
    ],
    "facts": [
@@ -2363,7 +2363,7 @@
    ],
    "tags": [
     "why",
-    "science for kids",
+    "science facts",
     "life jacket orange"
    ],
    "facts": [
@@ -2403,7 +2403,7 @@
    ],
    "tags": [
     "why",
-    "science for kids",
+    "science facts",
     "inventions"
    ],
    "facts": [
@@ -2479,7 +2479,7 @@
    ],
    "tags": [
     "why",
-    "science for kids",
+    "science facts",
     "food"
    ],
    "facts": [
@@ -2519,7 +2519,7 @@
    ],
    "tags": [
     "why",
-    "science for kids",
+    "science facts",
     "history"
    ],
    "facts": [
@@ -2559,7 +2559,7 @@
    ],
    "tags": [
     "why",
-    "science for kids",
+    "science facts",
     "school bus yellow"
    ],
    "facts": [
@@ -2567,7 +2567,7 @@
     "It was chosen because it is very easy to see, including at the edge of your vision.",
     "Black lettering on it is also easy to read."
    ],
-   "why_views": "everyday object kids see daily, like lighthouse colors (1.3K)",
+   "why_views": "everyday object everyone sees daily, like lighthouse colors (1.3K)",
    "subject": "everyday things",
    "order": 26,
    "planned_date": "2027-01-05",
@@ -2635,7 +2635,7 @@
    ],
    "tags": [
     "why",
-    "science for kids",
+    "science facts",
     "inventions"
    ],
    "facts": [
@@ -2850,7 +2850,7 @@
     "why"
    ],
    "facts": [],
-   "why_views": "Pet superpower kids see at home, odd-animal type that got 1K+ views",
+   "why_views": "Pet superpower people see at home, odd-animal type that got 1K+ views",
    "subject": "animals",
    "topic": "setaside-cats-land-feet"
   },
@@ -2879,7 +2879,7 @@
    ],
    "tags": [
     "why",
-    "science for kids",
+    "science facts",
     "crystal cave"
    ],
    "facts": [
@@ -2916,7 +2916,7 @@
    ],
    "tags": [
     "why",
-    "science for kids",
+    "science facts",
     "places"
    ],
    "facts": [
@@ -3085,7 +3085,7 @@
    ],
    "tags": [
     "why",
-    "science for kids",
+    "science facts",
     "space"
    ],
    "facts": [
@@ -3122,7 +3122,7 @@
    ],
    "tags": [
     "why",
-    "science for kids",
+    "science facts",
     "space"
    ],
    "facts": [
@@ -3192,7 +3192,7 @@
    ],
    "tags": [
     "why",
-    "science for kids",
+    "science facts",
     "pink lake"
    ],
    "facts": [
@@ -3239,7 +3239,7 @@
   }
  ],
  "channel": {
-  "checked": "2026-12-24 02:30Z",
+  "checked": "2026-12-24 03:00Z",
   "source": "YouTube Data API + YouTube Analytics API",
   "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
   "subscribers": 27,
