@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23 21:18 ET",
+ "updated": "2026-12-23 21:30 ET",
  "counts": {
   "posted": 6,
   "held": 1,
@@ -3239,7 +3239,7 @@
   }
  ],
  "channel": {
-  "checked": "2026-12-24 02:18Z",
+  "checked": "2026-12-24 02:30Z",
   "source": "YouTube Data API + YouTube Analytics API",
   "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
   "subscribers": 27,
