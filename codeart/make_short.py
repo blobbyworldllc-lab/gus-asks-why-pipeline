@@ -223,7 +223,29 @@ def _env(n, a, d):
     return np.minimum(1, x / max(a, 1e-4)) * np.exp(-x / d)
 
 
+# Owner 2026-12-24: "Permanently remove all swoosh sound effects". Every noise-sweep cue (whoosh, swoosh,
+# swish, paint brush) is dropped in mix() and sfx() makes no sound for it, whatever a painter asks for.
+# mix() raises SwooshError if one ever reaches the mixer, and tests/test_no_swoosh.py pins this.
+SWOOSH = frozenset({"whoosh", "swoosh", "swish", "woosh", "whoosh_in", "whoosh_out", "paint"})
+
+
+class SwooshError(RuntimeError):
+    pass
+
+
+def is_swoosh(name: str) -> bool:
+    n = str(name).lower()
+    return n in SWOOSH or any(w in n for w in ("whoosh", "swoosh", "swish", "woosh"))
+
+
+def strip_swoosh(cues: list) -> list:
+    """The cue list with every swoosh-type sound removed."""
+    return [(at, name) for at, name in cues if not is_swoosh(name)]
+
+
 def sfx(name: str, rng) -> np.ndarray:
+    if is_swoosh(name):
+        return np.zeros(0, np.float32)                # no swoosh sounds, ever (owner 2026-12-24)
     if name.startswith("bell"):
         f = (988, 784, 659)[int(name[-1]) % 3]
         n = int(SR * 1.6)
@@ -234,16 +256,6 @@ def sfx(name: str, rng) -> np.ndarray:
         n = int(SR * 0.09)
         x = np.arange(n) / SR
         return 0.25 * np.sin(2 * np.pi * (500 * x + 5000 * x * x)) * _env(n, 0.003, 0.03)
-    if name in ("paint", "whoosh"):
-        n = int(SR * (0.30 if name == "paint" else 0.42))
-        noise = rng.standard_normal(n).astype(np.float32)
-        out, y, x = np.zeros(n, np.float32), 0.0, np.linspace(0, 1, n)
-        alpha = 0.04 + 0.5 * x if name == "whoosh" else 0.6 - 0.3 * x
-        for j in range(n):
-            y += alpha[j] * (noise[j] - y)
-            out[j] = y
-        shape = np.sin(np.pi * x) ** (1.5 if name == "whoosh" else 0.6)
-        return (0.30 if name == "whoosh" else 0.20) * out * shape
     if name == "sting":                              # channel sting: quick rising arpeggio + bell
         out = np.zeros(int(SR * 1.4), np.float32)
         for j, f in enumerate((523, 659, 784, 1047)):
@@ -313,8 +325,9 @@ def mix(voice, total, scenes, cues, out: Path) -> Path:
     seag = np.convolve(seag, np.ones(SR // 4) / (SR // 4), mode="same")
     fx = np.zeros(n, np.float32)
     seen = {}
-    for sc in scenes[1:]:
-        cues.append((sc["start"] - 0.18, "whoosh"))
+    cues = strip_swoosh(cues)                          # no scene-change or pop-in swooshes (owner 2026-12-24)
+    if any(is_swoosh(name) for _, name in cues):
+        raise SwooshError("a swoosh sound reached the mixer")
     for at, name in sorted(cues):
         if name in seen and at - seen[name] < 0.12:
             continue
@@ -323,6 +336,7 @@ def mix(voice, total, scenes, cues, out: Path) -> Path:
         i = max(0, int(at * SR))
         seg = fx[i:i + len(s)]
         seg += s[:len(seg)].astype(np.float32)
+    (out / "sfx.json").write_text(json.dumps(sorted({name for _, name in cues})))   # checked by run.check
     total_mix = voice * 1.0 + sea * 0.10 * seag + fx      # no music bed (owner's rule)
     raw = out / "mix_raw.wav"
     write_wav(raw, total_mix / max(1e-6, np.max(np.abs(total_mix))) * 0.9)

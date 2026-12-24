@@ -678,6 +678,12 @@ def checked(fn):
 
 # =================================================================== scenes
 
+# Widest a hook question may be drawn before its pop-in and the camera push. The pop-in overshoots to 1.09x
+# and the camera pushes in up to ~1.1x, so 900 px went off the frame (1045 px, LayoutError 2026-12-23,
+# "SLOTHS CLIMB?"). 800 px peaks near 960 px, inside the 1064 px the layout check allows.
+HOOK_W = 800
+
+
 @checked
 def g_hook(c, st):
     """{"emoji", "question"}: the subject drops in and bounces; the question pops over it; Gus wonders."""
@@ -687,7 +693,7 @@ def g_hook(c, st):
     tq = st.sstart[-1] + 0.25 if n > 1 else st.sstart[0] + 0.8
     tq = cue(st, q, tq) if q else tq
     EX, EY, ES = 560, 790, 420
-    two = bool(q) and len(wrap2(c, q, 112, 900, min_size=40)[0]) > 1
+    two = bool(q) and len(wrap2(c, q, 112, HOOK_W, min_size=40)[0]) > 1
     if two:                       # a two-line question needs the room above the subject: smaller, lower subject
         EY, ES = 840, 350
     with world(c, st, push=0.07, cy=H * 0.36):
@@ -708,7 +714,7 @@ def g_hook(c, st):
             pq = (st.t - tq) / 0.35
             if pq > 0:
                 c.save()
-                lines, qs = wrap2(c, q, 112, 900, min_size=40)
+                lines, qs = wrap2(c, q, 112, HOOK_W, min_size=40)
                 if len(lines) > 1:
                     qs = min(qs, 70)
                 c.translate(W / 2, 470 if len(lines) > 1 else 490)
@@ -716,7 +722,7 @@ def g_hook(c, st):
                 c.scale(k, k)
                 for j, ln in enumerate(lines):
                     ttext(c, ln, 0, (j - (len(lines) - 1) / 2) * qs * 1.08 + (0 if len(lines) == 1 else 8), qs,
-                          900, "question", group="question", vis=pq, fill=YELLOW, sw=qs * 0.18)
+                          HOOK_W, "question", group="question", vis=pq, fill=YELLOW, sw=qs * 0.18)
                 c.restore()
             cue_at(st, tq, "slap")
         for i, (qx, qy) in enumerate(((880, 660), (230, 720), (820, 990))):
