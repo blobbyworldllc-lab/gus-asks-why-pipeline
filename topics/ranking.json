@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-24 17:37Z",
+ "checked": "2026-12-25 15:35Z",
  "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
  "method": "views vs Shorts posted within 4 days x avg % watched vs channel median; winner 2+ Shorts and score >= 1.2, loser 3+ and < 0.75",
  "subjects": {
@@ -8,7 +8,7 @@
    "score": 1.37,
    "status": "winner",
    "weight": 3,
-   "views": 5000,
+   "views": 5009,
    "avg_view_pct": null,
    "best": "Why does this beetle shoot boiling spray from its bottom?"
   },
@@ -44,7 +44,7 @@
    "score": 1.39,
    "status": "winner",
    "weight": 3,
-   "views": 3730,
+   "views": 3732,
    "avg_view_pct": null,
    "best": "Why doesn't your stomach acid digest your own stomach?"
   },
@@ -71,7 +71,7 @@
    "score": 0.55,
    "status": "loser",
    "weight": 0,
-   "views": 1926,
+   "views": 1928,
    "avg_view_pct": null,
    "best": "How do Death Valley's rocks move by themselves?"
   },
@@ -115,10 +115,10 @@
   "SRxQWBusEqw": {
    "title": "Why does the sea cucumber shoot out its own guts?",
    "subject": "weird animal defenses",
-   "views": 1239,
-   "rel_views": 6.42,
+   "views": 1246,
+   "rel_views": 6.456,
    "rel_retention": 1.0,
-   "score": 6.42
+   "score": 6.456
   },
   "4-Lt4SVq48w": {
    "title": "How does a starfish with no brain find its way home?",
@@ -235,10 +235,10 @@
   "iSSsoSIFuog": {
    "title": "Why do your fingers wrinkle in water?",
    "subject": "body",
-   "views": 1258,
-   "rel_views": 1.244,
+   "views": 1260,
+   "rel_views": 1.246,
    "rel_retention": 1.0,
-   "score": 1.244
+   "score": 1.246
   },
   "g22f5GCd0OU": {
    "title": "Why don't roller coasters fall off the track upside down?",
@@ -260,9 +260,9 @@
    "title": "Why is every North Carolina lighthouse dressed differently?",
    "subject": "ships",
    "views": 1353,
-   "rel_views": 1.104,
+   "rel_views": 1.103,
    "rel_retention": 1.0,
-   "score": 1.104
+   "score": 1.103
   },
   "xheBrI1Drj0": {
    "title": "How do microwave ovens heat food without getting hot?",
@@ -395,10 +395,18 @@
   "Ltx74vUPK8I": {
    "title": "How do rangers predict Old Faithful in Yellowstone?",
    "subject": "places",
-   "views": 354,
-   "rel_views": 0.368,
+   "views": 356,
+   "rel_views": 0.37,
    "rel_retention": 1.0,
-   "score": 0.368
+   "score": 0.37
+  },
+  "vJWe9-y1rmU": {
+   "title": "How does a shrimp punch as fast as a bullet?",
+   "subject": "weird animal defenses",
+   "views": 17,
+   "rel_views": 0.354,
+   "rel_retention": 1.0,
+   "score": 0.354
   },
   "EpV-XwlsdRo": {
    "title": "How do water bears survive extreme conditions?",
@@ -407,14 +415,6 @@
    "rel_views": 0.347,
    "rel_retention": 1.0,
    "score": 0.347
-  },
-  "vJWe9-y1rmU": {
-   "title": "How does a shrimp punch as fast as a bullet?",
-   "subject": "weird animal defenses",
-   "views": 15,
-   "rel_views": 0.312,
-   "rel_retention": 1.0,
-   "score": 0.312
   },
   "RYd40FrWInQ": {
    "title": "How do ancient trees in Petrified Forest turn into solid rock?",

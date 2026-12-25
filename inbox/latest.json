@@ -1,68 +1,71 @@
 {
- "title": "Why do ships have one red light and one green light?",
- "description": "Do you know why ships have a red light and a green light?\nNew why, every day. #Shorts #Why #ScienceForKids",
- "tags": [
-  "why",
-  "science for kids",
-  "ship red green lights"
- ],
+ "description": "What if all the oxygen on Earth vanished for 5 seconds?\nNew why, every day. #Shorts #WhatIf #ScienceFacts",
  "lines": [
-  "Do you know why every ship at night has a red light on one side and a green light on the other? It's a secret sailor code!",
-  "Out on the dark sea, sailors can't see the ship itself... only its little lights... so wait for it...",
-  "Boom! Red is always on the ship's left side and green on its right, so if you see both at once, that ship is coming straight at you! Now you know the secret code of ship lights!"
+  "What if all the oxygen on Earth vanished for just five seconds? Do you know what would happen?",
+  "Oxygen is hiding inside the air... inside water... even inside rocks... and wait, it all disappears at once...",
+  "Boom! The air suddenly gets thinner, sunlight burns because the ozone shield is gone, and the oceans would split into hydrogen gas. Now you know oxygen holds our world together!"
  ],
  "scenes": [
   {
+   "caption": "What if oxygen vanished?",
    "file": "scene1.mp4",
-   "seconds": 7,
-   "caption": "Red light? Green light?"
+   "seconds": 7
   },
   {
+   "caption": "Oxygen is in air, water, rocks...",
    "file": "scene2.mp4",
-   "seconds": 7,
-   "caption": "Only lights... in the dark"
+   "seconds": 7
   },
   {
+   "caption": "BOOM! Our world falls apart!",
    "file": "scene3.mp4",
-   "seconds": 7,
-   "caption": "BOOM! Both = coming at you!"
+   "seconds": 7
   }
  ],
- "facts": [
-  "Ships show a red sidelight on the left (port) side and a green sidelight on the right (starboard) side.",
-  "These lights are required by the international rules for preventing collisions at sea.",
-  "Seeing both red and green at once means the ship is pointed straight at you (head-on)."
+ "subject": "what if",
+ "tags": [
+  "what if",
+  "oxygen",
+  "earth"
  ],
- "why_views": "nautical sequel to port and starboard (1.3K)",
- "subject": "ships",
+ "title": "What if all the oxygen on Earth vanished for 5 seconds?",
+ "why_views": "what if: a huge imaginary change answered with real science, like the oxygen-vanishing video picked Dec 16",
+ "narrator": {
+  "tts": "kokoro",
+  "voice": "af_heart"
+ },
+ "id": "what-if-oxygen-vanished-2026-12-25-1830",
+ "date": "2026-12-25",
+ "publish_time_et": "18:30",
+ "queue_file": "00b-what-if-oxygen-vanished.json",
  "draw": {
-  "theme": "ocean",
+  "theme": "night",
   "hook": {
-   "emoji": "🚢",
-   "question": "SHIP AT NIGHT?"
+   "emoji": "💨",
+   "question": "OXYGEN ON EARTH VANISHED?"
   },
   "middle": {
    "painter": "g_chain",
    "steps": [
     {
-     "emoji": "🌑",
-     "label": "DARK SEA"
+     "emoji": "💨",
+     "label": "OXYGEN IS HIDING"
     },
     {
-     "emoji": "💡",
-     "label": "LITTLE LIGHTS"
+     "emoji": "💧",
+     "label": "INSIDE WATER"
+    },
+    {
+     "emoji": "🪨",
+     "label": "INSIDE ROCKS"
     }
    ]
   },
   "payoff": {
-   "emoji": "🚢",
-   "answer": "CODE OF SHIP LIGHTS"
+   "emoji": "💨",
+   "answer": "OXYGEN HOLDS OUR WORLD TOGETHER"
   }
  },
  "draw_source": "autoplan",
- "id": "ship-red-green-lights-2026-12-24-1830",
- "date": "2026-12-24",
- "publish_time_et": "18:30",
- "queue_file": "02-ship-red-green-lights.json",
  "engine": "code"
 }

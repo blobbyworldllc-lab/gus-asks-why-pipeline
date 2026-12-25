@@ -1,6 +1,6 @@
-# Gus Asks Why experiments (updated 2026-12-24, written by topics/experiments.py)
+# Gus Asks Why experiments (updated 2026-12-25, written by topics/experiments.py)
 
-View check: **ok** (median views last 7 days 375, prior 7 days 48, 681.2%)
+View check: **ok** (median views last 7 days 375, prior 7 days 47.0, 697.9%)
 Scored Shorts: 44. Retention: needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)
 
 ## slot
@@ -13,20 +13,20 @@ Scored Shorts: 44. Retention: needs re-sign-in: channel key lacks yt-analytics.r
 | arm | Shorts | median score | status |
 |---|---|---|---|
 | short | 1 | 0.404 | testing |
-| medium | 3 | 6.42 | best |
+| medium | 3 | 6.456 | best |
 | long | 0 | - | untested |
 
 ## hook
 | arm | Shorts | median score | status |
 |---|---|---|---|
-| do you know question | 4 | 3.412 | best |
+| do you know question | 4 | 3.43 | best |
 | direct question | 0 | - | untested |
 | fact first, then question | 0 | - | untested |
 
 ## title
 | arm | Shorts | median score | status |
 |---|---|---|---|
-| why | 32 | 1.212 | best |
+| why | 32 | 1.214 | best |
 | how | 11 | 0.741 | live |
 | do you know | 1 | 0.404 | testing |
 | what if | 0 | - | untested |
@@ -39,7 +39,7 @@ Scored Shorts: 44. Retention: needs re-sign-in: channel key lacks yt-analytics.r
 | animals | 7 | 0.741 | retired |
 | space | 4 | 0.733 | retired |
 | food | 2 | 0.74 | live |
-| body | 10 | 1.387 | best |
+| body | 10 | 1.389 | best |
 | history | 0 | - | untested |
 | inventions | 3 | 1.068 | live |
 | places | 5 | 0.552 | retired |
@@ -50,7 +50,7 @@ Scored Shorts: 44. Retention: needs re-sign-in: channel key lacks yt-analytics.r
 ## voice
 | arm | Shorts | median score | status |
 |---|---|---|---|
-| af_heart | 4 | 3.412 | best |
+| af_heart | 4 | 3.43 | best |
 | af_bella | 0 | - | untested |
 
 ## Next Shorts

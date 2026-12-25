@@ -1,70 +1,72 @@
 {
- "title": "Why do ships have one red light and one green light?",
- "description": "Do you know why ships have a red light and a green light?\nNew why, every day. #Shorts #Why #ScienceForKids",
- "tags": [
-  "why",
-  "science for kids",
-  "ship red green lights"
- ],
- "lines": [
-  "Do you know why every ship at night has a red light on one side and a green light on the other? It's a secret sailor code!",
-  "Out on the dark sea, sailors can't see the ship itself... only its little lights... so wait for it...",
-  "Boom! Red is always on the ship's left side and green on its right, so if you see both at once, that ship is coming straight at you! Now you know the secret code of ship lights!"
- ],
- "scenes": [
-  {
-   "file": "scene1.mp4",
-   "seconds": 7,
-   "caption": "Red light? Green light?",
-   "scene_prompt": "Gus Asks Why cartoon style, same Gus face every scene, 9:16 vertical, bright pastel, clear motion. Show exactly this: Do you know why every ship at night has a red light on one side and a green light on the other? It's a secret sailor code! No text in the picture."
-  },
-  {
-   "file": "scene2.mp4",
-   "seconds": 7,
-   "caption": "Only lights... in the dark",
-   "scene_prompt": "Gus Asks Why cartoon style, same Gus face every scene, 9:16 vertical, bright pastel, clear motion. Show exactly this: Out on the dark sea, sailors can't see the ship itself... only its little lights... so wait for it... No text in the picture."
-  },
-  {
-   "file": "scene3.mp4",
-   "seconds": 7,
-   "caption": "BOOM! Both = coming at you!",
-   "scene_prompt": "Gus Asks Why cartoon style, same Gus face every scene, 9:16 vertical, bright pastel, clear motion. Show exactly this: Boom! Red is always on the ship's left side and green on its right, so if you see both at once, that ship is coming straight at you! Now you know the secret code of ship lights! No text in the picture."
-  }
- ],
- "facts": [
-  "Ships show a red sidelight on the left (port) side and a green sidelight on the right (starboard) side.",
-  "These lights are required by the international rules for preventing collisions at sea.",
-  "Seeing both red and green at once means the ship is pointed straight at you (head-on)."
- ],
- "why_views": "nautical sequel to port and starboard (1.3K)",
- "subject": "ships",
+ "description": "What if all the oxygen on Earth vanished for 5 seconds?\nNew why, every day. #Shorts #WhatIf #ScienceFacts",
  "draw": {
-  "theme": "ocean",
   "hook": {
-   "emoji": "\ud83d\udea2",
-   "question": "SHIP AT NIGHT?"
+   "emoji": "\ud83c\udf0d",
+   "question": "OXYGEN GONE FOR 5 SECONDS?"
   },
   "middle": {
    "painter": "g_chain",
    "steps": [
     {
-     "emoji": "\ud83c\udf11",
-     "label": "DARK SEA"
+     "emoji": "\ud83d\udca8",
+     "label": "IN THE AIR"
     },
     {
-     "emoji": "\ud83d\udca1",
-     "label": "LITTLE LIGHTS"
+     "emoji": "\ud83d\udca7",
+     "label": "IN WATER"
+    },
+    {
+     "emoji": "\ud83e\udea8",
+     "label": "IN ROCKS"
     }
    ]
   },
   "payoff": {
-   "emoji": "\ud83d\udea2",
-   "answer": "CODE OF SHIP LIGHTS"
-  }
+   "answer": "OXYGEN HOLDS OUR WORLD TOGETHER",
+   "emoji": "\ud83d\udca5"
+  },
+  "theme": "sky"
  },
- "draw_source": "autoplan",
- "id": "ship-red-green-lights-2026-12-24-1830",
- "date": "2026-12-24",
+ "lines": [
+  "What if all the oxygen on Earth vanished for just five seconds? Do you know what would happen?",
+  "Oxygen is hiding inside the air... inside water... even inside rocks... and wait, it all disappears at once...",
+  "Boom! The air suddenly gets thinner, sunlight burns because the ozone shield is gone, and the oceans would split into hydrogen gas. Now you know oxygen holds our world together!"
+ ],
+ "scenes": [
+  {
+   "caption": "What if oxygen vanished?",
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "scene_prompt": "Gus Asks Why cartoon style, same Gus face every scene, 9:16 vertical, bright pastel, clear motion. Show exactly this: What if all the oxygen on Earth vanished for just five seconds? Do you know what would happen? No text in the picture."
+  },
+  {
+   "caption": "Oxygen is in air, water, rocks...",
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "scene_prompt": "Gus Asks Why cartoon style, same Gus face every scene, 9:16 vertical, bright pastel, clear motion. Show exactly this: Oxygen is hiding inside the air... inside water... even inside rocks... and wait, it all disappears at once... No text in the picture."
+  },
+  {
+   "caption": "BOOM! Our world falls apart!",
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "scene_prompt": "Gus Asks Why cartoon style, same Gus face every scene, 9:16 vertical, bright pastel, clear motion. Show exactly this: Boom! The air suddenly gets thinner, sunlight burns because the ozone shield is gone, and the oceans would split into hydrogen gas. Now you know oxygen holds our world together! No text in the picture."
+  }
+ ],
+ "subject": "what if",
+ "tags": [
+  "what if",
+  "oxygen",
+  "earth"
+ ],
+ "title": "What if all the oxygen on Earth vanished for 5 seconds?",
+ "why_views": "what if: a huge imaginary change answered with real science, like the oxygen-vanishing video picked Dec 16",
+ "narrator": {
+  "tts": "kokoro",
+  "voice": "af_heart"
+ },
+ "id": "what-if-oxygen-vanished-2026-12-25-1830",
+ "date": "2026-12-25",
  "publish_time_et": "18:30",
- "queue_file": "02-ship-red-green-lights.json"
+ "queue_file": "00b-what-if-oxygen-vanished.json"
 }

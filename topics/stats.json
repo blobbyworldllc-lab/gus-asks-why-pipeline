@@ -1,30 +1,30 @@
 {
- "checked": "2026-12-24 17:37Z",
+ "checked": "2026-12-25 15:35Z",
  "source": "YouTube Data API + YouTube Analytics API",
  "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
  "subscribers": 28,
  "videos": {
+  "4pxE3iY06iU": {
+   "title": "Why do ships have one red light and one green light?",
+   "published": "2026-12-24",
+   "privacy": "public",
+   "views": 964,
+   "likes": 6,
+   "comments": 0
+  },
   "1xDDqZ7FX9I": {
    "title": "Why do sloths climb all the way down to poop?",
    "published": "2026-12-24",
    "privacy": "public",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  "4pxE3iY06iU": {
-   "title": "Why do ships have one red light and one green light?",
-   "published": "2026-12-24",
-   "privacy": "private",
-   "views": 0,
-   "likes": 0,
+   "views": 3,
+   "likes": 1,
    "comments": 0
   },
   "SRxQWBusEqw": {
    "title": "Why does the sea cucumber shoot out its own guts?",
    "published": "2026-12-22",
    "privacy": "public",
-   "views": 1239,
+   "views": 1246,
    "likes": 7,
    "comments": 0
   },
@@ -32,7 +32,7 @@
    "title": "How does a shrimp punch as fast as a bullet?",
    "published": "2026-12-17",
    "privacy": "public",
-   "views": 15,
+   "views": 17,
    "likes": 2,
    "comments": 0
   },
@@ -352,7 +352,7 @@
    "title": "How do rangers predict Old Faithful in Yellowstone?",
    "published": "2026-12-04",
    "privacy": "public",
-   "views": 354,
+   "views": 356,
    "likes": 14,
    "comments": 0
   },
@@ -368,7 +368,7 @@
    "title": "Why do your fingers wrinkle in water?",
    "published": "2026-12-03",
    "privacy": "public",
-   "views": 1258,
+   "views": 1260,
    "likes": 14,
    "comments": 0
   },
