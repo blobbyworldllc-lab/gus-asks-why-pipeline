@@ -1,14 +1,30 @@
 {
- "checked": "2026-12-25 15:35Z",
+ "checked": "2026-12-25 17:35Z",
  "source": "YouTube Data API + YouTube Analytics API",
  "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
  "subscribers": 28,
  "videos": {
+  "ZNjbeBJUEtM": {
+   "title": "Why does this lizard squirt blood from its eyes?",
+   "published": "2026-12-25",
+   "privacy": "public",
+   "views": 402,
+   "likes": 4,
+   "comments": 0
+  },
+  "lip-YrFfSOw": {
+   "title": "What if all the oxygen on Earth vanished for 5 seconds?",
+   "published": "2026-12-25",
+   "privacy": "private",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
   "4pxE3iY06iU": {
    "title": "Why do ships have one red light and one green light?",
    "published": "2026-12-24",
    "privacy": "public",
-   "views": 964,
+   "views": 974,
    "likes": 6,
    "comments": 0
   },
@@ -388,20 +404,28 @@
    "likes": 2,
    "comments": 0
   },
-  "34DJFvviHSw": {
-   "title": "Why do wombats poop in cubes?",
-   "published": "2026-12-02",
-   "privacy": "public",
-   "views": 1372,
-   "likes": 14,
-   "comments": 0
-  },
   "tvnnZuHAZN4": {
    "title": "Why do sailors say port and starboard, not left and right?",
    "published": "2026-12-02",
    "privacy": "public",
    "views": 1397,
    "likes": 49,
+   "comments": 0
+  },
+  "drbuGht-iFE": {
+   "title": "Why does the Pentagon in Virginia have five sides?",
+   "published": "2026-12-02",
+   "privacy": "private",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  "ips_xtUVNpQ": {
+   "title": "Why is New York's Statue of Liberty green?",
+   "published": "2026-12-02",
+   "privacy": "private",
+   "views": 0,
+   "likes": 0,
    "comments": 0
   },
   "1bo0agQRtzA": {

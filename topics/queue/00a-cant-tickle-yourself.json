@@ -58,5 +58,9 @@
    "answer": "TICKLING NEEDS A FRIEND"
   }
  },
- "draw_source": "autoplan"
+ "draw_source": "autoplan",
+ "narrator": {
+  "tts": "kokoro",
+  "voice": "af_heart"
+ }
 }

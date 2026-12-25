@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-25 15:35Z",
- "scored_shorts": 44,
+ "updated": "2026-12-25 17:35Z",
+ "scored_shorts": 43,
  "alarm": {
   "state": "ok",
   "median_last7": 375,
@@ -28,7 +28,7 @@
    },
    "medium": {
     "n": 3,
-    "median": 6.456,
+    "median": 6.49,
     "status": "best"
    },
    "long": {
@@ -40,7 +40,7 @@
   "hook": {
    "do you know question": {
     "n": 4,
-    "median": 3.43,
+    "median": 3.447,
     "status": "best"
    },
    "direct question": {
@@ -56,14 +56,14 @@
   },
   "title": {
    "why": {
-    "n": 32,
-    "median": 1.214,
+    "n": 31,
+    "median": 1.26,
     "status": "best"
    },
    "how": {
     "n": 11,
     "median": 0.741,
-    "status": "live"
+    "status": "retired"
    },
    "do you know": {
     "n": 1,
@@ -83,9 +83,9 @@
   },
   "topic": {
    "weird animal defenses": {
-    "n": 6,
-    "median": 1.368,
-    "status": "live"
+    "n": 5,
+    "median": 1.881,
+    "status": "best"
    },
    "animals": {
     "n": 7,
@@ -99,13 +99,13 @@
    },
    "food": {
     "n": 2,
-    "median": 0.74,
+    "median": 0.883,
     "status": "live"
    },
    "body": {
     "n": 10,
-    "median": 1.389,
-    "status": "best"
+    "median": 1.399,
+    "status": "live"
    },
    "history": {
     "n": 0,
@@ -114,7 +114,7 @@
    },
    "inventions": {
     "n": 3,
-    "median": 1.068,
+    "median": 1.186,
     "status": "live"
    },
    "places": {
@@ -125,11 +125,11 @@
    "everyday things": {
     "n": 5,
     "median": 0.854,
-    "status": "live"
+    "status": "retired"
    },
    "ships": {
     "n": 2,
-    "median": 1.24,
+    "median": 1.257,
     "status": "live"
    },
    "what if": {
@@ -141,7 +141,7 @@
   "voice": {
    "af_heart": {
     "n": 4,
-    "median": 3.43,
+    "median": 3.447,
     "status": "best"
    },
    "af_bella": {
@@ -153,7 +153,7 @@
  },
  "next": [
   {
-   "short": 9,
+   "short": 11,
    "test_factor": null,
    "want": {
     "length": "medium",
@@ -163,18 +163,18 @@
    }
   },
   {
-   "short": 10,
-   "test_factor": "hook",
+   "short": 12,
+   "test_factor": null,
    "want": {
     "length": "medium",
-    "hook": "direct question",
+    "hook": "do you know question",
     "title": "why",
     "voice": "af_heart"
    }
   }
  ],
  "picked": [
-  "horned-lizard-blood",
-  "what-if-oxygen-vanished"
+  "cant-tickle-yourself",
+  "honey-never-spoils"
  ]
 }

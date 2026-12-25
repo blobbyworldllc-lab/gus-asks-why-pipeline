@@ -59,5 +59,9 @@
    "answer": "GERMS DRY OUT AND CAN'T GROW IN HONEY"
   }
  },
- "draw_source": "autoplan"
+ "draw_source": "autoplan",
+ "narrator": {
+  "tts": "kokoro",
+  "voice": "af_heart"
+ }
 }

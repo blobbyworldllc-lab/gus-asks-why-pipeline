@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25 10:38 ET",
+ "updated": "2026-12-25 12:35 ET",
  "counts": {
   "posted": 8,
   "held": 1,
@@ -84,7 +84,7 @@
    "scripts": [
     "used/2026-12-24-1830-02-ship-red-green-lights.json"
    ],
-   "views": 964
+   "views": 974
   },
   {
    "id": "00a-horned-lizard-blood",
@@ -96,7 +96,8 @@
    "proof": "",
    "scripts": [
     "used/2026-12-25-1200-00a-horned-lizard-blood.json"
-   ]
+   ],
+   "views": 402
   },
   {
    "id": "00b-what-if-oxygen-vanished",
@@ -108,7 +109,8 @@
    "proof": "",
    "scripts": [
     "used/2026-12-25-1830-00b-what-if-oxygen-vanished.json"
-   ]
+   ],
+   "views": 0
   },
   {
    "id": "onion",
@@ -144,19 +146,19 @@
    "why": "weird animal or body fact",
    "proof": "wrinkly fingers 1.2K",
    "scripts": [
-    "queue/02-cant-tickle-yourself.json"
+    "queue/00a-cant-tickle-yourself.json"
    ]
   },
   {
-   "id": "steel-ship-floats",
-   "title": "Why does a steel nail sink but a giant steel ship float?",
+   "id": "honey-never-spoils",
+   "title": "Why does honey never go bad?",
    "status": "queued",
    "date": "2026-12-26",
    "video_id": "",
-   "why": "everyday science surprise, like roller coaster (1.1K)",
-   "proof": "roller coaster (1.1K",
+   "why": "food: surprising reason",
+   "proof": "",
    "scripts": [
-    "queue/04-steel-ship-floats.json"
+    "queue/00b-honey-never-spoils.json"
    ]
   },
   {
@@ -168,14 +170,26 @@
    "why": "animal trick",
    "proof": "rattlesnake/rat 968",
    "scripts": [
-    "queue/06-archerfish.json"
+    "queue/02-archerfish.json"
+   ]
+  },
+  {
+   "id": "what-if-earth-stopped-spinning",
+   "title": "What if Earth suddenly stopped spinning?",
+   "status": "queued",
+   "date": "2026-12-27",
+   "video_id": "",
+   "why": "what if",
+   "proof": "his pick: oxygen-vanishing video (Dec 16)",
+   "scripts": [
+    "queue/03-what-if-earth-stopped-spinning.json"
    ]
   },
   {
    "id": "popsicle-accident",
    "title": "How did a kid invent the Popsicle by accident?",
    "status": "queued",
-   "date": "2026-12-27",
+   "date": "2026-12-28",
    "video_id": "",
    "why": "inventions: surprising reason",
    "proof": "",
@@ -184,27 +198,27 @@
    ]
   },
   {
+   "id": "steel-ship-floats",
+   "title": "Why does a steel nail sink but a giant steel ship float?",
+   "status": "queued",
+   "date": "2026-12-28",
+   "video_id": "",
+   "why": "everyday science surprise, like roller coaster (1.1K)",
+   "proof": "roller coaster (1.1K",
+   "scripts": [
+    "queue/04-steel-ship-floats.json"
+   ]
+  },
+  {
    "id": "brain-freeze",
    "title": "Why does ice cream give you brain freeze?",
    "status": "queued",
-   "date": "2026-12-28",
+   "date": "2026-12-29",
    "video_id": "",
    "why": "weird animal or body fact",
    "proof": "wrinkly fingers 1.2K",
    "scripts": [
     "queue/08-brain-freeze.json"
-   ]
-  },
-  {
-   "id": "honey-never-spoils",
-   "title": "Why does honey never go bad?",
-   "status": "queued",
-   "date": "2026-12-28",
-   "video_id": "",
-   "why": "food: surprising reason",
-   "proof": "",
-   "scripts": [
-    "queue/07-honey-never-spoils.json"
    ]
   },
   {
@@ -216,19 +230,7 @@
    "why": "history: surprising reason",
    "proof": "",
    "scripts": [
-    "queue/09-phone-hello.json"
-   ]
-  },
-  {
-   "id": "what-if-earth-stopped-spinning",
-   "title": "What if Earth suddenly stopped spinning?",
-   "status": "queued",
-   "date": "2026-12-29",
-   "video_id": "",
-   "why": "what if",
-   "proof": "his pick: oxygen-vanishing video (Dec 16)",
-   "scripts": [
-    "queue/10-what-if-earth-stopped-spinning.json"
+    "queue/07-phone-hello.json"
    ]
   },
   {
@@ -240,7 +242,7 @@
    "why": "clever everyday reason",
    "proof": "airplane wing tips 1K",
    "scripts": [
-    "queue/12-airplane-window-hole.json"
+    "queue/10-airplane-window-hole.json"
    ]
   },
   {
@@ -252,19 +254,7 @@
    "why": "weird animal or body fact",
    "proof": "lightning 1.1K",
    "scripts": [
-    "queue/11-electric-eel.json"
-   ]
-  },
-  {
-   "id": "goosebumps",
-   "title": "Why do you get goosebumps?",
-   "status": "queued",
-   "date": "2026-12-31",
-   "video_id": "",
-   "why": "weird animal or body fact",
-   "proof": "yawn 940",
-   "scripts": [
-    "queue/14-goosebumps.json"
+    "queue/09-electric-eel.json"
    ]
   },
   {
@@ -276,7 +266,31 @@
    "why": "hidden reason behind a machine, like airplane wing tips (1K)",
    "proof": "airplane wing tips (1K",
    "scripts": [
-    "queue/13-ship-bulb-bow.json"
+    "queue/12-ship-bulb-bow.json"
+   ]
+  },
+  {
+   "id": "what-if-moon-disappeared",
+   "title": "What if the Moon disappeared?",
+   "status": "queued",
+   "date": "2026-12-31",
+   "video_id": "",
+   "why": "what if",
+   "proof": "his pick: oxygen-vanishing video (Dec 16)",
+   "scripts": [
+    "queue/11-what-if-moon-disappeared.json"
+   ]
+  },
+  {
+   "id": "goosebumps",
+   "title": "Why do you get goosebumps?",
+   "status": "queued",
+   "date": "2027-01-01",
+   "video_id": "",
+   "why": "weird animal or body fact",
+   "proof": "yawn 940",
+   "scripts": [
+    "queue/13-goosebumps.json"
    ]
   },
   {
@@ -288,31 +302,7 @@
    "why": "weird animal or body fact",
    "proof": "toad 1K",
    "scripts": [
-    "queue/15-hagfish-slime.json"
-   ]
-  },
-  {
-   "id": "what-if-moon-disappeared",
-   "title": "What if the Moon disappeared?",
-   "status": "queued",
-   "date": "2027-01-01",
-   "video_id": "",
-   "why": "what if",
-   "proof": "his pick: oxygen-vanishing video (Dec 16)",
-   "scripts": [
-    "queue/16-what-if-moon-disappeared.json"
-   ]
-  },
-  {
-   "id": "bananas-curved",
-   "title": "Why are bananas curved?",
-   "status": "queued",
-   "date": "2027-01-02",
-   "video_id": "",
-   "why": "weird animal or body fact",
-   "proof": "microwave 1K",
-   "scripts": [
-    "queue/18-bananas-curved.json"
+    "queue/14-hagfish-slime.json"
    ]
   },
   {
@@ -324,7 +314,31 @@
    "why": "how a machine works, like microwave (1K)",
    "proof": "microwave (1K",
    "scripts": [
-    "queue/17-submarine-dive.json"
+    "queue/16-submarine-dive.json"
+   ]
+  },
+  {
+   "id": "what-if-sun-vanished",
+   "title": "What if the Sun disappeared?",
+   "status": "queued",
+   "date": "2027-01-02",
+   "video_id": "",
+   "why": "what if",
+   "proof": "his pick: oxygen-vanishing video (Dec 16)",
+   "scripts": [
+    "queue/15-what-if-sun-vanished.json"
+   ]
+  },
+  {
+   "id": "bananas-curved",
+   "title": "Why are bananas curved?",
+   "status": "queued",
+   "date": "2027-01-03",
+   "video_id": "",
+   "why": "weird animal or body fact",
+   "proof": "microwave 1K",
+   "scripts": [
+    "queue/17-bananas-curved.json"
    ]
   },
   {
@@ -336,19 +350,7 @@
    "why": "nautical word origin, like port and starboard (1.3K)",
    "proof": "port and starboard (1.3K",
    "scripts": [
-    "queue/19-ship-knots.json"
-   ]
-  },
-  {
-   "id": "what-if-sun-vanished",
-   "title": "What if the Sun disappeared?",
-   "status": "queued",
-   "date": "2027-01-03",
-   "video_id": "",
-   "why": "what if",
-   "proof": "his pick: oxygen-vanishing video (Dec 16)",
-   "scripts": [
-    "queue/20-what-if-sun-vanished.json"
+    "queue/18-ship-knots.json"
    ]
   },
   {
@@ -360,55 +362,55 @@
    "why": "everyday object reason, like lighthouse colors (1.3K)",
    "proof": "lighthouse colors (1.3K",
    "scripts": [
-    "queue/21-life-jacket-orange.json"
-   ]
-  },
-  {
-   "id": "slinky-accident",
-   "title": "How was the Slinky invented by accident?",
-   "status": "queued",
-   "date": "2027-01-04",
-   "video_id": "",
-   "why": "inventions: surprising reason",
-   "proof": "",
-   "scripts": [
-    "queue/22-slinky-accident.json"
-   ]
-  },
-  {
-   "id": "bread-holes",
-   "title": "Why is bread full of tiny holes?",
-   "status": "queued",
-   "date": "2027-01-05",
-   "video_id": "",
-   "why": "food: surprising reason",
-   "proof": "",
-   "scripts": [
-    "queue/24-bread-holes.json"
+    "queue/19-life-jacket-orange.json"
    ]
   },
   {
    "id": "what-if-tunnel-through-earth",
    "title": "What if you jumped into a tunnel through the Earth?",
    "status": "queued",
+   "date": "2027-01-04",
+   "video_id": "",
+   "why": "what if",
+   "proof": "his pick: oxygen-vanishing video (Dec 16)",
+   "scripts": [
+    "queue/20-what-if-tunnel-through-earth.json"
+   ]
+  },
+  {
+   "id": "slinky-accident",
+   "title": "How was the Slinky invented by accident?",
+   "status": "queued",
+   "date": "2027-01-05",
+   "video_id": "",
+   "why": "inventions: surprising reason",
+   "proof": "",
+   "scripts": [
+    "queue/21-slinky-accident.json"
+   ]
+  },
+  {
+   "id": "what-if-jump-on-moon",
+   "title": "What if you jumped on the Moon?",
+   "status": "queued",
    "date": "2027-01-05",
    "video_id": "",
    "why": "what if",
    "proof": "his pick: oxygen-vanishing video (Dec 16)",
    "scripts": [
-    "queue/23-what-if-tunnel-through-earth.json"
+    "queue/22-what-if-jump-on-moon.json"
    ]
   },
   {
-   "id": "school-bus-yellow",
-   "title": "Why are school buses yellow?",
+   "id": "bread-holes",
+   "title": "Why is bread full of tiny holes?",
    "status": "queued",
    "date": "2027-01-06",
    "video_id": "",
-   "why": "everyday object everyone sees daily, like lighthouse colors (1.3K)",
-   "proof": "lighthouse colors (1.3K",
+   "why": "food: surprising reason",
+   "proof": "",
    "scripts": [
-    "queue/26-school-bus-yellow.json"
+    "queue/23-bread-holes.json"
    ]
   },
   {
@@ -420,7 +422,19 @@
    "why": "history: surprising reason",
    "proof": "",
    "scripts": [
-    "queue/25-sixty-minutes.json"
+    "queue/24-sixty-minutes.json"
+   ]
+  },
+  {
+   "id": "school-bus-yellow",
+   "title": "Why are school buses yellow?",
+   "status": "queued",
+   "date": "2027-01-07",
+   "video_id": "",
+   "why": "everyday object everyone sees daily, like lighthouse colors (1.3K)",
+   "proof": "lighthouse colors (1.3K",
+   "scripts": [
+    "queue/25-school-bus-yellow.json"
    ]
   },
   {
@@ -432,19 +446,7 @@
    "why": "inventions: surprising reason",
    "proof": "",
    "scripts": [
-    "queue/28-velcro-burrs.json"
-   ]
-  },
-  {
-   "id": "what-if-jump-on-moon",
-   "title": "What if you jumped on the Moon?",
-   "status": "queued",
-   "date": "2027-01-07",
-   "video_id": "",
-   "why": "what if",
-   "proof": "his pick: oxygen-vanishing video (Dec 16)",
-   "scripts": [
-    "queue/27-what-if-jump-on-moon.json"
+    "queue/26-velcro-burrs.json"
    ]
   },
   {
@@ -456,7 +458,7 @@
    "why": "what if",
    "proof": "his pick: oxygen-vanishing video (Dec 16)",
    "scripts": [
-    "queue/30-what-if-earth-had-rings.json"
+    "queue/28-what-if-earth-had-rings.json"
    ]
   },
   {
@@ -468,7 +470,7 @@
    "why": "what if",
    "proof": "his pick: oxygen-vanishing video (Dec 16)",
    "scripts": [
-    "queue/29-what-if-no-friction.json"
+    "queue/27-what-if-no-friction.json"
    ]
   },
   {
@@ -1608,7 +1610,7 @@
    "video_id": "4pxE3iY06iU",
    "topic": "02-ship-red-green-lights",
    "note": "Uploaded with a publish time; goes public at the slot.",
-   "views": 964
+   "views": 974
   },
   {
    "file": "used/2026-12-25-1200-00a-horned-lizard-blood.json",
@@ -1645,7 +1647,8 @@
    "slot": "12:00",
    "video_id": "ZNjbeBJUEtM",
    "topic": "00a-horned-lizard-blood",
-   "note": "Uploaded with a publish time; goes public at the slot."
+   "note": "Uploaded with a publish time; goes public at the slot.",
+   "views": 402
   },
   {
    "file": "used/2026-12-25-1830-00b-what-if-oxygen-vanished.json",
@@ -1682,10 +1685,11 @@
    "slot": "18:30",
    "video_id": "lip-YrFfSOw",
    "topic": "00b-what-if-oxygen-vanished",
-   "note": "Uploaded with a publish time; goes public at the slot."
+   "note": "Uploaded with a publish time; goes public at the slot.",
+   "views": 0
   },
   {
-   "file": "queue/02-cant-tickle-yourself.json",
+   "file": "queue/00a-cant-tickle-yourself.json",
    "title": "Why can't you tickle yourself?",
    "status": "queued",
    "lines": [
@@ -1719,6 +1723,118 @@
    "planned_date": "2026-12-26",
    "slot": "12:00",
    "topic": "cant-tickle-yourself"
+  },
+  {
+   "file": "queue/00b-honey-never-spoils.json",
+   "title": "Why does honey never go bad?",
+   "status": "queued",
+   "lines": [
+    "Do you know why honey can sit on a shelf for years and never go bad? It has a secret shield!",
+    "Germs love sweet food... but honey has almost no water in it... and wait for it...",
+    "Boom! Germs dry out and can't grow in honey, because it's so thick and sugary and bees add a tiny germ fighter too. Now you know honey's secret!"
+   ],
+   "scenes": [
+    {
+     "caption": "Honey never goes bad?",
+     "seconds": 7
+    },
+    {
+     "caption": "Almost no water...",
+     "seconds": 7
+    },
+    {
+     "caption": "BOOM! Germs can't grow!",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science facts",
+    "food"
+   ],
+   "facts": [
+    "Honey has very little water and lots of sugar, which pulls water out of germs.",
+    "It is also a little acidic, and an enzyme from bees makes a small amount of hydrogen peroxide.",
+    "Honey thousands of years old has been found in ancient Egyptian tombs, still unspoiled."
+   ],
+   "why_views": "food: surprising reason behind something kids know",
+   "subject": "food",
+   "order": 2,
+   "planned_date": "2026-12-26",
+   "slot": "18:30",
+   "topic": "honey-never-spoils"
+  },
+  {
+   "file": "queue/02-archerfish.json",
+   "title": "How does the archerfish shoot bugs out of the air?",
+   "status": "queued",
+   "lines": [
+    "Do you know which fish can shoot bugs right out of the air? Its secret weapon is a water gun!",
+    "The archerfish aims from under the water... waits... and squeezes its mouth like a squirt gun.",
+    "Pop! The bug splashes down and lunch is served. Now you know the sharpshooter of the river!"
+   ],
+   "scenes": [
+    {
+     "caption": "A fish that shoots bugs?",
+     "seconds": 6
+    },
+    {
+     "caption": "Aim... wait...",
+     "seconds": 7
+    },
+    {
+     "caption": "POP! Lunch!",
+     "seconds": 6
+    }
+   ],
+   "tags": [
+    "archerfish",
+    "animals",
+    "why"
+   ],
+   "facts": [],
+   "why_views": "Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake)",
+   "subject": "animals",
+   "order": 3,
+   "planned_date": "2026-12-27",
+   "slot": "12:00",
+   "topic": "archerfish"
+  },
+  {
+   "file": "queue/03-what-if-earth-stopped-spinning.json",
+   "title": "What if Earth suddenly stopped spinning?",
+   "status": "queued",
+   "lines": [
+    "What if Earth suddenly stopped spinning? Do you know what would happen to you?",
+    "Right now the ground under you is zooming east... up to a thousand miles an hour... and wait, it suddenly stops...",
+    "Boom! Everything not stuck down keeps flying east, and one day would last a whole year: six months of sun, six months of night. Now you know the secret speed you never feel!"
+   ],
+   "scenes": [
+    {
+     "caption": "What if Earth stopped spinning?",
+     "seconds": 7
+    },
+    {
+     "caption": "You're zooming 1,000 mph east...",
+     "seconds": 7
+    },
+    {
+     "caption": "BOOM! A day lasts a year!",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "what if",
+    "earth",
+    "spinning"
+   ],
+   "facts": [],
+   "why_views": "what if, like his pick: oxygen-vanishing video (Dec 16)",
+   "subject": "what if",
+   "order": 4,
+   "planned_date": "2026-12-27",
+   "slot": "18:30",
+   "topic": "what-if-earth-stopped-spinning"
   },
   {
    "file": "queue/04-steel-ship-floats.json",
@@ -1755,9 +1871,9 @@
    ],
    "why_views": "everyday science surprise, like roller coaster (1.1K)",
    "subject": "ships",
-   "order": 2,
-   "planned_date": "2026-12-26",
-   "slot": "18:30",
+   "order": 5,
+   "planned_date": "2026-12-28",
+   "slot": "12:00",
    "topic": "steel-ship-floats"
   },
   {
@@ -1795,125 +1911,13 @@
    ],
    "why_views": "inventions: surprising reason behind something kids know",
    "subject": "inventions",
-   "order": 3,
-   "planned_date": "2026-12-27",
-   "slot": "12:00",
-   "topic": "popsicle-accident"
-  },
-  {
-   "file": "queue/06-archerfish.json",
-   "title": "How does the archerfish shoot bugs out of the air?",
-   "status": "queued",
-   "lines": [
-    "Do you know which fish can shoot bugs right out of the air? Its secret weapon is a water gun!",
-    "The archerfish aims from under the water... waits... and squeezes its mouth like a squirt gun.",
-    "Pop! The bug splashes down and lunch is served. Now you know the sharpshooter of the river!"
-   ],
-   "scenes": [
-    {
-     "caption": "A fish that shoots bugs?",
-     "seconds": 6
-    },
-    {
-     "caption": "Aim... wait...",
-     "seconds": 7
-    },
-    {
-     "caption": "POP! Lunch!",
-     "seconds": 6
-    }
-   ],
-   "tags": [
-    "archerfish",
-    "animals",
-    "why"
-   ],
-   "facts": [],
-   "why_views": "Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake)",
-   "subject": "animals",
-   "order": 4,
-   "planned_date": "2026-12-27",
-   "slot": "18:30",
-   "topic": "archerfish"
-  },
-  {
-   "file": "queue/07-honey-never-spoils.json",
-   "title": "Why does honey never go bad?",
-   "status": "queued",
-   "lines": [
-    "Do you know why honey can sit on a shelf for years and never go bad? It has a secret shield!",
-    "Germs love sweet food... but honey has almost no water in it... and wait for it...",
-    "Boom! Germs dry out and can't grow in honey, because it's so thick and sugary and bees add a tiny germ fighter too. Now you know honey's secret!"
-   ],
-   "scenes": [
-    {
-     "caption": "Honey never goes bad?",
-     "seconds": 7
-    },
-    {
-     "caption": "Almost no water...",
-     "seconds": 7
-    },
-    {
-     "caption": "BOOM! Germs can't grow!",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "why",
-    "science facts",
-    "food"
-   ],
-   "facts": [
-    "Honey has very little water and lots of sugar, which pulls water out of germs.",
-    "It is also a little acidic, and an enzyme from bees makes a small amount of hydrogen peroxide.",
-    "Honey thousands of years old has been found in ancient Egyptian tombs, still unspoiled."
-   ],
-   "why_views": "food: surprising reason behind something kids know",
-   "subject": "food",
-   "order": 5,
-   "planned_date": "2026-12-28",
-   "slot": "12:00",
-   "topic": "honey-never-spoils"
-  },
-  {
-   "file": "queue/08-brain-freeze.json",
-   "title": "Why does ice cream give you brain freeze?",
-   "status": "queued",
-   "lines": [
-    "Do you know why ice cream gives you brain freeze? It is a secret alarm in your mouth!",
-    "Cold ice cream chills the roof of your mouth... the blood vessels there swell up fast... and a nerve sends a warning...",
-    "Boom! That's why your forehead hurts: your brain feels the mouth's warning up there. Press your warm tongue on the roof of your mouth to stop it. Now you know the brain freeze fix!"
-   ],
-   "scenes": [
-    {
-     "caption": "Why does brain freeze happen?",
-     "seconds": 7
-    },
-    {
-     "caption": "The roof of your mouth gets cold",
-     "seconds": 7
-    },
-    {
-     "caption": "BOOM! Warm tongue fix!",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "brain freeze",
-    "body",
-    "why"
-   ],
-   "facts": [],
-   "why_views": "Surprising reason behind something kids feel every day, the type that got 1K+ views (wrinkly fingers, stomach acid)",
-   "subject": "body",
    "order": 6,
    "planned_date": "2026-12-28",
    "slot": "18:30",
-   "topic": "brain-freeze"
+   "topic": "popsicle-accident"
   },
   {
-   "file": "queue/09-phone-hello.json",
+   "file": "queue/07-phone-hello.json",
    "title": "Why do we say hello when we answer the phone?",
    "status": "queued",
    "lines": [
@@ -1953,43 +1957,43 @@
    "topic": "phone-hello"
   },
   {
-   "file": "queue/10-what-if-earth-stopped-spinning.json",
-   "title": "What if Earth suddenly stopped spinning?",
+   "file": "queue/08-brain-freeze.json",
+   "title": "Why does ice cream give you brain freeze?",
    "status": "queued",
    "lines": [
-    "What if Earth suddenly stopped spinning? Do you know what would happen to you?",
-    "Right now the ground under you is zooming east... up to a thousand miles an hour... and wait, it suddenly stops...",
-    "Boom! Everything not stuck down keeps flying east, and one day would last a whole year: six months of sun, six months of night. Now you know the secret speed you never feel!"
+    "Do you know why ice cream gives you brain freeze? It is a secret alarm in your mouth!",
+    "Cold ice cream chills the roof of your mouth... the blood vessels there swell up fast... and a nerve sends a warning...",
+    "Boom! That's why your forehead hurts: your brain feels the mouth's warning up there. Press your warm tongue on the roof of your mouth to stop it. Now you know the brain freeze fix!"
    ],
    "scenes": [
     {
-     "caption": "What if Earth stopped spinning?",
+     "caption": "Why does brain freeze happen?",
      "seconds": 7
     },
     {
-     "caption": "You're zooming 1,000 mph east...",
+     "caption": "The roof of your mouth gets cold",
      "seconds": 7
     },
     {
-     "caption": "BOOM! A day lasts a year!",
+     "caption": "BOOM! Warm tongue fix!",
      "seconds": 7
     }
    ],
    "tags": [
-    "what if",
-    "earth",
-    "spinning"
+    "brain freeze",
+    "body",
+    "why"
    ],
    "facts": [],
-   "why_views": "what if, like his pick: oxygen-vanishing video (Dec 16)",
-   "subject": "what if",
+   "why_views": "Surprising reason behind something kids feel every day, the type that got 1K+ views (wrinkly fingers, stomach acid)",
+   "subject": "body",
    "order": 8,
    "planned_date": "2026-12-29",
    "slot": "18:30",
-   "topic": "what-if-earth-stopped-spinning"
+   "topic": "brain-freeze"
   },
   {
-   "file": "queue/11-electric-eel.json",
+   "file": "queue/09-electric-eel.json",
    "title": "How does an electric eel zap harder than a wall plug?",
    "status": "queued",
    "lines": [
@@ -2025,7 +2029,7 @@
    "topic": "electric-eel"
   },
   {
-   "file": "queue/12-airplane-window-hole.json",
+   "file": "queue/10-airplane-window-hole.json",
    "title": "Why do airplane windows have a tiny hole?",
    "status": "queued",
    "lines": [
@@ -2061,7 +2065,43 @@
    "topic": "airplane-window-hole"
   },
   {
-   "file": "queue/13-ship-bulb-bow.json",
+   "file": "queue/11-what-if-moon-disappeared.json",
+   "title": "What if the Moon disappeared?",
+   "status": "queued",
+   "lines": [
+    "What if the Moon disappeared tonight? Do you know what we would lose?",
+    "The Moon's gravity tugs on the oceans... pulling the water up... and wait, the tug is gone...",
+    "Boom! Tides would shrink to tiny ripples, nights would be much darker, and Earth's tilt could slowly wobble over thousands of years. Now you know the Moon's secret job!"
+   ],
+   "scenes": [
+    {
+     "caption": "What if the Moon vanished?",
+     "seconds": 7
+    },
+    {
+     "caption": "The Moon tugs the oceans...",
+     "seconds": 7
+    },
+    {
+     "caption": "BOOM! Tiny tides, dark nights!",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "what if",
+    "moon",
+    "ocean"
+   ],
+   "facts": [],
+   "why_views": "what if, like his pick: oxygen-vanishing video (Dec 16)",
+   "subject": "what if",
+   "order": 11,
+   "planned_date": "2026-12-31",
+   "slot": "12:00",
+   "topic": "what-if-moon-disappeared"
+  },
+  {
+   "file": "queue/12-ship-bulb-bow.json",
    "title": "Why do giant ships have a bulb under the front?",
    "status": "queued",
    "lines": [
@@ -2095,13 +2135,13 @@
    ],
    "why_views": "hidden reason behind a machine, like airplane wing tips (1K)",
    "subject": "ships",
-   "order": 11,
+   "order": 12,
    "planned_date": "2026-12-31",
-   "slot": "12:00",
+   "slot": "18:30",
    "topic": "ship-bulb-bow"
   },
   {
-   "file": "queue/14-goosebumps.json",
+   "file": "queue/13-goosebumps.json",
    "title": "Why do you get goosebumps?",
    "status": "queued",
    "lines": [
@@ -2131,13 +2171,13 @@
    "facts": [],
    "why_views": "Surprising reason behind something kids feel every day, the type that got 1K+ views (wrinkly fingers, stomach acid)",
    "subject": "body",
-   "order": 12,
-   "planned_date": "2026-12-31",
-   "slot": "18:30",
+   "order": 13,
+   "planned_date": "2027-01-01",
+   "slot": "12:00",
    "topic": "goosebumps"
   },
   {
-   "file": "queue/15-hagfish-slime.json",
+   "file": "queue/14-hagfish-slime.json",
    "title": "How does a hagfish fill a bucket with slime in seconds?",
    "status": "queued",
    "lines": [
@@ -2167,49 +2207,49 @@
    "facts": [],
    "why_views": "Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake)",
    "subject": "animals",
-   "order": 13,
+   "order": 14,
    "planned_date": "2027-01-01",
-   "slot": "12:00",
+   "slot": "18:30",
    "topic": "hagfish-slime"
   },
   {
-   "file": "queue/16-what-if-moon-disappeared.json",
-   "title": "What if the Moon disappeared?",
+   "file": "queue/15-what-if-sun-vanished.json",
+   "title": "What if the Sun disappeared?",
    "status": "queued",
    "lines": [
-    "What if the Moon disappeared tonight? Do you know what we would lose?",
-    "The Moon's gravity tugs on the oceans... pulling the water up... and wait, the tug is gone...",
-    "Boom! Tides would shrink to tiny ripples, nights would be much darker, and Earth's tilt could slowly wobble over thousands of years. Now you know the Moon's secret job!"
+    "What if the Sun disappeared right now? Do you know how long it would take you to notice?",
+    "Sunlight takes time to travel to us... about eight minutes... so the Sun would still be shining in your sky... wait for it...",
+    "Boom! Eight minutes later it goes dark, and Earth zooms off in a straight line through space. Now you know sunlight is a secret message from the past!"
    ],
    "scenes": [
     {
-     "caption": "What if the Moon vanished?",
+     "caption": "What if the Sun vanished?",
      "seconds": 7
     },
     {
-     "caption": "The Moon tugs the oceans...",
+     "caption": "Light takes 8 minutes to reach us...",
      "seconds": 7
     },
     {
-     "caption": "BOOM! Tiny tides, dark nights!",
+     "caption": "BOOM! Dark, 8 minutes later!",
      "seconds": 7
     }
    ],
    "tags": [
     "what if",
-    "moon",
-    "ocean"
+    "sun",
+    "light"
    ],
    "facts": [],
    "why_views": "what if, like his pick: oxygen-vanishing video (Dec 16)",
    "subject": "what if",
-   "order": 14,
-   "planned_date": "2027-01-01",
-   "slot": "18:30",
-   "topic": "what-if-moon-disappeared"
+   "order": 15,
+   "planned_date": "2027-01-02",
+   "slot": "12:00",
+   "topic": "what-if-sun-vanished"
   },
   {
-   "file": "queue/17-submarine-dive.json",
+   "file": "queue/16-submarine-dive.json",
    "title": "How does a submarine sink and float back up?",
    "status": "queued",
    "lines": [
@@ -2243,13 +2283,13 @@
    ],
    "why_views": "how a machine works, like microwave (1K)",
    "subject": "inventions",
-   "order": 15,
+   "order": 16,
    "planned_date": "2027-01-02",
-   "slot": "12:00",
+   "slot": "18:30",
    "topic": "submarine-dive"
   },
   {
-   "file": "queue/18-bananas-curved.json",
+   "file": "queue/17-bananas-curved.json",
    "title": "Why are bananas curved?",
    "status": "queued",
    "lines": [
@@ -2279,13 +2319,13 @@
    "facts": [],
    "why_views": "Odd shape of an everyday food, the hidden-reason type that got 1K+ views",
    "subject": "food",
-   "order": 16,
-   "planned_date": "2027-01-02",
-   "slot": "18:30",
+   "order": 17,
+   "planned_date": "2027-01-03",
+   "slot": "12:00",
    "topic": "bananas-curved"
   },
   {
-   "file": "queue/19-ship-knots.json",
+   "file": "queue/18-ship-knots.json",
    "title": "Why is ship speed measured in knots?",
    "status": "queued",
    "lines": [
@@ -2319,49 +2359,13 @@
    ],
    "why_views": "nautical word origin, like port and starboard (1.3K)",
    "subject": "history",
-   "order": 17,
-   "planned_date": "2027-01-03",
-   "slot": "12:00",
-   "topic": "ship-knots"
-  },
-  {
-   "file": "queue/20-what-if-sun-vanished.json",
-   "title": "What if the Sun disappeared?",
-   "status": "queued",
-   "lines": [
-    "What if the Sun disappeared right now? Do you know how long it would take you to notice?",
-    "Sunlight takes time to travel to us... about eight minutes... so the Sun would still be shining in your sky... wait for it...",
-    "Boom! Eight minutes later it goes dark, and Earth zooms off in a straight line through space. Now you know sunlight is a secret message from the past!"
-   ],
-   "scenes": [
-    {
-     "caption": "What if the Sun vanished?",
-     "seconds": 7
-    },
-    {
-     "caption": "Light takes 8 minutes to reach us...",
-     "seconds": 7
-    },
-    {
-     "caption": "BOOM! Dark, 8 minutes later!",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "what if",
-    "sun",
-    "light"
-   ],
-   "facts": [],
-   "why_views": "what if, like his pick: oxygen-vanishing video (Dec 16)",
-   "subject": "what if",
    "order": 18,
    "planned_date": "2027-01-03",
    "slot": "18:30",
-   "topic": "what-if-sun-vanished"
+   "topic": "ship-knots"
   },
   {
-   "file": "queue/21-life-jacket-orange.json",
+   "file": "queue/19-life-jacket-orange.json",
    "title": "Why are life jackets bright orange?",
    "status": "queued",
    "lines": [
@@ -2401,7 +2405,43 @@
    "topic": "life-jacket-orange"
   },
   {
-   "file": "queue/22-slinky-accident.json",
+   "file": "queue/20-what-if-tunnel-through-earth.json",
+   "title": "What if you jumped into a tunnel through the Earth?",
+   "status": "queued",
+   "lines": [
+    "What if you jumped into a tunnel straight through the Earth? Do you know how long the fall would take?",
+    "You fall faster... and faster... and at the very center you would float with no weight at all... wait...",
+    "Boom! You'd pop out the other side about 42 minutes later, then fall back again, like a giant bouncing yo-yo. Now you know the secret of the Earth tunnel!"
+   ],
+   "scenes": [
+    {
+     "caption": "A tunnel through Earth?",
+     "seconds": 7
+    },
+    {
+     "caption": "Faster... then floating at the center",
+     "seconds": 7
+    },
+    {
+     "caption": "BOOM! 42 minutes to the other side!",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "what if",
+    "earth",
+    "gravity"
+   ],
+   "facts": [],
+   "why_views": "what if, like his pick: oxygen-vanishing video (Dec 16)",
+   "subject": "what if",
+   "order": 20,
+   "planned_date": "2027-01-04",
+   "slot": "18:30",
+   "topic": "what-if-tunnel-through-earth"
+  },
+  {
+   "file": "queue/21-slinky-accident.json",
    "title": "How was the Slinky invented by accident?",
    "status": "queued",
    "lines": [
@@ -2435,49 +2475,49 @@
    ],
    "why_views": "inventions: surprising reason behind something kids know",
    "subject": "inventions",
-   "order": 20,
-   "planned_date": "2027-01-04",
-   "slot": "18:30",
+   "order": 21,
+   "planned_date": "2027-01-05",
+   "slot": "12:00",
    "topic": "slinky-accident"
   },
   {
-   "file": "queue/23-what-if-tunnel-through-earth.json",
-   "title": "What if you jumped into a tunnel through the Earth?",
+   "file": "queue/22-what-if-jump-on-moon.json",
+   "title": "What if you jumped on the Moon?",
    "status": "queued",
    "lines": [
-    "What if you jumped into a tunnel straight through the Earth? Do you know how long the fall would take?",
-    "You fall faster... and faster... and at the very center you would float with no weight at all... wait...",
-    "Boom! You'd pop out the other side about 42 minutes later, then fall back again, like a giant bouncing yo-yo. Now you know the secret of the Earth tunnel!"
+    "What if you jumped as high as you can on the Moon? Do you know how high you'd go?",
+    "The Moon pulls on you much less than Earth... only about one sixth as much... so you bend your knees... and wait...",
+    "Boom! You'd sail about six times higher and float down slowly, like a superhero in slow motion. Now you know the Moon's secret bounce!"
    ],
    "scenes": [
     {
-     "caption": "A tunnel through Earth?",
+     "caption": "What if you jumped on the Moon?",
      "seconds": 7
     },
     {
-     "caption": "Faster... then floating at the center",
+     "caption": "One sixth of Earth's pull...",
      "seconds": 7
     },
     {
-     "caption": "BOOM! 42 minutes to the other side!",
+     "caption": "BOOM! Six times higher!",
      "seconds": 7
     }
    ],
    "tags": [
     "what if",
-    "earth",
+    "moon",
     "gravity"
    ],
    "facts": [],
    "why_views": "what if, like his pick: oxygen-vanishing video (Dec 16)",
    "subject": "what if",
-   "order": 21,
+   "order": 22,
    "planned_date": "2027-01-05",
-   "slot": "12:00",
-   "topic": "what-if-tunnel-through-earth"
+   "slot": "18:30",
+   "topic": "what-if-jump-on-moon"
   },
   {
-   "file": "queue/24-bread-holes.json",
+   "file": "queue/23-bread-holes.json",
    "title": "Why is bread full of tiny holes?",
    "status": "queued",
    "lines": [
@@ -2511,13 +2551,13 @@
    ],
    "why_views": "food: surprising reason behind something kids know",
    "subject": "food",
-   "order": 22,
-   "planned_date": "2027-01-05",
-   "slot": "18:30",
+   "order": 23,
+   "planned_date": "2027-01-06",
+   "slot": "12:00",
    "topic": "bread-holes"
   },
   {
-   "file": "queue/25-sixty-minutes.json",
+   "file": "queue/24-sixty-minutes.json",
    "title": "Why does an hour have 60 minutes?",
    "status": "queued",
    "lines": [
@@ -2551,13 +2591,13 @@
    ],
    "why_views": "history: surprising reason behind something kids know",
    "subject": "history",
-   "order": 23,
+   "order": 24,
    "planned_date": "2027-01-06",
-   "slot": "12:00",
+   "slot": "18:30",
    "topic": "sixty-minutes"
   },
   {
-   "file": "queue/26-school-bus-yellow.json",
+   "file": "queue/25-school-bus-yellow.json",
    "title": "Why are school buses yellow?",
    "status": "queued",
    "lines": [
@@ -2591,49 +2631,13 @@
    ],
    "why_views": "everyday object everyone sees daily, like lighthouse colors (1.3K)",
    "subject": "everyday things",
-   "order": 24,
-   "planned_date": "2027-01-06",
-   "slot": "18:30",
-   "topic": "school-bus-yellow"
-  },
-  {
-   "file": "queue/27-what-if-jump-on-moon.json",
-   "title": "What if you jumped on the Moon?",
-   "status": "queued",
-   "lines": [
-    "What if you jumped as high as you can on the Moon? Do you know how high you'd go?",
-    "The Moon pulls on you much less than Earth... only about one sixth as much... so you bend your knees... and wait...",
-    "Boom! You'd sail about six times higher and float down slowly, like a superhero in slow motion. Now you know the Moon's secret bounce!"
-   ],
-   "scenes": [
-    {
-     "caption": "What if you jumped on the Moon?",
-     "seconds": 7
-    },
-    {
-     "caption": "One sixth of Earth's pull...",
-     "seconds": 7
-    },
-    {
-     "caption": "BOOM! Six times higher!",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "what if",
-    "moon",
-    "gravity"
-   ],
-   "facts": [],
-   "why_views": "what if, like his pick: oxygen-vanishing video (Dec 16)",
-   "subject": "what if",
    "order": 25,
    "planned_date": "2027-01-07",
    "slot": "12:00",
-   "topic": "what-if-jump-on-moon"
+   "topic": "school-bus-yellow"
   },
   {
-   "file": "queue/28-velcro-burrs.json",
+   "file": "queue/26-velcro-burrs.json",
    "title": "How did a dog walk lead to Velcro?",
    "status": "queued",
    "lines": [
@@ -2673,7 +2677,7 @@
    "topic": "velcro-burrs"
   },
   {
-   "file": "queue/29-what-if-no-friction.json",
+   "file": "queue/27-what-if-no-friction.json",
    "title": "What if friction disappeared?",
    "status": "queued",
    "lines": [
@@ -2709,7 +2713,7 @@
    "topic": "what-if-no-friction"
   },
   {
-   "file": "queue/30-what-if-earth-had-rings.json",
+   "file": "queue/28-what-if-earth-had-rings.json",
    "title": "What if Earth had rings like Saturn?",
    "status": "queued",
    "lines": [
@@ -3261,16 +3265,32 @@
   }
  ],
  "channel": {
-  "checked": "2026-12-25 15:35Z",
+  "checked": "2026-12-25 17:35Z",
   "source": "YouTube Data API + YouTube Analytics API",
   "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
   "subscribers": 28,
   "videos": {
+   "ZNjbeBJUEtM": {
+    "title": "Why does this lizard squirt blood from its eyes?",
+    "published": "2026-12-25",
+    "privacy": "public",
+    "views": 402,
+    "likes": 4,
+    "comments": 0
+   },
+   "lip-YrFfSOw": {
+    "title": "What if all the oxygen on Earth vanished for 5 seconds?",
+    "published": "2026-12-25",
+    "privacy": "private",
+    "views": 0,
+    "likes": 0,
+    "comments": 0
+   },
    "4pxE3iY06iU": {
     "title": "Why do ships have one red light and one green light?",
     "published": "2026-12-24",
     "privacy": "public",
-    "views": 964,
+    "views": 974,
     "likes": 6,
     "comments": 0
    },
@@ -3650,20 +3670,28 @@
     "likes": 2,
     "comments": 0
    },
-   "34DJFvviHSw": {
-    "title": "Why do wombats poop in cubes?",
-    "published": "2026-12-02",
-    "privacy": "public",
-    "views": 1372,
-    "likes": 14,
-    "comments": 0
-   },
    "tvnnZuHAZN4": {
     "title": "Why do sailors say port and starboard, not left and right?",
     "published": "2026-12-02",
     "privacy": "public",
     "views": 1397,
     "likes": 49,
+    "comments": 0
+   },
+   "drbuGht-iFE": {
+    "title": "Why does the Pentagon in Virginia have five sides?",
+    "published": "2026-12-02",
+    "privacy": "private",
+    "views": 0,
+    "likes": 0,
+    "comments": 0
+   },
+   "ips_xtUVNpQ": {
+    "title": "Why is New York's Statue of Liberty green?",
+    "published": "2026-12-02",
+    "privacy": "private",
+    "views": 0,
+    "likes": 0,
     "comments": 0
    },
    "1bo0agQRtzA": {
