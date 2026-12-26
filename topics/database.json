@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-25 12:35 ET",
+ "updated": "2026-12-26 10:37 ET",
  "counts": {
-  "posted": 8,
+  "posted": 10,
   "held": 1,
   "deleted": 1,
-  "queued": 28,
+  "queued": 26,
   "reserve": 15
  },
  "ideas": [
@@ -19,7 +19,7 @@
    "scripts": [
     "history/2026-12-15-1830-popcorn.json"
    ],
-   "views": 19
+   "views": 21
   },
   {
    "id": "01-bombardier-beetle",
@@ -32,7 +32,7 @@
    "scripts": [
     "used/2026-12-17-1200-01-bombardier-beetle.json"
    ],
-   "views": 375
+   "views": 377
   },
   {
    "id": "01-mantis-shrimp-punch",
@@ -45,7 +45,7 @@
    "scripts": [
     "used/2026-12-17-1830-01-mantis-shrimp-punch.json"
    ],
-   "views": 17
+   "views": 19
   },
   {
    "id": "01-sea-cucumber-guts",
@@ -58,7 +58,7 @@
    "scripts": [
     "used/2026-12-22-1830-01-sea-cucumber-guts.json"
    ],
-   "views": 1246
+   "views": 1251
   },
   {
    "id": "01-sloth-poop-answer",
@@ -71,7 +71,7 @@
    "scripts": [
     "used/2026-12-24-1200-01-sloth-poop-answer.json"
    ],
-   "views": 3
+   "views": 5
   },
   {
    "id": "02-ship-red-green-lights",
@@ -84,7 +84,7 @@
    "scripts": [
     "used/2026-12-24-1830-02-ship-red-green-lights.json"
    ],
-   "views": 974
+   "views": 1198
   },
   {
    "id": "00a-horned-lizard-blood",
@@ -97,7 +97,7 @@
    "scripts": [
     "used/2026-12-25-1200-00a-horned-lizard-blood.json"
    ],
-   "views": 402
+   "views": 1155
   },
   {
    "id": "00b-what-if-oxygen-vanished",
@@ -110,7 +110,31 @@
    "scripts": [
     "used/2026-12-25-1830-00b-what-if-oxygen-vanished.json"
    ],
-   "views": 0
+   "views": 73
+  },
+  {
+   "id": "00a-cant-tickle-yourself",
+   "title": "Why can't you tickle yourself?",
+   "status": "posted",
+   "date": "2026-12-26",
+   "video_id": "vRYgK2LQnng",
+   "why": "",
+   "proof": "",
+   "scripts": [
+    "used/2026-12-26-1200-00a-cant-tickle-yourself.json"
+   ]
+  },
+  {
+   "id": "00b-honey-never-spoils",
+   "title": "Why does honey never go bad?",
+   "status": "posted",
+   "date": "2026-12-26",
+   "video_id": "vQAb-xd4TDM",
+   "why": "",
+   "proof": "",
+   "scripts": [
+    "used/2026-12-26-1830-00b-honey-never-spoils.json"
+   ]
   },
   {
    "id": "onion",
@@ -135,30 +159,6 @@
    "proof": "wombat cubes 1.3K",
    "scripts": [
     "used/2026-12-16-1830-sloth-poop.json"
-   ]
-  },
-  {
-   "id": "cant-tickle-yourself",
-   "title": "Why can't you tickle yourself?",
-   "status": "queued",
-   "date": "2026-12-26",
-   "video_id": "",
-   "why": "weird animal or body fact",
-   "proof": "wrinkly fingers 1.2K",
-   "scripts": [
-    "queue/00a-cant-tickle-yourself.json"
-   ]
-  },
-  {
-   "id": "honey-never-spoils",
-   "title": "Why does honey never go bad?",
-   "status": "queued",
-   "date": "2026-12-26",
-   "video_id": "",
-   "why": "food: surprising reason",
-   "proof": "",
-   "scripts": [
-    "queue/00b-honey-never-spoils.json"
    ]
   },
   {
@@ -674,6 +674,16 @@
    "scripts": []
   },
   {
+   "id": "cant-tickle-yourself",
+   "title": "",
+   "status": "new",
+   "date": "",
+   "video_id": "",
+   "why": "weird animal or body fact",
+   "proof": "wrinkly fingers 1.2K",
+   "scripts": []
+  },
+  {
    "id": "cats-land-feet",
    "title": "",
    "status": "new",
@@ -731,6 +741,16 @@
    "video_id": "",
    "why": "strange visual",
    "proof": "Death Valley rocks 1K",
+   "scripts": []
+  },
+  {
+   "id": "honey-never-spoils",
+   "title": "Do you know why honey never goes bad?",
+   "status": "new",
+   "date": "",
+   "video_id": "",
+   "why": "food: surprising reason",
+   "proof": "",
    "scripts": []
   },
   {
@@ -1341,7 +1361,7 @@
    "video_id": "9LuJ-AjdzHY",
    "note": "Re-upload; first upload d0daaXdanXY was replaced (record removed Dec 15).",
    "topic": "popcorn",
-   "views": 19
+   "views": 21
   },
   {
    "file": "history/2026-12-16-1830-onion.json",
@@ -1454,7 +1474,7 @@
    "video_id": "YRtxTZx8lV8",
    "topic": "01-bombardier-beetle",
    "note": "Uploaded with a publish time; goes public at the slot.",
-   "views": 375
+   "views": 377
   },
   {
    "file": "used/2026-12-17-1830-01-mantis-shrimp-punch.json",
@@ -1492,7 +1512,7 @@
    "video_id": "vJWe9-y1rmU",
    "topic": "01-mantis-shrimp-punch",
    "note": "Uploaded with a publish time; goes public at the slot.",
-   "views": 17
+   "views": 19
   },
   {
    "file": "used/2026-12-22-1830-01-sea-cucumber-guts.json",
@@ -1530,7 +1550,7 @@
    "video_id": "SRxQWBusEqw",
    "topic": "01-sea-cucumber-guts",
    "note": "Uploaded with a publish time; goes public at the slot.",
-   "views": 1246
+   "views": 1251
   },
   {
    "file": "used/2026-12-24-1200-01-sloth-poop-answer.json",
@@ -1568,7 +1588,7 @@
    "video_id": "1xDDqZ7FX9I",
    "topic": "01-sloth-poop-answer",
    "note": "Uploaded with a publish time; goes public at the slot.",
-   "views": 3
+   "views": 5
   },
   {
    "file": "used/2026-12-24-1830-02-ship-red-green-lights.json",
@@ -1610,7 +1630,7 @@
    "video_id": "4pxE3iY06iU",
    "topic": "02-ship-red-green-lights",
    "note": "Uploaded with a publish time; goes public at the slot.",
-   "views": 974
+   "views": 1198
   },
   {
    "file": "used/2026-12-25-1200-00a-horned-lizard-blood.json",
@@ -1648,7 +1668,7 @@
    "video_id": "ZNjbeBJUEtM",
    "topic": "00a-horned-lizard-blood",
    "note": "Uploaded with a publish time; goes public at the slot.",
-   "views": 402
+   "views": 1155
   },
   {
    "file": "used/2026-12-25-1830-00b-what-if-oxygen-vanished.json",
@@ -1686,12 +1706,12 @@
    "video_id": "lip-YrFfSOw",
    "topic": "00b-what-if-oxygen-vanished",
    "note": "Uploaded with a publish time; goes public at the slot.",
-   "views": 0
+   "views": 73
   },
   {
-   "file": "queue/00a-cant-tickle-yourself.json",
+   "file": "used/2026-12-26-1200-00a-cant-tickle-yourself.json",
    "title": "Why can't you tickle yourself?",
-   "status": "queued",
+   "status": "posted",
    "lines": [
     "Do you know why you can't tickle yourself? Your brain is hiding a secret trick!",
     "When your own fingers move... your brain already knows exactly where they will land... so it waits for no surprise.",
@@ -1719,15 +1739,16 @@
    "facts": [],
    "why_views": "Surprising reason behind something kids feel every day, the type that got 1K+ views (wrinkly fingers, stomach acid)",
    "subject": "body",
-   "order": 1,
-   "planned_date": "2026-12-26",
+   "date": "2026-12-26",
    "slot": "12:00",
-   "topic": "cant-tickle-yourself"
+   "video_id": "vRYgK2LQnng",
+   "topic": "00a-cant-tickle-yourself",
+   "note": "Uploaded with a publish time; goes public at the slot."
   },
   {
-   "file": "queue/00b-honey-never-spoils.json",
+   "file": "used/2026-12-26-1830-00b-honey-never-spoils.json",
    "title": "Why does honey never go bad?",
-   "status": "queued",
+   "status": "posted",
    "lines": [
     "Do you know why honey can sit on a shelf for years and never go bad? It has a secret shield!",
     "Germs love sweet food... but honey has almost no water in it... and wait for it...",
@@ -1759,10 +1780,11 @@
    ],
    "why_views": "food: surprising reason behind something kids know",
    "subject": "food",
-   "order": 2,
-   "planned_date": "2026-12-26",
+   "date": "2026-12-26",
    "slot": "18:30",
-   "topic": "honey-never-spoils"
+   "video_id": "vQAb-xd4TDM",
+   "topic": "00b-honey-never-spoils",
+   "note": "Uploaded with a publish time; goes public at the slot."
   },
   {
    "file": "queue/02-archerfish.json",
@@ -1795,7 +1817,7 @@
    "facts": [],
    "why_views": "Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake)",
    "subject": "animals",
-   "order": 3,
+   "order": 1,
    "planned_date": "2026-12-27",
    "slot": "12:00",
    "topic": "archerfish"
@@ -1831,7 +1853,7 @@
    "facts": [],
    "why_views": "what if, like his pick: oxygen-vanishing video (Dec 16)",
    "subject": "what if",
-   "order": 4,
+   "order": 2,
    "planned_date": "2026-12-27",
    "slot": "18:30",
    "topic": "what-if-earth-stopped-spinning"
@@ -1871,7 +1893,7 @@
    ],
    "why_views": "everyday science surprise, like roller coaster (1.1K)",
    "subject": "ships",
-   "order": 5,
+   "order": 3,
    "planned_date": "2026-12-28",
    "slot": "12:00",
    "topic": "steel-ship-floats"
@@ -1911,7 +1933,7 @@
    ],
    "why_views": "inventions: surprising reason behind something kids know",
    "subject": "inventions",
-   "order": 6,
+   "order": 4,
    "planned_date": "2026-12-28",
    "slot": "18:30",
    "topic": "popsicle-accident"
@@ -1951,7 +1973,7 @@
    ],
    "why_views": "history: surprising reason behind something kids know",
    "subject": "history",
-   "order": 7,
+   "order": 5,
    "planned_date": "2026-12-29",
    "slot": "12:00",
    "topic": "phone-hello"
@@ -1987,7 +2009,7 @@
    "facts": [],
    "why_views": "Surprising reason behind something kids feel every day, the type that got 1K+ views (wrinkly fingers, stomach acid)",
    "subject": "body",
-   "order": 8,
+   "order": 6,
    "planned_date": "2026-12-29",
    "slot": "18:30",
    "topic": "brain-freeze"
@@ -2023,7 +2045,7 @@
    "facts": [],
    "why_views": "Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake)",
    "subject": "animals",
-   "order": 9,
+   "order": 7,
    "planned_date": "2026-12-30",
    "slot": "12:00",
    "topic": "electric-eel"
@@ -2059,7 +2081,7 @@
    "facts": [],
    "why_views": "Hidden detail on a thing kids have seen, the type of the 1K airplane wing tips Short",
    "subject": "everyday things",
-   "order": 10,
+   "order": 8,
    "planned_date": "2026-12-30",
    "slot": "18:30",
    "topic": "airplane-window-hole"
@@ -2095,7 +2117,7 @@
    "facts": [],
    "why_views": "what if, like his pick: oxygen-vanishing video (Dec 16)",
    "subject": "what if",
-   "order": 11,
+   "order": 9,
    "planned_date": "2026-12-31",
    "slot": "12:00",
    "topic": "what-if-moon-disappeared"
@@ -2135,7 +2157,7 @@
    ],
    "why_views": "hidden reason behind a machine, like airplane wing tips (1K)",
    "subject": "ships",
-   "order": 12,
+   "order": 10,
    "planned_date": "2026-12-31",
    "slot": "18:30",
    "topic": "ship-bulb-bow"
@@ -2171,7 +2193,7 @@
    "facts": [],
    "why_views": "Surprising reason behind something kids feel every day, the type that got 1K+ views (wrinkly fingers, stomach acid)",
    "subject": "body",
-   "order": 13,
+   "order": 11,
    "planned_date": "2027-01-01",
    "slot": "12:00",
    "topic": "goosebumps"
@@ -2207,7 +2229,7 @@
    "facts": [],
    "why_views": "Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake)",
    "subject": "animals",
-   "order": 14,
+   "order": 12,
    "planned_date": "2027-01-01",
    "slot": "18:30",
    "topic": "hagfish-slime"
@@ -2243,7 +2265,7 @@
    "facts": [],
    "why_views": "what if, like his pick: oxygen-vanishing video (Dec 16)",
    "subject": "what if",
-   "order": 15,
+   "order": 13,
    "planned_date": "2027-01-02",
    "slot": "12:00",
    "topic": "what-if-sun-vanished"
@@ -2283,7 +2305,7 @@
    ],
    "why_views": "how a machine works, like microwave (1K)",
    "subject": "inventions",
-   "order": 16,
+   "order": 14,
    "planned_date": "2027-01-02",
    "slot": "18:30",
    "topic": "submarine-dive"
@@ -2319,7 +2341,7 @@
    "facts": [],
    "why_views": "Odd shape of an everyday food, the hidden-reason type that got 1K+ views",
    "subject": "food",
-   "order": 17,
+   "order": 15,
    "planned_date": "2027-01-03",
    "slot": "12:00",
    "topic": "bananas-curved"
@@ -2359,7 +2381,7 @@
    ],
    "why_views": "nautical word origin, like port and starboard (1.3K)",
    "subject": "history",
-   "order": 18,
+   "order": 16,
    "planned_date": "2027-01-03",
    "slot": "18:30",
    "topic": "ship-knots"
@@ -2399,7 +2421,7 @@
    ],
    "why_views": "everyday object reason, like lighthouse colors (1.3K)",
    "subject": "everyday things",
-   "order": 19,
+   "order": 17,
    "planned_date": "2027-01-04",
    "slot": "12:00",
    "topic": "life-jacket-orange"
@@ -2435,7 +2457,7 @@
    "facts": [],
    "why_views": "what if, like his pick: oxygen-vanishing video (Dec 16)",
    "subject": "what if",
-   "order": 20,
+   "order": 18,
    "planned_date": "2027-01-04",
    "slot": "18:30",
    "topic": "what-if-tunnel-through-earth"
@@ -2475,7 +2497,7 @@
    ],
    "why_views": "inventions: surprising reason behind something kids know",
    "subject": "inventions",
-   "order": 21,
+   "order": 19,
    "planned_date": "2027-01-05",
    "slot": "12:00",
    "topic": "slinky-accident"
@@ -2511,7 +2533,7 @@
    "facts": [],
    "why_views": "what if, like his pick: oxygen-vanishing video (Dec 16)",
    "subject": "what if",
-   "order": 22,
+   "order": 20,
    "planned_date": "2027-01-05",
    "slot": "18:30",
    "topic": "what-if-jump-on-moon"
@@ -2551,7 +2573,7 @@
    ],
    "why_views": "food: surprising reason behind something kids know",
    "subject": "food",
-   "order": 23,
+   "order": 21,
    "planned_date": "2027-01-06",
    "slot": "12:00",
    "topic": "bread-holes"
@@ -2591,7 +2613,7 @@
    ],
    "why_views": "history: surprising reason behind something kids know",
    "subject": "history",
-   "order": 24,
+   "order": 22,
    "planned_date": "2027-01-06",
    "slot": "18:30",
    "topic": "sixty-minutes"
@@ -2631,7 +2653,7 @@
    ],
    "why_views": "everyday object everyone sees daily, like lighthouse colors (1.3K)",
    "subject": "everyday things",
-   "order": 25,
+   "order": 23,
    "planned_date": "2027-01-07",
    "slot": "12:00",
    "topic": "school-bus-yellow"
@@ -2671,7 +2693,7 @@
    ],
    "why_views": "inventions: surprising reason behind something kids know",
    "subject": "inventions",
-   "order": 26,
+   "order": 24,
    "planned_date": "2027-01-07",
    "slot": "18:30",
    "topic": "velcro-burrs"
@@ -2707,7 +2729,7 @@
    "facts": [],
    "why_views": "what if, like his pick: oxygen-vanishing video (Dec 16)",
    "subject": "what if",
-   "order": 27,
+   "order": 25,
    "planned_date": "2027-01-08",
    "slot": "12:00",
    "topic": "what-if-no-friction"
@@ -2743,7 +2765,7 @@
    "facts": [],
    "why_views": "what if, like his pick: oxygen-vanishing video (Dec 16)",
    "subject": "what if",
-   "order": 28,
+   "order": 26,
    "planned_date": "2027-01-08",
    "slot": "18:30",
    "topic": "what-if-earth-had-rings"
@@ -3265,40 +3287,40 @@
   }
  ],
  "channel": {
-  "checked": "2026-12-25 17:35Z",
+  "checked": "2026-12-26 15:34Z",
   "source": "YouTube Data API + YouTube Analytics API",
   "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
-  "subscribers": 28,
+  "subscribers": 30,
   "videos": {
+   "lip-YrFfSOw": {
+    "title": "What if all the oxygen on Earth vanished for 5 seconds?",
+    "published": "2026-12-25",
+    "privacy": "public",
+    "views": 73,
+    "likes": 4,
+    "comments": 0
+   },
    "ZNjbeBJUEtM": {
     "title": "Why does this lizard squirt blood from its eyes?",
     "published": "2026-12-25",
     "privacy": "public",
-    "views": 402,
-    "likes": 4,
-    "comments": 0
-   },
-   "lip-YrFfSOw": {
-    "title": "What if all the oxygen on Earth vanished for 5 seconds?",
-    "published": "2026-12-25",
-    "privacy": "private",
-    "views": 0,
-    "likes": 0,
+    "views": 1155,
+    "likes": 9,
     "comments": 0
    },
    "4pxE3iY06iU": {
     "title": "Why do ships have one red light and one green light?",
     "published": "2026-12-24",
     "privacy": "public",
-    "views": 974,
-    "likes": 6,
+    "views": 1198,
+    "likes": 7,
     "comments": 0
    },
    "1xDDqZ7FX9I": {
     "title": "Why do sloths climb all the way down to poop?",
     "published": "2026-12-24",
     "privacy": "public",
-    "views": 3,
+    "views": 5,
     "likes": 1,
     "comments": 0
    },
@@ -3306,7 +3328,7 @@
     "title": "Why does the sea cucumber shoot out its own guts?",
     "published": "2026-12-22",
     "privacy": "public",
-    "views": 1246,
+    "views": 1251,
     "likes": 7,
     "comments": 0
    },
@@ -3314,7 +3336,7 @@
     "title": "How does a shrimp punch as fast as a bullet?",
     "published": "2026-12-17",
     "privacy": "public",
-    "views": 17,
+    "views": 19,
     "likes": 2,
     "comments": 0
    },
@@ -3322,7 +3344,7 @@
     "title": "Why does this beetle shoot boiling spray from its bottom?",
     "published": "2026-12-17",
     "privacy": "public",
-    "views": 375,
+    "views": 377,
     "likes": 2,
     "comments": 0
    },
@@ -3338,7 +3360,7 @@
     "title": "Do you know why popcorn pops?",
     "published": "2026-12-15",
     "privacy": "public",
-    "views": 19,
+    "views": 21,
     "likes": 1,
     "comments": 0
    },
@@ -3354,7 +3376,7 @@
     "title": "Why reading in a car makes you sick",
     "published": "2026-12-14",
     "privacy": "public",
-    "views": 21,
+    "views": 23,
     "likes": 2,
     "comments": 0
    },
@@ -3362,7 +3384,7 @@
     "title": "Why is fog glued to the ground instead of floating high?",
     "published": "2026-12-14",
     "privacy": "public",
-    "views": 41,
+    "views": 42,
     "likes": 1,
     "comments": 0
    },
@@ -3370,7 +3392,7 @@
     "title": "Why does the star-nosed mole have a star on its face?",
     "published": "2026-12-14",
     "privacy": "public",
-    "views": 49,
+    "views": 50,
     "likes": 1,
     "comments": 0
    },

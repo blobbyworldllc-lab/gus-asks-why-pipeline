@@ -1,71 +1,72 @@
 {
- "description": "What if all the oxygen on Earth vanished for 5 seconds?\nNew why, every day. #Shorts #WhatIf #ScienceFacts",
+ "title": "Why does honey never go bad?",
+ "description": "Do you know why honey never goes bad?\nNew why, every day. #Shorts #Why #ScienceFacts",
+ "tags": [
+  "why",
+  "science facts",
+  "food"
+ ],
  "lines": [
-  "What if all the oxygen on Earth vanished for just five seconds? Do you know what would happen?",
-  "Oxygen is hiding inside the air... inside water... even inside rocks... and wait, it all disappears at once...",
-  "Boom! The air suddenly gets thinner, sunlight burns because the ozone shield is gone, and the oceans would split into hydrogen gas. Now you know oxygen holds our world together!"
+  "Do you know why honey can sit on a shelf for years and never go bad? It has a secret shield!",
+  "Germs love sweet food... but honey has almost no water in it... and wait for it...",
+  "Boom! Germs dry out and can't grow in honey, because it's so thick and sugary and bees add a tiny germ fighter too. Now you know honey's secret!"
  ],
  "scenes": [
   {
-   "caption": "What if oxygen vanished?",
    "file": "scene1.mp4",
-   "seconds": 7
+   "seconds": 7,
+   "caption": "Honey never goes bad?"
   },
   {
-   "caption": "Oxygen is in air, water, rocks...",
    "file": "scene2.mp4",
-   "seconds": 7
+   "seconds": 7,
+   "caption": "Almost no water..."
   },
   {
-   "caption": "BOOM! Our world falls apart!",
    "file": "scene3.mp4",
-   "seconds": 7
+   "seconds": 7,
+   "caption": "BOOM! Germs can't grow!"
   }
  ],
- "subject": "what if",
- "tags": [
-  "what if",
-  "oxygen",
-  "earth"
+ "facts": [
+  "Honey has very little water and lots of sugar, which pulls water out of germs.",
+  "It is also a little acidic, and an enzyme from bees makes a small amount of hydrogen peroxide.",
+  "Honey thousands of years old has been found in ancient Egyptian tombs, still unspoiled."
  ],
- "title": "What if all the oxygen on Earth vanished for 5 seconds?",
- "why_views": "what if: a huge imaginary change answered with real science, like the oxygen-vanishing video picked Dec 16",
- "narrator": {
-  "tts": "kokoro",
-  "voice": "af_heart"
- },
- "id": "what-if-oxygen-vanished-2026-12-25-1830",
- "date": "2026-12-25",
- "publish_time_et": "18:30",
- "queue_file": "00b-what-if-oxygen-vanished.json",
+ "why_views": "food: surprising reason behind something kids know",
+ "subject": "food",
  "draw": {
-  "theme": "night",
+  "theme": "forest",
   "hook": {
-   "emoji": "💨",
-   "question": "OXYGEN ON EARTH VANISHED?"
+   "emoji": "🍯",
+   "question": "HONEY CAN SIT ON A SHELF?"
   },
   "middle": {
    "painter": "g_chain",
    "steps": [
     {
-     "emoji": "💨",
-     "label": "OXYGEN IS HIDING"
+     "emoji": "🦠",
+     "label": "GERMS LOVE SWEET FOOD"
     },
     {
-     "emoji": "💧",
-     "label": "INSIDE WATER"
-    },
-    {
-     "emoji": "🪨",
-     "label": "INSIDE ROCKS"
+     "emoji": "🍯",
+     "label": "HONEY"
     }
    ]
   },
   "payoff": {
-   "emoji": "💨",
-   "answer": "OXYGEN HOLDS OUR WORLD TOGETHER"
+   "emoji": "🦠",
+   "answer": "GERMS DRY OUT AND CAN'T GROW IN HONEY"
   }
  },
  "draw_source": "autoplan",
+ "narrator": {
+  "tts": "kokoro",
+  "voice": "af_heart"
+ },
+ "id": "honey-never-spoils-2026-12-26-1830",
+ "date": "2026-12-26",
+ "publish_time_et": "18:30",
+ "queue_file": "00b-honey-never-spoils.json",
  "engine": "code"
 }

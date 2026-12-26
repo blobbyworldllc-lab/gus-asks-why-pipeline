@@ -1,46 +1,46 @@
 {
- "updated": "2026-12-25 17:35Z",
- "scored_shorts": 43,
+ "updated": "2026-12-26 15:34Z",
+ "scored_shorts": 45,
  "alarm": {
   "state": "ok",
-  "median_last7": 375,
-  "median_prior7": 47.0,
-  "change_pct": 697.9
+  "median_last7": 1198,
+  "median_prior7": 46,
+  "change_pct": 2504.3
  },
  "factors": {
   "slot": {
    "12:00": {
-    "n": 1,
-    "median": 9.146,
-    "status": "testing"
+    "n": 2,
+    "median": 4.501,
+    "status": "best"
    },
    "18:30": {
-    "n": 3,
-    "median": 0.404,
-    "status": "best"
+    "n": 4,
+    "median": 3.344,
+    "status": "live"
    }
   },
   "length": {
    "short": {
     "n": 1,
-    "median": 0.404,
+    "median": 0.447,
     "status": "testing"
    },
    "medium": {
     "n": 3,
-    "median": 6.49,
+    "median": 6.516,
     "status": "best"
    },
    "long": {
-    "n": 0,
-    "median": null,
-    "status": "untested"
+    "n": 2,
+    "median": 3.133,
+    "status": "live"
    }
   },
   "hook": {
    "do you know question": {
-    "n": 4,
-    "median": 3.447,
+    "n": 6,
+    "median": 3.344,
     "status": "best"
    },
    "direct question": {
@@ -56,18 +56,18 @@
   },
   "title": {
    "why": {
-    "n": 31,
+    "n": 33,
     "median": 1.26,
     "status": "best"
    },
    "how": {
     "n": 11,
-    "median": 0.741,
+    "median": 0.736,
     "status": "retired"
    },
    "do you know": {
     "n": 1,
-    "median": 0.404,
+    "median": 0.447,
     "status": "testing"
    },
    "what if": {
@@ -88,8 +88,8 @@
     "status": "best"
    },
    "animals": {
-    "n": 7,
-    "median": 0.741,
+    "n": 8,
+    "median": 0.704,
     "status": "retired"
    },
    "space": {
@@ -99,7 +99,7 @@
    },
    "food": {
     "n": 2,
-    "median": 0.883,
+    "median": 0.905,
     "status": "live"
    },
    "body": {
@@ -124,12 +124,12 @@
    },
    "everyday things": {
     "n": 5,
-    "median": 0.854,
+    "median": 0.875,
     "status": "retired"
    },
    "ships": {
-    "n": 2,
-    "median": 1.257,
+    "n": 3,
+    "median": 1.382,
     "status": "live"
    },
    "what if": {
@@ -140,8 +140,8 @@
   },
   "voice": {
    "af_heart": {
-    "n": 4,
-    "median": 3.447,
+    "n": 6,
+    "median": 3.344,
     "status": "best"
    },
    "af_bella": {

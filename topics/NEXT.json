@@ -1,72 +1,74 @@
 {
- "description": "What if all the oxygen on Earth vanished for 5 seconds?\nNew why, every day. #Shorts #WhatIf #ScienceFacts",
+ "title": "Why does honey never go bad?",
+ "description": "Do you know why honey never goes bad?\nNew why, every day. #Shorts #Why #ScienceFacts",
+ "tags": [
+  "why",
+  "science facts",
+  "food"
+ ],
+ "lines": [
+  "Do you know why honey can sit on a shelf for years and never go bad? It has a secret shield!",
+  "Germs love sweet food... but honey has almost no water in it... and wait for it...",
+  "Boom! Germs dry out and can't grow in honey, because it's so thick and sugary and bees add a tiny germ fighter too. Now you know honey's secret!"
+ ],
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "Honey never goes bad?",
+   "scene_prompt": "Gus Asks Why cartoon style, same Gus face every scene, 9:16 vertical, bright pastel, clear motion. Show exactly this: Do you know why honey can sit on a shelf for years and never go bad? It has a secret shield! No text in the picture."
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "Almost no water...",
+   "scene_prompt": "Gus Asks Why cartoon style, same Gus face every scene, 9:16 vertical, bright pastel, clear motion. Show exactly this: Germs love sweet food... but honey has almost no water in it... and wait for it... No text in the picture."
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "BOOM! Germs can't grow!",
+   "scene_prompt": "Gus Asks Why cartoon style, same Gus face every scene, 9:16 vertical, bright pastel, clear motion. Show exactly this: Boom! Germs dry out and can't grow in honey, because it's so thick and sugary and bees add a tiny germ fighter too. Now you know honey's secret! No text in the picture."
+  }
+ ],
+ "facts": [
+  "Honey has very little water and lots of sugar, which pulls water out of germs.",
+  "It is also a little acidic, and an enzyme from bees makes a small amount of hydrogen peroxide.",
+  "Honey thousands of years old has been found in ancient Egyptian tombs, still unspoiled."
+ ],
+ "why_views": "food: surprising reason behind something kids know",
+ "subject": "food",
  "draw": {
+  "theme": "forest",
   "hook": {
-   "emoji": "\ud83c\udf0d",
-   "question": "OXYGEN GONE FOR 5 SECONDS?"
+   "emoji": "\ud83c\udf6f",
+   "question": "HONEY CAN SIT ON A SHELF?"
   },
   "middle": {
    "painter": "g_chain",
    "steps": [
     {
-     "emoji": "\ud83d\udca8",
-     "label": "IN THE AIR"
+     "emoji": "\ud83e\udda0",
+     "label": "GERMS LOVE SWEET FOOD"
     },
     {
-     "emoji": "\ud83d\udca7",
-     "label": "IN WATER"
-    },
-    {
-     "emoji": "\ud83e\udea8",
-     "label": "IN ROCKS"
+     "emoji": "\ud83c\udf6f",
+     "label": "HONEY"
     }
    ]
   },
   "payoff": {
-   "answer": "OXYGEN HOLDS OUR WORLD TOGETHER",
-   "emoji": "\ud83d\udca5"
-  },
-  "theme": "sky"
- },
- "lines": [
-  "What if all the oxygen on Earth vanished for just five seconds? Do you know what would happen?",
-  "Oxygen is hiding inside the air... inside water... even inside rocks... and wait, it all disappears at once...",
-  "Boom! The air suddenly gets thinner, sunlight burns because the ozone shield is gone, and the oceans would split into hydrogen gas. Now you know oxygen holds our world together!"
- ],
- "scenes": [
-  {
-   "caption": "What if oxygen vanished?",
-   "file": "scene1.mp4",
-   "seconds": 7,
-   "scene_prompt": "Gus Asks Why cartoon style, same Gus face every scene, 9:16 vertical, bright pastel, clear motion. Show exactly this: What if all the oxygen on Earth vanished for just five seconds? Do you know what would happen? No text in the picture."
-  },
-  {
-   "caption": "Oxygen is in air, water, rocks...",
-   "file": "scene2.mp4",
-   "seconds": 7,
-   "scene_prompt": "Gus Asks Why cartoon style, same Gus face every scene, 9:16 vertical, bright pastel, clear motion. Show exactly this: Oxygen is hiding inside the air... inside water... even inside rocks... and wait, it all disappears at once... No text in the picture."
-  },
-  {
-   "caption": "BOOM! Our world falls apart!",
-   "file": "scene3.mp4",
-   "seconds": 7,
-   "scene_prompt": "Gus Asks Why cartoon style, same Gus face every scene, 9:16 vertical, bright pastel, clear motion. Show exactly this: Boom! The air suddenly gets thinner, sunlight burns because the ozone shield is gone, and the oceans would split into hydrogen gas. Now you know oxygen holds our world together! No text in the picture."
+   "emoji": "\ud83e\udda0",
+   "answer": "GERMS DRY OUT AND CAN'T GROW IN HONEY"
   }
- ],
- "subject": "what if",
- "tags": [
-  "what if",
-  "oxygen",
-  "earth"
- ],
- "title": "What if all the oxygen on Earth vanished for 5 seconds?",
- "why_views": "what if: a huge imaginary change answered with real science, like the oxygen-vanishing video picked Dec 16",
+ },
+ "draw_source": "autoplan",
  "narrator": {
   "tts": "kokoro",
   "voice": "af_heart"
  },
- "id": "what-if-oxygen-vanished-2026-12-25-1830",
- "date": "2026-12-25",
+ "id": "honey-never-spoils-2026-12-26-1830",
+ "date": "2026-12-26",
  "publish_time_et": "18:30",
- "queue_file": "00b-what-if-oxygen-vanished.json"
+ "queue_file": "00b-honey-never-spoils.json"
 }

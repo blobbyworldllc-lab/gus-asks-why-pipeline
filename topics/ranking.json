@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-25 17:35Z",
+ "checked": "2026-12-26 15:34Z",
  "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
  "method": "views vs Shorts posted within 4 days x avg % watched vs channel median; winner 2+ Shorts and score >= 1.2, loser 3+ and < 0.75",
  "subjects": {
@@ -8,16 +8,16 @@
    "score": 1.88,
    "status": "winner",
    "weight": 3,
-   "views": 3637,
+   "views": 3646,
    "avg_view_pct": null,
    "best": "Why does this beetle shoot boiling spray from its bottom?"
   },
   "animals": {
-   "n": 7,
-   "score": 0.74,
+   "n": 8,
+   "score": 0.7,
    "status": "loser",
    "weight": 0,
-   "views": 1376,
+   "views": 1382,
    "avg_view_pct": null,
    "best": "How does a starfish with no brain find its way home?"
   },
@@ -32,10 +32,10 @@
   },
   "food": {
    "n": 2,
-   "score": 0.88,
+   "score": 0.9,
    "status": "testing",
    "weight": 1,
-   "views": 1034,
+   "views": 1036,
    "avg_view_pct": null,
    "best": "How do microwave ovens heat food without getting hot?"
   },
@@ -44,7 +44,7 @@
    "score": 1.4,
    "status": "winner",
    "weight": 3,
-   "views": 3732,
+   "views": 3734,
    "avg_view_pct": null,
    "best": "Why doesn't your stomach acid digest your own stomach?"
   },
@@ -77,21 +77,21 @@
   },
   "everyday things": {
    "n": 5,
-   "score": 0.85,
+   "score": 0.88,
    "status": "testing",
    "weight": 1,
-   "views": 1495,
+   "views": 1496,
    "avg_view_pct": null,
    "best": "Why can't quicksand actually pull you all the way under?"
   },
   "ships": {
-   "n": 2,
-   "score": 1.26,
+   "n": 3,
+   "score": 1.38,
    "status": "winner",
    "weight": 3,
-   "views": 2750,
+   "views": 3948,
    "avg_view_pct": null,
-   "best": "Why do sailors say port and starboard, not left and right?"
+   "best": "Why do ships have one red light and one green light?"
   },
   "what if": {
    "n": 0,
@@ -107,18 +107,26 @@
   "YRtxTZx8lV8": {
    "title": "Why does this beetle shoot boiling spray from its bottom?",
    "subject": "weird animal defenses",
-   "views": 375,
-   "rel_views": 9.146,
+   "views": 377,
+   "rel_views": 8.976,
    "rel_retention": 1.0,
-   "score": 9.146
+   "score": 8.976
   },
   "SRxQWBusEqw": {
    "title": "Why does the sea cucumber shoot out its own guts?",
    "subject": "weird animal defenses",
-   "views": 1246,
-   "rel_views": 6.49,
+   "views": 1251,
+   "rel_views": 6.516,
    "rel_retention": 1.0,
-   "score": 6.49
+   "score": 6.516
+  },
+  "4pxE3iY06iU": {
+   "title": "Why do ships have one red light and one green light?",
+   "subject": "ships",
+   "views": 1198,
+   "rel_views": 6.24,
+   "rel_retention": 1.0,
+   "score": 6.24
   },
   "4-Lt4SVq48w": {
    "title": "How does a starfish with no brain find its way home?",
@@ -140,17 +148,17 @@
    "title": "Why can't quicksand actually pull you all the way under?",
    "subject": "everyday things",
    "views": 212,
-   "rel_views": 4.327,
+   "rel_views": 4.283,
    "rel_retention": 1.0,
-   "score": 4.327
+   "score": 4.283
   },
   "UABSTzOLu8c": {
    "title": "Why do your feet get pins and needles when they fall asleep?",
    "subject": "body",
    "views": 192,
-   "rel_views": 3.918,
+   "rel_views": 3.879,
    "rel_retention": 1.0,
-   "score": 3.918
+   "score": 3.879
   },
   "6MBE6p7_vtc": {
    "title": "Why do solar flares happen on the Sun?",
@@ -164,9 +172,9 @@
    "title": "Why do people get carsick when reading?",
    "subject": "body",
    "views": 126,
-   "rel_views": 2.571,
+   "rel_views": 2.545,
    "rel_retention": 1.0,
-   "score": 2.571
+   "score": 2.545
   },
   "xFPOeJ-kFv4": {
    "title": "Why is lightning always shaped like a jagged zig-zag?",
@@ -283,10 +291,10 @@
   "x3BPd_2Kous": {
    "title": "Why does the star-nosed mole have a star on its face?",
    "subject": "animals",
-   "views": 49,
-   "rel_views": 1.065,
+   "views": 50,
+   "rel_views": 1.087,
    "rel_retention": 1.0,
-   "score": 1.065
+   "score": 1.087
   },
   "TZFebHWVG20": {
    "title": "How does the ocean glow neon blue at night?",
@@ -307,18 +315,10 @@
   "dzSRdKjYo3A": {
    "title": "Why is fog glued to the ground instead of floating high?",
    "subject": "everyday things",
-   "views": 41,
-   "rel_views": 0.854,
+   "views": 42,
+   "rel_views": 0.875,
    "rel_retention": 1.0,
-   "score": 0.854
-  },
-  "r12whD5wVHw": {
-   "title": "How do fire ants weave themselves into floating living rafts?",
-   "subject": "animals",
-   "views": 46,
-   "rel_views": 0.742,
-   "rel_retention": 1.0,
-   "score": 0.742
+   "score": 0.875
   },
   "10usT8Nat1Y": {
    "title": "How do chameleons actually change color?",
@@ -328,21 +328,29 @@
    "rel_retention": 1.0,
    "score": 0.741
   },
+  "r12whD5wVHw": {
+   "title": "How do fire ants weave themselves into floating living rafts?",
+   "subject": "animals",
+   "views": 46,
+   "rel_views": 0.736,
+   "rel_retention": 1.0,
+   "score": 0.736
+  },
   "CQlrp0JCN3Q": {
    "title": "Why do storm clouds turn dark gray before it rains?",
    "subject": "everyday things",
    "views": 42,
-   "rel_views": 0.677,
+   "rel_views": 0.672,
    "rel_retention": 1.0,
-   "score": 0.677
+   "score": 0.672
   },
   "AzTMcMB3OzQ": {
    "title": "How do wood frogs freeze solid and survive?",
    "subject": "animals",
    "views": 42,
-   "rel_views": 0.677,
+   "rel_views": 0.672,
    "rel_retention": 1.0,
-   "score": 0.677
+   "score": 0.672
   },
   "CIHr7Er-eUk": {
    "title": "Why does Australia's Uluru change colors?",
@@ -356,9 +364,17 @@
    "title": "Why do your ears pop on an airplane?",
    "subject": "body",
    "views": 30,
-   "rel_views": 0.484,
+   "rel_views": 0.48,
    "rel_retention": 1.0,
-   "score": 0.484
+   "score": 0.48
+  },
+  "Zx2-y9X8Bt8": {
+   "title": "Why reading in a car makes you sick",
+   "subject": "body",
+   "views": 23,
+   "rel_views": 0.479,
+   "rel_retention": 1.0,
+   "score": 0.479
   },
   "Go66_xuVxwY": {
    "title": "Why does it hail on hot summer days instead of during winter?",
@@ -368,21 +384,21 @@
    "rel_retention": 1.0,
    "score": 0.458
   },
-  "Zx2-y9X8Bt8": {
-   "title": "Why reading in a car makes you sick",
-   "subject": "body",
-   "views": 21,
-   "rel_views": 0.438,
-   "rel_retention": 1.0,
-   "score": 0.438
-  },
   "9LuJ-AjdzHY": {
    "title": "Do you know why popcorn pops?",
    "subject": "food",
-   "views": 19,
-   "rel_views": 0.404,
+   "views": 21,
+   "rel_views": 0.447,
    "rel_retention": 1.0,
-   "score": 0.404
+   "score": 0.447
+  },
+  "vJWe9-y1rmU": {
+   "title": "How does a shrimp punch as fast as a bullet?",
+   "subject": "weird animal defenses",
+   "views": 19,
+   "rel_views": 0.396,
+   "rel_retention": 1.0,
+   "score": 0.396
   },
   "Ltx74vUPK8I": {
    "title": "How do rangers predict Old Faithful in Yellowstone?",
@@ -392,21 +408,13 @@
    "rel_retention": 1.0,
    "score": 0.373
   },
-  "vJWe9-y1rmU": {
-   "title": "How does a shrimp punch as fast as a bullet?",
-   "subject": "weird animal defenses",
-   "views": 17,
-   "rel_views": 0.354,
-   "rel_retention": 1.0,
-   "score": 0.354
-  },
   "EpV-XwlsdRo": {
    "title": "How do water bears survive extreme conditions?",
    "subject": "animals",
    "views": 17,
-   "rel_views": 0.347,
+   "rel_views": 0.34,
    "rel_retention": 1.0,
-   "score": 0.347
+   "score": 0.34
   },
   "RYd40FrWInQ": {
    "title": "How do ancient trees in Petrified Forest turn into solid rock?",
@@ -447,6 +455,14 @@
    "rel_views": 0.109,
    "rel_retention": 1.0,
    "score": 0.109
+  },
+  "1xDDqZ7FX9I": {
+   "title": "Why do sloths climb all the way down to poop?",
+   "subject": "animals",
+   "views": 5,
+   "rel_views": 0.026,
+   "rel_retention": 1.0,
+   "score": 0.026
   }
  }
 }

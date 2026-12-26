@@ -1,38 +1,38 @@
 {
- "checked": "2026-12-25 17:35Z",
+ "checked": "2026-12-26 15:34Z",
  "source": "YouTube Data API + YouTube Analytics API",
  "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
- "subscribers": 28,
+ "subscribers": 30,
  "videos": {
+  "lip-YrFfSOw": {
+   "title": "What if all the oxygen on Earth vanished for 5 seconds?",
+   "published": "2026-12-25",
+   "privacy": "public",
+   "views": 73,
+   "likes": 4,
+   "comments": 0
+  },
   "ZNjbeBJUEtM": {
    "title": "Why does this lizard squirt blood from its eyes?",
    "published": "2026-12-25",
    "privacy": "public",
-   "views": 402,
-   "likes": 4,
-   "comments": 0
-  },
-  "lip-YrFfSOw": {
-   "title": "What if all the oxygen on Earth vanished for 5 seconds?",
-   "published": "2026-12-25",
-   "privacy": "private",
-   "views": 0,
-   "likes": 0,
+   "views": 1155,
+   "likes": 9,
    "comments": 0
   },
   "4pxE3iY06iU": {
    "title": "Why do ships have one red light and one green light?",
    "published": "2026-12-24",
    "privacy": "public",
-   "views": 974,
-   "likes": 6,
+   "views": 1198,
+   "likes": 7,
    "comments": 0
   },
   "1xDDqZ7FX9I": {
    "title": "Why do sloths climb all the way down to poop?",
    "published": "2026-12-24",
    "privacy": "public",
-   "views": 3,
+   "views": 5,
    "likes": 1,
    "comments": 0
   },
@@ -40,7 +40,7 @@
    "title": "Why does the sea cucumber shoot out its own guts?",
    "published": "2026-12-22",
    "privacy": "public",
-   "views": 1246,
+   "views": 1251,
    "likes": 7,
    "comments": 0
   },
@@ -48,7 +48,7 @@
    "title": "How does a shrimp punch as fast as a bullet?",
    "published": "2026-12-17",
    "privacy": "public",
-   "views": 17,
+   "views": 19,
    "likes": 2,
    "comments": 0
   },
@@ -56,7 +56,7 @@
    "title": "Why does this beetle shoot boiling spray from its bottom?",
    "published": "2026-12-17",
    "privacy": "public",
-   "views": 375,
+   "views": 377,
    "likes": 2,
    "comments": 0
   },
@@ -72,7 +72,7 @@
    "title": "Do you know why popcorn pops?",
    "published": "2026-12-15",
    "privacy": "public",
-   "views": 19,
+   "views": 21,
    "likes": 1,
    "comments": 0
   },
@@ -88,7 +88,7 @@
    "title": "Why reading in a car makes you sick",
    "published": "2026-12-14",
    "privacy": "public",
-   "views": 21,
+   "views": 23,
    "likes": 2,
    "comments": 0
   },
@@ -96,7 +96,7 @@
    "title": "Why is fog glued to the ground instead of floating high?",
    "published": "2026-12-14",
    "privacy": "public",
-   "views": 41,
+   "views": 42,
    "likes": 1,
    "comments": 0
   },
@@ -104,7 +104,7 @@
    "title": "Why does the star-nosed mole have a star on its face?",
    "published": "2026-12-14",
    "privacy": "public",
-   "views": 49,
+   "views": 50,
    "likes": 1,
    "comments": 0
   },
