@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-26 15:34Z",
- "scored_shorts": 45,
+ "updated": "2026-12-26 16:49Z",
+ "scored_shorts": 44,
  "alarm": {
   "state": "ok",
   "median_last7": 1198,
@@ -11,12 +11,12 @@
   "slot": {
    "12:00": {
     "n": 2,
-    "median": 4.501,
+    "median": 4.502,
     "status": "best"
    },
    "18:30": {
     "n": 4,
-    "median": 3.344,
+    "median": 3.561,
     "status": "live"
    }
   },
@@ -28,19 +28,19 @@
    },
    "medium": {
     "n": 3,
-    "median": 6.516,
+    "median": 6.969,
     "status": "best"
    },
    "long": {
     "n": 2,
-    "median": 3.133,
+    "median": 3.351,
     "status": "live"
    }
   },
   "hook": {
    "do you know question": {
     "n": 6,
-    "median": 3.344,
+    "median": 3.561,
     "status": "best"
    },
    "direct question": {
@@ -56,8 +56,8 @@
   },
   "title": {
    "why": {
-    "n": 33,
-    "median": 1.26,
+    "n": 32,
+    "median": 1.459,
     "status": "best"
    },
    "how": {
@@ -84,7 +84,7 @@
   "topic": {
    "weird animal defenses": {
     "n": 5,
-    "median": 1.881,
+    "median": 2.281,
     "status": "best"
    },
    "animals": {
@@ -94,17 +94,17 @@
    },
    "space": {
     "n": 4,
-    "median": 0.733,
+    "median": 0.76,
     "status": "retired"
    },
    "food": {
     "n": 2,
-    "median": 0.905,
+    "median": 1.149,
     "status": "live"
    },
    "body": {
     "n": 10,
-    "median": 1.399,
+    "median": 1.627,
     "status": "live"
    },
    "history": {
@@ -113,8 +113,8 @@
     "status": "untested"
    },
    "inventions": {
-    "n": 3,
-    "median": 1.186,
+    "n": 2,
+    "median": 0.986,
     "status": "live"
    },
    "places": {
@@ -129,7 +129,7 @@
    },
    "ships": {
     "n": 3,
-    "median": 1.382,
+    "median": 1.675,
     "status": "live"
    },
    "what if": {
@@ -141,7 +141,7 @@
   "voice": {
    "af_heart": {
     "n": 6,
-    "median": 3.344,
+    "median": 3.561,
     "status": "best"
    },
    "af_bella": {
@@ -153,7 +153,7 @@
  },
  "next": [
   {
-   "short": 11,
+   "short": 13,
    "test_factor": null,
    "want": {
     "length": "medium",
@@ -163,7 +163,7 @@
    }
   },
   {
-   "short": 12,
+   "short": 14,
    "test_factor": null,
    "want": {
     "length": "medium",
@@ -174,7 +174,7 @@
   }
  ],
  "picked": [
-  "cant-tickle-yourself",
-  "honey-never-spoils"
+  "phone-hello",
+  "airplane-window-hole"
  ]
 }

@@ -1,9 +1,25 @@
 {
- "checked": "2026-12-26 15:34Z",
+ "checked": "2026-12-26 16:49Z",
  "source": "YouTube Data API + YouTube Analytics API",
  "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
  "subscribers": 30,
  "videos": {
+  "vQAb-xd4TDM": {
+   "title": "Why does honey never go bad?",
+   "published": "2026-12-26",
+   "privacy": "private",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  "vRYgK2LQnng": {
+   "title": "Why can't you tickle yourself?",
+   "published": "2026-12-26",
+   "privacy": "private",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
   "lip-YrFfSOw": {
    "title": "What if all the oxygen on Earth vanished for 5 seconds?",
    "published": "2026-12-25",
@@ -386,14 +402,6 @@
    "privacy": "public",
    "views": 1260,
    "likes": 14,
-   "comments": 0
-  },
-  "g22f5GCd0OU": {
-   "title": "Why don't roller coasters fall off the track upside down?",
-   "published": "2026-12-03",
-   "privacy": "public",
-   "views": 1194,
-   "likes": 11,
    "comments": 0
   },
   "_KRkZ6D0094": {

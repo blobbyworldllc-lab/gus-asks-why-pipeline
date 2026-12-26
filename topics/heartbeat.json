@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-26T15:37Z",
+ "updated": "2026-12-26T16:49Z",
  "state": "ok",
  "last_public": "2026-12-25T23:30Z",
- "hours_since_last_public": 16.1,
+ "hours_since_last_public": 17.3,
  "next_scheduled": "2026-12-26T17:00Z",
  "rule": "stale = no Short public in 36 h and none scheduled in the next 24 h: dispatch auto_short.yml"
 }

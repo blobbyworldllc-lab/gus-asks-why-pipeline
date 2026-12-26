@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-26 10:37 ET",
+ "updated": "2026-12-26 11:49 ET",
  "counts": {
   "posted": 10,
   "held": 1,
   "deleted": 1,
-  "queued": 26,
-  "reserve": 15
+  "queued": 28,
+  "reserve": 13
  },
  "ideas": [
   {
@@ -122,7 +122,8 @@
    "proof": "",
    "scripts": [
     "used/2026-12-26-1200-00a-cant-tickle-yourself.json"
-   ]
+   ],
+   "views": 0
   },
   {
    "id": "00b-honey-never-spoils",
@@ -134,7 +135,8 @@
    "proof": "",
    "scripts": [
     "used/2026-12-26-1830-00b-honey-never-spoils.json"
-   ]
+   ],
+   "views": 0
   },
   {
    "id": "onion",
@@ -162,51 +164,51 @@
    ]
   },
   {
+   "id": "airplane-window-hole",
+   "title": "Why do airplane windows have a tiny hole?",
+   "status": "queued",
+   "date": "2026-12-27",
+   "video_id": "",
+   "why": "clever everyday reason",
+   "proof": "airplane wing tips 1K",
+   "scripts": [
+    "queue/00b-airplane-window-hole.json"
+   ]
+  },
+  {
+   "id": "phone-hello",
+   "title": "Why do we say hello when we answer the phone?",
+   "status": "queued",
+   "date": "2026-12-27",
+   "video_id": "",
+   "why": "history: surprising reason",
+   "proof": "",
+   "scripts": [
+    "queue/00a-phone-hello.json"
+   ]
+  },
+  {
    "id": "archerfish",
    "title": "How does the archerfish shoot bugs out of the air?",
    "status": "queued",
-   "date": "2026-12-27",
+   "date": "2026-12-28",
    "video_id": "",
    "why": "animal trick",
    "proof": "rattlesnake/rat 968",
    "scripts": [
-    "queue/02-archerfish.json"
+    "queue/01-archerfish.json"
    ]
   },
   {
    "id": "what-if-earth-stopped-spinning",
    "title": "What if Earth suddenly stopped spinning?",
    "status": "queued",
-   "date": "2026-12-27",
+   "date": "2026-12-28",
    "video_id": "",
    "why": "what if",
    "proof": "his pick: oxygen-vanishing video (Dec 16)",
    "scripts": [
-    "queue/03-what-if-earth-stopped-spinning.json"
-   ]
-  },
-  {
-   "id": "popsicle-accident",
-   "title": "How did a kid invent the Popsicle by accident?",
-   "status": "queued",
-   "date": "2026-12-28",
-   "video_id": "",
-   "why": "inventions: surprising reason",
-   "proof": "",
-   "scripts": [
-    "queue/05-popsicle-accident.json"
-   ]
-  },
-  {
-   "id": "steel-ship-floats",
-   "title": "Why does a steel nail sink but a giant steel ship float?",
-   "status": "queued",
-   "date": "2026-12-28",
-   "video_id": "",
-   "why": "everyday science surprise, like roller coaster (1.1K)",
-   "proof": "roller coaster (1.1K",
-   "scripts": [
-    "queue/04-steel-ship-floats.json"
+    "queue/02-what-if-earth-stopped-spinning.json"
    ]
   },
   {
@@ -218,31 +220,19 @@
    "why": "weird animal or body fact",
    "proof": "wrinkly fingers 1.2K",
    "scripts": [
-    "queue/08-brain-freeze.json"
+    "queue/04-brain-freeze.json"
    ]
   },
   {
-   "id": "phone-hello",
-   "title": "Why do we say hello when we answer the phone?",
+   "id": "steel-ship-floats",
+   "title": "Why does a steel nail sink but a giant steel ship float?",
    "status": "queued",
    "date": "2026-12-29",
    "video_id": "",
-   "why": "history: surprising reason",
-   "proof": "",
+   "why": "everyday science surprise, like roller coaster (1.1K)",
+   "proof": "roller coaster (1.1K",
    "scripts": [
-    "queue/07-phone-hello.json"
-   ]
-  },
-  {
-   "id": "airplane-window-hole",
-   "title": "Why do airplane windows have a tiny hole?",
-   "status": "queued",
-   "date": "2026-12-30",
-   "video_id": "",
-   "why": "clever everyday reason",
-   "proof": "airplane wing tips 1K",
-   "scripts": [
-    "queue/10-airplane-window-hole.json"
+    "queue/03-steel-ship-floats.json"
    ]
   },
   {
@@ -254,19 +244,31 @@
    "why": "weird animal or body fact",
    "proof": "lightning 1.1K",
    "scripts": [
-    "queue/09-electric-eel.json"
+    "queue/07-electric-eel.json"
    ]
   },
   {
-   "id": "ship-bulb-bow",
-   "title": "Why do giant ships have a bulb under the front?",
+   "id": "popsicle-accident",
+   "title": "How did a kid invent the Popsicle by accident?",
+   "status": "queued",
+   "date": "2026-12-30",
+   "video_id": "",
+   "why": "inventions: surprising reason",
+   "proof": "",
+   "scripts": [
+    "queue/05-popsicle-accident.json"
+   ]
+  },
+  {
+   "id": "bananas-curved",
+   "title": "Why are bananas curved?",
    "status": "queued",
    "date": "2026-12-31",
    "video_id": "",
-   "why": "hidden reason behind a machine, like airplane wing tips (1K)",
-   "proof": "airplane wing tips (1K",
+   "why": "weird animal or body fact",
+   "proof": "microwave 1K",
    "scripts": [
-    "queue/12-ship-bulb-bow.json"
+    "queue/10-bananas-curved.json"
    ]
   },
   {
@@ -278,7 +280,7 @@
    "why": "what if",
    "proof": "his pick: oxygen-vanishing video (Dec 16)",
    "scripts": [
-    "queue/11-what-if-moon-disappeared.json"
+    "queue/09-what-if-moon-disappeared.json"
    ]
   },
   {
@@ -290,26 +292,50 @@
    "why": "weird animal or body fact",
    "proof": "yawn 940",
    "scripts": [
-    "queue/13-goosebumps.json"
+    "queue/12-goosebumps.json"
+   ]
+  },
+  {
+   "id": "ship-bulb-bow",
+   "title": "Why do giant ships have a bulb under the front?",
+   "status": "queued",
+   "date": "2027-01-01",
+   "video_id": "",
+   "why": "hidden reason behind a machine, like airplane wing tips (1K)",
+   "proof": "airplane wing tips (1K",
+   "scripts": [
+    "queue/11-ship-bulb-bow.json"
    ]
   },
   {
    "id": "hagfish-slime",
    "title": "How does a hagfish fill a bucket with slime in seconds?",
    "status": "queued",
-   "date": "2027-01-01",
+   "date": "2027-01-02",
    "video_id": "",
    "why": "weird animal or body fact",
    "proof": "toad 1K",
    "scripts": [
-    "queue/14-hagfish-slime.json"
+    "queue/13-hagfish-slime.json"
+   ]
+  },
+  {
+   "id": "mars-red",
+   "title": "Why is Mars red?",
+   "status": "queued",
+   "date": "2027-01-02",
+   "video_id": "",
+   "why": "space: surprising reason",
+   "proof": "",
+   "scripts": [
+    "queue/14-mars-red.json"
    ]
   },
   {
    "id": "submarine-dive",
    "title": "How does a submarine sink and float back up?",
    "status": "queued",
-   "date": "2027-01-02",
+   "date": "2027-01-03",
    "video_id": "",
    "why": "how a machine works, like microwave (1K)",
    "proof": "microwave (1K",
@@ -321,36 +347,12 @@
    "id": "what-if-sun-vanished",
    "title": "What if the Sun disappeared?",
    "status": "queued",
-   "date": "2027-01-02",
+   "date": "2027-01-03",
    "video_id": "",
    "why": "what if",
    "proof": "his pick: oxygen-vanishing video (Dec 16)",
    "scripts": [
     "queue/15-what-if-sun-vanished.json"
-   ]
-  },
-  {
-   "id": "bananas-curved",
-   "title": "Why are bananas curved?",
-   "status": "queued",
-   "date": "2027-01-03",
-   "video_id": "",
-   "why": "weird animal or body fact",
-   "proof": "microwave 1K",
-   "scripts": [
-    "queue/17-bananas-curved.json"
-   ]
-  },
-  {
-   "id": "ship-knots",
-   "title": "Why is ship speed measured in knots?",
-   "status": "queued",
-   "date": "2027-01-03",
-   "video_id": "",
-   "why": "nautical word origin, like port and starboard (1.3K)",
-   "proof": "port and starboard (1.3K",
-   "scripts": [
-    "queue/18-ship-knots.json"
    ]
   },
   {
@@ -362,26 +364,62 @@
    "why": "everyday object reason, like lighthouse colors (1.3K)",
    "proof": "lighthouse colors (1.3K",
    "scripts": [
-    "queue/19-life-jacket-orange.json"
+    "queue/18-life-jacket-orange.json"
+   ]
+  },
+  {
+   "id": "ship-knots",
+   "title": "Why is ship speed measured in knots?",
+   "status": "queued",
+   "date": "2027-01-04",
+   "video_id": "",
+   "why": "nautical word origin, like port and starboard (1.3K)",
+   "proof": "port and starboard (1.3K",
+   "scripts": [
+    "queue/17-ship-knots.json"
+   ]
+  },
+  {
+   "id": "bread-holes",
+   "title": "Why is bread full of tiny holes?",
+   "status": "queued",
+   "date": "2027-01-05",
+   "video_id": "",
+   "why": "food: surprising reason",
+   "proof": "",
+   "scripts": [
+    "queue/20-bread-holes.json"
    ]
   },
   {
    "id": "what-if-tunnel-through-earth",
    "title": "What if you jumped into a tunnel through the Earth?",
    "status": "queued",
-   "date": "2027-01-04",
+   "date": "2027-01-05",
    "video_id": "",
    "why": "what if",
    "proof": "his pick: oxygen-vanishing video (Dec 16)",
    "scripts": [
-    "queue/20-what-if-tunnel-through-earth.json"
+    "queue/19-what-if-tunnel-through-earth.json"
+   ]
+  },
+  {
+   "id": "moon-same-face",
+   "title": "Why do we always see the same side of the Moon?",
+   "status": "queued",
+   "date": "2027-01-06",
+   "video_id": "",
+   "why": "space: surprising reason",
+   "proof": "",
+   "scripts": [
+    "queue/22-moon-same-face.json"
    ]
   },
   {
    "id": "slinky-accident",
    "title": "How was the Slinky invented by accident?",
    "status": "queued",
-   "date": "2027-01-05",
+   "date": "2027-01-06",
    "video_id": "",
    "why": "inventions: surprising reason",
    "proof": "",
@@ -390,34 +428,10 @@
    ]
   },
   {
-   "id": "what-if-jump-on-moon",
-   "title": "What if you jumped on the Moon?",
-   "status": "queued",
-   "date": "2027-01-05",
-   "video_id": "",
-   "why": "what if",
-   "proof": "his pick: oxygen-vanishing video (Dec 16)",
-   "scripts": [
-    "queue/22-what-if-jump-on-moon.json"
-   ]
-  },
-  {
-   "id": "bread-holes",
-   "title": "Why is bread full of tiny holes?",
-   "status": "queued",
-   "date": "2027-01-06",
-   "video_id": "",
-   "why": "food: surprising reason",
-   "proof": "",
-   "scripts": [
-    "queue/23-bread-holes.json"
-   ]
-  },
-  {
    "id": "sixty-minutes",
    "title": "Why does an hour have 60 minutes?",
    "status": "queued",
-   "date": "2027-01-06",
+   "date": "2027-01-07",
    "video_id": "",
    "why": "history: surprising reason",
    "proof": "",
@@ -426,10 +440,22 @@
    ]
   },
   {
+   "id": "what-if-jump-on-moon",
+   "title": "What if you jumped on the Moon?",
+   "status": "queued",
+   "date": "2027-01-07",
+   "video_id": "",
+   "why": "what if",
+   "proof": "his pick: oxygen-vanishing video (Dec 16)",
+   "scripts": [
+    "queue/23-what-if-jump-on-moon.json"
+   ]
+  },
+  {
    "id": "school-bus-yellow",
    "title": "Why are school buses yellow?",
    "status": "queued",
-   "date": "2027-01-07",
+   "date": "2027-01-08",
    "video_id": "",
    "why": "everyday object everyone sees daily, like lighthouse colors (1.3K)",
    "proof": "lighthouse colors (1.3K",
@@ -441,7 +467,7 @@
    "id": "velcro-burrs",
    "title": "How did a dog walk lead to Velcro?",
    "status": "queued",
-   "date": "2027-01-07",
+   "date": "2027-01-08",
    "video_id": "",
    "why": "inventions: surprising reason",
    "proof": "",
@@ -453,7 +479,7 @@
    "id": "what-if-earth-had-rings",
    "title": "What if Earth had rings like Saturn?",
    "status": "queued",
-   "date": "2027-01-08",
+   "date": "2027-01-09",
    "video_id": "",
    "why": "what if",
    "proof": "his pick: oxygen-vanishing video (Dec 16)",
@@ -465,7 +491,7 @@
    "id": "what-if-no-friction",
    "title": "What if friction disappeared?",
    "status": "queued",
-   "date": "2027-01-08",
+   "date": "2027-01-09",
    "video_id": "",
    "why": "what if",
    "proof": "his pick: oxygen-vanishing video (Dec 16)",
@@ -591,30 +617,6 @@
    "proof": "",
    "scripts": [
     "reserve/setaside-koala-fingerprints.json"
-   ]
-  },
-  {
-   "id": "setaside-mars-red",
-   "title": "Why is Mars red?",
-   "status": "reserve",
-   "date": "",
-   "video_id": "",
-   "why": "",
-   "proof": "",
-   "scripts": [
-    "reserve/setaside-mars-red.json"
-   ]
-  },
-  {
-   "id": "setaside-moon-same-face",
-   "title": "Why do we always see the same side of the Moon?",
-   "status": "reserve",
-   "date": "",
-   "video_id": "",
-   "why": "",
-   "proof": "",
-   "scripts": [
-    "reserve/setaside-moon-same-face.json"
    ]
   },
   {
@@ -801,26 +803,6 @@
    "video_id": "",
    "why": "weird animal or body fact",
    "proof": "wombat/toad 1K+",
-   "scripts": []
-  },
-  {
-   "id": "mars-red",
-   "title": "Do you know why Mars is red?",
-   "status": "new",
-   "date": "",
-   "video_id": "",
-   "why": "space: surprising reason",
-   "proof": "",
-   "scripts": []
-  },
-  {
-   "id": "moon-same-face",
-   "title": "Do you know why we always see the same side of the Moon?",
-   "status": "new",
-   "date": "",
-   "video_id": "",
-   "why": "space: surprising reason",
-   "proof": "",
    "scripts": []
   },
   {
@@ -1743,7 +1725,8 @@
    "slot": "12:00",
    "video_id": "vRYgK2LQnng",
    "topic": "00a-cant-tickle-yourself",
-   "note": "Uploaded with a publish time; goes public at the slot."
+   "note": "Uploaded with a publish time; goes public at the slot.",
+   "views": 0
   },
   {
    "file": "used/2026-12-26-1830-00b-honey-never-spoils.json",
@@ -1784,10 +1767,87 @@
    "slot": "18:30",
    "video_id": "vQAb-xd4TDM",
    "topic": "00b-honey-never-spoils",
-   "note": "Uploaded with a publish time; goes public at the slot."
+   "note": "Uploaded with a publish time; goes public at the slot.",
+   "views": 0
   },
   {
-   "file": "queue/02-archerfish.json",
+   "file": "queue/00a-phone-hello.json",
+   "title": "Why do we say hello when we answer the phone?",
+   "status": "queued",
+   "lines": [
+    "Do you know why we say hello when we answer the phone? It's a secret from long ago!",
+    "When the first phones were invented, nobody knew what to say... the inventor Alexander Graham Bell wanted everyone to shout Ahoy... wait for it...",
+    "Boom! Thomas Edison said hello instead, and it caught on so fast that everyone used it. Now you know why we say hello!"
+   ],
+   "scenes": [
+    {
+     "caption": "Why say HELLO?",
+     "seconds": 7
+    },
+    {
+     "caption": "Bell wanted... AHOY!",
+     "seconds": 7
+    },
+    {
+     "caption": "BOOM! Edison's hello won!",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science facts",
+    "history"
+   ],
+   "facts": [
+    "When the telephone was new in the 1870s, there was no standard greeting.",
+    "Alexander Graham Bell preferred 'Ahoy', the sailors' greeting.",
+    "Thomas Edison suggested 'Hello', and it became the word everyone used."
+   ],
+   "why_views": "history: surprising reason behind something kids know",
+   "subject": "history",
+   "order": 1,
+   "planned_date": "2026-12-27",
+   "slot": "12:00",
+   "topic": "phone-hello"
+  },
+  {
+   "file": "queue/00b-airplane-window-hole.json",
+   "title": "Why do airplane windows have a tiny hole?",
+   "status": "queued",
+   "lines": [
+    "Do you know why airplane windows have a tiny hole? It is a secret safety trick!",
+    "Wait... the window is really three panes. The hole lets air slip between them so only the outer pane takes the push.",
+    "Pop! No foggy glass, no cracked middle pane. Now you know why that tiny hole is your best friend in the sky!"
+   ],
+   "scenes": [
+    {
+     "caption": "A tiny hole... on purpose?",
+     "seconds": 6
+    },
+    {
+     "caption": "Three panes, one tiny hole",
+     "seconds": 7
+    },
+    {
+     "caption": "Pop! Clear and safe!",
+     "seconds": 6
+    }
+   ],
+   "tags": [
+    "airplane window",
+    "breather hole",
+    "why"
+   ],
+   "facts": [],
+   "why_views": "Hidden detail on a thing kids have seen, the type of the 1K airplane wing tips Short",
+   "subject": "everyday things",
+   "order": 2,
+   "planned_date": "2026-12-27",
+   "slot": "18:30",
+   "topic": "airplane-window-hole"
+  },
+  {
+   "file": "queue/01-archerfish.json",
    "title": "How does the archerfish shoot bugs out of the air?",
    "status": "queued",
    "lines": [
@@ -1817,13 +1877,13 @@
    "facts": [],
    "why_views": "Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake)",
    "subject": "animals",
-   "order": 1,
-   "planned_date": "2026-12-27",
+   "order": 3,
+   "planned_date": "2026-12-28",
    "slot": "12:00",
    "topic": "archerfish"
   },
   {
-   "file": "queue/03-what-if-earth-stopped-spinning.json",
+   "file": "queue/02-what-if-earth-stopped-spinning.json",
    "title": "What if Earth suddenly stopped spinning?",
    "status": "queued",
    "lines": [
@@ -1853,13 +1913,13 @@
    "facts": [],
    "why_views": "what if, like his pick: oxygen-vanishing video (Dec 16)",
    "subject": "what if",
-   "order": 2,
-   "planned_date": "2026-12-27",
+   "order": 4,
+   "planned_date": "2026-12-28",
    "slot": "18:30",
    "topic": "what-if-earth-stopped-spinning"
   },
   {
-   "file": "queue/04-steel-ship-floats.json",
+   "file": "queue/03-steel-ship-floats.json",
    "title": "Why does a steel nail sink but a giant steel ship float?",
    "status": "queued",
    "lines": [
@@ -1893,10 +1953,46 @@
    ],
    "why_views": "everyday science surprise, like roller coaster (1.1K)",
    "subject": "ships",
-   "order": 3,
-   "planned_date": "2026-12-28",
+   "order": 5,
+   "planned_date": "2026-12-29",
    "slot": "12:00",
    "topic": "steel-ship-floats"
+  },
+  {
+   "file": "queue/04-brain-freeze.json",
+   "title": "Why does ice cream give you brain freeze?",
+   "status": "queued",
+   "lines": [
+    "Do you know why ice cream gives you brain freeze? It is a secret alarm in your mouth!",
+    "Cold ice cream chills the roof of your mouth... the blood vessels there swell up fast... and a nerve sends a warning...",
+    "Boom! That's why your forehead hurts: your brain feels the mouth's warning up there. Press your warm tongue on the roof of your mouth to stop it. Now you know the brain freeze fix!"
+   ],
+   "scenes": [
+    {
+     "caption": "Why does brain freeze happen?",
+     "seconds": 7
+    },
+    {
+     "caption": "The roof of your mouth gets cold",
+     "seconds": 7
+    },
+    {
+     "caption": "BOOM! Warm tongue fix!",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "brain freeze",
+    "body",
+    "why"
+   ],
+   "facts": [],
+   "why_views": "Surprising reason behind something kids feel every day, the type that got 1K+ views (wrinkly fingers, stomach acid)",
+   "subject": "body",
+   "order": 6,
+   "planned_date": "2026-12-29",
+   "slot": "18:30",
+   "topic": "brain-freeze"
   },
   {
    "file": "queue/05-popsicle-accident.json",
@@ -1933,89 +2029,13 @@
    ],
    "why_views": "inventions: surprising reason behind something kids know",
    "subject": "inventions",
-   "order": 4,
-   "planned_date": "2026-12-28",
-   "slot": "18:30",
+   "order": 7,
+   "planned_date": "2026-12-30",
+   "slot": "12:00",
    "topic": "popsicle-accident"
   },
   {
-   "file": "queue/07-phone-hello.json",
-   "title": "Why do we say hello when we answer the phone?",
-   "status": "queued",
-   "lines": [
-    "Do you know why we say hello when we answer the phone? It's a secret from long ago!",
-    "When the first phones were invented, nobody knew what to say... the inventor Alexander Graham Bell wanted everyone to shout Ahoy... wait for it...",
-    "Boom! Thomas Edison said hello instead, and it caught on so fast that everyone used it. Now you know why we say hello!"
-   ],
-   "scenes": [
-    {
-     "caption": "Why say HELLO?",
-     "seconds": 7
-    },
-    {
-     "caption": "Bell wanted... AHOY!",
-     "seconds": 7
-    },
-    {
-     "caption": "BOOM! Edison's hello won!",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "why",
-    "science facts",
-    "history"
-   ],
-   "facts": [
-    "When the telephone was new in the 1870s, there was no standard greeting.",
-    "Alexander Graham Bell preferred 'Ahoy', the sailors' greeting.",
-    "Thomas Edison suggested 'Hello', and it became the word everyone used."
-   ],
-   "why_views": "history: surprising reason behind something kids know",
-   "subject": "history",
-   "order": 5,
-   "planned_date": "2026-12-29",
-   "slot": "12:00",
-   "topic": "phone-hello"
-  },
-  {
-   "file": "queue/08-brain-freeze.json",
-   "title": "Why does ice cream give you brain freeze?",
-   "status": "queued",
-   "lines": [
-    "Do you know why ice cream gives you brain freeze? It is a secret alarm in your mouth!",
-    "Cold ice cream chills the roof of your mouth... the blood vessels there swell up fast... and a nerve sends a warning...",
-    "Boom! That's why your forehead hurts: your brain feels the mouth's warning up there. Press your warm tongue on the roof of your mouth to stop it. Now you know the brain freeze fix!"
-   ],
-   "scenes": [
-    {
-     "caption": "Why does brain freeze happen?",
-     "seconds": 7
-    },
-    {
-     "caption": "The roof of your mouth gets cold",
-     "seconds": 7
-    },
-    {
-     "caption": "BOOM! Warm tongue fix!",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "brain freeze",
-    "body",
-    "why"
-   ],
-   "facts": [],
-   "why_views": "Surprising reason behind something kids feel every day, the type that got 1K+ views (wrinkly fingers, stomach acid)",
-   "subject": "body",
-   "order": 6,
-   "planned_date": "2026-12-29",
-   "slot": "18:30",
-   "topic": "brain-freeze"
-  },
-  {
-   "file": "queue/09-electric-eel.json",
+   "file": "queue/07-electric-eel.json",
    "title": "How does an electric eel zap harder than a wall plug?",
    "status": "queued",
    "lines": [
@@ -2045,49 +2065,13 @@
    "facts": [],
    "why_views": "Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake)",
    "subject": "animals",
-   "order": 7,
-   "planned_date": "2026-12-30",
-   "slot": "12:00",
-   "topic": "electric-eel"
-  },
-  {
-   "file": "queue/10-airplane-window-hole.json",
-   "title": "Why do airplane windows have a tiny hole?",
-   "status": "queued",
-   "lines": [
-    "Do you know why airplane windows have a tiny hole? It is a secret safety trick!",
-    "Wait... the window is really three panes. The hole lets air slip between them so only the outer pane takes the push.",
-    "Pop! No foggy glass, no cracked middle pane. Now you know why that tiny hole is your best friend in the sky!"
-   ],
-   "scenes": [
-    {
-     "caption": "A tiny hole... on purpose?",
-     "seconds": 6
-    },
-    {
-     "caption": "Three panes, one tiny hole",
-     "seconds": 7
-    },
-    {
-     "caption": "Pop! Clear and safe!",
-     "seconds": 6
-    }
-   ],
-   "tags": [
-    "airplane window",
-    "breather hole",
-    "why"
-   ],
-   "facts": [],
-   "why_views": "Hidden detail on a thing kids have seen, the type of the 1K airplane wing tips Short",
-   "subject": "everyday things",
    "order": 8,
    "planned_date": "2026-12-30",
    "slot": "18:30",
-   "topic": "airplane-window-hole"
+   "topic": "electric-eel"
   },
   {
-   "file": "queue/11-what-if-moon-disappeared.json",
+   "file": "queue/09-what-if-moon-disappeared.json",
    "title": "What if the Moon disappeared?",
    "status": "queued",
    "lines": [
@@ -2123,7 +2107,43 @@
    "topic": "what-if-moon-disappeared"
   },
   {
-   "file": "queue/12-ship-bulb-bow.json",
+   "file": "queue/10-bananas-curved.json",
+   "title": "Why are bananas curved?",
+   "status": "queued",
+   "lines": [
+    "Do you know why bananas are curved? They are hiding a secret race to the sun!",
+    "Baby bananas first grow pointing down... then they start to turn... and reach up... toward the sunlight...",
+    "Boom! That turn toward the light is why every banana bends into a curve. Now you know bananas grow toward the sun!"
+   ],
+   "scenes": [
+    {
+     "caption": "Why are bananas curved?",
+     "seconds": 7
+    },
+    {
+     "caption": "They turn toward the light",
+     "seconds": 7
+    },
+    {
+     "caption": "BOOM! Sun-seeking curve!",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "banana",
+    "plants",
+    "why"
+   ],
+   "facts": [],
+   "why_views": "Odd shape of an everyday food, the hidden-reason type that got 1K+ views",
+   "subject": "food",
+   "order": 10,
+   "planned_date": "2026-12-31",
+   "slot": "18:30",
+   "topic": "bananas-curved"
+  },
+  {
+   "file": "queue/11-ship-bulb-bow.json",
    "title": "Why do giant ships have a bulb under the front?",
    "status": "queued",
    "lines": [
@@ -2157,13 +2177,13 @@
    ],
    "why_views": "hidden reason behind a machine, like airplane wing tips (1K)",
    "subject": "ships",
-   "order": 10,
-   "planned_date": "2026-12-31",
-   "slot": "18:30",
+   "order": 11,
+   "planned_date": "2027-01-01",
+   "slot": "12:00",
    "topic": "ship-bulb-bow"
   },
   {
-   "file": "queue/13-goosebumps.json",
+   "file": "queue/12-goosebumps.json",
    "title": "Why do you get goosebumps?",
    "status": "queued",
    "lines": [
@@ -2193,13 +2213,13 @@
    "facts": [],
    "why_views": "Surprising reason behind something kids feel every day, the type that got 1K+ views (wrinkly fingers, stomach acid)",
    "subject": "body",
-   "order": 11,
+   "order": 12,
    "planned_date": "2027-01-01",
-   "slot": "12:00",
+   "slot": "18:30",
    "topic": "goosebumps"
   },
   {
-   "file": "queue/14-hagfish-slime.json",
+   "file": "queue/13-hagfish-slime.json",
    "title": "How does a hagfish fill a bucket with slime in seconds?",
    "status": "queued",
    "lines": [
@@ -2229,10 +2249,50 @@
    "facts": [],
    "why_views": "Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake)",
    "subject": "animals",
-   "order": 12,
-   "planned_date": "2027-01-01",
-   "slot": "18:30",
+   "order": 13,
+   "planned_date": "2027-01-02",
+   "slot": "12:00",
    "topic": "hagfish-slime"
+  },
+  {
+   "file": "queue/14-mars-red.json",
+   "title": "Why is Mars red?",
+   "status": "queued",
+   "lines": [
+    "Do you know why Mars looks red? The secret is all over its ground!",
+    "Mars is covered in dust and rocks... and those have lots of iron in them... wait for it...",
+    "Boom! The iron has turned to rust, just like an old bike left in the rain, so the whole planet looks red. Now you know the secret of the red planet!"
+   ],
+   "scenes": [
+    {
+     "caption": "Why is Mars RED?",
+     "seconds": 7
+    },
+    {
+     "caption": "Dust full of iron...",
+     "seconds": 7
+    },
+    {
+     "caption": "BOOM! A rusty planet!",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science facts",
+    "space"
+   ],
+   "facts": [
+    "Mars' surface dust and rocks contain a lot of iron.",
+    "That iron has combined with oxygen to form iron oxide, which is rust.",
+    "Rust is reddish, so Mars looks red."
+   ],
+   "why_views": "space: surprising reason behind something kids know",
+   "subject": "space",
+   "order": 14,
+   "planned_date": "2027-01-02",
+   "slot": "18:30",
+   "topic": "mars-red"
   },
   {
    "file": "queue/15-what-if-sun-vanished.json",
@@ -2265,8 +2325,8 @@
    "facts": [],
    "why_views": "what if, like his pick: oxygen-vanishing video (Dec 16)",
    "subject": "what if",
-   "order": 13,
-   "planned_date": "2027-01-02",
+   "order": 15,
+   "planned_date": "2027-01-03",
    "slot": "12:00",
    "topic": "what-if-sun-vanished"
   },
@@ -2305,49 +2365,13 @@
    ],
    "why_views": "how a machine works, like microwave (1K)",
    "subject": "inventions",
-   "order": 14,
-   "planned_date": "2027-01-02",
+   "order": 16,
+   "planned_date": "2027-01-03",
    "slot": "18:30",
    "topic": "submarine-dive"
   },
   {
-   "file": "queue/17-bananas-curved.json",
-   "title": "Why are bananas curved?",
-   "status": "queued",
-   "lines": [
-    "Do you know why bananas are curved? They are hiding a secret race to the sun!",
-    "Baby bananas first grow pointing down... then they start to turn... and reach up... toward the sunlight...",
-    "Boom! That turn toward the light is why every banana bends into a curve. Now you know bananas grow toward the sun!"
-   ],
-   "scenes": [
-    {
-     "caption": "Why are bananas curved?",
-     "seconds": 7
-    },
-    {
-     "caption": "They turn toward the light",
-     "seconds": 7
-    },
-    {
-     "caption": "BOOM! Sun-seeking curve!",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "banana",
-    "plants",
-    "why"
-   ],
-   "facts": [],
-   "why_views": "Odd shape of an everyday food, the hidden-reason type that got 1K+ views",
-   "subject": "food",
-   "order": 15,
-   "planned_date": "2027-01-03",
-   "slot": "12:00",
-   "topic": "bananas-curved"
-  },
-  {
-   "file": "queue/18-ship-knots.json",
+   "file": "queue/17-ship-knots.json",
    "title": "Why is ship speed measured in knots?",
    "status": "queued",
    "lines": [
@@ -2381,13 +2405,13 @@
    ],
    "why_views": "nautical word origin, like port and starboard (1.3K)",
    "subject": "history",
-   "order": 16,
-   "planned_date": "2027-01-03",
-   "slot": "18:30",
+   "order": 17,
+   "planned_date": "2027-01-04",
+   "slot": "12:00",
    "topic": "ship-knots"
   },
   {
-   "file": "queue/19-life-jacket-orange.json",
+   "file": "queue/18-life-jacket-orange.json",
    "title": "Why are life jackets bright orange?",
    "status": "queued",
    "lines": [
@@ -2421,13 +2445,13 @@
    ],
    "why_views": "everyday object reason, like lighthouse colors (1.3K)",
    "subject": "everyday things",
-   "order": 17,
+   "order": 18,
    "planned_date": "2027-01-04",
-   "slot": "12:00",
+   "slot": "18:30",
    "topic": "life-jacket-orange"
   },
   {
-   "file": "queue/20-what-if-tunnel-through-earth.json",
+   "file": "queue/19-what-if-tunnel-through-earth.json",
    "title": "What if you jumped into a tunnel through the Earth?",
    "status": "queued",
    "lines": [
@@ -2457,10 +2481,50 @@
    "facts": [],
    "why_views": "what if, like his pick: oxygen-vanishing video (Dec 16)",
    "subject": "what if",
-   "order": 18,
-   "planned_date": "2027-01-04",
-   "slot": "18:30",
+   "order": 19,
+   "planned_date": "2027-01-05",
+   "slot": "12:00",
    "topic": "what-if-tunnel-through-earth"
+  },
+  {
+   "file": "queue/20-bread-holes.json",
+   "title": "Why is bread full of tiny holes?",
+   "status": "queued",
+   "lines": [
+    "Do you know why bread is full of tiny holes? Tiny living helpers are hiding in it!",
+    "Bakers mix in yeast, which is alive... and it eats the sugar in the dough... wait for it...",
+    "Pop! The yeast makes bubbles of gas that puff up the dough, and baking locks the bubbles in place, so bread is full of holes. Now you know the secret of fluffy bread!"
+   ],
+   "scenes": [
+    {
+     "caption": "Why all the holes?",
+     "seconds": 7
+    },
+    {
+     "caption": "Yeast eats sugar...",
+     "seconds": 7
+    },
+    {
+     "caption": "POP! Gas bubbles!",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science facts",
+    "food"
+   ],
+   "facts": [
+    "Yeast is a tiny living fungus that eats sugar in dough.",
+    "It gives off carbon dioxide gas, which makes bubbles that the stretchy dough traps.",
+    "Baking sets the bread around the bubbles, leaving the holes."
+   ],
+   "why_views": "food: surprising reason behind something kids know",
+   "subject": "food",
+   "order": 20,
+   "planned_date": "2027-01-05",
+   "slot": "18:30",
+   "topic": "bread-holes"
   },
   {
    "file": "queue/21-slinky-accident.json",
@@ -2497,13 +2561,53 @@
    ],
    "why_views": "inventions: surprising reason behind something kids know",
    "subject": "inventions",
-   "order": 19,
-   "planned_date": "2027-01-05",
+   "order": 21,
+   "planned_date": "2027-01-06",
    "slot": "12:00",
    "topic": "slinky-accident"
   },
   {
-   "file": "queue/22-what-if-jump-on-moon.json",
+   "file": "queue/22-moon-same-face.json",
+   "title": "Why do we always see the same side of the Moon?",
+   "status": "queued",
+   "lines": [
+    "Do you know why we always see the same side of the Moon? The other side is always hiding!",
+    "The Moon is spinning... and it's going around the Earth too... wait for it...",
+    "Boom! It spins exactly once each time it goes around us, because Earth's pull slowed its spin long ago, so the same face always points at us. Now you know the Moon's secret!"
+   ],
+   "scenes": [
+    {
+     "caption": "Same face every night?",
+     "seconds": 7
+    },
+    {
+     "caption": "Spinning... and circling...",
+     "seconds": 7
+    },
+    {
+     "caption": "BOOM! One spin per trip!",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science facts",
+    "space"
+   ],
+   "facts": [
+    "The Moon turns once on its axis in the same time it takes to orbit Earth (about 27 days).",
+    "Earth's gravity slowed the Moon's spin long ago until the two matched. This is called tidal locking.",
+    "So the same side always faces Earth."
+   ],
+   "why_views": "space: surprising reason behind something kids know",
+   "subject": "space",
+   "order": 22,
+   "planned_date": "2027-01-06",
+   "slot": "18:30",
+   "topic": "moon-same-face"
+  },
+  {
+   "file": "queue/23-what-if-jump-on-moon.json",
    "title": "What if you jumped on the Moon?",
    "status": "queued",
    "lines": [
@@ -2533,50 +2637,10 @@
    "facts": [],
    "why_views": "what if, like his pick: oxygen-vanishing video (Dec 16)",
    "subject": "what if",
-   "order": 20,
-   "planned_date": "2027-01-05",
-   "slot": "18:30",
-   "topic": "what-if-jump-on-moon"
-  },
-  {
-   "file": "queue/23-bread-holes.json",
-   "title": "Why is bread full of tiny holes?",
-   "status": "queued",
-   "lines": [
-    "Do you know why bread is full of tiny holes? Tiny living helpers are hiding in it!",
-    "Bakers mix in yeast, which is alive... and it eats the sugar in the dough... wait for it...",
-    "Pop! The yeast makes bubbles of gas that puff up the dough, and baking locks the bubbles in place, so bread is full of holes. Now you know the secret of fluffy bread!"
-   ],
-   "scenes": [
-    {
-     "caption": "Why all the holes?",
-     "seconds": 7
-    },
-    {
-     "caption": "Yeast eats sugar...",
-     "seconds": 7
-    },
-    {
-     "caption": "POP! Gas bubbles!",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "why",
-    "science facts",
-    "food"
-   ],
-   "facts": [
-    "Yeast is a tiny living fungus that eats sugar in dough.",
-    "It gives off carbon dioxide gas, which makes bubbles that the stretchy dough traps.",
-    "Baking sets the bread around the bubbles, leaving the holes."
-   ],
-   "why_views": "food: surprising reason behind something kids know",
-   "subject": "food",
-   "order": 21,
-   "planned_date": "2027-01-06",
+   "order": 23,
+   "planned_date": "2027-01-07",
    "slot": "12:00",
-   "topic": "bread-holes"
+   "topic": "what-if-jump-on-moon"
   },
   {
    "file": "queue/24-sixty-minutes.json",
@@ -2613,8 +2677,8 @@
    ],
    "why_views": "history: surprising reason behind something kids know",
    "subject": "history",
-   "order": 22,
-   "planned_date": "2027-01-06",
+   "order": 24,
+   "planned_date": "2027-01-07",
    "slot": "18:30",
    "topic": "sixty-minutes"
   },
@@ -2653,8 +2717,8 @@
    ],
    "why_views": "everyday object everyone sees daily, like lighthouse colors (1.3K)",
    "subject": "everyday things",
-   "order": 23,
-   "planned_date": "2027-01-07",
+   "order": 25,
+   "planned_date": "2027-01-08",
    "slot": "12:00",
    "topic": "school-bus-yellow"
   },
@@ -2693,8 +2757,8 @@
    ],
    "why_views": "inventions: surprising reason behind something kids know",
    "subject": "inventions",
-   "order": 24,
-   "planned_date": "2027-01-07",
+   "order": 26,
+   "planned_date": "2027-01-08",
    "slot": "18:30",
    "topic": "velcro-burrs"
   },
@@ -2729,8 +2793,8 @@
    "facts": [],
    "why_views": "what if, like his pick: oxygen-vanishing video (Dec 16)",
    "subject": "what if",
-   "order": 25,
-   "planned_date": "2027-01-08",
+   "order": 27,
+   "planned_date": "2027-01-09",
    "slot": "12:00",
    "topic": "what-if-no-friction"
   },
@@ -2765,8 +2829,8 @@
    "facts": [],
    "why_views": "what if, like his pick: oxygen-vanishing video (Dec 16)",
    "subject": "what if",
-   "order": 26,
-   "planned_date": "2027-01-08",
+   "order": 28,
+   "planned_date": "2027-01-09",
    "slot": "18:30",
    "topic": "what-if-earth-had-rings"
   },
@@ -3109,80 +3173,6 @@
    "topic": "setaside-koala-fingerprints"
   },
   {
-   "file": "reserve/setaside-mars-red.json",
-   "title": "Why is Mars red?",
-   "status": "reserve",
-   "lines": [
-    "Do you know why Mars looks red? The secret is all over its ground!",
-    "Mars is covered in dust and rocks... and those have lots of iron in them... wait for it...",
-    "Boom! The iron has turned to rust, just like an old bike left in the rain, so the whole planet looks red. Now you know the secret of the red planet!"
-   ],
-   "scenes": [
-    {
-     "caption": "Why is Mars RED?",
-     "seconds": 7
-    },
-    {
-     "caption": "Dust full of iron...",
-     "seconds": 7
-    },
-    {
-     "caption": "BOOM! A rusty planet!",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "why",
-    "science facts",
-    "space"
-   ],
-   "facts": [
-    "Mars' surface dust and rocks contain a lot of iron.",
-    "That iron has combined with oxygen to form iron oxide, which is rust.",
-    "Rust is reddish, so Mars looks red."
-   ],
-   "why_views": "space: surprising reason behind something kids know",
-   "subject": "space",
-   "topic": "setaside-mars-red"
-  },
-  {
-   "file": "reserve/setaside-moon-same-face.json",
-   "title": "Why do we always see the same side of the Moon?",
-   "status": "reserve",
-   "lines": [
-    "Do you know why we always see the same side of the Moon? The other side is always hiding!",
-    "The Moon is spinning... and it's going around the Earth too... wait for it...",
-    "Boom! It spins exactly once each time it goes around us, because Earth's pull slowed its spin long ago, so the same face always points at us. Now you know the Moon's secret!"
-   ],
-   "scenes": [
-    {
-     "caption": "Same face every night?",
-     "seconds": 7
-    },
-    {
-     "caption": "Spinning... and circling...",
-     "seconds": 7
-    },
-    {
-     "caption": "BOOM! One spin per trip!",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "why",
-    "science facts",
-    "space"
-   ],
-   "facts": [
-    "The Moon turns once on its axis in the same time it takes to orbit Earth (about 27 days).",
-    "Earth's gravity slowed the Moon's spin long ago until the two matched. This is called tidal locking.",
-    "So the same side always faces Earth."
-   ],
-   "why_views": "space: surprising reason behind something kids know",
-   "subject": "space",
-   "topic": "setaside-moon-same-face"
-  },
-  {
    "file": "reserve/setaside-octopus-three-hearts.json",
    "title": "Why does an octopus have three hearts and blue blood?",
    "status": "reserve",
@@ -3287,11 +3277,27 @@
   }
  ],
  "channel": {
-  "checked": "2026-12-26 15:34Z",
+  "checked": "2026-12-26 16:49Z",
   "source": "YouTube Data API + YouTube Analytics API",
   "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
   "subscribers": 30,
   "videos": {
+   "vQAb-xd4TDM": {
+    "title": "Why does honey never go bad?",
+    "published": "2026-12-26",
+    "privacy": "private",
+    "views": 0,
+    "likes": 0,
+    "comments": 0
+   },
+   "vRYgK2LQnng": {
+    "title": "Why can't you tickle yourself?",
+    "published": "2026-12-26",
+    "privacy": "private",
+    "views": 0,
+    "likes": 0,
+    "comments": 0
+   },
    "lip-YrFfSOw": {
     "title": "What if all the oxygen on Earth vanished for 5 seconds?",
     "published": "2026-12-25",
@@ -3674,14 +3680,6 @@
     "privacy": "public",
     "views": 1260,
     "likes": 14,
-    "comments": 0
-   },
-   "g22f5GCd0OU": {
-    "title": "Why don't roller coasters fall off the track upside down?",
-    "published": "2026-12-03",
-    "privacy": "public",
-    "views": 1194,
-    "likes": 11,
     "comments": 0
    },
    "_KRkZ6D0094": {
