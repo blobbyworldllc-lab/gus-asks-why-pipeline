@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27 15:01Z",
+ "updated": "2026-12-27 17:19Z",
  "scored_shorts": 46,
  "alarm": {
   "state": "ok",
@@ -83,8 +83,8 @@
   },
   "topic": {
    "weird animal defenses": {
-    "n": 6,
-    "median": 2.083,
+    "n": 7,
+    "median": 2.024,
     "status": "best"
    },
    "animals": {
@@ -103,8 +103,8 @@
     "status": "live"
    },
    "body": {
-    "n": 10,
-    "median": 1.627,
+    "n": 9,
+    "median": 1.724,
     "status": "live"
    },
    "history": {
@@ -129,7 +129,7 @@
    },
    "ships": {
     "n": 3,
-    "median": 1.675,
+    "median": 1.566,
     "status": "live"
    },
    "what if": {
@@ -153,17 +153,17 @@
  },
  "next": [
   {
-   "short": 13,
-   "test_factor": null,
+   "short": 15,
+   "test_factor": "title",
    "want": {
     "length": "medium",
     "hook": "do you know question",
-    "title": "why",
+    "title": "what if",
     "voice": "af_heart"
    }
   },
   {
-   "short": 14,
+   "short": 16,
    "test_factor": null,
    "want": {
     "length": "medium",
@@ -174,7 +174,7 @@
   }
  ],
  "picked": [
-  "phone-hello",
-  "airplane-window-hole"
+  "popsicle-accident",
+  "mars-red"
  ]
 }

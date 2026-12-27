@@ -1,9 +1,33 @@
 {
- "checked": "2026-12-27 15:01Z",
+ "checked": "2026-12-27 17:19Z",
  "source": "YouTube Data API + YouTube Analytics API",
  "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
  "subscribers": 30,
  "videos": {
+  "T3sCbR8JEUI": {
+   "title": "Why do we say hello when we answer the phone?",
+   "published": "2026-12-27",
+   "privacy": "public",
+   "views": 9,
+   "likes": 2,
+   "comments": 0
+  },
+  "DD6rXV5YLZY": {
+   "title": "Why does this lizard squirt blood from its eyes? + 6 More Weird Science Answers",
+   "published": "2026-12-27",
+   "privacy": "public",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  "3yTIEbtz1Ug": {
+   "title": "Why do airplane windows have a tiny hole?",
+   "published": "2026-12-27",
+   "privacy": "private",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
   "vQAb-xd4TDM": {
    "title": "Why does honey never go bad?",
    "published": "2026-12-26",
@@ -396,20 +420,20 @@
    "likes": 2,
    "comments": 0
   },
-  "iSSsoSIFuog": {
-   "title": "Why do your fingers wrinkle in water?",
-   "published": "2026-12-03",
-   "privacy": "public",
-   "views": 1260,
-   "likes": 14,
-   "comments": 0
-  },
   "_KRkZ6D0094": {
    "title": "Why is San Francisco's Golden Gate Bridge orange, not gold?",
    "published": "2026-12-02",
    "privacy": "private",
    "views": 20,
    "likes": 2,
+   "comments": 0
+  },
+  "34DJFvviHSw": {
+   "title": "Why do wombats poop in cubes?",
+   "published": "2026-12-02",
+   "privacy": "public",
+   "views": 1372,
+   "likes": 14,
    "comments": 0
   },
   "tvnnZuHAZN4": {

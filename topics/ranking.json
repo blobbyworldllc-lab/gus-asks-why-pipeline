@@ -1,14 +1,14 @@
 {
- "checked": "2026-12-27 15:01Z",
+ "checked": "2026-12-27 17:19Z",
  "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
  "method": "views vs Shorts posted within 4 days x avg % watched vs channel median; winner 2+ Shorts and score >= 1.2, loser 3+ and < 0.75",
  "subjects": {
   "weird animal defenses": {
-   "n": 6,
-   "score": 2.08,
+   "n": 7,
+   "score": 2.02,
    "status": "winner",
    "weight": 3,
-   "views": 4933,
+   "views": 6305,
    "avg_view_pct": null,
    "best": "Why does this beetle shoot boiling spray from its bottom?"
   },
@@ -40,11 +40,11 @@
    "best": "How do microwave ovens heat food without getting hot?"
   },
   "body": {
-   "n": 10,
-   "score": 1.63,
+   "n": 9,
+   "score": 1.72,
    "status": "winner",
    "weight": 3,
-   "views": 3735,
+   "views": 2475,
    "avg_view_pct": null,
    "best": "Why doesn't your stomach acid digest your own stomach?"
   },
@@ -86,7 +86,7 @@
   },
   "ships": {
    "n": 3,
-   "score": 1.68,
+   "score": 1.57,
    "status": "winner",
    "weight": 3,
    "views": 3948,
@@ -252,9 +252,9 @@
    "title": "Why is every North Carolina lighthouse dressed differently?",
    "subject": "ships",
    "views": 1353,
-   "rel_views": 1.675,
+   "rel_views": 1.566,
    "rel_retention": 1.0,
-   "score": 1.675
+   "score": 1.566
   },
   "Ov2uuHSsMZM": {
    "title": "Why do you shiver when you have a high fever?",
@@ -272,13 +272,13 @@
    "rel_retention": 1.0,
    "score": 1.387
   },
-  "iSSsoSIFuog": {
-   "title": "Why do your fingers wrinkle in water?",
-   "subject": "body",
-   "views": 1260,
-   "rel_views": 1.276,
+  "34DJFvviHSw": {
+   "title": "Why do wombats poop in cubes?",
+   "subject": "weird animal defenses",
+   "views": 1372,
+   "rel_views": 1.362,
    "rel_retention": 1.0,
-   "score": 1.276
+   "score": 1.362
   },
   "YOP4DsEJkh4": {
    "title": "Why do stars twinkle at night, but planets don't?",
@@ -324,9 +324,9 @@
    "title": "How do chameleons actually change color?",
    "subject": "animals",
    "views": 157,
-   "rel_views": 0.746,
+   "rel_views": 0.751,
    "rel_retention": 1.0,
-   "score": 0.746
+   "score": 0.751
   },
   "r12whD5wVHw": {
    "title": "How do fire ants weave themselves into floating living rafts?",

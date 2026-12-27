@@ -35,16 +35,16 @@ Scored Shorts: 46. Retention: needs re-sign-in: channel key lacks yt-analytics.r
 ## topic
 | arm | Shorts | median score | status |
 |---|---|---|---|
-| weird animal defenses | 6 | 2.083 | best |
+| weird animal defenses | 7 | 2.024 | best |
 | animals | 8 | 0.699 | retired |
 | space | 4 | 0.757 | retired |
 | food | 2 | 1.149 | live |
-| body | 10 | 1.627 | live |
+| body | 9 | 1.724 | live |
 | history | 0 | - | untested |
 | inventions | 2 | 0.986 | live |
 | places | 5 | 0.552 | retired |
 | everyday things | 5 | 0.875 | retired |
-| ships | 3 | 1.675 | live |
+| ships | 3 | 1.566 | live |
 | what if | 1 | 0.06 | testing |
 
 ## voice
@@ -54,6 +54,6 @@ Scored Shorts: 46. Retention: needs re-sign-in: channel key lacks yt-analytics.r
 | af_bella | 0 | - | untested |
 
 ## Next Shorts
-- Short 13: best arms -> length=medium, hook=do you know question, title=why, voice=af_heart
-- Short 14: best arms -> length=medium, hook=do you know question, title=why, voice=af_heart
-- Queued first: phone-hello, airplane-window-hole
+- Short 15: TEST title -> length=medium, hook=do you know question, title=what if, voice=af_heart
+- Short 16: best arms -> length=medium, hook=do you know question, title=why, voice=af_heart
+- Queued first: popsicle-accident, mars-red
