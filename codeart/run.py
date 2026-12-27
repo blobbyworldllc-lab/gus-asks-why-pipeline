@@ -28,8 +28,12 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 CREDIT = "Emoji graphics: Twemoji, CC BY 4.0."
-OPENER = {"painter": "opener", "nocap": True, "min_dur": 4.0, "lead": 0.35,
-          "lines": ["Gus Asks Why.", "Tiny questions, true answers."]}
+# Channel promo (video rule: every video has one) as a short sign-off at the END, not a 4-second break right after
+# the hook: viewers decide in the first 1-3 seconds whether to swipe, so the story must keep moving (owner
+# 2026-12-27: the Shorts felt like the same shots over and over and "won't even pass for a basic video").
+OPENER = {"painter": "opener", "nocap": True, "min_dur": 2.4, "lead": 0.2,
+          "lines": ["Gus Asks Why.", "A new why every day."]}
+MAX_MIDDLE = 4            # middle scenes per Short: one per sentence, so the picture changes every few seconds
 FPS = 30
 
 
@@ -58,6 +62,119 @@ def sentences(line: str) -> list[str]:
     return [p for p in parts if p]
 
 
+def beats_of(line: str, split_long: bool = False) -> list[str]:
+    """Split a narration line into its spoken beats: sentences and "..." pauses (and, with split_long, a long
+    sentence at its colon or ", and"). A beat with nothing to show ("Boom!", "wait for it...") rides with the
+    next beat (or the one before it at the end), so no scene is ever an empty stage."""
+    sys.path.insert(0, str(HERE))
+    import autoplan
+    parts = [x for x in re.split(r"(?<=\.\.\.)\s+|(?<=\u2026)\s+|(?<=[.!?])\s+(?=[A-Z\"'])", line.strip()) if x.strip()]
+    if split_long:
+        cut = []
+        for x in parts:
+            if len(x.split()) > 12:
+                cut += [y for y in re.split(r"(?<=:)\s+|(?<=,)\s+(?=(?:and|so|because|just)\s)", x) if y.strip()]
+            else:
+                cut.append(x)
+        parts = cut
+    out: list[str] = []
+    carry = ""
+    for x in parts:
+        empty = re.fullmatch(r"\s*(and |so |but )?(wait( for it)?|then|and|boom|pop|bam|whoa)[,.!\u2026 ]*", x,
+                             flags=re.I) or not autoplan._has_content(x)
+        if empty:
+            if out and not re.match(r"\s*(boom|pop|bam|whoa)\b", x, flags=re.I):
+                out[-1] = out[-1] + " " + x
+            else:
+                carry = (carry + " " + x).strip()
+            continue
+        out.append((carry + " " + x).strip() if carry else x)
+        carry = ""
+    if carry:
+        out = out[:-1] + [out[-1] + " " + carry] if out else [carry]
+    return out
+
+
+def beat_scene(text: str, prev: str, used_e: set, n_beats: int) -> dict:
+    """One beat drawn for what it says: a number gets a stat card, a "this... then that..." beat a chain, an
+    exclamation a gag, anything else a labelled picture; never the same painter twice in a row."""
+    import autoplan
+    fill = next((e for e in autoplan.FILL_STEPS + ["🔍", "🧪", "🎯", "📌"] if e not in used_e), "👀")
+    emoji = autoplan.icon(text, fill)
+    if emoji in used_e:
+        emoji = fill
+    used_e.add(emoji)
+    num = re.search(r"(?<![\w.])(\d[\d,]*(?:\.\d+)?)(?![\w.])", text)
+    beats = autoplan._beats(text)
+    if num and prev != "g_stat":
+        val = float(num.group(1).replace(",", ""))
+        return {"painter": "g_stat", "emoji": emoji, "value": int(val) if val.is_integer() else val,
+                "label": autoplan._phrase(text, 18)}
+    if len(beats) >= 2 and prev != "g_chain" and n_beats <= 2:
+        steps, ue = [], set()
+        for j, b in enumerate(beats[:3]):
+            e = autoplan.icon(b, autoplan.FILL_STEPS[j])
+            if e in ue:
+                e = next(f for f in autoplan.FILL_STEPS if f not in ue)
+            ue.add(e)
+            steps.append({"emoji": e, "label": autoplan._phrase(b, 22)})
+        return {"painter": "g_chain", "steps": steps}
+    if text.rstrip().endswith("!") and prev != "g_gag":
+        return {"painter": "g_gag", "emoji": emoji, "stamp": autoplan._phrase(text, 18)}
+    if prev != "g_labels":
+        return {"painter": "g_labels", "emoji": emoji, "labels": [autoplan._phrase(text, 22)]}
+    return {"painter": "g_gag", "emoji": emoji, "stamp": autoplan._phrase(text, 18)}
+
+
+def beat_scenes(groups: list[list[str]], prev: str, used_e: set) -> list[dict]:
+    out = []
+    for g in groups:
+        sc = beat_scene(" ".join(g), prev, used_e, len(groups))
+        sc["lines"] = g
+        out.append(sc)
+        prev = sc["painter"]
+    return out
+
+
+def middle_scenes(line: str, d: dict) -> list[dict]:
+    """The middle narration as one scene per beat (the picture changes every few seconds), each drawn for what
+    that beat says. Every on-screen word is lifted from its own beat (sync rule 23). A one-beat middle keeps its
+    written draw plan."""
+    sys.path.insert(0, str(HERE))
+    sents = beats_of(line)
+    if len(sents) <= 1:
+        mid = dict(d["middle"])
+        return [dict(painter=mid.pop("painter"), lines=sentences(line), **mid)]
+    groups = [[x] for x in sents[:MAX_MIDDLE - 1]] + ([sents[MAX_MIDDLE - 1:]] if len(sents) >= MAX_MIDDLE else [])
+    used = {(d.get("hook") or {}).get("emoji", "")}
+    return beat_scenes(groups, "g_hook", used)
+
+
+def payoff_scenes(line: str, d: dict, prev: str, used_e: set) -> list[dict]:
+    """The answer line: the explanation beats get their own pictures, and the answer card comes on the beat that
+    says the answer (Dec 27 render: the card waited 10 s behind an empty stage while the answer was explained)."""
+    import sync
+    pay = dict(d["payoff"])
+    sents = beats_of(line, split_long=True)
+    ans = pay.get("answer", "")
+    j = len(sents) - 1                     # the answer card goes on the LAST beat that says the answer
+    for k in range(len(sents) - 1, -1, -1):
+        if ans and sync.spoken_at(ans, [(t, 0.0) for t in sync.tokens(sents[k])]):
+            j = k
+            break
+    if len(sents) <= 1:
+        return [dict(painter="g_payoff", lines=sentences(line), **pay)]
+    before = [[x] for x in sents[:j]][:MAX_MIDDLE]
+    if len(sents[:j]) > MAX_MIDDLE:
+        before[-1] = sents[MAX_MIDDLE - 1:j]
+    after = sents[j + 1:]
+    out = beat_scenes(before, prev, used_e) if before else []
+    if after and sum(len(x.split()) for x in after) <= 10:   # a short "Now you know ..." stays on the card
+        return out + [dict(painter="g_payoff", lines=sents[j:], **pay)]
+    out.append(dict(painter="g_payoff", lines=[sents[j]], **pay))
+    return out + beat_scenes([[x] for x in after], "g_payoff", used_e)
+
+
 def build_script(spec: dict) -> dict:
     d = spec.get("draw")
     if not d:
@@ -65,12 +182,11 @@ def build_script(spec: dict) -> dict:
     lines = spec["lines"]
     if len(lines) != 3:
         raise SystemExit(f"code-drawn Shorts need 3 narration lines, got {len(lines)}")
-    mid = dict(d["middle"])
-    painter = mid.pop("painter")
-    scenes = [dict(painter="g_hook", lines=sentences(lines[0]), **d["hook"]),
-              dict(OPENER),
-              dict(painter=painter, lines=sentences(lines[1]), **mid),
-              dict(painter="g_payoff", lines=sentences(lines[2]), **d["payoff"])]
+    scenes = [dict(painter="g_hook", lines=sentences(lines[0]), **d["hook"])]
+    scenes += middle_scenes(lines[1], d)
+    used = {sc.get("emoji") for sc in scenes} | {st.get("emoji") for sc in scenes for st in sc.get("steps", [])}
+    scenes += payoff_scenes(lines[2], d, scenes[-1]["painter"], used)
+    scenes.append(dict(OPENER))
     desc = spec.get("description", spec["title"])
     if CREDIT not in desc:
         desc = desc.rstrip() + "\n\nAnimated with code. Narration is an AI voice. " + CREDIT
