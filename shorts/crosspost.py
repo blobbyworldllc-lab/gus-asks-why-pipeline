@@ -8,7 +8,8 @@ ACTIVE in `.github/workflows/publish_video.yml` (`CROSSPOST_ENABLED=1`). Require
 
   python shorts/crosspost.py VIDEO.mp4 RECORD.json     -> posts one Short as a Facebook Reel and an Instagram Reel
 
-X is not wired: posting through X's API needs a developer account and may cost money, so it waits for the owner.
+Buffer (every connected channel: Instagram, Facebook, TikTok, X, Threads, Pinterest ...) gets the video itself,
+hosted on this repo's public 'crosspost-media' release so Buffer can fetch it.
 """
 from __future__ import annotations
 
@@ -67,7 +68,7 @@ def enabled(sec: dict) -> tuple[bool, str]:
     if os.environ.get("CROSSPOST_ENABLED") != "1":
         return False, "cross-posting is switched off"
     has_meta = bool(sec.get("META_PAGE_ID") and sec.get("META_PAGE_TOKEN"))
-    has_buf = bool(sec.get("BUFFER_ACCOUNT_1_TOKEN") or sec.get("BUFFER_ACCOUNT_2_TOKEN") or sec.get("BUFFER_GUS_TOKEN"))
+    has_buf = bool(any(sec.get(k) for k in BUFFER_KEYS))
     if not (has_meta or has_buf):
         return False, "no Meta or Buffer credentials set"
     return True, ""
@@ -144,12 +145,114 @@ def instagram_reel(sec: dict, video: Path, text: str, ig_user_id: str | None = N
 # takes a personal API key from publish.buffer.com/settings/api as Bearer auth.
 # Legacy REST OAuth access tokens are rejected here as "Access token is not valid".
 BUFFER_GQL = "https://api.buffer.com"
+# One Buffer login can hold several brands; never post this channel's Short on another brand's account.
+BRAND_EXCLUDE = ("ledger", "blobby")
+BUFFER_KEYS = ("BUFFER_GUS_TOKEN", "BUFFER_LEDGER_TOKEN", "BUFFER_ACCOUNT_1_TOKEN", "BUFFER_ACCOUNT_2_TOKEN")
+# Every connected Buffer channel gets the Short (owner 2026-12-27: Buffer posts the same video to Instagram,
+# Facebook, TikTok and the rest). YouTube is skipped: the pipeline uploads there itself.
+BUFFER_SKIP = {"youtube"}
+# These only take a video post; without a public video link they are skipped (and the log says so).
+BUFFER_VIDEO_ONLY = {"tiktok", "instagram", "youtube"}
+RELEASE_TAG = "crosspost-media"   # public release on this repo that hosts each Short's mp4 for Buffer to fetch
+KEEP_ASSETS = 40
+
+
+def public_video_url(sec: dict, video: Path) -> str:
+    """Host the mp4 as an asset on this repo's public 'crosspost-media' release and return its download link, so
+    Buffer can fetch the actual video. Free (GitHub's own storage); keeps the newest KEEP_ASSETS files."""
+    repo = os.environ.get("GITHUB_REPOSITORY", "")
+    tok = sec.get("github_token") or sec.get("GITHUB_TOKEN") or os.environ.get("GITHUB_TOKEN", "")
+    if not (repo and tok and video.exists()):
+        print("buffer: no public video link (not on GitHub Actions or no token); video-only channels are skipped")
+        return ""
+    api = f"https://api.github.com/repos/{repo}"
+    hdr = {"Authorization": f"Bearer {tok}", "Accept": "application/vnd.github+json"}
+    try:
+        r = requests.get(f"{api}/releases/tags/{RELEASE_TAG}", headers=hdr, timeout=30)
+        if r.status_code == 404:
+            r = requests.post(f"{api}/releases", headers=hdr, timeout=30, json={
+                "tag_name": RELEASE_TAG, "name": "Cross-post media",
+                "body": "Short videos hosted for cross-posting. Old files are removed automatically."})
+        r.raise_for_status()
+        rel = r.json()
+        name = f"{int(time.time())}-{video.name}"
+        up = requests.post(rel["upload_url"].split("{")[0], params={"name": name}, timeout=600,
+                           headers={**hdr, "Content-Type": "video/mp4"}, data=video.read_bytes())
+        up.raise_for_status()
+        url = up.json()["browser_download_url"]
+        assets = sorted(rel.get("assets", []), key=lambda a: a.get("created_at", ""), reverse=True)
+        for old in assets[KEEP_ASSETS - 1:]:
+            requests.delete(f"{api}/releases/assets/{old['id']}", headers=hdr, timeout=30)
+        print(f"buffer: video hosted at {url}")
+        return url
+    except Exception as e:
+        print(f"buffer: could not host the video ({e}); video-only channels are skipped")
+        return ""
+
+
+def _gql(hdr: dict, query: str, variables: dict | None = None) -> dict:
+    res = requests.post(BUFFER_GQL, json={"query": query, "variables": variables or {}}, headers=hdr, timeout=30).json()
+    if res.get("errors"):
+        raise RuntimeError("; ".join(str(e.get("message", e)) for e in res["errors"])[:300])
+    return res.get("data") or {}
+
+
+def _unwrap(t: dict) -> tuple[str, bool]:
+    is_list = False
+    while t and t.get("kind") in ("NON_NULL", "LIST"):
+        is_list = is_list or t["kind"] == "LIST"
+        t = t.get("ofType") or {}
+    return (t or {}).get("name", ""), is_list
+
+
+_TYPE_Q = ("query($n:String!){ __type(name:$n){ inputFields{ name type{ kind name ofType{ kind name "
+           "ofType{ kind name ofType{ kind name } } } } } } }")
+
+
+def _fields(hdr: dict, name: str) -> dict:
+    try:
+        data = _gql(hdr, _TYPE_Q, {"n": name})
+        return {f["name"]: f["type"] for f in ((data.get("__type") or {}).get("inputFields") or [])}
+    except Exception:
+        return {}
+
+
+def buffer_assets(hdr: dict, image_url: str, video_url: str):
+    """Build CreatePostInput.assets in whatever shape Buffer's schema says (read by introspection), so the video
+    itself is attached. Falls back to a list of {video|image: {url}} when the schema can't be read."""
+    if not (image_url or video_url):
+        return None
+    f = _fields(hdr, "CreatePostInput").get("assets")
+    if f:
+        tname, is_list = _unwrap(f)
+        sub = _fields(hdr, tname) if tname else {}
+        if is_list and sub:
+            if video_url and "video" in sub:
+                vf = _fields(hdr, _unwrap(sub["video"])[0])
+                v = {"url": video_url}
+                if image_url and "thumbnailUrl" in vf:
+                    v["thumbnailUrl"] = image_url
+                return [{"video": v}]
+            if image_url and "image" in sub:
+                return [{"image": {"url": image_url}}]
+        if not is_list and sub:
+            if video_url and "videos" in sub:
+                vf = _fields(hdr, _unwrap(sub["videos"])[0])
+                v = {"url": video_url}
+                if image_url and "thumbnailUrl" in vf:
+                    v["thumbnailUrl"] = image_url
+                return {"videos": [v]}
+            if image_url and "images" in sub:
+                return {"images": [{"url": image_url}]}
+    return [{"video": {"url": video_url}}] if video_url else [{"image": {"url": image_url}}]
 
 
 def buffer_post(sec: dict, rec: dict, text: str) -> dict[str, str]:
-    """Queue the Short on connected Buffer channels (X/Twitter, Threads, Pinterest)."""
+    """Queue the Short on every connected Buffer channel (Instagram, Facebook, TikTok, X, Threads, Pinterest,
+    LinkedIn ...), with the video attached. Every channel found, posted, skipped or refused is printed."""
     vid = rec.get("video_id", "")
     thumb = f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg" if vid else ""
+    video_url = rec.get("video_url", "")
     posted: dict[str, str] = {}
     q_org = "{ account { organizations { id } } }"
     q_ch = "query($orgId: OrganizationId!){ channels(input:{organizationId:$orgId}){ id service name } }"
@@ -157,31 +260,64 @@ def buffer_post(sec: dict, rec: dict, text: str) -> dict[str, str]:
         "mutation($input: CreatePostInput!){ createPost(input:$input){ "
         "... on PostActionSuccess{ post{ id } } ... on MutationError{ message } } }"
     )
-    for k in ("BUFFER_GUS_TOKEN", "BUFFER_ACCOUNT_1_TOKEN", "BUFFER_ACCOUNT_2_TOKEN"):
+    for k in BUFFER_KEYS:
         tok = sec.get(k)
         if not tok:
             continue
         hdr = {"Authorization": f"Bearer {tok}", "Content-Type": "application/json"}
         try:
-            orgs = requests.post(BUFFER_GQL, json={"query": q_org}, headers=hdr, timeout=15).json()["data"]["account"]["organizations"]
-            for org in orgs:
-                chs = requests.post(BUFFER_GQL, json={"query": q_ch, "variables": {"orgId": org["id"]}}, headers=hdr, timeout=15).json()["data"]["channels"]
-                for ch in chs:
-                    svc = ch.get("service", "")
-                    if svc not in ("twitter", "threads", "pinterest", "instagram"):
-                        continue
-                    msg = text[:265] if svc == "twitter" else text
-                    inp: dict = {"channelId": ch["id"], "text": msg, "mode": "addToQueue", "schedulingType": "automatic", "assets": []}
-                    if svc in ("pinterest", "instagram") and thumb:
-                        inp["assets"] = [{"image": {"url": thumb}}]
-                    res = requests.post(BUFFER_GQL, json={"query": mut, "variables": {"input": inp}}, headers=hdr, timeout=20).json()
-                    pid = (((res.get("data") or {}).get("createPost") or {}).get("post") or {}).get("id")
-                    if pid:
-                        posted[f"buffer_{svc}"] = pid
+            orgs = _gql(hdr, q_org)["account"]["organizations"]
         except Exception as e:
             # Name the secret (never its value) so a dead token is diagnosable.
             print(f"buffer {k} failed: {e}")
             continue
+        media = None
+        for org in orgs:
+            try:
+                chs = _gql(hdr, q_ch, {"orgId": org["id"]})["channels"]
+            except Exception as e:
+                print(f"buffer {k} channel list failed: {e}")
+                continue
+            print(f"buffer {k}: connected channels: " + (", ".join(sorted({c.get('service', '?') for c in chs})) or "none"))
+            for ch in chs:
+                svc = ch.get("service", "")
+                key = f"buffer_{svc}" if f"buffer_{svc}" not in posted else f"buffer_{svc}_{ch['id'][-4:]}"
+                if svc in BUFFER_SKIP:
+                    continue
+                if any(w in (ch.get("name") or "").lower() for w in BRAND_EXCLUDE):
+                    print(f"buffer skip {svc} '{ch.get('name')}': another brand's account")
+                    continue
+                if svc in BUFFER_VIDEO_ONLY and not video_url:
+                    print(f"buffer skip {svc}: needs the video and no public video link was made")
+                    continue
+                if svc == "instagram":                              # same one-a-day Instagram cap as the Meta path
+                    ok_ig, why_ig = can_post_instagram(vid)
+                    if not ok_ig:
+                        print(f"buffer skip instagram: {why_ig}")
+                        continue
+                if media is None:
+                    media = buffer_assets(hdr, thumb, video_url)
+                msg = text[:265] if svc == "twitter" else text
+                inp: dict = {"channelId": ch["id"], "text": msg, "mode": "addToQueue", "schedulingType": "automatic"}
+                if media:
+                    inp["assets"] = media
+                try:
+                    res = _gql(hdr, mut, {"input": inp})
+                    cp = res.get("createPost") or {}
+                    pid = (cp.get("post") or {}).get("id")
+                    if not pid and media and svc not in BUFFER_VIDEO_ONLY:   # text-capable channel: retry plain text
+                        print(f"buffer {svc} refused the video ({cp.get('message', '')}); posting text and link")
+                        inp.pop("assets", None)
+                        cp = _gql(hdr, mut, {"input": inp}).get("createPost") or {}
+                        pid = (cp.get("post") or {}).get("id")
+                    if pid:
+                        posted[key] = pid
+                        if svc == "instagram":
+                            record_instagram_post(vid)
+                    else:
+                        print(f"buffer {svc} refused: {cp.get('message', 'no post id returned')}")
+                except Exception as e:
+                    print(f"buffer {svc} failed: {e}")
     return posted
 
 
@@ -216,12 +352,14 @@ def main(argv: list[str]) -> int:
                 print("skip instagram: no IG user id resolved")
         except Exception as e:
             print(f"instagram failed: {e}")
-    if sec.get("BUFFER_GUS_TOKEN") or sec.get("BUFFER_ACCOUNT_1_TOKEN") or sec.get("BUFFER_ACCOUNT_2_TOKEN"):
+    if any(sec.get(k) for k in BUFFER_KEYS):
         try:
+            rec.setdefault("video_url", public_video_url(sec, video))
             out.update(buffer_post(sec, rec, text))
         except Exception as e:
             print(f"buffer failed: {e}")
     print(json.dumps(out))
+    print("crosspost posted to: " + (", ".join(sorted(out)) or "nothing"))
     return 0
 
 
