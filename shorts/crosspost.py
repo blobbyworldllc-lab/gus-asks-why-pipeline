@@ -145,6 +145,8 @@ def instagram_reel(sec: dict, video: Path, text: str, ig_user_id: str | None = N
 # takes a personal API key from publish.buffer.com/settings/api as Bearer auth.
 # Legacy REST OAuth access tokens are rejected here as "Access token is not valid".
 BUFFER_GQL = "https://api.buffer.com"
+# One Buffer login can hold several brands; never post this channel's Short on another brand's account.
+BRAND_EXCLUDE = ("ledger", "blobby")
 BUFFER_KEYS = ("BUFFER_GUS_TOKEN", "BUFFER_LEDGER_TOKEN", "BUFFER_ACCOUNT_1_TOKEN", "BUFFER_ACCOUNT_2_TOKEN")
 # Every connected Buffer channel gets the Short (owner 2026-12-27: Buffer posts the same video to Instagram,
 # Facebook, TikTok and the rest). YouTube is skipped: the pipeline uploads there itself.
@@ -281,6 +283,9 @@ def buffer_post(sec: dict, rec: dict, text: str) -> dict[str, str]:
                 svc = ch.get("service", "")
                 key = f"buffer_{svc}" if f"buffer_{svc}" not in posted else f"buffer_{svc}_{ch['id'][-4:]}"
                 if svc in BUFFER_SKIP:
+                    continue
+                if any(w in (ch.get("name") or "").lower() for w in BRAND_EXCLUDE):
+                    print(f"buffer skip {svc} '{ch.get('name')}': another brand's account")
                     continue
                 if svc in BUFFER_VIDEO_ONLY and not video_url:
                     print(f"buffer skip {svc}: needs the video and no public video link was made")

@@ -23,7 +23,7 @@ class Resp:
     def json(self): return self._d
 
 
-def fake_buffer(services, refuse=()):
+def fake_buffer(services, refuse=(), names=None):
     sent = []
 
     def post(url, json=None, headers=None, timeout=None, **k):
@@ -34,7 +34,7 @@ def fake_buffer(services, refuse=()):
         if "organizations" in q:
             return Resp({"data": {"account": {"organizations": [{"id": "org1"}]}}})
         if "channels(" in q:
-            return Resp({"data": {"channels": [{"id": f"ch_{s}", "service": s, "name": s} for s in services]}})
+            return Resp({"data": {"channels": [{"id": f"ch_{s}", "service": s, "name": (names or {}).get(s, s)} for s in services]}})
         inp = json["variables"]["input"]
         sent.append(inp)
         svc = inp["channelId"][3:]
@@ -96,3 +96,11 @@ def test_main_hosts_the_video_then_posts(monkeypatch, tmp_path):
     monkeypatch.setattr(crosspost, "buffer_post", lambda sec, rec, text: seen.setdefault("rec", rec) and {})
     assert crosspost.main([str(v), str(r)]) == 0
     assert seen["rec"]["video_url"] == "https://host/v.mp4"
+
+
+def test_other_brand_accounts_are_never_posted_to(monkeypatch, tmp_path):
+    monkeypatch.setattr(crosspost, "STATE_FILE", tmp_path / "ig.json")
+    post, sent = fake_buffer(["facebook", "tiktok"], names={"facebook": "gusaskswhy", "tiktok": "unseenledger"})
+    monkeypatch.setattr(crosspost.requests, "post", post)
+    out = crosspost.buffer_post({"BUFFER_GUS_TOKEN": "x"}, {"video_id": "a", "video_url": "u"}, "c")
+    assert set(out) == {"buffer_facebook"}
