@@ -151,10 +151,16 @@ def clean_bonus(chs: list[dict], ex: dict) -> dict:
 
 
 def shots(spec: dict) -> tuple[str, ...]:
-    """The shot sequence a code-drawn Short is built from (codeart/run.py build_script)."""
-    d = spec.get("draw") or {}
-    mid = (d.get("middle") or {}).get("painter", "?")
-    return ("g_hook", "opener", mid, "g_payoff")
+    """The shot sequence a code-drawn Short is built from (codeart/run.py build_script; one scene per beat since
+    2026-12-27). Scripts it can't read fall back to the old 4-shot template, which the gate holds."""
+    try:
+        sys.path.insert(0, str(ROOT / "codeart"))
+        import run as codeart_run
+        return tuple(sc["painter"] for sc in codeart_run.build_script(spec)["scenes"])
+    except (Exception, SystemExit):                                # noqa: BLE001
+        d = spec.get("draw") or {}
+        mid = (d.get("middle") or {}).get("painter", "?")
+        return ("g_hook", "opener", mid, "g_payoff")
 
 
 def quality_gate(chs: list[dict]) -> list[str]:
@@ -162,8 +168,7 @@ def quality_gate(chs: list[dict]) -> list[str]:
     shots chapter after chapter and made no sense as a video). Empty list = it may be built.
       - shots: no two chapters may share a shot sequence, and fixed template shots may not fill most of the video;
       - script: no repeated line anywhere (checked again with the bonus facts in run()).
-    Today every code-drawn Short is hook + opener + 1 middle painter + payoff, so this holds long videos until
-    chapters have their own scenes."""
+    Shorts built before 2026-12-27 are hook + opener + 1 middle painter + payoff, so a week of those is held."""
     out = []
     seqs = [shots(c["spec"]) for c in chs]
     if len(set(seqs)) < len(seqs):
