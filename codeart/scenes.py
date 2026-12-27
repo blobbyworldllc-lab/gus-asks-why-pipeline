@@ -71,6 +71,9 @@ class SceneTime:
 def camera(c, st, push=0.05, cx=W / 2, cy=H / 2, pan=0.0):
     """Slow push-in (and optional sideways pan) over the scene plus a small zoom punch on the cut."""
     k = 1 + push * ease(st.t / max(st.dur, 0.1)) + 0.035 * (1 - ease_out(st.t / 0.35))
+    for s0 in (st.sstart or [])[1:]:       # a small zoom punch on every new spoken beat, not only on the cut
+        if 0 <= st.t - s0 < 0.3:
+            k += 0.022 * (1 - ease_out((st.t - s0) / 0.3))
     pe = pan * ease(st.t / max(st.dur, 0.1))
     room = min(cx, W - cx)
     if pe and room > abs(pe):              # zoom in just enough that a pan never shows the canvas edge

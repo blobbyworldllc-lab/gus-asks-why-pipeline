@@ -651,10 +651,30 @@ def world(c, st, push=0.06, cy=H * 0.5, pan=None):
     i = st.sc.get("_i", 0)
     if SAFE:
         push, pan = 0.0, 0
-    camera(c, st, push=push, cy=cy, pan=(12 if i % 2 else -12) if pan is None else pan)
+    pan_px = (12 if i % 2 else -12) if pan is None else pan
+    camera(c, st, push=push, cy=cy, pan=pan_px)
     BACKDROPS[st.sc.get("_theme", "sky")](c, st)
+    depth(c, st, pan_px)
     yield
     c.restore()
+
+
+def depth(c, st, pan_px: float = 0.0) -> None:
+    """Two layers of soft drifting motes over the backdrop: the far layer small and slow, the near layer bigger
+    and faster and shifted against the camera pan, so the picture has depth (parallax) instead of a flat card.
+    Decoration only: never registered with the layout check, kept faint so text stays readable."""
+    if SAFE:
+        return
+    pe = pan_px * ease(st.t / max(st.dur, 0.1))
+    for layer, (n, r, speed, alpha, par) in enumerate(((22, 4.0, 18.0, 0.18, 0.0), (10, 9.0, 46.0, 0.22, 1.6))):
+        for j in range(n):
+            h = math.sin((j + 1) * 12.9898 + layer * 78.233) * 43758.5453
+            u, v = h - math.floor(h), (h * 7.31) - math.floor(h * 7.31)
+            x = (u * (W + 200) - 100 + pe * par + 14 * math.sin(st.T * 0.6 + j)) % (W + 200) - 100
+            y = (v * H - st.T * speed) % (H + 60) - 30
+            c.set_source_rgba(1, 1, 1, alpha * (0.6 + 0.4 * math.sin(st.T * 1.7 + j * 2.1)))
+            c.arc(x, y, r, 0, 2 * math.pi)
+            c.fill()
 
 
 def stat_text(pre: str, num: str, suf: str) -> str:

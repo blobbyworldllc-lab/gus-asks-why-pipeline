@@ -187,6 +187,12 @@ def build_script(spec: dict) -> dict:
     used = {sc.get("emoji") for sc in scenes} | {st.get("emoji") for sc in scenes for st in sc.get("steps", [])}
     scenes += payoff_scenes(lines[2], d, scenes[-1]["painter"], used)
     scenes.append(dict(OPENER))
+    import sync
+    for sc in scenes:                      # captions light up the words the picture shows (kinetic captions)
+        keys = {k for txt in sync.visual_texts(sc) for k in sync.keys(txt)}
+        if keys and not sc.get("hi"):
+            sc["hi"] = sorted({w.strip(".,!?;:'\"").lower() for line in sc["lines"] for w in line.split()
+                               if any(sync.same_word(k, w.strip(".,!?;:'\"").lower()) for k in keys)})
     desc = spec.get("description", spec["title"])
     if CREDIT not in desc:
         desc = desc.rstrip() + "\n\nAnimated with code. Narration is an AI voice. " + CREDIT

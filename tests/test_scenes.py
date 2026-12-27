@@ -68,3 +68,15 @@ def test_one_beat_middle_keeps_its_written_plan():
     sc = scenes_of(spec)
     assert [s["painter"] for s in sc] == ["g_hook", "g_labels", "g_payoff", "opener"]
     assert sc[1]["labels"] == ["VOICE BOX TWITCH"]
+
+
+def test_captions_light_up_the_words_the_picture_shows():
+    spec = {"title": "t", "lines": ["Why do cats purr?", "A nerve makes the voice box twitch... and it buzzes...",
+                                    "Now you know why cats purr!"],
+            "draw": {"hook": {"emoji": "🐱", "question": "CATS PURR?"},
+                     "middle": {"painter": "g_chain", "steps": [{"emoji": "⚡", "label": "VOICE BOX TWITCH"}]},
+                     "payoff": {"emoji": "🐱", "answer": "WHY CATS PURR"}}}
+    sc = scenes_of(spec)
+    hook = sc[0]
+    assert "cats" in hook["hi"] and "purr" in hook["hi"]
+    assert all(s.get("hi") for s in sc if s["painter"] not in ("opener",))
