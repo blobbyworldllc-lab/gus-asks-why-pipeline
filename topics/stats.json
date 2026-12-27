@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-26 16:49Z",
+ "checked": "2026-12-27 15:01Z",
  "source": "YouTube Data API + YouTube Analytics API",
  "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
  "subscribers": 30,
@@ -7,17 +7,17 @@
   "vQAb-xd4TDM": {
    "title": "Why does honey never go bad?",
    "published": "2026-12-26",
-   "privacy": "private",
-   "views": 0,
-   "likes": 0,
+   "privacy": "public",
+   "views": 52,
+   "likes": 1,
    "comments": 0
   },
   "vRYgK2LQnng": {
    "title": "Why can't you tickle yourself?",
    "published": "2026-12-26",
-   "privacy": "private",
-   "views": 0,
-   "likes": 0,
+   "privacy": "public",
+   "views": 61,
+   "likes": 1,
    "comments": 0
   },
   "lip-YrFfSOw": {
@@ -32,8 +32,8 @@
    "title": "Why does this lizard squirt blood from its eyes?",
    "published": "2026-12-25",
    "privacy": "public",
-   "views": 1155,
-   "likes": 9,
+   "views": 1286,
+   "likes": 11,
    "comments": 0
   },
   "4pxE3iY06iU": {
@@ -56,7 +56,7 @@
    "title": "Why does the sea cucumber shoot out its own guts?",
    "published": "2026-12-22",
    "privacy": "public",
-   "views": 1251,
+   "views": 1252,
    "likes": 7,
    "comments": 0
   },
@@ -120,7 +120,7 @@
    "title": "Why does the star-nosed mole have a star on its face?",
    "published": "2026-12-14",
    "privacy": "public",
-   "views": 50,
+   "views": 51,
    "likes": 1,
    "comments": 0
   },
@@ -168,7 +168,7 @@
    "title": "Why do storm clouds turn dark gray before it rains?",
    "published": "2026-12-11",
    "privacy": "public",
-   "views": 42,
+   "views": 44,
    "likes": 1,
    "comments": 0
   },
@@ -176,7 +176,7 @@
    "title": "Why do your feet get pins and needles when they fall asleep?",
    "published": "2026-12-11",
    "privacy": "public",
-   "views": 192,
+   "views": 193,
    "likes": 3,
    "comments": 0
   },

@@ -1,23 +1,23 @@
 {
- "updated": "2026-12-26 16:49Z",
- "scored_shorts": 44,
+ "updated": "2026-12-27 15:01Z",
+ "scored_shorts": 46,
  "alarm": {
   "state": "ok",
   "median_last7": 1198,
-  "median_prior7": 46,
-  "change_pct": 2504.3
+  "median_prior7": 45.0,
+  "change_pct": 2562.2
  },
  "factors": {
   "slot": {
    "12:00": {
-    "n": 2,
-    "median": 4.502,
+    "n": 3,
+    "median": 2.024,
     "status": "best"
    },
    "18:30": {
-    "n": 4,
-    "median": 3.561,
-    "status": "live"
+    "n": 5,
+    "median": 0.447,
+    "status": "retired"
    }
   },
   "length": {
@@ -27,26 +27,26 @@
     "status": "testing"
    },
    "medium": {
-    "n": 3,
-    "median": 6.969,
+    "n": 5,
+    "median": 1.97,
     "status": "best"
    },
    "long": {
     "n": 2,
-    "median": 3.351,
+    "median": 0.906,
     "status": "live"
    }
   },
   "hook": {
    "do you know question": {
-    "n": 6,
-    "median": 3.561,
+    "n": 7,
+    "median": 1.808,
     "status": "best"
    },
    "direct question": {
-    "n": 0,
-    "median": null,
-    "status": "untested"
+    "n": 1,
+    "median": 0.06,
+    "status": "testing"
    },
    "fact first, then question": {
     "n": 0,
@@ -56,13 +56,13 @@
   },
   "title": {
    "why": {
-    "n": 32,
-    "median": 1.459,
+    "n": 33,
+    "median": 1.531,
     "status": "best"
    },
    "how": {
     "n": 11,
-    "median": 0.736,
+    "median": 0.73,
     "status": "retired"
    },
    "do you know": {
@@ -71,9 +71,9 @@
     "status": "testing"
    },
    "what if": {
-    "n": 0,
-    "median": null,
-    "status": "untested"
+    "n": 1,
+    "median": 0.06,
+    "status": "testing"
    },
    "other": {
     "n": 0,
@@ -83,18 +83,18 @@
   },
   "topic": {
    "weird animal defenses": {
-    "n": 5,
-    "median": 2.281,
+    "n": 6,
+    "median": 2.083,
     "status": "best"
    },
    "animals": {
     "n": 8,
-    "median": 0.704,
+    "median": 0.699,
     "status": "retired"
    },
    "space": {
     "n": 4,
-    "median": 0.76,
+    "median": 0.757,
     "status": "retired"
    },
    "food": {
@@ -133,15 +133,15 @@
     "status": "live"
    },
    "what if": {
-    "n": 0,
-    "median": null,
-    "status": "untested"
+    "n": 1,
+    "median": 0.06,
+    "status": "testing"
    }
   },
   "voice": {
    "af_heart": {
-    "n": 6,
-    "median": 3.561,
+    "n": 8,
+    "median": 1.127,
     "status": "best"
    },
    "af_bella": {

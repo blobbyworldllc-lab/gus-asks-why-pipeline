@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-26 11:49 ET",
+ "updated": "2026-12-27 10:10 ET",
  "counts": {
-  "posted": 10,
+  "posted": 12,
   "held": 1,
   "deleted": 1,
-  "queued": 28,
+  "queued": 26,
   "reserve": 13
  },
  "ideas": [
@@ -58,7 +58,7 @@
    "scripts": [
     "used/2026-12-22-1830-01-sea-cucumber-guts.json"
    ],
-   "views": 1251
+   "views": 1252
   },
   {
    "id": "01-sloth-poop-answer",
@@ -97,7 +97,7 @@
    "scripts": [
     "used/2026-12-25-1200-00a-horned-lizard-blood.json"
    ],
-   "views": 1155
+   "views": 1286
   },
   {
    "id": "00b-what-if-oxygen-vanished",
@@ -123,7 +123,7 @@
    "scripts": [
     "used/2026-12-26-1200-00a-cant-tickle-yourself.json"
    ],
-   "views": 0
+   "views": 61
   },
   {
    "id": "00b-honey-never-spoils",
@@ -136,7 +136,31 @@
    "scripts": [
     "used/2026-12-26-1830-00b-honey-never-spoils.json"
    ],
-   "views": 0
+   "views": 52
+  },
+  {
+   "id": "00a-phone-hello",
+   "title": "Why do we say hello when we answer the phone?",
+   "status": "posted",
+   "date": "2026-12-27",
+   "video_id": "T3sCbR8JEUI",
+   "why": "",
+   "proof": "",
+   "scripts": [
+    "used/2026-12-27-1200-00a-phone-hello.json"
+   ]
+  },
+  {
+   "id": "00b-airplane-window-hole",
+   "title": "Why do airplane windows have a tiny hole?",
+   "status": "posted",
+   "date": "2026-12-27",
+   "video_id": "3yTIEbtz1Ug",
+   "why": "",
+   "proof": "",
+   "scripts": [
+    "used/2026-12-27-1830-00b-airplane-window-hole.json"
+   ]
   },
   {
    "id": "onion",
@@ -161,30 +185,6 @@
    "proof": "wombat cubes 1.3K",
    "scripts": [
     "used/2026-12-16-1830-sloth-poop.json"
-   ]
-  },
-  {
-   "id": "airplane-window-hole",
-   "title": "Why do airplane windows have a tiny hole?",
-   "status": "queued",
-   "date": "2026-12-27",
-   "video_id": "",
-   "why": "clever everyday reason",
-   "proof": "airplane wing tips 1K",
-   "scripts": [
-    "queue/00b-airplane-window-hole.json"
-   ]
-  },
-  {
-   "id": "phone-hello",
-   "title": "Why do we say hello when we answer the phone?",
-   "status": "queued",
-   "date": "2026-12-27",
-   "video_id": "",
-   "why": "history: surprising reason",
-   "proof": "",
-   "scripts": [
-    "queue/00a-phone-hello.json"
    ]
   },
   {
@@ -244,7 +244,7 @@
    "why": "weird animal or body fact",
    "proof": "lightning 1.1K",
    "scripts": [
-    "queue/07-electric-eel.json"
+    "queue/08-electric-eel.json"
    ]
   },
   {
@@ -656,6 +656,16 @@
    ]
   },
   {
+   "id": "airplane-window-hole",
+   "title": "Why is there a tiny hole in airplane windows?",
+   "status": "new",
+   "date": "",
+   "video_id": "",
+   "why": "clever everyday reason",
+   "proof": "airplane wing tips 1K",
+   "scripts": []
+  },
+  {
    "id": "axolotl-regrow",
    "title": "",
    "status": "new",
@@ -813,6 +823,16 @@
    "video_id": "",
    "why": "weird animal or body fact",
    "proof": "starfish 962",
+   "scripts": []
+  },
+  {
+   "id": "phone-hello",
+   "title": "Do you know why we say hello on the phone?",
+   "status": "new",
+   "date": "",
+   "video_id": "",
+   "why": "history: surprising reason",
+   "proof": "",
    "scripts": []
   },
   {
@@ -1532,7 +1552,7 @@
    "video_id": "SRxQWBusEqw",
    "topic": "01-sea-cucumber-guts",
    "note": "Uploaded with a publish time; goes public at the slot.",
-   "views": 1251
+   "views": 1252
   },
   {
    "file": "used/2026-12-24-1200-01-sloth-poop-answer.json",
@@ -1650,7 +1670,7 @@
    "video_id": "ZNjbeBJUEtM",
    "topic": "00a-horned-lizard-blood",
    "note": "Uploaded with a publish time; goes public at the slot.",
-   "views": 1155
+   "views": 1286
   },
   {
    "file": "used/2026-12-25-1830-00b-what-if-oxygen-vanished.json",
@@ -1726,7 +1746,7 @@
    "video_id": "vRYgK2LQnng",
    "topic": "00a-cant-tickle-yourself",
    "note": "Uploaded with a publish time; goes public at the slot.",
-   "views": 0
+   "views": 61
   },
   {
    "file": "used/2026-12-26-1830-00b-honey-never-spoils.json",
@@ -1768,12 +1788,12 @@
    "video_id": "vQAb-xd4TDM",
    "topic": "00b-honey-never-spoils",
    "note": "Uploaded with a publish time; goes public at the slot.",
-   "views": 0
+   "views": 52
   },
   {
-   "file": "queue/00a-phone-hello.json",
+   "file": "used/2026-12-27-1200-00a-phone-hello.json",
    "title": "Why do we say hello when we answer the phone?",
-   "status": "queued",
+   "status": "posted",
    "lines": [
     "Do you know why we say hello when we answer the phone? It's a secret from long ago!",
     "When the first phones were invented, nobody knew what to say... the inventor Alexander Graham Bell wanted everyone to shout Ahoy... wait for it...",
@@ -1805,15 +1825,16 @@
    ],
    "why_views": "history: surprising reason behind something kids know",
    "subject": "history",
-   "order": 1,
-   "planned_date": "2026-12-27",
+   "date": "2026-12-27",
    "slot": "12:00",
-   "topic": "phone-hello"
+   "video_id": "T3sCbR8JEUI",
+   "topic": "00a-phone-hello",
+   "note": "Uploaded with a publish time; goes public at the slot."
   },
   {
-   "file": "queue/00b-airplane-window-hole.json",
+   "file": "used/2026-12-27-1830-00b-airplane-window-hole.json",
    "title": "Why do airplane windows have a tiny hole?",
-   "status": "queued",
+   "status": "posted",
    "lines": [
     "Do you know why airplane windows have a tiny hole? It is a secret safety trick!",
     "Wait... the window is really three panes. The hole lets air slip between them so only the outer pane takes the push.",
@@ -1841,10 +1862,11 @@
    "facts": [],
    "why_views": "Hidden detail on a thing kids have seen, the type of the 1K airplane wing tips Short",
    "subject": "everyday things",
-   "order": 2,
-   "planned_date": "2026-12-27",
+   "date": "2026-12-27",
    "slot": "18:30",
-   "topic": "airplane-window-hole"
+   "video_id": "3yTIEbtz1Ug",
+   "topic": "00b-airplane-window-hole",
+   "note": "Uploaded with a publish time; goes public at the slot."
   },
   {
    "file": "queue/01-archerfish.json",
@@ -1877,7 +1899,7 @@
    "facts": [],
    "why_views": "Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake)",
    "subject": "animals",
-   "order": 3,
+   "order": 1,
    "planned_date": "2026-12-28",
    "slot": "12:00",
    "topic": "archerfish"
@@ -1913,7 +1935,7 @@
    "facts": [],
    "why_views": "what if, like his pick: oxygen-vanishing video (Dec 16)",
    "subject": "what if",
-   "order": 4,
+   "order": 2,
    "planned_date": "2026-12-28",
    "slot": "18:30",
    "topic": "what-if-earth-stopped-spinning"
@@ -1953,7 +1975,7 @@
    ],
    "why_views": "everyday science surprise, like roller coaster (1.1K)",
    "subject": "ships",
-   "order": 5,
+   "order": 3,
    "planned_date": "2026-12-29",
    "slot": "12:00",
    "topic": "steel-ship-floats"
@@ -1989,7 +2011,7 @@
    "facts": [],
    "why_views": "Surprising reason behind something kids feel every day, the type that got 1K+ views (wrinkly fingers, stomach acid)",
    "subject": "body",
-   "order": 6,
+   "order": 4,
    "planned_date": "2026-12-29",
    "slot": "18:30",
    "topic": "brain-freeze"
@@ -2029,13 +2051,13 @@
    ],
    "why_views": "inventions: surprising reason behind something kids know",
    "subject": "inventions",
-   "order": 7,
+   "order": 5,
    "planned_date": "2026-12-30",
    "slot": "12:00",
    "topic": "popsicle-accident"
   },
   {
-   "file": "queue/07-electric-eel.json",
+   "file": "queue/08-electric-eel.json",
    "title": "How does an electric eel zap harder than a wall plug?",
    "status": "queued",
    "lines": [
@@ -2065,7 +2087,7 @@
    "facts": [],
    "why_views": "Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake)",
    "subject": "animals",
-   "order": 8,
+   "order": 6,
    "planned_date": "2026-12-30",
    "slot": "18:30",
    "topic": "electric-eel"
@@ -2101,7 +2123,7 @@
    "facts": [],
    "why_views": "what if, like his pick: oxygen-vanishing video (Dec 16)",
    "subject": "what if",
-   "order": 9,
+   "order": 7,
    "planned_date": "2026-12-31",
    "slot": "12:00",
    "topic": "what-if-moon-disappeared"
@@ -2137,7 +2159,7 @@
    "facts": [],
    "why_views": "Odd shape of an everyday food, the hidden-reason type that got 1K+ views",
    "subject": "food",
-   "order": 10,
+   "order": 8,
    "planned_date": "2026-12-31",
    "slot": "18:30",
    "topic": "bananas-curved"
@@ -2177,7 +2199,7 @@
    ],
    "why_views": "hidden reason behind a machine, like airplane wing tips (1K)",
    "subject": "ships",
-   "order": 11,
+   "order": 9,
    "planned_date": "2027-01-01",
    "slot": "12:00",
    "topic": "ship-bulb-bow"
@@ -2213,7 +2235,7 @@
    "facts": [],
    "why_views": "Surprising reason behind something kids feel every day, the type that got 1K+ views (wrinkly fingers, stomach acid)",
    "subject": "body",
-   "order": 12,
+   "order": 10,
    "planned_date": "2027-01-01",
    "slot": "18:30",
    "topic": "goosebumps"
@@ -2249,7 +2271,7 @@
    "facts": [],
    "why_views": "Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake)",
    "subject": "animals",
-   "order": 13,
+   "order": 11,
    "planned_date": "2027-01-02",
    "slot": "12:00",
    "topic": "hagfish-slime"
@@ -2289,7 +2311,7 @@
    ],
    "why_views": "space: surprising reason behind something kids know",
    "subject": "space",
-   "order": 14,
+   "order": 12,
    "planned_date": "2027-01-02",
    "slot": "18:30",
    "topic": "mars-red"
@@ -2325,7 +2347,7 @@
    "facts": [],
    "why_views": "what if, like his pick: oxygen-vanishing video (Dec 16)",
    "subject": "what if",
-   "order": 15,
+   "order": 13,
    "planned_date": "2027-01-03",
    "slot": "12:00",
    "topic": "what-if-sun-vanished"
@@ -2365,7 +2387,7 @@
    ],
    "why_views": "how a machine works, like microwave (1K)",
    "subject": "inventions",
-   "order": 16,
+   "order": 14,
    "planned_date": "2027-01-03",
    "slot": "18:30",
    "topic": "submarine-dive"
@@ -2405,7 +2427,7 @@
    ],
    "why_views": "nautical word origin, like port and starboard (1.3K)",
    "subject": "history",
-   "order": 17,
+   "order": 15,
    "planned_date": "2027-01-04",
    "slot": "12:00",
    "topic": "ship-knots"
@@ -2445,7 +2467,7 @@
    ],
    "why_views": "everyday object reason, like lighthouse colors (1.3K)",
    "subject": "everyday things",
-   "order": 18,
+   "order": 16,
    "planned_date": "2027-01-04",
    "slot": "18:30",
    "topic": "life-jacket-orange"
@@ -2481,7 +2503,7 @@
    "facts": [],
    "why_views": "what if, like his pick: oxygen-vanishing video (Dec 16)",
    "subject": "what if",
-   "order": 19,
+   "order": 17,
    "planned_date": "2027-01-05",
    "slot": "12:00",
    "topic": "what-if-tunnel-through-earth"
@@ -2521,7 +2543,7 @@
    ],
    "why_views": "food: surprising reason behind something kids know",
    "subject": "food",
-   "order": 20,
+   "order": 18,
    "planned_date": "2027-01-05",
    "slot": "18:30",
    "topic": "bread-holes"
@@ -2561,7 +2583,7 @@
    ],
    "why_views": "inventions: surprising reason behind something kids know",
    "subject": "inventions",
-   "order": 21,
+   "order": 19,
    "planned_date": "2027-01-06",
    "slot": "12:00",
    "topic": "slinky-accident"
@@ -2601,7 +2623,7 @@
    ],
    "why_views": "space: surprising reason behind something kids know",
    "subject": "space",
-   "order": 22,
+   "order": 20,
    "planned_date": "2027-01-06",
    "slot": "18:30",
    "topic": "moon-same-face"
@@ -2637,7 +2659,7 @@
    "facts": [],
    "why_views": "what if, like his pick: oxygen-vanishing video (Dec 16)",
    "subject": "what if",
-   "order": 23,
+   "order": 21,
    "planned_date": "2027-01-07",
    "slot": "12:00",
    "topic": "what-if-jump-on-moon"
@@ -2677,7 +2699,7 @@
    ],
    "why_views": "history: surprising reason behind something kids know",
    "subject": "history",
-   "order": 24,
+   "order": 22,
    "planned_date": "2027-01-07",
    "slot": "18:30",
    "topic": "sixty-minutes"
@@ -2717,7 +2739,7 @@
    ],
    "why_views": "everyday object everyone sees daily, like lighthouse colors (1.3K)",
    "subject": "everyday things",
-   "order": 25,
+   "order": 23,
    "planned_date": "2027-01-08",
    "slot": "12:00",
    "topic": "school-bus-yellow"
@@ -2757,7 +2779,7 @@
    ],
    "why_views": "inventions: surprising reason behind something kids know",
    "subject": "inventions",
-   "order": 26,
+   "order": 24,
    "planned_date": "2027-01-08",
    "slot": "18:30",
    "topic": "velcro-burrs"
@@ -2793,7 +2815,7 @@
    "facts": [],
    "why_views": "what if, like his pick: oxygen-vanishing video (Dec 16)",
    "subject": "what if",
-   "order": 27,
+   "order": 25,
    "planned_date": "2027-01-09",
    "slot": "12:00",
    "topic": "what-if-no-friction"
@@ -2829,7 +2851,7 @@
    "facts": [],
    "why_views": "what if, like his pick: oxygen-vanishing video (Dec 16)",
    "subject": "what if",
-   "order": 28,
+   "order": 26,
    "planned_date": "2027-01-09",
    "slot": "18:30",
    "topic": "what-if-earth-had-rings"
@@ -3277,7 +3299,7 @@
   }
  ],
  "channel": {
-  "checked": "2026-12-26 16:49Z",
+  "checked": "2026-12-27 15:01Z",
   "source": "YouTube Data API + YouTube Analytics API",
   "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
   "subscribers": 30,
@@ -3285,17 +3307,17 @@
    "vQAb-xd4TDM": {
     "title": "Why does honey never go bad?",
     "published": "2026-12-26",
-    "privacy": "private",
-    "views": 0,
-    "likes": 0,
+    "privacy": "public",
+    "views": 52,
+    "likes": 1,
     "comments": 0
    },
    "vRYgK2LQnng": {
     "title": "Why can't you tickle yourself?",
     "published": "2026-12-26",
-    "privacy": "private",
-    "views": 0,
-    "likes": 0,
+    "privacy": "public",
+    "views": 61,
+    "likes": 1,
     "comments": 0
    },
    "lip-YrFfSOw": {
@@ -3310,8 +3332,8 @@
     "title": "Why does this lizard squirt blood from its eyes?",
     "published": "2026-12-25",
     "privacy": "public",
-    "views": 1155,
-    "likes": 9,
+    "views": 1286,
+    "likes": 11,
     "comments": 0
    },
    "4pxE3iY06iU": {
@@ -3334,7 +3356,7 @@
     "title": "Why does the sea cucumber shoot out its own guts?",
     "published": "2026-12-22",
     "privacy": "public",
-    "views": 1251,
+    "views": 1252,
     "likes": 7,
     "comments": 0
    },
@@ -3398,7 +3420,7 @@
     "title": "Why does the star-nosed mole have a star on its face?",
     "published": "2026-12-14",
     "privacy": "public",
-    "views": 50,
+    "views": 51,
     "likes": 1,
     "comments": 0
    },
@@ -3446,7 +3468,7 @@
     "title": "Why do storm clouds turn dark gray before it rains?",
     "published": "2026-12-11",
     "privacy": "public",
-    "views": 42,
+    "views": 44,
     "likes": 1,
     "comments": 0
    },
@@ -3454,7 +3476,7 @@
     "title": "Why do your feet get pins and needles when they fall asleep?",
     "published": "2026-12-11",
     "privacy": "public",
-    "views": 192,
+    "views": 193,
     "likes": 3,
     "comments": 0
    },

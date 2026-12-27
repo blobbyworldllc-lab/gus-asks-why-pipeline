@@ -1,0 +1,54 @@
+{
+ "tries": 1,
+ "status": "uploaded",
+ "video_id": "DD6rXV5YLZY",
+ "title": "Why does this lizard squirt blood from its eyes? + 6 More Weird Science Answers",
+ "publish_at": "2026-12-27T16:00:00Z",
+ "thumbnail": "not set: <HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=DD6rXV5YLZY&alt=json&uploadType=media returned \"The authe",
+ "seconds": 254.4,
+ "extras": "fallback",
+ "chapters": [
+  {
+   "video_id": "ZNjbeBJUEtM",
+   "title": "Why does this lizard squirt blood from its eyes?",
+   "views_then": 1286,
+   "bonus": ""
+  },
+  {
+   "video_id": "SRxQWBusEqw",
+   "title": "Why does the sea cucumber shoot out its own guts?",
+   "views_then": 1252,
+   "bonus": ""
+  },
+  {
+   "video_id": "4pxE3iY06iU",
+   "title": "Why do ships have one red light and one green light?",
+   "views_then": 1198,
+   "bonus": ""
+  },
+  {
+   "video_id": "lip-YrFfSOw",
+   "title": "What if all the oxygen on Earth vanished for 5 seconds?",
+   "views_then": 73,
+   "bonus": ""
+  },
+  {
+   "video_id": "vRYgK2LQnng",
+   "title": "Why can't you tickle yourself?",
+   "views_then": 61,
+   "bonus": ""
+  },
+  {
+   "video_id": "vQAb-xd4TDM",
+   "title": "Why does honey never go bad?",
+   "views_then": 52,
+   "bonus": ""
+  },
+  {
+   "video_id": "1xDDqZ7FX9I",
+   "title": "Why do sloths climb all the way down to poop?",
+   "views_then": 5,
+   "bonus": ""
+  }
+ ]
+}

@@ -1,65 +1,60 @@
 {
- "title": "Why does honey never go bad?",
- "description": "Do you know why honey never goes bad?\nNew why, every day. #Shorts #Why #ScienceFacts",
+ "title": "Why do airplane windows have a tiny hole?",
+ "description": "Do you know why airplane windows have a tiny hole?\nNew why, every day. #Shorts #Why #ScienceFacts",
  "tags": [
-  "why",
-  "science facts",
-  "food"
+  "airplane window",
+  "breather hole",
+  "why"
  ],
  "lines": [
-  "Do you know why honey can sit on a shelf for years and never go bad? It has a secret shield!",
-  "Germs love sweet food... but honey has almost no water in it... and wait for it...",
-  "Boom! Germs dry out and can't grow in honey, because it's so thick and sugary and bees add a tiny germ fighter too. Now you know honey's secret!"
+  "Do you know why airplane windows have a tiny hole? It is a secret safety trick!",
+  "Wait... the window is really three panes. The hole lets air slip between them so only the outer pane takes the push.",
+  "Pop! No foggy glass, no cracked middle pane. Now you know why that tiny hole is your best friend in the sky!"
  ],
  "scenes": [
   {
    "file": "scene1.mp4",
-   "seconds": 7,
-   "caption": "Honey never goes bad?",
-   "scene_prompt": "Gus Asks Why cartoon style, same Gus face every scene, 9:16 vertical, bright pastel, clear motion. Show exactly this: Do you know why honey can sit on a shelf for years and never go bad? It has a secret shield! No text in the picture."
+   "seconds": 6,
+   "caption": "A tiny hole... on purpose?",
+   "scene_prompt": "Gus Asks Why cartoon style, same Gus face every scene, 9:16 vertical, bright pastel, clear motion. Show exactly this: Do you know why airplane windows have a tiny hole? It is a secret safety trick! No text in the picture."
   },
   {
    "file": "scene2.mp4",
    "seconds": 7,
-   "caption": "Almost no water...",
-   "scene_prompt": "Gus Asks Why cartoon style, same Gus face every scene, 9:16 vertical, bright pastel, clear motion. Show exactly this: Germs love sweet food... but honey has almost no water in it... and wait for it... No text in the picture."
+   "caption": "Three panes, one tiny hole",
+   "scene_prompt": "Gus Asks Why cartoon style, same Gus face every scene, 9:16 vertical, bright pastel, clear motion. Show exactly this: Wait... the window is really three panes. The hole lets air slip between them so only the outer pane takes the push. No text in the picture."
   },
   {
    "file": "scene3.mp4",
-   "seconds": 7,
-   "caption": "BOOM! Germs can't grow!",
-   "scene_prompt": "Gus Asks Why cartoon style, same Gus face every scene, 9:16 vertical, bright pastel, clear motion. Show exactly this: Boom! Germs dry out and can't grow in honey, because it's so thick and sugary and bees add a tiny germ fighter too. Now you know honey's secret! No text in the picture."
+   "seconds": 6,
+   "caption": "Pop! Clear and safe!",
+   "scene_prompt": "Gus Asks Why cartoon style, same Gus face every scene, 9:16 vertical, bright pastel, clear motion. Show exactly this: Pop! No foggy glass, no cracked middle pane. Now you know why that tiny hole is your best friend in the sky! No text in the picture."
   }
  ],
- "facts": [
-  "Honey has very little water and lots of sugar, which pulls water out of germs.",
-  "It is also a little acidic, and an enzyme from bees makes a small amount of hydrogen peroxide.",
-  "Honey thousands of years old has been found in ancient Egyptian tombs, still unspoiled."
- ],
- "why_views": "food: surprising reason behind something kids know",
- "subject": "food",
+ "subject": "everyday things",
+ "why_views": "Hidden detail on a thing kids have seen, the type of the 1K airplane wing tips Short",
  "draw": {
-  "theme": "forest",
+  "theme": "city",
   "hook": {
-   "emoji": "\ud83c\udf6f",
-   "question": "HONEY CAN SIT ON A SHELF?"
+   "emoji": "\u2708\ufe0f",
+   "question": "AIRPLANE WINDOWS?"
   },
   "middle": {
    "painter": "g_chain",
    "steps": [
     {
-     "emoji": "\ud83e\udda0",
-     "label": "GERMS LOVE SWEET FOOD"
+     "emoji": "\ud83e\ude9f",
+     "label": "WINDOW IS REALLY THREE"
     },
     {
-     "emoji": "\ud83c\udf6f",
-     "label": "HONEY"
+     "emoji": "\ud83d\udd73\ufe0f",
+     "label": "HOLE LETS AIR SLIP"
     }
    ]
   },
   "payoff": {
-   "emoji": "\ud83e\udda0",
-   "answer": "GERMS DRY OUT AND CAN'T GROW IN HONEY"
+   "emoji": "\ud83d\udd73\ufe0f",
+   "answer": "TINY HOLE IS YOUR BEST FRIEND IN THE SKY"
   }
  },
  "draw_source": "autoplan",
@@ -67,8 +62,8 @@
   "tts": "kokoro",
   "voice": "af_heart"
  },
- "id": "honey-never-spoils-2026-12-26-1830",
- "date": "2026-12-26",
+ "id": "airplane-window-hole-2026-12-27-1830",
+ "date": "2026-12-27",
  "publish_time_et": "18:30",
- "queue_file": "00b-honey-never-spoils.json"
+ "queue_file": "00b-airplane-window-hole.json"
 }
