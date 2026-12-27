@@ -6,8 +6,11 @@ Monday as a catch-up if Sunday failed. One record per week in topics/weekly/<sun
 
 What makes it its own video, not a re-upload (YouTube does not pay for mass-produced repeats):
   narrated intro, one chapter per Short (best first), a narrated bonus fact after each chapter that the Short
-  never said (one Gemini text call, then a fact-check call; a failed or missing fact falls back to a recap
-  of that chapter's answer), a narrated recap, its own title, chapter timestamps and thumbnail.
+  never said (one Gemini text call, then a fact-check call; a chapter with no checked fact gets no card at
+  all), a narrated recap, its own title, chapter timestamps and thumbnail.
+Nothing is said twice (owner 2026-12-27: the first video re-read each Short's answer right after the Short said
+it, with the same words on screen): every spoken line is checked against every other spoken line and against each
+Short's own script, and a card never shows the sentence being read out (see no_repeats / screen_ok below).
 Cost: two Gemini text calls a week. Rendering is free (code-drawn Shorts, ffmpeg).
 """
 from __future__ import annotations
@@ -49,7 +52,7 @@ def due(today: dt.date) -> dt.date | None:
     rec = record_for(sun)
     if rec.exists():
         r = json.loads(rec.read_text())
-        if r.get("video_id") or r.get("status") == "skipped" or r.get("tries", 0) >= MAX_TRIES:
+        if r.get("video_id") or r.get("status") in ("skipped", "held") or r.get("tries", 0) >= MAX_TRIES:
             return None
     return sun
 
@@ -90,6 +93,92 @@ def answer_of(spec: dict) -> str:
     return last + "." if last else spec.get("title", "")
 
 
+def _words(t: str) -> list[str]:
+    return re.findall(r"[a-z0-9']+", str(t).lower())
+
+
+def similar(a: str, b: str, limit: float = 0.6) -> bool:
+    """True when two lines say the same thing: same words in a similar order, or most of the shorter line's
+    content words inside the longer one."""
+    import difflib
+    wa, wb = _words(a), _words(b)
+    if not wa or not wb:
+        return False
+    if difflib.SequenceMatcher(None, wa, wb).ratio() >= limit:
+        return True
+    stop = {"the", "a", "an", "and", "of", "to", "is", "it", "in", "that", "its", "it's", "so", "on", "for", "you",
+            "your", "they", "their", "this", "are", "do", "does", "why", "what", "now", "know", "boom", "with"}
+    ca, cb = set(wa) - stop, set(wb) - stop
+    small, big = (ca, cb) if len(ca) <= len(cb) else (cb, ca)
+    return len(small) >= 3 and len(small & big) / len(small) >= 0.75
+
+
+def no_repeats(lines: list[str]) -> list[tuple[str, str]]:
+    """Every pair of spoken lines in a long video that repeat each other (empty list = clean)."""
+    lines = [str(x) for x in lines if str(x).strip()]
+    return [(a, b) for i, a in enumerate(lines) for b in lines[i + 1:] if similar(a, b)]
+
+
+def screen_ok(screen: str, spoken: str) -> bool:
+    """A card's on-screen text must not just be the sentence the narrator is reading."""
+    return not (screen.strip() and spoken.strip() and similar(screen, spoken, 0.5))
+
+
+def spoken_lines(chs: list[dict], ex: dict) -> list[str]:
+    """Everything the long video says, in order: intro, each Short's own lines, its bonus fact, outro."""
+    out = [ex.get("intro", "")]
+    for c in chs:
+        out += [str(x) for x in c["spec"].get("lines", [])]
+        out.append(ex.get("bonus", {}).get(c["video_id"], ""))
+    return out + [ex.get("outro", "")]
+
+
+def clean_bonus(chs: list[dict], ex: dict) -> dict:
+    """Drop any bonus fact that repeats its own Short, another Short, another fact, the intro or the outro."""
+    kept: dict = {}
+    for c in chs:
+        f = ex.get("bonus", {}).get(c["video_id"], "")
+        if not f:
+            continue
+        others = [ex.get("intro", ""), ex.get("outro", ""), c["title"], *kept.values()]
+        others += [str(x) for o in chs for x in o["spec"].get("lines", [])]
+        hit = next((o for o in others if similar(f, o)), None)
+        if hit:
+            print(f"weekly: bonus fact for {c['video_id']} dropped, it repeats: {hit[:80]}")
+        else:
+            kept[c["video_id"]] = f
+    return dict(ex, bonus=kept)
+
+
+def shots(spec: dict) -> tuple[str, ...]:
+    """The shot sequence a code-drawn Short is built from (codeart/run.py build_script)."""
+    d = spec.get("draw") or {}
+    mid = (d.get("middle") or {}).get("painter", "?")
+    return ("g_hook", "opener", mid, "g_payoff")
+
+
+def quality_gate(chs: list[dict]) -> list[str]:
+    """Problems that stop a long video from being built or posted (owner 2026-12-27: the first one reused the same
+    shots chapter after chapter and made no sense as a video). Empty list = it may be built.
+      - shots: no two chapters may share a shot sequence, and fixed template shots may not fill most of the video;
+      - script: no repeated line anywhere (checked again with the bonus facts in run()).
+    Today every code-drawn Short is hook + opener + 1 middle painter + payoff, so this holds long videos until
+    chapters have their own scenes."""
+    out = []
+    seqs = [shots(c["spec"]) for c in chs]
+    if len(set(seqs)) < len(seqs):
+        out.append(f"chapters reuse the same shot sequence ({len(seqs) - len(set(seqs))} repeats)")
+    fixed = {"g_hook", "opener", "g_payoff"}
+    allp = [x for q in seqs for x in q]
+    if allp and sum(x in fixed for x in allp) / len(allp) > 0.5:
+        out.append("over half the shots are the same template shots in every chapter")
+    lines = [str(x) for c in chs for x in c["spec"].get("lines", [])]
+    dup = no_repeats(lines)
+    if dup:
+        out.append(f"script repeats itself: {dup[0][0][:50]!r} / {dup[0][1][:50]!r}")
+    return out
+
+
 def title_for(chs: list[dict]) -> str:
     top = chs[0]["title"].rstrip("?").strip()
     t = f"{top}? + {len(chs) - 1} More Weird Science Answers"
@@ -110,7 +199,7 @@ def extras(chs: list[dict]) -> dict:
         got = refill.ask(k, m, "You write extras for a weekly compilation of science Shorts on the general-audience "
                          "channel Gus Asks Why (curious teens and adults, not a kids channel). For each Short give ONE "
                          "bonus fact on the same subject that its script does NOT already say: true, widely accepted, "
-                         "surprising, one sentence under 25 words, no made-up numbers, no gore. Also a 2-sentence "
+                         "surprising, one sentence under 25 words, no made-up numbers, no gore, and never a restatement of the Short's answer. Also a 2-sentence "
                          "spoken intro teasing the questions (no numbers you can't back) and a 1-sentence outro. Return "
                          'JSON {"intro":"...","outro":"...","bonus":[{"id":"...","fact":"..."}]}\n' + json.dumps(brief))
         facts = {b.get("id"): str(b.get("fact", "")).strip() for b in got.get("bonus", []) if b.get("fact")}
@@ -170,6 +259,12 @@ def run(yt, today: dt.date | None = None, now: dt.datetime | None = None, make_v
         rec.update(status="skipped", why=f"only {len(chs)} Shorts posted that week (needs {MIN_CH})")
         rec_p.write_text(json.dumps(rec, indent=1))
         return rec
+    bad = quality_gate(chs)
+    if bad:                                       # held: nothing is built or posted until the gate passes
+        rec.update(status="held", why="; ".join(bad))
+        rec_p.write_text(json.dumps(rec, indent=1))
+        print("weekly long video held: " + rec["why"])
+        return rec
     rec["tries"] = rec.get("tries", 0) + 1
     rec_p.write_text(json.dumps(rec, indent=1))
     try:
@@ -179,16 +274,20 @@ def run(yt, today: dt.date | None = None, now: dt.datetime | None = None, make_v
             sys.path.insert(0, str(ROOT))
             from shorts.daily.claude_inbox import make_video
         work = ROOT / "daily" / f"weekly-{sun}"
-        ex = extras(chs)
+        ex = clean_bonus(chs, extras(chs))
+        dup = no_repeats(spoken_lines(chs, ex))
+        if dup:                                   # never upload a video that says something twice
+            raise RuntimeError(f"long video would repeat itself: {dup[0][0][:60]!r} / {dup[0][1][:60]!r}")
         parts = []
         for c in chs:
             spec = json.loads(json.dumps(c["spec"]))
             spec.setdefault("id", Path(c["file"]).stem.split("-", 4)[-1][:40])
             video = make_video(spec, work / c["video_id"])
             fact = ex["bonus"].get(c["video_id"])
-            parts.append({"title": c["title"], "video": str(video),
-                          "card_label": "BONUS FACT" if fact else "THE ANSWER",
-                          "card_text": fact or answer_of(c["spec"])})
+            # No fact, no card: the Short already said its answer, so it is never read out again.
+            # The card shows the chapter's question as a heading while the narrator reads the new fact.
+            parts.append({"title": c["title"], "video": str(video), "card_label": "BONUS FACT",
+                          "card_text": c["title"] if fact else "", "card_say": fact or ""})
         title = title_for(chs)
         built = longform.build(parts, ex["intro"], ex["outro"], title, work / "long", tts_say,
                                dict(STYLE, thumb_title=chs[0]["title"]))

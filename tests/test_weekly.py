@@ -69,8 +69,14 @@ def test_run_builds_uploads_and_records(tmp_path, monkeypatch):
     monkeypatch.setattr(weekly, "WEEKLY", tmp_path / "weekly")
     monkeypatch.setattr(weekly, "ROOT", tmp_path)
     chs = [{"video_id": f"v{i}", "title": f"Why does thing {i} happen?", "views": 10 - i, "file": f"x-{i}.json",
-            "spec": {"title": f"Why {i}?", "lines": ["q?", "w", f"Boom! Answer {i}. Now you know."], "tags": ["kids", "t"]}}
-           for i in range(3)]
+            "spec": {"title": f"Why {i}?", "lines": [q, m, a], "tags": ["kids", "t"]}}
+           for i, (q, m, a) in enumerate([("Why do fireflies glow?", "Two chemicals meet oxygen in the tail.",
+                                           "Boom! Cold light from a reaction."),
+                                          ("Why is the sea salty?", "Rivers carry minerals from rocks.",
+                                           "Boom! Water leaves, salt stays."),
+                                          ("Why do cats purr?", "A nerve makes the voice box twitch.",
+                                           "Boom! It may help bones heal.")])]
+    monkeypatch.setattr(weekly, "quality_gate", lambda c: [])      # build path only; the gate has its own tests
     monkeypatch.setattr(weekly, "pick", lambda sun: chs)
     monkeypatch.setattr(weekly, "extras", lambda c: {"intro": "Three questions.", "outro": "Bye.", "source": "test",
                                                      "bonus": {"v0": "A true bonus fact about thing zero."}})
@@ -106,3 +112,78 @@ def test_run_builds_uploads_and_records(tmp_path, monkeypatch):
     assert rec["thumbnail"].startswith("not set") and rec["seconds"] > 30
     assert json.loads((tmp_path / "weekly" / "2026-12-27.json").read_text())["video_id"] == "LONG1"
     assert weekly.run(YT(), now=now, make_video=made) is None         # not twice in a week
+
+
+# Owner 2026-12-27: the first weekly video re-read every Short's answer right after the Short said it, with the
+# same words on screen. Nothing in a long video may be said twice, and no card may show what is being read out.
+
+def test_similar_catches_restated_answers():
+    assert weekly.similar("Boom! The lizard squirts blood to scare off coyotes.", "It squirts blood to scare off coyotes.")
+    assert weekly.similar("Their gut squeezes the poop into cubes.", "The poop gets squeezed into cubes by their gut.")
+    assert not weekly.similar("Honey has almost no water, so germs can't grow.", "Sloths climb down once a week.")
+
+
+def test_no_answer_card_without_a_new_fact_and_no_repeated_fact(tmp_path):
+    shorts = [("Why do fireflies glow?", "Inside their tails two chemicals meet oxygen.",
+               "Boom! Fireflies glow because a chemical reaction makes cold light."),
+              ("Why is the ocean salty?", "Rivers wash minerals from rocks into the sea.",
+               "Boom! Water evaporates but the salt stays behind."),
+              ("Why do cats purr?", "A nerve signal makes the voice box muscles twitch.",
+               "Boom! Purring may even help their bones heal.")]
+    chs = [{"video_id": f"v{i}", "title": q, "views": 1, "file": f"x-{i}.json", "spec": {"lines": [q, m, a]}}
+           for i, (q, m, a) in enumerate(shorts)]
+    ex = {"intro": "Three odd questions this week.", "outro": "Subscribe for the next why.",
+          "bonus": {"v0": "Fireflies glow because a chemical reaction makes cold light.",   # restates the Short: dropped
+                    "v1": "The Dead Sea is so salty that people float on it without trying."}}
+    clean = weekly.clean_bonus(chs, ex)
+    assert clean["bonus"] == {"v1": ex["bonus"]["v1"]}
+    assert weekly.no_repeats(weekly.spoken_lines(chs, clean)) == []
+    assert weekly.no_repeats(["The answer is cubes.", "The answer is cubes!"])      # the guard itself fires
+
+
+def test_every_long_video_script_is_free_of_repeats(tmp_path, monkeypatch):
+    """Any long video script the builder can produce from the real queue scripts has no repeated line."""
+    files = sorted((ROOT / "topics").rglob("*.json"))
+    specs = []
+    for f in files:
+        try:
+            d = json.loads(f.read_text())
+        except Exception:
+            continue
+        if isinstance(d, dict) and isinstance(d.get("lines"), list) and len(d["lines"]) >= 3:
+            specs.append(d)
+    if len(specs) < 3:
+        pytest.skip("no scripts in the repo")
+    chs = [{"video_id": f"v{i}", "title": s.get("title", f"q{i}"), "spec": s} for i, s in enumerate(specs[:8])]
+    ex = weekly.clean_bonus(chs, {"intro": "This week's questions.", "outro": "Subscribe for more.",
+                                  "bonus": {c["video_id"]: weekly.answer_of(c["spec"]) for c in chs}})
+    assert ex["bonus"] == {}                                   # an answer recap is never accepted as a bonus
+    between = [(a, b) for i, c in enumerate(chs) for o in chs[i + 1:]
+               for a in [c["spec"]["lines"][-1]] for b in [o["spec"]["lines"][-1]] if weekly.similar(a, b)]
+    assert between == [], "two Shorts in one week give the same answer"
+
+
+def test_cards_never_show_the_sentence_being_read():
+    assert not weekly.screen_ok("The lizard squirts blood to scare coyotes.", "It squirts blood to scare coyotes.")
+    assert weekly.screen_ok("Why does this lizard squirt blood?", "Some ants copy the trick with acid sprays.")
+
+
+def test_gate_holds_a_week_of_same_template_shorts():
+    tpl = {"hook": {}, "middle": {"painter": "g_chain"}, "payoff": {}}
+    chs = [{"video_id": f"v{i}", "title": f"q{i}", "spec": {"draw": tpl, "lines": [f"a{i} b{i} c{i}", f"d{i} e{i}", f"f{i} g{i}"]}}
+           for i in range(4)]
+    got = weekly.quality_gate(chs)
+    assert any("same shot sequence" in g for g in got) and any("template" in g for g in got)
+
+
+def test_held_week_builds_nothing_and_does_not_retry(tmp_path, monkeypatch):
+    monkeypatch.setattr(weekly, "WEEKLY", tmp_path)
+    tpl = {"middle": {"painter": "g_chain"}}
+    chs = [{"video_id": f"v{i}", "title": f"q{i}", "views": 1, "file": "x.json",
+            "spec": {"draw": tpl, "lines": [f"alpha{i} one", f"beta{i} two", f"gamma{i} three"]}} for i in range(3)]
+    monkeypatch.setattr(weekly, "pick", lambda sun: chs)
+    monkeypatch.setattr(weekly, "extras", lambda c: (_ for _ in ()).throw(AssertionError("must not build")))
+    now = dt.datetime(2026, 12, 27, 11, 0, tzinfo=dt.timezone.utc)
+    rec = weekly.run(None, now=now, make_video=lambda *a: None)
+    assert rec["status"] == "held" and "video_id" not in rec
+    assert weekly.due(dt.date(2026, 12, 28)) is None
