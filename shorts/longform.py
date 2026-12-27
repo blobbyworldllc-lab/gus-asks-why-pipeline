@@ -4,14 +4,14 @@ YouTube does not pay for "generic or repetitive" mass-produced content (Partner 
 July 2026). So each long video adds its own work on top of the week's Shorts:
   - a narrated intro card that says what is coming,
   - one chapter per Short, shown in a 16:9 frame beside its chapter number and title,
-  - after each chapter, a narrated bonus fact or recap card the Short itself never said,
+  - after each chapter, a narrated bonus fact the Short itself never said (no fact, no card),
   - fades between every part, a narrated outro that recaps every chapter,
   - its own title, description with chapter timestamps (YouTube makes these into chapters) and thumbnail.
 Long videos count toward watch hours, the other way into the Partner Program (8,000 hours a year from
 2027-02-01, per YouTube's Dec 2026 update), which Shorts views alone are far from.
 
 build(chapters, intro, outro, out_dir, say, style) -> {"mp4", "thumb", "chapters": [(seconds, title)], "seconds"}
-  chapters: [{"title", "video" (a rendered Short), "card_label", "card_text", "card_say"}]
+  chapters: [{"title", "video" (a rendered Short), "card_label", "card_text" (on screen), "card_say" (spoken)}]
   say(text) -> (float32 mono samples, sample rate)
 """
 from __future__ import annotations
@@ -139,7 +139,9 @@ def thumbnail(path: Path, title: str, frame_from: Path | None, style: dict) -> P
 def build(chapters: list[dict], intro: str, outro: str, title: str, out_dir: Path, say, style: dict) -> dict:
     out_dir.mkdir(parents=True, exist_ok=True)
     segs, marks, t = [], [], 0.0
-    p = card(out_dir / "intro.png", title, [intro], style, label=style.get("intro_label", "THIS WEEK"))
+    # The intro card lists the questions; the narrator reads the intro (never the same words on screen and aloud).
+    p = card(out_dir / "intro.png", title, [f"{i}. {c['title']}" for i, c in enumerate(chapters, 1)][:5], style,
+             label=style.get("intro_label", "THIS WEEK"))
     segs.append(out_dir / "s000.mp4")
     t += still(p, intro, segs[-1], say, min_s=10)   # YouTube chapters need 10 s each
     marks.append((0, "Intro"))
@@ -148,10 +150,11 @@ def build(chapters: list[dict], intro: str, outro: str, title: str, out_dir: Pat
         segs.append(out_dir / f"s{i:02d}a.mp4")
         marks.append((int(t), ch["title"]))
         t += clip(Path(ch["video"]), side, segs[-1])
-        if ch.get("card_text"):
-            p = card(out_dir / f"card{i:02d}.png", ch["card_text"], [], style, label=ch.get("card_label", "BONUS FACT"))
+        if ch.get("card_say"):                    # a card only when there is something new to say
+            p = card(out_dir / f"card{i:02d}.png", ch.get("card_text", ""), [], style,
+                     label=ch.get("card_label", "BONUS FACT"))
             segs.append(out_dir / f"s{i:02d}b.mp4")
-            t += still(p, ch.get("card_say") or ch["card_text"], segs[-1], say)
+            t += still(p, ch["card_say"], segs[-1], say)
     recap = [f"{i}. {c['title']}" for i, c in enumerate(chapters, 1)][:8]
     p = card(out_dir / "outro.png", style.get("outro_title", "That's the week"), recap, style, label="RECAP")
     segs.append(out_dir / "s999.mp4")
