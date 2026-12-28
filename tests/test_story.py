@@ -66,3 +66,8 @@ def test_cold_view_words():
 def test_ooze_is_a_reaction_not_a_second_key_action():
     src = (ROOT / "codeart" / "topics" / "stage.py").read_text()
     assert '"ooze": 1.4' in src and "ooze" not in flow.KEY_ACTIONS
+
+
+def test_next_keeps_a_short_for_its_promised_slot():
+    src = (ROOT / "topics" / "next.py").read_text()
+    assert 'spec_g.get("slot") and spec_g["slot"] != a.slot' in src

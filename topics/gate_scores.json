@@ -1077,27 +1077,27 @@
    ]
   },
   "archerfish.json": {
-   "lines_hash": "73a9a6712731a5da",
+   "lines_hash": "4505a7c94b070808",
    "reviewers": {
     "claude-final": {
-     "overall": 8.1,
+     "overall": 8.2,
      "items": {
       "topic_potential": 8.5,
       "hook": 8.5,
-      "what": 8.0,
+      "what": 8.5,
       "number": 8.5,
-      "how": 8.2,
+      "how": 8.3,
       "interesting": 8.0,
-      "clarity": 7.6,
+      "clarity": 7.8,
       "dialogue": 8.0,
-      "payoff_loop": 8.5,
-      "storyboard": 7.8,
+      "payoff_loop": 8.2,
+      "storyboard": 8.0,
       "cold_open": 8.0
      },
      "fixes": [
-      "Line 4: say the impact when it happens and keep it true (the bug lands on the water and the fish grabs it): \"Fire! Smack! One heavy blob hits the bug at 9 miles an hour, as fast as a bike. The bug drops onto the water... and the fish gulps it down, from 5 feet away!\" (one key action, once; still ends on '5 feet away' for the loop).",
-      "Line 3: set up the blob before line 4 names it: \"Then it snaps its gill flaps shut. The water comes out slow, then faster... so the back of the jet catches up to the front and they join into one big blob!\"",
-      "Storyboard: show the number, not just say it, with a hook beat {\"do\": \"measure\", \"id\": \"fish\", \"to\": \"bug\", \"mouth\": [0.42, -0.13], \"say\": \"feet\"} next to the 5 FEET AWAY note, and add a middle2 note {\"do\": \"note\", \"text\": \"BACK CATCHES FRONT = ONE BLOB\", \"x\": 610, \"y\": 1360, \"style\": \"pop\", \"say\": \"catches\", \"size\": 58, \"max_w\": 560}."
+      "Line 4: say the drop right after the hit so every verb is said when it is acted, and fix the end, where the fish 'gulps it down, from 5 feet away' though it gulps at the surface: \"Fire! Smack! The bug drops onto the water... That heavy blob hit it at 9 miles an hour, as fast as a bike. And the fish gulps down the bug it hit from 5 feet away!\" (one key action, once; still ends on '5 feet away' for the loop).",
+      "Line 3: shorten (30 words is the one line a 10-year-old may need to rewind): \"Then it snaps its gill flaps shut. The water comes out slow, then fast... so the back of the jet catches the front, and they join into one big blob!\"",
+      "Storyboard: show the 5 feet, not only label it. Add to stage.hook.beats, after the 5 FEET AWAY note: {\"do\": \"measure\", \"id\": \"fish\", \"to\": \"bug\", \"mouth\": [0.42, -0.13], \"say\": \"feet\"}."
      ]
     }
    }
@@ -1406,6 +1406,29 @@
       "Shot and hit (16.1-24.5 s): the jet hits at ~17.2 s, the bug only wobbles and stays on the branch, then nothing happens on 'Smack!' (~23 s) and it falls at ~24.5 s, a 7 s gap. Set the shoot beat's slow so the water is in slow-motion flight from 'Fire!' through 'bike' (tail visibly catching the head and merging into ONE round blob, the '9 MPH = BIKE SPEED' tag riding beside it), impact lands exactly on 'smack' with a held splash burst (~0.8 s) and the bug knocked loose, and the fall starts on 'falls'. One shot, once; no camera move.",
       "Gill flaps (9.1-10.5 s): the squeeze is almost invisible (faint arrow on the body). Draw the gill cover in a contrasting colour, swing it shut big and hold it ~1 s, with the body visibly contracting and a small spurt at the mouth tip, so 'snaps its gill flaps shut' reads with the sound off.",
       "Mouth panel (4.3-9 s): the '=PIPE' label is faded and barely legible and the panel is abstract. Show the tongue pressing up into the roof groove to close a tube, with water visibly running through it, and label PIPE at full opacity, same size as ROOF/TONGUE; in the jet panel (13-16 s) un-grey 'SLOW' so both FAST and SLOW read."
+     ]
+    }
+   }
+  },
+  "6a1dac1ed2a6919f": {
+   "queue_file": "archerfish",
+   "reviewers": {
+    "claude-final": {
+     "overall": 8.1,
+     "items": {
+      "hook": 8.3,
+      "acting_motion": 7.6,
+      "steady_camera": 9.5,
+      "clarity": 7.8,
+      "pacing": 7.7,
+      "voice_sound": 8.0,
+      "payoff_loop": 8.4,
+      "title_frame0": 8.8
+     },
+     "fixes": [
+      "Catch (acting_motion, pacing): the hit lands on 'Smack!' (~19.6 s), but the bug then wobbles on the branch for ~2.5 s, drifts down 22-25 s, and hovers ~90 px above the water (shoot y 688, water_y 780) from 25 to 27 s before it shrinks into a closed mouth. With the line 4 rewrite from the script review (drop said right after 'Smack!'), set the stage.payoff shoot beat to \"fall\": 2.0, \"x\": 880, \"y\": 770 so the bug is knocked off at once and lands on the water line. Change the first fish move to \"x\": 680, \"y\": 880, \"say\": \"fish\" so its mouth (about 881, 818) comes up right under the bug.",
+      "Number on screen (clarity): '5 feet' is only a label. Add {\"do\": \"measure\", \"id\": \"fish\", \"to\": \"bug\", \"mouth\": [0.42, -0.13], \"say\": \"feet\"} to stage.hook.beats so a dashed line draws from the mouth to the bug while '5 feet' is said. Keep 9 MPH = BIKE SPEED on \"miles\" and \"off\": \"away\".",
+      "Gulp (acting_motion): the bug vanishes into the mouth in ~0.4 s (27.8-28.2 s), too quick to see on a phone. Set the swallow beat to \"dur\": 2.0 and the first fish move to \"dur\": 0.8, so the fish is under the bug before 'gulps' and the gulp is held about 1 s."
      ]
     }
    }
