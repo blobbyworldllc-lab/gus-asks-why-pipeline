@@ -65,3 +65,8 @@ def test_token_log_totals():
     rows = [{"date": "2026-12-28", "short": "a", "what": "x", "claude_tokens": 5},
             {"date": "2026-12-29", "short": "a", "what": "y", "claude_tokens": 0}]
     assert tokens.per_short(rows) == {"a": 5} and list(tokens.per_week(rows).values()) == [5]
+
+
+def test_parse_fenced_answer():
+    assert ai_review.parse('```json\n{"overall": 8}\n```') == {"overall": 8}
+    assert ai_review.parse('Here: {"overall": 7.5, "items": {}} thanks') == {"overall": 7.5, "items": {}}

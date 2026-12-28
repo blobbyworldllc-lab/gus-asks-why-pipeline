@@ -124,6 +124,8 @@ def set_aside_losers(weights: dict, floor: int = FLOOR) -> None:
     for p in reversed(have):
         if len(list(q.glob("*.json"))) <= floor:
             break
+        if json.loads(p.read_text()).get("pinned"):
+            continue                                   # a Short being reworked on the owner's word stays queued
         sj = subj(p)
         if weights.get(sj, 1) == 0:
             name = re.sub(r"^\d+[a-z]?-", "", p.name)

@@ -297,5 +297,6 @@
   "number": 2,
   "payoff": 3,
   "loop": true
- }
+ },
+ "pinned": true
 }

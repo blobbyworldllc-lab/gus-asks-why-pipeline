@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 import urllib.request
 from pathlib import Path
@@ -71,7 +72,18 @@ def ask_openai(cred: tuple[str, str, str], prompt: str) -> dict:
         "Authorization": f"Bearer {tok}", "Content-Type": "application/json", "Accept": "application/json"})
     with urllib.request.urlopen(req, timeout=120) as r:
         out = json.loads(r.read())
-    return json.loads(out["choices"][0]["message"]["content"])
+    return parse(out["choices"][0]["message"]["content"])
+
+
+def parse(text: str) -> dict:
+    """The JSON object in a model's answer, even when it comes inside ``` fences or with words around it."""
+    try:
+        return json.loads(text)
+    except (json.JSONDecodeError, TypeError):
+        m = re.search(r"\{.*\}", text or "", re.S)
+        if not m:
+            raise ValueError(f"no JSON in the answer: {(text or '')[:160]!r}")
+        return json.loads(m.group(0))
 
 
 def packet(spec: dict) -> str:
@@ -127,10 +139,12 @@ def run(queue: Path = ROOT / "topics" / "queue", per_run: int = PER_RUN, revs: d
             continue
         prompt = packet(spec)
         for name in todo:
-            try:
-                entry["reviewers"][name] = clean(revs[name](prompt))
-            except Exception as e:                         # one bad answer never stops the daily run
-                print(f"{name} review of {p.name} failed: {type(e).__name__}")
+            for attempt in (1, 2):                         # one retry: free endpoints time out or 503 at times
+                try:
+                    entry["reviewers"][name] = clean(revs[name](prompt))
+                    break
+                except Exception as e:                     # one bad answer never stops the daily run
+                    print(f"{name} review of {p.name} failed (try {attempt}): {type(e).__name__}: {str(e)[:160]}")
         if any(n in entry["reviewers"] for n in todo):
             if h not in seen:
                 seen.append(h)
