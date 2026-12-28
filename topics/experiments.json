@@ -1,22 +1,22 @@
 {
- "updated": "2026-12-27 17:19Z",
- "scored_shorts": 46,
+ "updated": "2026-12-28 04:30Z",
+ "scored_shorts": 47,
  "alarm": {
   "state": "ok",
-  "median_last7": 1198,
+  "median_last7": 161,
   "median_prior7": 45.0,
-  "change_pct": 2562.2
+  "change_pct": 257.8
  },
  "factors": {
   "slot": {
    "12:00": {
-    "n": 3,
-    "median": 2.024,
+    "n": 4,
+    "median": 4.576,
     "status": "best"
    },
    "18:30": {
-    "n": 5,
-    "median": 0.447,
+    "n": 6,
+    "median": 0.421,
     "status": "retired"
    }
   },
@@ -27,25 +27,25 @@
     "status": "testing"
    },
    "medium": {
-    "n": 5,
-    "median": 1.97,
-    "status": "best"
+    "n": 7,
+    "median": 0.396,
+    "status": "retired"
    },
    "long": {
     "n": 2,
-    "median": 0.906,
-    "status": "live"
+    "median": 4.282,
+    "status": "best"
    }
   },
   "hook": {
    "do you know question": {
-    "n": 7,
-    "median": 1.808,
+    "n": 9,
+    "median": 0.447,
     "status": "best"
    },
    "direct question": {
     "n": 1,
-    "median": 0.06,
+    "median": 0.107,
     "status": "testing"
    },
    "fact first, then question": {
@@ -56,13 +56,13 @@
   },
   "title": {
    "why": {
-    "n": 33,
-    "median": 1.531,
+    "n": 35,
+    "median": 1.344,
     "status": "best"
    },
    "how": {
-    "n": 11,
-    "median": 0.73,
+    "n": 10,
+    "median": 0.752,
     "status": "retired"
    },
    "do you know": {
@@ -72,7 +72,7 @@
    },
    "what if": {
     "n": 1,
-    "median": 0.06,
+    "median": 0.107,
     "status": "testing"
    },
    "other": {
@@ -84,7 +84,7 @@
   "topic": {
    "weird animal defenses": {
     "n": 7,
-    "median": 2.024,
+    "median": 1.881,
     "status": "best"
    },
    "animals": {
@@ -94,17 +94,17 @@
    },
    "space": {
     "n": 4,
-    "median": 0.757,
+    "median": 0.775,
     "status": "retired"
    },
    "food": {
-    "n": 2,
-    "median": 1.149,
+    "n": 3,
+    "median": 0.447,
     "status": "live"
    },
    "body": {
-    "n": 9,
-    "median": 1.724,
+    "n": 10,
+    "median": 1.399,
     "status": "live"
    },
    "history": {
@@ -114,12 +114,12 @@
    },
    "inventions": {
     "n": 2,
-    "median": 0.986,
+    "median": 0.742,
     "status": "live"
    },
    "places": {
-    "n": 5,
-    "median": 0.552,
+    "n": 4,
+    "median": 0.808,
     "status": "retired"
    },
    "everyday things": {
@@ -129,19 +129,19 @@
    },
    "ships": {
     "n": 3,
-    "median": 1.566,
+    "median": 1.382,
     "status": "live"
    },
    "what if": {
     "n": 1,
-    "median": 0.06,
+    "median": 0.107,
     "status": "testing"
    }
   },
   "voice": {
    "af_heart": {
-    "n": 8,
-    "median": 1.127,
+    "n": 10,
+    "median": 0.421,
     "status": "best"
    },
    "af_bella": {
@@ -156,7 +156,7 @@
    "short": 15,
    "test_factor": "title",
    "want": {
-    "length": "medium",
+    "length": "long",
     "hook": "do you know question",
     "title": "what if",
     "voice": "af_heart"
@@ -166,7 +166,7 @@
    "short": 16,
    "test_factor": null,
    "want": {
-    "length": "medium",
+    "length": "long",
     "hook": "do you know question",
     "title": "why",
     "voice": "af_heart"
@@ -174,7 +174,7 @@
   }
  ],
  "picked": [
-  "popsicle-accident",
-  "mars-red"
+  "steel-ship-floats",
+  "ship-bulb-bow"
  ]
 }

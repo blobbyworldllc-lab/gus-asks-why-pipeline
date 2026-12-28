@@ -34,5 +34,24 @@
   "Denser water pushes up harder, so people float easily."
  ],
  "why_views": "places: surprising reason behind something kids know",
- "subject": "places"
+ "subject": "places",
+ "draw": {
+  "theme": "ocean",
+  "hook": {
+   "emoji": "🛟",
+   "question": "PEOPLE FLOAT IN THE DEAD?"
+  },
+  "middle": {
+   "painter": "g_labels",
+   "emoji": "🌊",
+   "labels": [
+    "DEAD SEA IS ALMOST TEN"
+   ]
+  },
+  "payoff": {
+   "emoji": "🌊",
+   "answer": "DEAD SEA"
+  }
+ },
+ "draw_source": "autoplan"
 }

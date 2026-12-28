@@ -34,5 +34,30 @@
   "They make red-pink pigments, which give the lake its pink color."
  ],
  "why_views": "strange place mystery, like Death Valley rocks (1K)",
- "subject": "places"
+ "subject": "places",
+ "draw": {
+  "theme": "sky",
+  "hook": {
+   "emoji": "🏞️",
+   "question": "LAKE IN AUSTRALIA?"
+  },
+  "middle": {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "🏞️",
+     "label": "LAKE HILLIER SITS"
+    },
+    {
+     "emoji": "💧",
+     "label": "WATER IS SUPER SALTY"
+    }
+   ]
+  },
+  "payoff": {
+   "emoji": "🩷",
+   "answer": "PINK LAKE"
+  }
+ },
+ "draw_source": "autoplan"
 }

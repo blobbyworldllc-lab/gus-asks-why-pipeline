@@ -34,5 +34,24 @@
   "They grew very slowly in hot, mineral-rich water over hundreds of thousands of years."
  ],
  "why_views": "strange place mystery, like Death Valley rocks (1K)",
- "subject": "places"
+ "subject": "places",
+ "draw": {
+  "theme": "city",
+  "hook": {
+   "emoji": "💎",
+   "question": "GIANT CRYSTALS AS LONG?"
+  },
+  "middle": {
+   "painter": "g_labels",
+   "emoji": "⛰️",
+   "labels": [
+    "DEEP UNDER A MOUNTAIN"
+   ]
+  },
+  "payoff": {
+   "emoji": "⛰️",
+   "answer": "CAVE OF THE CRYSTALS"
+  }
+ },
+ "draw_source": "autoplan"
 }

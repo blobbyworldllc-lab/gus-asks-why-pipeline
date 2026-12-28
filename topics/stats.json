@@ -1,47 +1,39 @@
 {
- "checked": "2026-12-27 17:19Z",
+ "checked": "2026-12-28 04:25Z",
  "source": "YouTube Data API + YouTube Analytics API",
  "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
- "subscribers": 30,
+ "subscribers": 32,
  "videos": {
+  "3yTIEbtz1Ug": {
+   "title": "Why do airplane windows have a tiny hole?",
+   "published": "2026-12-27",
+   "privacy": "public",
+   "views": 823,
+   "likes": 11,
+   "comments": 0
+  },
   "T3sCbR8JEUI": {
    "title": "Why do we say hello when we answer the phone?",
    "published": "2026-12-27",
    "privacy": "public",
-   "views": 9,
-   "likes": 2,
-   "comments": 0
-  },
-  "DD6rXV5YLZY": {
-   "title": "Why does this lizard squirt blood from its eyes? + 6 More Weird Science Answers",
-   "published": "2026-12-27",
-   "privacy": "public",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
-  "3yTIEbtz1Ug": {
-   "title": "Why do airplane windows have a tiny hole?",
-   "published": "2026-12-27",
-   "privacy": "private",
-   "views": 0,
-   "likes": 0,
+   "views": 875,
+   "likes": 10,
    "comments": 0
   },
   "vQAb-xd4TDM": {
    "title": "Why does honey never go bad?",
    "published": "2026-12-26",
    "privacy": "public",
-   "views": 52,
-   "likes": 1,
+   "views": 161,
+   "likes": 4,
    "comments": 0
   },
   "vRYgK2LQnng": {
    "title": "Why can't you tickle yourself?",
    "published": "2026-12-26",
    "privacy": "public",
-   "views": 61,
-   "likes": 1,
+   "views": 119,
+   "likes": 2,
    "comments": 0
   },
   "lip-YrFfSOw": {
@@ -410,14 +402,6 @@
    "privacy": "public",
    "views": 356,
    "likes": 14,
-   "comments": 0
-  },
-  "RYd40FrWInQ": {
-   "title": "How do ancient trees in Petrified Forest turn into solid rock?",
-   "published": "2026-12-04",
-   "privacy": "public",
-   "views": 209,
-   "likes": 2,
    "comments": 0
   },
   "_KRkZ6D0094": {
