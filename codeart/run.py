@@ -324,6 +324,12 @@ def check(out: Path, work: Path) -> None:
     if not qc.get("under_60s"):
         problems.append(f"too long: {qc.get('duration_s')} s")
     problems += ending(out)
+    sj = work / "steady.json"
+    if not sj.exists():
+        problems.append("steady.json missing: can't prove the picture doesn't shake")
+    elif not json.loads(sj.read_text()).get("passed"):
+        problems.append("the whole picture shakes, zoom-punches or flashes (owner: animate the characters, "
+                        "don't shake the video): " + "; ".join(json.loads(sj.read_text())["problems"][:3]))
     if not -18 <= float(qc.get("lufs", -99)) <= -10:
         problems.append(f"loudness {qc.get('lufs')} LUFS out of range")
     v = _probe(out, "v:0", "stream=r_frame_rate,avg_frame_rate")["streams"][0]
