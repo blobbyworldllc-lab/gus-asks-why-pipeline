@@ -99,3 +99,8 @@ def test_one_claude_final_review_is_enough_and_scores_follow_the_topic():
     assert not gates.topic("15-archerfish.json", s, SPEC)[0]      # a failing free reviewer still fails it
     s["video"][gates.script_hash(SPEC)] = {"reviewers": {gates.FINAL: _rev(8.1, rubric=gates.VIDEO_RUBRIC)}}
     assert gates.video(SPEC, s)[0]
+
+
+def test_next_sets_aside_a_failed_topic_scored_under_its_topic_name():
+    src = (ROOT / "topics" / "next.py").read_text()
+    assert 'scores["topic"][p.name]' not in src      # a renumbered queue file must not crash the daily run
