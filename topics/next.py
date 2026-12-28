@@ -89,6 +89,9 @@ waiting = []
 pick = None
 for p in queue:
     spec_g = json.loads(p.read_text())
+    if spec_g.get("slot") and spec_g["slot"] != a.slot:     # a Short promised to another slot waits for it
+        waiting.append(f"{p.name} (kept for the {spec_g['slot']} slot)")
+        continue
     if gates.graded_and_failed(p.name, scores, spec_g):          # gate 1 failed: set aside with its scores, for rework
         (ROOT / "topics" / "gate1_failed").mkdir(exist_ok=True)
         d = json.loads(p.read_text())

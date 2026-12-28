@@ -64,5 +64,35 @@
   "short": "26-hagfish-slime",
   "what": "Claude final video review of v15 (passed)",
   "claude_tokens": 188376
+ },
+ {
+  "date": "2026-12-28",
+  "short": "15-archerfish",
+  "what": "Claude script+video review v7",
+  "claude_tokens": 207000
+ },
+ {
+  "date": "2026-12-28",
+  "short": "15-archerfish",
+  "what": "Claude video review v9",
+  "claude_tokens": 205000
+ },
+ {
+  "date": "2026-12-28",
+  "short": "15-archerfish",
+  "what": "Claude video review v10",
+  "claude_tokens": 195000
+ },
+ {
+  "date": "2026-12-28",
+  "short": "15-archerfish",
+  "what": "Claude video review v11",
+  "claude_tokens": 186000
+ },
+ {
+  "date": "2026-12-28",
+  "short": "15-archerfish",
+  "what": "Claude script+video review v13 (passed)",
+  "claude_tokens": 214000
  }
 ]

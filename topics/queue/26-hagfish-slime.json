@@ -351,5 +351,6 @@
     "payoff": 4,
     "loop": true
   },
-  "pinned": true
+  "pinned": true,
+  "slot": "12:00"
 }
