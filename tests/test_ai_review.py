@@ -1,0 +1,67 @@
+import json
+import shutil
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "topics"))
+import ai_review  # noqa: E402
+import gates  # noqa: E402
+
+
+def _q(tmp_path, monkeypatch):
+    q = tmp_path / "queue"; q.mkdir()
+    shutil.copy(ROOT / "topics" / "queue" / "12-hagfish-slime.json", q / "12-hagfish-slime.json")
+    monkeypatch.setattr(gates, "SCORES", tmp_path / "scores.json")
+    import tokens
+    monkeypatch.setattr(tokens, "LOG", tmp_path / "tokens.json")
+    return q
+
+
+def _rev(score=7.6):
+    return lambda prompt: {"overall": score, "items": {k: score for k in gates.TOPIC_RUBRIC}, "fixes": list("abcd")}
+
+
+def test_no_key_does_nothing(monkeypatch, capsys):
+    for k in ("ALL_SECRETS", "GH_MODELS_TOKEN", "OPENAI_API_KEY", "GEMINI_API_KEY", "GEMINI_API_KEYS"):
+        monkeypatch.delenv(k, raising=False)
+    assert ai_review.reviewers() == {} and ai_review.run() == []
+    assert "GH_MODELS_TOKEN" in capsys.readouterr().out
+
+
+def test_free_reviewers_score_and_log_zero_claude_tokens(tmp_path, monkeypatch):
+    q = _q(tmp_path, monkeypatch)
+    assert ai_review.run(q, revs={"gpt-4.1": _rev(), "gemini": _rev(8.1)}) == ["12-hagfish-slime.json"]
+    e = json.loads((tmp_path / "scores.json").read_text())["topic"]["12-hagfish-slime.json"]
+    assert set(e["reviewers"]) == {"gpt-4.1", "gemini"} and e["rubric"] == "v3"
+    assert len(e["reviewers"]["gpt-4.1"]["fixes"]) == 3
+    assert json.loads((tmp_path / "tokens.json").read_text())[-1]["claude_tokens"] == 0
+    assert ai_review.run(q, revs={"gpt-4.1": _rev()}) == []      # same lines already scored: no second charge
+
+
+def test_at_most_two_rounds(tmp_path, monkeypatch):
+    q = _q(tmp_path, monkeypatch)
+    f = q / "12-hagfish-slime.json"
+    for i in range(3):
+        d = json.loads(f.read_text()); d["lines"][2] = d["lines"][2] + " " * i + ""
+        d["lines"][2] = d["lines"][2].rstrip(".") + "." * (i + 1)
+        f.write_text(json.dumps(d))
+        got = ai_review.run(q, revs={"gpt-4.1": _rev()})
+        assert got == (["12-hagfish-slime.json"] if i < 2 else [])
+
+
+def test_prompt_has_fixes_and_cold_open_but_no_key(monkeypatch):
+    monkeypatch.setenv("ALL_SECRETS", json.dumps({"OPENAI_API_KEY": "sk-secret-123"}))
+    spec = json.loads((ROOT / "topics" / "queue" / "12-hagfish-slime.json").read_text())
+    p = ai_review.packet(spec)
+    assert "sk-secret" not in p and "FIRST 5 SECONDS" in p and "Common reviewer fixes" in p
+    assert ai_review.credentials()[0].startswith("https://api.openai.com")
+    monkeypatch.setenv("ALL_SECRETS", json.dumps({"GH_MODELS_TOKEN": "x", "GEMINI_API_KEY": "y"}))
+    assert set(ai_review.reviewers()) == {"gpt-4.1", "gemini"}
+
+
+def test_token_log_totals():
+    import tokens
+    rows = [{"date": "2026-12-28", "short": "a", "what": "x", "claude_tokens": 5},
+            {"date": "2026-12-29", "short": "a", "what": "y", "claude_tokens": 0}]
+    assert tokens.per_short(rows) == {"a": 5} and list(tokens.per_week(rows).values()) == [5]

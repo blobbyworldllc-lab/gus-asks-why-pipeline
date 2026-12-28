@@ -43,6 +43,23 @@ fix the code. Tests in tests/ pin most of them.
   first 5 seconds and must say who, what is happening and what question; under 7.5 fails the Short. The script
   reviewers know the story, so they miss a confusing start.
 
+## Fewer reviews, fewer tokens, same quality (owner 2026-12-28: "How are you going to reduce the number of reviews and tokens")
+1. **Write it right the first time**: the script writer (`topics/refill.py`) gets the story template,
+   `topics/COMMON_FIXES.md` (every fix reviewers have asked for) and `FEEDBACK_CHECKLIST.md` before writing.
+2. **Free code checks first**: facts, story template, storyboard and title checks (`topics/flow.py`) and the
+   layout/sync/steady checks run before any AI review; AI never reviews something code can reject.
+3. **Free reviewers do the rounds**: GPT-4.1 (free GitHub Models, secret GH_MODELS_TOKEN) and Gemini (free tier,
+   GEMINI_API_KEY) score every round in the daily GitHub Actions run (`topics/ai_review.py`). **Claude reviews
+   once**, at the final gate, after the free reviewers pass.
+4. **Small inputs, one call**: a reviewer gets the script text and storyboard beats (and only a few keyframes for
+   a video), never a full video; one combined call per reviewer, not one per specialist.
+5. **Reuse what passed**: `topics/LIBRARY.md` lists the checked characters, beats and close-ups to build from.
+6. **One pass, two rounds**: apply every fix from a round in one pass; at most 2 reviewed versions per script
+   (`ai_review.MAX_ROUNDS`), then rewrite it instead of paying for a third round.
+7. **Run in the daily Actions job**, not in chat sessions.
+8. **Log Claude tokens per Short**: `topics/token_log.json`; `python topics/tokens.py` shows per Short and per
+   week.
+
 ## The flow: every Short, every time (owner 2026-12-28: "How are you going to carry all these learnings into every video")
 Code: `topics/flow.py`. Each stage is a gate; a Short that fails one never reaches the next. Pass mark for every
 scored stage: **8/10 from at least two independent reviewers, and every rubric line at least 7.5** (owner

@@ -42,7 +42,8 @@ def test_number_must_be_checked():
 
 
 def test_no_loop_blocks():
-    s = _spec(); s["stage"]["payoff"]["beats"] = s["stage"]["payoff"]["beats"][:-1]
+    s = _spec()
+    s["stage"]["payoff"]["beats"] = [b for b in s["stage"]["payoff"]["beats"] if b["do"] not in ("enter", "exit")]
     assert any("loop" in p for p in flow.story_ok(s))
 
 

@@ -163,6 +163,8 @@ Each script has 3 to 5 short spoken lines (each under 25 words), plain spoken wo
  Every number must be true and come from a source you list in "facts".
  Never dodge: never say scientists don't know or still argue. Pick topics with a clear answer.
  Gross things (poop, pee, vomit, blood, guts, slime) stay out of captions; the picture shows them only as a tiny cute icon.
+Before writing, follow every item of this list (the fixes our reviewers keep asking for):
+{(ROOT / "topics" / "COMMON_FIXES.md").read_text()}
 Return JSON: {{"scripts":[{{"id":"short-kebab-case-id","title":"a direct Why/How question under 60 chars naming the one odd thing, like the 1K+ Shorts: Why do wombats poop in cubes? / How do Death Valley rocks move by themselves? Never start with Do you know",
 "subject":"one of: {', '.join(want)}","why_views":"one line why viewers will watch","lines":["...","...","..."],
 "facts":[{{"claim":"the number or mechanism, as the source says it","source":"https URL of a reliable page that says it"}}],
@@ -226,11 +228,11 @@ if __name__ == "__main__":
         scorer_check.main()
     except (Exception, SystemExit) as e:
         print(f"scorer check skipped: {e}")
-    try:  # flow stages 1-4: a third, independent reviewer (GPT) scores queued scripts (topics/gpt_review.py)
-        import gpt_review
-        gpt_review.main()
+    try:  # flow stages 1-4: free reviewers (GPT-4.1, Gemini) score queued scripts, 0 Claude tokens (topics/ai_review.py)
+        import ai_review
+        ai_review.main()
     except (Exception, SystemExit) as e:
-        print(f"GPT review skipped: {e}")
+        print(f"free review skipped: {e}")
     try:  # 2. rank subjects by views x retention, set aside queued scripts of losing subjects
         import rank
         rank.main()
