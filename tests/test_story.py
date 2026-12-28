@@ -1,0 +1,57 @@
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "topics"))
+sys.path.insert(0, str(ROOT / "codeart" / "topics"))
+import flow  # noqa: E402
+
+
+def _spec():
+    return json.loads((ROOT / "topics" / "queue" / "12-hagfish-slime.json").read_text())
+
+
+def test_both_rebuilt_shorts_fill_the_template():
+    for f in ("01-archerfish", "12-hagfish-slime"):
+        assert flow.story_ok(json.loads((ROOT / "topics" / "queue" / f"{f}.json").read_text())) == []
+
+
+def test_missing_template_blocks():
+    s = _spec(); s.pop("story")
+    assert flow.story_ok(s)
+    ok, why = flow.before_build("x.json", s, {})
+    assert not ok and "story" in why
+
+
+def test_unnamed_character_blocks():
+    s = _spec(); s["lines"][0] = "A hungry shark spots this fish. Easy meal, right?"
+    assert any("name" in p for p in flow.story_ok(s))
+
+
+def test_action_in_the_first_line_blocks():
+    s = _spec(); s["story"]["key_action"] = 0
+    s["stage"]["hook"]["beats"] += s["stage"]["middle"]["beats"][:1]
+    s["stage"]["middle"]["beats"] = s["stage"]["middle"]["beats"][1:]
+    assert any("first line" in p or "key_action" in p for p in flow.story_ok(s))
+
+
+def test_number_must_be_checked():
+    s = _spec(); s["lines"][3] = s["lines"][3].replace("10,000", "20,000")
+    assert any("number" in p for p in flow.story_ok(s))
+
+
+def test_no_loop_blocks():
+    s = _spec(); s["stage"]["payoff"]["beats"] = s["stage"]["payoff"]["beats"][:-1]
+    assert any("loop" in p for p in flow.story_ok(s))
+
+
+def test_key_actions_match_the_stage():
+    import stage
+    assert set(flow.KEY_ACTIONS) == set(stage.KEY_ACTIONS)
+
+
+def test_cold_view_words():
+    import cold_view
+    tl = [{"start": 0, "dur": 4, "lines": ["one two three four"]}, {"start": 4, "dur": 4, "lines": ["five six seven eight"]}]
+    assert cold_view.words_in_first(tl, 5) == "one two three four five"

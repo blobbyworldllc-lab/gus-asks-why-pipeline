@@ -1,0 +1,41 @@
+# Owner feedback checklist: every note, and what checks it
+
+Owner 2026-12-28: "how can we make sure this is baked into every video? ... you keep missing something or the
+other, and we just want to make sure that it's going to be perfect". Every note the owner has given is a row
+here, with the check that stops a Short that breaks it.
+
+- **Auto** = code blocks the build or the post (named function, file::function). `tests/test_feedback_checklist.py`
+  fails if a named check stops existing.
+- **Reviewer** = a required rubric line (`topics/RUBRIC.md`, `topics/gates.py`): every reviewer must score it,
+  and under 7.5 fails the Short.
+
+**Rule:** a new note from the owner gets a row here, with an Auto check where code can test it (or a Reviewer
+line where it can't), in the same change, before the next video is built.
+
+| # | Owner's note | Check | Type |
+|---|---|---|---|
+| 1 | "I asked for animation, not to shake the video" | Whole-frame shake, punch, bounce or flash fails the render: `codeart/steady.py::check` | Auto |
+| 2 | "You showed it shooting 2 times" / long video "repeat the answer twice" | A key action (shoot, bite, ...) acted twice is refused: `codeart/topics/stage.py::link`, `topics/flow.py::story_ok` | Auto |
+| 3 | "on the first second of the video ... Fish has some mouth, some gills ... pressure ... then it's shooting. Finally, the reveal" (order) | Key action never in the first line; it sits on the story's key_action line, after the set-up: `topics/flow.py::story_ok` | Auto |
+| 4 | "the second video needs the plot intro" | Story template: line 0 names the character, tagged on screen, and asks the question: `topics/flow.py::story_ok` | Auto |
+| 5 | "how it got rated at 7.6 when the intro itself is confusing" | Blind cold-viewer test of the first 5 s: `topics/cold_view.py::main`, rubric line cold_open | Reviewer (blind) |
+| 6 | Say what, a checked number, and how ("at what speed", "how is it able to generate that speed") | Checked fact with a source and a number said: `topics/flow.py::facts_ok`; the number line must match a fact: `topics/flow.py::story_ok`; lines what / number / how | Auto + Reviewer |
+| 7 | "All this needs to be presented interestingly" (a story, not a lecture) | Story template beats: `topics/flow.py::story_ok`; line interesting | Auto + Reviewer |
+| 8 | "the reasoning explanation ... tries to be smart, but it's not clear" | Lines clarity and dialogue | Reviewer |
+| 9 | "Don't make it too fast or too slow" | No scene under 1.2 s, something new every 4 s: `codeart/run.py::pacing`; video line pacing | Auto + Reviewer |
+| 10 | "they cut out abruptly" | Sound still going in the last 0.3 s fails: `codeart/run.py::ending`; loop back to frame 0: `topics/flow.py::story_ok`; line payoff_loop | Auto + Reviewer |
+| 11 | "option A was ok" (look A, flat cartoon) | Drawn stage required: `topics/flow.py::storyboard_ok`; line storyboard | Auto + Reviewer |
+| 12 | "we need the characters to act out fully" / "moving as a movie" | Every line has acted beats: `topics/flow.py::storyboard_ok`; video line acting_motion | Auto + Reviewer |
+| 13 | "Moving talking animations that match with his style" (Gus talks and moves) | Video lines acting_motion and voice_sound | Reviewer |
+| 14 | "Follow best top shorts ... imitate similar style" | Each review compares with `docs/TOP_SHORTS_STUDY.md`; line topic_potential | Reviewer |
+| 15 | "Get it rated by an AI reviewer ... a million views worthy one" | Two reviewers, every rubric line scored: `topics/gates.py::topic`, `topics/gates.py::video` | Auto |
+| 16 | "The topic ... has to pass a specific grade, and then the video has to pass a specific number" | Gate 1 then gate 2 before any build: `topics/flow.py::before_build` | Auto |
+| 17 | "above 7.5 or 8 is a better number" | Pass 8, every line at least 7.5: `topics/gates.py::_passes` | Auto |
+| 18 | "quickly get 9.5 ... rather than wasting credits ... regenerating videos" | Storyboard reviewed before any render; at most 2 renders per Short (AGENTS.md "Reach the pass mark cheaply") | Process |
+| 19 | No background music (from day one) | The mix has no music bed: `codeart/make_short.py` (built in) | Auto |
+| 20 | No swooshes | `tests/test_no_swoosh.py::test_mix_drops_every_swoosh` | Auto |
+| 21 | No duplicate videos | `topics/ideas.py::duplicate_of` | Auto |
+| 22 | Gus Asks Why "is never a kids channel" | Reviewer prompts and `topics/refill.py` say general audience; line topic_potential | Reviewer |
+| 23 | Plain Why/How title | `topics/flow.py::title_ok`; video line title_frame0 | Auto + Reviewer |
+| 24 | "Getting better but it's shown twice right and left" | Overlapping or doubled items fail the layout check: `codeart/run.py::check`; line storyboard | Auto + Reviewer |
+| 25 | Words and picture match (what Gus says is what you see) | Every on-screen word must be said in its scene: `codeart/topics/stage.py::link` | Auto |

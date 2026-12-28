@@ -29,6 +29,20 @@ fix the code. Tests in tests/ pin most of them.
 7. **Subjects fill the frame** (top Shorts do): the subject takes at least half the frame; no big empty band.
 8. Gus Asks Why is NOT a kids channel. No duplicate topics (check posted and queued first).
 
+## Owner feedback is baked in (owner 2026-12-28: "how can we make sure this is baked into every video?")
+- `FEEDBACK_CHECKLIST.md` lists every note the owner has given and the check that enforces it (Auto = code
+  blocks the build or post; Reviewer = a required rubric line). **Any new note from the owner is added there,
+  with a check, in the same change, before the next video is built.** `tests/test_feedback_checklist.py` fails
+  if a named check disappears.
+- **Story template** (`topics/flow.py story_ok`, enforced before any build): every script carries
+  `"story": {setup, problem, build_up, key_action, reveal, number, payoff, loop}` pointing at its lines. Line 0
+  names the character (tagged on screen) and asks the question; the key action is never in the first line and
+  never acted twice; the number is in digits and in a checked fact; the payoff scene ends by bringing a
+  character back so the Short loops.
+- **Cold-viewer test** (`topics/cold_view.py`, rubric line `cold_open`): a separate blind reviewer sees only the
+  first 5 seconds and must say who, what is happening and what question; under 7.5 fails the Short. The script
+  reviewers know the story, so they miss a confusing start.
+
 ## The flow: every Short, every time (owner 2026-12-28: "How are you going to carry all these learnings into every video")
 Code: `topics/flow.py`. Each stage is a gate; a Short that fails one never reaches the next. Pass mark for every
 scored stage: **8/10 from at least two independent reviewers, and every rubric line at least 7.5** (owner
