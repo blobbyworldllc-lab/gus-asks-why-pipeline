@@ -19,6 +19,7 @@ import os
 
 import emoji as EM
 import layout as LY
+import steady
 import styles as STY
 from kit import *  # noqa: F401,F403
 
@@ -661,6 +662,7 @@ def world(c, st, push=0.06, cy=H * 0.5, pan=None):
         BACKDROPS[st.sc.get("_theme", "sky")](c, st)
         depth(c, st, pan_px)
     yield
+    steady.note(c, "world")            # whatever a scene left on the whole frame must be steady too
     c.restore()
 
 
@@ -1262,7 +1264,6 @@ def g_gag(c, st):
         if st.t > when:
             shake += amp * math.exp(-(st.t - when) * 9) * math.sin((st.t - when) * 70)
     with world(c, st, push=0.05, cy=H * 0.5):
-        c.translate(shake, 0)
         word = sc.get("stamp", "")
         ps = (st.t - ts) / 0.3
         if word and ps > 0:

@@ -16,7 +16,7 @@ Every event has "say": the word in this scene's lines that triggers it (it lands
   lunge    {"id", "to": actor id, "reach": 0..1}  darts toward another actor and back (a strike that misses)
   kick     {"id", "to": actor id, "x", "y"}       darts in, the other actor is knocked to (x, y) spinning
   swallow  {"id": eaten, "by": eater, "mouth": [dx, dy], "belly": [dx, dy, r]}  eaten goes in; an x-ray belly
-  blast    {"id"}                                 a burst inside the eater's belly (or round an actor) + shake
+  blast    {"id"}                                 a burst inside the eater's belly (or round an actor); that actor shudders
   spit     {"id", "x", "y", "hop"}                comes back out of its eater, flies to (x, y)
   spray    {"id", "x", "y"}                       a jet of hot droplets and steam from an actor toward (x, y)
   note     {"text", "x", "y", "size", "max_w", "style": "note"|"question"|"answer"|"pop", "keep": bool}
@@ -26,7 +26,7 @@ Every event has "say": the word in this scene's lines that triggers it (it lands
   wander   {"id", "x", "y", "dur"}                zigzags lost toward (x, y), turning this way and that
   shoot    {"id", "to": actor id, "x", "y", "mouth": [dx, dy]}  a water jet from its mouth hits the other actor,
                                                   which is knocked down to (x, y) spinning (the archerfish shot)
-  zap      {"id"}                                 lightning bolts crackle out of an actor, flash and shake
+  zap      {"id"}                                 lightning bolts crackle out of an actor, which shudders
   goo      {"id", "r": size}                      a slime cloud grows round an actor to r (x its size); it stays
   exit     {"id", "to": "left"|"right"|"top"}     leaves the stage and is gone
   sky      {"to": "day"}                          night turns to morning (art styles' backdrops brighten)
@@ -52,6 +52,7 @@ from __future__ import annotations
 import emoji as EM
 import layout as LY
 import styles as STY
+import steady
 import sync
 from kit import *  # noqa: F401,F403
 from topics.generic import (G, GS, GX, GY, RED, SAFE, WHITE, back_out, burst, checked, clamp, cue, ease, fit_size, star, world,
@@ -1241,33 +1242,41 @@ BIG = ("eyesoff", "blast", "zap", "shoot", "kick", "swallow", "goo", "spit")
 
 
 def _director(st, actors):
-    """Movie mode: where the camera looks now. It follows the newest beat (its actor, or its note), easing from
-    the beat before over 0.7 s, close in (zoom 1.16) while the story plays and pulled back for the answer.
-    Returns (fx, fy, zoom, newest event, seconds since it)."""
+    """Movie mode: where the camera looks now. It glides toward each new beat's actor (notes are overlays and are
+    not followed) on a soft spring, so it never jumps or jolts; close in while the story plays and pulled
+    back slowly for the answer. Returns (fx, fy, zoom)."""
     beats = [(t, ev) for t, ev in timed(st) if t <= st.t]
-    acts = [(t, ev) for t, ev in beats if ev.get("id") in actors]      # notes are overlays: not followed
+    acts = [(t, ev) for t, ev in beats if ev.get("id") and ev.get("do") != "exit"]   # not chasing exits
     prior = [ev for ev in st.sc.get("_prior", []) if ev.get("do") in ("enter", "move")]
 
-    def spot(ev):
-        a = actors.get(ev.get("id"))
-        if a is not None:
-            return a.x, a.y
-        return ev.get("x", W / 2), ev.get("y", H * 0.4)
-
-    start = spot(prior[-1]) if prior else (W / 2, H * 0.40)
-    newest = beats[-1][1] if beats else None
-    since = st.t - beats[-1][0] if beats else 9.0
+    a0 = build(st, 0.0)[0].get(prior[-1].get("id")) if prior else None   # where the last actor stood at the cut
+    start = (a0.x, a0.y) if a0 is not None else (W / 2, H * 0.40)
+    times = [t for t, _ in acts]
+    goals = []                                     # where each beat's actor stands once that beat has played:
+    for t_j, ev in acts:                           # fixed per beat, so a later jump never shifts the camera's past
+        t_end = min(st.t, t_j + DUR.get(ev.get("do"), 0.6))
+        then = build(st, t_end)[0] if t_end < st.t else actors
+        a = then.get(ev.get("id"))
+        gx, gy = (a.x, a.y) if a is not None else (goals[-1] if goals else start)
+        goals.append((clamp(gx / W) * W, H * (0.3 + 0.5 * clamp((gy / H - 0.3) / 0.5))))   # stay on the stage
+    cam, vel = list(start), [0.0, 0.0]
+    t, dt, j = 0.0, 1 / 30, -1
+    while t < st.t:                                # a soft spring: the camera eases toward the newest actor and
+        while j + 1 < len(acts) and times[j + 1] <= t:   # never snaps, even when beats come fast
+            j += 1
+        tgt = goals[j] if j >= 0 else start
+        for d in (0, 1):
+            vel[d] += (SPRING ** 2 * (tgt[d] - cam[d]) - 2 * SPRING * vel[d]) * dt
+            cam[d] += vel[d] * dt
+        t += dt
     ans = [t for t, ev in beats if ev.get("style") == "answer"]
-    zoom = 1.0 + 0.12 * (1 - ease(clamp((st.t - ans[0]) / 0.8))) if ans else 1.12
+    zoom = 1.0 + 0.12 * (1 - ease(clamp((st.t - ans[0]) / 2.0))) if ans else 1.12
     if st.sc.get("closing"):
         zoom = 1.0
-    if not acts:
-        return start[0], start[1], zoom, newest, since
-    t_last, last = acts[-1]
-    prev = spot(acts[-2][1]) if len(acts) > 1 else start
-    cur = spot(last)
-    u = ease(clamp((st.t - t_last) / 0.7))
-    return lerp(prev[0], cur[0], u), lerp(prev[1], cur[1], u), zoom, newest, since
+    return cam[0], cam[1], zoom
+
+
+SPRING = 2.0          # movie camera follow speed (critically damped spring, rad/s): smooth, never a jolt
 
 
 @checked
@@ -1288,34 +1297,35 @@ def g_stage(c, st):
             day = max(day, clamp((st.t - t_ev) / DUR["sky"]))
     st.sc["_daylight"] = day
     focus = st.sc.get("focus")
-    newest, since = None, 9.0
+    done = [(t, ev) for t, ev in timed(st) if t <= st.t]
+    newest = done[-1][1] if done else None
+    since = st.t - done[-1][0] if done else 9.0
     if movie:
         LY.film()
-        mx, my, mz, newest, since = _director(st, actors)
+        mx, my, mz = _director(st, actors)
         for a in actors.values():                    # characters react to the big moments
             if newest is not None and newest.get("do") in BIG and a.emoji == "draw:kid" and since < 1.6:
                 a.react = math.sin(math.pi * clamp(since / 1.6))
     with world(c, st, push=0.03, pan=0):
         c.save()
         if movie:
-            base = st.sc.get("movie_zoom", 1.0)
-            punch = 0.0
-            if newest is not None and newest.get("do") in BIG + ("blast",) and since < 0.5:
-                punch = 0.14 * math.sin(math.pi * clamp(since / 0.5))
-            push = 0.05 * ease(clamp(since / 2.5)) if newest is not None else 0.0
-            k = mz * base * (1 + punch + push)
+            base = st.sc.get("movie_zoom", 1.0)       # steady camera: no punch, no shake, only a slow push
+            push = 0.04 * ease(clamp(st.t / max(st.dur, 0.1)))
+            k = mz * base * (1 + push)
             cx, cy = lerp(W / 2, mx, 0.45), lerp(760, my, 0.15)
             c.translate(W / 2, st.sc.get("movie_y", 710))
             c.scale(k, k)
             c.translate(-cx, -cy)
+            steady.note(c, "stage camera")
         elif focus:
             fx_, fy, z = focus
-            u = ease(clamp(st.t / 0.8))
+            u = ease(clamp(st.t / 2.0))               # slow ease in: no zoom punch
             k = 1 + (min(z, 1.15) - 1) * u
             cx, cy = lerp(W / 2, fx_, 0.5 * u), lerp(H / 2, fy, 0.5 * u)
             c.translate(W / 2, H / 2)
             c.scale(k, k)
             c.translate(-cx, -cy)
+            steady.note(c, "stage focus")
         _ground(c, st)
         for f in fx:
             if f[0] == "spray":
@@ -1358,10 +1368,6 @@ def g_stage(c, st):
         G(c, st, look=0.6, brow=0.5, arm=st.sc.get("gus_arm", "point"),
           mood=st.sc.get("gus_mood", "smile"))
         return
-    if newest is not None and newest.get("do") in BIG and since < 0.25:   # impact flash
-        c.rectangle(0, 0, W, H)
-        c.set_source_rgba(1, 1, 1, 0.55 * (1 - since / 0.25))
-        c.fill()
     # Gus acts: walks on at the start, looks at the action, reacts to big moments, shrugs at the question,
     # throws an arm up for the answer, and talks (mouth follows the voice) all the way through.
     gx, gy, gs = st.sc.get("gus_at", (GX, GY, GS))

@@ -10,6 +10,12 @@ fix the code. Tests in tests/ pin most of them.
    stir, yawn, sleep, cheer, react; Gus walks, talks (mouth follows the voice), gestures and reacts; the
    camera follows the action. Code: `codeart/topics/stage.py` g_stage beats (enter, move, act, pickup, drop,
    exit, sky, eyesoff, shoot, zap, goo...) and movie mode ("movie": true in the "stage" block).
+   **Animate the characters, never shake the video** (owner 2026-12-28: "I asked for animation, not to shake
+   the video"). The whole frame never shakes, zoom-punches, bounces or flashes white. The camera stays steady:
+   only a slow, eased push or pan, or a soft follow of the action. All the energy comes from the characters
+   and objects moving and acting. A character may shudder or jump; the picture may not. Enforced:
+   `codeart/steady.py` records every whole-frame transform and frame brightness, and a render fails on a
+   jump, shake, punch or flash (`steady.json`, checked by `run.check`; also in `--layout-check`).
 3. **Clear, simple explanation**: ONE plain reason a 10-year-old gets on first listen, said plainly, the way
    the top Shorts say it. No clever wording, no second fact that steps on the answer. The picture shows
    exactly that reason.

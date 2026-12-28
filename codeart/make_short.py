@@ -24,6 +24,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from draw import H, W, caption  # noqa: E402
+import steady  # noqa: E402
 import styles  # noqa: E402
 from scenes import PAINTERS, SceneTime  # noqa: E402
 import tts  # noqa: E402
@@ -194,16 +195,29 @@ def render_frame(i: int):
     n = _G.get("n", 0)
     k = LOOP_S * FPS
     if _G.get("loop") and n and i > n - k:
-        data, cues = _frame(i)
+        data, cues, cam = _frame(i)
         a = np.frombuffer(data, np.uint8).astype(np.float32)
         b = np.frombuffer(_frame(0)[0], np.uint8).astype(np.float32)
         w = (i - (n - k)) / k
-        return bytes((a * (1 - w) + b * w).astype(np.uint8)), cues
+        return bytes((a * (1 - w) + b * w).astype(np.uint8)), cues, cam
     return _frame(i)
+
+
+def luma(data: bytes) -> float:
+    """Mean brightness of a frame (for steady.flashes)."""
+    return float(np.frombuffer(data, np.uint8).reshape(H, W, 4)[::12, ::12, :3].mean())
+
+
+def steady_report(track: list, lum: list, out: Path, step: int = 1) -> list:
+    """Owner 2026-12-28: no shaking, zoom punches or flashes on the whole frame. Written for run.check."""
+    probs = steady.check(track, step) + (steady.flashes(lum, FPS) if step == 1 else [])
+    (out / "steady.json").write_text(json.dumps({"passed": not probs, "problems": probs[:10]}, indent=1))
+    return probs
 
 
 def _frame(i: int):
     T = i / FPS
+    steady.reset()
     scenes = _G["scenes"]
     k = 0
     while k + 1 < len(scenes) and T >= scenes[k + 1]["start"]:
@@ -232,11 +246,11 @@ def _frame(i: int):
             break
     surf.flush()
     cues = [(sc["start"] + ct, name) for ct, name in st.cues]
-    return bytes(surf.get_data()), cues
+    return bytes(surf.get_data()), cues, (i, k, list(steady.CAM))
 
 
 def still(i, path):
-    data, _ = render_frame(i)
+    data = render_frame(i)[0]
     surf = cairo.ImageSurface.create_for_data(bytearray(data), cairo.FORMAT_ARGB32, W, H)
     surf.write_to_png(str(path))
 
@@ -479,13 +493,18 @@ def main():
     if a.layout_check:
         from layout import LayoutError
         _init(scenes, chunks, env, script)
+        track = []
         for i in range(0, n_frames, 3):
             try:
-                render_frame(i)
+                track.append(render_frame(i)[2])
             except LayoutError as e:
                 print(f"LAYOUT PROBLEM: {e}", flush=True)
                 sys.exit(3)
-        print("layout check passed", flush=True)
+        shaky = steady_report(track, [], out, step=3)
+        if shaky:
+            print(f"SHAKE PROBLEM: {shaky[0]}", flush=True)
+            sys.exit(3)
+        print("layout check passed (steady camera too)", flush=True)
         return
     if a.stills:
         _init(scenes, chunks, env)
@@ -498,15 +517,18 @@ def main():
     enc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgra", "-s", f"{W}x{H}",
                             "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "18",
                             "-pix_fmt", "yuv420p", str(vid)], stdin=subprocess.PIPE)
-    cues = []
+    cues, track, lum = [], [], []
     with Pool(a.workers, initializer=_init, initargs=(scenes, chunks, env, script)) as pool:
-        for i, (data, cc) in enumerate(pool.imap(render_frame, range(n_frames), chunksize=6)):
+        for i, (data, cc, cam) in enumerate(pool.imap(render_frame, range(n_frames), chunksize=6)):
             enc.stdin.write(data)
             cues.extend(cc)
+            track.append(cam)
+            lum.append(luma(data))
             if i % 150 == 0:
                 print(f"frame {i}/{n_frames} ({time.time() - t0:.0f}s)", flush=True)
     enc.stdin.close()
     enc.wait()
+    steady_report(track, lum, out)
     audio = mix(voice, total, scenes, cues, out)
     final = out / f"{script['id']}.mp4"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(vid), "-i", str(audio), "-c:v", "copy", "-c:a", "aac",

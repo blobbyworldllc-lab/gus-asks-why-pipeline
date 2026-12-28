@@ -19,6 +19,8 @@ from dataclasses import dataclass, field
 
 import cairo
 
+import steady
+
 from draw import (text_size, H, INK, W, YELLOW, back_out, coast, ease, ease_out, glow, gus, lerp, lighthouse, moon, pill,
                   rrect, sea, sky, stars, text)
 
@@ -69,18 +71,17 @@ class SceneTime:
 
 
 def camera(c, st, push=0.05, cx=W / 2, cy=H / 2, pan=0.0):
-    """Slow push-in (and optional sideways pan) over the scene plus a small zoom punch on the cut."""
-    k = 1 + push * ease(st.t / max(st.dur, 0.1)) + 0.035 * (1 - ease_out(st.t / 0.35))
-    for s0 in (st.sstart or [])[1:]:       # a small zoom punch on every new spoken beat, not only on the cut
-        if 0 <= st.t - s0 < 0.3:
-            k += 0.022 * (1 - ease_out((st.t - s0) / 0.3))
+    """Slow, smooth push-in (and optional sideways pan) over the scene. Never a zoom punch, shake or bounce on the
+    whole frame (owner 2026-12-28: "I asked for animation, not to shake the video"); steady.py checks every frame."""
+    k = 1 + push * ease(st.t / max(st.dur, 0.1))
     pe = pan * ease(st.t / max(st.dur, 0.1))
     room = min(cx, W - cx)
-    if pe and room > abs(pe):              # zoom in just enough that a pan never shows the canvas edge
-        k = max(k, 1.005 / (1 - abs(pe) / room))
+    if pan and room > abs(pan):            # zoom in just enough, from the first frame, that a pan never shows the edge
+        k *= 1.005 / (1 - abs(pan) / room)
     c.translate(cx, cy)
     c.scale(k, k)
     c.translate(-cx - pe, -cy)
+    steady.note(c, "camera")
 
 
 def beam(c, x, y, ang, length, alpha):
