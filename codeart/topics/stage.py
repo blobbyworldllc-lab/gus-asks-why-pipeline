@@ -9,7 +9,8 @@ Script: "module": "generic" as usual; story scenes use "painter": "g_stage" with
 Every event has "say": the word in this scene's lines that triggers it (it lands when that word is spoken).
 
   enter    {"id", "emoji", "x", "y", "size", "from": "left"|"right"|"top"|"pop", "held": id}  an animal/thing
-           appears (with "held": already in that character's hand)
+           appears (with "held": already in that character's hand; with "at": 0 and no side it is already
+           there, fully drawn, in frame 0: the hook frame shows the subject, not an empty stage)
   tag      {"id", "text"}                         name tag under an actor (say the name: rule 23)
   untag    {"id"}                                 its tag goes away
   move     {"id", "x", "y", "hop": px, "spin": turns, "dur": s}   moves (a jump when hop > 0)
@@ -27,6 +28,10 @@ Every event has "say": the word in this scene's lines that triggers it (it lands
   shoot    {"id", "to": actor id, "x", "y", "mouth": [dx, dy]}  a water jet from its mouth hits the other actor,
                                                   which is knocked down to (x, y) spinning (the archerfish shot)
   zap      {"id"}                                 lightning bolts crackle out of an actor, which shudders
+  squeeze  {"id"}                                 the actor squeezes hard (squashes and springs back), with a puff
+  measure  {"id", "to": actor id, "mouth": [dx, dy]}  a dashed measuring line with arrow ends draws itself from the
+                                                  actor (its mouth) to the other actor for its scene ("keep": true
+                                                  to keep it): pair it with a note that says the number ("5 FEET")
   goo      {"id", "r": size}                      a slime cloud grows round an actor to r (x its size); it stays
   exit     {"id", "to": "left"|"right"|"top"}     leaves the stage and is gone
   sky      {"to": "day"}                          night turns to morning (art styles' backdrops brighten)
@@ -61,7 +66,7 @@ from topics.generic import (G, GS, GX, GY, RED, SAFE, WHITE, back_out, burst, ch
 LAND = 0.10                    # a non-text beat starts this long before its word's estimated start
 DUR = {"enter": 0.45, "tag": 0.35, "untag": 0.3, "move": 0.9, "lunge": 0.55, "kick": 0.7, "swallow": 0.9,
        "blast": 1.2, "spit": 0.9, "spray": 1.6, "note": 0.4, "stamp": 0.3, "eyes": 2.4, "eyesoff": 0.6,
-       "wander": 2.6, "shoot": 1.1, "zap": 1.4, "goo": 1.2, "exit": 0.7, "pickup": 0.5, "drop": 0.5, "act": 0.3, "sky": 1.6}
+       "wander": 2.6, "shoot": 1.6, "zap": 1.4, "goo": 1.2, "squeeze": 0.6, "measure": 0.8, "exit": 0.7, "pickup": 0.5, "drop": 0.5, "act": 0.3, "sky": 1.6}
 TEXT_EVENTS = ("tag", "note", "stamp")
 WATER = (0.45, 0.80, 1.0)
 GOO = (0.88, 0.96, 0.86)
@@ -144,6 +149,8 @@ def build(st, t_now):
             t_ev = cue(st, _text_of(ev), max(t_ev, 0.0))
         sketchy = st.sc.get("_style") == "sketch" and kind == "enter"
         u = (t_now - t_ev) / (0.9 if sketchy else ev.get("dur", DUR[kind])) if not prior else 9.0
+        if kind == "enter" and ev.get("at") == 0 and not ev.get("from") in ("left", "right", "top"):
+            u = 9.0                                   # placed at 0: already on stage in frame 0 (the hook frame)
         if u <= 0:
             continue
         p = clamp(u)
@@ -297,6 +304,18 @@ def build(st, t_now):
             if not prior:
                 fx.append(("cue", t_ev, "whoosh"))
                 fx.append(("cue", t_ev + DUR[kind] * hit, "slap"))
+        elif kind == "squeeze":
+            if p < 1:
+                a.size = a.base * (1 - 0.16 * math.sin(math.pi * p))
+                if not prior and p < 0.5:
+                    fx.append(("star", a.x + a.size * 0.1, a.y - a.size * 0.2, p * 0.5))
+            if not prior:
+                fx.append(("cue", t_ev, "pop"))
+        elif kind == "measure":
+            b = actors.get(ev["to"])
+            if b is not None and (not prior or ev.get("keep")):     # gone after its scene unless "keep"
+                mdx, mdy = ev.get("mouth", [0.40, -0.17])
+                fx.append(("measure", a.x + mdx * a.size, a.y + mdy * a.size, b.x, b.y, p if not prior else 1.0))
         elif kind == "zap":
             a.zap = p if p < 1 else -1.0
             a.shake = 14 * (1 - p) * math.sin((t_now - t_ev) * 60)
@@ -449,25 +468,59 @@ def _slime(c, mx, my, x, y, v):
 
 
 def _jet(c, x0, y0, x1, y1, age):
-    """A tight jet of water drops from (x0, y0) to (x1, y1), then a splash where it hits."""
-    if age <= 0 or age > 1.4:
+    """A thick jet of water from (x0, y0) to (x1, y1). The back of the jet is faster than the front, so the water
+    piles up into one heavy blob at its head (Vailati et al. 2012), drawn swelling as it flies; then a splash."""
+    if age <= 0 or age > 1.9:
         return
     rng = random.Random(11)
-    for i in range(34):
-        born = i * 0.008
-        u = (age - born) / 0.32
+    fly = 0.5
+    fade = 1 - clamp((age - 0.75) / 0.45)
+    for i in range(40):
+        born = i * 0.009
+        u = (age - born) / fly * (1 + 0.6 * i / 40)        # later water flies faster and catches up
         if not 0 < u < 1.15:
             continue
         u = min(u, 1.0)
-        x = lerp(x0, x1, u) + rng.uniform(-6, 6)
-        y = lerp(y0, y1, u) + rng.uniform(-6, 6) - 30 * math.sin(math.pi * u)
-        circle(c, x, y, 9 + 4 * (1 - u), WATER, alpha=0.95 * (1 - clamp((age - 0.4) / 0.3)))
-    k = clamp((age - 0.3) / 0.7)
+        x = lerp(x0, x1, u) + rng.uniform(-4, 4)
+        y = lerp(y0, y1, u) + rng.uniform(-4, 4) - 34 * math.sin(math.pi * u)
+        circle(c, x, y, 13 + 3 * (1 - u), WATER, alpha=0.95 * fade)
+    u = clamp(age / fly)
+    if u < 1:                                               # the blob at the head
+        hx = lerp(x0, x1, u)
+        hy = lerp(y0, y1, u) - 34 * math.sin(math.pi * u)
+        circle(c, hx, hy, 14 + 26 * u, WATER, alpha=0.95)
+        circle(c, hx - 6, hy - 8, 5 + 6 * u, (1, 1, 1), alpha=0.7)
+    k = clamp((age - fly) / 0.9)
     if 0 < k < 1:
-        for j in range(10):
-            a = -math.pi / 2 + (j - 4.5) * 0.32
-            r = 30 + 110 * k
-            circle(c, x1 + math.cos(a) * r, y1 + math.sin(a) * r * 0.8, 12 * (1 - k) + 3, WATER, alpha=0.9 * (1 - k))
+        for j in range(12):
+            a = -math.pi / 2 + (j - 5.5) * 0.3
+            r = 30 + 140 * k
+            circle(c, x1 + math.cos(a) * r, y1 + math.sin(a) * r * 0.8, 15 * (1 - k) + 3, WATER, alpha=0.9 * (1 - k))
+
+
+def _measure(c, x0, y0, x1, y1, p):
+    """A dashed measuring line with arrow ends, drawing itself from (x0, y0) toward (x1, y1)."""
+    if p <= 0:
+        return
+    u = ease(clamp(p))
+    xe, ye = lerp(x0, x1, u), lerp(y0, y1, u)
+    c.save()
+    c.set_line_cap(cairo.LINE_CAP_ROUND)
+    c.set_dash([22, 16])
+    c.set_line_width(9)
+    c.set_source_rgba(1, 1, 1, 0.95)
+    c.move_to(x0, y0)
+    c.line_to(xe, ye)
+    c.stroke()
+    c.set_dash([])
+    ang = math.atan2(ye - y0, xe - x0)
+    for (px, py, a) in ((x0, y0, ang + math.pi), (xe, ye, ang)):
+        c.move_to(px, py)
+        c.line_to(px - 30 * math.cos(a - 0.45), py - 30 * math.sin(a - 0.45))
+        c.move_to(px, py)
+        c.line_to(px - 30 * math.cos(a + 0.45), py - 30 * math.sin(a + 0.45))
+    c.stroke()
+    c.restore()
 
 
 def _bolt(c, x, y, ang, length, seed, lw):
@@ -1345,6 +1398,8 @@ def g_stage(c, st):
                 _speed(c, *f[1:])
             elif f[0] == "jet":
                 _jet(c, *f[1:])
+            elif f[0] == "measure":
+                _measure(c, *f[1:])
             elif f[0] == "zap":
                 _zap(c, *f[1:])
             elif f[0] == "slime":
@@ -1465,7 +1520,7 @@ EVENT_KEYS = {"enter": ("id", "emoji", "x", "y"), "tag": ("id", "text"), "untag"
               "swallow": ("id", "by"), "blast": ("id",), "spit": ("id", "x", "y"), "spray": ("id", "x", "y"),
               "note": ("text", "x", "y"), "stamp": ("text", "on"), "eyes": ("id",), "eyesoff": ("id",),
               "wander": ("id", "x", "y"), "shoot": ("id", "to", "x", "y"), "zap": ("id",), "goo": ("id",),
-              "exit": ("id",), "sky": (), "pickup": ("id", "item"), "drop": ("id", "item", "x", "y"), "act": ("id", "pose")}
+              "exit": ("id",), "sky": (), "squeeze": ("id",), "measure": ("id", "to"), "pickup": ("id", "item"), "drop": ("id", "item", "x", "y"), "act": ("id", "pose")}
 
 
 def emojis(sc) -> list:
@@ -1495,14 +1550,15 @@ def link(script: dict) -> None:
                 raise ValueError(f"g_stage: scene {idx} beat {j} ({kind}): no actor {ev['item']!r} to carry")
             if kind == "act" and ev["pose"] not in POSES:
                 raise ValueError(f"g_stage: scene {idx} beat {j}: unknown pose {ev['pose']!r}")
-            if kind in ("lunge", "kick", "shoot") and ev["to"] not in ids:
+            if kind in ("lunge", "kick", "shoot", "measure") and ev["to"] not in ids:
                 raise ValueError(f"g_stage: scene {idx} beat {j} ({kind}): no actor {ev['to']!r} to hit")
             if kind == "enter":
                 ids.add(ev["id"])
                 if ev["emoji"].startswith("draw:") and ev["emoji"][5:] not in DRAWN:
                     raise ValueError(f"g_stage: scene {idx} beat {j}: no drawn animal {ev['emoji']!r}")
             elif kind in ("tag", "untag", "move", "lunge", "kick", "swallow", "blast", "spit", "spray", "eyes",
-                          "eyesoff", "wander", "shoot", "zap", "goo", "exit", "pickup", "drop", "act") and ev["id"] not in ids:
+                          "eyesoff", "wander", "shoot", "zap", "goo", "exit", "pickup", "drop", "act", "squeeze",
+                          "measure") and ev["id"] not in ids:
                 raise ValueError(f"g_stage: scene {idx} beat {j} ({kind}): no actor {ev['id']!r} yet")
         sc["_prior"] = list(prior)
         prior += sc["beats"]

@@ -29,19 +29,41 @@ def record_path(date: str, time_et: str = "18:30") -> Path:
 
 def excitement_gate(spec):
     """HARD GATE (owner 2026-12-14): excitement meter >=9/10 or do not upload.
-    Hook question /2, build-up /2, BOOM reveal /2, adventure words /2,
-    learned-greatness+loop /2. Same Gus face reference required in scene prompts (context)."""
+    Since 2026-12-28 the meter follows the owner's new rubric (topics/RUBRIC.md: "the scorer for the script itself
+    is wrong. It did not look for all this"): the old keyword formula ("Do you know ... wait ... Boom! Now you
+    know") is what the reviewers mark down. A script that passed the reviewed rubric (topics/gates.py) passes here.
+    Otherwise /10: a hook that names the subject /2, a concrete number /2, how it works /2, a twist or reveal /2,
+    a payoff that lands on the answer /2."""
+    try:
+        sys.path.insert(0, str(ROOT / "topics"))
+        import gates
+        if spec.get("queue_file") and gates.topic(spec["queue_file"], spec=spec)[0]:
+            print("excitement meter: passed the reviewed rubric (topics/RUBRIC.md)")
+            return 10
+    except Exception as e:        # gates unavailable: fall back to the meter below
+        print(f"excitement meter: rubric not loaded ({e})")
     lines = spec["lines"]; text = " ".join(lines).lower(); score = 0; why = []
-    if "?" in lines[0] and any(w in text for w in ("do you know", "why", "how")): score += 2
-    else: why.append("hook must pose a question")
-    if "..." in text or "pushes" in text or "wait" in text: score += 2
-    else: why.append("no build-up tension before reveal")
-    if any(w in text for w in ("boom", "pop!", "burst")): score += 2
-    else: why.append("no BOOM reveal")
-    if any(w in text for w in ("explosion", "hiding", "secret", "magic", "tiny bomb", "adventure")): score += 2
-    else: why.append("no adventure/wow words")
-    if any(w in text for w in ("now you know", "secret", "you are eating", "tell")): score += 2
-    else: why.append("no learned-greatness payoff")
+    if lines and len(lines[0].split()) <= 22 and not lines[0].lower().startswith(("do you know", "did you know")):
+        score += 2
+    else:
+        why.append("hook must name the subject in under 22 words, not 'Do you know'")
+    if re.search(r"\b(\d[\d,.]*|one|two|three|four|five|six|seven|eight|nine|ten|hundred|thousand|million|billion|half)\b",
+                 text):
+        score += 2
+    else:
+        why.append("no concrete number")
+    if re.search(r"\b(how\?|because|so|by|uses?|makes?|turns?|squeez\w*|press\w*|pushes|that's why)\b", text):
+        score += 2
+    else:
+        why.append("doesn't say how it works")
+    if any(w in text for w in ("trick", "here's", "but ", "secret", "boom", "pop!", "actually", "twist", "then ")):
+        score += 2
+    else:
+        why.append("no twist or reveal")
+    if lines and lines[-1].rstrip().endswith(("!", ".")):
+        score += 2
+    else:
+        why.append("no payoff line")
     print(f"excitement meter: {score}/10 {why}")
     if score < 9:
         raise SystemExit(f"EXCITEMENT GATE FAILED {score}/10: {why} — rewrite, do not upload")
@@ -185,10 +207,11 @@ def main() -> int:
     topic_gate(spec)
     winner_gate(spec)
     sys.path.insert(0, str(ROOT / "topics"))
-    import gates                       # the two 9.5 gates (owner 2026-12-28): never post below them
-    for name, (ok, why) in (("topic", gates.topic(spec.get("queue_file", ""))), ("video", gates.video(spec))):
-        if not ok:
-            raise SystemExit(f"{name} gate: {why} (needs {gates.PASS}/10 from {gates.MIN_REVIEWERS} reviewers)")
+    import flow                        # the fixed flow and its gates (owner 2026-12-28): never post below them
+    import gates
+    ok, why = flow.before_build(spec.get("queue_file", ""), spec)
+    if not ok:
+        raise SystemExit(f"{why} (needs {gates.PASS}/10 from {gates.MIN_REVIEWERS} reviewers)")
     date = spec["date"]; record = record_path(date, spec.get("publish_time_et", "18:30"))
     if record.exists():
         print(f"{date} {spec.get('publish_time_et', '18:30')} already done — skipping"); return 0

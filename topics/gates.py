@@ -1,16 +1,18 @@
-"""The two 9.5 gates (owner 2026-12-28). Nothing is built or posted unless both pass.
+"""The two quality gates (owner 2026-12-28; pass mark 8/10 since his "above 7.5 or 8"). Nothing is built or posted unless both pass.
 
-Gate 1, the topic: the topic and the one reason it explains must score at least 9.5/10 from at least two
-independent reviewers (curiosity, clarity for a 10-year-old on first listen, can be shown on screen, a type
-the top Shorts got huge views on, not a repeat). Measured against docs/TOP_SHORTS_STUDY.md.
-Gate 2, the video: the finished Short (this exact script, see script_hash) must score at least 9.5/10 from at
-least two independent reviewers (hook, sound-off clarity, acting and motion, composition, pacing, payoff,
-ending/loop, rewatch, title). Reviewers see the storyboard first; a full render happens only once the
-storyboard scores 9.5, and a Short gets at most 2 full renders (AGENTS.md).
+Gate 1, the script: the topic and its script must score at least PASS (8/10) from at least two independent reviewers,
+and every reviewer must score each line of TOPIC_RUBRIC (owner 2026-12-28: "the scorer for the script itself is
+wrong. It did not look for all this"). A missing line, or any line under ITEM_MIN (7.5), fails the gate whatever the overall.
+Gate 2, the video: the finished Short (this exact script, see script_hash) must score at least PASS from at
+least two independent reviewers, each scoring every line of VIDEO_RUBRIC the same way. Reviewers see the
+storyboard first; a full render happens only once the storyboard passes, and a Short gets at most 2 full
+renders (AGENTS.md). The rubric lines and what each means are in topics/RUBRIC.md.
 
 Scores live in topics/gate_scores.json, written by the review sessions:
-  {"topic": {"<queue file>": {"reviewers": {"<name>": overall, ...}, "date": "YYYY-MM-DD", "fix": [...]}},
-   "video": {"<script hash>": {"file": "<queue file>", "reviewers": {...}, "date": ..., "renders": n}}}
+  {"topic": {"<queue file>": {"lines_hash": "<lines_hash(spec)>", "date": "YYYY-MM-DD", "fix": [...],
+                              "reviewers": {"<name>": {"overall": 9.6, "items": {"what": 9.5, ...}}, ...}}},
+   "video": {"<script hash>": {"file": "<queue file>", "reviewers": {...same shape...}, "date": ..., "renders": n}}}
+A topic score is for the exact narration it was given (lines_hash): change the lines and it must be scored again.
 The daily build (topics/next.py) only picks a script whose topic AND video both pass; a script that has not
 been reviewed waits (it is not built). A topic that was graded and failed gate 1 is set aside in
 topics/gate1_failed/ with its scores and fixes, so it can be reworked and graded again.
@@ -23,9 +25,16 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SCORES = ROOT / "topics" / "gate_scores.json"
-PASS = 9.5
+PASS = 8.0                   # owner 2026-12-28: "above 7.5 or 8 is a better number" (was 9.5)
 MIN_REVIEWERS = 2
+ITEM_MIN = 7.5               # every rubric line must reach this, or the gate fails whatever the overall
 VIDEO_KEYS = ("title", "lines", "stage", "draw", "style")
+# Each line is scored 0-10 by every reviewer. See topics/RUBRIC.md for what each one means and which
+# specialist checklist (hook, fact checker, story, dialogue, storyboard) scores it.
+TOPIC_RUBRIC = ("topic_potential", "hook", "what", "number", "how", "interesting", "clarity", "dialogue",
+                "payoff_loop", "storyboard")
+VIDEO_RUBRIC = ("hook", "acting_motion", "steady_camera", "clarity", "pacing", "voice_sound", "payoff_loop",
+                "title_frame0")
 
 
 def load() -> dict:
@@ -40,26 +49,46 @@ def script_hash(spec: dict) -> str:
     return hashlib.sha256(blob.encode()).hexdigest()[:16]
 
 
-def _passes(entry: dict | None) -> tuple[bool, str]:
+def lines_hash(spec: dict) -> str:
+    """The narration a topic score was given: a topic score only counts for these exact lines."""
+    return hashlib.sha256(json.dumps(spec.get("lines"), ensure_ascii=False).encode()).hexdigest()[:16]
+
+
+def _passes(entry: dict | None, rubric: tuple = TOPIC_RUBRIC) -> tuple[bool, str]:
     if not entry:
         return False, "not reviewed yet"
     marks = entry.get("reviewers", {})
     if len(marks) < MIN_REVIEWERS:
         return False, f"only {len(marks)} reviewer(s), needs {MIN_REVIEWERS}"
-    low = min(marks.values())
+    for name, m in marks.items():
+        items = m.get("items", {}) if isinstance(m, dict) else {}
+        missing = [k for k in rubric if k not in items]
+        if missing:
+            return False, f"{name} did not score {', '.join(missing)} (every rubric line must be scored)"
+        weak = [f"{k} {items[k]}" for k in rubric if items[k] < ITEM_MIN]
+        if weak:
+            return False, f"{name}: under {ITEM_MIN} on {', '.join(weak)}"
+    low = min(m["overall"] for m in marks.values())
     if low < PASS:
         return False, f"lowest reviewer score {low} is under {PASS}"
     return True, f"lowest reviewer score {low}"
 
 
-def topic(queue_file: str, scores: dict | None = None) -> tuple[bool, str]:
-    return _passes((scores or load()).get("topic", {}).get(queue_file))
+def _topic_entry(queue_file: str, scores: dict | None, spec: dict | None):
+    entry = (scores or load()).get("topic", {}).get(queue_file)
+    if entry and spec is not None and entry.get("lines_hash") != lines_hash(spec):
+        return None                                  # the script changed since it was scored
+    return entry
+
+
+def topic(queue_file: str, scores: dict | None = None, spec: dict | None = None) -> tuple[bool, str]:
+    return _passes(_topic_entry(queue_file, scores, spec))
 
 
 def video(spec: dict, scores: dict | None = None) -> tuple[bool, str]:
-    return _passes((scores or load()).get("video", {}).get(script_hash(spec)))
+    return _passes((scores or load()).get("video", {}).get(script_hash(spec)), VIDEO_RUBRIC)
 
 
-def graded_and_failed(queue_file: str, scores: dict | None = None) -> bool:
-    entry = (scores or load()).get("topic", {}).get(queue_file)
+def graded_and_failed(queue_file: str, scores: dict | None = None, spec: dict | None = None) -> bool:
+    entry = _topic_entry(queue_file, scores, spec)
     return bool(entry) and len(entry.get("reviewers", {})) >= MIN_REVIEWERS and not _passes(entry)[0]

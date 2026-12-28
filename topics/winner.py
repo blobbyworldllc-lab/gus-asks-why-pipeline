@@ -39,6 +39,6 @@ def problems(spec: dict) -> list[str]:
         out.append("no wow in it: the fact must be strange, extreme or surprising")
     if len(spec.get("why_views", "").strip()) < 15 and spec.get("subject") != "what if":
         out.append("no reason written for why it will get views (why_views)")
-    if len(spec.get("lines", [])) != 3:
-        out.append("needs exactly 3 narration lines")
+    if not 3 <= len(spec.get("lines", [])) <= 5:     # 3-5 since 2026-12-28: room for the number and the how
+        out.append("needs 3 to 5 narration lines")
     return out
