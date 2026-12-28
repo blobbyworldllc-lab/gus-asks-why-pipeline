@@ -81,7 +81,7 @@
      "do": "enter",
      "id": "shark",
      "emoji": "draw:shark",
-     "x": 875,
+     "x": 840,
      "y": 520,
      "size": 360,
      "at": 0.0
@@ -191,19 +191,19 @@
     {
      "do": "goo",
      "id": "shark",
-     "r": 1.0,
+     "r": 0.7,
      "say": "fills"
     },
     {
      "do": "gag",
      "id": "shark",
-     "say": "mouth"
+     "say": "fills"
     },
     {
      "do": "note",
      "text": "MOUTH + GILLS FULL",
-     "x": 380,
-     "y": 640,
+     "x": 560,
+     "y": 560,
      "style": "pop",
      "say": "gills",
      "size": 56
@@ -245,7 +245,7 @@
     {
      "do": "goo",
      "id": "hag",
-     "r": 2.4,
+     "r": 1.8,
      "say": "bigger"
     },
     {
@@ -267,11 +267,6 @@
      "say": "bigger",
      "size": 84,
      "max_w": 560
-    },
-    {
-     "do": "gag",
-     "id": "shark",
-     "say": "unroll"
     }
    ]
   }
