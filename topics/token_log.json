@@ -58,5 +58,11 @@
   "short": "26-hagfish-slime",
   "what": "Claude final video review of v12 with owner rules",
   "claude_tokens": 185898
+ },
+ {
+  "date": "2026-12-28",
+  "short": "26-hagfish-slime",
+  "what": "Claude final video review of v15 (passed)",
+  "claude_tokens": 188376
  }
 ]

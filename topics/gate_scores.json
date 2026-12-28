@@ -1295,6 +1295,29 @@
      ]
     }
    }
+  },
+  "2d9c557f40f8481f": {
+   "queue_file": "hagfish-slime",
+   "reviewers": {
+    "claude-final": {
+     "overall": 8.2,
+     "items": {
+      "hook": 8.3,
+      "acting_motion": 7.8,
+      "steady_camera": 9.5,
+      "clarity": 8.3,
+      "pacing": 8.0,
+      "voice_sound": 8.0,
+      "payoff_loop": 9.0,
+      "title_frame0": 8.7
+     },
+     "fixes": [
+      "acting_motion (bite, ~7.3-8.0 s): the shark only slides down and overlaps the hagfish, and the yellow impact stars sit on the shark's own flank, so it reads as the shark getting hurt. Make the shark open its jaw and clamp onto the middle of the hagfish's body, give the hagfish a short wriggle, and put the stars at the bite point (or drop them).",
+      "acting_motion (swell, 'So the slime swells 10,000 times bigger', ~18-20.5 s): the goo grows only from r 1.0 to 1.2, so the slime barely changes size. In stage.middle3, grow the hagfish goo to about r 2.0 over about 1.0 s on 'swells' and hold it for about 1 s while the '10,000 TIMES BIGGER' note shows. Keep the camera still and grow only the goo.",
+      "acting_motion (gag, 'fills the shark's mouth and gills', ~21.5-24 s): only the mouth drips slime, and the gills are just named on the 'MOUTH + GILLS FULL' label. Put slime oozing out of the three gill slits on 'gills', and move the label so it does not cover the shark's head."
+     ]
+    }
+   }
   }
  }
 }
