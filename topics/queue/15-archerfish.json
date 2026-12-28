@@ -1,5 +1,5 @@
 {
- "title": "How Does This Fish Hit Bugs From 5 Feet Away?",
+ "title": "How Does The Archerfish Hit Bugs 5 Feet Away?",
  "description": "How does the archerfish hit a bug 5 feet away with nothing but water?\n#Shorts #Why #ScienceFacts",
  "tags": [
   "archerfish",
@@ -8,9 +8,9 @@
  ],
  "lines": [
   "How does the archerfish hit a bug 5 feet away... with nothing but water?",
-  "It presses its tongue into a groove in its mouth to make a water pipe... then squeezes its gill covers shut, and the pressure builds.",
+  "It presses its tongue into a groove in its mouth... and makes a tiny water pipe. Then it snaps its gill flaps shut to push the water out!",
   "Fire! Smack! The bug falls right into its mouth... knocked down by a jet going 9 miles an hour, as fast as a bike!",
-  "How does it hit so hard? It squirts slow at first, then faster... so the back of the jet catches the front and lands as one heavy blob. All from 5 feet away!"
+  "How does it hit so hard? It squirts slow at first, then faster... so the back of the jet catches the front. They smash the bug as one heavy blob... from 5 feet away!"
  ],
  "scenes": [
   {
@@ -92,7 +92,8 @@
      "do": "tag",
      "id": "fish",
      "text": "ARCHERFISH",
-     "say": "archerfish"
+     "at": 0.0,
+     "dy": -170
     },
     {
      "do": "eyes",
@@ -110,19 +111,14 @@
      "at": 0.0
     },
     {
-     "do": "untag",
-     "id": "fish",
-     "say": "water"
-    },
-    {
      "do": "note",
-     "text": "JUST WATER?",
+     "text": "HOW? JUST WATER?",
      "x": 600,
      "y": 1400,
      "style": "question",
      "size": 76,
      "max_w": 560,
-     "say": "water"
+     "at": 0.0
     }
    ]
   },
@@ -154,16 +150,16 @@
     {
      "do": "squeeze",
      "id": "fish",
-     "say": "squeezes",
+     "say": "snaps",
      "dur": 3.0
     },
     {
      "do": "note",
-     "text": "PRESSURE BUILDS",
+     "text": "GILL FLAPS SHUT",
      "x": 770,
      "y": 610,
      "style": "pop",
-     "say": "builds",
+     "say": "shut",
      "size": 72,
      "max_w": 540
     }
@@ -180,7 +176,7 @@
       -0.13
      ],
      "say": "fire",
-     "slow": 1.0,
+     "slow": 2.2,
      "fall": 1.1,
      "x": 815,
      "y": 660
@@ -192,7 +188,8 @@
      "y": 560,
      "style": "pop",
      "say": "smack",
-     "size": 90
+     "size": 90,
+     "dur": 1.5
     },
     {
      "do": "swallow",
@@ -202,12 +199,8 @@
       0.42,
       -0.13
      ],
-     "belly": [
-      0.0,
-      0.0,
-      0.0001
-     ],
-     "say": "falls"
+     "say": "falls",
+     "belly": null
     },
     {
      "do": "note",
@@ -231,7 +224,7 @@
      "x": 300,
      "y": 545,
      "r": 188,
-     "dur": 5.0,
+     "dur": 8.0,
      "say": "slow"
     },
     {

@@ -244,7 +244,8 @@ def build(st, t_now):
             if eater is None:
                 continue
             mdx, mdy = ev.get("mouth", [-0.25, 0.05])
-            bdx, bdy, br = ev.get("belly", [0.0, 0.18, 0.30])
+            hide = "belly" in ev and ev["belly"] is None      # "belly": null -> eaten and gone, no x-ray belly
+            bdx, bdy, br = ev.get("belly") or [0.0, 0.18, 0.30]
             mx, my = eater.x + mdx * eater.base, eater.y + mdy * eater.base
             eater.mouth = (mdx, mdy)
             if p < 0.55:                                      # flies (tongue-quick) into the mouth
@@ -256,7 +257,8 @@ def build(st, t_now):
                 a.inside = eater.id
                 a.x, a.y = eater.x + bdx * eater.base, eater.y + bdy * eater.base
                 a.size = a.base * 0.5
-                eater.belly = (bdx, bdy, br, clamp((p - 0.55) / 0.45))
+                if not hide:
+                    eater.belly = (bdx, bdy, br, clamp((p - 0.55) / 0.45))
             a.tag = None
             if not prior:
                 fx.append(("cue", t_ev, "whoosh"))
@@ -1834,8 +1836,8 @@ def _panel_jet_merge(c, r, u, ev):
     if blob > 0:
         circle(c, x1, 0, r * (0.08 + 0.18 * blob), (0.10, 0.55, 1.0), alpha=1.0)
         circle(c, x1 - r * 0.05, -r * 0.06, r * 0.05 * blob, (1, 1, 1), alpha=0.8)
-    text(c, "FAST", -r * 0.50, r * 0.45, 48, fill=(1, 1, 1), sw=7, alpha=1.0)
-    text(c, "SLOW", r * 0.25, r * 0.45, 48, fill=(1, 1, 1), sw=7, alpha=1.0 - blob)
+    text(c, "FAST", -r * 0.55, r * 0.50, 46, fill=(1, 1, 1), sw=7, alpha=1.0)
+    text(c, "SLOW", r * 0.45, r * 0.50, 46, fill=(1, 1, 1), sw=7, alpha=1.0 - blob)
     text(c, "BLOB!", x1 - r * 0.05, -r * 0.42, 54, fill=(1, 1, 1), sw=8, alpha=blob)
 
 

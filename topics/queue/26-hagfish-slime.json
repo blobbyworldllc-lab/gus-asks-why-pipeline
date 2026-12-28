@@ -10,7 +10,7 @@
   "Why do sharks give up on the hagfish? It has no jaws, no scales... it looks like an easy meal!",
   "But when the shark bites, the water turns to slime in under half a second!",
   "How? The hagfish squirts out tiny balls of thread.",
-  "In the water they unroll like yarn into a net that traps the water... so the slime swells 10,000 times bigger.",
+  "In the water, they unroll like yarn into a net that holds the water. So the slime swells 10,000 times bigger!",
   "The slime fills the shark's mouth and gills... so it swims off gagging. That's why sharks give up on the hagfish: it's too slimy to eat!"
  ],
  "scenes": [
@@ -83,7 +83,7 @@
      "emoji": "draw:shark",
      "x": 875,
      "y": 520,
-     "size": 330,
+     "size": 360,
      "at": 0.0
     },
     {
@@ -109,7 +109,7 @@
      "x": 330,
      "y": 460,
      "style": "question",
-     "size": 68,
+     "size": 72,
      "max_w": 480,
      "at": 0.0
     },
@@ -179,8 +179,8 @@
      "x": 610,
      "y": 1320,
      "style": "pop",
-     "say": "thread",
-     "size": 64
+     "say": "squirts",
+     "size": 76
     }
    ]
   },
@@ -203,7 +203,7 @@
      "do": "note",
      "text": "MOUTH + GILLS FULL",
      "x": 380,
-     "y": 470,
+     "y": 640,
      "style": "pop",
      "say": "gills",
      "size": 56
@@ -212,7 +212,8 @@
      "do": "exit",
      "id": "shark",
      "to": "right",
-     "say": "gagging"
+     "say": "swims",
+     "dur": 2.0
     },
     {
      "do": "note",
@@ -220,7 +221,7 @@
      "x": 610,
      "y": 1360,
      "style": "answer",
-     "say": "slimy",
+     "say": "eat",
      "max_w": 560
     }
    ]
@@ -244,16 +245,16 @@
     {
      "do": "goo",
      "id": "hag",
-     "r": 1.6,
-     "say": "swell"
+     "r": 2.4,
+     "say": "bigger"
     },
     {
      "do": "note",
-     "text": "NET TRAPS WATER",
+     "text": "NET HOLDS WATER",
      "x": 610,
      "y": 1320,
      "style": "pop",
-     "say": "traps",
+     "say": "holds",
      "size": 72,
      "max_w": 560
     },
@@ -266,6 +267,11 @@
      "say": "bigger",
      "size": 84,
      "max_w": 560
+    },
+    {
+     "do": "gag",
+     "id": "shark",
+     "say": "unroll"
     }
    ]
   }
