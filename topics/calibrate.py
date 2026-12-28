@@ -16,12 +16,14 @@ TRUSTED when auc and same_week are both >= AUC_MIN and anchors >= 0.8.
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SET = ROOT / "topics" / "calibration.json"
 SCORES = ROOT / "topics" / "calibration_scores.json"
 RESULT = ROOT / "topics" / "calibration_result.json"
+sys.path.insert(0, str(ROOT / "topics"))
 WIN, FLOP, AUC_MIN = 900, 100, 0.75
 PERIODS = (("2026-01-01", "2026-12-08"), ("2026-12-09", "2099-12-31"))
 
@@ -58,9 +60,32 @@ def measure(cal: dict, scores: dict) -> dict:
     return out
 
 
+def blended(cal: dict, scores: dict, w: float = 0.5) -> dict:
+    """Reviewers' average blended with what our own views say about the topic's family (topics/prior.py), the
+    prior learned leave-one-out so a Short never predicts itself."""
+    import prior
+    ours = cal["ours"]
+    out = {}
+    for i, c in enumerate(ours):
+        marks = [s[c["id"]] for s in scores.values() if c["id"] in s]
+        if not marks:
+            continue
+        learned = prior.learn([o for j, o in enumerate(ours) if j != i])
+        out[c["id"]] = w * prior.score(c["title"], learned) + (1 - w) * sum(marks) / len(marks)
+    for a in cal["anchors"]:
+        marks = [s[a["id"]] for s in scores.values() if a["id"] in s]
+        if marks:
+            out[a["id"]] = sum(marks) / len(marks)          # the study's top Shorts: reviewers only
+    return out
+
+
 def main() -> int:
-    res = measure(json.loads(SET.read_text()), json.loads(SCORES.read_text()))
-    RESULT.write_text(json.dumps(res, indent=1) + "\n")
+    cal, scores = json.loads(SET.read_text()), json.loads(SCORES.read_text())
+    scores = dict(scores, **{"blend: reviewers + our views": blended(cal, scores)})
+    res = measure(cal, scores)
+    best = max(res["reviewers"].items(), key=lambda kv: kv[1]["auc"] + kv[1]["same_week"])
+    res["best"] = {"name": best[0], **best[1]}
+    RESULT.write_text(json.dumps(res, indent=1) + "\n")   # "trusted" averages every reviewer; "best" is the blend
     print(json.dumps(res, indent=1))
     return 0 if res["trusted"] else 1
 

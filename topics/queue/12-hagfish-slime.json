@@ -1,15 +1,16 @@
 {
- "title": "Why Do Sharks Spit Out This Fish?",
- "description": "Do you know which fish can fill a whole bucket with slime in seconds?\nNew why, every day. #Shorts #Why #ScienceFacts",
+ "title": "Why Do Sharks Give Up On This Fish?",
+ "description": "When a shark bites a hagfish, the water turns to slime in under half a second.\n#Shorts #Why #ScienceFacts",
  "tags": [
   "hagfish",
   "ocean",
   "why"
  ],
  "lines": [
-  "When a shark bites this fish, the water around it turns to slime in less than half a second!",
-  "How? The hagfish squirts out tiny balls of thread... they unroll like yarn in the water, grab it, and swell 10,000 times bigger.",
-  "The slime clogs the shark's gills, so the shark spits it out... then the hagfish ties itself in a knot to wipe the slime off!"
+  "When a shark bites this fish, the water turns to slime in under half a second!",
+  "How? The hagfish squirts out tiny balls of thread.",
+  "In the water they unroll like yarn into a net that traps the water... so the slime swells 10,000 times bigger.",
+  "The slime fills the shark's mouth and gills... so it swims off gagging. That's why sharks give up on this fish!"
  ],
  "scenes": [
   {
@@ -63,39 +64,41 @@
   "theme": "reef",
   "hook": {
    "gus_mood": "smile",
+   "gus_arm": "shrug",
    "beats": [
     {
      "do": "enter",
      "id": "hag",
      "emoji": "draw:hagfish",
      "x": 520,
-     "y": 800,
-     "size": 440,
+     "y": 900,
+     "size": 460,
      "from": "pop",
      "at": 0.0
     },
     {
      "do": "enter",
      "id": "shark",
-     "emoji": "🦈",
-     "x": 840,
-     "y": 480,
-     "size": 250,
+     "emoji": "draw:shark",
+     "x": 890,
+     "y": 540,
+     "size": 360,
      "from": "pop",
      "at": 0.0
     },
     {
-     "do": "lunge",
+     "do": "bite",
      "id": "shark",
      "to": "hag",
-     "reach": 0.55,
-     "say": "bites"
+     "say": "bites",
+     "latch": true
     },
     {
      "do": "goo",
      "id": "hag",
-     "r": 0.9,
-     "say": "slime"
+     "r": 0.35,
+     "say": "fish",
+     "dur": 0.45
     },
     {
      "do": "note",
@@ -103,8 +106,9 @@
      "x": 610,
      "y": 1320,
      "style": "pop",
-     "say": "second",
-     "size": 76
+     "size": 80,
+     "max_w": 560,
+     "at": 0.0
     }
    ]
   },
@@ -117,93 +121,125 @@
      "say": "hagfish"
     },
     {
-     "do": "note",
-     "text": "BALLS OF THREAD",
-     "x": 360,
-     "y": 470,
-     "style": "pop",
-     "say": "thread",
-     "max_w": 560,
-     "size": 64
+     "do": "panel",
+     "kind": "hag_threads",
+     "step": "balls",
+     "x": 262,
+     "y": 512,
+     "r": 158,
+     "dur": 2.0,
+     "say": "squirts"
     },
     {
      "do": "note",
-     "text": "UNROLL LIKE YARN",
+     "text": "TINY BALLS OF THREAD",
      "x": 610,
      "y": 1320,
      "style": "pop",
-     "say": "yarn",
+     "say": "thread",
      "size": 64
+    }
+   ]
+  },
+  "middle2": {
+   "beats": [
+    {
+     "do": "panel",
+     "kind": "hag_threads",
+     "step": "unroll",
+     "x": 262,
+     "y": 512,
+     "r": 158,
+     "dur": 3.2,
+     "say": "unroll"
     },
     {
      "do": "goo",
      "id": "hag",
-     "r": 1.25,
+     "r": 1.6,
      "say": "swell"
     },
     {
      "do": "note",
      "text": "10,000 TIMES BIGGER",
      "x": 610,
-     "y": 1170,
+     "y": 1320,
      "style": "pop",
      "say": "bigger",
-     "size": 72
+     "size": 92,
+     "max_w": 560
     }
    ]
   },
   "payoff": {
    "gus_mood": "smile",
+   "gus_arm": "up",
    "beats": [
     {
      "do": "goo",
      "id": "shark",
      "r": 1.0,
-     "say": "clogs"
+     "say": "fills"
+    },
+    {
+     "do": "gag",
+     "id": "shark",
+     "say": "mouth"
     },
     {
      "do": "note",
-     "text": "GILLS CLOGGED",
-     "x": 400,
-     "y": 460,
+     "text": "MOUTH + GILLS FULL",
+     "x": 380,
+     "y": 470,
      "style": "pop",
      "say": "gills",
-     "size": 72
+     "size": 56
     },
     {
      "do": "exit",
      "id": "shark",
      "to": "right",
-     "say": "spits"
-    },
-    {
-     "do": "move",
-     "id": "hag",
-     "x": 520,
-     "y": 800,
-     "spin": 1,
-     "dur": 1.2,
-     "say": "ties"
+     "say": "gagging"
     },
     {
      "do": "note",
-     "text": "THEN IT TIES ITSELF IN A KNOT",
+     "text": "SHARKS GIVE UP",
      "x": 610,
-     "y": 1330,
+     "y": 1360,
      "style": "answer",
-     "say": "knot",
+     "say": "give",
      "max_w": 560
+    },
+    {
+     "do": "enter",
+     "id": "shark2",
+     "emoji": "draw:shark",
+     "x": 890,
+     "y": 540,
+     "size": 360,
+     "from": "right",
+     "say": "fish"
     }
    ]
   }
  },
  "facts": [
   {
-   "claim": "Hagfish slime grows 10,000 times its previous size in a few tenths of a second; fibers wound into skeins unravel (Journal of the Royal Society Interface).",
+   "claim": "Hagfish slime grows 10,000 times its previous size in a few tenths of a second; the fibers are wound into skeins that unravel like balls of yarn (Journal of the Royal Society Interface).",
    "source": "https://www.popsci.com/hagfish-slime-expands/"
+  },
+  {
+   "claim": "Filmed attacks: the predator's mouth and gills fill with slime and it leaves gagging; the hagfish is unharmed (Zintzen et al. 2011, Scientific Reports).",
+   "source": "https://www.nationalgeographic.com/science/article/hagfish-filmed-choking-sharks-with-slime-and-actively-hunting-fish"
+  },
+  {
+   "claim": "Hagfish slime: thread skeins unravel and, with mucus, form a fibrous network that traps large amounts of seawater.",
+   "source": "https://arxiv.org/pdf/1809.05914"
   }
  ],
  "sources": [
-  "https://www.popsci.com/hagfish-slime-expands/"
+  "https://www.popsci.com/hagfish-slime-expands/",
+  "https://www.nationalgeographic.com/science/article/hagfish-filmed-choking-sharks-with-slime-and-actively-hunting-fish",
+  "https://arxiv.org/pdf/1809.05914"
  ]
 }

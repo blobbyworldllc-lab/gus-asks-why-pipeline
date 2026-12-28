@@ -74,6 +74,14 @@ scored stage: **8/10 from at least two independent reviewers, and every rubric l
   0.66 within the same week: **not trusted yet** to predict our own views. Our early Shorts all got about 1,000
   views whatever the topic, so posting date hides topic quality. Keep scoring, and let `scorer_check.py`
   compare predictions with real views as scored Shorts post; re-calibrate when it flags the scorer.
+  Second run: blending the reviewers with `topics/prior.py` (how well each kind of title did for us, learned
+  leaving the Short out) gives 0.67 overall and 0.74 within the same week: closer, still under 0.75.
+- **One key action, once, in story order** (owner 2026-12-28 on the archerfish: "You showed it shooting 2 times
+  ... on the first second ... Fish has some mouth, some gills ... pressure is exerting, and then it's shooting.
+  Finally, the reveal, and it lands in the mouth smoothly"). `stage.py` refuses a storyboard where a key action
+  (shoot, kick, swallow, spit, blast, zap, lunge, bite, spray) happens twice, and nothing happens before its
+  set-up: show the parts (close-up `panel` beats), the build-up (`squeeze`), the single action, then its result.
+  Each middle line is its own scene (`middle`, `middle2`, `middle3`), so the picture follows the words.
 - Yardstick: `docs/TOP_SHORTS_STUDY.md` (most-viewed animated fact Shorts and what they do). Refresh it every
   3 months.
 

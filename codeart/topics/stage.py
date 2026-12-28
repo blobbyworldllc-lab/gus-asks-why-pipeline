@@ -25,10 +25,17 @@ Every event has "say": the word in this scene's lines that triggers it (it lands
   eyes     {"id"}                                 a drawn animal's eyes light up with pulsing rings (this scene only)
   eyesoff  {"id"}                                 a drawn animal's eyes go dark and stay dark
   wander   {"id", "x", "y", "dur"}                zigzags lost toward (x, y), turning this way and that
-  shoot    {"id", "to": actor id, "x", "y", "mouth": [dx, dy]}  a water jet from its mouth hits the other actor,
+  shoot    {"id", "to": actor id, "x", "y", "mouth": [dx, dy], "slow": k, "fall": s}  a water jet from its mouth
+                                                  hits the other actor ("slow": the jet flies k times slower;
+                                                  "fall": seconds the target takes to fall to (x, y)),
                                                   which is knocked down to (x, y) spinning (the archerfish shot)
   zap      {"id"}                                 lightning bolts crackle out of an actor, which shudders
-  squeeze  {"id"}                                 the actor squeezes hard (squashes and springs back), with a puff
+  squeeze  {"id", "dur"}                          the actor squeezes hard: it puffs up and trembles under pressure,
+                                                  then lets go
+  bite     {"id", "to": actor id, "latch"}       darts in, its jaws clamp on the other actor and hold, then lets go ("latch": stays on, later scenes too, until it exits)
+  gag      {"id"}                                 a drawn shark's mouth hangs open full of slime, it shakes its head
+  panel    {"kind", "x", "y", "r", "step", "dur"}  a round close-up window that draws how it works (PANELS below);
+                                                  it closes after "dur" s; a newer panel replaces it
   measure  {"id", "to": actor id, "mouth": [dx, dy]}  a dashed measuring line with arrow ends draws itself from the
                                                   actor (its mouth) to the other actor for its scene ("keep": true
                                                   to keep it): pair it with a note that says the number ("5 FEET")
@@ -66,7 +73,7 @@ from topics.generic import (G, GS, GX, GY, RED, SAFE, WHITE, back_out, burst, ch
 LAND = 0.10                    # a non-text beat starts this long before its word's estimated start
 DUR = {"enter": 0.45, "tag": 0.35, "untag": 0.3, "move": 0.9, "lunge": 0.55, "kick": 0.7, "swallow": 0.9,
        "blast": 1.2, "spit": 0.9, "spray": 1.6, "note": 0.4, "stamp": 0.3, "eyes": 2.4, "eyesoff": 0.6,
-       "wander": 2.6, "shoot": 1.6, "zap": 1.4, "goo": 1.2, "squeeze": 0.6, "measure": 0.8, "exit": 0.7, "pickup": 0.5, "drop": 0.5, "act": 0.3, "sky": 1.6}
+       "wander": 2.6, "shoot": 1.6, "zap": 1.4, "goo": 1.2, "squeeze": 1.4, "measure": 0.8, "bite": 1.3, "panel": 2.6, "gag": 1.0, "exit": 0.7, "pickup": 0.5, "drop": 0.5, "act": 0.3, "sky": 1.6}
 TEXT_EVENTS = ("tag", "note", "stamp")
 WATER = (0.45, 0.80, 1.0)
 GOO = (0.88, 0.96, 0.86)
@@ -122,6 +129,8 @@ class Actor:
         self.tag_word = None
         self.moving = False          # mid-flight: drawn but not layout-checked (it passes over things)
         self.shake = 0.0
+        self.gag = 0.0
+        self.snap = 0.0
         self.dx = self.dy = 0.0      # transient offsets (lunges)
         self.eyes = 1.0              # drawn animals: 1 = eyes lit, 0 = eyes gone (eyesoff)
         self.glow = -1.0             # drawn animals: progress of an "eyes" glow in this scene (-1 = none)
@@ -145,10 +154,11 @@ def build(st, t_now):
             continue                                     # transient effects stay in their own scene
         if kind == "sky":
             continue
-        if kind in TEXT_EVENTS and not prior:
+        if kind in TEXT_EVENTS and not prior and "at" not in ev:     # "at": a fixed time (a cold-open label)
             t_ev = cue(st, _text_of(ev), max(t_ev, 0.0))
         sketchy = st.sc.get("_style") == "sketch" and kind == "enter"
-        u = (t_now - t_ev) / (0.9 if sketchy else ev.get("dur", DUR[kind])) if not prior else 9.0
+        u = (t_now - t_ev) / (0.9 if sketchy else ev.get("dur", DUR[kind] * ev.get("slow", 1.0)
+                                                           + ev.get("fall", 0))) if not prior else 9.0
         if kind == "enter" and ev.get("at") == 0 and not ev.get("from") in ("left", "right", "top"):
             u = 9.0                                   # placed at 0: already on stage in frame 0 (the hook frame)
         if u <= 0:
@@ -175,6 +185,10 @@ def build(st, t_now):
             actors[a.id] = a
             if not prior:
                 fx.append(("cue", t_ev, "whoosh" if side != "pop" else "pop"))
+        elif kind == "panel":
+            if not prior:
+                fx.append(("panel", ev, t_now - t_ev))
+            continue
         elif a is None:
             if kind in ("note", "stamp"):
                 notes.append({"ev": ev, "p": p, "t": t_ev, "prior": prior})
@@ -292,23 +306,46 @@ def build(st, t_now):
             if b is None:
                 continue
             mdx, mdy = ev.get("mouth", [0.40, -0.17])
-            age = (t_now - t_ev) if not prior else 9.0
+            slow = ev.get("slow", 1.0)                  # slow motion: the jet flies slower
+            age = (t_now - t_ev) / slow if not prior else 9.0
             fx.append(("jet", a.x + mdx * a.size, a.y + mdy * a.size, b.x, b.y, age))
-            hit = 0.32
-            if p > hit:
-                v = clamp((p - hit) / (1 - hit)) if not prior else 1.0
+            t_hit = 0.5 * slow                          # the jet's head reaches the target (_jet: fly = 0.5)
+            fall = ev.get("fall", DUR[kind] * 0.68)     # then the target is knocked down to (x, y) over "fall" s
+            since = (t_now - t_ev) if not prior else 99.0
+            if since > t_hit:
+                v = clamp((since - t_hit) / fall)
                 bx0, by0 = b.x, b.y
                 b.x, b.y = lerp(bx0, ev["x"], ease_out(v)), lerp(by0, ev["y"], v * v) - 90 * math.sin(math.pi * v)
                 b.rot = 2 * math.pi * 1.5 * v if v < 1 else 0.0
                 b.moving = v < 1
             if not prior:
                 fx.append(("cue", t_ev, "whoosh"))
-                fx.append(("cue", t_ev + DUR[kind] * hit, "slap"))
+                fx.append(("cue", t_ev + t_hit, "slap"))
         elif kind == "squeeze":
-            if p < 1:
-                a.size = a.base * (1 - 0.16 * math.sin(math.pi * p))
-                if not prior and p < 0.5:
-                    fx.append(("star", a.x + a.size * 0.1, a.y - a.size * 0.2, p * 0.5))
+            if p < 1:                                  # squash in, hold under pressure (trembling), spring back
+                sq = clamp(p / 0.25) if p < 0.75 else clamp((1 - p) / 0.25)
+                a.size = a.base * (1 + 0.16 * ease(sq) + 0.02 * math.sin((t_now - t_ev) * 40) * (0.25 < p < 0.75))
+                fx.append(("pressure", a.x - a.size * 0.12, a.y, a.size, p))
+            if not prior:
+                fx.append(("cue", t_ev, "pop"))
+        elif kind == "bite":
+            b = actors.get(ev["to"])
+            if b is not None:
+                bd = ev.get("dur", DUR["bite"])
+                fr = min(0.3, 0.45 / bd)                      # lunge in / let go take 0.45 s; a long bite stays latched
+                latch = ev.get("latch")                       # "latch": stays clamped on, later scenes too
+                k = ease(clamp(p / fr)) if (p < 1 - fr or latch) else ease(clamp((1 - p) / fr))
+                a.dx, a.dy = (b.x - a.x) * 0.62 * k, (b.y - a.y) * 0.62 * k
+                a.moving = p < 1
+                if fr <= p < 1 - fr or (latch and p >= fr):
+                    a.snap = min(1.0, (p - fr) * bd / 1.2)    # jaws clamp, then hold shut
+                if not prior:
+                    fx.append(("cue", t_ev, "whoosh"))
+                    fx.append(("cue", t_ev + bd * fr, "slap"))
+                    if fr <= p < fr + 0.6 / bd:
+                        fx.append(("star", lerp(a.x, b.x, 0.62), lerp(a.y, b.y, 0.62), (p - fr) * bd * 0.5))
+        elif kind == "gag":
+            a.gag = ease(p)
             if not prior:
                 fx.append(("cue", t_ev, "pop"))
         elif kind == "measure":
@@ -483,13 +520,13 @@ def _jet(c, x0, y0, x1, y1, age):
         u = min(u, 1.0)
         x = lerp(x0, x1, u) + rng.uniform(-4, 4)
         y = lerp(y0, y1, u) + rng.uniform(-4, 4) - 34 * math.sin(math.pi * u)
-        circle(c, x, y, 13 + 3 * (1 - u), WATER, alpha=0.95 * fade)
+        circle(c, x, y, 18 + 4 * (1 - u), WATER, alpha=0.95 * fade)
     u = clamp(age / fly)
     if u < 1:                                               # the blob at the head
         hx = lerp(x0, x1, u)
         hy = lerp(y0, y1, u) - 34 * math.sin(math.pi * u)
-        circle(c, hx, hy, 14 + 26 * u, WATER, alpha=0.95)
-        circle(c, hx - 6, hy - 8, 5 + 6 * u, (1, 1, 1), alpha=0.7)
+        circle(c, hx, hy, 22 + 40 * u, WATER, alpha=0.97)
+        circle(c, hx - 8, hy - 10, 7 + 9 * u, (1, 1, 1), alpha=0.75)
     k = clamp((age - fly) / 0.9)
     if 0 < k < 1:
         for j in range(12):
@@ -1102,6 +1139,106 @@ def _hagfish(c, x, y, size, rot, a, T):
 
 
 
+def _shark(c, x, y, size, rot, a, T):
+    """A flat cartoon shark, side view, facing left: grey back, white belly, fins, teeth. While biting its jaws
+    snap; with "gag" its mouth hangs open full of slime and it shakes its head."""
+    gag = getattr(a, "gag", 0.0)
+    snap = getattr(a, "snap", 0.0)
+    L, Hh = size * 1.0, size * 0.34
+    c.save()
+    c.translate(x, y)
+    c.rotate(rot * 0.3 + gag * 0.08 * math.sin(T * 22))
+    grey, belly = (0.50, 0.58, 0.66), (0.95, 0.96, 0.97)
+    c.set_line_join(cairo.LINE_JOIN_ROUND)
+
+    def outline():
+        c.set_source_rgba(*INK, a.alpha)
+        c.set_line_width(max(4, size * 0.014))
+        c.stroke()
+    wag = 0.10 * math.sin(T * 6)
+    c.move_to(L * 0.42, 0)                                   # tail
+    c.line_to(L * 0.62, -Hh * (0.95 + wag))
+    c.line_to(L * 0.55, 0)
+    c.line_to(L * 0.62, Hh * (0.70 - wag))
+    c.close_path()
+    c.set_source_rgba(*grey, a.alpha)
+    c.fill_preserve()
+    outline()
+    c.move_to(-L * 0.02, -Hh * 0.45)                         # dorsal fin
+    c.line_to(L * 0.10, -Hh * 1.25)
+    c.line_to(L * 0.20, -Hh * 0.42)
+    c.close_path()
+    c.set_source_rgba(*grey, a.alpha)
+    c.fill_preserve()
+    outline()
+    c.move_to(-L * 0.50, 0)                                  # body
+    c.curve_to(-L * 0.45, -Hh * 0.75, L * 0.10, -Hh * 0.62, L * 0.45, -Hh * 0.10)
+    c.line_to(L * 0.45, Hh * 0.10)
+    c.curve_to(L * 0.10, Hh * 0.62, -L * 0.45, Hh * 0.70, -L * 0.50, 0)
+    c.close_path()
+    c.set_source_rgba(*grey, a.alpha)
+    c.fill_preserve()
+    outline()
+    c.move_to(-L * 0.46, Hh * 0.10)                          # white belly
+    c.curve_to(-L * 0.30, Hh * 0.62, L * 0.15, Hh * 0.45, L * 0.40, Hh * 0.10)
+    c.curve_to(L * 0.10, Hh * 0.25, -L * 0.25, Hh * 0.30, -L * 0.46, Hh * 0.10)
+    c.set_source_rgba(*belly, a.alpha)
+    c.fill()
+    c.move_to(-L * 0.05, Hh * 0.35)                          # pectoral fin
+    c.line_to(L * 0.05, Hh * 0.95)
+    c.line_to(L * 0.12, Hh * 0.38)
+    c.close_path()
+    c.set_source_rgba(*grey, a.alpha)
+    c.fill_preserve()
+    outline()
+    for k in range(3):                                       # gill slits
+        gx = -L * (0.16 - 0.05 * k)
+        c.move_to(gx, -Hh * 0.22)
+        c.line_to(gx + 6, Hh * 0.12)
+        c.set_source_rgba(*INK, a.alpha)
+        c.set_line_width(4)
+        c.stroke()
+    jaw = max(gag * 0.9, abs(math.sin(snap * math.pi * 3)) * 0.7 if snap else 0.0)
+    mx, my = -L * 0.38, Hh * 0.18                            # mouth: a wedge that opens
+    c.move_to(mx + L * 0.16, my)
+    c.line_to(mx - L * 0.02, my - Hh * 0.10 * (0.3 + jaw))
+    c.line_to(mx - L * 0.02, my + Hh * 0.30 * (0.2 + jaw))
+    c.close_path()
+    c.set_source_rgba(0.35, 0.08, 0.12, a.alpha)
+    c.fill()
+    for k in range(4):                                       # teeth
+        tx = mx + L * (0.13 - 0.035 * k)
+        ty = my - Hh * 0.04 * (0.3 + jaw) * (1 - k / 4)
+        c.move_to(tx, ty)
+        c.line_to(tx - L * 0.012, ty + Hh * 0.10)
+        c.line_to(tx - L * 0.024, ty)
+        c.close_path()
+        c.set_source_rgba(1, 1, 1, a.alpha)
+        c.fill()
+    if gag > 0:                                              # slime hanging out of its mouth
+        for k in range(4):
+            sx = mx + L * (0.02 + 0.03 * k)
+            ln = Hh * (0.3 + 0.25 * k % 3) * gag
+            circle(c, sx, my + Hh * 0.2 + ln, 10 + 4 * k % 3, (0.85, 0.97, 0.92), alpha=0.85 * gag)
+            c.move_to(sx, my + Hh * 0.1)
+            c.line_to(sx, my + Hh * 0.2 + ln)
+            c.set_source_rgba(0.85, 0.97, 0.92, 0.85 * gag)
+            c.set_line_width(9)
+            c.stroke()
+    ex, ey = -L * 0.30, -Hh * 0.20                           # eye
+    if gag > 0.5:
+        c.set_source_rgba(*INK, a.alpha)
+        c.set_line_width(5)
+        for d in (-1, 1):
+            c.move_to(ex - 12, ey + d * 12)
+            c.line_to(ex + 12, ey - d * 12)
+        c.stroke()
+    else:
+        circle(c, ex, ey, size * 0.035, (1, 1, 1), alpha=a.alpha)
+        circle(c, ex - 3, ey, size * 0.018, INK, alpha=a.alpha)
+    c.restore()
+
+
 POSES = ("sleep", "shiver", "lick", "cheer", "wave", "think", "stir", "yawn", "pull")
 KID_SHIRT = (0.95, 0.45, 0.18)
 KID_HAIR = (0.45, 0.26, 0.12)
@@ -1271,7 +1408,7 @@ def _kid(c, x, y, size, rot, a, T):
 DRAWN = {"starfish": lambda c, x, y, s, rot, a, T: _starfish(c, x, y, s, rot, a, T, "starfish"),
          "starfish_blue": lambda c, x, y, s, rot, a, T: _starfish(c, x, y, s, rot, a, T, "starfish_blue"),
          "soda_cup": _soda_cup, "popsicle": _popsicle, "mars": _mars,
-         "archerfish": _archerfish, "eel": _eel, "hagfish": _hagfish, "kid": _kid}
+         "archerfish": _archerfish, "eel": _eel, "hagfish": _hagfish, "kid": _kid, "shark": _shark}
 
 
 def _tag(c, st, a):
@@ -1400,6 +1537,8 @@ def g_stage(c, st):
                 _jet(c, *f[1:])
             elif f[0] == "measure":
                 _measure(c, *f[1:])
+            elif f[0] == "pressure":
+                _pressure(c, *f[1:], st.T)
             elif f[0] == "zap":
                 _zap(c, *f[1:])
             elif f[0] == "slime":
@@ -1410,6 +1549,9 @@ def g_stage(c, st):
                     a_ = j * 1.25
                     star(c, sx + math.cos(a_) * 90 * age * 2, sy + math.sin(a_) * 90 * age * 2, 26 * (1 - age * 2) + 6,
                          YELLOW, alpha=clamp(1 - age * 2))
+        panels = [f for f in fx if f[0] == "panel"]
+        if panels:                                       # the newest close-up window replaces the one before
+            _panel(c, *panels[-1][1:])
         for a in actors.values():
             _tag(c, st, a)
         if movie:
@@ -1513,6 +1655,180 @@ def _ground(c, st):
     c.restore()
 
 
+def _pressure(c, x, y, size, p, T):
+    """Pressure building inside a squeezing fish: its gill cover is pressed shut (arrows pushing in, a pulsing
+    outline), held, then let go."""
+    if p >= 1:
+        return
+    k = clamp(p / 0.25) if p < 0.75 else clamp((1 - p) / 0.25)
+    if k <= 0:
+        return
+    c.save()
+    c.set_line_cap(cairo.LINE_CAP_ROUND)
+    r = size * 0.22
+    c.set_source_rgba(1.0, 0.40, 0.20, 0.95 * k)
+    c.set_line_width(13)
+    c.arc(x, y, r * (1 + 0.06 * math.sin(T * 30)), -1.1, 1.1)      # the gill cover, pressed shut
+    c.stroke()
+    for ang in (-0.9, 0.0, 0.9):                                    # arrows pushing in from outside
+        ox, oy = x + math.cos(ang) * (r + 70 - 18 * k), y + math.sin(ang) * (r + 70 - 18 * k)
+        ix, iy = x + math.cos(ang) * (r + 18), y + math.sin(ang) * (r + 18)
+        c.move_to(ox, oy)
+        c.line_to(ix, iy)
+        c.move_to(ix, iy)
+        c.line_to(ix + math.cos(ang + 0.5) * 18, iy + math.sin(ang + 0.5) * 18)
+        c.move_to(ix, iy)
+        c.line_to(ix + math.cos(ang - 0.5) * 18, iy + math.sin(ang - 0.5) * 18)
+    c.set_line_width(10)
+    c.stroke()
+    c.restore()
+
+
+def _panel(c, ev, age):
+    """A round close-up window (white rim) that draws how something works, over its "dur"."""
+    x, y, r = ev["x"], ev["y"], ev.get("r", 190)
+    dur = ev.get("dur", DUR["panel"])
+    if age > dur + 0.9:                              # the close-up closes after its "dur" (+ a short hold)
+        return
+    u = clamp(age / dur)
+    pop = back_out(clamp(age / 0.35)) if age < dur + 0.6 else 1 - clamp((age - dur - 0.6) / 0.3)
+    LY.add(c, f"panel {ev['kind']}", "emoji", x - r, y - r, x + r, y + r,
+           vis=1.0 if 0.35 < age < dur + 0.6 else 0.0, group="panel")
+    if ev.get("point") and pop > 0.5:                # a callout: the window points at what it shows close up
+        px, py = ev["point"]
+        ang = math.atan2(py - y, px - x)
+        c.save()
+        c.set_source_rgba(1, 1, 1, 0.95)
+        c.move_to(x + math.cos(ang + 0.25) * r, y + math.sin(ang + 0.25) * r)
+        c.line_to(px, py)
+        c.line_to(x + math.cos(ang - 0.25) * r, y + math.sin(ang - 0.25) * r)
+        c.close_path()
+        c.fill()
+        c.restore()
+    c.save()
+    c.translate(x, y)
+    c.scale(pop, pop)
+    c.arc(0, 0, r + 10, 0, 2 * math.pi)
+    c.set_source_rgba(1, 1, 1, 1)
+    c.fill()
+    c.arc(0, 0, r, 0, 2 * math.pi)
+    c.clip()
+    c.set_source_rgba(0.93, 0.97, 1.0, 1)
+    c.paint()
+    PANELS[ev["kind"]](c, r, u, ev)
+    c.restore()
+
+
+def _panel_archer_mouth(c, r, u, ev):
+    """Inside the archerfish's mouth, side view: it gulps water, its tongue presses up against a groove in the
+    roof of its mouth, and the groove becomes a closed pipe that the water is pushed along."""
+    g0, g1 = -r * 0.42 - 44, -r * 0.42                               # the groove: a channel along the roof
+    c.set_source_rgb(0.80, 0.38, 0.45)                               # roof of the mouth
+    c.rectangle(-r, -r, 2 * r, r * 0.58)
+    c.fill()
+    c.set_source_rgb(0.45, 0.14, 0.22)
+    c.rectangle(-r, g0, 2 * r, g1 - g0)
+    c.fill()
+    water = clamp(u / 0.25)                                          # gulp: water fills the mouth
+    c.set_source_rgba(0.45, 0.80, 1.0, 0.85 * water)
+    c.rectangle(-r, g0, 2 * r, r * 2)
+    c.fill()
+    rise = ease(clamp((u - 0.25) / 0.35))                            # the tongue presses up under the groove
+    ty = lerp(r * 0.60, g1, rise)
+    c.set_source_rgb(0.98, 0.55, 0.62)
+    c.move_to(-r, r)
+    c.line_to(-r, ty + 6)
+    c.curve_to(-r * 0.3, ty - 4 * (1 - rise), r * 0.3, ty - 4 * (1 - rise), r, ty + 6)
+    c.line_to(r, r)
+    c.close_path()
+    c.fill()
+    lab = lambda t, xx, yy, a: text(c, t, xx, yy, 36, fill=(1, 1, 1), sw=7, alpha=a)
+    lab("ROOF", 0, -r * 0.78, 1.0)
+    lab("TONGUE", 0, lerp(r * 0.80, g1 + 100, rise), clamp((u - 0.2) / 0.1))
+    if rise > 0.98:                                                  # the pipe: water squeezed along the groove
+        push = clamp((u - 0.6) / 0.4)
+        c.set_source_rgb(0.10, 0.55, 1.0)
+        c.rectangle(-r, g0 + 4, 2 * r, g1 - g0 - 8)
+        c.fill()
+        c.set_source_rgba(1, 1, 1, 0.95)
+        c.set_line_width(6)
+        for k in range(6):                                           # water flowing along the pipe
+            xx = -r + ((k / 6 + push * 1.5) % 1) * 2 * r
+            c.move_to(xx - 22, (g0 + g1) / 2)
+            c.line_to(xx + 10, (g0 + g1) / 2)
+        c.stroke()
+        lab("= PIPE", 0, g1 + 46, clamp((u - 0.62) / 0.1))
+
+
+def _panel_hag_threads(c, r, u, ev):
+    """Hagfish slime up close: tiny balls of thread ("balls"), then they unroll like yarn and catch the water
+    ("unroll"), the slime filling the window."""
+    rng = random.Random(5)
+    balls = [(rng.uniform(-0.55, 0.55) * r, rng.uniform(-0.55, 0.55) * r) for _ in range(6)]
+    unroll = ev.get("step") == "unroll"
+    k = ease(u) if unroll else 0.0
+    if unroll:
+        c.set_source_rgba(0.80, 0.95, 0.90, 0.55 * k)                # the water turning to slime
+        c.paint()
+    c.set_line_cap(cairo.LINE_CAP_ROUND)
+    for i, (bx, by) in enumerate(balls):
+        if unroll:                                                   # a thread unrolls out of each ball
+            ang = i * 1.05
+            c.set_source_rgba(0.55, 0.30, 0.38, 0.95)
+            c.set_line_width(7)
+            c.move_to(bx, by)
+            n = 24
+            for j in range(1, n + 1):
+                d = r * 1.3 * k * j / n
+                c.line_to(bx + math.cos(ang) * d - math.sin(ang) * 14 * math.sin(j * 0.9),
+                          by + math.sin(ang) * d + math.cos(ang) * 14 * math.sin(j * 0.9))
+            c.stroke()
+        if unroll:                                               # water caught in the net of threads
+            for q in range(5):
+                d = r * 1.1 * k * (q + 1) / 6
+                circle(c, bx + math.cos(i * 1.05) * d, by + math.sin(i * 1.05) * d + 10 * math.sin(q),
+                       9 * k, (0.25, 0.60, 1.0), alpha=0.9 * k)
+        size = (0.20 * r) * (clamp(u / 0.15) if not unroll else 1 - 0.7 * k)
+        circle(c, bx, by, size, (0.95, 0.80, 0.80), alpha=1)
+        c.set_source_rgba(0.6, 0.35, 0.40, 0.9)
+        c.set_line_width(3)
+        for q in range(3):
+            c.arc(bx, by, size * (0.35 + 0.25 * q), 0.3 * q, 0.3 * q + 4)
+            c.stroke()
+
+
+def _panel_jet_merge(c, r, u, ev):
+    """The archerfish's trick up close: the water at the back of the jet flies faster than the water at the
+    front, catches up, and they pile into one heavy blob that hits the bug."""
+    c.set_source_rgb(0.70, 0.88, 1.0)
+    c.paint()
+    n = 6
+    x0, x1 = -r * 0.85, r * 0.55
+    k = ease(clamp(u / 0.8))
+    for i in range(n):                                       # drop 0 is the front, drop n-1 the back
+        start = x0 + (n - 1 - i) * 0 - i * r * 0.22
+        speed = 1.0 + 0.6 * i                                # the back is faster
+        x = min(x1, start + (x1 - x0 + i * r * 0.22) * min(1.0, k * speed / (1 + 0.6 * (n - 1)) * 1.6))
+        circle(c, x, 0, r * 0.07, (0.10, 0.55, 1.0), alpha=1.0 if x < x1 - 2 else 0.0)
+        if x < x1 - 2:                                       # speed streaks: longer behind faster drops
+            c.set_source_rgba(1, 1, 1, 0.9)
+            c.set_line_width(5)
+            c.move_to(x - r * 0.08, 0)
+            c.line_to(x - r * (0.12 + 0.05 * i), 0)
+            c.stroke()
+    blob = clamp((k - 0.55) / 0.45)
+    if blob > 0:
+        circle(c, x1, 0, r * (0.08 + 0.18 * blob), (0.10, 0.55, 1.0), alpha=1.0)
+        circle(c, x1 - r * 0.05, -r * 0.06, r * 0.05 * blob, (1, 1, 1), alpha=0.8)
+    text(c, "FAST", -r * 0.50, r * 0.45, 48, fill=(1, 1, 1), sw=7, alpha=1.0)
+    text(c, "SLOW", r * 0.25, r * 0.45, 48, fill=(1, 1, 1), sw=7, alpha=1.0 - blob)
+    text(c, "BLOB!", x1 - r * 0.05, -r * 0.42, 54, fill=(1, 1, 1), sw=8, alpha=blob)
+
+
+PANELS = {"archer_mouth": _panel_archer_mouth, "hag_threads": _panel_hag_threads, "jet_merge": _panel_jet_merge}
+KEY_ACTIONS = ("shoot", "kick", "swallow", "spit", "blast", "zap", "lunge", "bite", "spray")
+
+
 PAINTERS = {"g_stage": g_stage}
 REQUIRED = {"g_stage": ("beats",)}
 EVENT_KEYS = {"enter": ("id", "emoji", "x", "y"), "tag": ("id", "text"), "untag": ("id",),
@@ -1520,7 +1836,8 @@ EVENT_KEYS = {"enter": ("id", "emoji", "x", "y"), "tag": ("id", "text"), "untag"
               "swallow": ("id", "by"), "blast": ("id",), "spit": ("id", "x", "y"), "spray": ("id", "x", "y"),
               "note": ("text", "x", "y"), "stamp": ("text", "on"), "eyes": ("id",), "eyesoff": ("id",),
               "wander": ("id", "x", "y"), "shoot": ("id", "to", "x", "y"), "zap": ("id",), "goo": ("id",),
-              "exit": ("id",), "sky": (), "squeeze": ("id",), "measure": ("id", "to"), "pickup": ("id", "item"), "drop": ("id", "item", "x", "y"), "act": ("id", "pose")}
+              "exit": ("id",), "sky": (), "squeeze": ("id",), "measure": ("id", "to"), "bite": ("id", "to"), "gag": ("id",),
+              "panel": ("kind", "x", "y"), "pickup": ("id", "item"), "drop": ("id", "item", "x", "y"), "act": ("id", "pose")}
 
 
 def emojis(sc) -> list:
@@ -1548,9 +1865,16 @@ def link(script: dict) -> None:
                 raise ValueError(f"g_stage: scene {idx} beat {j}: '{ev['say']}' is never said in that scene")
             if kind in ("pickup", "drop") and ev["item"] not in ids:
                 raise ValueError(f"g_stage: scene {idx} beat {j} ({kind}): no actor {ev['item']!r} to carry")
+            if kind == "panel" and ev["kind"] not in PANELS:
+                raise ValueError(f"g_stage: scene {idx} beat {j}: no close-up panel {ev['kind']!r}")
+            if kind in KEY_ACTIONS:                         # owner 2026-12-28: "You showed it shooting 2 times"
+                done = [b for b in prior + sc["beats"][:j] if b.get("do") == kind]
+                if done:
+                    raise ValueError(f"g_stage: scene {idx} beat {j}: the {kind!r} action happens twice; a key "
+                                     f"action happens once per Short (no repeats)")
             if kind == "act" and ev["pose"] not in POSES:
                 raise ValueError(f"g_stage: scene {idx} beat {j}: unknown pose {ev['pose']!r}")
-            if kind in ("lunge", "kick", "shoot", "measure") and ev["to"] not in ids:
+            if kind in ("lunge", "kick", "shoot", "measure", "bite") and ev["to"] not in ids:
                 raise ValueError(f"g_stage: scene {idx} beat {j} ({kind}): no actor {ev['to']!r} to hit")
             if kind == "enter":
                 ids.add(ev["id"])
@@ -1558,7 +1882,7 @@ def link(script: dict) -> None:
                     raise ValueError(f"g_stage: scene {idx} beat {j}: no drawn animal {ev['emoji']!r}")
             elif kind in ("tag", "untag", "move", "lunge", "kick", "swallow", "blast", "spit", "spray", "eyes",
                           "eyesoff", "wander", "shoot", "zap", "goo", "exit", "pickup", "drop", "act", "squeeze",
-                          "measure") and ev["id"] not in ids:
+                          "measure", "bite", "gag") and ev["id"] not in ids:
                 raise ValueError(f"g_stage: scene {idx} beat {j} ({kind}): no actor {ev['id']!r} yet")
         sc["_prior"] = list(prior)
         prior += sc["beats"]

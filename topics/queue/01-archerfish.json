@@ -1,17 +1,16 @@
 {
- "title": "How Does This Fish Shoot Bugs From 5 Feet Away?",
- "description": "This fish shoots bugs out of the air from five feet away with a squirt of water.\n#Shorts #Why #ScienceFacts",
+ "title": "How Does This Fish Hit Bugs From 5 Feet Away?",
+ "description": "How does the archerfish hit a bug 5 feet away with nothing but water?\n#Shorts #Why #ScienceFacts",
  "tags": [
   "archerfish",
   "animals",
   "why"
  ],
  "lines": [
-  "This fish shoots bugs out of the air from 5 feet away... with a squirt of water!",
-  "How? The archerfish presses its tongue into a groove in the roof of its mouth... making a tiny water pipe.",
-  "Then it slams its gill covers shut, and water blasts out of the pipe!",
-  "Here's the trick: the back of the jet flies faster than the front... so the water piles up into one heavy blob.",
-  "Smack! The bug falls... right into the fish's mouth."
+  "How does this fish hit a bug 5 feet away... with nothing but water?",
+  "The archerfish presses its tongue into a groove in its mouth to make a water pipe... then squeezes its gill covers shut, and the pressure builds.",
+  "Fire! Smack! The bug falls right into its mouth... knocked down by a jet going 9 miles an hour, as fast as a bike!",
+  "How does it hit so hard? It squirts slow at first, then faster... so the back of the jet catches the front and lands as one heavy blob. All from 5 feet away!"
  ],
  "scenes": [
   {
@@ -67,14 +66,15 @@
   ],
   "hook": {
    "gus_mood": "smile",
+   "gus_arm": "shrug",
    "beats": [
     {
      "do": "enter",
      "id": "fish",
      "emoji": "draw:archerfish",
-     "x": 560,
-     "y": 950,
-     "size": 400,
+     "x": 575,
+     "y": 975,
+     "size": 490,
      "from": "pop",
      "at": 0.0
     },
@@ -82,169 +82,110 @@
      "do": "enter",
      "id": "bug",
      "emoji": "🪲",
-     "x": 800,
+     "x": 790,
      "y": 430,
-     "size": 150,
+     "size": 170,
      "from": "pop",
      "at": 0.0
     },
     {
-     "do": "shoot",
+     "do": "eyes",
      "id": "fish",
-     "to": "bug",
-     "x": 880,
-     "y": 700,
-     "mouth": [
-      0.42,
-      -0.13
-     ],
-     "say": "shoots"
-    },
-    {
-     "do": "enter",
-     "id": "bug2",
-     "emoji": "🦗",
-     "x": 770,
-     "y": 420,
-     "size": 150,
-     "from": "top",
-     "say": "feet"
-    },
-    {
-     "do": "exit",
-     "id": "bug",
-     "to": "right",
-     "say": "squirt"
-    },
-    {
-     "do": "measure",
-     "id": "fish",
-     "to": "bug2",
-     "mouth": [
-      0.42,
-      -0.13
-     ],
-     "say": "feet"
+     "say": "fish"
     },
     {
      "do": "note",
      "text": "5 FEET AWAY",
-     "x": 330,
+     "x": 360,
      "y": 610,
      "style": "pop",
-     "say": "feet",
-     "size": 80
+     "size": 84,
+     "max_w": 520,
+     "at": 0.0
+    },
+    {
+     "do": "note",
+     "text": "JUST WATER?",
+     "x": 600,
+     "y": 1300,
+     "style": "question",
+     "size": 76,
+     "max_w": 560,
+     "say": "water"
     }
    ]
   },
   "middle": {
    "beats": [
     {
-     "do": "tag",
-     "id": "fish",
-     "text": "ARCHERFISH",
-     "say": "archerfish"
-    },
-    {
-     "do": "enter",
-     "id": "tongue",
-     "emoji": "👅",
-     "x": 430,
-     "y": 560,
-     "size": 130,
-     "from": "pop",
-     "say": "tongue"
-    },
-    {
-     "do": "swallow",
-     "id": "tongue",
-     "by": "fish",
-     "mouth": [
-      0.42,
-      -0.13
-     ],
-     "belly": [
-      0.3,
-      -0.1,
-      0.14
-     ],
-     "say": "groove"
+     "do": "panel",
+     "kind": "archer_mouth",
+     "x": 290,
+     "y": 540,
+     "r": 180,
+     "dur": 3.2,
+     "say": "presses",
+     "point": [
+      829.8,
+      994.6
+     ]
     },
     {
      "do": "note",
-     "text": "WATER PIPE",
-     "x": 330,
-     "y": 470,
+     "text": "TONGUE + GROOVE = PIPE",
+     "x": 610,
+     "y": 1360,
      "style": "pop",
      "say": "pipe",
-     "size": 72
-    },
-    {
-     "do": "untag",
-     "id": "fish",
-     "say": "slams"
+     "size": 60,
+     "max_w": 560
     },
     {
      "do": "squeeze",
      "id": "fish",
-     "say": "slams"
+     "say": "squeezes",
+     "dur": 3.0
     },
     {
      "do": "note",
-     "text": "GILLS SLAM SHUT",
-     "x": 330,
+     "text": "PRESSURE BUILDS",
+     "x": 770,
      "y": 610,
      "style": "pop",
-     "say": "gill",
-     "size": 60
-    },
+     "say": "builds",
+     "size": 72,
+     "max_w": 540
+    }
+   ]
+  },
+  "middle2": {
+   "beats": [
     {
      "do": "shoot",
      "id": "fish",
-     "to": "bug2",
-     "x": 830,
-     "y": 690,
+     "to": "bug",
      "mouth": [
       0.42,
       -0.13
      ],
-     "say": "blasts"
+     "say": "fire",
+     "slow": 1.0,
+     "fall": 1.1,
+     "x": 815,
+     "y": 660
     },
-    {
-     "do": "note",
-     "text": "BACK IS FASTER",
-     "x": 610,
-     "y": 1215,
-     "style": "pop",
-     "say": "faster",
-     "size": 64
-    },
-    {
-     "do": "note",
-     "text": "ONE HEAVY BLOB",
-     "x": 610,
-     "y": 1340,
-     "style": "pop",
-     "say": "blob",
-     "size": 72
-    }
-   ]
-  },
-  "payoff": {
-   "gus_mood": "smile",
-   "beats": [
     {
      "do": "note",
      "text": "SMACK!",
-     "x": 330,
-     "y": 610,
+     "x": 360,
+     "y": 560,
      "style": "pop",
      "say": "smack",
      "size": 90
     },
     {
      "do": "swallow",
-     "id": "bug2",
+     "id": "bug",
      "by": "fish",
      "mouth": [
       0.42,
@@ -253,18 +194,54 @@
      "belly": [
       0.0,
       0.0,
-      0.2
+      0.0001
      ],
-     "say": "mouth"
+     "say": "falls"
     },
     {
      "do": "note",
-     "text": "RIGHT INTO ITS MOUTH",
+     "text": "9 MPH = BIKE SPEED",
      "x": 610,
-     "y": 1320,
-     "style": "answer",
-     "say": "mouth",
+     "y": 1360,
+     "style": "pop",
+     "say": "miles",
+     "size": 66,
      "max_w": 560
+    }
+   ]
+  },
+  "payoff": {
+   "gus_mood": "smile",
+   "gus_arm": "up",
+   "beats": [
+    {
+     "do": "panel",
+     "kind": "jet_merge",
+     "x": 300,
+     "y": 545,
+     "r": 188,
+     "dur": 5.0,
+     "say": "slow"
+    },
+    {
+     "do": "note",
+     "text": "ONE HEAVY BLOB",
+     "x": 610,
+     "y": 1360,
+     "style": "pop",
+     "say": "blob",
+     "size": 84,
+     "max_w": 560
+    },
+    {
+     "do": "enter",
+     "id": "bug2",
+     "emoji": "🪲",
+     "x": 790,
+     "y": 430,
+     "size": 170,
+     "from": "pop",
+     "say": "away"
     }
    ]
   }
@@ -279,18 +256,23 @@
    "source": "https://www.aquariumofpacific.org/onlinelearningcenter/species/banded_archerfish"
   },
   {
-   "claim": "The jet leaves the mouth at about 2 m/s; its tail moves faster than its head, so water collects in the head before impact (Vailati, Zinnato, Cerbino 2012, PLoS ONE 7(10): e47867).",
+   "claim": "The jet leaves the mouth at about 2 m/s and its head speeds up to about 4 m/s (about 9 mph); the tail of the jet moves faster than the head, so water collects in the head (Vailati, Zinnato, Cerbino 2012, PLoS ONE 7(10): e47867).",
    "source": "https://air.unimi.it/retrieve/dfa8b990-81ba-748b-e053-3a05fe0a3a96/journal.pone.0047867%20%281%29.pdf"
   },
   {
    "claim": "Wild archerfish shoot up to about 2 m; well-practised fish hit 100% of targets within 65 cm.",
    "source": "https://sites.nd.edu/biomechanics-in-the-wild/2019/03/06/__trashed-2/"
+  },
+  {
+   "claim": "The water starts out slow and increases in velocity as the fish's mouth stays open, like turning a valve; the jet's tail catches up to its tip.",
+   "source": "https://sites.nd.edu/biomechanics-in-the-wild/?p=359"
   }
  ],
  "sources": [
   "https://www.aquariumofpacific.org/onlinelearningcenter/species/banded_archerfish",
   "https://www.aquariumofpacific.org/onlinelearningcenter/species/banded_archerfish",
   "https://air.unimi.it/retrieve/dfa8b990-81ba-748b-e053-3a05fe0a3a96/journal.pone.0047867%20%281%29.pdf",
-  "https://sites.nd.edu/biomechanics-in-the-wild/2019/03/06/__trashed-2/"
+  "https://sites.nd.edu/biomechanics-in-the-wild/2019/03/06/__trashed-2/",
+  "https://sites.nd.edu/biomechanics-in-the-wild/?p=359"
  ]
 }
