@@ -1,0 +1,113 @@
+{
+ "note": "Rewrites of the closest queued topics, graded for gate 1 (topics/gates.py). None passes 9.5 yet; the queue files are unchanged until one does.",
+ "drafts": [
+  {
+   "file": "07-bananas-curved.json",
+   "title": "Why Bananas Are Curved",
+   "lines": [
+    "Bananas are curved because they chase the sun!",
+    "Baby bananas start out pointing down at the ground... then they slowly turn and grow up toward the sunlight.",
+    "That turn bends every banana into a curve. So on the tree, bananas actually point UP!"
+   ],
+   "frame0": "a bunch of green bananas on the plant, fingers pointing up at a big sun",
+   "gate1": {
+    "reviewers": {
+     "reviewer-a": 8.9,
+     "reviewer-b": 8.2
+    },
+    "date": "2026-12-28",
+    "round": 2
+   }
+  },
+  {
+   "file": "17-what-if-tunnel-through-earth.json",
+   "title": "What If You Jumped Into A Hole Through Earth?",
+   "lines": [
+    "Jump into a tunnel through the Earth, and you'd come out the other side in just 42 minutes!",
+    "Gravity pulls you faster and faster... you zoom through the middle at 18,000 miles an hour...",
+    "then you slow down and stop right at the other end. Grab on, or you'd fall back and forth forever!"
+   ],
+   "frame0": "Gus mid-jump into a glowing hole in a cut-open Earth, a timer reading 42:00",
+   "gate1": {
+    "reviewers": {
+     "reviewer-a": 8.8,
+     "reviewer-b": 8.9
+    },
+    "date": "2026-12-28",
+    "round": 2
+   }
+  },
+  {
+   "file": "15-what-if-sun-vanished.json",
+   "title": "What If The Sun Vanished?",
+   "lines": [
+    "If the Sun vanished, you wouldn't notice for 8 minutes!",
+    "Sunlight takes 8 minutes to fly from the Sun to us... so the light already on its way keeps shining.",
+    "Then the sky goes dark. So every time you look at the Sun, you see it as it was 8 minutes ago!"
+   ],
+   "frame0": "the Sun blinking out while a beam of light is still racing toward a sunny Earth",
+   "gate1": {
+    "reviewers": {
+     "reviewer-a": 8.9,
+     "reviewer-b": 8.6
+    },
+    "date": "2026-12-28",
+    "round": 2
+   }
+  },
+  {
+   "file": "11-goosebumps.json",
+   "title": "Why Do You Get Goosebumps?",
+   "lines": [
+    "Goosebumps are left over from when our ancestors had fur!",
+    "When a cat is cold or scared, tiny muscles puff up its fur to look big and stay warm...",
+    "You have the same tiny muscles, but almost no fur, so all you get is bumps!"
+   ],
+   "frame0": "extreme close-up of an arm with goosebumps rising next to a cat puffing up",
+   "gate1": {
+    "reviewers": {
+     "reviewer-a": 8.6,
+     "reviewer-b": 8.4
+    },
+    "date": "2026-12-28",
+    "round": 2
+   }
+  },
+  {
+   "file": "12-hagfish-slime.json",
+   "title": "This Fish Turns Water Into Slime In Seconds",
+   "lines": [
+    "This fish can turn a bucket of water into slime in seconds!",
+    "When a shark bites, the hagfish shoots out tiny threads... that soak up water and swell into slime.",
+    "The slime clogs the shark's gills, so the shark spits the hagfish out!"
+   ],
+   "frame0": "a shark mid-bite on a hagfish as a cloud of slime explodes",
+   "gate1": {
+    "reviewers": {
+     "reviewer-a": 9.2,
+     "reviewer-b": 9.1
+    },
+    "date": "2026-12-28",
+    "round": 2
+   }
+  },
+  {
+   "file": "04-brain-freeze.json",
+   "title": "Why Ice Cream Gives You Brain Freeze",
+   "lines": [
+    "Brain freeze is your mouth tricking your brain!",
+    "Ice cream chills the roof of your mouth, and the blood vessels there suddenly swell...",
+    "The nerve that feels that also covers your forehead, so your brain thinks your head hurts!"
+   ],
+   "frame0": "a kid biting ice cream, a glowing line running from the roof of the mouth to the forehead",
+   "gate1": {
+    "reviewers": {
+     "reviewer-a": 9.0,
+     "reviewer-b": 8.4
+    },
+    "date": "2026-12-28",
+    "round": 2
+   }
+  }
+ ]
+}
