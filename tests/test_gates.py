@@ -19,9 +19,15 @@ def _rev(overall, low=None, drop=None, rubric=gates.TOPIC_RUBRIC):
     return {"overall": overall, "items": items}
 
 
-SPEC = {"title": "How does this fish shoot bugs from 5 feet away?", "lines": ["It shoots from five feet.", "How? ...", "Smack!"],
-        "facts": [{"claim": "150 cm", "source": "https://example.org/a"}],
-        "stage": {"hook": {"beats": [{"do": "enter"}]}, "payoff": {"beats": [{"do": "shoot"}]}}}
+SPEC = {"title": "How does the archerfish shoot bugs from 5 feet away?",
+        "lines": ["How does the archerfish shoot bugs 5 feet away?", "How? It squeezes water through its mouth.",
+                  "Smack! The bug falls in."],
+        "facts": [{"claim": "about 5 feet (150 cm)", "source": "https://example.org/a"}],
+        "stage": {"hook": {"beats": [{"do": "enter", "id": "fish"}, {"do": "tag", "id": "fish", "text": "ARCHERFISH"}]},
+                  "middle": {"beats": [{"do": "squeeze", "id": "fish"}]},
+                  "payoff": {"beats": [{"do": "shoot", "id": "fish"}, {"do": "enter", "id": "bug2"}]}},
+        "story": {"setup": 0, "problem": 0, "build_up": [1], "key_action": 2, "reveal": 2, "number": 0, "payoff": 2,
+                  "loop": True}}
 
 
 def test_pass_mark_is_8_and_every_line_counts():
@@ -57,6 +63,7 @@ def test_flow_blocks_in_order():
     s = {"topic": {}, "video": {}}
     assert "stage 2 facts" in flow.before_build("x.json", dict(SPEC, facts=[]), s)[1]
     assert "number" in flow.before_build("x.json", dict(SPEC, lines=["It shoots far.", "How? ...", "Smack!"]), s)[1]
+    assert "stage 3 story" in flow.before_build("x.json", dict(SPEC, story=None), s)[1]
     assert "stage 4 storyboard" in flow.before_build("x.json", dict(SPEC, stage=None), s)[1]
     assert "stage 7 title" in flow.before_build("x.json", dict(SPEC, title="Do you know this fish?"), s)[1]
     assert "stages 1-4" in flow.before_build("x.json", SPEC, s)[1]
@@ -78,6 +85,7 @@ def test_calibration_measures_ranking():
 def test_queued_scores_use_the_new_rubric():
     s = gates.load()
     for name, e in s["topic"].items():
-        if e.get("rubric") == "v2":
+        want = {"v2": set(gates.TOPIC_RUBRIC) - {"cold_open"}, "v3": set(gates.TOPIC_RUBRIC)}.get(e.get("rubric"))
+        if want:   # v3 (from 2026-12-28 late) adds the blind cold_open line; v2 entries now fail the gate on it
             for m in e["reviewers"].values():
-                assert set(gates.TOPIC_RUBRIC) <= set(m["items"]), name
+                assert want <= set(m["items"]), name

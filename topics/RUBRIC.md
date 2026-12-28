@@ -23,6 +23,12 @@ changed script (cheap) until it passes, then the storyboard, then one render.
 | dialogue | Dialogue | Plain spoken sentences, Gus sounds like a person, no clever-sounding filler or puns that hide the answer |
 | payoff_loop | Story | Ends on the answer or a one-line twist, no outro; the last line leads back into the first |
 | storyboard | Storyboard | Every line has a clear acted visual on the drawn stage (look A); the number and the how are shown, not just said |
+| cold_open | Blind viewer (separate reviewer) | Seeing ONLY the first 5 seconds (`topics/cold_view.py`: six frames and the words said), a stranger can say who the character is, what is happening and what question is asked. Scored by its own reviewer with no script; the same score goes into both reviewer entries |
+
+The script reviewers read the whole script, so they already know the story and can miss a confusing start (owner
+2026-12-28: "I don't know how it got rated at 7.6 when the intro itself is confusing"). That is why `cold_open`
+comes only from the blind reviewer. Under 7.5 fails the Short whatever the other lines say. Score entries with
+this line are tagged `"rubric": "v3"` in `topics/gate_scores.json`; older v2 entries have no cold_open and fail.
 
 ## Gate 2: the video (after one render of that exact script), `VIDEO_RUBRIC`
 

@@ -156,7 +156,7 @@ Write {sum(want.values())} NEW scripts, exactly this many per subject (subjects 
 {hint}Every fact must be true and widely accepted science. No made-up numbers. Family-friendly: no graphic death or gore.
 Do NOT use any of these topics or anything close to them: {', '.join(used)}.
 Each script has 3 to 5 short spoken lines (each under 25 words), plain spoken words, no puns or filler (owner 2026-12-28 rubric, topics/RUBRIC.md):
- line 1: the hook: name the subject and the surprising fact, ideally WITH a concrete number (how far, fast, many); never start with "Do you know"
+ line 1: the set-up and hook: NAME the character (the animal or thing) with one checked trait, and ask the question the Short answers (a "?"), ideally WITH a concrete number; never start with "Do you know"; never "this fish", say its name
  then: HOW it works, the actual mechanism, in plain words a 10-year-old follows ("How? It ...")
  then: a twist or "here's the trick" line that makes it land
  last: the payoff that states the answer plainly (for a "why" question say the reason with "because" or "so"); no "Now you know", no outro
@@ -166,6 +166,7 @@ Each script has 3 to 5 short spoken lines (each under 25 words), plain spoken wo
 Return JSON: {{"scripts":[{{"id":"short-kebab-case-id","title":"a direct Why/How question under 60 chars naming the one odd thing, like the 1K+ Shorts: Why do wombats poop in cubes? / How do Death Valley rocks move by themselves? Never start with Do you know",
 "subject":"one of: {', '.join(want)}","why_views":"one line why viewers will watch","lines":["...","...","..."],
 "facts":[{{"claim":"the number or mechanism, as the source says it","source":"https URL of a reliable page that says it"}}],
+"story":{{"setup":0,"problem":0,"build_up":[1],"key_action":2,"reveal":2,"number":0,"payoff":2,"loop":true}} (line numbers from 0 that carry each beat of the story template, topics/flow.py story_ok; payoff is the last line; number is a line with the number in digits),
 "captions":["max 5 words","max 5 words","max 5 words"]}}]}}"""
     got = ask(k, model, prompt).get("scripts", [])
     check = ask(k, model, "You are a strict science fact-checker for a general-audience science channel. For each script, "
@@ -191,6 +192,7 @@ Return JSON: {{"scripts":[{{"id":"short-kebab-case-id","title":"a direct Why/How
                 "tags": ["why", "science facts", s.get("subject", "")[:20]], "lines": s["lines"],
                 "subject": s.get("subject", "other"), "why_views": s.get("why_views", ""),
                 "facts": [f for f in s.get("facts") or [] if isinstance(f, dict)],
+                "story": s.get("story") if isinstance(s.get("story"), dict) else {},
                 "scenes": [{"file": f"scene{j+1}.mp4", "seconds": 7, "caption": c[:40]}
                            for j, c in enumerate((s.get("captions") or ["", "", ""])[:3])]}
         bank["approved"].append({"id": sid, "pattern": s.get("subject", ""), "why": s.get("why_views", ""), "by": "refill"})

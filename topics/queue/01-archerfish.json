@@ -7,8 +7,8 @@
   "why"
  ],
  "lines": [
-  "How does this fish hit a bug 5 feet away... with nothing but water?",
-  "The archerfish presses its tongue into a groove in its mouth to make a water pipe... then squeezes its gill covers shut, and the pressure builds.",
+  "How does the archerfish hit a bug 5 feet away... with nothing but water?",
+  "It presses its tongue into a groove in its mouth to make a water pipe... then squeezes its gill covers shut, and the pressure builds.",
   "Fire! Smack! The bug falls right into its mouth... knocked down by a jet going 9 miles an hour, as fast as a bike!",
   "How does it hit so hard? It squirts slow at first, then faster... so the back of the jet catches the front and lands as one heavy blob. All from 5 feet away!"
  ],
@@ -89,9 +89,15 @@
      "at": 0.0
     },
     {
+     "do": "tag",
+     "id": "fish",
+     "text": "ARCHERFISH",
+     "say": "archerfish"
+    },
+    {
      "do": "eyes",
      "id": "fish",
-     "say": "fish"
+     "say": "bug"
     },
     {
      "do": "note",
@@ -104,10 +110,15 @@
      "at": 0.0
     },
     {
+     "do": "untag",
+     "id": "fish",
+     "say": "water"
+    },
+    {
      "do": "note",
      "text": "JUST WATER?",
      "x": 600,
-     "y": 1300,
+     "y": 1400,
      "style": "question",
      "size": 76,
      "max_w": 560,
@@ -274,5 +285,17 @@
   "https://air.unimi.it/retrieve/dfa8b990-81ba-748b-e053-3a05fe0a3a96/journal.pone.0047867%20%281%29.pdf",
   "https://sites.nd.edu/biomechanics-in-the-wild/2019/03/06/__trashed-2/",
   "https://sites.nd.edu/biomechanics-in-the-wild/?p=359"
- ]
+ ],
+ "story": {
+  "setup": 0,
+  "problem": 0,
+  "build_up": [
+   1
+  ],
+  "key_action": 2,
+  "reveal": 3,
+  "number": 2,
+  "payoff": 3,
+  "loop": true
+ }
 }

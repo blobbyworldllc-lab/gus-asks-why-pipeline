@@ -7,7 +7,8 @@
   "why"
  ],
  "lines": [
-  "When a shark bites this fish, the water turns to slime in under half a second!",
+  "A hungry shark spots a hagfish. No jaws, no scales... easy meal, right?",
+  "But when the shark bites, the water turns to slime in under half a second!",
   "How? The hagfish squirts out tiny balls of thread.",
   "In the water they unroll like yarn into a net that traps the water... so the slime swells 10,000 times bigger.",
   "The slime fills the shark's mouth and gills... so it swims off gagging. That's why sharks give up on this fish!"
@@ -83,9 +84,38 @@
      "x": 890,
      "y": 540,
      "size": 360,
-     "from": "pop",
-     "at": 0.0
+     "from": "right",
+     "say": "shark"
     },
+    {
+     "do": "tag",
+     "id": "hag",
+     "text": "HAGFISH",
+     "say": "hagfish"
+    },
+    {
+     "do": "note",
+     "text": "NO JAWS, NO SCALES",
+     "x": 610,
+     "y": 1320,
+     "style": "pop",
+     "say": "scales",
+     "size": 72,
+     "max_w": 560
+    },
+    {
+     "do": "note",
+     "text": "EASY MEAL?",
+     "x": 330,
+     "y": 470,
+     "style": "question",
+     "say": "meal",
+     "size": 80
+    }
+   ]
+  },
+  "middle": {
+   "beats": [
     {
      "do": "bite",
      "id": "shark",
@@ -97,7 +127,7 @@
      "do": "goo",
      "id": "hag",
      "r": 0.35,
-     "say": "fish",
+     "say": "slime",
      "dur": 0.45
     },
     {
@@ -108,18 +138,12 @@
      "style": "pop",
      "size": 80,
      "max_w": 560,
-     "at": 0.0
+     "say": "half"
     }
    ]
   },
-  "middle": {
+  "middle2": {
    "beats": [
-    {
-     "do": "tag",
-     "id": "hag",
-     "text": "HAGFISH",
-     "say": "hagfish"
-    },
     {
      "do": "panel",
      "kind": "hag_threads",
@@ -138,36 +162,6 @@
      "style": "pop",
      "say": "thread",
      "size": 64
-    }
-   ]
-  },
-  "middle2": {
-   "beats": [
-    {
-     "do": "panel",
-     "kind": "hag_threads",
-     "step": "unroll",
-     "x": 262,
-     "y": 512,
-     "r": 158,
-     "dur": 3.2,
-     "say": "unroll"
-    },
-    {
-     "do": "goo",
-     "id": "hag",
-     "r": 1.6,
-     "say": "swell"
-    },
-    {
-     "do": "note",
-     "text": "10,000 TIMES BIGGER",
-     "x": 610,
-     "y": 1320,
-     "style": "pop",
-     "say": "bigger",
-     "size": 92,
-     "max_w": 560
     }
    ]
   },
@@ -221,9 +215,43 @@
      "say": "fish"
     }
    ]
+  },
+  "middle3": {
+   "beats": [
+    {
+     "do": "panel",
+     "kind": "hag_threads",
+     "step": "unroll",
+     "x": 262,
+     "y": 512,
+     "r": 158,
+     "dur": 3.2,
+     "say": "unroll"
+    },
+    {
+     "do": "goo",
+     "id": "hag",
+     "r": 1.6,
+     "say": "swell"
+    },
+    {
+     "do": "note",
+     "text": "10,000 TIMES BIGGER",
+     "x": 610,
+     "y": 1320,
+     "style": "pop",
+     "say": "bigger",
+     "size": 92,
+     "max_w": 560
+    }
+   ]
   }
  },
  "facts": [
+  {
+   "claim": "Hagfish are eel-shaped jawless fish; their skin is naked (no scales) and covers the body like a loosely fitting sock (Wikipedia, Hagfish).",
+   "source": "https://en.wikipedia.org/wiki/Hagfish"
+  },
   {
    "claim": "Hagfish slime grows 10,000 times its previous size in a few tenths of a second; the fibers are wound into skeins that unravel like balls of yarn (Journal of the Royal Society Interface).",
    "source": "https://www.popsci.com/hagfish-slime-expands/"
@@ -241,5 +269,18 @@
   "https://www.popsci.com/hagfish-slime-expands/",
   "https://www.nationalgeographic.com/science/article/hagfish-filmed-choking-sharks-with-slime-and-actively-hunting-fish",
   "https://arxiv.org/pdf/1809.05914"
- ]
+ ],
+ "story": {
+  "setup": 0,
+  "problem": 0,
+  "build_up": [
+   2,
+   3
+  ],
+  "key_action": 1,
+  "reveal": 3,
+  "number": 3,
+  "payoff": 4,
+  "loop": true
+ }
 }

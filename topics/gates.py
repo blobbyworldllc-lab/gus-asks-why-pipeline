@@ -32,7 +32,9 @@ VIDEO_KEYS = ("title", "lines", "stage", "draw", "style")
 # Each line is scored 0-10 by every reviewer. See topics/RUBRIC.md for what each one means and which
 # specialist checklist (hook, fact checker, story, dialogue, storyboard) scores it.
 TOPIC_RUBRIC = ("topic_potential", "hook", "what", "number", "how", "interesting", "clarity", "dialogue",
-                "payoff_loop", "storyboard")
+                "payoff_loop", "storyboard", "cold_open")
+# cold_open is scored blind by its own reviewer, who sees only the first 5 seconds (topics/cold_view.py) and
+# must say who the character is, what is happening and what question is asked; under 7.5 fails the Short.
 VIDEO_RUBRIC = ("hook", "acting_motion", "steady_camera", "clarity", "pacing", "voice_sound", "payoff_loop",
                 "title_frame0")
 
