@@ -73,8 +73,8 @@
           "id": "fish",
           "emoji": "draw:archerfish",
           "x": 605,
-          "y": 985,
-          "size": 520,
+          "y": 1000,
+          "size": 480,
           "from": "pop",
           "at": 0.0
         },
@@ -140,12 +140,12 @@
         {
           "do": "note",
           "text": "TONGUE + GROOVE = PIPE",
-          "x": 610,
+          "x": 600,
           "y": 1360,
           "style": "pop",
-          "say": "pipe",
-          "size": 60,
-          "max_w": 560
+          "say": "groove",
+          "size": 58,
+          "max_w": 520
         }
       ]
     },
@@ -166,7 +166,8 @@
           "style": "pop",
           "say": "shut",
           "size": 72,
-          "max_w": 540
+          "max_w": 540,
+          "off": "squirts"
         },
         {
           "do": "panel",
@@ -175,7 +176,21 @@
           "y": 543,
           "r": 190,
           "dur": 6.0,
-          "say": "slow"
+          "say": "slow",
+          "point": [
+            823,
+            917
+          ]
+        },
+        {
+          "do": "note",
+          "text": "BACK CATCHES FRONT = ONE BLOB",
+          "x": 610,
+          "y": 1360,
+          "style": "pop",
+          "say": "catches",
+          "size": 58,
+          "max_w": 560
         }
       ]
     },
@@ -193,9 +208,9 @@
           ],
           "say": "fire",
           "slow": 2.2,
-          "fall": 4.0,
-          "x": 770,
-          "y": 655
+          "fall": 1.0,
+          "x": 860,
+          "y": 688
         },
         {
           "do": "note",
@@ -209,15 +224,12 @@
           "off": "miles"
         },
         {
-          "do": "note",
-          "text": "SMACK!",
-          "x": 360,
-          "y": 560,
-          "style": "pop",
-          "say": "smack",
-          "size": 90,
-          "dur": 1.5,
-          "off": "mouth"
+          "do": "move",
+          "id": "fish",
+          "x": 690,
+          "y": 880,
+          "dur": 0.8,
+          "say": "falls"
         },
         {
           "do": "swallow",
@@ -227,8 +239,9 @@
             0.42,
             -0.13
           ],
-          "say": "falls",
-          "belly": null
+          "say": "right",
+          "belly": null,
+          "dur": 1.2
         },
         {
           "do": "note",
@@ -238,7 +251,16 @@
           "style": "pop",
           "say": "miles",
           "size": 66,
-          "max_w": 560
+          "max_w": 560,
+          "off": "away"
+        },
+        {
+          "do": "move",
+          "id": "fish",
+          "x": 605,
+          "y": 1000,
+          "dur": 0.9,
+          "say": "feet"
         },
         {
           "do": "enter",

@@ -1077,28 +1077,27 @@
    ]
   },
   "archerfish.json": {
-   "lines_hash": "0454bf474d58c491",
-   "rubric": "v3",
+   "lines_hash": "73a9a6712731a5da",
    "reviewers": {
     "claude-final": {
-     "overall": 7.6,
+     "overall": 8.1,
      "items": {
       "topic_potential": 8.5,
       "hook": 8.5,
-      "what": 9.0,
+      "what": 8.0,
       "number": 8.5,
-      "how": 7.5,
-      "interesting": 7.5,
-      "clarity": 7.0,
+      "how": 8.2,
+      "interesting": 8.0,
+      "clarity": 7.6,
       "dialogue": 8.0,
-      "payoff_loop": 7.5,
-      "storyboard": 7.0,
+      "payoff_loop": 8.5,
+      "storyboard": 7.8,
       "cold_open": 8.0
      },
      "fixes": [
-      "Script, one reason with the reveal as the key action: lines -> [\"How does the archerfish hit a bug 5 feet away... with nothing but water?\", \"It presses its tongue into a groove in its mouth... and makes a tiny water pipe.\", \"Then it snaps its gill flaps shut. The water squirts slow at first, then faster... so the back of the jet catches the front!\", \"Fire! It hits the bug as one heavy blob, going 9 miles an hour, as fast as a bike. Smack! The bug falls right into its mouth... from 5 feet away!\"]; story -> build_up [1,2], key_action 3, reveal 2, number 3, payoff 3. Move the jet_merge panel beat into middle (say 'slow', dur 6.0, r 240) and the shoot/swallow beats into payoff.",
-      "Stage: delete the payoff bug2 enter beat; swallow must carry the bug down to the fish mouth point (fish mouth [0.42,-0.13]) and hide it on arrival; SMACK! note must vanish after dur 1.5 (fix the note renderer if it ignores dur); jet_merge panel: r 240, SLOW label on the front (right) and FAST on the back (left) kept the whole time, BLOB label inside the circle, point at the jet just above the fish.",
-      "Motion and loop: during the slow-then-faster line, play the shoot beat in slow motion (slow 3.0) on the stage in sync with the panel so the stage acts the mechanism, Gus arm 'point' at the jet; fade every note out 0.5 s before the end dissolve so no two notes overlap during the loop into frame 0; move Gus up ~150 px or enlarge the fish so the bottom quarter of frame 0 is not empty."
+      "Line 4: say the impact when it happens and keep it true (the bug lands on the water and the fish grabs it): \"Fire! Smack! One heavy blob hits the bug at 9 miles an hour, as fast as a bike. The bug drops onto the water... and the fish gulps it down, from 5 feet away!\" (one key action, once; still ends on '5 feet away' for the loop).",
+      "Line 3: set up the blob before line 4 names it: \"Then it snaps its gill flaps shut. The water comes out slow, then faster... so the back of the jet catches up to the front and they join into one big blob!\"",
+      "Storyboard: show the number, not just say it, with a hook beat {\"do\": \"measure\", \"id\": \"fish\", \"to\": \"bug\", \"mouth\": [0.42, -0.13], \"say\": \"feet\"} next to the 5 FEET AWAY note, and add a middle2 note {\"do\": \"note\", \"text\": \"BACK CATCHES FRONT = ONE BLOB\", \"x\": 610, \"y\": 1360, \"style\": \"pop\", \"say\": \"catches\", \"size\": 58, \"max_w\": 560}."
      ]
     }
    }
@@ -1315,6 +1314,29 @@
       "acting_motion (bite, ~7.3-8.0 s): the shark only slides down and overlaps the hagfish, and the yellow impact stars sit on the shark's own flank, so it reads as the shark getting hurt. Make the shark open its jaw and clamp onto the middle of the hagfish's body, give the hagfish a short wriggle, and put the stars at the bite point (or drop them).",
       "acting_motion (swell, 'So the slime swells 10,000 times bigger', ~18-20.5 s): the goo grows only from r 1.0 to 1.2, so the slime barely changes size. In stage.middle3, grow the hagfish goo to about r 2.0 over about 1.0 s on 'swells' and hold it for about 1 s while the '10,000 TIMES BIGGER' note shows. Keep the camera still and grow only the goo.",
       "acting_motion (gag, 'fills the shark's mouth and gills', ~21.5-24 s): only the mouth drips slime, and the gills are just named on the 'MOUTH + GILLS FULL' label. Put slime oozing out of the three gill slits on 'gills', and move the label so it does not cover the shark's head."
+     ]
+    }
+   }
+  },
+  "cc2628a055a9cc6c": {
+   "queue_file": "archerfish",
+   "reviewers": {
+    "claude-final": {
+     "overall": 7.5,
+     "items": {
+      "hook": 8.0,
+      "acting_motion": 7.0,
+      "steady_camera": 9.5,
+      "clarity": 7.2,
+      "pacing": 7.4,
+      "voice_sound": 7.6,
+      "payoff_loop": 7.8,
+      "title_frame0": 8.8
+     },
+     "fixes": [
+      "Payoff catch is too slow and too small: the bug drifts down for ~6 s (17-23.5 s) and slips into a motionless fish in ~0.3 s, and SMACK! appears ~4 s after the jet hits. In stage.payoff set the shoot beat to \"fall\": 1.0, \"y\": 760 (bug drops fast onto the water); add {\"do\": \"move\", \"id\": \"fish\", \"x\": 700, \"y\": 880, \"dur\": 0.6, \"say\": \"drops\"} so the fish rises under it; set swallow \"say\": \"gulps\" with \"dur\": 1.2 so the gulp is held; give the SMACK! note \"say\": \"smack\" placed right after \"Fire!\" (with the line 4 rewrite in the script review).",
+      "Sound-off clarity of the how: the GILL FLAPS SHUT note stays up for the whole slow-then-faster explanation (10-16 s), the TONGUE + GROOVE = PIPE note is on screen only ~0.5 s with its first letter cut off, and the jet_merge panel's dots are tiny with BLOB clipped at the rim. Add \"off\": \"squirts\" to GILL FLAPS SHUT; change the pipe note to \"say\": \"groove\", \"keep\": true, \"off\": \"snaps\", \"x\": 640; set the jet_merge panel to \"r\": 260, \"point\": [829.8, 994.6] and add the BACK CATCHES FRONT = ONE BLOB note on \"catches\".",
+      "Clean last frame for the loop: 9 MPH = BIKE SPEED stays on from ~19 s to the end and ghosts over HOW? JUST WATER? in the crossfade into frame 0. Add \"off\": \"away\" to the 9 MPH = BIKE SPEED note so the final frame matches frame 0 (fish, new bug, 5 FEET AWAY, question)."
      ]
     }
    }
