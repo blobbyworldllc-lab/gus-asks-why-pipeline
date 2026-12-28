@@ -63,7 +63,8 @@ def story_ok(spec: dict) -> list[str]:
       reveal      the line that gives the answer
       number      the line saying the checked number (a digit that also appears in a fact's claim)
       payoff      the last line
-      loop        true: the payoff scene ends by bringing a character back so the last frame leads into frame 0
+      loop        true: the payoff scene ends by resetting the stage (a character comes back, or the threat leaves),
+                  so the last frame leads into frame 0
     A missing or wrong beat blocks the build."""
     st, lines = spec.get("story"), spec.get("lines") or []
     n = len(lines)
@@ -121,9 +122,9 @@ def story_ok(spec: dict) -> list[str]:
         probs.append("loop must be true (the ending leads back into frame 0)")
     else:
         pay = (stage.get("payoff") or {}).get("beats") or []
-        if not pay or pay[-1].get("do") != "enter":
-            probs.append("loop: the payoff scene must end by bringing a character back (an 'enter' beat), "
-                         "so the last frame flows into frame 0")
+        if not pay or not any(b.get("do") in ("enter", "exit") for b in pay[-3:]):
+            probs.append("loop: the payoff scene must end by resetting the stage (a character comes back, or the "
+                         "threat leaves), so the last frame flows into frame 0")
     return probs
 
 

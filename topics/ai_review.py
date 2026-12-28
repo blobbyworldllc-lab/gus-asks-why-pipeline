@@ -1,0 +1,159 @@
+"""Free AI reviewers do the review rounds; Claude reviews once, at the final gate (owner 2026-12-28: "How are you
+going to reduce the number of reviews and tokens ... without losing the quality"; "post the dialogue to ChatGPT").
+
+Each queued script that passes every free code check (topics/flow.py) is scored on every Gate 1 line of
+topics/RUBRIC.md, including the blind cold_open, by each free reviewer whose key is in the Actions secrets:
+  gpt-4.1   GH_MODELS_TOKEN (free GitHub Models), else OPENAI_API_KEY
+  gemini    GEMINI_API_KEY / GEMINI_API_KEYS (free tier; the same key the script writer uses)
+One combined call per reviewer per script (no separate specialists), small input (the script text and its
+storyboard beats, never a video). Marks go into topics/gate_scores.json as reviewers "gpt-4.1" / "gemini", like
+any reviewer: under 7.5 on a line fails the Short. At most MAX_ROUNDS reviewed versions per script: after that
+the script is left for a rewrite instead of paying for a third round. The key is never printed or saved.
+Runs in the daily GitHub Actions run (topics/refill.py), so it costs no Claude tokens; topics/tokens.py logs it.
+"""
+from __future__ import annotations
+
+import json
+import os
+import sys
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "topics"))
+import flow    # noqa: E402
+import gates   # noqa: E402
+
+PER_RUN = 4            # scripts reviewed per daily run
+MAX_ROUNDS = 2         # reviewed versions of one script, then it waits for a rewrite
+WORDS_PER_SECOND = 2.6
+OPENAI_LIKE = {"GH_MODELS_TOKEN": ("https://models.github.ai/inference/chat/completions", "openai/gpt-4.1"),
+               "OPENAI_API_KEY": ("https://api.openai.com/v1/chat/completions", "gpt-4.1")}
+
+
+def _secrets() -> dict:
+    sec = json.loads(os.environ.get("ALL_SECRETS", "{}") or "{}")
+    for k in ("GH_MODELS_TOKEN", "OPENAI_API_KEY", "GEMINI_API_KEY", "GEMINI_API_KEYS"):
+        if os.environ.get(k) and not sec.get(k):
+            sec[k] = os.environ[k]
+    return sec
+
+
+def credentials() -> tuple[str, str, str] | None:
+    """The GPT endpoint, model and key (first found), or None."""
+    sec = _secrets()
+    for name, (url, model) in OPENAI_LIKE.items():
+        if sec.get(name):
+            return url, model, sec[name]
+    return None
+
+
+def reviewers() -> dict:
+    """name -> ask(prompt) -> dict, for every free reviewer that has a key."""
+    out, sec = {}, _secrets()
+    cred = credentials()
+    if cred:
+        out["gpt-4.1"] = lambda prompt, c=cred: ask_openai(c, prompt)
+    gk = sec.get("GEMINI_API_KEY") or ((sec.get("GEMINI_API_KEYS") or "").replace(",", " ").split() or [""])[0]
+    if gk:
+        def gem(prompt, k=gk):
+            import refill
+            return refill.ask(k, refill.pick_model(k), prompt)
+        out["gemini"] = gem
+    return out
+
+
+def ask_openai(cred: tuple[str, str, str], prompt: str) -> dict:
+    url, model, tok = cred
+    body = json.dumps({"model": model, "messages": [{"role": "user", "content": prompt}], "temperature": 0.2,
+                       "max_tokens": 1500, "response_format": {"type": "json_object"}}).encode()
+    req = urllib.request.Request(url, data=body, method="POST", headers={
+        "Authorization": f"Bearer {tok}", "Content-Type": "application/json", "Accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=120) as r:
+        out = json.loads(r.read())
+    return json.loads(out["choices"][0]["message"]["content"])
+
+
+def packet(spec: dict) -> str:
+    """One combined review: the rubric, the fixes reviewers keep asking for, the script with its storyboard, and
+    (for cold_open) only what a stranger sees and hears in the first 5 seconds."""
+    gate1 = (ROOT / "topics" / "RUBRIC.md").read_text().split("## Gate 2")[0]
+    fixes = (ROOT / "topics" / "COMMON_FIXES.md").read_text()
+    first5 = " ".join(" ".join(spec.get("lines", [])).split()[:int(5 * WORDS_PER_SECOND)])
+    hook = (spec.get("stage") or {}).get("hook", {}).get("beats", [])
+    on_screen = [b.get("text") or f"{b.get('do')} {b.get('id', '')} {b.get('emoji', '')}".strip()
+                 for b in hook if b.get("at") == 0 or b.get("do") in ("enter", "tag", "note", "dart", "move")]
+    script = {k: spec.get(k) for k in ("title", "lines", "facts", "story", "stage")}
+    return (f"{gate1}\n\n{fixes}\n\nYou are an independent, strict reviewer for the YouTube Shorts channel 'Gus "
+            "Asks Why' (animated why/how fact Shorts, flat cartoon, narrator Gus; NOT a kids channel; must be clear "
+            "to a 10-year-old on first listen). Score EVERY line of the Gate 1 table 0-10, and an overall (below 8 "
+            "if any line is under 7.5). Check every item of the common fixes list. For cold_open use ONLY the "
+            "'first 5 seconds' part, as a stranger who has not read the script: who is the character, what is "
+            "happening, what question is asked? Then give up to 3 exact fixes (replacement lines or beats).\n\n"
+            f"FIRST 5 SECONDS (all a stranger gets): heard: \"{first5}\"; on screen: {on_screen}\n\n"
+            f"SCRIPT AND STORYBOARD:\n{json.dumps(script, ensure_ascii=False)}\n\n"
+            'Reply as JSON: {"overall": x, "items": {"topic_potential": x, ...every line...}, "fixes": ["..."]}')
+
+
+def clean(m: dict) -> dict:
+    items = {k: float(m["items"][k]) for k in gates.TOPIC_RUBRIC if k in (m.get("items") or {})}
+    return {"overall": float(m["overall"]), "items": items, "fixes": [str(f) for f in m.get("fixes") or []][:3]}
+
+
+def run(queue: Path = ROOT / "topics" / "queue", per_run: int = PER_RUN, revs: dict | None = None) -> list[str]:
+    revs = reviewers() if revs is None else revs
+    if not revs:
+        print("free reviewers skipped: add the secret GH_MODELS_TOKEN (free GitHub Models GPT-4.1) or "
+              "GEMINI_API_KEY to blobbyworldllc-lab/gus-asks-why-pipeline (Settings > Secrets and variables > Actions)")
+        return []
+    scores, done = gates.load(), []
+    rounds = scores.setdefault("rounds", {})
+    for p in sorted(queue.glob("*.json")):
+        if len(done) >= per_run:
+            break
+        spec = json.loads(p.read_text())
+        if flow.facts_ok(spec) or flow.storyboard_ok(spec) or flow.story_ok(spec) or flow.title_ok(spec):
+            continue                                       # free code checks first: AI never reviews a reject
+        h = gates.lines_hash(spec)
+        seen = rounds.setdefault(p.name, [])
+        if h not in seen and len(seen) >= MAX_ROUNDS:
+            print(f"{p.name}: {MAX_ROUNDS} review rounds used; rewrite it (apply every fix in one pass) first")
+            continue
+        entry = scores["topic"].get(p.name)
+        if not entry or entry.get("lines_hash") != h:
+            entry = {"lines_hash": h, "rubric": "v3", "reviewers": {}}
+        todo = [n for n in revs if n not in entry["reviewers"]]
+        if not todo:
+            continue
+        prompt = packet(spec)
+        for name in todo:
+            try:
+                entry["reviewers"][name] = clean(revs[name](prompt))
+            except Exception as e:                         # one bad answer never stops the daily run
+                print(f"{name} review of {p.name} failed: {type(e).__name__}")
+        if any(n in entry["reviewers"] for n in todo):
+            if h not in seen:
+                seen.append(h)
+            scores["topic"][p.name] = entry
+            done.append(p.name)
+            for n in todo:
+                m = entry["reviewers"].get(n)
+                if m:
+                    low = min(m["items"], key=m["items"].get) if m["items"] else "-"
+                    print(f"{n} reviewed {p.name}: overall {m['overall']}, lowest {low}")
+    if done:
+        gates.SCORES.write_text(json.dumps(scores, indent=1, ensure_ascii=False))
+        try:
+            import tokens
+            tokens.add("daily run", f"free review of {len(done)} script(s) by {', '.join(revs)}", 0)
+        except Exception:
+            pass
+    return done
+
+
+def main() -> None:
+    run()
+
+
+if __name__ == "__main__":
+    main()

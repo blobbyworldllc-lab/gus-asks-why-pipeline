@@ -1,0 +1,32 @@
+[
+ {
+  "date": "2026-12-28",
+  "short": "01-archerfish",
+  "what": "6 script+storyboard review rounds, 2 Claude reviewers (half of each shared call)",
+  "claude_tokens": 1110000
+ },
+ {
+  "date": "2026-12-28",
+  "short": "01-archerfish",
+  "what": "blind first-5-seconds test (shared with hagfish, half)",
+  "claude_tokens": 83000
+ },
+ {
+  "date": "2026-12-28",
+  "short": "12-hagfish-slime",
+  "what": "6 script+storyboard review rounds, 2 Claude reviewers (half of each shared call)",
+  "claude_tokens": 1110000
+ },
+ {
+  "date": "2026-12-28",
+  "short": "12-hagfish-slime",
+  "what": "5 blind first-5-seconds tests (Claude)",
+  "claude_tokens": 736061
+ },
+ {
+  "date": "2026-12-28",
+  "short": "12-hagfish-slime",
+  "what": "video review v7, 2 Claude reviewers",
+  "claude_tokens": 365581
+ }
+]

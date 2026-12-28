@@ -39,4 +39,5 @@ line where it can't), in the same change, before the next video is built.
 | 23 | Plain Why/How title | `topics/flow.py::title_ok`; video line title_frame0 | Auto + Reviewer |
 | 24 | "Getting better but it's shown twice right and left" | Overlapping or doubled items fail the layout check: `codeart/run.py::check`; line storyboard | Auto + Reviewer |
 | 25 | Words and picture match (what Gus says is what you see) | Every on-screen word must be said in its scene: `codeart/topics/stage.py::link` | Auto |
-| 26 | "Maybe you can post the dialogue to ChatGPT and get the review" | GPT scores every Gate 1 line as a third reviewer in the daily run: `topics/gpt_review.py::run` | Auto + Reviewer |
+| 26 | "Maybe you can post the dialogue to ChatGPT and get the review" | GPT-4.1 (and Gemini) score every Gate 1 line in the daily run: `topics/ai_review.py::run` | Auto + Reviewer |
+| 27 | "reduce the number of reviews and tokens ... without losing the quality" | Free code checks before any AI review, free reviewers for rounds, at most 2 rounds per script: `topics/ai_review.py::run`; Claude tokens per Short logged: `topics/tokens.py::per_short`; writer gets `topics/COMMON_FIXES.md` | Auto |

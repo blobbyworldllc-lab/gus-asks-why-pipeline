@@ -1,5 +1,5 @@
 {
- "title": "Why Do Sharks Give Up On This Fish?",
+ "title": "Why Do Sharks Give Up On The Hagfish?",
  "description": "When a shark bites a hagfish, the water turns to slime in under half a second.\n#Shorts #Why #ScienceFacts",
  "tags": [
   "hagfish",
@@ -11,7 +11,7 @@
   "But when the shark bites, the water turns to slime in under half a second!",
   "How? The hagfish squirts out tiny balls of thread.",
   "In the water they unroll like yarn into a net that traps the water... so the slime swells 10,000 times bigger.",
-  "The slime fills the shark's mouth and gills... so it swims off gagging. That's why sharks give up on this fish!"
+  "The slime fills the shark's mouth and gills... so it swims off gagging. That's why sharks give up on the hagfish: it's too slimy to eat!"
  ],
  "scenes": [
   {
@@ -71,9 +71,9 @@
      "do": "enter",
      "id": "hag",
      "emoji": "draw:hagfish",
-     "x": 520,
-     "y": 900,
-     "size": 460,
+     "x": 530,
+     "y": 960,
+     "size": 500,
      "from": "pop",
      "at": 0.0
     },
@@ -81,7 +81,7 @@
      "do": "enter",
      "id": "shark",
      "emoji": "draw:shark",
-     "x": 900,
+     "x": 875,
      "y": 520,
      "size": 330,
      "at": 0.0
@@ -91,7 +91,7 @@
      "id": "hag",
      "text": "HAGFISH",
      "at": 0.0,
-     "dy": -150
+     "dy": -160
     },
     {
      "do": "note",
@@ -141,7 +141,7 @@
     {
      "do": "goo",
      "id": "hag",
-     "r": 0.35,
+     "r": 1.0,
      "say": "slime",
      "dur": 0.45
     },
@@ -163,11 +163,15 @@
      "do": "panel",
      "kind": "hag_threads",
      "step": "balls",
-     "x": 262,
-     "y": 512,
-     "r": 158,
+     "x": 300,
+     "y": 535,
+     "r": 180,
      "dur": 2.0,
-     "say": "squirts"
+     "say": "squirts",
+     "point": [
+      470,
+      945
+     ]
     },
     {
      "do": "note",
@@ -212,22 +216,12 @@
     },
     {
      "do": "note",
-     "text": "SHARKS GIVE UP",
+     "text": "TOO SLIMY TO EAT",
      "x": 610,
      "y": 1360,
      "style": "answer",
-     "say": "give",
+     "say": "slimy",
      "max_w": 560
-    },
-    {
-     "do": "enter",
-     "id": "shark2",
-     "emoji": "draw:shark",
-     "x": 890,
-     "y": 540,
-     "size": 360,
-     "from": "right",
-     "say": "fish"
     }
    ]
   },
@@ -237,11 +231,15 @@
      "do": "panel",
      "kind": "hag_threads",
      "step": "unroll",
-     "x": 262,
-     "y": 512,
-     "r": 158,
+     "x": 300,
+     "y": 535,
+     "r": 180,
      "dur": 3.2,
-     "say": "unroll"
+     "say": "unroll",
+     "point": [
+      470,
+      945
+     ]
     },
     {
      "do": "goo",
@@ -251,12 +249,22 @@
     },
     {
      "do": "note",
-     "text": "10,000 TIMES BIGGER",
+     "text": "NET TRAPS WATER",
      "x": 610,
      "y": 1320,
      "style": "pop",
+     "say": "traps",
+     "size": 72,
+     "max_w": 560
+    },
+    {
+     "do": "note",
+     "text": "10,000 TIMES BIGGER",
+     "x": 610,
+     "y": 1430,
+     "style": "pop",
      "say": "bigger",
-     "size": 92,
+     "size": 84,
      "max_w": 560
     }
    ]
