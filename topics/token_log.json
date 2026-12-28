@@ -40,5 +40,11 @@
   "short": "26-hagfish-slime",
   "what": "Claude final review x2 (shared with archerfish, half)",
   "claude_tokens": 206670
+ },
+ {
+  "date": "2026-12-28",
+  "short": "26-hagfish-slime",
+  "what": "Claude final video review of v10",
+  "claude_tokens": 188420
  }
 ]
