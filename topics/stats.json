@@ -1,14 +1,30 @@
 {
- "checked": "2026-12-28 15:36Z",
+ "checked": "2026-12-28 21:26Z",
  "source": "YouTube Data API + YouTube Analytics API",
  "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
  "subscribers": 30,
  "videos": {
+  "lLj7BxSnIoM": {
+   "title": "Why Do Sharks Give Up On The Hagfish?",
+   "published": "2026-12-28",
+   "privacy": "public",
+   "views": 295,
+   "likes": 3,
+   "comments": 0
+  },
+  "bjNq-H98HO4": {
+   "title": "How Does The Archerfish Hit Bugs 5 Feet Away?",
+   "published": "2026-12-28",
+   "privacy": "private",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
   "3yTIEbtz1Ug": {
    "title": "Why do airplane windows have a tiny hole?",
    "published": "2026-12-27",
    "privacy": "public",
-   "views": 848,
+   "views": 836,
    "likes": 10,
    "comments": 0
   },
@@ -24,15 +40,15 @@
    "title": "Why does honey never go bad?",
    "published": "2026-12-26",
    "privacy": "public",
-   "views": 200,
-   "likes": 5,
+   "views": 228,
+   "likes": 6,
    "comments": 0
   },
   "vRYgK2LQnng": {
    "title": "Why can't you tickle yourself?",
    "published": "2026-12-26",
    "privacy": "public",
-   "views": 193,
+   "views": 207,
    "likes": 2,
    "comments": 0
   },
@@ -402,6 +418,22 @@
    "privacy": "public",
    "views": 356,
    "likes": 14,
+   "comments": 0
+  },
+  "RYd40FrWInQ": {
+   "title": "How do ancient trees in Petrified Forest turn into solid rock?",
+   "published": "2026-12-04",
+   "privacy": "public",
+   "views": 210,
+   "likes": 2,
+   "comments": 0
+  },
+  "g22f5GCd0OU": {
+   "title": "Why don't roller coasters fall off the track upside down?",
+   "published": "2026-12-03",
+   "privacy": "public",
+   "views": 1194,
+   "likes": 11,
    "comments": 0
   },
   "_KRkZ6D0094": {

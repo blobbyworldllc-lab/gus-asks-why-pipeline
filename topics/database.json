@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-28 10:48 ET",
+ "updated": "2026-12-28 16:26 ET",
  "counts": {
   "posted": 14,
   "held": 1,
   "deleted": 1,
-  "queued": 24,
-  "reserve": 12
+  "queued": 19,
+  "reserve": 17
  },
  "ideas": [
   {
@@ -123,7 +123,7 @@
    "scripts": [
     "used/2026-12-26-1200-00a-cant-tickle-yourself.json"
    ],
-   "views": 193
+   "views": 207
   },
   {
    "id": "00b-honey-never-spoils",
@@ -136,7 +136,7 @@
    "scripts": [
     "used/2026-12-26-1830-00b-honey-never-spoils.json"
    ],
-   "views": 200
+   "views": 228
   },
   {
    "id": "00a-phone-hello",
@@ -162,7 +162,7 @@
    "scripts": [
     "used/2026-12-27-1830-00b-airplane-window-hole.json"
    ],
-   "views": 848
+   "views": 836
   },
   {
    "id": "14-archerfish",
@@ -174,7 +174,8 @@
    "proof": "",
    "scripts": [
     "used/2026-12-28-1830-14-archerfish.json"
-   ]
+   ],
+   "views": 0
   },
   {
    "id": "25-hagfish-slime",
@@ -186,7 +187,8 @@
    "proof": "",
    "scripts": [
     "used/2026-12-28-1200-25-hagfish-slime.json"
-   ]
+   ],
+   "views": 295
   },
   {
    "id": "onion",
@@ -262,18 +264,6 @@
    ]
   },
   {
-   "id": "crystal-cave",
-   "title": "How did crystals as long as a bus grow in this cave?",
-   "status": "queued",
-   "date": "2026-12-31",
-   "video_id": "",
-   "why": "strange place mystery, like Death Valley rocks (1K)",
-   "proof": "Death Valley rocks (1K",
-   "scripts": [
-    "queue/05-crystal-cave.json"
-   ]
-  },
-  {
    "id": "popsicle-accident",
    "title": "How did a kid invent the Popsicle by accident?",
    "status": "queued",
@@ -286,219 +276,171 @@
    ]
   },
   {
-   "id": "mars-red",
-   "title": "Why is Mars red?",
-   "status": "queued",
-   "date": "2027-01-01",
-   "video_id": "",
-   "why": "space: surprising reason",
-   "proof": "",
-   "scripts": [
-    "queue/06-mars-red.json"
-   ]
-  },
-  {
    "id": "what-if-moon-disappeared",
    "title": "What if the Moon disappeared?",
    "status": "queued",
-   "date": "2027-01-01",
+   "date": "2026-12-31",
    "video_id": "",
    "why": "what if",
    "proof": "his pick: oxygen-vanishing video (Dec 16)",
    "scripts": [
-    "queue/07-what-if-moon-disappeared.json"
+    "queue/06-what-if-moon-disappeared.json"
    ]
   },
   {
    "id": "goosebumps",
    "title": "Why do you get goosebumps?",
    "status": "queued",
-   "date": "2027-01-02",
+   "date": "2027-01-01",
    "video_id": "",
    "why": "weird animal or body fact",
    "proof": "yawn 940",
    "scripts": [
-    "queue/10-goosebumps.json"
+    "queue/08-goosebumps.json"
    ]
   },
   {
    "id": "ship-bulb-bow",
    "title": "Why do giant ships have a bulb under the front?",
    "status": "queued",
-   "date": "2027-01-02",
+   "date": "2027-01-01",
    "video_id": "",
    "why": "hidden reason behind a machine, like airplane wing tips (1K)",
    "proof": "airplane wing tips (1K",
    "scripts": [
-    "queue/09-ship-bulb-bow.json"
+    "queue/07-ship-bulb-bow.json"
    ]
   },
   {
    "id": "life-jacket-orange",
    "title": "Why are life jackets bright orange?",
    "status": "queued",
-   "date": "2027-01-03",
+   "date": "2027-01-02",
    "video_id": "",
    "why": "everyday object reason, like lighthouse colors (1.3K)",
    "proof": "lighthouse colors (1.3K",
    "scripts": [
-    "queue/11-life-jacket-orange.json"
+    "queue/09-life-jacket-orange.json"
    ]
   },
   {
    "id": "what-if-sun-vanished",
    "title": "What if the Sun disappeared?",
    "status": "queued",
-   "date": "2027-01-03",
+   "date": "2027-01-02",
    "video_id": "",
    "why": "what if",
    "proof": "his pick: oxygen-vanishing video (Dec 16)",
    "scripts": [
-    "queue/12-what-if-sun-vanished.json"
-   ]
-  },
-  {
-   "id": "dead-sea-float",
-   "title": "Why do you float so easily in the Dead Sea?",
-   "status": "queued",
-   "date": "2027-01-04",
-   "video_id": "",
-   "why": "places: surprising reason",
-   "proof": "",
-   "scripts": [
-    "queue/15-dead-sea-float.json"
+    "queue/10-what-if-sun-vanished.json"
    ]
   },
   {
    "id": "submarine-dive",
    "title": "How does a submarine sink and float back up?",
    "status": "queued",
-   "date": "2027-01-04",
+   "date": "2027-01-03",
    "video_id": "",
    "why": "how a machine works, like microwave (1K)",
    "proof": "microwave (1K",
    "scripts": [
-    "queue/13-submarine-dive.json"
-   ]
-  },
-  {
-   "id": "slinky-accident",
-   "title": "How was the Slinky invented by accident?",
-   "status": "queued",
-   "date": "2027-01-05",
-   "video_id": "",
-   "why": "inventions: surprising reason",
-   "proof": "",
-   "scripts": [
-    "queue/17-slinky-accident.json"
+    "queue/11-submarine-dive.json"
    ]
   },
   {
    "id": "what-if-tunnel-through-earth",
    "title": "What if you jumped into a tunnel through the Earth?",
    "status": "queued",
-   "date": "2027-01-05",
+   "date": "2027-01-03",
    "video_id": "",
    "why": "what if",
    "proof": "his pick: oxygen-vanishing video (Dec 16)",
    "scripts": [
-    "queue/16-what-if-tunnel-through-earth.json"
-   ]
-  },
-  {
-   "id": "moon-same-face",
-   "title": "Why do we always see the same side of the Moon?",
-   "status": "queued",
-   "date": "2027-01-06",
-   "video_id": "",
-   "why": "space: surprising reason",
-   "proof": "",
-   "scripts": [
-    "queue/18-moon-same-face.json"
+    "queue/12-what-if-tunnel-through-earth.json"
    ]
   },
   {
    "id": "sixty-minutes",
    "title": "Why does an hour have 60 minutes?",
    "status": "queued",
-   "date": "2027-01-06",
+   "date": "2027-01-04",
    "video_id": "",
    "why": "history: surprising reason",
    "proof": "",
    "scripts": [
-    "queue/19-sixty-minutes.json"
+    "queue/13-sixty-minutes.json"
+   ]
+  },
+  {
+   "id": "slinky-accident",
+   "title": "How was the Slinky invented by accident?",
+   "status": "queued",
+   "date": "2027-01-04",
+   "video_id": "",
+   "why": "inventions: surprising reason",
+   "proof": "",
+   "scripts": [
+    "queue/14-slinky-accident.json"
    ]
   },
   {
    "id": "school-bus-yellow",
    "title": "Why are school buses yellow?",
    "status": "queued",
-   "date": "2027-01-07",
+   "date": "2027-01-05",
    "video_id": "",
    "why": "everyday object everyone sees daily, like lighthouse colors (1.3K)",
    "proof": "lighthouse colors (1.3K",
    "scripts": [
-    "queue/21-school-bus-yellow.json"
+    "queue/15-school-bus-yellow.json"
    ]
   },
   {
    "id": "what-if-jump-on-moon",
    "title": "What if you jumped on the Moon?",
    "status": "queued",
-   "date": "2027-01-07",
+   "date": "2027-01-05",
    "video_id": "",
    "why": "what if",
    "proof": "his pick: oxygen-vanishing video (Dec 16)",
    "scripts": [
-    "queue/20-what-if-jump-on-moon.json"
-   ]
-  },
-  {
-   "id": "pink-lake",
-   "title": "Why is this lake in Australia bubblegum pink?",
-   "status": "queued",
-   "date": "2027-01-08",
-   "video_id": "",
-   "why": "strange place mystery, like Death Valley rocks (1K)",
-   "proof": "Death Valley rocks (1K",
-   "scripts": [
-    "queue/22-pink-lake.json"
-   ]
-  },
-  {
-   "id": "what-if-no-friction",
-   "title": "What if friction disappeared?",
-   "status": "queued",
-   "date": "2027-01-08",
-   "video_id": "",
-   "why": "what if",
-   "proof": "his pick: oxygen-vanishing video (Dec 16)",
-   "scripts": [
-    "queue/23-what-if-no-friction.json"
+    "queue/16-what-if-jump-on-moon.json"
    ]
   },
   {
    "id": "velcro-burrs",
    "title": "How did a dog walk lead to Velcro?",
    "status": "queued",
-   "date": "2027-01-09",
+   "date": "2027-01-06",
    "video_id": "",
    "why": "inventions: surprising reason",
    "proof": "",
    "scripts": [
-    "queue/24-velcro-burrs.json"
+    "queue/17-velcro-burrs.json"
+   ]
+  },
+  {
+   "id": "what-if-no-friction",
+   "title": "What if friction disappeared?",
+   "status": "queued",
+   "date": "2027-01-06",
+   "video_id": "",
+   "why": "what if",
+   "proof": "his pick: oxygen-vanishing video (Dec 16)",
+   "scripts": [
+    "queue/18-what-if-no-friction.json"
    ]
   },
   {
    "id": "what-if-earth-had-rings",
    "title": "What if Earth had rings like Saturn?",
    "status": "queued",
-   "date": "2027-01-09",
+   "date": "2027-01-07",
    "video_id": "",
    "why": "what if",
    "proof": "his pick: oxygen-vanishing video (Dec 16)",
    "scripts": [
-    "queue/26-what-if-earth-had-rings.json"
+    "queue/19-what-if-earth-had-rings.json"
    ]
   },
   {
@@ -574,6 +516,30 @@
    ]
   },
   {
+   "id": "setaside-crystal-cave",
+   "title": "How did crystals as long as a bus grow in this cave?",
+   "status": "reserve",
+   "date": "",
+   "video_id": "",
+   "why": "",
+   "proof": "",
+   "scripts": [
+    "reserve/setaside-crystal-cave.json"
+   ]
+  },
+  {
+   "id": "setaside-dead-sea-float",
+   "title": "Why do you float so easily in the Dead Sea?",
+   "status": "reserve",
+   "date": "",
+   "video_id": "",
+   "why": "",
+   "proof": "",
+   "scripts": [
+    "reserve/setaside-dead-sea-float.json"
+   ]
+  },
+  {
    "id": "setaside-dolphins-half-brain",
    "title": "How do dolphins sleep with one eye open?",
    "status": "reserve",
@@ -622,6 +588,30 @@
    ]
   },
   {
+   "id": "setaside-mars-red",
+   "title": "Why is Mars red?",
+   "status": "reserve",
+   "date": "",
+   "video_id": "",
+   "why": "",
+   "proof": "",
+   "scripts": [
+    "reserve/setaside-mars-red.json"
+   ]
+  },
+  {
+   "id": "setaside-moon-same-face",
+   "title": "Why do we always see the same side of the Moon?",
+   "status": "reserve",
+   "date": "",
+   "video_id": "",
+   "why": "",
+   "proof": "",
+   "scripts": [
+    "reserve/setaside-moon-same-face.json"
+   ]
+  },
+  {
    "id": "setaside-octopus-three-hearts",
    "title": "Why does an octopus have three hearts and blue blood?",
    "status": "reserve",
@@ -631,6 +621,18 @@
    "proof": "",
    "scripts": [
     "reserve/setaside-octopus-three-hearts.json"
+   ]
+  },
+  {
+   "id": "setaside-pink-lake",
+   "title": "Why is this lake in Australia bubblegum pink?",
+   "status": "reserve",
+   "date": "",
+   "video_id": "",
+   "why": "",
+   "proof": "",
+   "scripts": [
+    "reserve/setaside-pink-lake.json"
    ]
   },
   {
@@ -723,6 +725,26 @@
    "video_id": "",
    "why": "weird animal or body fact",
    "proof": "roller coaster 1.1K",
+   "scripts": []
+  },
+  {
+   "id": "crystal-cave",
+   "title": "Do you know where crystals as long as a bus grow?",
+   "status": "new",
+   "date": "",
+   "video_id": "",
+   "why": "strange place mystery, like Death Valley rocks (1K)",
+   "proof": "Death Valley rocks (1K",
+   "scripts": []
+  },
+  {
+   "id": "dead-sea-float",
+   "title": "Do you know why you float so easily in the Dead Sea?",
+   "status": "new",
+   "date": "",
+   "video_id": "",
+   "why": "places: surprising reason",
+   "proof": "",
    "scripts": []
   },
   {
@@ -836,6 +858,26 @@
    "scripts": []
   },
   {
+   "id": "mars-red",
+   "title": "Do you know why Mars is red?",
+   "status": "new",
+   "date": "",
+   "video_id": "",
+   "why": "space: surprising reason",
+   "proof": "",
+   "scripts": []
+  },
+  {
+   "id": "moon-same-face",
+   "title": "Do you know why we always see the same side of the Moon?",
+   "status": "new",
+   "date": "",
+   "video_id": "",
+   "why": "space: surprising reason",
+   "proof": "",
+   "scripts": []
+  },
+  {
    "id": "octopus-three-hearts",
    "title": "",
    "status": "new",
@@ -853,6 +895,16 @@
    "video_id": "",
    "why": "history: surprising reason",
    "proof": "",
+   "scripts": []
+  },
+  {
+   "id": "pink-lake",
+   "title": "Do you know why a lake in Australia is bubblegum pink?",
+   "status": "new",
+   "date": "",
+   "video_id": "",
+   "why": "strange place mystery, like Death Valley rocks (1K)",
+   "proof": "Death Valley rocks (1K",
    "scripts": []
   },
   {
@@ -1756,7 +1808,7 @@
    "video_id": "vRYgK2LQnng",
    "topic": "00a-cant-tickle-yourself",
    "note": "Uploaded with a publish time; goes public at the slot.",
-   "views": 193
+   "views": 207
   },
   {
    "file": "used/2026-12-26-1830-00b-honey-never-spoils.json",
@@ -1798,7 +1850,7 @@
    "video_id": "vQAb-xd4TDM",
    "topic": "00b-honey-never-spoils",
    "note": "Uploaded with a publish time; goes public at the slot.",
-   "views": 200
+   "views": 228
   },
   {
    "file": "used/2026-12-27-1200-00a-phone-hello.json",
@@ -1878,7 +1930,7 @@
    "video_id": "3yTIEbtz1Ug",
    "topic": "00b-airplane-window-hole",
    "note": "Uploaded with a publish time; goes public at the slot.",
-   "views": 848
+   "views": 836
   },
   {
    "file": "used/2026-12-28-1200-25-hagfish-slime.json",
@@ -1934,7 +1986,8 @@
    "slot": "12:00",
    "video_id": "lLj7BxSnIoM",
    "topic": "25-hagfish-slime",
-   "note": "Uploaded with a publish time; goes public at the slot."
+   "note": "Uploaded with a publish time; goes public at the slot.",
+   "views": 295
   },
   {
    "file": "used/2026-12-28-1830-14-archerfish.json",
@@ -1993,7 +2046,8 @@
    "slot": "18:30",
    "video_id": "bjNq-H98HO4",
    "topic": "14-archerfish",
-   "note": "Uploaded with a publish time; goes public at the slot."
+   "note": "Uploaded with a publish time; goes public at the slot.",
+   "views": 0
   },
   {
    "file": "queue/00a-steel-ship-floats.json",
@@ -2194,87 +2248,7 @@
    "topic": "popsicle-accident"
   },
   {
-   "file": "queue/05-crystal-cave.json",
-   "title": "How did crystals as long as a bus grow in this cave?",
-   "status": "queued",
-   "lines": [
-    "Do you know where giant crystals as long as a school bus are hiding underground?",
-    "Deep under a mountain in Mexico, there's a cave that was filled with hot, mineral-rich water... wait for it...",
-    "Boom! For hundreds of thousands of years, the minerals in that warm water slowly stacked up into giant crystals. Now you know the secret of the Cave of the Crystals!"
-   ],
-   "scenes": [
-    {
-     "caption": "Crystals as big as a bus?",
-     "seconds": 7
-    },
-    {
-     "caption": "Hot water... deep down...",
-     "seconds": 7
-    },
-    {
-     "caption": "BOOM! Slow-grown giants!",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "why",
-    "science facts",
-    "crystal cave"
-   ],
-   "facts": [
-    "The Cave of the Crystals is under Naica, Mexico.",
-    "Its gypsum crystals reach about 11 meters long.",
-    "They grew very slowly in hot, mineral-rich water over hundreds of thousands of years."
-   ],
-   "why_views": "strange place mystery, like Death Valley rocks (1K)",
-   "subject": "places",
-   "order": 6,
-   "planned_date": "2026-12-31",
-   "slot": "18:30",
-   "topic": "crystal-cave"
-  },
-  {
-   "file": "queue/06-mars-red.json",
-   "title": "Why is Mars red?",
-   "status": "queued",
-   "lines": [
-    "Do you know why Mars looks red? The secret is all over its ground!",
-    "Mars is covered in dust and rocks... and those have lots of iron in them... wait for it...",
-    "Boom! The iron has turned to rust, just like an old bike left in the rain, so the whole planet looks red. Now you know the secret of the red planet!"
-   ],
-   "scenes": [
-    {
-     "caption": "Why is Mars RED?",
-     "seconds": 7
-    },
-    {
-     "caption": "Dust full of iron...",
-     "seconds": 7
-    },
-    {
-     "caption": "BOOM! A rusty planet!",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "why",
-    "science facts",
-    "space"
-   ],
-   "facts": [
-    "Mars' surface dust and rocks contain a lot of iron.",
-    "That iron has combined with oxygen to form iron oxide, which is rust.",
-    "Rust is reddish, so Mars looks red."
-   ],
-   "why_views": "space: surprising reason behind something kids know",
-   "subject": "space",
-   "order": 7,
-   "planned_date": "2027-01-01",
-   "slot": "12:00",
-   "topic": "mars-red"
-  },
-  {
-   "file": "queue/07-what-if-moon-disappeared.json",
+   "file": "queue/06-what-if-moon-disappeared.json",
    "title": "What if the Moon disappeared?",
    "status": "queued",
    "lines": [
@@ -2304,13 +2278,13 @@
    "facts": [],
    "why_views": "what if, like his pick: oxygen-vanishing video (Dec 16)",
    "subject": "what if",
-   "order": 8,
-   "planned_date": "2027-01-01",
+   "order": 6,
+   "planned_date": "2026-12-31",
    "slot": "18:30",
    "topic": "what-if-moon-disappeared"
   },
   {
-   "file": "queue/09-ship-bulb-bow.json",
+   "file": "queue/07-ship-bulb-bow.json",
    "title": "Why do giant ships have a bulb under the front?",
    "status": "queued",
    "lines": [
@@ -2344,13 +2318,13 @@
    ],
    "why_views": "hidden reason behind a machine, like airplane wing tips (1K)",
    "subject": "ships",
-   "order": 9,
-   "planned_date": "2027-01-02",
+   "order": 7,
+   "planned_date": "2027-01-01",
    "slot": "12:00",
    "topic": "ship-bulb-bow"
   },
   {
-   "file": "queue/10-goosebumps.json",
+   "file": "queue/08-goosebumps.json",
    "title": "Why do you get goosebumps?",
    "status": "queued",
    "lines": [
@@ -2380,13 +2354,13 @@
    "facts": [],
    "why_views": "Surprising reason behind something kids feel every day, the type that got 1K+ views (wrinkly fingers, stomach acid)",
    "subject": "body",
-   "order": 10,
-   "planned_date": "2027-01-02",
+   "order": 8,
+   "planned_date": "2027-01-01",
    "slot": "18:30",
    "topic": "goosebumps"
   },
   {
-   "file": "queue/11-life-jacket-orange.json",
+   "file": "queue/09-life-jacket-orange.json",
    "title": "Why are life jackets bright orange?",
    "status": "queued",
    "lines": [
@@ -2420,13 +2394,13 @@
    ],
    "why_views": "everyday object reason, like lighthouse colors (1.3K)",
    "subject": "everyday things",
-   "order": 11,
-   "planned_date": "2027-01-03",
+   "order": 9,
+   "planned_date": "2027-01-02",
    "slot": "12:00",
    "topic": "life-jacket-orange"
   },
   {
-   "file": "queue/12-what-if-sun-vanished.json",
+   "file": "queue/10-what-if-sun-vanished.json",
    "title": "What if the Sun disappeared?",
    "status": "queued",
    "lines": [
@@ -2456,13 +2430,13 @@
    "facts": [],
    "why_views": "what if, like his pick: oxygen-vanishing video (Dec 16)",
    "subject": "what if",
-   "order": 12,
-   "planned_date": "2027-01-03",
+   "order": 10,
+   "planned_date": "2027-01-02",
    "slot": "18:30",
    "topic": "what-if-sun-vanished"
   },
   {
-   "file": "queue/13-submarine-dive.json",
+   "file": "queue/11-submarine-dive.json",
    "title": "How does a submarine sink and float back up?",
    "status": "queued",
    "lines": [
@@ -2496,53 +2470,13 @@
    ],
    "why_views": "how a machine works, like microwave (1K)",
    "subject": "inventions",
-   "order": 13,
-   "planned_date": "2027-01-04",
+   "order": 11,
+   "planned_date": "2027-01-03",
    "slot": "12:00",
    "topic": "submarine-dive"
   },
   {
-   "file": "queue/15-dead-sea-float.json",
-   "title": "Why do you float so easily in the Dead Sea?",
-   "status": "queued",
-   "lines": [
-    "Do you know why people float in the Dead Sea like a beach ball? The secret is in the water!",
-    "The Dead Sea is almost ten times saltier than the ocean... so wait for it...",
-    "Boom! All that salt makes the water heavier, so it pushes up on you much harder and you bob right on top. Now you know the secret of the Dead Sea!"
-   ],
-   "scenes": [
-    {
-     "caption": "Floating like a ball?",
-     "seconds": 7
-    },
-    {
-     "caption": "Super salty water...",
-     "seconds": 7
-    },
-    {
-     "caption": "BOOM! Salt pushes you up!",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "why",
-    "science facts",
-    "places"
-   ],
-   "facts": [
-    "The Dead Sea, between Jordan and Israel, is about ten times saltier than the ocean.",
-    "Salty water is denser (heavier for its size) than fresh water.",
-    "Denser water pushes up harder, so people float easily."
-   ],
-   "why_views": "places: surprising reason behind something kids know",
-   "subject": "places",
-   "order": 14,
-   "planned_date": "2027-01-04",
-   "slot": "18:30",
-   "topic": "dead-sea-float"
-  },
-  {
-   "file": "queue/16-what-if-tunnel-through-earth.json",
+   "file": "queue/12-what-if-tunnel-through-earth.json",
    "title": "What if you jumped into a tunnel through the Earth?",
    "status": "queued",
    "lines": [
@@ -2572,93 +2506,13 @@
    "facts": [],
    "why_views": "what if, like his pick: oxygen-vanishing video (Dec 16)",
    "subject": "what if",
-   "order": 15,
-   "planned_date": "2027-01-05",
-   "slot": "12:00",
+   "order": 12,
+   "planned_date": "2027-01-03",
+   "slot": "18:30",
    "topic": "what-if-tunnel-through-earth"
   },
   {
-   "file": "queue/17-slinky-accident.json",
-   "title": "How was the Slinky invented by accident?",
-   "status": "queued",
-   "lines": [
-    "Do you know how the Slinky was invented by accident? The secret was a falling spring!",
-    "In 1943, an engineer named Richard was working with springs... when one fell off a shelf... wait for it...",
-    "Boom! Instead of just falling, the spring flipped end over end down onto the floor, and that gave him the idea for a toy. Now you know where the Slinky came from!"
-   ],
-   "scenes": [
-    {
-     "caption": "A toy by accident?",
-     "seconds": 7
-    },
-    {
-     "caption": "A spring falls...",
-     "seconds": 7
-    },
-    {
-     "caption": "BOOM! It walks!",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "why",
-    "science facts",
-    "inventions"
-   ],
-   "facts": [
-    "In 1943 engineer Richard James knocked a spring off a shelf.",
-    "It stepped down end over end instead of just dropping.",
-    "He and his wife Betty turned it into the Slinky toy, first sold in 1945."
-   ],
-   "why_views": "inventions: surprising reason behind something kids know",
-   "subject": "inventions",
-   "order": 16,
-   "planned_date": "2027-01-05",
-   "slot": "18:30",
-   "topic": "slinky-accident"
-  },
-  {
-   "file": "queue/18-moon-same-face.json",
-   "title": "Why do we always see the same side of the Moon?",
-   "status": "queued",
-   "lines": [
-    "Do you know why we always see the same side of the Moon? The other side is always hiding!",
-    "The Moon is spinning... and it's going around the Earth too... wait for it...",
-    "Boom! It spins exactly once each time it goes around us, because Earth's pull slowed its spin long ago, so the same face always points at us. Now you know the Moon's secret!"
-   ],
-   "scenes": [
-    {
-     "caption": "Same face every night?",
-     "seconds": 7
-    },
-    {
-     "caption": "Spinning... and circling...",
-     "seconds": 7
-    },
-    {
-     "caption": "BOOM! One spin per trip!",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "why",
-    "science facts",
-    "space"
-   ],
-   "facts": [
-    "The Moon turns once on its axis in the same time it takes to orbit Earth (about 27 days).",
-    "Earth's gravity slowed the Moon's spin long ago until the two matched. This is called tidal locking.",
-    "So the same side always faces Earth."
-   ],
-   "why_views": "space: surprising reason behind something kids know",
-   "subject": "space",
-   "order": 17,
-   "planned_date": "2027-01-06",
-   "slot": "12:00",
-   "topic": "moon-same-face"
-  },
-  {
-   "file": "queue/19-sixty-minutes.json",
+   "file": "queue/13-sixty-minutes.json",
    "title": "Why does an hour have 60 minutes?",
    "status": "queued",
    "lines": [
@@ -2692,49 +2546,53 @@
    ],
    "why_views": "history: surprising reason behind something kids know",
    "subject": "history",
-   "order": 18,
-   "planned_date": "2027-01-06",
-   "slot": "18:30",
+   "order": 13,
+   "planned_date": "2027-01-04",
+   "slot": "12:00",
    "topic": "sixty-minutes"
   },
   {
-   "file": "queue/20-what-if-jump-on-moon.json",
-   "title": "What if you jumped on the Moon?",
+   "file": "queue/14-slinky-accident.json",
+   "title": "How was the Slinky invented by accident?",
    "status": "queued",
    "lines": [
-    "What if you jumped as high as you can on the Moon? Do you know how high you'd go?",
-    "The Moon pulls on you much less than Earth... only about one sixth as much... so you bend your knees... and wait...",
-    "Boom! You'd sail about six times higher and float down slowly, like a superhero in slow motion. Now you know the Moon's secret bounce!"
+    "Do you know how the Slinky was invented by accident? The secret was a falling spring!",
+    "In 1943, an engineer named Richard was working with springs... when one fell off a shelf... wait for it...",
+    "Boom! Instead of just falling, the spring flipped end over end down onto the floor, and that gave him the idea for a toy. Now you know where the Slinky came from!"
    ],
    "scenes": [
     {
-     "caption": "What if you jumped on the Moon?",
+     "caption": "A toy by accident?",
      "seconds": 7
     },
     {
-     "caption": "One sixth of Earth's pull...",
+     "caption": "A spring falls...",
      "seconds": 7
     },
     {
-     "caption": "BOOM! Six times higher!",
+     "caption": "BOOM! It walks!",
      "seconds": 7
     }
    ],
    "tags": [
-    "what if",
-    "moon",
-    "gravity"
+    "why",
+    "science facts",
+    "inventions"
    ],
-   "facts": [],
-   "why_views": "what if, like his pick: oxygen-vanishing video (Dec 16)",
-   "subject": "what if",
-   "order": 19,
-   "planned_date": "2027-01-07",
-   "slot": "12:00",
-   "topic": "what-if-jump-on-moon"
+   "facts": [
+    "In 1943 engineer Richard James knocked a spring off a shelf.",
+    "It stepped down end over end instead of just dropping.",
+    "He and his wife Betty turned it into the Slinky toy, first sold in 1945."
+   ],
+   "why_views": "inventions: surprising reason behind something kids know",
+   "subject": "inventions",
+   "order": 14,
+   "planned_date": "2027-01-04",
+   "slot": "18:30",
+   "topic": "slinky-accident"
   },
   {
-   "file": "queue/21-school-bus-yellow.json",
+   "file": "queue/15-school-bus-yellow.json",
    "title": "Why are school buses yellow?",
    "status": "queued",
    "lines": [
@@ -2768,89 +2626,49 @@
    ],
    "why_views": "everyday object everyone sees daily, like lighthouse colors (1.3K)",
    "subject": "everyday things",
-   "order": 20,
-   "planned_date": "2027-01-07",
-   "slot": "18:30",
+   "order": 15,
+   "planned_date": "2027-01-05",
+   "slot": "12:00",
    "topic": "school-bus-yellow"
   },
   {
-   "file": "queue/22-pink-lake.json",
-   "title": "Why is this lake in Australia bubblegum pink?",
+   "file": "queue/16-what-if-jump-on-moon.json",
+   "title": "What if you jumped on the Moon?",
    "status": "queued",
    "lines": [
-    "Do you know why a lake in Australia is bubblegum pink? Its secret is hiding in the water!",
-    "Lake Hillier sits right next to the blue ocean... but its water is super salty... wait for it...",
-    "Boom! Tiny salt-loving living things in the water make a pink-red color, so the whole lake turns pink. Now you know the secret of the pink lake!"
+    "What if you jumped as high as you can on the Moon? Do you know how high you'd go?",
+    "The Moon pulls on you much less than Earth... only about one sixth as much... so you bend your knees... and wait...",
+    "Boom! You'd sail about six times higher and float down slowly, like a superhero in slow motion. Now you know the Moon's secret bounce!"
    ],
    "scenes": [
     {
-     "caption": "A PINK lake?",
+     "caption": "What if you jumped on the Moon?",
      "seconds": 7
     },
     {
-     "caption": "Super salty water...",
+     "caption": "One sixth of Earth's pull...",
      "seconds": 7
     },
     {
-     "caption": "BOOM! Tiny pink helpers!",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "why",
-    "science facts",
-    "pink lake"
-   ],
-   "facts": [
-    "Lake Hillier is on Middle Island off Western Australia, beside the ocean.",
-    "It is very salty, and salt-loving algae (Dunaliella salina) and microbes live in it.",
-    "They make red-pink pigments, which give the lake its pink color."
-   ],
-   "why_views": "strange place mystery, like Death Valley rocks (1K)",
-   "subject": "places",
-   "order": 21,
-   "planned_date": "2027-01-08",
-   "slot": "12:00",
-   "topic": "pink-lake"
-  },
-  {
-   "file": "queue/23-what-if-no-friction.json",
-   "title": "What if friction disappeared?",
-   "status": "queued",
-   "lines": [
-    "What if friction suddenly disappeared? Do you know what would happen when you tried to walk?",
-    "Friction is the secret grip between your shoes and the floor... and between every knot and every nail... wait, it's gone...",
-    "Boom! Your feet slide out, shoelaces untie, nails slip out of walls, and anything moving could slide on forever. Now you know friction holds everything in place!"
-   ],
-   "scenes": [
-    {
-     "caption": "What if friction vanished?",
-     "seconds": 7
-    },
-    {
-     "caption": "The secret grip is gone...",
-     "seconds": 7
-    },
-    {
-     "caption": "BOOM! Everything slides!",
+     "caption": "BOOM! Six times higher!",
      "seconds": 7
     }
    ],
    "tags": [
     "what if",
-    "friction",
-    "physics"
+    "moon",
+    "gravity"
    ],
    "facts": [],
    "why_views": "what if, like his pick: oxygen-vanishing video (Dec 16)",
    "subject": "what if",
-   "order": 22,
-   "planned_date": "2027-01-08",
+   "order": 16,
+   "planned_date": "2027-01-05",
    "slot": "18:30",
-   "topic": "what-if-no-friction"
+   "topic": "what-if-jump-on-moon"
   },
   {
-   "file": "queue/24-velcro-burrs.json",
+   "file": "queue/17-velcro-burrs.json",
    "title": "How did a dog walk lead to Velcro?",
    "status": "queued",
    "lines": [
@@ -2884,13 +2702,49 @@
    ],
    "why_views": "inventions: surprising reason behind something kids know",
    "subject": "inventions",
-   "order": 23,
-   "planned_date": "2027-01-09",
+   "order": 17,
+   "planned_date": "2027-01-06",
    "slot": "12:00",
    "topic": "velcro-burrs"
   },
   {
-   "file": "queue/26-what-if-earth-had-rings.json",
+   "file": "queue/18-what-if-no-friction.json",
+   "title": "What if friction disappeared?",
+   "status": "queued",
+   "lines": [
+    "What if friction suddenly disappeared? Do you know what would happen when you tried to walk?",
+    "Friction is the secret grip between your shoes and the floor... and between every knot and every nail... wait, it's gone...",
+    "Boom! Your feet slide out, shoelaces untie, nails slip out of walls, and anything moving could slide on forever. Now you know friction holds everything in place!"
+   ],
+   "scenes": [
+    {
+     "caption": "What if friction vanished?",
+     "seconds": 7
+    },
+    {
+     "caption": "The secret grip is gone...",
+     "seconds": 7
+    },
+    {
+     "caption": "BOOM! Everything slides!",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "what if",
+    "friction",
+    "physics"
+   ],
+   "facts": [],
+   "why_views": "what if, like his pick: oxygen-vanishing video (Dec 16)",
+   "subject": "what if",
+   "order": 18,
+   "planned_date": "2027-01-06",
+   "slot": "18:30",
+   "topic": "what-if-no-friction"
+  },
+  {
+   "file": "queue/19-what-if-earth-had-rings.json",
    "title": "What if Earth had rings like Saturn?",
    "status": "queued",
    "lines": [
@@ -2920,9 +2774,9 @@
    "facts": [],
    "why_views": "what if, like his pick: oxygen-vanishing video (Dec 16)",
    "subject": "what if",
-   "order": 24,
-   "planned_date": "2027-01-09",
-   "slot": "18:30",
+   "order": 19,
+   "planned_date": "2027-01-07",
+   "slot": "12:00",
    "topic": "what-if-earth-had-rings"
   },
   {
@@ -3128,6 +2982,80 @@
    "topic": "setaside-cats-land-feet"
   },
   {
+   "file": "reserve/setaside-crystal-cave.json",
+   "title": "How did crystals as long as a bus grow in this cave?",
+   "status": "reserve",
+   "lines": [
+    "Do you know where giant crystals as long as a school bus are hiding underground?",
+    "Deep under a mountain in Mexico, there's a cave that was filled with hot, mineral-rich water... wait for it...",
+    "Boom! For hundreds of thousands of years, the minerals in that warm water slowly stacked up into giant crystals. Now you know the secret of the Cave of the Crystals!"
+   ],
+   "scenes": [
+    {
+     "caption": "Crystals as big as a bus?",
+     "seconds": 7
+    },
+    {
+     "caption": "Hot water... deep down...",
+     "seconds": 7
+    },
+    {
+     "caption": "BOOM! Slow-grown giants!",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science facts",
+    "crystal cave"
+   ],
+   "facts": [
+    "The Cave of the Crystals is under Naica, Mexico.",
+    "Its gypsum crystals reach about 11 meters long.",
+    "They grew very slowly in hot, mineral-rich water over hundreds of thousands of years."
+   ],
+   "why_views": "strange place mystery, like Death Valley rocks (1K)",
+   "subject": "places",
+   "topic": "setaside-crystal-cave"
+  },
+  {
+   "file": "reserve/setaside-dead-sea-float.json",
+   "title": "Why do you float so easily in the Dead Sea?",
+   "status": "reserve",
+   "lines": [
+    "Do you know why people float in the Dead Sea like a beach ball? The secret is in the water!",
+    "The Dead Sea is almost ten times saltier than the ocean... so wait for it...",
+    "Boom! All that salt makes the water heavier, so it pushes up on you much harder and you bob right on top. Now you know the secret of the Dead Sea!"
+   ],
+   "scenes": [
+    {
+     "caption": "Floating like a ball?",
+     "seconds": 7
+    },
+    {
+     "caption": "Super salty water...",
+     "seconds": 7
+    },
+    {
+     "caption": "BOOM! Salt pushes you up!",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science facts",
+    "places"
+   ],
+   "facts": [
+    "The Dead Sea, between Jordan and Israel, is about ten times saltier than the ocean.",
+    "Salty water is denser (heavier for its size) than fresh water.",
+    "Denser water pushes up harder, so people float easily."
+   ],
+   "why_views": "places: surprising reason behind something kids know",
+   "subject": "places",
+   "topic": "setaside-dead-sea-float"
+  },
+  {
    "file": "reserve/setaside-dolphins-half-brain.json",
    "title": "How do dolphins sleep with one eye open?",
    "status": "reserve",
@@ -3260,6 +3188,80 @@
    "topic": "setaside-koala-fingerprints"
   },
   {
+   "file": "reserve/setaside-mars-red.json",
+   "title": "Why is Mars red?",
+   "status": "reserve",
+   "lines": [
+    "Do you know why Mars looks red? The secret is all over its ground!",
+    "Mars is covered in dust and rocks... and those have lots of iron in them... wait for it...",
+    "Boom! The iron has turned to rust, just like an old bike left in the rain, so the whole planet looks red. Now you know the secret of the red planet!"
+   ],
+   "scenes": [
+    {
+     "caption": "Why is Mars RED?",
+     "seconds": 7
+    },
+    {
+     "caption": "Dust full of iron...",
+     "seconds": 7
+    },
+    {
+     "caption": "BOOM! A rusty planet!",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science facts",
+    "space"
+   ],
+   "facts": [
+    "Mars' surface dust and rocks contain a lot of iron.",
+    "That iron has combined with oxygen to form iron oxide, which is rust.",
+    "Rust is reddish, so Mars looks red."
+   ],
+   "why_views": "space: surprising reason behind something kids know",
+   "subject": "space",
+   "topic": "setaside-mars-red"
+  },
+  {
+   "file": "reserve/setaside-moon-same-face.json",
+   "title": "Why do we always see the same side of the Moon?",
+   "status": "reserve",
+   "lines": [
+    "Do you know why we always see the same side of the Moon? The other side is always hiding!",
+    "The Moon is spinning... and it's going around the Earth too... wait for it...",
+    "Boom! It spins exactly once each time it goes around us, because Earth's pull slowed its spin long ago, so the same face always points at us. Now you know the Moon's secret!"
+   ],
+   "scenes": [
+    {
+     "caption": "Same face every night?",
+     "seconds": 7
+    },
+    {
+     "caption": "Spinning... and circling...",
+     "seconds": 7
+    },
+    {
+     "caption": "BOOM! One spin per trip!",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science facts",
+    "space"
+   ],
+   "facts": [
+    "The Moon turns once on its axis in the same time it takes to orbit Earth (about 27 days).",
+    "Earth's gravity slowed the Moon's spin long ago until the two matched. This is called tidal locking.",
+    "So the same side always faces Earth."
+   ],
+   "why_views": "space: surprising reason behind something kids know",
+   "subject": "space",
+   "topic": "setaside-moon-same-face"
+  },
+  {
    "file": "reserve/setaside-octopus-three-hearts.json",
    "title": "Why does an octopus have three hearts and blue blood?",
    "status": "reserve",
@@ -3291,6 +3293,43 @@
    "why_views": "Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake)",
    "subject": "animals",
    "topic": "setaside-octopus-three-hearts"
+  },
+  {
+   "file": "reserve/setaside-pink-lake.json",
+   "title": "Why is this lake in Australia bubblegum pink?",
+   "status": "reserve",
+   "lines": [
+    "Do you know why a lake in Australia is bubblegum pink? Its secret is hiding in the water!",
+    "Lake Hillier sits right next to the blue ocean... but its water is super salty... wait for it...",
+    "Boom! Tiny salt-loving living things in the water make a pink-red color, so the whole lake turns pink. Now you know the secret of the pink lake!"
+   ],
+   "scenes": [
+    {
+     "caption": "A PINK lake?",
+     "seconds": 7
+    },
+    {
+     "caption": "Super salty water...",
+     "seconds": 7
+    },
+    {
+     "caption": "BOOM! Tiny pink helpers!",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science facts",
+    "pink lake"
+   ],
+   "facts": [
+    "Lake Hillier is on Middle Island off Western Australia, beside the ocean.",
+    "It is very salty, and salt-loving algae (Dunaliella salina) and microbes live in it.",
+    "They make red-pink pigments, which give the lake its pink color."
+   ],
+   "why_views": "strange place mystery, like Death Valley rocks (1K)",
+   "subject": "places",
+   "topic": "setaside-pink-lake"
   },
   {
    "file": "reserve/setaside-pistol-shrimp.json",
@@ -3327,16 +3366,32 @@
   }
  ],
  "channel": {
-  "checked": "2026-12-28 15:36Z",
+  "checked": "2026-12-28 21:26Z",
   "source": "YouTube Data API + YouTube Analytics API",
   "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
   "subscribers": 30,
   "videos": {
+   "lLj7BxSnIoM": {
+    "title": "Why Do Sharks Give Up On The Hagfish?",
+    "published": "2026-12-28",
+    "privacy": "public",
+    "views": 295,
+    "likes": 3,
+    "comments": 0
+   },
+   "bjNq-H98HO4": {
+    "title": "How Does The Archerfish Hit Bugs 5 Feet Away?",
+    "published": "2026-12-28",
+    "privacy": "private",
+    "views": 0,
+    "likes": 0,
+    "comments": 0
+   },
    "3yTIEbtz1Ug": {
     "title": "Why do airplane windows have a tiny hole?",
     "published": "2026-12-27",
     "privacy": "public",
-    "views": 848,
+    "views": 836,
     "likes": 10,
     "comments": 0
    },
@@ -3352,15 +3407,15 @@
     "title": "Why does honey never go bad?",
     "published": "2026-12-26",
     "privacy": "public",
-    "views": 200,
-    "likes": 5,
+    "views": 228,
+    "likes": 6,
     "comments": 0
    },
    "vRYgK2LQnng": {
     "title": "Why can't you tickle yourself?",
     "published": "2026-12-26",
     "privacy": "public",
-    "views": 193,
+    "views": 207,
     "likes": 2,
     "comments": 0
    },
@@ -3730,6 +3785,22 @@
     "privacy": "public",
     "views": 356,
     "likes": 14,
+    "comments": 0
+   },
+   "RYd40FrWInQ": {
+    "title": "How do ancient trees in Petrified Forest turn into solid rock?",
+    "published": "2026-12-04",
+    "privacy": "public",
+    "views": 210,
+    "likes": 2,
+    "comments": 0
+   },
+   "g22f5GCd0OU": {
+    "title": "Why don't roller coasters fall off the track upside down?",
+    "published": "2026-12-03",
+    "privacy": "public",
+    "views": 1194,
+    "likes": 11,
     "comments": 0
    },
    "_KRkZ6D0094": {

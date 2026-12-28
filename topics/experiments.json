@@ -1,17 +1,17 @@
 {
- "updated": "2026-12-28 15:44Z",
- "scored_shorts": 47,
+ "updated": "2026-12-28 21:26Z",
+ "scored_shorts": 49,
  "alarm": {
   "state": "ok",
-  "median_last7": 200,
+  "median_last7": 228,
   "median_prior7": 45.0,
-  "change_pct": 344.4
+  "change_pct": 406.7
  },
  "factors": {
   "slot": {
    "12:00": {
     "n": 4,
-    "median": 3.41,
+    "median": 3.102,
     "status": "best"
    },
    "18:30": {
@@ -33,7 +33,7 @@
    },
    "long": {
     "n": 2,
-    "median": 3.052,
+    "median": 2.757,
     "status": "best"
    }
   },
@@ -45,7 +45,7 @@
    },
    "direct question": {
     "n": 1,
-    "median": 0.104,
+    "median": 0.102,
     "status": "testing"
    },
    "fact first, then question": {
@@ -56,13 +56,13 @@
   },
   "title": {
    "why": {
-    "n": 35,
-    "median": 1.344,
+    "n": 36,
+    "median": 1.261,
     "status": "best"
    },
    "how": {
-    "n": 10,
-    "median": 0.752,
+    "n": 11,
+    "median": 0.73,
     "status": "retired"
    },
    "do you know": {
@@ -72,7 +72,7 @@
    },
    "what if": {
     "n": 1,
-    "median": 0.104,
+    "median": 0.102,
     "status": "testing"
    },
    "other": {
@@ -94,7 +94,7 @@
    },
    "space": {
     "n": 4,
-    "median": 0.775,
+    "median": 0.73,
     "status": "retired"
    },
    "food": {
@@ -113,13 +113,13 @@
     "status": "untested"
    },
    "inventions": {
-    "n": 2,
-    "median": 0.742,
+    "n": 3,
+    "median": 1.186,
     "status": "live"
    },
    "places": {
-    "n": 4,
-    "median": 0.808,
+    "n": 5,
+    "median": 0.552,
     "status": "retired"
    },
    "everyday things": {
@@ -134,7 +134,7 @@
    },
    "what if": {
     "n": 1,
-    "median": 0.104,
+    "median": 0.102,
     "status": "testing"
    }
   },
@@ -153,17 +153,17 @@
  },
  "next": [
   {
-   "short": 15,
-   "test_factor": "title",
+   "short": 17,
+   "test_factor": null,
    "want": {
     "length": "long",
     "hook": "do you know question",
-    "title": "what if",
+    "title": "why",
     "voice": "af_heart"
    }
   },
   {
-   "short": 16,
+   "short": 18,
    "test_factor": null,
    "want": {
     "length": "long",
