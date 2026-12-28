@@ -1,12 +1,12 @@
 # Gus Asks Why experiments (updated 2026-12-28, written by topics/experiments.py)
 
-View check: **ok** (median views last 7 days 169, prior 7 days 45.0, 275.6%)
+View check: **ok** (median views last 7 days 200, prior 7 days 45.0, 344.4%)
 Scored Shorts: 47. Retention: needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)
 
 ## slot
 | arm | Shorts | median score | status |
 |---|---|---|---|
-| 12:00 | 4 | 4.021 | best |
+| 12:00 | 4 | 3.41 | best |
 | 18:30 | 6 | 0.421 | retired |
 
 ## length
@@ -14,13 +14,13 @@ Scored Shorts: 47. Retention: needs re-sign-in: channel key lacks yt-analytics.r
 |---|---|---|---|
 | short | 1 | 0.447 | testing |
 | medium | 7 | 0.396 | retired |
-| long | 2 | 3.634 | best |
+| long | 2 | 3.052 | best |
 
 ## hook
 | arm | Shorts | median score | status |
 |---|---|---|---|
 | do you know question | 9 | 0.447 | best |
-| direct question | 1 | 0.107 | testing |
+| direct question | 1 | 0.104 | testing |
 | fact first, then question | 0 | - | untested |
 
 ## title
@@ -29,7 +29,7 @@ Scored Shorts: 47. Retention: needs re-sign-in: channel key lacks yt-analytics.r
 | why | 35 | 1.344 | best |
 | how | 10 | 0.752 | retired |
 | do you know | 1 | 0.447 | testing |
-| what if | 1 | 0.107 | testing |
+| what if | 1 | 0.104 | testing |
 | other | 0 | - | untested |
 
 ## topic
@@ -45,7 +45,7 @@ Scored Shorts: 47. Retention: needs re-sign-in: channel key lacks yt-analytics.r
 | places | 4 | 0.808 | retired |
 | everyday things | 5 | 0.875 | retired |
 | ships | 3 | 1.382 | live |
-| what if | 1 | 0.107 | testing |
+| what if | 1 | 0.104 | testing |
 
 ## voice
 | arm | Shorts | median score | status |
@@ -56,4 +56,4 @@ Scored Shorts: 47. Retention: needs re-sign-in: channel key lacks yt-analytics.r
 ## Next Shorts
 - Short 15: TEST title -> length=long, hook=do you know question, title=what if, voice=af_heart
 - Short 16: best arms -> length=long, hook=do you know question, title=why, voice=af_heart
-- Queued first: steel-ship-floats, ship-bulb-bow
+- Queued first: steel-ship-floats, ship-knots

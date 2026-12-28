@@ -1,17 +1,17 @@
 {
- "updated": "2026-12-28 05:54Z",
+ "updated": "2026-12-28 15:44Z",
  "scored_shorts": 47,
  "alarm": {
   "state": "ok",
-  "median_last7": 169,
+  "median_last7": 200,
   "median_prior7": 45.0,
-  "change_pct": 275.6
+  "change_pct": 344.4
  },
  "factors": {
   "slot": {
    "12:00": {
     "n": 4,
-    "median": 4.021,
+    "median": 3.41,
     "status": "best"
    },
    "18:30": {
@@ -33,7 +33,7 @@
    },
    "long": {
     "n": 2,
-    "median": 3.634,
+    "median": 3.052,
     "status": "best"
    }
   },
@@ -45,7 +45,7 @@
    },
    "direct question": {
     "n": 1,
-    "median": 0.107,
+    "median": 0.104,
     "status": "testing"
    },
    "fact first, then question": {
@@ -72,7 +72,7 @@
    },
    "what if": {
     "n": 1,
-    "median": 0.107,
+    "median": 0.104,
     "status": "testing"
    },
    "other": {
@@ -134,7 +134,7 @@
    },
    "what if": {
     "n": 1,
-    "median": 0.107,
+    "median": 0.104,
     "status": "testing"
    }
   },
@@ -175,6 +175,6 @@
  ],
  "picked": [
   "steel-ship-floats",
-  "ship-bulb-bow"
+  "ship-knots"
  ]
 }

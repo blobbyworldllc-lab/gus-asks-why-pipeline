@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-28 05:48Z",
+ "checked": "2026-12-28 15:36Z",
  "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
  "method": "views vs Shorts posted within 4 days x avg % watched vs channel median; winner 2+ Shorts and score >= 1.2, loser 3+ and < 0.75",
  "subjects": {
@@ -35,7 +35,7 @@
    "score": 0.45,
    "status": "loser",
    "weight": 0,
-   "views": 1197,
+   "views": 1236,
    "avg_view_pct": null,
    "best": "How do microwave ovens heat food without getting hot?"
   },
@@ -44,7 +44,7 @@
    "score": 1.4,
    "status": "winner",
    "weight": 3,
-   "views": 2644,
+   "views": 2668,
    "avg_view_pct": null,
    "best": "Why doesn't your stomach acid digest your own stomach?"
   },
@@ -95,7 +95,7 @@
   },
   "what if": {
    "n": 1,
-   "score": 0.11,
+   "score": 0.1,
    "status": "testing",
    "weight": 1,
    "views": 73,
@@ -116,25 +116,25 @@
    "title": "Why does this lizard squirt blood from its eyes?",
    "subject": "weird animal defenses",
    "views": 1286,
-   "rel_views": 7.794,
+   "rel_views": 6.545,
    "rel_retention": 1.0,
-   "score": 7.794
+   "score": 6.545
   },
   "SRxQWBusEqw": {
    "title": "Why does the sea cucumber shoot out its own guts?",
    "subject": "weird animal defenses",
    "views": 1252,
-   "rel_views": 7.588,
+   "rel_views": 6.372,
    "rel_retention": 1.0,
-   "score": 7.588
+   "score": 6.372
   },
   "4pxE3iY06iU": {
    "title": "Why do ships have one red light and one green light?",
    "subject": "ships",
    "views": 1198,
-   "rel_views": 7.261,
+   "rel_views": 6.097,
    "rel_retention": 1.0,
-   "score": 7.261
+   "score": 6.097
   },
   "4-Lt4SVq48w": {
    "title": "How does a starfish with no brain find its way home?",
@@ -416,21 +416,21 @@
    "rel_retention": 1.0,
    "score": 0.333
   },
-  "vRYgK2LQnng": {
-   "title": "Why can't you tickle yourself?",
-   "subject": "body",
-   "views": 169,
-   "rel_views": 0.249,
-   "rel_retention": 1.0,
-   "score": 0.249
-  },
   "vQAb-xd4TDM": {
    "title": "Why does honey never go bad?",
    "subject": "food",
-   "views": 161,
-   "rel_views": 0.236,
+   "views": 200,
+   "rel_views": 0.288,
    "rel_retention": 1.0,
-   "score": 0.236
+   "score": 0.288
+  },
+  "vRYgK2LQnng": {
+   "title": "Why can't you tickle yourself?",
+   "subject": "body",
+   "views": 193,
+   "rel_views": 0.276,
+   "rel_retention": 1.0,
+   "score": 0.276
   },
   "eD6ajtjBAuw": {
    "title": "Why is space pitch black when the sun is right there?",
@@ -468,9 +468,9 @@
    "title": "What if all the oxygen on Earth vanished for 5 seconds?",
    "subject": "what if",
    "views": 73,
-   "rel_views": 0.107,
+   "rel_views": 0.104,
    "rel_retention": 1.0,
-   "score": 0.107
+   "score": 0.104
   },
   "1xDDqZ7FX9I": {
    "title": "Why do sloths climb all the way down to poop?",
