@@ -1340,6 +1340,29 @@
      ]
     }
    }
+  },
+  "0b8706c0f8bfdcb4": {
+   "queue_file": "archerfish",
+   "reviewers": {
+    "claude-final": {
+     "overall": 7.6,
+     "items": {
+      "hook": 8.2,
+      "acting_motion": 7.3,
+      "steady_camera": 9.5,
+      "clarity": 7.8,
+      "pacing": 7.6,
+      "voice_sound": 8.0,
+      "payoff_loop": 8.6,
+      "title_frame0": 8.8
+     },
+     "fixes": [
+      "acting_motion + pacing (catch, ~18-24.5 s): the shot itself is good (jet rises 16.2-17.0 s, hits on 'It hits the' at ~17.2 s). But the knocked bug lands on the water by ~18 s and sits still for ~5.5 s, through '9 miles an hour... Smack!'. The fish only rises at ~24 s, and the bug vanishes into its mouth in ~0.4 s. In stage.payoff, set the shoot beat to \"fall\": 5.0 so the bug keeps tumbling down until about 'falls'. Change the fish move to \"say\": \"smack\", \"dur\": 1.2, so it swims up under the falling bug. Set swallow \"dur\": 2.0 so the gulp is held for about 1 s.",
+      "clarity: Gus's pointing hand covers the first letter of the notes ('A WATER PIPE', 'BACK CATCHES FRONT' reads 'ACK'). Move those notes and GILL FLAPS SHUT, ONE HEAVY BLOB and 9 MPH = BIKE SPEED from x 610 to x 660 (and A WATER PIPE from 600 to 650). Give A WATER PIPE \"off\": \"snaps\": it is now on screen only ~0.8 s (8.4-9.2 s).",
+      "clarity (jet_merge panel, 11-16 s): the BLOB label is clipped at the panel rim ('BLOB:'), and SLOW is faded. Set the jet_merge panel to \"r\": 230 so BLOB and SLOW sit fully inside the circle."
+     ]
+    }
+   }
   }
  }
 }

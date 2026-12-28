@@ -139,13 +139,13 @@
         },
         {
           "do": "note",
-          "text": "A WATER PIPE",
-          "x": 600,
+          "text": "TONGUE = PIPE",
+          "x": 655,
           "y": 1360,
           "style": "pop",
-          "say": "pipe",
-          "size": 78,
-          "max_w": 540
+          "say": "tongue",
+          "size": 72,
+          "max_w": 500
         }
       ]
     },
@@ -161,20 +161,20 @@
         {
           "do": "note",
           "text": "GILL FLAPS SHUT",
-          "x": 610,
+          "x": 655,
           "y": 1360,
           "style": "pop",
           "say": "shut",
           "size": 72,
-          "max_w": 540,
+          "max_w": 500,
           "off": "squirts"
         },
         {
           "do": "panel",
           "kind": "jet_merge",
           "x": 290,
-          "y": 543,
-          "r": 190,
+          "y": 562,
+          "r": 215,
           "dur": 6.0,
           "say": "slow",
           "point": [
@@ -185,12 +185,12 @@
         {
           "do": "note",
           "text": "BACK CATCHES FRONT",
-          "x": 610,
+          "x": 655,
           "y": 1360,
           "style": "pop",
           "say": "catches",
           "size": 70,
-          "max_w": 560
+          "max_w": 500
         }
       ]
     },
@@ -208,19 +208,19 @@
           ],
           "say": "fire",
           "slow": 2.2,
-          "fall": 1.0,
+          "fall": 5.0,
           "x": 860,
           "y": 688
         },
         {
           "do": "note",
           "text": "ONE HEAVY BLOB",
-          "x": 610,
+          "x": 655,
           "y": 1360,
           "style": "pop",
           "say": "blob",
-          "size": 84,
-          "max_w": 560,
+          "size": 72,
+          "max_w": 500,
           "off": "miles"
         },
         {
@@ -228,8 +228,8 @@
           "id": "fish",
           "x": 690,
           "y": 880,
-          "dur": 0.8,
-          "say": "falls"
+          "dur": 1.9,
+          "say": "smack"
         },
         {
           "do": "swallow",
@@ -241,17 +241,17 @@
           ],
           "say": "right",
           "belly": null,
-          "dur": 1.2
+          "dur": 2.0
         },
         {
           "do": "note",
           "text": "9 MPH = BIKE SPEED",
-          "x": 610,
+          "x": 655,
           "y": 1360,
           "style": "pop",
           "say": "miles",
           "size": 66,
-          "max_w": 560,
+          "max_w": 500,
           "off": "away"
         },
         {
