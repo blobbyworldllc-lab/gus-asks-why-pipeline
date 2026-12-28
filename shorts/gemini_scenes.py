@@ -23,6 +23,12 @@ import autoplan  # noqa: E402
 def main(argv: list[str]) -> int:
     if "--probe" in argv:
         print("renderer: free code-drawn (codeart/), no picture API, no Gemini picture calls")
+        try:   # probe also runs the free Gemini video review of saved keyframes (topics/video_review/): no posting
+            sys.path.insert(0, str(ROOT / "topics"))
+            import ai_review
+            ai_review.video_run()
+        except Exception as e:
+            print(f"free video review skipped: {type(e).__name__}: {e}")
         return 0
     spec = json.loads((ROOT / "topics" / "NEXT.json").read_text())
     had = bool(spec.get("draw"))

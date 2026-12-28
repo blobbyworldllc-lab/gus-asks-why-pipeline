@@ -1791,7 +1791,7 @@ def _panel_hag_threads(c, r, u, ev):
         if unroll:                                                   # a thread unrolls out of each ball
             ang = i * 1.05
             c.set_source_rgba(0.55, 0.30, 0.38, 0.95)
-            c.set_line_width(7)
+            c.set_line_width(11)
             c.move_to(bx, by)
             n = 24
             for j in range(1, n + 1):
@@ -1803,7 +1803,7 @@ def _panel_hag_threads(c, r, u, ev):
             for q in range(5):
                 d = r * 1.1 * k * (q + 1) / 6
                 circle(c, bx + math.cos(i * 1.05) * d, by + math.sin(i * 1.05) * d + 10 * math.sin(q),
-                       9 * k, (0.25, 0.60, 1.0), alpha=0.9 * k)
+                       14 * k, (0.25, 0.60, 1.0), alpha=0.9 * k)
         size = (0.20 * r) * (clamp(u / 0.15) if not unroll else 1 - 0.7 * k)
         circle(c, bx, by, size, (0.95, 0.80, 0.80), alpha=1)
         c.set_source_rgba(0.6, 0.35, 0.40, 0.9)

@@ -237,7 +237,8 @@ def video_run(folder: Path = VIDEO_DIR) -> list[str]:
                 entry["reviewers"]["gemini"] = {"overall": float(m["overall"]), "items": items,
                                                 "fixes": [str(f) for f in m.get("fixes") or []][:3]}
                 done.append(d.name)
-                print(f"gemini video review of {d.name}: overall {m['overall']}")
+                print(f"gemini video review of {d.name}: overall {m['overall']} items {json.dumps(items)} "
+                      f"fixes {json.dumps(entry['reviewers']['gemini']['fixes'])}")
                 break
             except Exception as e:
                 print(f"gemini video review of {d.name} failed (try {attempt}): {type(e).__name__}: {str(e)[:160]}")
