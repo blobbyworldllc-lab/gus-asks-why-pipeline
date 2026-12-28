@@ -226,6 +226,11 @@ if __name__ == "__main__":
         scorer_check.main()
     except (Exception, SystemExit) as e:
         print(f"scorer check skipped: {e}")
+    try:  # flow stages 1-4: a third, independent reviewer (GPT) scores queued scripts (topics/gpt_review.py)
+        import gpt_review
+        gpt_review.main()
+    except (Exception, SystemExit) as e:
+        print(f"GPT review skipped: {e}")
     try:  # 2. rank subjects by views x retention, set aside queued scripts of losing subjects
         import rank
         rank.main()
