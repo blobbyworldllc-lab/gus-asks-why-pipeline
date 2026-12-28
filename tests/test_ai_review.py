@@ -103,3 +103,10 @@ def test_free_video_review_scores_saved_keyframes(tmp_path, monkeypatch):
     assert s["video"]["abc"]["reviewers"]["gemini"]["overall"] == 8.2
     assert not gates.video({"x": 1}, s)[0]                     # Gemini alone never passes the video gate
     assert ai_review.video_run(tmp_path) == []                  # scored once per rendered version
+
+
+def test_every_reviewer_prompt_carries_the_owner_rules():
+    spec = json.loads(_queued("hagfish-slime").read_text())
+    assert "owner's standing rules" in ai_review.packet(spec)
+    assert "owner's standing rules" in ai_review.video_packet({"title": "t", "lines": [], "timeline": []})
+    assert "OWNER_RULES.md" in (ROOT / "topics" / "RUBRIC.md").read_text()

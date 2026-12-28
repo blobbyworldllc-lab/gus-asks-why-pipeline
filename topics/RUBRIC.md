@@ -9,6 +9,9 @@ script with the closest top Short in `docs/TOP_SHORTS_STUDY.md` and says where o
 the exact rewrite (replacement lines, title, frame 0), not just a number: apply it, then re-score only the
 changed script (cheap) until it passes, then the storyboard, then one render.
 
+**Read `topics/OWNER_RULES.md` first.** The owner's standing rules (plain Why/How question title, set-up before
+the key action with a short establishing move as the hook) are never marked down by any reviewer.
+
 ## Gate 1: the script (before any render), `TOPIC_RUBRIC`
 
 | Line | Specialist | 10/10 means |
@@ -41,7 +44,7 @@ this line are tagged `"rubric": "v3"` in `topics/gate_scores.json`; older v2 ent
 | pacing | Not too fast, not too slow; something new every few seconds |
 | voice_sound | Natural voice, sound effects that fit, no music, no swooshes, nothing cut off mid-word |
 | payoff_loop | Ends on the answer, no channel card, the last frame flows into the first |
-| title_frame0 | Keyword-first plain title under 60 characters; the first frame works as the thumbnail |
+| title_frame0 | Plain Why/How question title under 60 characters (owner's rule; the keyword need not come first); the first frame works as the thumbnail |
 
 ## Calibration (`topics/calibrate.py`)
 

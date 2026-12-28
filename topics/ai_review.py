@@ -118,7 +118,8 @@ def packet(spec: dict) -> str:
     on_screen = [b.get("text") or f"{b.get('do')} {b.get('id', '')} {b.get('emoji', '')}".strip()
                  for b in hook if b.get("at") == 0 or b.get("do") in ("enter", "tag", "note", "dart", "move")]
     script = {k: spec.get(k) for k in ("title", "lines", "facts", "story", "stage")}
-    return (f"{gate1}\n\n{fixes}\n\nYou are an independent, strict reviewer for the YouTube Shorts channel 'Gus "
+    rules = (ROOT / "topics" / "OWNER_RULES.md").read_text()
+    return (f"{rules}\n\n{gate1}\n\n{fixes}\n\nYou are an independent, strict reviewer for the YouTube Shorts channel 'Gus "
             "Asks Why' (animated why/how fact Shorts, flat cartoon, narrator Gus; NOT a kids channel; must be clear "
             "to a 10-year-old on first listen). Score EVERY line of the Gate 1 table 0-10, and an overall (below 8 "
             "if any line is under 7.5). Check every item of the common fixes list. For cold_open use ONLY the "
@@ -214,7 +215,8 @@ def gemini_images(k: str, prompt: str, images: list[Path]) -> dict:
 
 def video_packet(meta: dict) -> str:
     gate2 = (ROOT / "topics" / "RUBRIC.md").read_text().split("## Gate 2")[1].split("## Calibration")[0]
-    return (f"## Gate 2{gate2}\n\nYou are an independent, strict video reviewer for the YouTube Shorts channel "
+    rules = (ROOT / "topics" / "OWNER_RULES.md").read_text()
+    return (f"{rules}\n\n## Gate 2{gate2}\n\nYou are an independent, strict video reviewer for the YouTube Shorts channel "
             "'Gus Asks Why' (animated why/how fact Shorts, flat cartoon, narrator Gus; NOT a kids channel). The first "
             "picture is 18 evenly spaced frames of the rendered Short (left to right, top to bottom), the second is "
             "frame 0. Score EVERY Gate 2 line 0-10 and an overall (below 8 if any line is under 7.5), then up to 3 "
