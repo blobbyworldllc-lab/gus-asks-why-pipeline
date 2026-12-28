@@ -1,345 +1,351 @@
 {
- "title": "Why Do Sharks Give Up On The Hagfish?",
- "description": "When a shark bites a hagfish, the water turns to slime in under half a second.\n#Shorts #Why #ScienceFacts",
- "tags": [
-  "hagfish",
-  "ocean",
-  "why"
- ],
- "lines": [
-  "Why do sharks give up on the hagfish? It has no jaws, no scales... it looks like an easy meal!",
-  "But when the shark bites, the water turns to slime in under half a second!",
-  "How? The hagfish squirts out tiny balls of thread.",
-  "In the water, they unroll like yarn into a net that holds the water. So the slime swells 10,000 times bigger!",
-  "The slime fills the shark's mouth and gills... so it swims off gagging. That's why sharks give up on the hagfish: it's too slimy to eat!"
- ],
- "scenes": [
-  {
-   "file": "scene1.mp4",
-   "seconds": 7,
-   "caption": "A bucket of super goo?"
-  },
-  {
-   "file": "scene2.mp4",
-   "seconds": 7,
-   "caption": "Threads grab the water..."
-  },
-  {
-   "file": "scene3.mp4",
-   "seconds": 7,
-   "caption": "BURST! Shark spits it out!"
-  }
- ],
- "subject": "animals",
- "why_views": "Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake)",
- "draw": {
-  "theme": "reef",
-  "hook": {
-   "emoji": "🐟",
-   "question": "FISH CAN FILL?"
-  },
-  "middle": {
-   "painter": "g_chain",
-   "steps": [
-    {
-     "emoji": "🦈",
-     "label": "SHARK BITES"
-    },
-    {
-     "emoji": "⚡",
-     "label": "TINY THREADS SHOOT"
-    },
-    {
-     "emoji": "💧",
-     "label": "GRAB THE WATER"
-    }
-   ]
-  },
-  "payoff": {
-   "emoji": "💨",
-   "answer": "SLIMIEST ESCAPE IN THE SEA"
-  }
- },
- "draw_source": "autoplan",
- "stage": {
-  "theme": "reef",
-  "hook": {
-   "gus_mood": "smile",
-   "gus_arm": "shrug",
-   "beats": [
-    {
-     "do": "enter",
-     "id": "hag",
-     "emoji": "draw:hagfish",
-     "x": 530,
-     "y": 960,
-     "size": 500,
-     "from": "pop",
-     "at": 0.0
-    },
-    {
-     "do": "enter",
-     "id": "shark",
-     "emoji": "draw:shark",
-     "x": 840,
-     "y": 520,
-     "size": 360,
-     "at": 0.0
-    },
-    {
-     "do": "goo",
-     "id": "hag",
-     "r": 0.3,
-     "dur": 0.6,
-     "at": 0.0
-    },
-    {
-     "do": "tag",
-     "id": "hag",
-     "text": "HAGFISH",
-     "at": 0.0,
-     "dy": -160
-    },
-    {
-     "do": "note",
-     "text": "NO JAWS, NO SCALES",
-     "x": 610,
-     "y": 1320,
-     "style": "pop",
-     "say": "scales",
-     "size": 72,
-     "max_w": 560
-    },
-    {
-     "do": "note",
-     "text": "WHY DO SHARKS GIVE UP?",
-     "x": 330,
-     "y": 460,
-     "style": "question",
-     "size": 72,
-     "max_w": 480,
-     "at": 0.0
-    },
-    {
-     "do": "dart",
-     "id": "shark",
-     "to": "hag",
-     "say": "give",
-     "dur": 1.0,
-     "reach": 0.6
-    },
-    {
-     "do": "dart",
-     "id": "shark",
-     "to": "hag",
-     "say": "scales",
-     "dur": 1.0,
-     "reach": 0.6
-    }
-   ]
-  },
-  "middle": {
-   "beats": [
-    {
-     "do": "bite",
-     "id": "shark",
-     "to": "hag",
-     "say": "bites",
-     "latch": true,
-     "dur": 1.2
-    },
-    {
-     "do": "goo",
-     "id": "hag",
-     "r": 1.0,
-     "say": "slime",
-     "dur": 0.45
-    },
-    {
-     "do": "note",
-     "text": "UNDER HALF A SECOND",
-     "x": 610,
-     "y": 1320,
-     "style": "pop",
-     "size": 80,
-     "max_w": 560,
-     "say": "half"
-    }
-   ]
-  },
-  "middle2": {
-   "beats": [
-    {
-     "do": "goo",
-     "id": "hag",
-     "r": 0.8,
-     "dur": 0.4,
-     "say": "squirts"
-    },
-    {
-     "do": "panel",
-     "kind": "hag_threads",
-     "step": "balls",
-     "x": 300,
-     "y": 535,
-     "r": 180,
-     "dur": 2.0,
-     "say": "squirts",
-     "point": [
-      470,
-      945
-     ]
-    },
-    {
-     "do": "note",
-     "text": "TINY BALLS OF THREAD",
-     "x": 610,
-     "y": 1320,
-     "style": "pop",
-     "say": "squirts",
-     "size": 76
-    }
-   ]
-  },
-  "payoff": {
-   "gus_mood": "smile",
-   "gus_arm": "up",
-   "beats": [
-    {
-     "do": "goo",
-     "id": "shark",
-     "r": 0.7,
-     "say": "fills"
-    },
-    {
-     "do": "gag",
-     "id": "shark",
-     "say": "fills"
-    },
-    {
-     "do": "note",
-     "text": "MOUTH + GILLS FULL",
-     "x": 380,
-     "y": 640,
-     "style": "pop",
-     "say": "gills",
-     "size": 68
-    },
-    {
-     "do": "exit",
-     "id": "shark",
-     "to": "right",
-     "say": "swims",
-     "dur": 3.0
-    },
-    {
-     "do": "note",
-     "text": "TOO SLIMY TO EAT",
-     "x": 610,
-     "y": 1360,
-     "style": "answer",
-     "say": "give",
-     "max_w": 560
-    },
-    {
-     "do": "goo",
-     "id": "hag",
-     "r": 0.05,
-     "dur": 0.8,
-     "say": "eat"
-    },
-    {
-     "do": "enter",
-     "id": "shark2",
-     "emoji": "draw:shark",
-     "x": 840,
-     "y": 520,
-     "size": 360,
-     "from": "right",
-     "say": "eat"
-    }
-   ]
-  },
-  "middle3": {
-   "beats": [
-    {
-     "do": "panel",
-     "kind": "hag_threads",
-     "step": "unroll",
-     "x": 300,
-     "y": 535,
-     "r": 180,
-     "dur": 3.2,
-     "say": "unroll",
-     "point": [
-      470,
-      945
-     ]
-    },
-    {
-     "do": "goo",
-     "id": "hag",
-     "r": 1.8,
-     "say": "bigger"
-    },
-    {
-     "do": "note",
-     "text": "NET HOLDS WATER",
-     "x": 610,
-     "y": 1320,
-     "style": "pop",
-     "say": "holds",
-     "size": 72,
-     "max_w": 560
-    },
-    {
-     "do": "note",
-     "text": "10,000 TIMES BIGGER",
-     "x": 610,
-     "y": 1430,
-     "style": "pop",
-     "say": "bigger",
-     "size": 84,
-     "max_w": 560
-    }
-   ]
-  }
- },
- "facts": [
-  {
-   "claim": "Hagfish are eel-shaped jawless fish; their skin is naked (no scales) and covers the body like a loosely fitting sock (Wikipedia, Hagfish).",
-   "source": "https://en.wikipedia.org/wiki/Hagfish"
-  },
-  {
-   "claim": "Hagfish slime grows 10,000 times its previous size in a few tenths of a second; the fibers are wound into skeins that unravel like balls of yarn (Journal of the Royal Society Interface).",
-   "source": "https://www.popsci.com/hagfish-slime-expands/"
-  },
-  {
-   "claim": "Filmed attacks: the predator's mouth and gills fill with slime and it leaves gagging; the hagfish is unharmed (Zintzen et al. 2011, Scientific Reports).",
-   "source": "https://www.nationalgeographic.com/science/article/hagfish-filmed-choking-sharks-with-slime-and-actively-hunting-fish"
-  },
-  {
-   "claim": "Hagfish slime: thread skeins unravel and, with mucus, form a fibrous network that traps large amounts of seawater.",
-   "source": "https://arxiv.org/pdf/1809.05914"
-  }
- ],
- "sources": [
-  "https://www.popsci.com/hagfish-slime-expands/",
-  "https://www.nationalgeographic.com/science/article/hagfish-filmed-choking-sharks-with-slime-and-actively-hunting-fish",
-  "https://arxiv.org/pdf/1809.05914"
- ],
- "story": {
-  "setup": 0,
-  "problem": 0,
-  "build_up": [
-   2,
-   3
+  "title": "Why Do Sharks Give Up On The Hagfish?",
+  "description": "When a shark bites a hagfish, the water turns to slime in under half a second.\n#Shorts #Why #ScienceFacts",
+  "tags": [
+    "hagfish",
+    "ocean",
+    "why"
   ],
-  "key_action": 1,
-  "reveal": 3,
-  "number": 3,
-  "payoff": 4,
-  "loop": true
- },
- "pinned": true
+  "lines": [
+    "Why do sharks give up on the hagfish? It has no jaws, no scales... it looks like an easy meal!",
+    "But when the shark bites, the water turns to slime in under half a second!",
+    "How? The hagfish squirts out tiny balls of thread.",
+    "In the water, they unroll like yarn into a net that holds the water. So the slime swells 10,000 times bigger!",
+    "The slime fills the shark's mouth and gills... so it swims off gagging. That's why sharks give up on the hagfish: it's too slimy to eat!"
+  ],
+  "scenes": [
+    {
+      "file": "scene1.mp4",
+      "seconds": 7,
+      "caption": "A bucket of super goo?"
+    },
+    {
+      "file": "scene2.mp4",
+      "seconds": 7,
+      "caption": "Threads grab the water..."
+    },
+    {
+      "file": "scene3.mp4",
+      "seconds": 7,
+      "caption": "BURST! Shark spits it out!"
+    }
+  ],
+  "subject": "animals",
+  "why_views": "Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake)",
+  "draw": {
+    "theme": "reef",
+    "hook": {
+      "emoji": "🐟",
+      "question": "FISH CAN FILL?"
+    },
+    "middle": {
+      "painter": "g_chain",
+      "steps": [
+        {
+          "emoji": "🦈",
+          "label": "SHARK BITES"
+        },
+        {
+          "emoji": "⚡",
+          "label": "TINY THREADS SHOOT"
+        },
+        {
+          "emoji": "💧",
+          "label": "GRAB THE WATER"
+        }
+      ]
+    },
+    "payoff": {
+      "emoji": "💨",
+      "answer": "SLIMIEST ESCAPE IN THE SEA"
+    }
+  },
+  "draw_source": "autoplan",
+  "stage": {
+    "theme": "reef",
+    "hook": {
+      "gus_mood": "smile",
+      "gus_arm": "shrug",
+      "beats": [
+        {
+          "do": "enter",
+          "id": "hag",
+          "emoji": "draw:hagfish",
+          "x": 530,
+          "y": 960,
+          "size": 500,
+          "from": "pop",
+          "at": 0.0
+        },
+        {
+          "do": "enter",
+          "id": "shark",
+          "emoji": "draw:shark",
+          "x": 840,
+          "y": 520,
+          "size": 360,
+          "at": 0.0
+        },
+        {
+          "do": "tag",
+          "id": "hag",
+          "text": "HAGFISH",
+          "at": 0.0,
+          "dy": -160
+        },
+        {
+          "do": "note",
+          "text": "NO JAWS, NO SCALES",
+          "x": 610,
+          "y": 1320,
+          "style": "pop",
+          "say": "scales",
+          "size": 72,
+          "max_w": 560
+        },
+        {
+          "do": "note",
+          "text": "WHY DO SHARKS GIVE UP?",
+          "x": 330,
+          "y": 460,
+          "style": "question",
+          "size": 72,
+          "max_w": 480,
+          "at": 0.0
+        },
+        {
+          "do": "dart",
+          "id": "shark",
+          "to": "hag",
+          "say": "give",
+          "dur": 1.0,
+          "reach": 0.6
+        },
+        {
+          "do": "dart",
+          "id": "shark",
+          "to": "hag",
+          "say": "scales",
+          "dur": 1.0,
+          "reach": 0.6
+        },
+        {
+          "do": "move",
+          "id": "shark",
+          "x": 860,
+          "y": 540,
+          "size": 400,
+          "say": "meal",
+          "dur": 0.6
+        }
+      ]
+    },
+    "middle": {
+      "beats": [
+        {
+          "do": "bite",
+          "id": "shark",
+          "to": "hag",
+          "say": "bites",
+          "latch": true,
+          "dur": 1.5
+        },
+        {
+          "do": "goo",
+          "id": "hag",
+          "r": 1.0,
+          "say": "slime",
+          "dur": 0.45
+        },
+        {
+          "do": "note",
+          "text": "UNDER HALF A SECOND",
+          "x": 610,
+          "y": 1320,
+          "style": "pop",
+          "size": 80,
+          "max_w": 560,
+          "say": "half"
+        }
+      ]
+    },
+    "middle2": {
+      "beats": [
+        {
+          "do": "ooze",
+          "id": "hag",
+          "say": "squirts",
+          "dur": 1.6
+        },
+        {
+          "do": "panel",
+          "kind": "hag_threads",
+          "step": "balls",
+          "x": 300,
+          "y": 535,
+          "r": 180,
+          "dur": 2.0,
+          "say": "squirts",
+          "point": [
+            470,
+            945
+          ]
+        },
+        {
+          "do": "note",
+          "text": "TINY BALLS OF THREAD",
+          "x": 610,
+          "y": 1320,
+          "style": "pop",
+          "say": "squirts",
+          "size": 76
+        }
+      ]
+    },
+    "payoff": {
+      "gus_mood": "smile",
+      "gus_arm": "point",
+      "beats": [
+        {
+          "do": "goo",
+          "id": "shark",
+          "r": 0.7,
+          "say": "fills"
+        },
+        {
+          "do": "gag",
+          "id": "shark",
+          "say": "fills"
+        },
+        {
+          "do": "tag",
+          "id": "shark",
+          "text": "MOUTH + GILLS FULL",
+          "say": "gills",
+          "dy": -230
+        },
+        {
+          "do": "exit",
+          "id": "shark",
+          "to": "right",
+          "say": "swims",
+          "dur": 1.6
+        },
+        {
+          "do": "goo",
+          "id": "hag",
+          "r": 0.4,
+          "dur": 1.2,
+          "say": "swims"
+        },
+        {
+          "do": "note",
+          "text": "TOO SLIMY TO EAT",
+          "x": 610,
+          "y": 1360,
+          "style": "answer",
+          "say": "give",
+          "max_w": 560
+        },
+        {
+          "do": "goo",
+          "id": "hag",
+          "r": 0.05,
+          "dur": 0.8,
+          "say": "eat"
+        },
+        {
+          "do": "enter",
+          "id": "shark2",
+          "emoji": "draw:shark",
+          "x": 840,
+          "y": 520,
+          "size": 360,
+          "from": "right",
+          "say": "eat"
+        }
+      ]
+    },
+    "middle3": {
+      "beats": [
+        {
+          "do": "panel",
+          "kind": "hag_threads",
+          "step": "unroll",
+          "x": 300,
+          "y": 535,
+          "r": 180,
+          "dur": 3.2,
+          "say": "unroll",
+          "point": [
+            470,
+            945
+          ]
+        },
+        {
+          "do": "goo",
+          "id": "hag",
+          "r": 1.2,
+          "say": "bigger"
+        },
+        {
+          "do": "note",
+          "text": "NET HOLDS WATER",
+          "x": 610,
+          "y": 1320,
+          "style": "pop",
+          "say": "holds",
+          "size": 72,
+          "max_w": 560
+        },
+        {
+          "do": "note",
+          "text": "10,000 TIMES BIGGER",
+          "x": 610,
+          "y": 1430,
+          "style": "pop",
+          "say": "bigger",
+          "size": 84,
+          "max_w": 560
+        }
+      ]
+    }
+  },
+  "facts": [
+    {
+      "claim": "Hagfish are eel-shaped jawless fish; their skin is naked (no scales) and covers the body like a loosely fitting sock (Wikipedia, Hagfish).",
+      "source": "https://en.wikipedia.org/wiki/Hagfish"
+    },
+    {
+      "claim": "Hagfish slime grows 10,000 times its previous size in a few tenths of a second; the fibers are wound into skeins that unravel like balls of yarn (Journal of the Royal Society Interface).",
+      "source": "https://www.popsci.com/hagfish-slime-expands/"
+    },
+    {
+      "claim": "Filmed attacks: the predator's mouth and gills fill with slime and it leaves gagging; the hagfish is unharmed (Zintzen et al. 2011, Scientific Reports).",
+      "source": "https://www.nationalgeographic.com/science/article/hagfish-filmed-choking-sharks-with-slime-and-actively-hunting-fish"
+    },
+    {
+      "claim": "Hagfish slime: thread skeins unravel and, with mucus, form a fibrous network that traps large amounts of seawater.",
+      "source": "https://arxiv.org/pdf/1809.05914"
+    }
+  ],
+  "sources": [
+    "https://www.popsci.com/hagfish-slime-expands/",
+    "https://www.nationalgeographic.com/science/article/hagfish-filmed-choking-sharks-with-slime-and-actively-hunting-fish",
+    "https://arxiv.org/pdf/1809.05914"
+  ],
+  "story": {
+    "setup": 0,
+    "problem": 0,
+    "build_up": [
+      2,
+      3
+    ],
+    "key_action": 1,
+    "reveal": 3,
+    "number": 3,
+    "payoff": 4,
+    "loop": true
+  },
+  "pinned": true
 }

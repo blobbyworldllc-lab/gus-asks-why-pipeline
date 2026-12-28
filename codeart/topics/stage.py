@@ -42,6 +42,9 @@ Every event has "say": the word in this scene's lines that triggers it (it lands
                                                   actor (its mouth) to the other actor for its scene ("keep": true
                                                   to keep it): pair it with a note that says the number ("5 FEET")
   goo      {"id", "r": size}                      a slime cloud grows round an actor to r (x its size); it stays
+                                                  (slime clouds are drawn behind every animal, so no one is hidden)
+  ooze     {"id", "dur"}                          white slime strands shoot out of an actor's sides (a reaction,
+                                                  not a key action)
   exit     {"id", "to": "left"|"right"|"top"}     leaves the stage and is gone
   sky      {"to": "day"}                          night turns to morning (art styles' backdrops brighten)
   pickup   {"id": holder, "item": actor id}        the holder takes the item in its hand; it travels with it
@@ -75,7 +78,7 @@ from topics.generic import (G, GS, GX, GY, RED, SAFE, WHITE, back_out, burst, ch
 LAND = 0.10                    # a non-text beat starts this long before its word's estimated start
 DUR = {"enter": 0.45, "tag": 0.35, "untag": 0.3, "move": 0.9, "lunge": 0.55, "kick": 0.7, "swallow": 0.9,
        "blast": 1.2, "spit": 0.9, "spray": 1.6, "note": 0.4, "stamp": 0.3, "eyes": 2.4, "eyesoff": 0.6,
-       "wander": 2.6, "shoot": 1.6, "zap": 1.4, "goo": 1.2, "squeeze": 1.4, "measure": 0.8, "bite": 1.3, "dart": 0.9, "panel": 2.6, "gag": 1.0, "exit": 0.7, "pickup": 0.5, "drop": 0.5, "act": 0.3, "sky": 1.6}
+       "wander": 2.6, "shoot": 1.6, "zap": 1.4, "goo": 1.2, "squeeze": 1.4, "measure": 0.8, "bite": 1.3, "dart": 0.9, "panel": 2.6, "gag": 1.0, "ooze": 1.4, "exit": 0.7, "pickup": 0.5, "drop": 0.5, "act": 0.3, "sky": 1.6}
 TEXT_EVENTS = ("tag", "note", "stamp")
 WATER = (0.45, 0.80, 1.0)
 GOO = (0.88, 0.96, 0.86)
@@ -211,6 +214,11 @@ def build(st, t_now):
             x0, y0 = a.x, a.y
             e = ease(u2)
             a.x, a.y = lerp(x0, ev["x"], e), lerp(y0, ev["y"], e) - ev.get("hop", 0) * math.sin(math.pi * u2)
+            if "size" in ev:                                   # grows (or shrinks) as it moves
+                s0 = getattr(a, "_size0", None)
+                if s0 is None or s0[0] is not ev:
+                    a._size0 = (ev, a.size)
+                a.size = lerp(a._size0[1], float(ev["size"]), e)
             a.rot = 2 * math.pi * ev.get("spin", 0) * ease(u2)
             a.moving = u2 < 1
             if a.moving:
@@ -296,6 +304,8 @@ def build(st, t_now):
             fx.append(("slime", mx, my, a.x, a.y, v))
             if not prior:
                 fx.append(("cue", t_ev, "whoosh"))
+        elif kind == "ooze":
+            fx.append(("ooze", a.x, a.y - a.size * 0.1, a.size, (t_now - t_ev), ev.get("dur", DUR["ooze"])))
         elif kind == "spray":
             fx.append(("spray", a.x, a.y - a.size * 0.1, ev["x"], ev["y"], (t_now - t_ev)))
             if not prior:
@@ -611,6 +621,30 @@ def _zap(c, x, y, size, p, age):
     c.restore()
 
 
+def _ooze(c, x, y, size, age, dur, T):
+    """White slime strands shooting out of both sides of an actor, then hanging and fading."""
+    if age <= 0 or age > dur + 0.4:
+        return
+    u = clamp(age / 0.5)
+    fade = 1 - clamp((age - dur) / 0.4)
+    c.save()
+    c.set_line_cap(cairo.LINE_CAP_ROUND)
+    for j in range(10):
+        side = -1 if j % 2 else 1
+        ang = (0.25 + 0.5 * (j // 2) / 4) * math.pi * (1 if j % 4 < 2 else -1) * 0.5
+        ln = size * (0.45 + 0.06 * (j % 3)) * ease(u)
+        x0, y0 = x + side * size * 0.18, y + (j // 2 - 2) * size * 0.05
+        x1 = x0 + side * math.cos(ang) * ln
+        y1 = y0 + math.sin(ang) * ln + 18 * math.sin(T * 3 + j) * u
+        c.set_source_rgba(0.82, 0.95, 0.85, 0.85 * fade)
+        c.set_line_width(14)
+        c.move_to(x0, y0)
+        c.curve_to(lerp(x0, x1, 0.4), y0 - 30 * side, lerp(x0, x1, 0.7), y1 + 20, x1, y1)
+        c.stroke()
+        circle(c, x1, y1, 16, GOO, alpha=0.9 * fade)
+    c.restore()
+
+
 def _goo(c, x, y, size, g, T):
     """A white-green slime cloud of r = g x size round (x, y), with stringy threads, wobbling."""
     if g <= 0.02:
@@ -732,7 +766,6 @@ def _actor(c, st, a, actors):
             DRAWN[a.emoji[5:]](c, x, y, size, rot, a, st.T)
         else:
             EM.draw(c, a.emoji, x, y, size, rot=rot, alpha=a.alpha)
-        _goo(c, x, y - a.base * 0.15, a.base, a.goo, st.T)
 
     reach = a.size * 0.7
     if look == "paper":
@@ -1536,6 +1569,12 @@ def g_stage(c, st):
         for f in fx:
             if f[0] == "spray":
                 _spray(c, *f[1:])
+        for a in actors.values():                    # slime clouds sit behind every animal
+            if not a.inside:
+                _goo(c, a.x, a.y - a.base * 0.15, a.base, a.goo, st.T)
+        for f in fx:
+            if f[0] == "ooze":
+                _ooze(c, *f[1:], st.T)
         for a in actors.values():
             if not a.inside:
                 _actor(c, st, a, actors)
@@ -1851,7 +1890,7 @@ EVENT_KEYS = {"enter": ("id", "emoji", "x", "y"), "tag": ("id", "text"), "untag"
               "move": ("id", "x", "y"), "lunge": ("id", "to"), "kick": ("id", "to", "x", "y"),
               "swallow": ("id", "by"), "blast": ("id",), "spit": ("id", "x", "y"), "spray": ("id", "x", "y"),
               "note": ("text", "x", "y"), "stamp": ("text", "on"), "eyes": ("id",), "eyesoff": ("id",),
-              "wander": ("id", "x", "y"), "shoot": ("id", "to", "x", "y"), "zap": ("id",), "goo": ("id",),
+              "wander": ("id", "x", "y"), "shoot": ("id", "to", "x", "y"), "zap": ("id",), "goo": ("id",), "ooze": ("id",),
               "exit": ("id",), "sky": (), "squeeze": ("id",), "measure": ("id", "to"), "bite": ("id", "to"), "dart": ("id", "to"), "gag": ("id",),
               "panel": ("kind", "x", "y"), "pickup": ("id", "item"), "drop": ("id", "item", "x", "y"), "act": ("id", "pose")}
 
@@ -1898,7 +1937,7 @@ def link(script: dict) -> None:
                     raise ValueError(f"g_stage: scene {idx} beat {j}: no drawn animal {ev['emoji']!r}")
             elif kind in ("tag", "untag", "move", "lunge", "kick", "swallow", "blast", "spit", "spray", "eyes",
                           "eyesoff", "wander", "shoot", "zap", "goo", "exit", "pickup", "drop", "act", "squeeze",
-                          "measure", "bite", "dart", "gag") and ev["id"] not in ids:
+                          "measure", "bite", "dart", "gag", "ooze") and ev["id"] not in ids:
                 raise ValueError(f"g_stage: scene {idx} beat {j} ({kind}): no actor {ev['id']!r} yet")
         sc["_prior"] = list(prior)
         prior += sc["beats"]
