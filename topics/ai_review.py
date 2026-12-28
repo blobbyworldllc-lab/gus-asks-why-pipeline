@@ -197,12 +197,19 @@ def gemini_images(k: str, prompt: str, images: list[Path]) -> dict:
     import requests
     parts = [{"text": prompt}] + [{"inline_data": {"mime_type": "image/jpeg",
                                                    "data": base64.b64encode(p.read_bytes()).decode()}} for p in images]
-    model = refill.pick_model(k)
-    r = requests.post(f"{refill.API}/models/{model}:generateContent", headers={"x-goog-api-key": k}, timeout=180,
-                      json={"contents": [{"parts": parts}],
-                            "generationConfig": {"responseMimeType": "application/json", "temperature": 0.2}})
-    r.raise_for_status()
-    return parse(r.json()["candidates"][0]["content"]["parts"][0]["text"])
+    first = refill.pick_model(k)
+    last = None
+    for model in [first] + [m for m in refill._TEXT_CANDIDATES if m != first][:4]:   # a busy model (503) -> next
+        try:
+            r = requests.post(f"{refill.API}/models/{model}:generateContent", headers={"x-goog-api-key": k},
+                              timeout=180, json={"contents": [{"parts": parts}], "generationConfig": {
+                                  "responseMimeType": "application/json", "temperature": 0.2}})
+            r.raise_for_status()
+            return parse(r.json()["candidates"][0]["content"]["parts"][0]["text"])
+        except (requests.HTTPError, requests.Timeout, requests.ConnectionError) as e:
+            last = e
+            print(f"gemini model {model} unavailable ({type(e).__name__}), trying the next one")
+    raise RuntimeError(f"no Gemini model answered: {last}")
 
 
 def video_packet(meta: dict) -> str:
