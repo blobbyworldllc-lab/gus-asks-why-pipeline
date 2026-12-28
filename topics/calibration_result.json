@@ -1,0 +1,24 @@
+{
+ "reviewers": {
+  "panel-a": {
+   "auc": 0.56,
+   "winners": 15,
+   "flops": 20,
+   "same_week": 0.619,
+   "anchors_above_all_ours": 1.0,
+   "anchors_above_avg_winner": 1.0
+  },
+  "panel-b": {
+   "auc": 0.662,
+   "winners": 15,
+   "flops": 20,
+   "same_week": 0.693,
+   "anchors_above_all_ours": 1.0,
+   "anchors_above_avg_winner": 1.0
+  }
+ },
+ "auc": 0.611,
+ "same_week": 0.656,
+ "anchors": 1.0,
+ "trusted": false
+}

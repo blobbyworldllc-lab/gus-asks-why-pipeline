@@ -28,7 +28,7 @@ def test_queued_short_has_its_own_scenes(spec):
     sc = scenes_of(spec)
     painters = [s["painter"] for s in sc]
     assert painters[0] in ("g_hook", "g_stage")                  # the question / story starts in the first second
-    if (spec.get("stage") or {}).get("movie"):                   # a movie Short ends on its own stage, looping
+    if spec.get("stage") and not spec["stage"].get("end_card"):  # a drawn Short ends on the answer and loops: no card
         assert painters[-1] == "g_stage" and "opener" not in painters
     else:
         assert painters[-1] == "opener" and painters.count("opener") == 1   # channel promo only at the very end

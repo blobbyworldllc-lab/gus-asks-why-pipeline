@@ -29,24 +29,59 @@ fix the code. Tests in tests/ pin most of them.
 7. **Subjects fill the frame** (top Shorts do): the subject takes at least half the frame; no big empty band.
 8. Gus Asks Why is NOT a kids channel. No duplicate topics (check posted and queued first).
 
-## Two 9.5 gates (owner 2026-12-28), in this order
-- **Gate 1, topic**: before any script or render work, the topic and its one reason must score at least
-  9.5/10 from at least two independent reviewers: curiosity, clarity, can be shown on screen, proven by the
-  study, not a repeat. A topic that fails is set aside in `topics/gate1_failed/` with its scores and fixes.
-- **Gate 2, video**: the finished Short must score at least 9.5/10 from at least two independent reviewers:
-  hook, sound-off clarity, acting and motion, composition, pacing, payoff, ending/loop, rewatch, title.
-- Scores live in `topics/gate_scores.json`; `topics/gates.py` explains the format. The daily build
-  (`topics/next.py`) only builds a script whose topic AND exact script (hash) passed; anything else waits.
-  `shorts/daily/claude_inbox.py` refuses to post below the gates. Scores estimate quality; they do not
-  guarantee views.
+## The flow: every Short, every time (owner 2026-12-28: "How are you going to carry all these learnings into every video")
+Code: `topics/flow.py`. Each stage is a gate; a Short that fails one never reaches the next. Pass mark for every
+scored stage: **8/10 from at least two independent reviewers, and every rubric line at least 7.5** (owner
+2026-12-28: "above 7.5 or 8 is a better number"; was 9.5). A rubric line a reviewer leaves out fails the gate.
+
+```
+1 Topic ──> 2 Facts ──> 3 Script ──> 4 Storyboard ──> 5 Voice/sound ──> 6 Render + video review ──> 7 Title/frame 0 ──> Post ──> 8 Learn
+  views       what,       hook, build-   every line       natural voice,    full acting, steady        Why/How question,          predicted
+  potential,  NUMBER,     up, reveal,    acted on the     pacing, sfx, no   camera, no repeats,        first frame works          score vs real
+  no repeats  HOW, each   twist, plain   drawn stage      music, nothing    clean loop                 as the thumbnail           views, daily
+              with its    how, Gus       (look A)         cut off                                                                  (free)
+              source      lines, loop
+```
+
+| Stage | Checked by | Blocks at |
+|---|---|---|
+| 1 Topic | reviewer line `topic_potential`; `topics/ideas.py` duplicates; `topics/winner.py` | `topics/next.py` |
+| 2 Facts | `flow.facts_ok` (a `facts` entry with a source link, a number in the script); reviewer lines `what`, `number`, `how` | `next.py` |
+| 3 Script | reviewer lines `hook`, `interesting`, `clarity`, `dialogue`, `payoff_loop` (`topics/RUBRIC.md`) | `next.py` |
+| 4 Storyboard | `flow.storyboard_ok` (a drawn stage with beats); reviewer line `storyboard` | `next.py` |
+| 5 Voice/sound | `codeart/run.py check` (loudness, no swooshes, ending, sync, pacing) | the build |
+| 6 Video | `codeart/steady.py`; two reviewers on `VIDEO_RUBRIC` for this exact script hash | `next.py`, the build, `claude_inbox.py` |
+| 7 Title/frame 0 | `flow.title_ok` + `winner.py` (a Why/How/What if question under 60 characters); reviewer line `title_frame0` | `next.py` |
+| 8 Learn | `topics/scorer_check.py`, every day in `topics/refill.py` (free) | flags the scorer as wrong |
+
+- **Every script answers three things**: WHAT happens (the surprising fact), HOW MUCH (one concrete, checked
+  number: how far, how fast, how many) and HOW it does it (the mechanism in plain words), presented as a mini
+  story: hook, build-up, reveal, twist, payoff. Owner 2026-12-28 on the archerfish: "you're not telling at what
+  speed it will shoot", "how is it able to generate that speed? That also is important". Every number goes in
+  the script's `facts` with its source link, and is shown on screen, not only said.
+- **The rubric** (what each line means, which specialist scores it): `topics/RUBRIC.md`. Each review plays five
+  specialists (hook, fact checker, story, dialogue, storyboard), compares the script with the closest top Short
+  in the study, and returns the exact rewrite, not just a number.
+- Scores: `topics/gate_scores.json` (format in `topics/gates.py`). A topic score counts only for the exact lines
+  it was given; a video score only for the exact script hash. `shorts/daily/claude_inbox.py` refuses to post
+  below the gates. A topic that was graded and failed is set aside in `topics/gate1_failed/` for rework.
+- The old keyword "excitement meter" (Do you know / wait / Boom / Now you know) is what the reviewers mark down;
+  since 2026-12-28 it checks hook, number, how, twist and payoff instead, and a reviewed script that passed the
+  rubric passes it. New scripts from `topics/refill.py` are written to the new shape with their `facts`.
+- **Calibration** (`topics/calibrate.py`): the scorer is trusted only if, scoring blind, it ranks our Shorts that
+  got views above our flops (AUC at least 0.75, overall and within the same posting week) and the study's top
+  Shorts above ours. First run 2026-12-28: anchors 1.0 (top Shorts above all of ours), but AUC 0.61 overall and
+  0.66 within the same week: **not trusted yet** to predict our own views. Our early Shorts all got about 1,000
+  views whatever the topic, so posting date hides topic quality. Keep scoring, and let `scorer_check.py`
+  compare predictions with real views as scored Shorts post; re-calibrate when it flags the scorer.
 - Yardstick: `docs/TOP_SHORTS_STUDY.md` (most-viewed animated fact Shorts and what they do). Refresh it every
   3 months.
 
-## Reach 9.5 cheaply (owner 2026-12-28)
-1. Grade the topic (text only). 2. Grade the script plus a storyboard (a few still frames from
-   `make_short.py --stills`), asking each reviewer for the exact changes needed to reach 9.5. 3. Apply all the
-   changes at once and re-grade the storyboard. 4. Only when the storyboard scores 9.5, do a full render,
-   then one final review. **At most 2 full renders per Short.**
+## Reach the pass mark cheaply (owner 2026-12-28)
+1. Score the script (text only) on the rubric, with the reviewers' exact rewrite. 2. Apply the rewrite and
+   re-score only that script. 3. Score the storyboard (a few still frames from `make_short.py --stills`).
+4. Only when the storyboard passes, do a full render, then one final video review. **At most 2 full renders
+   per Short.**
 
 ## Cost and tools
 - Free tools only: code-drawn scenes, Kokoro voice. No Kling or other paid generators, no Gemini pictures.

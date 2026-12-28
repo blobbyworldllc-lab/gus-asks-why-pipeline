@@ -1,187 +1,1164 @@
 {
  "topic": {
   "00a-popsicle-accident.json": {
+   "lines_hash": "c4b4cf122fd319a5",
+   "date": "2026-12-28",
+   "rubric": "v2",
    "reviewers": {
-    "reviewer-a": 8.1,
-    "reviewer-b": 7.2
+    "panel-a": {
+     "overall": 5.9,
+     "items": {
+      "topic_potential": 7,
+      "hook": 5,
+      "what": 7.5,
+      "number": 7,
+      "how": 5,
+      "interesting": 6,
+      "clarity": 8,
+      "dialogue": 5.5,
+      "payoff_loop": 4.5,
+      "storyboard": 7
+     }
+    },
+    "panel-b": {
+     "overall": 5.65,
+     "items": {
+      "topic_potential": 6.5,
+      "hook": 4.5,
+      "what": 6.5,
+      "number": 6.5,
+      "how": 4,
+      "interesting": 5.5,
+      "clarity": 7.5,
+      "dialogue": 4.5,
+      "payoff_loop": 4,
+      "storyboard": 7
+     }
+    }
    },
-   "date": "2026-12-28"
+   "weaker_than": [
+    "Zack D. Films 'The Reason The McFlurry Spoon Looks Weird': theirs explains how the object works; ours is an origin anecdote opened with 'Do you know', freezing is the only 'how', and it ends on a 'Now you know' outro.",
+    "How Stitches Work: theirs shows a mechanism step by step from frame 0; ours opens with 'Do you know', has no how (freezing is not explained) and ends on a 'Now you know' outro."
+   ]
   },
   "00b-mars-red.json": {
+   "lines_hash": "a42dd25fd5cf6614",
+   "date": "2026-12-28",
+   "rubric": "v2",
    "reviewers": {
-    "reviewer-a": 7.6,
-    "reviewer-b": 6.2
+    "panel-a": {
+     "overall": 5.4,
+     "items": {
+      "topic_potential": 6.5,
+      "hook": 5,
+      "what": 8.5,
+      "number": 2,
+      "how": 7,
+      "interesting": 5,
+      "clarity": 8.5,
+      "dialogue": 5.5,
+      "payoff_loop": 4.5,
+      "storyboard": 6.5
+     }
+    },
+    "panel-b": {
+     "overall": 5.6,
+     "items": {
+      "topic_potential": 6.5,
+      "hook": 4.5,
+      "what": 8,
+      "number": 2,
+      "how": 7,
+      "interesting": 5,
+      "clarity": 8,
+      "dialogue": 5,
+      "payoff_loop": 4,
+      "storyboard": 6
+     }
+    }
    },
-   "date": "2026-12-28"
+   "weaker_than": [
+    "Kurzgesagt 'Something in Your Kitchen Emits Antimatter': theirs pairs a familiar thing with a huge twist; ours has no number, no twist, a 'Boom' blast on Mars and a 'Now you know' outro.",
+    "Something in Your Kitchen Emits Antimatter: theirs ties a planet-size idea to a kitchen twist; ours has no number at all, a 'Do you know' hook, and a Mars 'blast' beat that is not in the story."
+   ]
   },
   "01-archerfish.json": {
+   "lines_hash": "d777311a36a27f96",
+   "date": "2026-12-28",
+   "rubric": "v2",
+   "round": "storyboard v2",
    "reviewers": {
-    "reviewer-a": 7.3,
-    "reviewer-b": 7.6
+    "reviewer-a": {
+     "overall": 6.8,
+     "items": {
+      "topic_potential": 8.5,
+      "hook": 7.0,
+      "what": 9.0,
+      "number": 7.0,
+      "how": 7.5,
+      "interesting": 7.5,
+      "clarity": 7.0,
+      "dialogue": 8.5,
+      "payoff_loop": 6.5,
+      "storyboard": 5.5
+     }
+    },
+    "reviewer-b": {
+     "overall": 7.4,
+     "items": {
+      "topic_potential": 8.0,
+      "hook": 7.5,
+      "what": 9.0,
+      "number": 7.0,
+      "how": 8.0,
+      "interesting": 7.5,
+      "clarity": 7.5,
+      "dialogue": 8.0,
+      "payoff_loop": 8.0,
+      "storyboard": 6.5
+     }
+    }
    },
-   "date": "2026-12-28"
+   "fix": [
+    "Frame 0 (cheapest): drop the pop-in on the hook beats, so the fish (size 400 to about 650) and the bug are fully on screen at t=0, with the jet already halfway to the bug. Retitle keyword-first: 'Archerfish Shoot Bugs From 5 Feet Away. How?' (45 chars).",
+    "Add the sourced speed and show how the jet gets its hit. Replace line 4 with: 'The water leaves its mouth at about 7 feet per second... but the back of the jet is faster than the front, so it catches up and hits as one heavy blob.' (facts: 2 m/s, Vailati 2012). Animate two drops, a slow front and a fast back, merging into one blob, with a speed tag. Do not use the 'BACK IS FASTER' note. Clear each note when its line ends.",
+    "Act out the mechanism and the payoff. Add a drawn mouth cutaway: a tongue presses up into a groove and forms a tube (no tongue emoji). Gill covers snap shut with a squeeze arrow, then water shoots. In the payoff, the bug is knocked off the branch, falls in an arc and splashes, and the fish gulps it. End on a frame that matches the new frame 0, so the replay loops.",
+    "Frame 0 / title (cheap): render the first frame mid-shot: fish big (size 520+) with the jet already touching the bug and a bold '5 FEET!' label; retitle to 'Archerfish Shoots Bugs With Water. How?' (keyword first, 39 chars).",
+    "Script: add the speed and the why in one line, replacing line 4: 'The jet leaves at about 2 meters a second, and the back of it is faster than the front... so the water catches up into one heavy blob that knocks the bug down.' Keep 2 m/s on screen as a note; drop the separate 'BACK IS FASTER' / 'ONE HEAVY BLOB' notes in favour of an acted beat.",
+    "Storyboard/render: act the mechanism instead of notes: a cutaway of the mouth (tongue sliding into groove, a tube forming, no leftover pink blob), gill covers visibly snapping shut, a thick jet whose tail visibly catches the head and grows into a ball that hits the bug and holds 1 s; then the bug drops into the open mouth. Split the 17 s middle into 3 stages so something new appears every 3-4 s."
+   ]
   },
   "02-what-if-earth-stopped-spinning.json": {
+   "lines_hash": "5ed672c26e9b1c32",
+   "date": "2026-12-28",
+   "rubric": "v2",
    "reviewers": {
-    "reviewer-a": 7.4,
-    "reviewer-b": 7.3
+    "panel-a": {
+     "overall": 5.6,
+     "items": {
+      "topic_potential": 8.5,
+      "hook": 5.5,
+      "what": 6.5,
+      "number": 5,
+      "how": 6.5,
+      "interesting": 7,
+      "clarity": 5.5,
+      "dialogue": 5.5,
+      "payoff_loop": 4.5,
+      "storyboard": 2
+     }
+    },
+    "panel-b": {
+     "overall": 5.3,
+     "items": {
+      "topic_potential": 7.5,
+      "hook": 5.5,
+      "what": 7,
+      "number": 6,
+      "how": 6,
+      "interesting": 6.5,
+      "clarity": 5,
+      "dialogue": 5,
+      "payoff_loop": 4.5,
+      "storyboard": 0
+     }
+    }
    },
-   "date": "2026-12-28"
+   "weaker_than": [
+    "Kurzgesagt 'The Deadly Power of a Coin-Sized Black Hole': theirs follows one consequence with checked numbers; ours stacks two outcomes, the 1,000 mph has no source (facts empty), opens 'Do you know' and has no storyboard.",
+    "The Deadly Power of a Coin-Sized Black Hole: theirs drives one consequence hard; ours lists three outcomes, has no sourced facts for 1,000 mph, and no storyboard."
+   ]
   },
   "03-steel-ship-floats.json": {
+   "lines_hash": "a832229434022a2c",
+   "date": "2026-12-28",
+   "rubric": "v2",
    "reviewers": {
-    "reviewer-a": 7.9,
-    "reviewer-b": 6.7
+    "panel-a": {
+     "overall": 5.5,
+     "items": {
+      "topic_potential": 7.5,
+      "hook": 5.5,
+      "what": 8.5,
+      "number": 2,
+      "how": 7.5,
+      "interesting": 6.5,
+      "clarity": 7.5,
+      "dialogue": 5.5,
+      "payoff_loop": 4.5,
+      "storyboard": 2
+     }
+    },
+    "panel-b": {
+     "overall": 5.05,
+     "items": {
+      "topic_potential": 7,
+      "hook": 5,
+      "what": 8,
+      "number": 2,
+      "how": 7,
+      "interesting": 5.5,
+      "clarity": 7,
+      "dialogue": 5,
+      "payoff_loop": 4,
+      "storyboard": 0
+     }
+    }
    },
-   "date": "2026-12-28"
+   "weaker_than": [
+    "Zack D. Films 'How Stitches Work': theirs shows the mechanism step by step; ours has no number (how much water a ship pushes aside), explains displacement in one long sentence and has no storyboard.",
+    "How Stitches Work: theirs shows the mechanism in close-up; ours has no number (e.g. tonnes of water pushed aside), an abstract 'pushes back' line and no storyboard."
+   ]
   },
   "04-brain-freeze.json": {
+   "lines_hash": "6f0e3341ed94e7cc",
+   "date": "2026-12-28",
+   "rubric": "v2",
    "reviewers": {
-    "reviewer-a": 8.6,
-    "reviewer-b": 7.4
+    "panel-a": {
+     "overall": 6.4,
+     "items": {
+      "topic_potential": 9,
+      "hook": 7.5,
+      "what": 8.5,
+      "number": 4,
+      "how": 8,
+      "interesting": 7,
+      "clarity": 7.5,
+      "dialogue": 8,
+      "payoff_loop": 6.5,
+      "storyboard": 2
+     }
+    },
+    "panel-b": {
+     "overall": 6.45,
+     "items": {
+      "topic_potential": 8,
+      "hook": 7.5,
+      "what": 8,
+      "number": 4,
+      "how": 8,
+      "interesting": 7,
+      "clarity": 7.5,
+      "dialogue": 7.5,
+      "payoff_loop": 7,
+      "storyboard": 0
+     }
+    }
    },
-   "date": "2026-12-28"
+   "weaker_than": [
+    "Zack D. Films 'How Splinters Get Unstuck': same everyday-body topic, but theirs shows the inside of the body acting; ours has no concrete number (source gives up to two minutes), the nerve link is unsourced, and there is no storyboard.",
+    "How Splinters Get Unstuck: theirs is an everyday body thing shown inside the body; ours has no concrete number in the lines and no storyboard to show the vessels and the nerve."
+   ]
   },
   "06-electric-eel.json": {
+   "lines_hash": "59e3337e8b70a137",
+   "date": "2026-12-28",
+   "rubric": "v2",
    "reviewers": {
-    "reviewer-a": 7.1,
-    "reviewer-b": 7.3
+    "panel-a": {
+     "overall": 5.9,
+     "items": {
+      "topic_potential": 8,
+      "hook": 5,
+      "what": 8,
+      "number": 6.5,
+      "how": 6,
+      "interesting": 6.5,
+      "clarity": 6,
+      "dialogue": 5.5,
+      "payoff_loop": 4.5,
+      "storyboard": 6.5
+     }
+    },
+    "panel-b": {
+     "overall": 5.95,
+     "items": {
+      "topic_potential": 7.5,
+      "hook": 5,
+      "what": 7.5,
+      "number": 6.5,
+      "how": 5.5,
+      "interesting": 6.5,
+      "clarity": 5.5,
+      "dialogue": 5,
+      "payoff_loop": 4.5,
+      "storyboard": 6
+     }
+    }
    },
-   "date": "2026-12-28"
+   "weaker_than": [
+    "Kurzgesagt 'Something in Your Kitchen Emits Antimatter': theirs keeps one idea; ours adds a second fact (knifefish) on top of the answer, 800 volts has no source (facts empty), and the power cells are only a tag, never shown stacking up.",
+    "Could Ancient Armor Stop Bullets?: theirs tests one claim; ours says 'charging' instead of how the cells stack up, adds a knifefish second fact, and the 800 volts has no source in facts."
+   ]
   },
   "07-bananas-curved.json": {
+   "lines_hash": "65093136eed6fa8b",
+   "date": "2026-12-28",
+   "rubric": "v2",
    "reviewers": {
-    "reviewer-a": 8.7,
-    "reviewer-b": 8.2
+    "panel-a": {
+     "overall": 5.2,
+     "items": {
+      "topic_potential": 7.5,
+      "hook": 5,
+      "what": 8,
+      "number": 2,
+      "how": 6.5,
+      "interesting": 5.5,
+      "clarity": 8,
+      "dialogue": 5.5,
+      "payoff_loop": 4.5,
+      "storyboard": 2
+     }
+    },
+    "panel-b": {
+     "overall": 5.1,
+     "items": {
+      "topic_potential": 7.5,
+      "hook": 5,
+      "what": 7.5,
+      "number": 1.5,
+      "how": 6.5,
+      "interesting": 6,
+      "clarity": 7.5,
+      "dialogue": 5,
+      "payoff_loop": 4.5,
+      "storyboard": 0
+     }
+    }
    },
-   "date": "2026-12-28"
+   "weaker_than": [
+    "Zack D. Films 'The Reason The McFlurry Spoon Looks Weird': theirs reveals a real design reason; ours has no number, no source, skips what makes the stem bend, and has no storyboard.",
+    "The Reason The McFlurry Spoon Looks Weird: theirs answers a food-shape question with a hard reason; ours has no number, a 'Do you know' hook and no storyboard."
+   ]
   },
   "09-what-if-moon-disappeared.json": {
+   "lines_hash": "1d369bfb830246cb",
+   "date": "2026-12-28",
+   "rubric": "v2",
    "reviewers": {
-    "reviewer-a": 6.9,
-    "reviewer-b": 6.1
+    "panel-a": {
+     "overall": 5.0,
+     "items": {
+      "topic_potential": 8,
+      "hook": 5.5,
+      "what": 6,
+      "number": 2,
+      "how": 6,
+      "interesting": 6.5,
+      "clarity": 5,
+      "dialogue": 5.5,
+      "payoff_loop": 4.5,
+      "storyboard": 2
+     }
+    },
+    "panel-b": {
+     "overall": 4.55,
+     "items": {
+      "topic_potential": 7,
+      "hook": 5.5,
+      "what": 5.5,
+      "number": 2,
+      "how": 5.5,
+      "interesting": 6,
+      "clarity": 4.5,
+      "dialogue": 5,
+      "payoff_loop": 4.5,
+      "storyboard": 0
+     }
+    }
    },
-   "date": "2026-12-28"
+   "weaker_than": [
+    "Kurzgesagt 'The Deadly Power of a Coin-Sized Black Hole': theirs follows one consequence; ours lists three, 'tides would shrink to tiny ripples' overstates (Sun tides stay), no number, no facts, no storyboard.",
+    "The Deadly Power of a Coin-Sized Black Hole: theirs keeps one dramatic effect; ours lists three, 'tides shrink to tiny ripples' overstates (Sun tides remain), no number, no storyboard."
+   ]
   },
   "10-ship-bulb-bow.json": {
+   "lines_hash": "963d70020c95c1a5",
+   "date": "2026-12-28",
+   "rubric": "v2",
    "reviewers": {
-    "reviewer-a": 6.9,
-    "reviewer-b": 5.5
+    "panel-a": {
+     "overall": 5.6,
+     "items": {
+      "topic_potential": 6.5,
+      "hook": 5.5,
+      "what": 8.5,
+      "number": 2,
+      "how": 8,
+      "interesting": 7,
+      "clarity": 8,
+      "dialogue": 6,
+      "payoff_loop": 4.5,
+      "storyboard": 2
+     }
+    },
+    "panel-b": {
+     "overall": 5.25,
+     "items": {
+      "topic_potential": 6.5,
+      "hook": 5,
+      "what": 8,
+      "number": 2,
+      "how": 7.5,
+      "interesting": 6,
+      "clarity": 7.5,
+      "dialogue": 5.5,
+      "payoff_loop": 4.5,
+      "storyboard": 0
+     }
+    }
    },
-   "date": "2026-12-28"
+   "weaker_than": [
+    "Zack D. Films 'The Reason The McFlurry Spoon Looks Weird': same 'why does it look weird' shape, but ours gives no fuel-saving number, opens 'Do you know', ends on an outro and has no storyboard.",
+    "The Reason The McFlurry Spoon Looks Weird: theirs makes an odd shape the hook on frame 0; ours has no fuel-saving number and no storyboard."
+   ]
   },
   "11-goosebumps.json": {
+   "lines_hash": "35873a624850610a",
+   "date": "2026-12-28",
+   "rubric": "v2",
    "reviewers": {
-    "reviewer-a": 8.5,
-    "reviewer-b": 7.9
+    "panel-a": {
+     "overall": 5.6,
+     "items": {
+      "topic_potential": 8.5,
+      "hook": 5,
+      "what": 8,
+      "number": 2,
+      "how": 7,
+      "interesting": 6.5,
+      "clarity": 7.5,
+      "dialogue": 6,
+      "payoff_loop": 5,
+      "storyboard": 2
+     }
+    },
+    "panel-b": {
+     "overall": 5.25,
+     "items": {
+      "topic_potential": 8,
+      "hook": 5,
+      "what": 8,
+      "number": 1.5,
+      "how": 7,
+      "interesting": 6.5,
+      "clarity": 6.5,
+      "dialogue": 5,
+      "payoff_loop": 5,
+      "storyboard": 0
+     }
+    }
    },
-   "date": "2026-12-28"
+   "weaker_than": [
+    "Zack D. Films 'How Stitches Work': theirs shows the body part acting close up; ours has no number, no sourced facts, and no storyboard of the tiny muscles pulling the hairs.",
+    "How Stitches Work: theirs is a body thing shown under the skin; ours has no number, splits into cold/scared/warm/bigger, and no storyboard."
+   ]
   },
   "12-hagfish-slime.json": {
+   "lines_hash": "ee670252c5d1fc03",
+   "date": "2026-12-28",
+   "rubric": "v2",
+   "round": "storyboard v2",
    "reviewers": {
-    "reviewer-a": 7.5,
-    "reviewer-b": 8.3
+    "reviewer-a": {
+     "overall": 7.0,
+     "items": {
+      "topic_potential": 8.5,
+      "hook": 7.5,
+      "what": 8.0,
+      "number": 8.5,
+      "how": 7.0,
+      "interesting": 8.0,
+      "clarity": 7.0,
+      "dialogue": 7.0,
+      "payoff_loop": 7.5,
+      "storyboard": 5.5
+     }
+    },
+    "reviewer-b": {
+     "overall": 7.3,
+     "items": {
+      "topic_potential": 8.5,
+      "hook": 8.0,
+      "what": 8.0,
+      "number": 8.0,
+      "how": 7.5,
+      "interesting": 8.0,
+      "clarity": 7.0,
+      "dialogue": 7.0,
+      "payoff_loop": 7.0,
+      "storyboard": 6.0
+     }
+    }
    },
-   "date": "2026-12-28"
+   "fix": [
+    "Frame 0 and description (cheapest): start at the bite. A big shark (at least half the frame, drawn, not the corner emoji) has its jaws on the hagfish, with slime already bursting, all fully drawn at t=0. Rewrite the description with no 'Do you know', no bucket and no 'New why, every day'. Consider the title 'Why Sharks Spit Out the Hagfish' (31 chars).",
+    "Split line 2 and make the how drawable: 'How? Its skin squirts out tiny balls of thread.' / 'In water they unroll like yarn and trap the water... so the slime gets 10,000 times bigger.' Draw coiled balls that unspool into threads. Show 10,000x as a pea-size drop next to a cloud that fills the frame, instead of a small note.",
+    "Source or cut the second fact, and act the ending. Add sources for slime clogging the gills and for the knot (or drop the knot and end on 'so the shark spits it out'). If the knot stays, draw a real overhand knot sliding down the body and scraping the slime off. Make the shark's lunge visible and hold it for about 0.5 s. End on a frame that matches frame 0, so the replay loops.",
+    "Frame 0 / title (cheap): first frame shows the shark's mouth on the hagfish with the slime cloud bursting and 'SLIME IN 0.4 S' label; retitle 'Hagfish Slime Makes Sharks Spit It Out' (keyword first, 39 chars); remove 'Do you know' from the description; add sources for gill clogging and knotting to facts.",
+    "Script: split the dense lines and make the how concrete: 'How? Its skin squirts out tiny balls of thread.' / 'In the water they unroll like yarn, trap the water, and swell 10,000 times bigger.' / 'The slime clogs the shark's gills, so the shark spits it out.' / 'Then the hagfish ties itself in a knot and slides the slime off.' Keep the knot to one short closing line so it reads as the twist, not a second lesson.",
+    "Storyboard/render: shark big (size 400+) actually lunges and closes its jaws on the hagfish; a close-up beat of 3-4 thread balls unspooling into long lines that catch water; slime visibly packing the shark's gill slits before it spits and swims off; draw a real knot shape (hagfish body loops and the knot slides along it pushing goo off) held 1.5 s, then dissolve to the frame-0 bite for the loop."
+   ]
   },
   "13-ship-knots.json": {
+   "lines_hash": "1dacbd027685d06c",
+   "date": "2026-12-28",
+   "rubric": "v2",
    "reviewers": {
-    "reviewer-a": 6.7,
-    "reviewer-b": 5.9
+    "panel-a": {
+     "overall": 5.6,
+     "items": {
+      "topic_potential": 7,
+      "hook": 5.5,
+      "what": 8.5,
+      "number": 3,
+      "how": 8,
+      "interesting": 7,
+      "clarity": 7.5,
+      "dialogue": 6,
+      "payoff_loop": 4.5,
+      "storyboard": 2
+     }
+    },
+    "panel-b": {
+     "overall": 5.45,
+     "items": {
+      "topic_potential": 6.5,
+      "hook": 5,
+      "what": 8,
+      "number": 3,
+      "how": 8,
+      "interesting": 6.5,
+      "clarity": 7.5,
+      "dialogue": 5.5,
+      "payoff_loop": 4.5,
+      "storyboard": 0
+     }
+    }
    },
-   "date": "2026-12-28"
+   "weaker_than": [
+    "Kurzgesagt 'How to Cut a Sandwich Perfectly': theirs is an everyday word with a clear reveal; ours never says the number (1 knot = 1 nautical mile an hour), opens 'Do you know' and has no storyboard.",
+    "How Stitches Work: theirs shows the tool working; ours leaves out the one number (1 knot = 1 nautical mile per hour), opens with 'Do you know', no storyboard."
+   ]
   },
   "14-life-jacket-orange.json": {
+   "lines_hash": "a8fc738bb09b62bf",
+   "date": "2026-12-28",
+   "rubric": "v2",
    "reviewers": {
-    "reviewer-a": 7.2,
-    "reviewer-b": 6.2
+    "panel-a": {
+     "overall": 5.0,
+     "items": {
+      "topic_potential": 6.5,
+      "hook": 5,
+      "what": 8,
+      "number": 2,
+      "how": 6.5,
+      "interesting": 5,
+      "clarity": 8,
+      "dialogue": 5.5,
+      "payoff_loop": 4.5,
+      "storyboard": 2
+     }
+    },
+    "panel-b": {
+     "overall": 4.9,
+     "items": {
+      "topic_potential": 6.5,
+      "hook": 5,
+      "what": 7.5,
+      "number": 1.5,
+      "how": 6,
+      "interesting": 5,
+      "clarity": 8,
+      "dialogue": 5,
+      "payoff_loop": 4.5,
+      "storyboard": 0
+     }
+    }
    },
-   "date": "2026-12-28"
+   "weaker_than": [
+    "Zack D. Films 'The Reason The McFlurry Spoon Looks Weird': theirs gives a concrete design reason; ours skips 'orange is the opposite of blue', has no number, no twist and no storyboard.",
+    "The Reason The McFlurry Spoon Looks Weird: theirs gives a concrete design reason; ours has no number and only says orange 'stands out' without showing why (opposite of blue), no storyboard."
+   ]
   },
   "15-what-if-sun-vanished.json": {
+   "lines_hash": "c3b6e78dc9c6c8c6",
+   "date": "2026-12-28",
+   "rubric": "v2",
    "reviewers": {
-    "reviewer-a": 7.9,
-    "reviewer-b": 8.4
+    "panel-a": {
+     "overall": 6.3,
+     "items": {
+      "topic_potential": 8.5,
+      "hook": 6,
+      "what": 8.5,
+      "number": 6.5,
+      "how": 7,
+      "interesting": 8,
+      "clarity": 8,
+      "dialogue": 6,
+      "payoff_loop": 5,
+      "storyboard": 2
+     }
+    },
+    "panel-b": {
+     "overall": 6.2,
+     "items": {
+      "topic_potential": 8,
+      "hook": 6,
+      "what": 8,
+      "number": 7.5,
+      "how": 7.5,
+      "interesting": 7,
+      "clarity": 6.5,
+      "dialogue": 5.5,
+      "payoff_loop": 6,
+      "storyboard": 0
+     }
+    }
    },
-   "date": "2026-12-28"
+   "weaker_than": [
+    "Kurzgesagt 'The Deadly Power of a Coin-Sized Black Hole': theirs states the striking claim first; ours buries '8 minutes' behind 'Do you know', the 8 minutes has no source (facts empty), ends on an outro and has no storyboard.",
+    "The Deadly Power of a Coin-Sized Black Hole: theirs states the shocking claim in the first words; ours asks a 'Do you know' question first, adds a second fact (Earth flies off), and has no storyboard or sourced facts."
+   ]
   },
   "16-submarine-dive.json": {
+   "lines_hash": "0adcada29d112ae7",
+   "date": "2026-12-28",
+   "rubric": "v2",
    "reviewers": {
-    "reviewer-a": 7.8,
-    "reviewer-b": 6.4
+    "panel-a": {
+     "overall": 5.6,
+     "items": {
+      "topic_potential": 7.5,
+      "hook": 5,
+      "what": 8.5,
+      "number": 2,
+      "how": 8.5,
+      "interesting": 6,
+      "clarity": 8,
+      "dialogue": 5.5,
+      "payoff_loop": 4.5,
+      "storyboard": 2
+     }
+    },
+    "panel-b": {
+     "overall": 5.2,
+     "items": {
+      "topic_potential": 6.5,
+      "hook": 5,
+      "what": 8,
+      "number": 1.5,
+      "how": 8,
+      "interesting": 5.5,
+      "clarity": 7.5,
+      "dialogue": 5.5,
+      "payoff_loop": 4.5,
+      "storyboard": 0
+     }
+    }
    },
-   "date": "2026-12-28"
+   "weaker_than": [
+    "Zack D. Films 'How Stitches Work': theirs is a step-by-step cutaway; ours has a good mechanism but no number, opens 'Do you know', ends on an outro and has no storyboard.",
+    "How Stitches Work: theirs shows the mechanism on screen; ours has no number (depth or tank size) and no storyboard."
+   ]
   },
   "17-what-if-tunnel-through-earth.json": {
+   "lines_hash": "0567ff5d6be92920",
+   "date": "2026-12-28",
+   "rubric": "v2",
    "reviewers": {
-    "reviewer-a": 8.4,
-    "reviewer-b": 8.0
+    "panel-a": {
+     "overall": 6.1,
+     "items": {
+      "topic_potential": 8.5,
+      "hook": 6,
+      "what": 8,
+      "number": 6,
+      "how": 5,
+      "interesting": 8,
+      "clarity": 7,
+      "dialogue": 6,
+      "payoff_loop": 5,
+      "storyboard": 2
+     }
+    },
+    "panel-b": {
+     "overall": 6.0,
+     "items": {
+      "topic_potential": 8,
+      "hook": 6,
+      "what": 7.5,
+      "number": 7,
+      "how": 5.5,
+      "interesting": 7.5,
+      "clarity": 6.5,
+      "dialogue": 5.5,
+      "payoff_loop": 6.5,
+      "storyboard": 0
+     }
+    }
    },
-   "date": "2026-12-28"
+   "weaker_than": [
+    "Kurzgesagt 'How Tiny Can a Black Hole Be?': theirs explains why with gravity shown; ours never says why you speed up and pass the centre, 42 minutes has no source (facts empty), and there is no storyboard.",
+    "How Long Are Your Blood Vessels?: theirs leads with the big number; ours hides 42 minutes in the last line, doesn't say why you speed up then slow down, and no storyboard."
+   ]
   },
   "18-bread-holes.json": {
+   "lines_hash": "564ac4eba1a0f200",
+   "date": "2026-12-28",
+   "rubric": "v2",
    "reviewers": {
-    "reviewer-a": 7.9,
-    "reviewer-b": 6.5
+    "panel-a": {
+     "overall": 5.7,
+     "items": {
+      "topic_potential": 7.5,
+      "hook": 5,
+      "what": 8.5,
+      "number": 2,
+      "how": 8.5,
+      "interesting": 6,
+      "clarity": 8,
+      "dialogue": 6,
+      "payoff_loop": 4.5,
+      "storyboard": 2
+     }
+    },
+    "panel-b": {
+     "overall": 5.25,
+     "items": {
+      "topic_potential": 6.5,
+      "hook": 5,
+      "what": 8,
+      "number": 1.5,
+      "how": 8,
+      "interesting": 5.5,
+      "clarity": 8,
+      "dialogue": 5.5,
+      "payoff_loop": 4.5,
+      "storyboard": 0
+     }
+    }
    },
-   "date": "2026-12-28"
+   "weaker_than": [
+    "Kurzgesagt 'Something in Your Kitchen Emits Antimatter': theirs adds a twist to a kitchen thing; ours has a solid mechanism but no number, no twist, a 'Do you know' opener and no storyboard.",
+    "The Reason The McFlurry Spoon Looks Weird: theirs makes a food detail surprising; ours has no number and a 'Do you know' hook, no storyboard."
+   ]
   },
   "19-moon-same-face.json": {
+   "lines_hash": "80347d502b8ce271",
+   "date": "2026-12-28",
+   "rubric": "v2",
    "reviewers": {
-    "reviewer-a": 6.5,
-    "reviewer-b": 6.3
+    "panel-a": {
+     "overall": 5.4,
+     "items": {
+      "topic_potential": 8,
+      "hook": 5,
+      "what": 8.5,
+      "number": 3,
+      "how": 6.5,
+      "interesting": 6.5,
+      "clarity": 6.5,
+      "dialogue": 5.5,
+      "payoff_loop": 4.5,
+      "storyboard": 2
+     }
+    },
+    "panel-b": {
+     "overall": 5.2,
+     "items": {
+      "topic_potential": 7,
+      "hook": 5,
+      "what": 8,
+      "number": 4,
+      "how": 6.5,
+      "interesting": 5.5,
+      "clarity": 6.5,
+      "dialogue": 5,
+      "payoff_loop": 4.5,
+      "storyboard": 0
+     }
+    }
    },
-   "date": "2026-12-28"
+   "weaker_than": [
+    "Kurzgesagt 'How Tiny Can a Black Hole Be?': theirs shows the hard idea acted out; ours leaves out the 27-day number from its own facts, waves at tidal locking, and has no storyboard.",
+    "How Tiny Can a Black Hole Be?: theirs makes space concrete with one number; our 27-day number stays in facts, tidal locking is named not shown, no storyboard."
+   ]
   },
   "20-slinky-accident.json": {
+   "lines_hash": "4ef942458c83a1f9",
+   "date": "2026-12-28",
+   "rubric": "v2",
    "reviewers": {
-    "reviewer-a": 7.6,
-    "reviewer-b": 6.5
+    "panel-a": {
+     "overall": 5.4,
+     "items": {
+      "topic_potential": 7,
+      "hook": 5,
+      "what": 8.5,
+      "number": 4,
+      "how": 5,
+      "interesting": 6,
+      "clarity": 8,
+      "dialogue": 5.5,
+      "payoff_loop": 4.5,
+      "storyboard": 2
+     }
+    },
+    "panel-b": {
+     "overall": 5.05,
+     "items": {
+      "topic_potential": 6,
+      "hook": 4.5,
+      "what": 8,
+      "number": 5.5,
+      "how": 4.5,
+      "interesting": 5.5,
+      "clarity": 7.5,
+      "dialogue": 5,
+      "payoff_loop": 4,
+      "storyboard": 0
+     }
+    }
    },
-   "date": "2026-12-28"
+   "weaker_than": [
+    "Zack D. Films 'The Reason The McFlurry Spoon Looks Weird': theirs explains how the object works; ours is an origin story with no mechanism (why a Slinky walks), only a year as a number, and no storyboard.",
+    "How Stitches Work: theirs explains how the thing works; ours never says why a spring walks, only a date number, no storyboard."
+   ]
   },
   "21-sixty-minutes.json": {
+   "lines_hash": "f6723c8651314218",
+   "date": "2026-12-28",
+   "rubric": "v2",
    "reviewers": {
-    "reviewer-a": 7.4,
-    "reviewer-b": 6.8
+    "panel-a": {
+     "overall": 6.0,
+     "items": {
+      "topic_potential": 8,
+      "hook": 6,
+      "what": 8.5,
+      "number": 6.5,
+      "how": 7,
+      "interesting": 6.5,
+      "clarity": 7.5,
+      "dialogue": 6,
+      "payoff_loop": 4.5,
+      "storyboard": 2
+     }
+    },
+    "panel-b": {
+     "overall": 5.65,
+     "items": {
+      "topic_potential": 7,
+      "hook": 5.5,
+      "what": 7.5,
+      "number": 6.5,
+      "how": 7,
+      "interesting": 6,
+      "clarity": 7.5,
+      "dialogue": 5,
+      "payoff_loop": 4.5,
+      "storyboard": 0
+     }
+    }
    },
-   "date": "2026-12-28"
+   "weaker_than": [
+    "Kurzgesagt 'How to Cut a Sandwich Perfectly': theirs shows the math acted out; ours says '60 splits evenly into lots of numbers' without showing them (2, 3, 4, 5, 6, 10, 12...), and has no storyboard.",
+    "The Reason The McFlurry Spoon Looks Weird: theirs shows the reason; ours says 60 'splits evenly' without showing 2,3,4,5,6,10,12..., no storyboard."
+   ]
   },
   "22-school-bus-yellow.json": {
+   "lines_hash": "7989a14e1ff301e9",
+   "date": "2026-12-28",
+   "rubric": "v2",
    "reviewers": {
-    "reviewer-a": 7.9,
-    "reviewer-b": 6.4
+    "panel-a": {
+     "overall": 5.3,
+     "items": {
+      "topic_potential": 7.5,
+      "hook": 5,
+      "what": 8,
+      "number": 4.5,
+      "how": 6.5,
+      "interesting": 5.5,
+      "clarity": 8,
+      "dialogue": 5.5,
+      "payoff_loop": 4.5,
+      "storyboard": 2
+     }
+    },
+    "panel-b": {
+     "overall": 5.25,
+     "items": {
+      "topic_potential": 7,
+      "hook": 4.5,
+      "what": 7,
+      "number": 5,
+      "how": 6.5,
+      "interesting": 5.5,
+      "clarity": 7.5,
+      "dialogue": 5,
+      "payoff_loop": 4.5,
+      "storyboard": 0
+     }
+    }
    },
-   "date": "2026-12-28"
+   "weaker_than": [
+    "Zack D. Films 'The Reason The McFlurry Spoon Looks Weird': theirs gives the design reason concretely; ours has only a year, a vague 'easy to spot', a 'Do you know' opener and no storyboard.",
+    "The Reason The McFlurry Spoon Looks Weird: theirs reveals a hidden design reason; ours only has a date (1939), a 'Do you know' hook, no storyboard."
+   ]
   },
   "23-what-if-jump-on-moon.json": {
+   "lines_hash": "938f83805e818709",
+   "date": "2026-12-28",
+   "rubric": "v2",
    "reviewers": {
-    "reviewer-a": 7.8,
-    "reviewer-b": 6.9
+    "panel-a": {
+     "overall": 6.0,
+     "items": {
+      "topic_potential": 8,
+      "hook": 6,
+      "what": 8,
+      "number": 6.5,
+      "how": 6.5,
+      "interesting": 6.5,
+      "clarity": 8.5,
+      "dialogue": 6,
+      "payoff_loop": 5,
+      "storyboard": 2
+     }
+    },
+    "panel-b": {
+     "overall": 5.9,
+     "items": {
+      "topic_potential": 7.5,
+      "hook": 6,
+      "what": 8,
+      "number": 6.5,
+      "how": 6.5,
+      "interesting": 6,
+      "clarity": 8,
+      "dialogue": 5.5,
+      "payoff_loop": 5,
+      "storyboard": 0
+     }
+    }
    },
-   "date": "2026-12-28"
+   "weaker_than": [
+    "Kurzgesagt 'The Deadly Power of a Coin-Sized Black Hole': theirs makes the number visceral; ours has 'six times higher' with no source (facts empty), a 'Do you know' opener, an outro and no storyboard.",
+    "How Tiny Can a Black Hole Be?: theirs leads with the number; ours buries 6x higher at the end, has no sourced facts and no storyboard."
+   ]
   },
   "24-velcro-burrs.json": {
+   "lines_hash": "baffcc0d6ca2584b",
+   "date": "2026-12-28",
+   "rubric": "v2",
    "reviewers": {
-    "reviewer-a": 8.2,
-    "reviewer-b": 7.0
+    "panel-a": {
+     "overall": 5.7,
+     "items": {
+      "topic_potential": 7.5,
+      "hook": 5,
+      "what": 8.5,
+      "number": 4.5,
+      "how": 8,
+      "interesting": 6.5,
+      "clarity": 8,
+      "dialogue": 5.5,
+      "payoff_loop": 4.5,
+      "storyboard": 2
+     }
+    },
+    "panel-b": {
+     "overall": 5.4,
+     "items": {
+      "topic_potential": 6,
+      "hook": 4.5,
+      "what": 8,
+      "number": 5,
+      "how": 7.5,
+      "interesting": 6,
+      "clarity": 7.5,
+      "dialogue": 5,
+      "payoff_loop": 4.5,
+      "storyboard": 0
+     }
+    }
    },
-   "date": "2026-12-28"
+   "weaker_than": [
+    "Zack D. Films 'How Splinters Get Unstuck': theirs shows hooks-and-skin up close; ours says 'hundreds of tiny hooks' with no source, opens 'Do you know', ends on an outro and has no storyboard.",
+    "How Stitches Work: theirs is a close-up mechanism; ours has 'hundreds of hooks' unsourced, a 'Do you know' hook and no storyboard."
+   ]
   },
   "25-what-if-no-friction.json": {
+   "lines_hash": "b8b471fadd75c7ef",
+   "date": "2026-12-28",
+   "rubric": "v2",
    "reviewers": {
-    "reviewer-a": 7.3,
-    "reviewer-b": 6.8
+    "panel-a": {
+     "overall": 5.2,
+     "items": {
+      "topic_potential": 8,
+      "hook": 5.5,
+      "what": 6.5,
+      "number": 2,
+      "how": 6,
+      "interesting": 7,
+      "clarity": 5,
+      "dialogue": 5.5,
+      "payoff_loop": 4.5,
+      "storyboard": 2
+     }
+    },
+    "panel-b": {
+     "overall": 4.55,
+     "items": {
+      "topic_potential": 7,
+      "hook": 5.5,
+      "what": 6.5,
+      "number": 1.5,
+      "how": 5,
+      "interesting": 6,
+      "clarity": 4.5,
+      "dialogue": 5,
+      "payoff_loop": 4.5,
+      "storyboard": 0
+     }
+    }
    },
-   "date": "2026-12-28"
+   "weaker_than": [
+    "Kurzgesagt 'The Deadly Power of a Coin-Sized Black Hole': theirs follows one consequence; ours lists four outcomes, has no number, no facts and no storyboard.",
+    "Could Ancient Armor Stop Bullets?: theirs answers one test; ours is a list of four effects, no number, no storyboard."
+   ]
   },
   "26-what-if-earth-had-rings.json": {
+   "lines_hash": "cd7781082be28e30",
+   "date": "2026-12-28",
+   "rubric": "v2",
    "reviewers": {
-    "reviewer-a": 7.3,
-    "reviewer-b": 7.0
+    "panel-a": {
+     "overall": 4.4,
+     "items": {
+      "topic_potential": 7.5,
+      "hook": 5.5,
+      "what": 4.5,
+      "number": 2,
+      "how": 3,
+      "interesting": 5.5,
+      "clarity": 6,
+      "dialogue": 5,
+      "payoff_loop": 4,
+      "storyboard": 2
+     }
+    },
+    "panel-b": {
+     "overall": 4.4,
+     "items": {
+      "topic_potential": 7,
+      "hook": 5.5,
+      "what": 5.5,
+      "number": 1,
+      "how": 3.5,
+      "interesting": 6,
+      "clarity": 6,
+      "dialogue": 5,
+      "payoff_loop": 4.5,
+      "storyboard": 0
+     }
+    }
    },
-   "date": "2026-12-28"
+   "weaker_than": [
+    "Kurzgesagt 'How Tiny Can a Black Hole Be?': theirs is real science with numbers; ours is pure speculation with no mechanism, no number, no facts, a 'rainbow road' outro and no storyboard.",
+    "The Deadly Power of a Coin-Sized Black Hole: theirs is grounded physics with a number; ours is speculation with no number, no how, no storyboard."
+   ]
   }
  },
- "video": {}
+ "video": {
+  "2ac8e668d7686e2b": {
+   "file": "01-archerfish.json",
+   "date": "2026-12-28",
+   "renders": 2,
+   "reviewers": {
+    "reviewer-a": {
+     "overall": 5.0,
+     "items": {
+      "hook": 4.0,
+      "acting_motion": 4.5,
+      "steady_camera": 9.0,
+      "clarity": 5.0,
+      "pacing": 6.0,
+      "voice_sound": 8.0,
+      "payoff_loop": 6.0,
+      "title_frame0": 4.0
+     }
+    },
+    "reviewer-b": {
+     "overall": 5.0,
+     "items": {
+      "hook": 3.0,
+      "acting_motion": 5.0,
+      "steady_camera": 9.0,
+      "clarity": 6.0,
+      "pacing": 6.0,
+      "voice_sound": 8.0,
+      "payoff_loop": 6.5,
+      "title_frame0": 4.0
+     }
+    }
+   },
+   "fix": [
+    "Frame 0 (cheapest): drop the pop-in on the hook beats, so the fish (size 400 to about 650) and the bug are fully on screen at t=0, with the jet already halfway to the bug. Retitle keyword-first: 'Archerfish Shoot Bugs From 5 Feet Away. How?' (45 chars).",
+    "Add the sourced speed and show how the jet gets its hit. Replace line 4 with: 'The water leaves its mouth at about 7 feet per second... but the back of the jet is faster than the front, so it catches up and hits as one heavy blob.' (facts: 2 m/s, Vailati 2012). Animate two drops, a slow front and a fast back, merging into one blob, with a speed tag. Do not use the 'BACK IS FASTER' note. Clear each note when its line ends.",
+    "Act out the mechanism and the payoff. Add a drawn mouth cutaway: a tongue presses up into a groove and forms a tube (no tongue emoji). Gill covers snap shut with a squeeze arrow, then water shoots. In the payoff, the bug is knocked off the branch, falls in an arc and splashes, and the fish gulps it. End on a frame that matches the new frame 0, so the replay loops.",
+    "Frame 0 / title (cheap): render the first frame mid-shot: fish big (size 520+) with the jet already touching the bug and a bold '5 FEET!' label; retitle to 'Archerfish Shoots Bugs With Water. How?' (keyword first, 39 chars).",
+    "Script: add the speed and the why in one line, replacing line 4: 'The jet leaves at about 2 meters a second, and the back of it is faster than the front... so the water catches up into one heavy blob that knocks the bug down.' Keep 2 m/s on screen as a note; drop the separate 'BACK IS FASTER' / 'ONE HEAVY BLOB' notes in favour of an acted beat.",
+    "Storyboard/render: act the mechanism instead of notes: a cutaway of the mouth (tongue sliding into groove, a tube forming, no leftover pink blob), gill covers visibly snapping shut, a thick jet whose tail visibly catches the head and grows into a ball that hits the bug and holds 1 s; then the bug drops into the open mouth. Split the 17 s middle into 3 stages so something new appears every 3-4 s."
+   ]
+  },
+  "85d807385ed47fc3": {
+   "file": "12-hagfish-slime.json",
+   "date": "2026-12-28",
+   "renders": 2,
+   "reviewers": {
+    "reviewer-a": {
+     "overall": 5.0,
+     "items": {
+      "hook": 4.0,
+      "acting_motion": 4.5,
+      "steady_camera": 9.0,
+      "clarity": 5.5,
+      "pacing": 6.5,
+      "voice_sound": 7.5,
+      "payoff_loop": 5.5,
+      "title_frame0": 5.0
+     }
+    },
+    "reviewer-b": {
+     "overall": 4.9,
+     "items": {
+      "hook": 3.0,
+      "acting_motion": 4.5,
+      "steady_camera": 9.0,
+      "clarity": 6.0,
+      "pacing": 6.5,
+      "voice_sound": 7.5,
+      "payoff_loop": 5.5,
+      "title_frame0": 4.0
+     }
+    }
+   },
+   "fix": [
+    "Frame 0 and description (cheapest): start at the bite. A big shark (at least half the frame, drawn, not the corner emoji) has its jaws on the hagfish, with slime already bursting, all fully drawn at t=0. Rewrite the description with no 'Do you know', no bucket and no 'New why, every day'. Consider the title 'Why Sharks Spit Out the Hagfish' (31 chars).",
+    "Split line 2 and make the how drawable: 'How? Its skin squirts out tiny balls of thread.' / 'In water they unroll like yarn and trap the water... so the slime gets 10,000 times bigger.' Draw coiled balls that unspool into threads. Show 10,000x as a pea-size drop next to a cloud that fills the frame, instead of a small note.",
+    "Source or cut the second fact, and act the ending. Add sources for slime clogging the gills and for the knot (or drop the knot and end on 'so the shark spits it out'). If the knot stays, draw a real overhand knot sliding down the body and scraping the slime off. Make the shark's lunge visible and hold it for about 0.5 s. End on a frame that matches frame 0, so the replay loops.",
+    "Frame 0 / title (cheap): first frame shows the shark's mouth on the hagfish with the slime cloud bursting and 'SLIME IN 0.4 S' label; retitle 'Hagfish Slime Makes Sharks Spit It Out' (keyword first, 39 chars); remove 'Do you know' from the description; add sources for gill clogging and knotting to facts.",
+    "Script: split the dense lines and make the how concrete: 'How? Its skin squirts out tiny balls of thread.' / 'In the water they unroll like yarn, trap the water, and swell 10,000 times bigger.' / 'The slime clogs the shark's gills, so the shark spits it out.' / 'Then the hagfish ties itself in a knot and slides the slime off.' Keep the knot to one short closing line so it reads as the twist, not a second lesson.",
+    "Storyboard/render: shark big (size 400+) actually lunges and closes its jaws on the hagfish; a close-up beat of 3-4 thread balls unspooling into long lines that catch water; slime visibly packing the shark's gill slits before it spits and swims off; draw a real knot shape (hagfish body loops and the knot slides along it pushing goo off) held 1.5 s, then dissolve to the frame-0 bite for the loop."
+   ]
+  }
+ }
 }

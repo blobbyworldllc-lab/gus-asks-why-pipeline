@@ -1,41 +1,83 @@
-"""The two 9.5 gates (owner 2026-12-28): a topic must pass before anything is made, the finished video must pass
-before it posts, each from at least two independent reviewers."""
+"""The quality gates and the fixed flow (owner 2026-12-28): pass mark 8/10 from at least two reviewers, every
+rubric line scored and at least 7.5; what, number and how in every script; stages block in order."""
 import json
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "topics"))
+import flow  # noqa: E402
 import gates  # noqa: E402
 
 
-def test_topic_gate_needs_two_reviewers_at_9_5():
-    s = {"topic": {"a.json": {"reviewers": {"r1": 9.6, "r2": 9.5}},
-                   "b.json": {"reviewers": {"r1": 9.9, "r2": 9.4}},
-                   "c.json": {"reviewers": {"r1": 10.0}}}, "video": {}}
-    assert gates.topic("a.json", s)[0]
-    assert not gates.topic("b.json", s)[0] and gates.graded_and_failed("b.json", s)
-    assert not gates.topic("c.json", s)[0] and not gates.graded_and_failed("c.json", s)   # waits for reviewer 2
-    assert not gates.topic("new.json", s)[0] and not gates.graded_and_failed("new.json", s)
+def _rev(overall, low=None, drop=None, rubric=gates.TOPIC_RUBRIC):
+    items = {k: 8.5 for k in rubric}
+    if low:
+        items[low] = 7.0
+    if drop:
+        items.pop(drop)
+    return {"overall": overall, "items": items}
+
+
+SPEC = {"title": "How does this fish shoot bugs from 5 feet away?", "lines": ["It shoots from five feet.", "How? ...", "Smack!"],
+        "facts": [{"claim": "150 cm", "source": "https://example.org/a"}],
+        "stage": {"hook": {"beats": [{"do": "enter"}]}, "payoff": {"beats": [{"do": "shoot"}]}}}
+
+
+def test_pass_mark_is_8_and_every_line_counts():
+    assert gates.PASS == 8.0 and gates.ITEM_MIN == 7.5
+    h = gates.lines_hash(SPEC)
+    s = {"topic": {"a.json": {"lines_hash": h, "reviewers": {"r1": _rev(8.2), "r2": _rev(8.0)}},
+                   "b.json": {"lines_hash": h, "reviewers": {"r1": _rev(9.0), "r2": _rev(7.9)}},
+                   "c.json": {"lines_hash": h, "reviewers": {"r1": _rev(9.0, low="number"), "r2": _rev(9.0)}},
+                   "d.json": {"lines_hash": h, "reviewers": {"r1": _rev(9.0, drop="how"), "r2": _rev(9.0)}},
+                   "e.json": {"lines_hash": h, "reviewers": {"r1": _rev(9.0)}}}, "video": {}}
+    assert gates.topic("a.json", s, SPEC)[0]
+    assert not gates.topic("b.json", s, SPEC)[0] and gates.graded_and_failed("b.json", s, SPEC)
+    assert not gates.topic("c.json", s, SPEC)[0]                     # one line under 7.5 caps it
+    assert "did not score how" in gates.topic("d.json", s, SPEC)[1]  # a missing line fails it
+    assert not gates.topic("e.json", s, SPEC)[0] and not gates.graded_and_failed("e.json", s, SPEC)
+
+
+def test_topic_score_is_for_the_exact_lines():
+    s = {"topic": {"a.json": {"lines_hash": gates.lines_hash(SPEC), "reviewers": {"r1": _rev(9), "r2": _rev(9)}}}}
+    assert gates.topic("a.json", s, SPEC)[0]
+    assert not gates.topic("a.json", s, dict(SPEC, lines=["changed"]))[0]
 
 
 def test_video_gate_is_tied_to_the_exact_script():
-    spec = {"title": "T", "lines": ["a", "b", "c"], "stage": {"x": 1}}
-    h = gates.script_hash(spec)
-    s = {"topic": {}, "video": {h: {"reviewers": {"r1": 9.5, "r2": 9.7}}}}
-    assert gates.video(spec, s)[0]
-    changed = dict(spec, lines=["a", "b", "changed"])
-    assert not gates.video(changed, s)[0]                       # any script change needs a new review
+    h = gates.script_hash(SPEC)
+    v = {"r1": _rev(8.5, rubric=gates.VIDEO_RUBRIC), "r2": _rev(8.1, rubric=gates.VIDEO_RUBRIC)}
+    s = {"topic": {}, "video": {h: {"reviewers": v}}}
+    assert gates.video(SPEC, s)[0]
+    assert not gates.video(dict(SPEC, lines=["a", "b", "changed"]), s)[0]
 
 
-def test_build_and_post_paths_enforce_both_gates():
-    nxt = (ROOT / "topics" / "next.py").read_text()
-    assert "gates.topic(" in nxt and "gates.video(" in nxt and "sys.exit(3)" in nxt
-    inbox = (ROOT / "shorts" / "daily" / "claude_inbox.py").read_text()
-    assert "gates.topic(" in inbox and "gates.video(" in inbox
-    assert gates.PASS == 9.5 and gates.MIN_REVIEWERS == 2
+def test_flow_blocks_in_order():
+    s = {"topic": {}, "video": {}}
+    assert "stage 2 facts" in flow.before_build("x.json", dict(SPEC, facts=[]), s)[1]
+    assert "number" in flow.before_build("x.json", dict(SPEC, lines=["It shoots far.", "How? ...", "Smack!"]), s)[1]
+    assert "stage 4 storyboard" in flow.before_build("x.json", dict(SPEC, stage=None), s)[1]
+    assert "stage 7 title" in flow.before_build("x.json", dict(SPEC, title="Do you know this fish?"), s)[1]
+    assert "stages 1-4" in flow.before_build("x.json", SPEC, s)[1]
+    h = gates.lines_hash(SPEC)
+    s["topic"]["x.json"] = {"lines_hash": h, "reviewers": {"r1": _rev(8.5), "r2": _rev(8.5)}}
+    assert "stage 6" in flow.before_build("x.json", SPEC, s)[1]
+    s["video"][gates.script_hash(SPEC)] = {"reviewers": {"r1": _rev(8.5, rubric=gates.VIDEO_RUBRIC),
+                                                         "r2": _rev(8.5, rubric=gates.VIDEO_RUBRIC)}}
+    assert flow.before_build("x.json", SPEC, s)[0]
 
 
-def test_scores_file_is_valid():
-    d = json.loads((ROOT / "topics" / "gate_scores.json").read_text())
-    assert set(d) == {"topic", "video"}
+def test_calibration_measures_ranking():
+    import calibrate
+    assert calibrate.auc([9, 8], [1, 2]) == 1.0 and calibrate.auc([1], [9]) == 0.0
+    cal = json.loads((ROOT / "topics" / "calibration.json").read_text())
+    assert cal["ours"] and cal["anchors"] and all("views" in c for c in cal["ours"])
+
+
+def test_queued_scores_use_the_new_rubric():
+    s = gates.load()
+    for name, e in s["topic"].items():
+        if e.get("rubric") == "v2":
+            for m in e["reviewers"].values():
+                assert set(gates.TOPIC_RUBRIC) <= set(m["items"]), name

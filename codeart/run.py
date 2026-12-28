@@ -183,7 +183,9 @@ def stage_scenes(spec: dict) -> list[dict]:
     A part may give "lines" to split its narration line into several scenes: [{"upto": "word", "beats": []}]."""
     st = spec["stage"]
     out = []
-    for key, line in zip(("hook", "middle", "payoff"), spec["lines"]):
+    ls = spec["lines"]                     # 3-5 lines: first is the hook, last the payoff, the rest the middle (the how)
+    parts = [ls[0], " ".join(ls[1:-1]), ls[-1]]
+    for key, line in zip(("hook", "middle", "payoff"), parts):
         part = st.get(key) or {}
         sc = {"painter": "g_stage", "lines": sentences(line), "beats": part.get("beats", []), "cap_y": 0.15}
         for k in ("focus", "gus_mood", "gus_arm"):
@@ -202,8 +204,10 @@ def stage_scenes(spec: dict) -> list[dict]:
                     "movie": True, "closing": True, "min_dur": 1.2,
                     **{k: st[k] for k in ("water_y", "branch", "movie_zoom", "movie_y", "gus_at") if st.get(k) is not None},
                     "gus_walk_in": False})
-    elif not st.get("movie"):
-        out.append(dict(OPENER))
+    elif not st.get("movie") and st.get("end_card"):
+        out.append(dict(OPENER))           # no channel card by default: end on the answer, loop to frame 0 (rule 6)
+    else:
+        out[-1]["tail"] = 0.9              # let the last beat's sound finish before the loop (run.ending)
     return out
 
 
@@ -217,8 +221,8 @@ def build_script(spec: dict) -> dict:
     if not d:
         raise SystemExit("NO DRAW PLAN: this script has no 'draw' block for the code-drawn scenes")
     lines = spec["lines"]
-    if len(lines) != 3:
-        raise SystemExit(f"code-drawn Shorts need 3 narration lines, got {len(lines)}")
+    if len(lines) != 3 and not (spec.get("stage") and 3 <= len(lines) <= 5):
+        raise SystemExit(f"code-drawn Shorts need 3 narration lines (3-5 on a drawn stage), got {len(lines)}")
     if spec.get("stage"):                    # a drawn, acted-out story: one stage that keeps building
         scenes = stage_scenes(spec)
         desc = spec.get("description", spec["title"])
@@ -228,7 +232,7 @@ def build_script(spec: dict) -> dict:
                 "tags": spec.get("tags", []), "sources": spec.get("sources", []), "place": None,
                 "theme": spec["stage"].get("theme", d.get("theme", "sky")), "scenes": scenes,
                 **({"style": spec["style"]} if spec.get("style") else {}),
-                **({"loop": True} if spec["stage"].get("movie") else {}),
+                **({"loop": True} if not spec["stage"].get("end_card") else {}),   # last 0.5 s dissolves into frame 0
                 **({"narrator": spec["narrator"]} if spec.get("narrator") else {})}
     scenes = [dict(painter="g_hook", lines=sentences(lines[0]), **d["hook"])]
     scenes += middle_scenes(lines[1], d)

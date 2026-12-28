@@ -1,15 +1,17 @@
 {
- "title": "How does the archerfish shoot bugs out of the air?",
- "description": "Do you know which fish can shoot bugs right out of the air?\nNew why, every day. #Shorts #Why #ScienceFacts",
+ "title": "How Does This Fish Shoot Bugs From 5 Feet Away?",
+ "description": "This fish shoots bugs out of the air from five feet away with a squirt of water.\n#Shorts #Why #ScienceFacts",
  "tags": [
   "archerfish",
   "animals",
   "why"
  ],
  "lines": [
-  "Do you know which fish can shoot bugs right out of the air? Its secret weapon is a water gun!",
-  "The archerfish aims from under the water... waits... and squeezes its mouth like a squirt gun.",
-  "Pop! The bug splashes down and lunch is served. Now you know the sharpshooter of the river!"
+  "This fish shoots bugs out of the air from 5 feet away... with a squirt of water!",
+  "How? The archerfish presses its tongue into a groove in the roof of its mouth... making a tiny water pipe.",
+  "Then it slams its gill covers shut, and water blasts out of the pipe!",
+  "Here's the trick: the back of the jet flies faster than the front... so the water piles up into one heavy blob.",
+  "Smack! The bug falls... right into the fish's mouth."
  ],
  "scenes": [
   {
@@ -71,29 +73,67 @@
      "id": "fish",
      "emoji": "draw:archerfish",
      "x": 560,
-     "y": 960,
-     "size": 340,
-     "from": "left",
-     "say": "fish"
+     "y": 950,
+     "size": 400,
+     "from": "pop",
+     "at": 0.0
     },
     {
      "do": "enter",
      "id": "bug",
      "emoji": "🪲",
-     "x": 780,
+     "x": 800,
      "y": 430,
      "size": 150,
      "from": "pop",
-     "say": "bugs"
+     "at": 0.0
+    },
+    {
+     "do": "shoot",
+     "id": "fish",
+     "to": "bug",
+     "x": 880,
+     "y": 700,
+     "mouth": [
+      0.42,
+      -0.13
+     ],
+     "say": "shoots"
+    },
+    {
+     "do": "enter",
+     "id": "bug2",
+     "emoji": "🦗",
+     "x": 770,
+     "y": 420,
+     "size": 150,
+     "from": "top",
+     "say": "feet"
+    },
+    {
+     "do": "exit",
+     "id": "bug",
+     "to": "right",
+     "say": "squirt"
+    },
+    {
+     "do": "measure",
+     "id": "fish",
+     "to": "bug2",
+     "mouth": [
+      0.42,
+      -0.13
+     ],
+     "say": "feet"
     },
     {
      "do": "note",
-     "text": "A WATER GUN?",
-     "x": 600,
-     "y": 1300,
-     "style": "question",
-     "say": "gun",
-     "max_w": 560
+     "text": "5 FEET AWAY",
+     "x": 330,
+     "y": 610,
+     "style": "pop",
+     "say": "feet",
+     "size": 80
     }
    ]
   },
@@ -106,24 +146,87 @@
      "say": "archerfish"
     },
     {
-     "do": "move",
-     "id": "fish",
-     "x": 600,
-     "y": 940,
-     "say": "aims"
+     "do": "enter",
+     "id": "tongue",
+     "emoji": "👅",
+     "x": 430,
+     "y": 560,
+     "size": 130,
+     "from": "pop",
+     "say": "tongue"
     },
     {
-     "do": "eyes",
-     "id": "fish",
-     "say": "waits"
+     "do": "swallow",
+     "id": "tongue",
+     "by": "fish",
+     "mouth": [
+      0.42,
+      -0.13
+     ],
+     "belly": [
+      0.3,
+      -0.1,
+      0.14
+     ],
+     "say": "groove"
     },
     {
      "do": "note",
-     "text": "LIKE A SQUIRT GUN",
-     "x": 580,
-     "y": 1320,
+     "text": "WATER PIPE",
+     "x": 330,
+     "y": 470,
      "style": "pop",
-     "say": "squirt"
+     "say": "pipe",
+     "size": 72
+    },
+    {
+     "do": "untag",
+     "id": "fish",
+     "say": "slams"
+    },
+    {
+     "do": "squeeze",
+     "id": "fish",
+     "say": "slams"
+    },
+    {
+     "do": "note",
+     "text": "GILLS SLAM SHUT",
+     "x": 330,
+     "y": 610,
+     "style": "pop",
+     "say": "gill",
+     "size": 60
+    },
+    {
+     "do": "shoot",
+     "id": "fish",
+     "to": "bug2",
+     "x": 830,
+     "y": 690,
+     "mouth": [
+      0.42,
+      -0.13
+     ],
+     "say": "blasts"
+    },
+    {
+     "do": "note",
+     "text": "BACK IS FASTER",
+     "x": 610,
+     "y": 1215,
+     "style": "pop",
+     "say": "faster",
+     "size": 64
+    },
+    {
+     "do": "note",
+     "text": "ONE HEAVY BLOB",
+     "x": 610,
+     "y": 1340,
+     "style": "pop",
+     "say": "blob",
+     "size": 72
     }
    ]
   },
@@ -131,28 +234,17 @@
    "gus_mood": "smile",
    "beats": [
     {
-     "do": "shoot",
-     "id": "fish",
-     "to": "bug",
-     "x": 830,
-     "y": 725,
-     "mouth": [
-      0.42,
-      -0.13
-     ],
-     "say": "pop"
-    },
-    {
      "do": "note",
-     "text": "SPLASH!",
-     "x": 480,
-     "y": 560,
+     "text": "SMACK!",
+     "x": 330,
+     "y": 610,
      "style": "pop",
-     "say": "splashes"
+     "say": "smack",
+     "size": 90
     },
     {
      "do": "swallow",
-     "id": "bug",
+     "id": "bug2",
      "by": "fish",
      "mouth": [
       0.42,
@@ -163,18 +255,42 @@
       0.0,
       0.2
      ],
-     "say": "lunch"
+     "say": "mouth"
     },
     {
      "do": "note",
-     "text": "SHARPSHOOTER OF THE RIVER",
-     "x": 600,
+     "text": "RIGHT INTO ITS MOUTH",
+     "x": 610,
      "y": 1320,
      "style": "answer",
-     "say": "sharpshooter",
+     "say": "mouth",
      "max_w": 560
     }
    ]
   }
- }
+ },
+ "facts": [
+  {
+   "claim": "Archerfish shoot streams of water accurately as far as 150 cm (5 ft).",
+   "source": "https://www.aquariumofpacific.org/onlinelearningcenter/species/banded_archerfish"
+  },
+  {
+   "claim": "A groove in the roof of the mouth and a thin tongue form a tube; jaw muscles and gill covers force the water out.",
+   "source": "https://www.aquariumofpacific.org/onlinelearningcenter/species/banded_archerfish"
+  },
+  {
+   "claim": "The jet leaves the mouth at about 2 m/s; its tail moves faster than its head, so water collects in the head before impact (Vailati, Zinnato, Cerbino 2012, PLoS ONE 7(10): e47867).",
+   "source": "https://air.unimi.it/retrieve/dfa8b990-81ba-748b-e053-3a05fe0a3a96/journal.pone.0047867%20%281%29.pdf"
+  },
+  {
+   "claim": "Wild archerfish shoot up to about 2 m; well-practised fish hit 100% of targets within 65 cm.",
+   "source": "https://sites.nd.edu/biomechanics-in-the-wild/2019/03/06/__trashed-2/"
+  }
+ ],
+ "sources": [
+  "https://www.aquariumofpacific.org/onlinelearningcenter/species/banded_archerfish",
+  "https://www.aquariumofpacific.org/onlinelearningcenter/species/banded_archerfish",
+  "https://air.unimi.it/retrieve/dfa8b990-81ba-748b-e053-3a05fe0a3a96/journal.pone.0047867%20%281%29.pdf",
+  "https://sites.nd.edu/biomechanics-in-the-wild/2019/03/06/__trashed-2/"
+ ]
 }

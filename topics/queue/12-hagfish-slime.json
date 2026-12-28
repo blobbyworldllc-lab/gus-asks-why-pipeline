@@ -1,5 +1,5 @@
 {
- "title": "How does a hagfish fill a bucket with slime in seconds?",
+ "title": "Why Do Sharks Spit Out This Fish?",
  "description": "Do you know which fish can fill a whole bucket with slime in seconds?\nNew why, every day. #Shorts #Why #ScienceFacts",
  "tags": [
   "hagfish",
@@ -7,9 +7,9 @@
   "why"
  ],
  "lines": [
-  "Do you know which fish can fill a whole bucket with slime in seconds? Its secret weapon is goo!",
-  "When a shark bites the hagfish... tiny threads shoot out... and they grab the water... and grow...",
-  "Burst! A huge cloud of slime clogs the shark's gills, and it spits the hagfish out. Now you know the slimiest escape in the sea!"
+  "When a shark bites this fish, the water around it turns to slime in less than half a second!",
+  "How? The hagfish squirts out tiny balls of thread... they unroll like yarn in the water, grab it, and swell 10,000 times bigger.",
+  "The slime clogs the shark's gills, so the shark spits it out... then the hagfish ties itself in a knot to wipe the slime off!"
  ],
  "scenes": [
   {
@@ -69,50 +69,20 @@
      "id": "hag",
      "emoji": "draw:hagfish",
      "x": 520,
-     "y": 760,
+     "y": 800,
      "size": 440,
-     "from": "left",
-     "say": "fish"
-    },
-    {
-     "do": "enter",
-     "id": "bucket",
-     "emoji": "🪣",
-     "x": 800,
-     "y": 1080,
-     "size": 200,
      "from": "pop",
-     "say": "bucket"
+     "at": 0.0
     },
-    {
-     "do": "goo",
-     "id": "bucket",
-     "r": 1.0,
-     "say": "slime"
-    },
-    {
-     "do": "note",
-     "text": "IN SECONDS?",
-     "x": 600,
-     "y": 1310,
-     "style": "question",
-     "say": "seconds",
-     "max_w": 440,
-     "size": 72
-    }
-   ]
-  },
-  "middle": {
-   "beats": [
     {
      "do": "enter",
      "id": "shark",
      "emoji": "🦈",
      "x": 840,
      "y": 480,
-     "size": 240,
-     "from": "right",
-     "say": "shark"
+     "size": 250,
+     "from": "pop",
+     "at": 0.0
     },
     {
      "do": "lunge",
@@ -122,22 +92,63 @@
      "say": "bites"
     },
     {
+     "do": "goo",
+     "id": "hag",
+     "r": 0.9,
+     "say": "slime"
+    },
+    {
+     "do": "note",
+     "text": "UNDER HALF A SECOND",
+     "x": 610,
+     "y": 1320,
+     "style": "pop",
+     "say": "second",
+     "size": 76
+    }
+   ]
+  },
+  "middle": {
+   "beats": [
+    {
      "do": "tag",
      "id": "hag",
      "text": "HAGFISH",
      "say": "hagfish"
     },
     {
-     "do": "goo",
-     "id": "hag",
-     "r": 0.55,
-     "say": "threads"
+     "do": "note",
+     "text": "BALLS OF THREAD",
+     "x": 360,
+     "y": 470,
+     "style": "pop",
+     "say": "thread",
+     "max_w": 560,
+     "size": 64
+    },
+    {
+     "do": "note",
+     "text": "UNROLL LIKE YARN",
+     "x": 610,
+     "y": 1320,
+     "style": "pop",
+     "say": "yarn",
+     "size": 64
     },
     {
      "do": "goo",
      "id": "hag",
-     "r": 0.85,
-     "say": "grow"
+     "r": 1.25,
+     "say": "swell"
+    },
+    {
+     "do": "note",
+     "text": "10,000 TIMES BIGGER",
+     "x": 610,
+     "y": 1170,
+     "style": "pop",
+     "say": "bigger",
+     "size": 72
     }
    ]
   },
@@ -147,8 +158,8 @@
     {
      "do": "goo",
      "id": "shark",
-     "r": 1.2,
-     "say": "burst"
+     "r": 1.0,
+     "say": "clogs"
     },
     {
      "do": "note",
@@ -156,7 +167,8 @@
      "x": 400,
      "y": 460,
      "style": "pop",
-     "say": "gills"
+     "say": "gills",
+     "size": 72
     },
     {
      "do": "exit",
@@ -165,15 +177,33 @@
      "say": "spits"
     },
     {
+     "do": "move",
+     "id": "hag",
+     "x": 520,
+     "y": 800,
+     "spin": 1,
+     "dur": 1.2,
+     "say": "ties"
+    },
+    {
      "do": "note",
-     "text": "THE SLIMIEST ESCAPE",
-     "x": 580,
-     "y": 1340,
+     "text": "THEN IT TIES ITSELF IN A KNOT",
+     "x": 610,
+     "y": 1330,
      "style": "answer",
-     "say": "escape",
-     "max_w": 520
+     "say": "knot",
+     "max_w": 560
     }
    ]
   }
- }
+ },
+ "facts": [
+  {
+   "claim": "Hagfish slime grows 10,000 times its previous size in a few tenths of a second; fibers wound into skeins unravel (Journal of the Royal Society Interface).",
+   "source": "https://www.popsci.com/hagfish-slime-expands/"
+  }
+ ],
+ "sources": [
+  "https://www.popsci.com/hagfish-slime-expands/"
+ ]
 }
