@@ -57,6 +57,7 @@ Drawn animals (no emoji exists): "emoji": "draw:starfish" (orange) or "draw:star
 sea star with a red eye at each arm tip, drawn with code (added Dec 6 2026 for the starfish eyes Short).
 Notes and tags are on-screen text, so each one waits for its own word (generic.cue, VIDEO_RULES rule 23).
 "keep": false (default for question/stamp/notes on the gag) means the note is gone in later scenes.
+"off": "word" takes a note away when the narration says that word (a label that only fits while its actor is there).
 Optional per scene: "focus": [x, y, zoom] eases the camera toward a point (zoom <= 1.15) so each beat's frame
 is clearly its own picture (the picture check fails two scenes that look the same).
 
@@ -197,6 +198,10 @@ def build(st, t_now):
                 fx.append(("panel", ev, t_now - t_ev))
             continue
         elif a is None:
+            if kind == "note" and ev.get("off") and not prior:      # "off": a word that takes the note away
+                hit = sync.spoken_at(ev["off"], st.sc.get("_words") or [])
+                if hit is not None and t_now >= hit[0]:
+                    continue
             if kind in ("note", "stamp"):
                 notes.append({"ev": ev, "p": p, "t": t_ev, "prior": prior})
                 if not prior:

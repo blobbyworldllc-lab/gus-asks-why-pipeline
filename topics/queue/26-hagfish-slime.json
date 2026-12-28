@@ -225,7 +225,8 @@
           "y": 640,
           "style": "pop",
           "say": "gills",
-          "size": 68
+          "size": 68,
+          "off": "swims"
         },
         {
           "do": "exit",
