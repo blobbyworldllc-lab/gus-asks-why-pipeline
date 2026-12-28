@@ -20,6 +20,7 @@ topics/gate1_failed/ with its scores and fixes, so it can be reworked and graded
 from __future__ import annotations
 
 import hashlib
+import re
 import json
 from pathlib import Path
 
@@ -56,11 +57,21 @@ def lines_hash(spec: dict) -> str:
     return hashlib.sha256(json.dumps(spec.get("lines"), ensure_ascii=False).encode()).hexdigest()[:16]
 
 
+FINAL = "claude-final"   # owner 2026-12-28 ("reduce the number of reviews and tokens"): free reviewers do the rounds;
+# Claude reviews once at the end. When the free reviewers are down, that one Claude final review is enough, so
+# posting never stalls on them. A failing free reviewer still fails the Short.
+
+
+def topic_key(name: str) -> str:
+    """Scores follow the topic, not its queue number: the daily run renumbers queue files (12-x -> 26-x)."""
+    return re.sub(r"^\d+[a-z]?-", "", name)
+
+
 def _passes(entry: dict | None, rubric: tuple = TOPIC_RUBRIC) -> tuple[bool, str]:
     if not entry:
         return False, "not reviewed yet"
     marks = entry.get("reviewers", {})
-    if len(marks) < MIN_REVIEWERS:
+    if len(marks) < MIN_REVIEWERS and FINAL not in marks:
         return False, f"only {len(marks)} reviewer(s), needs {MIN_REVIEWERS}"
     for name, m in marks.items():
         items = m.get("items", {}) if isinstance(m, dict) else {}
@@ -77,7 +88,8 @@ def _passes(entry: dict | None, rubric: tuple = TOPIC_RUBRIC) -> tuple[bool, str
 
 
 def _topic_entry(queue_file: str, scores: dict | None, spec: dict | None):
-    entry = (scores or load()).get("topic", {}).get(queue_file)
+    topics = (scores or load()).get("topic", {})
+    entry = topics.get(queue_file) or topics.get(topic_key(queue_file))
     if entry and spec is not None and entry.get("lines_hash") != lines_hash(spec):
         return None                                  # the script changed since it was scored
     return entry
@@ -93,4 +105,5 @@ def video(spec: dict, scores: dict | None = None) -> tuple[bool, str]:
 
 def graded_and_failed(queue_file: str, scores: dict | None = None, spec: dict | None = None) -> bool:
     entry = _topic_entry(queue_file, scores, spec)
-    return bool(entry) and len(entry.get("reviewers", {})) >= MIN_REVIEWERS and not _passes(entry)[0]
+    marks = (entry or {}).get("reviewers", {})
+    return bool(entry) and (len(marks) >= MIN_REVIEWERS or FINAL in marks) and not _passes(entry)[0]

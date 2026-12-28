@@ -89,3 +89,13 @@ def test_queued_scores_use_the_new_rubric():
         if want:   # v3 (from 2026-12-28 late) adds the blind cold_open line; v2 entries now fail the gate on it
             for m in e["reviewers"].values():
                 assert want <= set(m["items"]), name
+
+
+def test_one_claude_final_review_is_enough_and_scores_follow_the_topic():
+    h = gates.lines_hash(SPEC)
+    s = {"topic": {"archerfish.json": {"lines_hash": h, "reviewers": {gates.FINAL: _rev(8.2)}}}, "video": {}}
+    assert gates.topic("15-archerfish.json", s, SPEC)[0]          # renumbered queue file, same topic
+    s["topic"]["archerfish.json"]["reviewers"]["gpt-4.1"] = _rev(7.0)
+    assert not gates.topic("15-archerfish.json", s, SPEC)[0]      # a failing free reviewer still fails it
+    s["video"][gates.script_hash(SPEC)] = {"reviewers": {gates.FINAL: _rev(8.1, rubric=gates.VIDEO_RUBRIC)}}
+    assert gates.video(SPEC, s)[0]
