@@ -184,8 +184,12 @@ def stage_scenes(spec: dict) -> list[dict]:
     st = spec["stage"]
     out = []
     ls = spec["lines"]                     # 3-5 lines: first is the hook, last the payoff, the rest the middle (the how)
-    parts = [ls[0], " ".join(ls[1:-1]), ls[-1]]
-    for key, line in zip(("hook", "middle", "payoff"), parts):
+    mids = ["middle", "middle2", "middle3"][:len(ls) - 2]
+    if len(ls) > 3 and not all(st.get(k) for k in mids):          # one middle part for all middle lines
+        keys, parts = ["hook", "middle", "payoff"], [ls[0], " ".join(ls[1:-1]), ls[-1]]
+    else:                                                          # a part per line: notes clear between lines
+        keys, parts = ["hook"] + mids + ["payoff"], ls
+    for key, line in zip(keys, parts):
         part = st.get(key) or {}
         sc = {"painter": "g_stage", "lines": sentences(line), "beats": part.get("beats", []), "cap_y": 0.15}
         for k in ("focus", "gus_mood", "gus_arm"):

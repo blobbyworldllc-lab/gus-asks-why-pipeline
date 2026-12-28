@@ -15,10 +15,27 @@
    "same_week": 0.693,
    "anchors_above_all_ours": 1.0,
    "anchors_above_avg_winner": 1.0
+  },
+  "blend: reviewers + our views": {
+   "auc": 0.673,
+   "winners": 15,
+   "flops": 20,
+   "same_week": 0.735,
+   "anchors_above_all_ours": 1.0,
+   "anchors_above_avg_winner": 1.0
   }
  },
- "auc": 0.611,
- "same_week": 0.656,
+ "auc": 0.632,
+ "same_week": 0.682,
  "anchors": 1.0,
- "trusted": false
+ "trusted": false,
+ "best": {
+  "name": "blend: reviewers + our views",
+  "auc": 0.673,
+  "winners": 15,
+  "flops": 20,
+  "same_week": 0.735,
+  "anchors_above_all_ours": 1.0,
+  "anchors_above_avg_winner": 1.0
+ }
 }

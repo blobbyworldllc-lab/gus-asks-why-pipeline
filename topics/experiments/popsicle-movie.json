@@ -212,11 +212,6 @@
      "say": "boom"
     },
     {
-     "do": "blast",
-     "id": "cup",
-     "say": "boom"
-    },
-    {
      "do": "sky",
      "to": "day",
      "say": "morning"

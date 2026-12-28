@@ -45,7 +45,7 @@ def storyboard_ok(spec: dict) -> list[str]:
     st = spec.get("stage")
     if not isinstance(st, dict):
         return ["no drawn stage (storyboard) yet"]
-    parts = [st.get(k) for k in ("hook", "middle", "payoff") if isinstance(st.get(k), dict)]
+    parts = [st.get(k) for k in ("hook", "middle", "middle2", "middle3", "payoff") if isinstance(st.get(k), dict)]
     if not parts or any(not p.get("beats") for p in parts):
         return ["a stage part has no acted beats"]
     return []
