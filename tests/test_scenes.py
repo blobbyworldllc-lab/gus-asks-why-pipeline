@@ -126,3 +126,36 @@ def test_emoji_art_prefers_fluent_3d_then_twemoji(monkeypatch, tmp_path):
     assert art.fetch_fluent("🌍").name == "globe_showing_europe-africa.png"
     monkeypatch.setenv("FLUENT3D", "0")
     assert art.fetch_fluent("🌍") is None                        # switched off: the flat Twemoji is used
+
+
+def test_new_stage_beats_are_checked():
+    """shoot / zap / goo / exit (archerfish, electric eel, hagfish): a hit needs a target on the stage."""
+    sys.path.insert(0, str(ROOT / "codeart"))
+    from topics import generic  # noqa: F401
+    from topics import stage
+    sc = {"painter": "g_stage", "lines": ["The fish shoots the bug. Zap and goo, then it leaves."], "beats": [
+        {"do": "enter", "id": "f", "emoji": "draw:archerfish", "x": 500, "y": 900, "say": "fish"},
+        {"do": "shoot", "id": "f", "to": "bug", "x": 800, "y": 700, "say": "shoots"}]}
+    with pytest.raises(ValueError):
+        stage.link({"scenes": [sc]})
+    sc["beats"][1]["to"] = "f"
+    sc["beats"] += [{"do": "zap", "id": "f", "say": "zap"}, {"do": "goo", "id": "f", "r": 1.0, "say": "goo"},
+                    {"do": "exit", "id": "f", "to": "right", "say": "leaves"}]
+    stage.link({"scenes": [sc]})
+    assert {"archerfish", "eel", "hagfish"} <= set(stage.DRAWN)
+
+
+def test_art_styles():
+    """Three looks to pick from (owner 2026-12-28): unknown names fail, sketch turns a picture into ink lines."""
+    sys.path.insert(0, str(ROOT / "codeart"))
+    import numpy as np
+    import styles
+    from topics import generic
+    assert set(styles.STYLES) == {"vector", "paper", "sketch"} == set(styles.BACKDROP)
+    with pytest.raises(ValueError):
+        generic.prepare({"style": "oil", "scenes": []})
+    img = np.full((styles.H, styles.W, 4), 255, np.uint8)
+    img[800:1100, 400:700, :3] = (40, 120, 230)                 # a blue square on white
+    out = np.frombuffer(bytes(styles.sketch(img.tobytes(), 1.0)), np.uint8).reshape(styles.H, styles.W, 4)
+    assert out[800:1100, 398:402, :3].mean() < 150             # its edge is an ink line
+    assert out[100:200, 100:200, :3].mean() > 240              # empty board stays white

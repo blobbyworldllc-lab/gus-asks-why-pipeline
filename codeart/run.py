@@ -189,6 +189,9 @@ def stage_scenes(spec: dict) -> list[dict]:
         for k in ("focus", "gus_mood", "gus_arm"):
             if part.get(k) is not None:
                 sc[k] = part[k]
+        for k in ("water_y", "branch"):            # stage scenery, the same in every scene
+            if st.get(k) is not None:
+                sc[k] = st[k]
         out.append(sc)
     out.append(dict(OPENER))
     return out
@@ -214,6 +217,7 @@ def build_script(spec: dict) -> dict:
         return {"id": spec.get("id", "short"), "module": "generic", "title": spec["title"], "description": desc,
                 "tags": spec.get("tags", []), "sources": spec.get("sources", []), "place": None,
                 "theme": spec["stage"].get("theme", d.get("theme", "sky")), "scenes": scenes,
+                **({"style": spec["style"]} if spec.get("style") else {}),
                 **({"narrator": spec["narrator"]} if spec.get("narrator") else {})}
     scenes = [dict(painter="g_hook", lines=sentences(lines[0]), **d["hook"])]
     scenes += middle_scenes(lines[1], d)

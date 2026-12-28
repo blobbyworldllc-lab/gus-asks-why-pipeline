@@ -23,6 +23,13 @@ Every event has "say": the word in this scene's lines that triggers it (it lands
   eyes     {"id"}                                 a drawn animal's eyes light up with pulsing rings (this scene only)
   eyesoff  {"id"}                                 a drawn animal's eyes go dark and stay dark
   wander   {"id", "x", "y", "dur"}                zigzags lost toward (x, y), turning this way and that
+  shoot    {"id", "to": actor id, "x", "y", "mouth": [dx, dy]}  a water jet from its mouth hits the other actor,
+                                                  which is knocked down to (x, y) spinning (the archerfish shot)
+  zap      {"id"}                                 lightning bolts crackle out of an actor, flash and shake
+  goo      {"id", "r": size}                      a slime cloud grows round an actor to r (x its size); it stays
+  exit     {"id", "to": "left"|"right"|"top"}     leaves the stage and is gone
+Stage scenery (optional, in the "stage" block, every scene): "water_y": a water surface across the stage at that
+y (the stage under it is underwater), "branch": [x0, y, x1] a twig with leaves hanging over it.
 Drawn animals (no emoji exists): "emoji": "draw:starfish" (orange) or "draw:starfish_blue", a flat five-armed
 sea star with a red eye at each arm tip, drawn with code (added Dec 6 2026 for the starfish eyes Short).
 Notes and tags are on-screen text, so each one waits for its own word (generic.cue, VIDEO_RULES rule 23).
@@ -38,6 +45,7 @@ from __future__ import annotations
 
 import emoji as EM
 import layout as LY
+import styles as STY
 import sync
 from kit import *  # noqa: F401,F403
 from topics.generic import (G, RED, WHITE, back_out, burst, checked, clamp, cue, ease, fit_size, star, world,
@@ -46,8 +54,11 @@ from topics.generic import (G, RED, WHITE, back_out, burst, checked, clamp, cue,
 LAND = 0.10                    # a non-text beat starts this long before its word's estimated start
 DUR = {"enter": 0.45, "tag": 0.35, "untag": 0.3, "move": 0.9, "lunge": 0.55, "kick": 0.7, "swallow": 0.9,
        "blast": 1.2, "spit": 0.9, "spray": 1.6, "note": 0.4, "stamp": 0.3, "eyes": 2.4, "eyesoff": 0.6,
-       "wander": 2.6}
+       "wander": 2.6, "shoot": 1.1, "zap": 1.4, "goo": 1.2, "exit": 0.7}
 TEXT_EVENTS = ("tag", "note", "stamp")
+WATER = (0.45, 0.80, 1.0)
+GOO = (0.88, 0.96, 0.86)
+BOLT = (1.0, 0.92, 0.30)
 STEAM = (1.0, 1.0, 1.0)
 HOT = [(1.0, 0.85, 0.25), (1.0, 0.55, 0.15), (0.95, 0.30, 0.12)]
 
@@ -100,6 +111,8 @@ class Actor:
         self.dx = self.dy = 0.0      # transient offsets (lunges)
         self.eyes = 1.0              # drawn animals: 1 = eyes lit, 0 = eyes gone (eyesoff)
         self.glow = -1.0             # drawn animals: progress of an "eyes" glow in this scene (-1 = none)
+        self.goo = 0.0               # slime cloud round it (x its size)
+        self.zap = -1.0              # progress of a zap in this scene (-1 = none)
 
 
 def build(st, t_now):
@@ -110,11 +123,12 @@ def build(st, t_now):
         kind = ev["do"]
         if prior and kind in ("note", "stamp") and not ev.get("keep", False):
             continue
-        if prior and kind in ("blast", "spray", "lunge", "eyes"):
+        if prior and kind in ("blast", "spray", "lunge", "eyes", "zap"):
             continue                                     # transient effects stay in their own scene
         if kind in TEXT_EVENTS and not prior:
             t_ev = cue(st, _text_of(ev), max(t_ev, 0.0))
-        u = (t_now - t_ev) / ev.get("dur", DUR[kind]) if not prior else 9.0
+        sketchy = st.sc.get("_style") == "sketch" and kind == "enter"
+        u = (t_now - t_ev) / (0.9 if sketchy else ev.get("dur", DUR[kind])) if not prior else 9.0
         if u <= 0:
             continue
         p = clamp(u)
@@ -122,7 +136,8 @@ def build(st, t_now):
         if kind == "enter":
             a = Actor(ev)
             a.p = p
-            side = ev.get("from", "pop")
+            side = "pop" if sketchy else ev.get("from", "pop")
+            a.drawn_in = sketchy
             if side in ("left", "right") and p < 1:
                 x0 = -260 if side == "left" else W + 260
                 a.x = lerp(x0, a.x, ease_out(p))
@@ -243,6 +258,47 @@ def build(st, t_now):
             a.eyes = 1.0 - p
             if not prior:
                 fx.append(("cue", t_ev, "pop"))
+        elif kind == "shoot":
+            b = actors.get(ev["to"])
+            if b is None:
+                continue
+            mdx, mdy = ev.get("mouth", [0.40, -0.17])
+            age = (t_now - t_ev) if not prior else 9.0
+            fx.append(("jet", a.x + mdx * a.size, a.y + mdy * a.size, b.x, b.y, age))
+            hit = 0.32
+            if p > hit:
+                v = clamp((p - hit) / (1 - hit)) if not prior else 1.0
+                bx0, by0 = b.x, b.y
+                b.x, b.y = lerp(bx0, ev["x"], ease_out(v)), lerp(by0, ev["y"], v * v) - 90 * math.sin(math.pi * v)
+                b.rot = 2 * math.pi * 1.5 * v if v < 1 else 0.0
+                b.moving = v < 1
+            if not prior:
+                fx.append(("cue", t_ev, "whoosh"))
+                fx.append(("cue", t_ev + DUR[kind] * hit, "slap"))
+        elif kind == "zap":
+            a.zap = p if p < 1 else -1.0
+            a.shake = 14 * (1 - p) * math.sin((t_now - t_ev) * 60)
+            fx.append(("zap", a.x, a.y, a.size, p, t_now - t_ev))
+            if not prior:
+                fx.append(("cue", t_ev, "slap"))
+        elif kind == "goo":
+            g0 = getattr(a, "_goo0", None)
+            if g0 is None or g0[0] is not ev:
+                a._goo0 = (ev, a.goo)
+            a.goo = lerp(a._goo0[1], ev.get("r", 1.0), ease_out(p))
+            if not prior:
+                fx.append(("cue", t_ev, "pop"))
+        elif kind == "exit":
+            side = ev.get("to", "right")
+            if side == "top":
+                a.y = lerp(a.y, -320, p * p)
+            else:
+                a.x = lerp(a.x, -320 if side == "left" else W + 320, p * p)
+            a.moving = True
+            if p >= 1:
+                del actors[a.id]
+            if not prior:
+                fx.append(("cue", t_ev, "whoosh"))
         elif kind == "wander":
             x0, y0 = a.x, a.y
             a.x = lerp(x0, ev["x"], p) + 70 * math.sin(p * math.pi * 5) * (1 - p * 0.3)
@@ -329,6 +385,91 @@ def _slime(c, mx, my, x, y, v):
         circle(c, px, py, 10 + 6 * rng.random(), (0.55, 0.85, 0.35), alpha=0.85 * (1 - v))
 
 
+def _jet(c, x0, y0, x1, y1, age):
+    """A tight jet of water drops from (x0, y0) to (x1, y1), then a splash where it hits."""
+    if age <= 0 or age > 1.4:
+        return
+    rng = random.Random(11)
+    for i in range(34):
+        born = i * 0.008
+        u = (age - born) / 0.32
+        if not 0 < u < 1.15:
+            continue
+        u = min(u, 1.0)
+        x = lerp(x0, x1, u) + rng.uniform(-6, 6)
+        y = lerp(y0, y1, u) + rng.uniform(-6, 6) - 30 * math.sin(math.pi * u)
+        circle(c, x, y, 9 + 4 * (1 - u), WATER, alpha=0.95 * (1 - clamp((age - 0.4) / 0.3)))
+    k = clamp((age - 0.3) / 0.7)
+    if 0 < k < 1:
+        for j in range(10):
+            a = -math.pi / 2 + (j - 4.5) * 0.32
+            r = 30 + 110 * k
+            circle(c, x1 + math.cos(a) * r, y1 + math.sin(a) * r * 0.8, 12 * (1 - k) + 3, WATER, alpha=0.9 * (1 - k))
+
+
+def _bolt(c, x, y, ang, length, seed, lw):
+    rng = random.Random(seed)
+    c.move_to(x, y)
+    n = 6
+    for j in range(1, n + 1):
+        d = length * j / n
+        off = rng.uniform(-1, 1) * length * 0.12 if j < n else 0
+        c.line_to(x + math.cos(ang) * d - math.sin(ang) * off, y + math.sin(ang) * d + math.cos(ang) * off)
+    c.set_line_width(lw)
+    c.stroke()
+
+
+def _zap(c, x, y, size, p, age):
+    """Lightning bolts crackling out of an actor, re-drawn every few frames, with a white flash."""
+    if p >= 1:
+        return
+    k = 1 - p
+    glow(c, x, y, size * 1.1, BOLT, 0.55 * k)
+    if age < 0.15:
+        circle(c, x, y, size * 0.9, (1, 1, 1), alpha=0.5 * (1 - age / 0.15))
+    seed = int(age * 14)
+    c.save()
+    c.set_line_cap(cairo.LINE_CAP_ROUND)
+    c.set_line_join(cairo.LINE_JOIN_ROUND)
+    for j in range(9):
+        ang = j * 2 * math.pi / 9 + seed * 0.4
+        ln = size * (0.55 + 0.35 * ((j * 7 + seed) % 5) / 4) * (0.6 + 0.4 * k)
+        sx, sy = x + math.cos(ang) * size * 0.18, y + math.sin(ang) * size * 0.12
+        c.set_source_rgba(1.0, 0.75, 0.1, 0.9 * k)
+        _bolt(c, sx, sy, ang, ln, seed * 31 + j, 16)
+        c.set_source_rgba(1, 1, 0.85, k)
+        _bolt(c, sx, sy, ang, ln, seed * 31 + j, 6)
+    c.restore()
+
+
+def _goo(c, x, y, size, g, T):
+    """A white-green slime cloud of r = g x size round (x, y), with stringy threads, wobbling."""
+    if g <= 0.02:
+        return
+    R = size * g * 0.5
+    rng = random.Random(5)
+    c.save()
+    for j in range(16):
+        a = j * 2.4 + 0.3 * math.sin(T * 1.3 + j)
+        d = R * (0.25 + 0.6 * rng.random())
+        r = R * (0.30 + 0.25 * rng.random()) * (1 + 0.06 * math.sin(T * 3 + j))
+        circle(c, x + math.cos(a) * d, y + math.sin(a) * d * 0.8, r, GOO, alpha=0.30)
+    c.set_line_cap(cairo.LINE_CAP_ROUND)
+    c.set_source_rgba(1, 1, 1, 0.75)
+    c.set_line_width(4)
+    for j in range(12):
+        a = j * 0.52 + 0.15 * math.sin(T + j)
+        r0, r1 = R * 0.2, R * (0.8 + 0.25 * math.sin(T * 2 + j))
+        c.move_to(x + math.cos(a) * r0, y + math.sin(a) * r0)
+        c.curve_to(x + math.cos(a + 0.4) * r1 * 0.5, y + math.sin(a + 0.4) * r1 * 0.5,
+                   x + math.cos(a - 0.3) * r1 * 0.8, y + math.sin(a - 0.3) * r1 * 0.8,
+                   x + math.cos(a) * r1, y + math.sin(a) * r1)
+        c.stroke()
+    for j in range(6):
+        circle(c, x + R * 0.5 * math.cos(j * 1.1 + T), y + R * 0.4 * math.sin(j * 1.7 + T), 7, (1, 1, 1), alpha=0.8)
+    c.restore()
+
+
 def _note(c, st, n, idx, notes_by_text):
     ev, p = n["ev"], n["p"]
     style = ev.get("style", "note")
@@ -412,12 +553,31 @@ def _actor(c, st, a, actors):
     vis = 0.0 if (a.moving or a.dx or a.dy) else a.p
     r = a.size * 0.45
     LY.add(c, f"{a.id} {a.emoji}", "emoji", x - r, y - r, x + r, y + r, vis=vis, group=group)
-    size = a.size * (back_out(a.p) if a.p < 1 else 1.0)
+    look = st.sc.get("_style")
+    drawing = look == "sketch" and getattr(a, "drawn_in", False) and a.p < 1
+    size = a.size * (back_out(a.p) if a.p < 1 and not drawing else 1.0)
     rot = a.rot + 0.04 * math.sin(st.T * 1.7 + len(a.id))
-    if a.emoji.startswith("draw:"):
-        DRAWN[a.emoji[5:]](c, x, y, size, rot, a, st.T)
+
+    def body():
+        if a.emoji.startswith("draw:"):
+            DRAWN[a.emoji[5:]](c, x, y, size, rot, a, st.T)
+        else:
+            EM.draw(c, a.emoji, x, y, size, rot=rot, alpha=a.alpha)
+        _goo(c, x, y - a.base * 0.15, a.base, a.goo, st.T)
+
+    reach = a.size * 0.7
+    if look == "paper":
+        STY.sticker(c, body, (x - reach, y - reach, x + reach, y + reach), st.T, seed=len(a.id))
+    elif drawing:                                    # sketch: drawn in left to right by a hand with a marker
+        edge = x - reach + 2 * reach * a.p
+        c.save()
+        c.rectangle(x - reach - 20, y - reach - 40, edge - (x - reach - 20), 2 * reach + 80)
+        c.clip()
+        body()
+        c.restore()
+        EM.draw(c, "✍️", edge + 30, y + reach * 0.35 * math.sin(a.p * math.pi * 6), 150, rot=0.2)
     else:
-        EM.draw(c, a.emoji, x, y, size, rot=rot, alpha=a.alpha)
+        body()
     if a.belly and a.belly[3] > 0:
         bdx, bdy, br, bk = a.belly
         _belly(c, x + bdx * a.base, y + bdy * a.base, br * a.base, bk, st.T)
@@ -659,9 +819,170 @@ def _mars(c, x, y, size, rot, a, T):
     c.restore()
 
 
+def _archerfish(c, x, y, size, rot, a, T):
+    """An archerfish, side view, nose tilted up to aim: silver-yellow body, black bands, a big eye; "eyes" puts
+    target rings round its eye (it is aiming)."""
+    L, Hh = size * 0.92, size * 0.46
+    tilt = -0.30 + rot
+    c.save()
+    c.translate(x, y)
+    c.rotate(tilt)
+    wag = 0.18 * math.sin(T * 6)
+    c.save()                                              # tail
+    c.translate(-L * 0.40, 0)
+    c.rotate(wag)
+    c.move_to(0, 0)
+    c.line_to(-L * 0.22, -Hh * 0.46)
+    c.curve_to(-L * 0.16, 0, -L * 0.16, 0, -L * 0.22, Hh * 0.46)
+    c.close_path()
+    c.set_source_rgba(0.95, 0.82, 0.38, a.alpha)
+    c.fill_preserve()
+    c.set_source_rgba(*INK, a.alpha)
+    c.set_line_width(6)
+    c.stroke()
+    c.restore()
+    for sgn in (-1, 1):                                   # top and bottom fins
+        c.move_to(-L * 0.25, sgn * Hh * 0.38)
+        c.curve_to(-L * 0.18, sgn * Hh * 0.75, -L * 0.02, sgn * Hh * 0.70, L * 0.02, sgn * Hh * 0.40)
+        c.close_path()
+        c.set_source_rgba(0.90, 0.76, 0.30, a.alpha)
+        c.fill_preserve()
+        c.set_source_rgba(*INK, a.alpha)
+        c.set_line_width(5)
+        c.stroke()
+    c.move_to(L * 0.48, -Hh * 0.10)                       # body: pointed nose, deep belly
+    c.curve_to(L * 0.30, -Hh * 0.62, -L * 0.30, -Hh * 0.55, -L * 0.42, 0)
+    c.curve_to(-L * 0.30, Hh * 0.58, L * 0.25, Hh * 0.62, L * 0.48, -Hh * 0.10)
+    c.close_path()
+    g = cairo.LinearGradient(0, -Hh * 0.5, 0, Hh * 0.5)
+    g.add_color_stop_rgba(0, 0.72, 0.76, 0.70, a.alpha)
+    g.add_color_stop_rgba(0.55, 0.96, 0.94, 0.80, a.alpha)
+    g.add_color_stop_rgba(1, 1.0, 0.98, 0.90, a.alpha)
+    c.set_source(g)
+    c.fill_preserve()
+    c.save()
+    c.clip()
+    for j, bx in enumerate((-0.26, -0.08, 0.10, 0.27)):  # the black bands
+        c.move_to(L * bx, -Hh * 0.7)
+        c.line_to(L * (bx + 0.07), -Hh * 0.7)
+        c.line_to(L * (bx + 0.03), -Hh * 0.05)
+        c.line_to(L * (bx - 0.04), -Hh * 0.05)
+        c.close_path()
+        c.set_source_rgba(0.10, 0.10, 0.12, 0.9 * a.alpha)
+        c.fill()
+    c.restore()
+    c.set_source_rgba(*INK, a.alpha)
+    c.set_line_width(7)
+    c.stroke()
+    ex, ey, er = L * 0.30, -Hh * 0.12, size * 0.07      # big eye
+    circle(c, ex, ey, er, (1, 1, 1), alpha=a.alpha, stroke=INK, lw=4)
+    circle(c, ex + er * 0.25, ey - er * 0.1, er * 0.55, INK, alpha=a.alpha)
+    circle(c, ex + er * 0.05, ey - er * 0.35, er * 0.18, (1, 1, 1), alpha=a.alpha)
+    c.move_to(L * 0.48, -Hh * 0.10)                       # mouth
+    c.line_to(L * 0.38, -Hh * 0.02)
+    c.set_line_width(5)
+    c.stroke()
+    if a.glow >= 0:                                       # aiming: target rings round the eye
+        for ring in range(2):
+            ph = (a.glow * 3 + ring * 0.5) % 1.0
+            c.arc(ex, ey, er * (1.4 + 3.0 * ph), 0, 2 * math.pi)
+            c.set_source_rgba(1.0, 0.3, 0.2, 0.9 * (1 - ph) * min(1.0, (1 - a.glow) * 4))
+            c.set_line_width(6)
+            c.stroke()
+    c.restore()
+
+
+def _long_fish(c, x, y, size, a, T, top, belly, wig=1.0):
+    """Path points of a long wiggling body (head right) and its outline drawn; returns the spine points."""
+    L = size * 1.05
+    pts = []
+    for i in range(25):
+        u = i / 24
+        px = x - L / 2 + L * u
+        py = y + wig * size * 0.07 * math.sin(u * 7 - T * 5) * (1 - u * 0.6)
+        pts.append((px, py))
+    def width(u):
+        return size * (0.03 + 0.11 * math.sin(math.pi * min(1, u * 1.15)) ** 0.6) if u < 0.97 else size * 0.06
+    up, dn = [], []
+    for i, (px, py) in enumerate(pts):
+        u = i / 24
+        w = width(u)
+        up.append((px, py - w))
+        dn.append((px, py + w))
+    c.move_to(*up[0])
+    for q in up[1:]:
+        c.line_to(*q)
+    hx, hy = pts[-1]
+    c.curve_to(hx + size * 0.08, hy - size * 0.05, hx + size * 0.08, hy + size * 0.05, *dn[-1])
+    for q in reversed(dn):
+        c.line_to(*q)
+    c.close_path()
+    g = cairo.LinearGradient(0, y - size * 0.15, 0, y + size * 0.15)
+    g.add_color_stop_rgba(0, *top, a.alpha)
+    g.add_color_stop_rgba(1, *belly, a.alpha)
+    c.set_source(g)
+    c.fill_preserve()
+    c.set_source_rgba(*INK, a.alpha)
+    c.set_line_width(7)
+    c.stroke()
+    return pts
+
+
+def _eel(c, x, y, size, rot, a, T):
+    """An electric eel (a knifefish): long, dark olive with an orange belly; a row of power cells down its body
+    lights up tail to head on "eyes" (charging) and blazes on "zap"."""
+    c.save()
+    pts = _long_fish(c, x, y, size, a, T, (0.30, 0.32, 0.22), (0.95, 0.55, 0.20))
+    n = 16
+    for i in range(n):
+        px, py = pts[3 + i]
+        lit = 0.15
+        if a.glow >= 0:
+            lit = clamp(a.glow * 1.6 * n - i)
+        if a.zap >= 0:
+            lit = 1.0
+        c.save()
+        c.translate(px, py + size * 0.01)
+        _rr(c, -size * 0.022, -size * 0.035, size * 0.044, size * 0.07, size * 0.015)
+        c.set_source_rgba(lerp(0.55, 1.0, lit), lerp(0.55, 0.95, lit), lerp(0.40, 0.35, lit), a.alpha)
+        c.fill()
+        c.restore()
+        if lit > 0.5:
+            glow(c, px, py, size * 0.08, BOLT, 0.35 * lit)
+    hx, hy = pts[-1]
+    circle(c, hx - size * 0.04, hy - size * 0.035, size * 0.025, (1, 1, 1), alpha=a.alpha, stroke=INK, lw=3)
+    circle(c, hx - size * 0.035, hy - size * 0.035, size * 0.012, INK, alpha=a.alpha)
+    c.move_to(hx + size * 0.06, hy + size * 0.02)          # mouth
+    c.line_to(hx, hy + size * 0.03)
+    c.set_source_rgba(*INK, a.alpha)
+    c.set_line_width(4)
+    c.stroke()
+    c.restore()
+
+
+def _hagfish(c, x, y, size, rot, a, T):
+    """A hagfish: a long, pinkish-grey, slimy, eel-shaped fish with a row of slime pores and whiskers at the
+    front."""
+    c.save()
+    pts = _long_fish(c, x, y, size, a, T, (0.80, 0.55, 0.58), (0.95, 0.80, 0.78), wig=1.3)
+    for i in range(3, 22, 2):                               # slime pores
+        px, py = pts[i]
+        circle(c, px, py + size * 0.06, size * 0.012, (0.55, 0.30, 0.35), alpha=a.alpha)
+    hx, hy = pts[-1]
+    c.set_source_rgba(*INK, a.alpha)
+    c.set_line_width(4)
+    for k in (-1, 0, 1):                                    # whiskers
+        c.move_to(hx + size * 0.06, hy + k * size * 0.02)
+        c.line_to(hx + size * 0.13, hy + k * size * 0.05 + size * 0.01 * math.sin(T * 5 + k))
+        c.stroke()
+    circle(c, hx - size * 0.04, hy - size * 0.03, size * 0.018, INK, alpha=a.alpha)
+    c.restore()
+
+
 DRAWN = {"starfish": lambda c, x, y, s, rot, a, T: _starfish(c, x, y, s, rot, a, T, "starfish"),
          "starfish_blue": lambda c, x, y, s, rot, a, T: _starfish(c, x, y, s, rot, a, T, "starfish_blue"),
-         "soda_cup": _soda_cup, "popsicle": _popsicle, "mars": _mars}
+         "soda_cup": _soda_cup, "popsicle": _popsicle, "mars": _mars,
+         "archerfish": _archerfish, "eel": _eel, "hagfish": _hagfish}
 
 
 def _tag(c, st, a):
@@ -716,6 +1037,10 @@ def g_stage(c, st):
                          YELLOW, alpha=1 - p)
             elif f[0] == "speed":
                 _speed(c, *f[1:])
+            elif f[0] == "jet":
+                _jet(c, *f[1:])
+            elif f[0] == "zap":
+                _zap(c, *f[1:])
             elif f[0] == "slime":
                 _slime(c, *f[1:])
             elif f[0] == "star":
@@ -734,8 +1059,60 @@ def g_stage(c, st):
 
 
 def _ground(c, st):
-    """A soft shadow line the animals stand on, so the stage reads as one place."""
+    """A soft shadow line the animals stand on, so the stage reads as one place; optional water and branch."""
+    wy = st.sc.get("water_y")
+    if wy:
+        T = st.T
+        c.save()
+        c.move_to(0, H)
+        for i in range(0, W + 41, 40):
+            c.line_to(i, wy + 10 * math.sin(i / 70 + T * 2.2))
+        c.line_to(W, H)
+        c.close_path()
+        g = cairo.LinearGradient(0, wy, 0, H)
+        g.add_color_stop_rgba(0, 0.25, 0.62, 0.82, 0.55)
+        g.add_color_stop_rgba(1, 0.05, 0.25, 0.45, 0.75)
+        c.set_source(g)
+        c.fill()
+        c.set_line_width(7)
+        c.set_source_rgba(1, 1, 1, 0.75)
+        for i in range(0, W + 1, 40):
+            y = wy + 10 * math.sin(i / 70 + T * 2.2)
+            (c.move_to if i == 0 else c.line_to)(i, y)
+        c.stroke()
+        for j in range(8):                               # light rays and bubbles under the surface
+            u = (T * 0.25 + j * 0.13) % 1.0
+            circle(c, 120 + j * 120 + 20 * math.sin(T + j), lerp(wy + 600, wy + 30, u), 6 + j % 3 * 3,
+                   (1, 1, 1), alpha=0.5 * (1 - u))
+        c.restore()
+    br = st.sc.get("branch")
+    if br:
+        x0, y, x1 = br
+        c.save()
+        c.set_line_cap(cairo.LINE_CAP_ROUND)
+        c.set_source_rgb(0.42, 0.27, 0.14)
+        c.set_line_width(26)
+        c.move_to(x0, y - 30)
+        c.curve_to(lerp(x0, x1, 0.35), y - 10, lerp(x0, x1, 0.7), y + 12, x1, y)
+        c.stroke()
+        for j in range(5):                               # leaves hanging off it, swaying
+            lx = lerp(x0, x1, 0.12 + j * 0.2)
+            ly = y + 8 + 5 * math.sin(st.T * 1.5 + j)
+            c.save()
+            c.translate(lx, ly)
+            c.rotate(0.6 + 0.15 * math.sin(st.T * 1.5 + j) + (j % 2) * 0.9)
+            c.scale(1, 0.42)
+            c.arc(0, 46, 46, 0, 2 * math.pi)
+            c.restore()
+            c.set_source_rgb(0.30, 0.66, 0.28)
+            c.fill_preserve()
+            c.set_source_rgb(0.12, 0.35, 0.12)
+            c.set_line_width(4)
+            c.stroke()
+        c.restore()
     y = st.sc.get("_ground", 1000)
+    if wy:
+        return
     c.save()
     c.set_source_rgba(0, 0, 0, 0.10)
     c.save()
@@ -753,7 +1130,8 @@ EVENT_KEYS = {"enter": ("id", "emoji", "x", "y"), "tag": ("id", "text"), "untag"
               "move": ("id", "x", "y"), "lunge": ("id", "to"), "kick": ("id", "to", "x", "y"),
               "swallow": ("id", "by"), "blast": ("id",), "spit": ("id", "x", "y"), "spray": ("id", "x", "y"),
               "note": ("text", "x", "y"), "stamp": ("text", "on"), "eyes": ("id",), "eyesoff": ("id",),
-              "wander": ("id", "x", "y")}
+              "wander": ("id", "x", "y"), "shoot": ("id", "to", "x", "y"), "zap": ("id",), "goo": ("id",),
+              "exit": ("id",)}
 
 
 def emojis(sc) -> list:
@@ -779,12 +1157,14 @@ def link(script: dict) -> None:
             said = [(t, 0.0) for line in sc.get("lines", []) for t in sync.tokens(line)]
             if not sync.spoken_at(ev["say"], said):
                 raise ValueError(f"g_stage: scene {idx} beat {j}: '{ev['say']}' is never said in that scene")
+            if kind in ("lunge", "kick", "shoot") and ev["to"] not in ids:
+                raise ValueError(f"g_stage: scene {idx} beat {j} ({kind}): no actor {ev['to']!r} to hit")
             if kind == "enter":
                 ids.add(ev["id"])
                 if ev["emoji"].startswith("draw:") and ev["emoji"][5:] not in DRAWN:
                     raise ValueError(f"g_stage: scene {idx} beat {j}: no drawn animal {ev['emoji']!r}")
             elif kind in ("tag", "untag", "move", "lunge", "kick", "swallow", "blast", "spit", "spray", "eyes",
-                          "eyesoff", "wander") and ev["id"] not in ids:
+                          "eyesoff", "wander", "shoot", "zap", "goo", "exit") and ev["id"] not in ids:
                 raise ValueError(f"g_stage: scene {idx} beat {j} ({kind}): no actor {ev['id']!r} yet")
         sc["_prior"] = list(prior)
         prior += sc["beats"]

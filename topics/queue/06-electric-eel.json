@@ -9,7 +9,7 @@
  "lines": [
   "Do you know which fish can zap harder than the plug in your wall? It is hiding a secret battery!",
   "Its body is packed with thousands of tiny power cells... lined up... charging...",
-  "Boom! Up to eight hundred volts in one zap! And the electric eel is not even an eel, it is a knifefish. Now you know the living battery of the river!"
+  "Boom! Up to 800 volts in one zap! And the electric eel is not even an eel, it is a knifefish. Now you know the living battery of the river!"
  ],
  "scenes": [
   {
@@ -58,5 +58,98 @@
    "answer": "LIVING BATTERY OF THE RIVER"
   }
  },
- "draw_source": "autoplan"
+ "draw_source": "autoplan",
+ "stage": {
+  "theme": "reef",
+  "hook": {
+   "gus_mood": "smile",
+   "beats": [
+    {
+     "do": "enter",
+     "id": "eel",
+     "emoji": "draw:eel",
+     "x": 640,
+     "y": 640,
+     "size": 500,
+     "from": "left",
+     "say": "fish"
+    },
+    {
+     "do": "enter",
+     "id": "plug",
+     "emoji": "🔌",
+     "x": 780,
+     "y": 1080,
+     "size": 210,
+     "from": "pop",
+     "say": "plug"
+    },
+    {
+     "do": "note",
+     "text": "A SECRET BATTERY?",
+     "x": 600,
+     "y": 1290,
+     "style": "question",
+     "say": "battery",
+     "max_w": 560
+    }
+   ]
+  },
+  "middle": {
+   "beats": [
+    {
+     "do": "note",
+     "text": "THOUSANDS",
+     "x": 420,
+     "y": 1090,
+     "style": "pop",
+     "say": "thousands"
+    },
+    {
+     "do": "tag",
+     "id": "eel",
+     "text": "POWER CELLS",
+     "say": "cells"
+    },
+    {
+     "do": "eyes",
+     "id": "eel",
+     "say": "charging"
+    }
+   ]
+  },
+  "payoff": {
+   "gus_mood": "smile",
+   "beats": [
+    {
+     "do": "zap",
+     "id": "eel",
+     "say": "boom"
+    },
+    {
+     "do": "note",
+     "text": "800 VOLTS",
+     "x": 430,
+     "y": 1110,
+     "style": "pop",
+     "say": "volts"
+    },
+    {
+     "do": "tag",
+     "id": "eel",
+     "text": "KNIFEFISH",
+     "say": "knifefish"
+    },
+    {
+     "do": "note",
+     "text": "A LIVING BATTERY",
+     "x": 600,
+     "y": 1400,
+     "style": "answer",
+     "say": "living",
+     "max_w": 560
+    }
+   ]
+  }
+ }
 }

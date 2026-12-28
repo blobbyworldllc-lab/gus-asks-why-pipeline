@@ -19,6 +19,7 @@ import os
 
 import emoji as EM
 import layout as LY
+import styles as STY
 from kit import *  # noqa: F401,F403
 
 WHITE = (1.0, 1.0, 1.0)
@@ -653,8 +654,12 @@ def world(c, st, push=0.06, cy=H * 0.5, pan=None):
         push, pan = 0.0, 0
     pan_px = (12 if i % 2 else -12) if pan is None else pan
     camera(c, st, push=push, cy=cy, pan=pan_px)
-    BACKDROPS[st.sc.get("_theme", "sky")](c, st)
-    depth(c, st, pan_px)
+    look = st.sc.get("_style")
+    if look in STY.BACKDROP:                       # an art style (styles.py) brings its own backdrop and motion
+        STY.BACKDROP[look](c, st)
+    else:
+        BACKDROPS[st.sc.get("_theme", "sky")](c, st)
+        depth(c, st, pan_px)
     yield
     c.restore()
 
@@ -1688,6 +1693,11 @@ def prepare(script: dict) -> None:
     theme = script.get("theme", "sky")
     if theme not in THEMES:
         raise ValueError(f"generic: unknown theme {theme!r} (use one of {', '.join(THEMES)})")
+    look = script.get("style")
+    if look is not None and look not in STY.STYLES:
+        raise ValueError(f"generic: unknown style {look!r} (use one of {', '.join(STY.STYLES)})")
+    if look == "vector":
+        os.environ["FLUENT3D"] = "0"               # the flat look uses flat emoji art
     need = {"👍", "💭"}
     story_i = 0
     for idx, sc in enumerate(script["scenes"]):
@@ -1709,6 +1719,7 @@ def prepare(script: dict) -> None:
             raise ValueError(f"generic: scene {idx} ({p}) has no narration lines")
         sc.setdefault("cap_y", 0.15)
         sc["_theme"] = theme
+        sc["_style"] = look
         sc["_i"] = story_i
         if theme == "ocean":
             sc.setdefault("sea", 0.55)
