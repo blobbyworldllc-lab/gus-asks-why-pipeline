@@ -1,6 +1,6 @@
 # Gus Asks Why database
 
-Updated 2026-12-27 23:51 ET by `topics/build_db.py` (runs by itself after every Short and refill).
+Updated 2026-12-28 00:54 ET by `topics/build_db.py` (runs by itself after every Short and refill).
 
 | Status | Scripts |
 |---|---|
@@ -30,7 +30,7 @@ The daily run makes these from the top, two a day (12:00 PM and 6:30 PM ET). Bef
 | 12 | 2027-01-02 | 18:30 | everyday things | Why are life jackets bright orange? | everyday object reason, like lighthouse colors (1.3K) | `queue/12-life-jacket-orange.json` |
 | 13 | 2027-01-03 | 12:00 | what if | What if the Sun disappeared? | what if, like his pick: oxygen-vanishing video (Dec 16) | `queue/13-what-if-sun-vanished.json` |
 | 14 | 2027-01-03 | 18:30 | inventions | How does a submarine sink and float back up? | how a machine works, like microwave (1K) | `queue/14-submarine-dive.json` |
-| 15 | 2027-01-04 | 12:00 | animals | How Does This Fish Hit Bugs From 5 Feet Away? | Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake) | `queue/15-archerfish.json` |
+| 15 | 2027-01-04 | 12:00 | animals | How Does The Archerfish Hit Bugs 5 Feet Away? | Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake) | `queue/15-archerfish.json` |
 | 16 | 2027-01-04 | 18:30 | places | Why do you float so easily in the Dead Sea? | places: surprising reason behind something kids know | `queue/16-dead-sea-float.json` |
 | 17 | 2027-01-05 | 12:00 | what if | What if you jumped into a tunnel through the Earth? | what if, like his pick: oxygen-vanishing video (Dec 16) | `queue/17-what-if-tunnel-through-earth.json` |
 | 18 | 2027-01-05 | 18:30 | inventions | How was the Slinky invented by accident? | inventions: surprising reason behind something kids know | `queue/18-slinky-accident.json` |
@@ -46,7 +46,7 @@ The daily run makes these from the top, two a day (12:00 PM and 6:30 PM ET). Bef
 
 ## Channel results
 
-Views read 2026-12-28 04:47Z (YouTube Data API + YouTube Analytics API). Refreshed by itself every day.
+Views read 2026-12-28 05:48Z (YouTube Data API + YouTube Analytics API). Refreshed by itself every day.
 
 | Views | Title | Video |
 |---|---|---|
@@ -65,8 +65,8 @@ Views read 2026-12-28 04:47Z (YouTube Data API + YouTube Analytics API). Refresh
 | 962 | How does a starfish with no brain find its way home? | [4-Lt4SVq48w](https://youtube.com/shorts/4-Lt4SVq48w) |
 | 945 | Why do we yawn when we see someone else yawn? | [Wg6L4_L9MXI](https://youtube.com/shorts/Wg6L4_L9MXI) |
 | 943 | Why doesn't your stomach acid digest your own stomach? | [ZG64bjPmdSA](https://youtube.com/shorts/ZG64bjPmdSA) |
-| 878 | Why do we say hello when we answer the phone? | [T3sCbR8JEUI](https://youtube.com/shorts/T3sCbR8JEUI) |
-| 815 | Why do airplane windows have a tiny hole? | [3yTIEbtz1Ug](https://youtube.com/shorts/3yTIEbtz1Ug) |
+| 875 | Why do we say hello when we answer the phone? | [T3sCbR8JEUI](https://youtube.com/shorts/T3sCbR8JEUI) |
+| 846 | Why do airplane windows have a tiny hole? | [3yTIEbtz1Ug](https://youtube.com/shorts/3yTIEbtz1Ug) |
 | 548 | Why do solar flares happen on the Sun? | [6MBE6p7_vtc](https://youtube.com/shorts/6MBE6p7_vtc) |
 | 377 | Why does this beetle shoot boiling spray from its bottom? | [YRtxTZx8lV8](https://youtube.com/shorts/YRtxTZx8lV8) |
 | 356 | How do rangers predict Old Faithful in Yellowstone? | [Ltx74vUPK8I](https://youtube.com/shorts/Ltx74vUPK8I) |
@@ -74,10 +74,10 @@ Views read 2026-12-28 04:47Z (YouTube Data API + YouTube Analytics API). Refresh
 | 212 | Why can't quicksand actually pull you all the way under? | [0Zrx-YI3uWw](https://youtube.com/shorts/0Zrx-YI3uWw) |
 | 194 | Why is space pitch black when the sun is right there? | [eD6ajtjBAuw](https://youtube.com/shorts/eD6ajtjBAuw) |
 | 193 | Why do your feet get pins and needles when they fall asleep? | [UABSTzOLu8c](https://youtube.com/shorts/UABSTzOLu8c) |
+| 169 | Why can't you tickle yourself? | [vRYgK2LQnng](https://youtube.com/shorts/vRYgK2LQnng) |
 | 167 | How does the ocean glow neon blue at night? | [TZFebHWVG20](https://youtube.com/shorts/TZFebHWVG20) |
+| 161 | Why does honey never go bad? | [vQAb-xd4TDM](https://youtube.com/shorts/vQAb-xd4TDM) |
 | 157 | How do chameleons actually change color? | [10usT8Nat1Y](https://youtube.com/shorts/10usT8Nat1Y) |
-| 147 | Why can't you tickle yourself? | [vRYgK2LQnng](https://youtube.com/shorts/vRYgK2LQnng) |
-| 141 | Why does honey never go bad? | [vQAb-xd4TDM](https://youtube.com/shorts/vQAb-xd4TDM) |
 | 126 | Why do people get carsick when reading? | [WbiczkweaKs](https://youtube.com/shorts/WbiczkweaKs) |
 | 107 | Why does Australia's Uluru change colors? | [CIHr7Er-eUk](https://youtube.com/shorts/CIHr7Er-eUk) |
 | 103 | Why are flamingos pink? They aren't born that way | [iw9KMGOmqo0](https://youtube.com/shorts/iw9KMGOmqo0) |
@@ -140,7 +140,7 @@ Views read 2026-12-28 04:47Z (YouTube Data API + YouTube Analytics API). Refresh
 | 26 | queued | planned 2027-01-02 | 18:30 | Why are life jackets bright orange? |  | `queue/12-life-jacket-orange.json` |
 | 27 | queued | planned 2027-01-03 | 12:00 | What if the Sun disappeared? |  | `queue/13-what-if-sun-vanished.json` |
 | 28 | queued | planned 2027-01-03 | 18:30 | How does a submarine sink and float back up? |  | `queue/14-submarine-dive.json` |
-| 29 | queued | planned 2027-01-04 | 12:00 | How Does This Fish Hit Bugs From 5 Feet Away? |  | `queue/15-archerfish.json` |
+| 29 | queued | planned 2027-01-04 | 12:00 | How Does The Archerfish Hit Bugs 5 Feet Away? |  | `queue/15-archerfish.json` |
 | 30 | queued | planned 2027-01-04 | 18:30 | Why do you float so easily in the Dead Sea? |  | `queue/16-dead-sea-float.json` |
 | 31 | queued | planned 2027-01-05 | 12:00 | What if you jumped into a tunnel through the Earth? |  | `queue/17-what-if-tunnel-through-earth.json` |
 | 32 | queued | planned 2027-01-05 | 18:30 | How was the Slinky invented by accident? |  | `queue/18-slinky-accident.json` |
@@ -291,7 +291,7 @@ _Uploaded with a publish time; goes public at the slot._
 
 _Uploaded with a publish time; goes public at the slot._
 
-**Views:** 147
+**Views:** 169
 
 | Scene | Narration | Caption |
 |---|---|---|
@@ -305,7 +305,7 @@ _Uploaded with a publish time; goes public at the slot._
 
 _Uploaded with a publish time; goes public at the slot._
 
-**Views:** 141
+**Views:** 161
 
 | Scene | Narration | Caption |
 |---|---|---|
@@ -324,7 +324,7 @@ _Uploaded with a publish time; goes public at the slot._
 
 _Uploaded with a publish time; goes public at the slot._
 
-**Views:** 878
+**Views:** 875
 
 | Scene | Narration | Caption |
 |---|---|---|
@@ -343,7 +343,7 @@ _Uploaded with a publish time; goes public at the slot._
 
 _Uploaded with a publish time; goes public at the slot._
 
-**Views:** 815
+**Views:** 846
 
 | Scene | Narration | Caption |
 |---|---|---|
@@ -561,16 +561,16 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 - To dive, the tanks are flooded with seawater, making the submarine heavier.
 - To rise, compressed air blows the water out, making it lighter so it floats up.
 
-### 29. How Does This Fish Hit Bugs From 5 Feet Away?
+### 29. How Does The Archerfish Hit Bugs 5 Feet Away?
 
 **Status:** queued · **Date:** 2027-01-04 · **Slot:** 12:00 ET · **File:** `queue/15-archerfish.json`
 
 | Scene | Narration | Caption |
 |---|---|---|
 | 1 | How does the archerfish hit a bug 5 feet away... with nothing but water? | A fish that shoots bugs? |
-| 2 | It presses its tongue into a groove in its mouth to make a water pipe... then squeezes its gill covers shut, and the pressure builds. | Aim... wait... |
+| 2 | It presses its tongue into a groove in its mouth... and makes a tiny water pipe. Then it snaps its gill flaps shut to push the water out! | Aim... wait... |
 | 3 | Fire! Smack! The bug falls right into its mouth... knocked down by a jet going 9 miles an hour, as fast as a bike! | POP! Lunch! |
-| 4 | How does it hit so hard? It squirts slow at first, then faster... so the back of the jet catches the front and lands as one heavy blob. All from 5 feet away! |  |
+| 4 | How does it hit so hard? It squirts slow at first, then faster... so the back of the jet catches the front. They smash the bug as one heavy blob... from 5 feet away! |  |
 
 **Facts:**
 - {'claim': 'Archerfish shoot streams of water accurately as far as 150 cm (5 ft).', 'source': 'https://www.aquariumofpacific.org/onlinelearningcenter/species/banded_archerfish'}
@@ -723,7 +723,7 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 | 1 | Why do sharks give up on the hagfish? It has no jaws, no scales... it looks like an easy meal! | A bucket of super goo? |
 | 2 | But when the shark bites, the water turns to slime in under half a second! | Threads grab the water... |
 | 3 | How? The hagfish squirts out tiny balls of thread. | BURST! Shark spits it out! |
-| 4 | In the water they unroll like yarn into a net that traps the water... so the slime swells 10,000 times bigger. |  |
+| 4 | In the water, they unroll like yarn into a net that holds the water. So the slime swells 10,000 times bigger! |  |
 | 5 | The slime fills the shark's mouth and gills... so it swims off gagging. That's why sharks give up on the hagfish: it's too slimy to eat! |  |
 
 **Facts:**
@@ -901,7 +901,7 @@ No idea marked posted, held or deleted is ever made again, and neither is a near
 | Why is ship speed measured in knots? | queued | 2027-01-02 |  | nautical word origin, like port and starboard (1.3K) | `queue/11-ship-knots.json` |
 | How does a submarine sink and float back up? | queued | 2027-01-03 |  | how a machine works, like microwave (1K) | `queue/14-submarine-dive.json` |
 | What if the Sun disappeared? | queued | 2027-01-03 |  | what if | `queue/13-what-if-sun-vanished.json` |
-| How Does This Fish Hit Bugs From 5 Feet Away? | queued | 2027-01-04 |  | animal trick | `queue/15-archerfish.json` |
+| How Does The Archerfish Hit Bugs 5 Feet Away? | queued | 2027-01-04 |  | animal trick | `queue/15-archerfish.json` |
 | Why do you float so easily in the Dead Sea? | queued | 2027-01-04 |  | places: surprising reason | `queue/16-dead-sea-float.json` |
 | How was the Slinky invented by accident? | queued | 2027-01-05 |  | inventions: surprising reason | `queue/18-slinky-accident.json` |
 | What if you jumped into a tunnel through the Earth? | queued | 2027-01-05 |  | what if | `queue/17-what-if-tunnel-through-earth.json` |

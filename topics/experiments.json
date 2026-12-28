@@ -1,17 +1,17 @@
 {
- "updated": "2026-12-28 04:51Z",
+ "updated": "2026-12-28 05:54Z",
  "scored_shorts": 47,
  "alarm": {
   "state": "ok",
-  "median_last7": 147,
+  "median_last7": 169,
   "median_prior7": 45.0,
-  "change_pct": 226.7
+  "change_pct": 275.6
  },
  "factors": {
   "slot": {
    "12:00": {
     "n": 4,
-    "median": 4.575,
+    "median": 4.021,
     "status": "best"
    },
    "18:30": {
@@ -33,7 +33,7 @@
    },
    "long": {
     "n": 2,
-    "median": 4.163,
+    "median": 3.634,
     "status": "best"
    }
   },
@@ -45,7 +45,7 @@
    },
    "direct question": {
     "n": 1,
-    "median": 0.109,
+    "median": 0.107,
     "status": "testing"
    },
    "fact first, then question": {
@@ -72,7 +72,7 @@
    },
    "what if": {
     "n": 1,
-    "median": 0.109,
+    "median": 0.107,
     "status": "testing"
    },
    "other": {
@@ -134,7 +134,7 @@
    },
    "what if": {
     "n": 1,
-    "median": 0.109,
+    "median": 0.107,
     "status": "testing"
    }
   },

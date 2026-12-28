@@ -151,5 +151,46 @@
     }
    ]
   }
+ },
+ "gate1": {
+  "lines_hash": "59e3337e8b70a137",
+  "date": "2026-12-28",
+  "rubric": "v2",
+  "reviewers": {
+   "panel-a": {
+    "overall": 5.9,
+    "items": {
+     "topic_potential": 8,
+     "hook": 5,
+     "what": 8,
+     "number": 6.5,
+     "how": 6,
+     "interesting": 6.5,
+     "clarity": 6,
+     "dialogue": 5.5,
+     "payoff_loop": 4.5,
+     "storyboard": 6.5
+    }
+   },
+   "panel-b": {
+    "overall": 5.95,
+    "items": {
+     "topic_potential": 7.5,
+     "hook": 5,
+     "what": 7.5,
+     "number": 6.5,
+     "how": 5.5,
+     "interesting": 6.5,
+     "clarity": 5.5,
+     "dialogue": 5,
+     "payoff_loop": 4.5,
+     "storyboard": 6
+    }
+   }
+  },
+  "weaker_than": [
+   "Kurzgesagt 'Something in Your Kitchen Emits Antimatter': theirs keeps one idea; ours adds a second fact (knifefish) on top of the answer, 800 volts has no source (facts empty), and the power cells are only a tag, never shown stacking up.",
+   "Could Ancient Armor Stop Bullets?: theirs tests one claim; ours says 'charging' instead of how the cells stack up, adds a knifefish second fact, and the 800 volts has no source in facts."
+  ]
  }
 }

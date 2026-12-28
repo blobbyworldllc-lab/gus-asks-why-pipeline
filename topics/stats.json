@@ -1,22 +1,22 @@
 {
- "checked": "2026-12-28 04:47Z",
+ "checked": "2026-12-28 05:48Z",
  "source": "YouTube Data API + YouTube Analytics API",
  "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
- "subscribers": 32,
+ "subscribers": 31,
  "videos": {
   "3yTIEbtz1Ug": {
    "title": "Why do airplane windows have a tiny hole?",
    "published": "2026-12-27",
    "privacy": "public",
-   "views": 815,
-   "likes": 11,
+   "views": 846,
+   "likes": 10,
    "comments": 0
   },
   "T3sCbR8JEUI": {
    "title": "Why do we say hello when we answer the phone?",
    "published": "2026-12-27",
    "privacy": "public",
-   "views": 878,
+   "views": 875,
    "likes": 10,
    "comments": 0
   },
@@ -24,7 +24,7 @@
    "title": "Why does honey never go bad?",
    "published": "2026-12-26",
    "privacy": "public",
-   "views": 141,
+   "views": 161,
    "likes": 4,
    "comments": 0
   },
@@ -32,7 +32,7 @@
    "title": "Why can't you tickle yourself?",
    "published": "2026-12-26",
    "privacy": "public",
-   "views": 147,
+   "views": 169,
    "likes": 2,
    "comments": 0
   },

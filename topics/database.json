@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27 23:51 ET",
+ "updated": "2026-12-28 00:54 ET",
  "counts": {
   "posted": 12,
   "held": 1,
@@ -123,7 +123,7 @@
    "scripts": [
     "used/2026-12-26-1200-00a-cant-tickle-yourself.json"
    ],
-   "views": 147
+   "views": 169
   },
   {
    "id": "00b-honey-never-spoils",
@@ -136,7 +136,7 @@
    "scripts": [
     "used/2026-12-26-1830-00b-honey-never-spoils.json"
    ],
-   "views": 141
+   "views": 161
   },
   {
    "id": "00a-phone-hello",
@@ -149,7 +149,7 @@
    "scripts": [
     "used/2026-12-27-1200-00a-phone-hello.json"
    ],
-   "views": 878
+   "views": 875
   },
   {
    "id": "00b-airplane-window-hole",
@@ -162,7 +162,7 @@
    "scripts": [
     "used/2026-12-27-1830-00b-airplane-window-hole.json"
    ],
-   "views": 815
+   "views": 846
   },
   {
    "id": "onion",
@@ -359,7 +359,7 @@
   },
   {
    "id": "archerfish",
-   "title": "How Does This Fish Hit Bugs From 5 Feet Away?",
+   "title": "How Does The Archerfish Hit Bugs 5 Feet Away?",
    "status": "queued",
    "date": "2027-01-04",
    "video_id": "",
@@ -1738,7 +1738,7 @@
    "video_id": "vRYgK2LQnng",
    "topic": "00a-cant-tickle-yourself",
    "note": "Uploaded with a publish time; goes public at the slot.",
-   "views": 147
+   "views": 169
   },
   {
    "file": "used/2026-12-26-1830-00b-honey-never-spoils.json",
@@ -1780,7 +1780,7 @@
    "video_id": "vQAb-xd4TDM",
    "topic": "00b-honey-never-spoils",
    "note": "Uploaded with a publish time; goes public at the slot.",
-   "views": 141
+   "views": 161
   },
   {
    "file": "used/2026-12-27-1200-00a-phone-hello.json",
@@ -1822,7 +1822,7 @@
    "video_id": "T3sCbR8JEUI",
    "topic": "00a-phone-hello",
    "note": "Uploaded with a publish time; goes public at the slot.",
-   "views": 878
+   "views": 875
   },
   {
    "file": "used/2026-12-27-1830-00b-airplane-window-hole.json",
@@ -1860,7 +1860,7 @@
    "video_id": "3yTIEbtz1Ug",
    "topic": "00b-airplane-window-hole",
    "note": "Uploaded with a publish time; goes public at the slot.",
-   "views": 815
+   "views": 846
   },
   {
    "file": "queue/00a-steel-ship-floats.json",
@@ -2406,13 +2406,13 @@
   },
   {
    "file": "queue/15-archerfish.json",
-   "title": "How Does This Fish Hit Bugs From 5 Feet Away?",
+   "title": "How Does The Archerfish Hit Bugs 5 Feet Away?",
    "status": "queued",
    "lines": [
     "How does the archerfish hit a bug 5 feet away... with nothing but water?",
-    "It presses its tongue into a groove in its mouth to make a water pipe... then squeezes its gill covers shut, and the pressure builds.",
+    "It presses its tongue into a groove in its mouth... and makes a tiny water pipe. Then it snaps its gill flaps shut to push the water out!",
     "Fire! Smack! The bug falls right into its mouth... knocked down by a jet going 9 miles an hour, as fast as a bike!",
-    "How does it hit so hard? It squirts slow at first, then faster... so the back of the jet catches the front and lands as one heavy blob. All from 5 feet away!"
+    "How does it hit so hard? It squirts slow at first, then faster... so the back of the jet catches the front. They smash the bug as one heavy blob... from 5 feet away!"
    ],
    "scenes": [
     {
@@ -2858,7 +2858,7 @@
     "Why do sharks give up on the hagfish? It has no jaws, no scales... it looks like an easy meal!",
     "But when the shark bites, the water turns to slime in under half a second!",
     "How? The hagfish squirts out tiny balls of thread.",
-    "In the water they unroll like yarn into a net that traps the water... so the slime swells 10,000 times bigger.",
+    "In the water, they unroll like yarn into a net that holds the water. So the slime swells 10,000 times bigger!",
     "The slime fills the shark's mouth and gills... so it swims off gagging. That's why sharks give up on the hagfish: it's too slimy to eat!"
    ],
    "scenes": [
@@ -3343,24 +3343,24 @@
   }
  ],
  "channel": {
-  "checked": "2026-12-28 04:47Z",
+  "checked": "2026-12-28 05:48Z",
   "source": "YouTube Data API + YouTube Analytics API",
   "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
-  "subscribers": 32,
+  "subscribers": 31,
   "videos": {
    "3yTIEbtz1Ug": {
     "title": "Why do airplane windows have a tiny hole?",
     "published": "2026-12-27",
     "privacy": "public",
-    "views": 815,
-    "likes": 11,
+    "views": 846,
+    "likes": 10,
     "comments": 0
    },
    "T3sCbR8JEUI": {
     "title": "Why do we say hello when we answer the phone?",
     "published": "2026-12-27",
     "privacy": "public",
-    "views": 878,
+    "views": 875,
     "likes": 10,
     "comments": 0
    },
@@ -3368,7 +3368,7 @@
     "title": "Why does honey never go bad?",
     "published": "2026-12-26",
     "privacy": "public",
-    "views": 141,
+    "views": 161,
     "likes": 4,
     "comments": 0
    },
@@ -3376,7 +3376,7 @@
     "title": "Why can't you tickle yourself?",
     "published": "2026-12-26",
     "privacy": "public",
-    "views": 147,
+    "views": 169,
     "likes": 2,
     "comments": 0
    },

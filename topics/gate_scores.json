@@ -1249,6 +1249,29 @@
      }
     }
    }
+  },
+  "5994f79bf4f40d86": {
+   "queue_file": "hagfish-slime",
+   "reviewers": {
+    "gemini": {
+     "overall": 6.4,
+     "items": {
+      "hook": 6.0,
+      "acting_motion": 6.5,
+      "steady_camera": 7.2,
+      "clarity": 7.0,
+      "pacing": 6.8,
+      "voice_sound": 6.5,
+      "payoff_loop": 5.8,
+      "title_frame0": 6.8
+     },
+     "fixes": [
+      "Tease the slime payoff or choking shark in frame 0 to create a stronger instant visual hook.",
+      "Clear the slime cloud and reset shark position at the final frame to ensure a seamless loop into frame 0.",
+      "Increase the visual contrast and scale of the thread unrolling callout to better demonstrate the expansion mechanism."
+     ]
+    }
+   }
   }
  }
 }
