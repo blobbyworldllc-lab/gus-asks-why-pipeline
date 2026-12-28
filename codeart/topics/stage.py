@@ -161,6 +161,8 @@ def build(st, t_now):
                                                            + ev.get("fall", 0))) if not prior else 9.0
         if kind == "enter" and ev.get("at") == 0 and not ev.get("from") in ("left", "right", "top"):
             u = 9.0                                   # placed at 0: already on stage in frame 0 (the hook frame)
+        if kind in ("note", "tag") and ev.get("at") == 0 and not prior:
+            u = 9.0                                   # a label placed at 0 is already readable in frame 0
         if u <= 0:
             continue
         p = clamp(u)
