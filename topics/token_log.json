@@ -46,5 +46,11 @@
   "short": "26-hagfish-slime",
   "what": "Claude final video review of v10",
   "claude_tokens": 188420
+ },
+ {
+  "date": "2026-12-28",
+  "short": "26-hagfish-slime",
+  "what": "Claude final video review of v12",
+  "claude_tokens": 185314
  }
 ]
