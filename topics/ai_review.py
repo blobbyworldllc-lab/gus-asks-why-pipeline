@@ -187,8 +187,71 @@ def run(queue: Path = ROOT / "topics" / "queue", per_run: int = PER_RUN, revs: d
     return done
 
 
+VIDEO_DIR = ROOT / "topics" / "video_review"   # one folder per rendered Short: packet.json + sheet.jpg + frame0.jpg
+
+
+def gemini_images(k: str, prompt: str, images: list[Path]) -> dict:
+    """One Gemini call with pictures (free tier): the prompt plus a few keyframe sheets, never a video."""
+    import base64
+    import refill
+    import requests
+    parts = [{"text": prompt}] + [{"inline_data": {"mime_type": "image/jpeg",
+                                                   "data": base64.b64encode(p.read_bytes()).decode()}} for p in images]
+    model = refill.pick_model(k)
+    r = requests.post(f"{refill.API}/models/{model}:generateContent", headers={"x-goog-api-key": k}, timeout=180,
+                      json={"contents": [{"parts": parts}],
+                            "generationConfig": {"responseMimeType": "application/json", "temperature": 0.2}})
+    r.raise_for_status()
+    return parse(r.json()["candidates"][0]["content"]["parts"][0]["text"])
+
+
+def video_packet(meta: dict) -> str:
+    gate2 = (ROOT / "topics" / "RUBRIC.md").read_text().split("## Gate 2")[1].split("## Calibration")[0]
+    return (f"## Gate 2{gate2}\n\nYou are an independent, strict video reviewer for the YouTube Shorts channel "
+            "'Gus Asks Why' (animated why/how fact Shorts, flat cartoon, narrator Gus; NOT a kids channel). The first "
+            "picture is 18 evenly spaced frames of the rendered Short (left to right, top to bottom), the second is "
+            "frame 0. Score EVERY Gate 2 line 0-10 and an overall (below 8 if any line is under 7.5), then up to 3 "
+            f"exact fixes.\n\nTitle: {meta.get('title')}\nNarration: {json.dumps(meta.get('lines'))}\n"
+            f"Timeline (scene start and length, s): {json.dumps(meta.get('timeline'))}\n\n"
+            'Reply as JSON: {"overall": x, "items": {"hook": x, ...every line...}, "fixes": ["..."]}')
+
+
+def video_run(folder: Path = VIDEO_DIR) -> list[str]:
+    """Free Gemini video review of each rendered Short whose keyframes were saved in topics/video_review/<topic>/
+    (packet.json with its script_hash). Marks go to gate_scores.json video[script_hash] as reviewer 'gemini'.
+    Gemini alone never passes the video gate: if it scores 8+, the one Claude final review is worth running."""
+    sec = _secrets()
+    k = sec.get("GEMINI_API_KEY") or ((sec.get("GEMINI_API_KEYS") or "").replace(",", " ").split() or [""])[0]
+    if not k or not folder.exists():
+        return []
+    scores, done = gates.load(), []
+    for d in sorted(p for p in folder.iterdir() if (p / "packet.json").exists()):
+        meta = json.loads((d / "packet.json").read_text())
+        entry = scores["video"].setdefault(meta["script_hash"], {"queue_file": d.name, "reviewers": {}})
+        if "gemini" in entry["reviewers"]:
+            continue
+        for attempt in (1, 2):
+            try:
+                m = gemini_images(k, video_packet(meta), [d / "sheet.jpg", d / "frame0.jpg"])
+                items = {i: float(m["items"][i]) for i in gates.VIDEO_RUBRIC if i in (m.get("items") or {})}
+                entry["reviewers"]["gemini"] = {"overall": float(m["overall"]), "items": items,
+                                                "fixes": [str(f) for f in m.get("fixes") or []][:3]}
+                done.append(d.name)
+                print(f"gemini video review of {d.name}: overall {m['overall']}")
+                break
+            except Exception as e:
+                print(f"gemini video review of {d.name} failed (try {attempt}): {type(e).__name__}: {str(e)[:160]}")
+    if done:
+        gates.SCORES.write_text(json.dumps(scores, indent=1, ensure_ascii=False))
+    return done
+
+
 def main() -> None:
     run()
+    try:
+        video_run()
+    except Exception as e:
+        print(f"free video review skipped: {type(e).__name__}: {e}")
 
 
 if __name__ == "__main__":

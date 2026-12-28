@@ -88,3 +88,18 @@ def test_github_models_falls_back_when_the_answer_is_not_json(monkeypatch):
     monkeypatch.setattr(ai_review, "_post", fake_post)
     assert ai_review.ask_openai(("https://models.github.ai/inference/chat/completions", "openai/gpt-4.1", "t"), "p") == {"overall": 8}
     assert calls[0][2] is True and calls[1][0].startswith("https://models.inference.ai.azure.com")
+
+
+def test_free_video_review_scores_saved_keyframes(tmp_path, monkeypatch):
+    d = tmp_path / "hagfish-slime"; d.mkdir()
+    (d / "packet.json").write_text(json.dumps({"script_hash": "abc", "title": "t", "lines": ["a"], "timeline": []}))
+    (d / "sheet.jpg").write_bytes(b"x"); (d / "frame0.jpg").write_bytes(b"x")
+    monkeypatch.setattr(gates, "SCORES", tmp_path / "scores.json")
+    monkeypatch.setenv("ALL_SECRETS", json.dumps({"GEMINI_API_KEY": "k"}))
+    monkeypatch.setattr(ai_review, "gemini_images",
+                        lambda k, p, imgs: {"overall": 8.2, "items": {i: 8.2 for i in gates.VIDEO_RUBRIC}})
+    assert ai_review.video_run(tmp_path) == ["hagfish-slime"]
+    s = json.loads((tmp_path / "scores.json").read_text())
+    assert s["video"]["abc"]["reviewers"]["gemini"]["overall"] == 8.2
+    assert not gates.video({"x": 1}, s)[0]                     # Gemini alone never passes the video gate
+    assert ai_review.video_run(tmp_path) == []                  # scored once per rendered version
