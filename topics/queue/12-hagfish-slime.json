@@ -305,5 +305,6 @@
   "number": 3,
   "payoff": 4,
   "loop": true
- }
+ },
+ "pinned": true
 }
