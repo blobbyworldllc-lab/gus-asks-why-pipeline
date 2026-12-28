@@ -1,295 +1,299 @@
 {
- "title": "How Does The Archerfish Hit Bugs 5 Feet Away?",
- "description": "How does the archerfish hit a bug 5 feet away with nothing but water?\n#Shorts #Why #ScienceFacts",
- "tags": [
-  "archerfish",
-  "animals",
-  "why"
- ],
- "lines": [
-  "How does the archerfish hit a bug 5 feet away... with nothing but water?",
-  "It presses its tongue into a groove in its mouth... and makes a tiny water pipe. Then it snaps its gill flaps shut to push the water out!",
-  "Fire! Smack! The bug falls right into its mouth... knocked down by a jet going 9 miles an hour, as fast as a bike!",
-  "How does it hit so hard? It squirts slow at first, then faster... so the back of the jet catches the front. They smash the bug as one heavy blob... from 5 feet away!"
- ],
- "scenes": [
-  {
-   "file": "scene1.mp4",
-   "seconds": 6,
-   "caption": "A fish that shoots bugs?"
-  },
-  {
-   "file": "scene2.mp4",
-   "seconds": 7,
-   "caption": "Aim... wait..."
-  },
-  {
-   "file": "scene3.mp4",
-   "seconds": 6,
-   "caption": "POP! Lunch!"
-  }
- ],
- "subject": "animals",
- "why_views": "Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake)",
- "draw": {
-  "theme": "reef",
-  "hook": {
-   "emoji": "💨",
-   "question": "FISH CAN SHOOT BUGS RIGHT?"
-  },
-  "middle": {
-   "painter": "g_chain",
-   "steps": [
-    {
-     "emoji": "💧",
-     "label": "ARCHERFISH AIMS"
-    },
-    {
-     "emoji": "👄",
-     "label": "SQUEEZES ITS MOUTH"
-    }
-   ]
-  },
-  "payoff": {
-   "emoji": "💡",
-   "answer": "SHARPSHOOTER OF THE RIVER"
-  }
- },
- "draw_source": "autoplan",
- "stage": {
-  "theme": "forest",
-  "water_y": 780,
-  "branch": [
-   540,
-   480,
-   1080
+  "title": "How Does The Archerfish Hit Bugs 5 Feet Away?",
+  "description": "How does the archerfish hit a bug 5 feet away with nothing but water?\n#Shorts #Why #ScienceFacts",
+  "tags": [
+    "archerfish",
+    "animals",
+    "why"
   ],
-  "hook": {
-   "gus_mood": "smile",
-   "gus_arm": "shrug",
-   "beats": [
-    {
-     "do": "enter",
-     "id": "fish",
-     "emoji": "draw:archerfish",
-     "x": 575,
-     "y": 975,
-     "size": 490,
-     "from": "pop",
-     "at": 0.0
-    },
-    {
-     "do": "enter",
-     "id": "bug",
-     "emoji": "🪲",
-     "x": 790,
-     "y": 430,
-     "size": 170,
-     "from": "pop",
-     "at": 0.0
-    },
-    {
-     "do": "tag",
-     "id": "fish",
-     "text": "ARCHERFISH",
-     "at": 0.0,
-     "dy": -170
-    },
-    {
-     "do": "eyes",
-     "id": "fish",
-     "say": "bug"
-    },
-    {
-     "do": "note",
-     "text": "5 FEET AWAY",
-     "x": 360,
-     "y": 610,
-     "style": "pop",
-     "size": 84,
-     "max_w": 520,
-     "at": 0.0
-    },
-    {
-     "do": "note",
-     "text": "HOW? JUST WATER?",
-     "x": 600,
-     "y": 1400,
-     "style": "question",
-     "size": 76,
-     "max_w": 560,
-     "at": 0.0
-    }
-   ]
-  },
-  "middle": {
-   "beats": [
-    {
-     "do": "panel",
-     "kind": "archer_mouth",
-     "x": 290,
-     "y": 540,
-     "r": 180,
-     "dur": 3.2,
-     "say": "presses",
-     "point": [
-      829.8,
-      994.6
-     ]
-    },
-    {
-     "do": "note",
-     "text": "TONGUE + GROOVE = PIPE",
-     "x": 610,
-     "y": 1360,
-     "style": "pop",
-     "say": "pipe",
-     "size": 60,
-     "max_w": 560
-    },
-    {
-     "do": "squeeze",
-     "id": "fish",
-     "say": "snaps",
-     "dur": 3.0
-    },
-    {
-     "do": "note",
-     "text": "GILL FLAPS SHUT",
-     "x": 770,
-     "y": 610,
-     "style": "pop",
-     "say": "shut",
-     "size": 72,
-     "max_w": 540
-    }
-   ]
-  },
-  "middle2": {
-   "beats": [
-    {
-     "do": "shoot",
-     "id": "fish",
-     "to": "bug",
-     "mouth": [
-      0.42,
-      -0.13
-     ],
-     "say": "fire",
-     "slow": 2.2,
-     "fall": 1.1,
-     "x": 815,
-     "y": 660
-    },
-    {
-     "do": "note",
-     "text": "SMACK!",
-     "x": 360,
-     "y": 560,
-     "style": "pop",
-     "say": "smack",
-     "size": 90,
-     "dur": 1.5
-    },
-    {
-     "do": "swallow",
-     "id": "bug",
-     "by": "fish",
-     "mouth": [
-      0.42,
-      -0.13
-     ],
-     "say": "falls",
-     "belly": null
-    },
-    {
-     "do": "note",
-     "text": "9 MPH = BIKE SPEED",
-     "x": 610,
-     "y": 1360,
-     "style": "pop",
-     "say": "miles",
-     "size": 66,
-     "max_w": 560
-    }
-   ]
-  },
-  "payoff": {
-   "gus_mood": "smile",
-   "gus_arm": "up",
-   "beats": [
-    {
-     "do": "panel",
-     "kind": "jet_merge",
-     "x": 300,
-     "y": 545,
-     "r": 188,
-     "dur": 8.0,
-     "say": "slow"
-    },
-    {
-     "do": "note",
-     "text": "ONE HEAVY BLOB",
-     "x": 610,
-     "y": 1360,
-     "style": "pop",
-     "say": "blob",
-     "size": 84,
-     "max_w": 560
-    },
-    {
-     "do": "enter",
-     "id": "bug2",
-     "emoji": "🪲",
-     "x": 790,
-     "y": 430,
-     "size": 170,
-     "from": "pop",
-     "say": "away"
-    }
-   ]
-  }
- },
- "facts": [
-  {
-   "claim": "Archerfish shoot streams of water accurately as far as 150 cm (5 ft).",
-   "source": "https://www.aquariumofpacific.org/onlinelearningcenter/species/banded_archerfish"
-  },
-  {
-   "claim": "A groove in the roof of the mouth and a thin tongue form a tube; jaw muscles and gill covers force the water out.",
-   "source": "https://www.aquariumofpacific.org/onlinelearningcenter/species/banded_archerfish"
-  },
-  {
-   "claim": "The jet leaves the mouth at about 2 m/s and its head speeds up to about 4 m/s (about 9 mph); the tail of the jet moves faster than the head, so water collects in the head (Vailati, Zinnato, Cerbino 2012, PLoS ONE 7(10): e47867).",
-   "source": "https://air.unimi.it/retrieve/dfa8b990-81ba-748b-e053-3a05fe0a3a96/journal.pone.0047867%20%281%29.pdf"
-  },
-  {
-   "claim": "Wild archerfish shoot up to about 2 m; well-practised fish hit 100% of targets within 65 cm.",
-   "source": "https://sites.nd.edu/biomechanics-in-the-wild/2019/03/06/__trashed-2/"
-  },
-  {
-   "claim": "The water starts out slow and increases in velocity as the fish's mouth stays open, like turning a valve; the jet's tail catches up to its tip.",
-   "source": "https://sites.nd.edu/biomechanics-in-the-wild/?p=359"
-  }
- ],
- "sources": [
-  "https://www.aquariumofpacific.org/onlinelearningcenter/species/banded_archerfish",
-  "https://www.aquariumofpacific.org/onlinelearningcenter/species/banded_archerfish",
-  "https://air.unimi.it/retrieve/dfa8b990-81ba-748b-e053-3a05fe0a3a96/journal.pone.0047867%20%281%29.pdf",
-  "https://sites.nd.edu/biomechanics-in-the-wild/2019/03/06/__trashed-2/",
-  "https://sites.nd.edu/biomechanics-in-the-wild/?p=359"
- ],
- "story": {
-  "setup": 0,
-  "problem": 0,
-  "build_up": [
-   1
+  "lines": [
+    "How does the archerfish hit a bug 5 feet away... with nothing but water?",
+    "It presses its tongue into a groove in its mouth... and makes a tiny water pipe.",
+    "Then it snaps its gill flaps shut. The water squirts slow at first, then faster... so the back of the jet catches the front!",
+    "Fire! It hits the bug as one heavy blob, going 9 miles an hour, as fast as a bike. Smack! The bug falls right into its mouth... from 5 feet away!"
   ],
-  "key_action": 2,
-  "reveal": 3,
-  "number": 2,
-  "payoff": 3,
-  "loop": true
- },
- "pinned": true
+  "scenes": [
+    {
+      "file": "scene1.mp4",
+      "seconds": 6,
+      "caption": "A fish that shoots bugs?"
+    },
+    {
+      "file": "scene2.mp4",
+      "seconds": 7,
+      "caption": "Aim... wait..."
+    },
+    {
+      "file": "scene3.mp4",
+      "seconds": 6,
+      "caption": "POP! Lunch!"
+    }
+  ],
+  "subject": "animals",
+  "why_views": "Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake)",
+  "draw": {
+    "theme": "reef",
+    "hook": {
+      "emoji": "💨",
+      "question": "FISH CAN SHOOT BUGS RIGHT?"
+    },
+    "middle": {
+      "painter": "g_chain",
+      "steps": [
+        {
+          "emoji": "💧",
+          "label": "ARCHERFISH AIMS"
+        },
+        {
+          "emoji": "👄",
+          "label": "SQUEEZES ITS MOUTH"
+        }
+      ]
+    },
+    "payoff": {
+      "emoji": "💡",
+      "answer": "SHARPSHOOTER OF THE RIVER"
+    }
+  },
+  "draw_source": "autoplan",
+  "stage": {
+    "theme": "forest",
+    "water_y": 780,
+    "branch": [
+      540,
+      480,
+      1080
+    ],
+    "hook": {
+      "gus_mood": "smile",
+      "gus_arm": "shrug",
+      "beats": [
+        {
+          "do": "enter",
+          "id": "fish",
+          "emoji": "draw:archerfish",
+          "x": 605,
+          "y": 985,
+          "size": 520,
+          "from": "pop",
+          "at": 0.0
+        },
+        {
+          "do": "enter",
+          "id": "bug",
+          "emoji": "🪲",
+          "x": 790,
+          "y": 430,
+          "size": 170,
+          "from": "pop",
+          "at": 0.0
+        },
+        {
+          "do": "tag",
+          "id": "fish",
+          "text": "ARCHERFISH",
+          "at": 0.0,
+          "dy": -170
+        },
+        {
+          "do": "eyes",
+          "id": "fish",
+          "say": "bug"
+        },
+        {
+          "do": "note",
+          "text": "5 FEET AWAY",
+          "x": 360,
+          "y": 610,
+          "style": "pop",
+          "size": 84,
+          "max_w": 520,
+          "at": 0.0
+        },
+        {
+          "do": "note",
+          "text": "HOW? JUST WATER?",
+          "x": 600,
+          "y": 1400,
+          "style": "question",
+          "size": 76,
+          "max_w": 560,
+          "at": 0.0
+        }
+      ]
+    },
+    "middle": {
+      "beats": [
+        {
+          "do": "panel",
+          "kind": "archer_mouth",
+          "x": 290,
+          "y": 540,
+          "r": 180,
+          "dur": 3.2,
+          "say": "presses",
+          "point": [
+            829.8,
+            994.6
+          ]
+        },
+        {
+          "do": "note",
+          "text": "TONGUE + GROOVE = PIPE",
+          "x": 610,
+          "y": 1360,
+          "style": "pop",
+          "say": "pipe",
+          "size": 60,
+          "max_w": 560
+        }
+      ]
+    },
+    "middle2": {
+      "gus_arm": "point",
+      "beats": [
+        {
+          "do": "squeeze",
+          "id": "fish",
+          "say": "snaps",
+          "dur": 1.6
+        },
+        {
+          "do": "note",
+          "text": "GILL FLAPS SHUT",
+          "x": 610,
+          "y": 1360,
+          "style": "pop",
+          "say": "shut",
+          "size": 72,
+          "max_w": 540
+        },
+        {
+          "do": "panel",
+          "kind": "jet_merge",
+          "x": 290,
+          "y": 543,
+          "r": 190,
+          "dur": 6.0,
+          "say": "slow"
+        }
+      ]
+    },
+    "payoff": {
+      "gus_mood": "smile",
+      "gus_arm": "up",
+      "beats": [
+        {
+          "do": "shoot",
+          "id": "fish",
+          "to": "bug",
+          "mouth": [
+            0.42,
+            -0.13
+          ],
+          "say": "fire",
+          "slow": 2.2,
+          "fall": 1.1,
+          "x": 815,
+          "y": 660
+        },
+        {
+          "do": "note",
+          "text": "ONE HEAVY BLOB",
+          "x": 610,
+          "y": 1360,
+          "style": "pop",
+          "say": "blob",
+          "size": 84,
+          "max_w": 560,
+          "off": "miles"
+        },
+        {
+          "do": "note",
+          "text": "SMACK!",
+          "x": 360,
+          "y": 560,
+          "style": "pop",
+          "say": "smack",
+          "size": 90,
+          "dur": 1.5,
+          "off": "mouth"
+        },
+        {
+          "do": "swallow",
+          "id": "bug",
+          "by": "fish",
+          "mouth": [
+            0.42,
+            -0.13
+          ],
+          "say": "falls",
+          "belly": null
+        },
+        {
+          "do": "note",
+          "text": "9 MPH = BIKE SPEED",
+          "x": 610,
+          "y": 1360,
+          "style": "pop",
+          "say": "miles",
+          "size": 66,
+          "max_w": 560
+        },
+        {
+          "do": "enter",
+          "id": "bug2",
+          "emoji": "🪲",
+          "x": 790,
+          "y": 430,
+          "size": 170,
+          "from": "pop",
+          "say": "away"
+        }
+      ]
+    }
+  },
+  "facts": [
+    {
+      "claim": "Archerfish shoot streams of water accurately as far as 150 cm (5 ft).",
+      "source": "https://www.aquariumofpacific.org/onlinelearningcenter/species/banded_archerfish"
+    },
+    {
+      "claim": "A groove in the roof of the mouth and a thin tongue form a tube; jaw muscles and gill covers force the water out.",
+      "source": "https://www.aquariumofpacific.org/onlinelearningcenter/species/banded_archerfish"
+    },
+    {
+      "claim": "The jet leaves the mouth at about 2 m/s and its head speeds up to about 4 m/s (about 9 mph); the tail of the jet moves faster than the head, so water collects in the head (Vailati, Zinnato, Cerbino 2012, PLoS ONE 7(10): e47867).",
+      "source": "https://air.unimi.it/retrieve/dfa8b990-81ba-748b-e053-3a05fe0a3a96/journal.pone.0047867%20%281%29.pdf"
+    },
+    {
+      "claim": "Wild archerfish shoot up to about 2 m; well-practised fish hit 100% of targets within 65 cm.",
+      "source": "https://sites.nd.edu/biomechanics-in-the-wild/2019/03/06/__trashed-2/"
+    },
+    {
+      "claim": "The water starts out slow and increases in velocity as the fish's mouth stays open, like turning a valve; the jet's tail catches up to its tip.",
+      "source": "https://sites.nd.edu/biomechanics-in-the-wild/?p=359"
+    }
+  ],
+  "sources": [
+    "https://www.aquariumofpacific.org/onlinelearningcenter/species/banded_archerfish",
+    "https://www.aquariumofpacific.org/onlinelearningcenter/species/banded_archerfish",
+    "https://air.unimi.it/retrieve/dfa8b990-81ba-748b-e053-3a05fe0a3a96/journal.pone.0047867%20%281%29.pdf",
+    "https://sites.nd.edu/biomechanics-in-the-wild/2019/03/06/__trashed-2/",
+    "https://sites.nd.edu/biomechanics-in-the-wild/?p=359"
+  ],
+  "story": {
+    "setup": 0,
+    "problem": 0,
+    "build_up": [
+      1,
+      2
+    ],
+    "key_action": 3,
+    "reveal": 2,
+    "number": 3,
+    "payoff": 3,
+    "loop": true
+  },
+  "pinned": true
 }
