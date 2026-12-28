@@ -116,3 +116,13 @@ def test_pacing_check():
 def test_staged_scripts_go_first():
     src = (ROOT / "topics" / "next.py").read_text()
     assert "queue = [p for p in queue if _staged(p)]" in src
+
+
+def test_emoji_art_prefers_fluent_3d_then_twemoji(monkeypatch, tmp_path):
+    import emoji as art                                           # codeart/emoji.py (the renderer's own module)
+    monkeypatch.setenv("TWEMOJI_DIR", str(tmp_path))
+    monkeypatch.setattr(art, "fluent_name", lambda ch: "globe showing europe-africa")
+    monkeypatch.setattr(art, "_download", lambda url: b"\x89PNG\r\n\x1a\n" + b"0" * 600 if "/3D/" in url else None)
+    assert art.fetch_fluent("🌍").name == "globe_showing_europe-africa.png"
+    monkeypatch.setenv("FLUENT3D", "0")
+    assert art.fetch_fluent("🌍") is None                        # switched off: the flat Twemoji is used

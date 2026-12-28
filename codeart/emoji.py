@@ -114,14 +114,106 @@ def fetch(ch: str) -> Path:
 _RASTER: dict = {}
 
 
+FLUENT = "https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/{folder}/{style}/{file}"
+
+
+def fluent_name(ch: str) -> str:
+    """CLDR short name as Fluent Emoji names its folders: "🌍" -> "globe showing europe-africa".
+    Asked of the pip "emoji" package in a clean subprocess (this file's own name, emoji.py, hides the package
+    inside the renderer), and cached on disk so each emoji is looked up once."""
+    import json
+    import subprocess
+    import sys
+    key = ch.strip()
+    cache = cache_dir() / "fluent_names.json"
+    names = {}
+    if cache.exists():
+        try:
+            names = json.loads(cache.read_text(encoding="utf-8"))
+        except ValueError:
+            names = {}
+    if key in names:
+        return names[key]
+    prog = ("import sys, json\ntry:\n    import emoji\nexcept ImportError:\n    import subprocess\n"
+            "    subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'emoji'], check=False)\n"
+            "    import emoji\nprint(emoji.demojize(sys.argv[1]))")
+    env = {k: v for k, v in os.environ.items() if k != "PYTHONPATH"}
+    try:
+        out = subprocess.run([sys.executable, "-c", prog, key], capture_output=True, text=True, cwd="/", env=env,
+                             timeout=120).stdout.strip()
+    except Exception:                                    # no package, no network: Twemoji is used
+        return ""
+    n = out.strip(":") if out.startswith(":") and out.endswith(":") else ""
+    n = n.replace("_", " ").lower()
+    names[key] = n
+    tmp = cache.with_suffix(".tmp")
+    tmp.write_text(json.dumps(names, ensure_ascii=False), encoding="utf-8")
+    os.replace(tmp, cache)
+    return n
+
+
+def fetch_fluent(ch: str) -> Path | None:
+    """Microsoft Fluent Emoji 3D art (MIT licence) for this emoji, cached; None when it has none or can't be
+    fetched (the flat Twemoji is used then). Owner's video rule: 3D instead of 2D in many places."""
+    if os.environ.get("FLUENT3D", "1") == "0":
+        return None
+    name = fluent_name(ch)
+    if not name:
+        return None
+    d = cache_dir() / "fluent"
+    d.mkdir(parents=True, exist_ok=True)
+    p = d / (name.replace(" ", "_") + ".png")
+    miss = p.with_suffix(".none")
+    if p.exists() and p.stat().st_size > 500:
+        return p
+    if miss.exists():
+        return None
+    folder = urllib.request.quote(name[:1].upper() + name[1:])
+    stem = name.replace(" ", "_")
+    for style, file in (("3D", f"{stem}_3d.png"), ("Default/3D", f"{stem}_3d_default.png")):
+        try:
+            data = _download(FLUENT.format(folder=folder, style=style, file=urllib.request.quote(file)))
+        except Exception:                                # network trouble: use Twemoji, never fail the render
+            return None
+        if data and data[:8] == b"\x89PNG\r\n\x1a\n":
+            fd, tmp = tempfile.mkstemp(dir=d, suffix=".tmp")
+            with os.fdopen(fd, "wb") as f:
+                f.write(data)
+            os.replace(tmp, p)
+            return p
+    miss.write_text("")
+    return None
+
+
+def _png_for(ch: str, px: int) -> bytes:
+    """The emoji at px x px: Fluent 3D when it exists, else the Twemoji SVG."""
+    from PIL import Image
+    f = fetch_fluent(ch)
+    if f:
+        im = Image.open(f).convert("RGBA")
+        bbox = im.getchannel("A").getbbox()               # trim the art's margin so sizes match Twemoji's
+        if bbox:
+            im = im.crop(bbox)
+        side = max(im.size)
+        sq = Image.new("RGBA", (side, side), (0, 0, 0, 0))
+        sq.paste(im, ((side - im.width) // 2, (side - im.height) // 2))
+        sq = sq.resize((int(px * 0.92), int(px * 0.92)), Image.LANCZOS)
+        out = Image.new("RGBA", (px, px), (0, 0, 0, 0))
+        out.paste(sq, ((px - sq.width) // 2, (px - sq.height) // 2))
+        buf = io.BytesIO()
+        out.save(buf, "PNG")
+        return buf.getvalue()
+    import cairosvg
+    return cairosvg.svg2png(bytestring=fetch(ch).read_bytes(), output_width=px, output_height=px)
+
+
 def _surfaces(ch: str, px: int):
     """(emoji surface, shadow surface, shadow pad) rendered at px x px, cached per process."""
     key = (ch, px)
     if key in _RASTER:
         return _RASTER[key]
-    import cairosvg
     from PIL import Image, ImageFilter
-    png = cairosvg.svg2png(bytestring=fetch(ch).read_bytes(), output_width=px, output_height=px)
+    png = _png_for(ch, px)
     surf = cairo.ImageSurface.create_from_png(io.BytesIO(png))
     im = Image.open(io.BytesIO(png)).convert("RGBA")
     pad = int(px * 0.12)
