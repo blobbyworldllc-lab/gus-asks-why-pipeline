@@ -1363,6 +1363,29 @@
      ]
     }
    }
+  },
+  "125c549508ed2c14": {
+   "queue_file": "archerfish",
+   "reviewers": {
+    "claude-final": {
+     "overall": 7.3,
+     "items": {
+      "hook": 8.0,
+      "acting_motion": 6.5,
+      "steady_camera": 9.5,
+      "clarity": 7.0,
+      "pacing": 7.5,
+      "voice_sound": 8.0,
+      "payoff_loop": 8.5,
+      "title_frame0": 8.5
+     },
+     "fixes": [
+      "Payoff timing (acting_motion, pacing): the hit leaves the bug wobbling on the branch for ~3 s (17.4-20.5 s), it drops early on 'as fast as a bike' (~21 s), then hangs in mid-air just above the water for ~3 s (22-24.5 s) while the fish slowly rises to it. Instead: move the fish under the drop point on 'bike' (move beat say 'smack' -> 'bike'); on 'Smack!' knock the bug loose with a small splat burst; on 'The bug falls' drop it in one continuous fall straight into the fish's open mouth, with the mouth opening and a gulp on 'mouth' (swallow say 'right' -> 'mouth'). No hover frames.",
+      "Make the shot and the how readable on a phone (acting_motion, clarity): jet stroke about 3x thicker (>= 24 px) with a clear blob >= 60 px at its head and a 0.5 s splash burst on the bug at impact; enlarge the archer_mouth panel (r 180 -> 300) and jet_merge panel (r 215 -> 300) and their labels (ROOF / TONGUE / PIPE, FAST / SLOW, BLOB) to >= 48 px; on 'snaps its gill flaps shut' animate the gill cover on the fish body visibly swinging shut instead of only the red arc.",
+      "Show the numbers, not just label them (clarity, payoff_loop): on 'from 5 feet away!' draw a dashed measuring line from the fish's mouth to the branch with a '5 FEET' tag; add a small bike icon to the '9 MPH = BIKE SPEED' sticker and raise its size 66 -> 84; trim the silent tail from ~0.95 s to ~0.4 s so the loop back to frame 0 does not sag."
+     ]
+    }
+   }
   }
  }
 }

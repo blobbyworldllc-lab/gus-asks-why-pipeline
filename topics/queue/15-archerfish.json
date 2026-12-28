@@ -208,9 +208,9 @@
           ],
           "say": "fire",
           "slow": 2.2,
-          "fall": 5.0,
-          "x": 860,
-          "y": 688
+          "fall": 0.3,
+          "x": 790,
+          "y": 440
         },
         {
           "do": "note",
@@ -226,10 +226,18 @@
         {
           "do": "move",
           "id": "fish",
-          "x": 690,
+          "x": 588,
           "y": 880,
-          "dur": 1.9,
-          "say": "smack"
+          "dur": 1.2,
+          "say": "bike"
+        },
+        {
+          "do": "move",
+          "id": "bug",
+          "x": 790,
+          "y": 770,
+          "dur": 2.2,
+          "say": "falls"
         },
         {
           "do": "swallow",
@@ -239,9 +247,9 @@
             0.42,
             -0.13
           ],
-          "say": "right",
+          "say": "mouth",
           "belly": null,
-          "dur": 2.0
+          "dur": 1.6
         },
         {
           "do": "note",
@@ -250,7 +258,7 @@
           "y": 1360,
           "style": "pop",
           "say": "miles",
-          "size": 66,
+          "size": 78,
           "max_w": 500,
           "off": "away"
         },
