@@ -1277,21 +1277,21 @@
    "queue_file": "hagfish-slime",
    "reviewers": {
     "claude-final": {
-     "overall": 7.2,
+     "overall": 7.6,
      "items": {
-      "hook": 6.5,
+      "hook": 8.0,
       "acting_motion": 7.0,
-      "steady_camera": 9.0,
+      "steady_camera": 9.5,
       "clarity": 7.5,
       "pacing": 7.5,
-      "voice_sound": 7.5,
-      "payoff_loop": 8.0,
-      "title_frame0": 6.5
+      "voice_sound": 8.0,
+      "payoff_loop": 8.5,
+      "title_frame0": 8.5
      },
      "fixes": [
-      "hook + title_frame0 (unchanged since v11): frame 0 is still a calm, small shark top-right over a medium hagfish with a small top-left question and only a faint goo puff; the shark just bobs 0-6 s with no lunge at 'easy meal'. In stage.hook: hag 'size' 500->620; shark 'size' 360->460, 'x' 840->760, 'y' 520->560; question note -> 'x' 540, 'y' 360, 'size' 96, 'max_w' 900; hook goo 'r' 0.3->0.6 (slime visible on frame 0); replace both 'dart' beats with one {\"do\":\"dart\",\"id\":\"shark\",\"to\":\"hag\",\"say\":\"meal\",\"dur\":1.2,\"reach\":0.85}. Change title to \"Hagfish Slime: Why Sharks Give Up\" (33 chars, keyword first).",
-      "acting_motion: the bite (7.5-8.5 s) and slime burst (9 s) now read, but the hagfish never visibly squirts anything (12-15 s is only a thought bubble of thread balls over an already-slimed body) and the shark is buried in slime then gone off the right edge within ~1 s (26-26.5 s). stage.middle2: move the goo beat after the panel and set it to {\"do\":\"goo\",\"id\":\"hag\",\"r\":1.3,\"dur\":0.8,\"say\":\"thread\"}; panel 'say' 'squirts'->'balls'. stage.payoff: shark goo 'r' 0.7->0.4 so the x-eyed gagging shark stays visible; add \"dur\":1.5 to the 'gag' beat; 'exit' 'say' 'swims'->'off' and 'dur' 3.0->2.0 so the swim-off is seen crossing the frame.",
-      "clarity + payoff_loop: '10,000 TIMES BIGGER' (the key number) is on screen only ~0.8 s (20.0-20.8 s) before the payoff clears it, and 'MOUTH + GILLS FULL' stays on screen after the slime resets at 28.5 s, contradicting the picture. stage.middle3: '10,000 TIMES BIGGER' note 'say' 'bigger'->'swells' (lands ~1 s earlier). stage.payoff: 'MOUTH + GILLS FULL' -> 'x' 610, 'y' 1320, 'size' 72 (label lane, readable, overwritten by the answer card); answer note 'TOO SLIMY TO EAT' 'say' 'give'->'why' so it holds ~3.5 s."
+      "acting_motion: make the bite the held key moment and act every verb. Drop the hook goo beat (goo r 0.3 at 0.0) so no slime is on the hagfish before the bite. On 'bites' grow the shark (~480) and hold the latched jaws 1.5 s, then burst the goo out of the hagfish's sides on 'slime'. On 'squirts' shoot visible goo jets out of the hagfish body itself, not only inside the panel. On 'gagging' have the shark spit a slime blob, then exit right in ~1.5 s, drawn above the cloud (y ~400) so the swim-off is seen.",
+      "clarity: from 14 s to 28 s the slime cloud washes the hagfish and shark to white, so with the sound off you cannot see what the slime does. Draw both animals above the cloud (or cap cloud opacity ~0.5), cap the cloud at r ~1.2 instead of 1.8, and on 'fills' put goo on the shark's head with two small pointers labelled MOUTH and GILLS instead of the floating MOUTH + GILLS FULL tag.",
+      "pacing: the 8.7 s payoff (20.8-29.5 s) is mostly one static cloud picture. Fade the cloud as the shark leaves on 'swims', have Gus point at the shark on 'gagging' and raise his arm on 'too slimy', so something new shows every ~2 s, and keep the answer card plus the shark re-entering for the loop."
      ]
     }
    }
