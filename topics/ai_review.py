@@ -64,19 +64,37 @@ def reviewers() -> dict:
     return out
 
 
-def ask_openai(cred: tuple[str, str, str], prompt: str) -> dict:
-    url, model, tok = cred
+FALLBACK = ("https://models.inference.ai.azure.com/chat/completions", "gpt-4.1")   # GitHub Models' older endpoint
+
+
+def _post(url: str, model: str, tok: str, prompt: str, github: bool) -> dict:
     body = json.dumps({"model": model, "messages": [{"role": "user", "content": prompt}], "temperature": 0.2,
                        "max_tokens": 1500, "response_format": {"type": "json_object"}}).encode()
-    req = urllib.request.Request(url, data=body, method="POST", headers={
-        "Authorization": f"Bearer {tok}", "Content-Type": "application/json", "Accept": "application/json"})
+    headers = {"Authorization": f"Bearer {tok}", "Content-Type": "application/json"}
+    if github:   # the headers GitHub's REST docs give for models.github.ai
+        headers.update({"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"})
+    else:
+        headers["Accept"] = "application/json"
+    req = urllib.request.Request(url, data=body, method="POST", headers=headers)
     with urllib.request.urlopen(req, timeout=120) as r:
-        raw, status = r.read(), r.status
+        raw, status, ctype, final = r.read(), r.status, r.headers.get("Content-Type", ""), r.geturl()
     try:
         out = json.loads(raw)
     except json.JSONDecodeError:                       # say what came back (never the key) so it can be fixed
-        raise ValueError(f"HTTP {status}, {len(raw)} bytes, not JSON: {raw[:200]!r}")
+        raise ValueError(f"HTTP {status} {ctype!r} from {final}, {len(raw)} bytes, not JSON: {raw[:120]!r}")
     return parse(out["choices"][0]["message"]["content"])
+
+
+def ask_openai(cred: tuple[str, str, str], prompt: str) -> dict:
+    url, model, tok = cred
+    github = "models.github.ai" in url
+    try:
+        return _post(url, model, tok, prompt, github)
+    except ValueError as e:
+        if not github:
+            raise
+        print(f"GitHub Models answered without JSON ({e}); trying {FALLBACK[0]}")
+        return _post(FALLBACK[0], FALLBACK[1], tok, prompt, False)
 
 
 def parse(text: str) -> dict:
