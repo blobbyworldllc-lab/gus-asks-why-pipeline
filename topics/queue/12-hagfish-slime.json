@@ -58,5 +58,122 @@
    "answer": "SLIMIEST ESCAPE IN THE SEA"
   }
  },
- "draw_source": "autoplan"
+ "draw_source": "autoplan",
+ "stage": {
+  "theme": "reef",
+  "hook": {
+   "gus_mood": "smile",
+   "beats": [
+    {
+     "do": "enter",
+     "id": "hag",
+     "emoji": "draw:hagfish",
+     "x": 520,
+     "y": 760,
+     "size": 440,
+     "from": "left",
+     "say": "fish"
+    },
+    {
+     "do": "enter",
+     "id": "bucket",
+     "emoji": "🪣",
+     "x": 800,
+     "y": 1080,
+     "size": 200,
+     "from": "pop",
+     "say": "bucket"
+    },
+    {
+     "do": "goo",
+     "id": "bucket",
+     "r": 1.0,
+     "say": "slime"
+    },
+    {
+     "do": "note",
+     "text": "IN SECONDS?",
+     "x": 600,
+     "y": 1310,
+     "style": "question",
+     "say": "seconds",
+     "max_w": 440,
+     "size": 72
+    }
+   ]
+  },
+  "middle": {
+   "beats": [
+    {
+     "do": "enter",
+     "id": "shark",
+     "emoji": "🦈",
+     "x": 840,
+     "y": 480,
+     "size": 240,
+     "from": "right",
+     "say": "shark"
+    },
+    {
+     "do": "lunge",
+     "id": "shark",
+     "to": "hag",
+     "reach": 0.55,
+     "say": "bites"
+    },
+    {
+     "do": "tag",
+     "id": "hag",
+     "text": "HAGFISH",
+     "say": "hagfish"
+    },
+    {
+     "do": "goo",
+     "id": "hag",
+     "r": 0.55,
+     "say": "threads"
+    },
+    {
+     "do": "goo",
+     "id": "hag",
+     "r": 0.85,
+     "say": "grow"
+    }
+   ]
+  },
+  "payoff": {
+   "gus_mood": "smile",
+   "beats": [
+    {
+     "do": "goo",
+     "id": "shark",
+     "r": 1.2,
+     "say": "burst"
+    },
+    {
+     "do": "note",
+     "text": "GILLS CLOGGED",
+     "x": 400,
+     "y": 460,
+     "style": "pop",
+     "say": "gills"
+    },
+    {
+     "do": "exit",
+     "id": "shark",
+     "to": "right",
+     "say": "spits"
+    },
+    {
+     "do": "note",
+     "text": "THE SLIMIEST ESCAPE",
+     "x": 580,
+     "y": 1340,
+     "style": "answer",
+     "say": "escape",
+     "max_w": 520
+    }
+   ]
+  }
+ }
 }

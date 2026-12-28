@@ -142,6 +142,16 @@
      "say": "cup"
     },
     {
+     "do": "enter",
+     "id": "house",
+     "emoji": "🏠",
+     "x": 170,
+     "y": 640,
+     "size": 170,
+     "from": "pop",
+     "say": "outside"
+    },
+    {
      "do": "tag",
      "id": "cup",
      "text": "FRUITY SODA",
@@ -158,6 +168,16 @@
      "say": "froze"
     },
     {
+     "do": "enter",
+     "id": "thermo",
+     "emoji": "🌡️",
+     "x": 900,
+     "y": 760,
+     "size": 150,
+     "from": "top",
+     "say": "overnight"
+    },
+    {
      "do": "tag",
      "id": "cup",
      "text": "FROZE SOLID",
@@ -168,10 +188,18 @@
      "id": "pop",
      "emoji": "draw:popsicle",
      "x": 650,
-     "y": 465,
+     "y": 495,
      "size": 230,
      "from": "top",
      "say": "pulled"
+    },
+    {
+     "do": "move",
+     "id": "kid",
+     "x": 400,
+     "y": 720,
+     "hop": 90,
+     "say": "had"
     },
     {
      "do": "note",

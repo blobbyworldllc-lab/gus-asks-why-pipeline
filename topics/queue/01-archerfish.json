@@ -54,5 +54,127 @@
    "answer": "SHARPSHOOTER OF THE RIVER"
   }
  },
- "draw_source": "autoplan"
+ "draw_source": "autoplan",
+ "stage": {
+  "theme": "forest",
+  "water_y": 780,
+  "branch": [
+   540,
+   480,
+   1080
+  ],
+  "hook": {
+   "gus_mood": "smile",
+   "beats": [
+    {
+     "do": "enter",
+     "id": "fish",
+     "emoji": "draw:archerfish",
+     "x": 560,
+     "y": 960,
+     "size": 340,
+     "from": "left",
+     "say": "fish"
+    },
+    {
+     "do": "enter",
+     "id": "bug",
+     "emoji": "🪲",
+     "x": 780,
+     "y": 430,
+     "size": 150,
+     "from": "pop",
+     "say": "bugs"
+    },
+    {
+     "do": "note",
+     "text": "A WATER GUN?",
+     "x": 600,
+     "y": 1300,
+     "style": "question",
+     "say": "gun",
+     "max_w": 560
+    }
+   ]
+  },
+  "middle": {
+   "beats": [
+    {
+     "do": "tag",
+     "id": "fish",
+     "text": "ARCHERFISH",
+     "say": "archerfish"
+    },
+    {
+     "do": "move",
+     "id": "fish",
+     "x": 600,
+     "y": 940,
+     "say": "aims"
+    },
+    {
+     "do": "eyes",
+     "id": "fish",
+     "say": "waits"
+    },
+    {
+     "do": "note",
+     "text": "LIKE A SQUIRT GUN",
+     "x": 580,
+     "y": 1320,
+     "style": "pop",
+     "say": "squirt"
+    }
+   ]
+  },
+  "payoff": {
+   "gus_mood": "smile",
+   "beats": [
+    {
+     "do": "shoot",
+     "id": "fish",
+     "to": "bug",
+     "x": 830,
+     "y": 725,
+     "mouth": [
+      0.42,
+      -0.13
+     ],
+     "say": "pop"
+    },
+    {
+     "do": "note",
+     "text": "SPLASH!",
+     "x": 480,
+     "y": 560,
+     "style": "pop",
+     "say": "splashes"
+    },
+    {
+     "do": "swallow",
+     "id": "bug",
+     "by": "fish",
+     "mouth": [
+      0.42,
+      -0.13
+     ],
+     "belly": [
+      0.0,
+      0.0,
+      0.2
+     ],
+     "say": "lunch"
+    },
+    {
+     "do": "note",
+     "text": "SHARPSHOOTER OF THE RIVER",
+     "x": 600,
+     "y": 1320,
+     "style": "answer",
+     "say": "sharpshooter",
+     "max_w": 560
+    }
+   ]
+  }
+ }
 }

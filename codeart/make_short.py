@@ -24,6 +24,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from draw import H, W, caption  # noqa: E402
+import styles  # noqa: E402
 from scenes import PAINTERS, SceneTime  # noqa: E402
 import tts  # noqa: E402
 import geo  # noqa: E402
@@ -178,6 +179,8 @@ class SafeContext(cairo.Context):
 
 def _init(scenes, chunks, env, script=None):
     _G.update(scenes=scenes, chunks=chunks, env=env)
+    if script is not None:
+        _G["style"] = script.get("style")
     if script is not None:        # worker processes may start fresh (forkserver/spawn), so load the topic here too
         load_topic(script)
 
@@ -201,6 +204,11 @@ def render_frame(i: int):
     c = SafeContext(surf)
     c.set_antialias(cairo.ANTIALIAS_BEST)
     PAINTERS[sc["painter"]](c, st)
+    if _G.get("style") == "sketch":                  # whiteboard look: the picture becomes marker line art
+        surf.flush()
+        buf = styles.sketch(bytes(surf.get_data()), T)
+        surf = cairo.ImageSurface.create_for_data(buf, cairo.FORMAT_ARGB32, W, H)
+        c = SafeContext(surf)
     for ch in _G["chunks"]:
         if ch["t0"] <= T < ch["t1"]:
             caption(c, ch["words"], H * ch["y"], pop=(T - ch["t0"]) / 0.16, hi=ch["hi"])
@@ -464,6 +472,7 @@ def main():
         return
     if a.stills:
         _init(scenes, chunks, env)
+        _G["style"] = script.get("style")
         for tt in a.stills.split(","):
             still(int(float(tt) * FPS), out / f"still_{float(tt):05.1f}.png")
         print("stills written", flush=True)
