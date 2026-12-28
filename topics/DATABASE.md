@@ -1,6 +1,6 @@
 # Gus Asks Why database
 
-Updated 2026-12-27 23:43 ET by `topics/build_db.py` (runs by itself after every Short and refill).
+Updated 2026-12-27 23:51 ET by `topics/build_db.py` (runs by itself after every Short and refill).
 
 | Status | Scripts |
 |---|---|
@@ -46,7 +46,7 @@ The daily run makes these from the top, two a day (12:00 PM and 6:30 PM ET). Bef
 
 ## Channel results
 
-Views read 2026-12-28 04:39Z (YouTube Data API + YouTube Analytics API). Refreshed by itself every day.
+Views read 2026-12-28 04:47Z (YouTube Data API + YouTube Analytics API). Refreshed by itself every day.
 
 | Views | Title | Video |
 |---|---|---|
@@ -65,7 +65,7 @@ Views read 2026-12-28 04:39Z (YouTube Data API + YouTube Analytics API). Refresh
 | 962 | How does a starfish with no brain find its way home? | [4-Lt4SVq48w](https://youtube.com/shorts/4-Lt4SVq48w) |
 | 945 | Why do we yawn when we see someone else yawn? | [Wg6L4_L9MXI](https://youtube.com/shorts/Wg6L4_L9MXI) |
 | 943 | Why doesn't your stomach acid digest your own stomach? | [ZG64bjPmdSA](https://youtube.com/shorts/ZG64bjPmdSA) |
-| 876 | Why do we say hello when we answer the phone? | [T3sCbR8JEUI](https://youtube.com/shorts/T3sCbR8JEUI) |
+| 878 | Why do we say hello when we answer the phone? | [T3sCbR8JEUI](https://youtube.com/shorts/T3sCbR8JEUI) |
 | 815 | Why do airplane windows have a tiny hole? | [3yTIEbtz1Ug](https://youtube.com/shorts/3yTIEbtz1Ug) |
 | 548 | Why do solar flares happen on the Sun? | [6MBE6p7_vtc](https://youtube.com/shorts/6MBE6p7_vtc) |
 | 377 | Why does this beetle shoot boiling spray from its bottom? | [YRtxTZx8lV8](https://youtube.com/shorts/YRtxTZx8lV8) |
@@ -75,9 +75,9 @@ Views read 2026-12-28 04:39Z (YouTube Data API + YouTube Analytics API). Refresh
 | 194 | Why is space pitch black when the sun is right there? | [eD6ajtjBAuw](https://youtube.com/shorts/eD6ajtjBAuw) |
 | 193 | Why do your feet get pins and needles when they fall asleep? | [UABSTzOLu8c](https://youtube.com/shorts/UABSTzOLu8c) |
 | 167 | How does the ocean glow neon blue at night? | [TZFebHWVG20](https://youtube.com/shorts/TZFebHWVG20) |
-| 163 | Why can't you tickle yourself? | [vRYgK2LQnng](https://youtube.com/shorts/vRYgK2LQnng) |
 | 157 | How do chameleons actually change color? | [10usT8Nat1Y](https://youtube.com/shorts/10usT8Nat1Y) |
-| 156 | Why does honey never go bad? | [vQAb-xd4TDM](https://youtube.com/shorts/vQAb-xd4TDM) |
+| 147 | Why can't you tickle yourself? | [vRYgK2LQnng](https://youtube.com/shorts/vRYgK2LQnng) |
+| 141 | Why does honey never go bad? | [vQAb-xd4TDM](https://youtube.com/shorts/vQAb-xd4TDM) |
 | 126 | Why do people get carsick when reading? | [WbiczkweaKs](https://youtube.com/shorts/WbiczkweaKs) |
 | 107 | Why does Australia's Uluru change colors? | [CIHr7Er-eUk](https://youtube.com/shorts/CIHr7Er-eUk) |
 | 103 | Why are flamingos pink? They aren't born that way | [iw9KMGOmqo0](https://youtube.com/shorts/iw9KMGOmqo0) |
@@ -291,7 +291,7 @@ _Uploaded with a publish time; goes public at the slot._
 
 _Uploaded with a publish time; goes public at the slot._
 
-**Views:** 163
+**Views:** 147
 
 | Scene | Narration | Caption |
 |---|---|---|
@@ -305,7 +305,7 @@ _Uploaded with a publish time; goes public at the slot._
 
 _Uploaded with a publish time; goes public at the slot._
 
-**Views:** 156
+**Views:** 141
 
 | Scene | Narration | Caption |
 |---|---|---|
@@ -324,7 +324,7 @@ _Uploaded with a publish time; goes public at the slot._
 
 _Uploaded with a publish time; goes public at the slot._
 
-**Views:** 876
+**Views:** 878
 
 | Scene | Narration | Caption |
 |---|---|---|

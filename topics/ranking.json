@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-28 04:39Z",
+ "checked": "2026-12-28 04:47Z",
  "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
  "method": "views vs Shorts posted within 4 days x avg % watched vs channel median; winner 2+ Shorts and score >= 1.2, loser 3+ and < 0.75",
  "subjects": {
@@ -35,7 +35,7 @@
    "score": 0.45,
    "status": "loser",
    "weight": 0,
-   "views": 1192,
+   "views": 1177,
    "avg_view_pct": null,
    "best": "How do microwave ovens heat food without getting hot?"
   },
@@ -44,7 +44,7 @@
    "score": 1.4,
    "status": "winner",
    "weight": 3,
-   "views": 2638,
+   "views": 2622,
    "avg_view_pct": null,
    "best": "Why doesn't your stomach acid digest your own stomach?"
   },
@@ -116,25 +116,25 @@
    "title": "Why does this lizard squirt blood from its eyes?",
    "subject": "weird animal defenses",
    "views": 1286,
-   "rel_views": 8.063,
+   "rel_views": 8.931,
    "rel_retention": 1.0,
-   "score": 8.063
+   "score": 8.931
   },
   "SRxQWBusEqw": {
    "title": "Why does the sea cucumber shoot out its own guts?",
    "subject": "weird animal defenses",
    "views": 1252,
-   "rel_views": 7.85,
+   "rel_views": 8.694,
    "rel_retention": 1.0,
-   "score": 7.85
+   "score": 8.694
   },
   "4pxE3iY06iU": {
    "title": "Why do ships have one red light and one green light?",
    "subject": "ships",
    "views": 1198,
-   "rel_views": 7.511,
+   "rel_views": 8.319,
    "rel_retention": 1.0,
-   "score": 7.511
+   "score": 8.319
   },
   "4-Lt4SVq48w": {
    "title": "How does a starfish with no brain find its way home?",
@@ -419,18 +419,18 @@
   "vRYgK2LQnng": {
    "title": "Why can't you tickle yourself?",
    "subject": "body",
-   "views": 163,
-   "rel_views": 0.241,
+   "views": 147,
+   "rel_views": 0.22,
    "rel_retention": 1.0,
-   "score": 0.241
+   "score": 0.22
   },
   "vQAb-xd4TDM": {
    "title": "Why does honey never go bad?",
    "subject": "food",
-   "views": 156,
-   "rel_views": 0.229,
+   "views": 141,
+   "rel_views": 0.21,
    "rel_retention": 1.0,
-   "score": 0.229
+   "score": 0.21
   },
   "eD6ajtjBAuw": {
    "title": "Why is space pitch black when the sun is right there?",
@@ -456,6 +456,14 @@
    "rel_retention": 1.0,
    "score": 0.134
   },
+  "lip-YrFfSOw": {
+   "title": "What if all the oxygen on Earth vanished for 5 seconds?",
+   "subject": "what if",
+   "views": 73,
+   "rel_views": 0.109,
+   "rel_retention": 1.0,
+   "score": 0.109
+  },
   "iw9KMGOmqo0": {
    "title": "Why are flamingos pink? They aren't born that way",
    "subject": "animals",
@@ -463,14 +471,6 @@
    "rel_views": 0.109,
    "rel_retention": 1.0,
    "score": 0.109
-  },
-  "lip-YrFfSOw": {
-   "title": "What if all the oxygen on Earth vanished for 5 seconds?",
-   "subject": "what if",
-   "views": 73,
-   "rel_views": 0.107,
-   "rel_retention": 1.0,
-   "score": 0.107
   },
   "1xDDqZ7FX9I": {
    "title": "Why do sloths climb all the way down to poop?",

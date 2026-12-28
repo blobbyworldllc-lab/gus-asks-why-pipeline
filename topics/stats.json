@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-28 04:39Z",
+ "checked": "2026-12-28 04:47Z",
  "source": "YouTube Data API + YouTube Analytics API",
  "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
  "subscribers": 32,
@@ -9,14 +9,14 @@
    "published": "2026-12-27",
    "privacy": "public",
    "views": 815,
-   "likes": 12,
+   "likes": 11,
    "comments": 0
   },
   "T3sCbR8JEUI": {
    "title": "Why do we say hello when we answer the phone?",
    "published": "2026-12-27",
    "privacy": "public",
-   "views": 876,
+   "views": 878,
    "likes": 10,
    "comments": 0
   },
@@ -24,7 +24,7 @@
    "title": "Why does honey never go bad?",
    "published": "2026-12-26",
    "privacy": "public",
-   "views": 156,
+   "views": 141,
    "likes": 4,
    "comments": 0
   },
@@ -32,7 +32,7 @@
    "title": "Why can't you tickle yourself?",
    "published": "2026-12-26",
    "privacy": "public",
-   "views": 163,
+   "views": 147,
    "likes": 2,
    "comments": 0
   },
