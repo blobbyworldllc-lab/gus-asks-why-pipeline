@@ -1,11 +1,11 @@
 {
- "script_hash": "469566c1b1bdbe95",
+ "script_hash": "e76db9af57c10158",
  "title": "How Does The Archerfish Hit Bugs 5 Feet Away?",
  "lines": [
   "How does the archerfish hit a bug 5 feet away... with nothing but water?",
   "It presses its tongue into a groove in its mouth... and makes a tiny water pipe.",
-  "Then it snaps its gill flaps shut. The water squirts slow at first, then faster... so the back of the jet catches the front!",
-  "Fire! It hits the bug as one heavy blob, going 9 miles an hour, as fast as a bike. Smack! The bug falls right into its mouth... from 5 feet away!"
+  "Then it snaps its gill flaps shut. The water comes out slow, then faster... so the back of the jet catches up to the front and they join into one big blob!",
+  "Fire! Smack! One heavy blob hits the bug at 9 miles an hour, as fast as a bike. The bug drops onto the water... and the fish gulps it down, from 5 feet away!"
  ],
  "timeline": [
   [
@@ -18,12 +18,12 @@
   ],
   [
    9.1,
-   7.0
+   9.4
   ],
   [
-   16.1,
-   11.3
+   18.4,
+   11.7
   ]
  ],
- "video": "archerfish-v11"
+ "video": "archerfish-v12"
 }

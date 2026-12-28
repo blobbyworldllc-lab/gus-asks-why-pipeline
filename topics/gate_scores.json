@@ -1386,6 +1386,29 @@
      ]
     }
    }
+  },
+  "469566c1b1bdbe95": {
+   "queue_file": "archerfish",
+   "reviewers": {
+    "claude-final": {
+     "overall": 7.4,
+     "items": {
+      "hook": 8.5,
+      "acting_motion": 6.5,
+      "steady_camera": 9.5,
+      "clarity": 7.5,
+      "pacing": 7.5,
+      "voice_sound": 8.0,
+      "payoff_loop": 8.5,
+      "title_frame0": 9.0
+     },
+     "fixes": [
+      "Shot and hit (16.1-24.5 s): the jet hits at ~17.2 s, the bug only wobbles and stays on the branch, then nothing happens on 'Smack!' (~23 s) and it falls at ~24.5 s, a 7 s gap. Set the shoot beat's slow so the water is in slow-motion flight from 'Fire!' through 'bike' (tail visibly catching the head and merging into ONE round blob, the '9 MPH = BIKE SPEED' tag riding beside it), impact lands exactly on 'smack' with a held splash burst (~0.8 s) and the bug knocked loose, and the fall starts on 'falls'. One shot, once; no camera move.",
+      "Gill flaps (9.1-10.5 s): the squeeze is almost invisible (faint arrow on the body). Draw the gill cover in a contrasting colour, swing it shut big and hold it ~1 s, with the body visibly contracting and a small spurt at the mouth tip, so 'snaps its gill flaps shut' reads with the sound off.",
+      "Mouth panel (4.3-9 s): the '=PIPE' label is faded and barely legible and the panel is abstract. Show the tongue pressing up into the roof groove to close a tube, with water visibly running through it, and label PIPE at full opacity, same size as ROOF/TONGUE; in the jet panel (13-16 s) un-grey 'SLOW' so both FAST and SLOW read."
+     ]
+    }
+   }
   }
  }
 }

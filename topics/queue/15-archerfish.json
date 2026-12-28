@@ -9,8 +9,8 @@
   "lines": [
     "How does the archerfish hit a bug 5 feet away... with nothing but water?",
     "It presses its tongue into a groove in its mouth... and makes a tiny water pipe.",
-    "Then it snaps its gill flaps shut. The water squirts slow at first, then faster... so the back of the jet catches the front!",
-    "Fire! It hits the bug as one heavy blob, going 9 miles an hour, as fast as a bike. Smack! The bug falls right into its mouth... from 5 feet away!"
+    "Then it snaps its gill flaps shut. The water comes out slow, then faster... so the back of the jet catches up to the front and they join into one big blob!",
+    "Fire! Smack! One heavy blob hits the bug at 9 miles an hour, as fast as a bike. The bug drops onto the water... and the fish gulps it down, from 5 feet away!"
   ],
   "scenes": [
     {
@@ -167,7 +167,7 @@
           "say": "shut",
           "size": 72,
           "max_w": 500,
-          "off": "squirts"
+          "off": "comes"
         },
         {
           "do": "panel",
@@ -208,9 +208,9 @@
           ],
           "say": "fire",
           "slow": 2.2,
-          "fall": 0.3,
-          "x": 790,
-          "y": 440
+          "fall": 3.5,
+          "x": 860,
+          "y": 688
         },
         {
           "do": "note",
@@ -226,18 +226,10 @@
         {
           "do": "move",
           "id": "fish",
-          "x": 588,
+          "x": 690,
           "y": 880,
-          "dur": 1.2,
-          "say": "bike"
-        },
-        {
-          "do": "move",
-          "id": "bug",
-          "x": 790,
-          "y": 770,
-          "dur": 2.2,
-          "say": "falls"
+          "dur": 1.0,
+          "say": "fish"
         },
         {
           "do": "swallow",
@@ -247,7 +239,7 @@
             0.42,
             -0.13
           ],
-          "say": "mouth",
+          "say": "gulps",
           "belly": null,
           "dur": 1.6
         },
