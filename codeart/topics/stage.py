@@ -1571,7 +1571,7 @@ def g_stage(c, st):
                 _spray(c, *f[1:])
         for a in actors.values():                    # slime clouds sit behind every animal
             if not a.inside:
-                _goo(c, a.x, a.y - a.base * 0.15, a.base, a.goo, st.T)
+                _goo(c, a.x + a.dx + a.shake, a.y + a.dy - a.base * 0.15, a.base, a.goo, st.T)   # where it is drawn
         for f in fx:
             if f[0] == "ooze":
                 _ooze(c, *f[1:], st.T)
