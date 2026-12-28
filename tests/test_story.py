@@ -3,18 +3,23 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def _queued(name):
+    """A queued script by its topic name: the daily run renumbers queue files (12-x.json can become 26-x.json)."""
+    return next((ROOT / "topics" / "queue").glob(f"*-{name}.json"))
 sys.path.insert(0, str(ROOT / "topics"))
 sys.path.insert(0, str(ROOT / "codeart" / "topics"))
 import flow  # noqa: E402
 
 
 def _spec():
-    return json.loads((ROOT / "topics" / "queue" / "12-hagfish-slime.json").read_text())
+    return json.loads((_queued("hagfish-slime")).read_text())
 
 
 def test_both_rebuilt_shorts_fill_the_template():
     for f in ("01-archerfish", "12-hagfish-slime"):
-        assert flow.story_ok(json.loads((ROOT / "topics" / "queue" / f"{f}.json").read_text())) == []
+        assert flow.story_ok(json.loads(_queued(f.split("-", 1)[1]).read_text())) == []
 
 
 def test_missing_template_blocks():

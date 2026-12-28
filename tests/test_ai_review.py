@@ -4,6 +4,11 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def _queued(name):
+    """A queued script by its topic name: the daily run renumbers queue files (12-x.json can become 26-x.json)."""
+    return next((ROOT / "topics" / "queue").glob(f"*-{name}.json"))
 sys.path.insert(0, str(ROOT / "topics"))
 import ai_review  # noqa: E402
 import gates  # noqa: E402
@@ -11,7 +16,7 @@ import gates  # noqa: E402
 
 def _q(tmp_path, monkeypatch):
     q = tmp_path / "queue"; q.mkdir()
-    shutil.copy(ROOT / "topics" / "queue" / "12-hagfish-slime.json", q / "12-hagfish-slime.json")
+    shutil.copy(_queued("hagfish-slime"), q / "12-hagfish-slime.json")
     monkeypatch.setattr(gates, "SCORES", tmp_path / "scores.json")
     import tokens
     monkeypatch.setattr(tokens, "LOG", tmp_path / "tokens.json")
@@ -52,7 +57,7 @@ def test_at_most_two_rounds(tmp_path, monkeypatch):
 
 def test_prompt_has_fixes_and_cold_open_but_no_key(monkeypatch):
     monkeypatch.setenv("ALL_SECRETS", json.dumps({"OPENAI_API_KEY": "sk-secret-123"}))
-    spec = json.loads((ROOT / "topics" / "queue" / "12-hagfish-slime.json").read_text())
+    spec = json.loads((_queued("hagfish-slime")).read_text())
     p = ai_review.packet(spec)
     assert "sk-secret" not in p and "FIRST 5 SECONDS" in p and "Common reviewer fixes" in p
     assert ai_review.credentials()[0].startswith("https://api.openai.com")
