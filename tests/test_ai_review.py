@@ -70,3 +70,16 @@ def test_token_log_totals():
 def test_parse_fenced_answer():
     assert ai_review.parse('```json\n{"overall": 8}\n```') == {"overall": 8}
     assert ai_review.parse('Here: {"overall": 7.5, "items": {}} thanks') == {"overall": 7.5, "items": {}}
+
+
+def test_github_models_falls_back_when_the_answer_is_not_json(monkeypatch):
+    calls = []
+
+    def fake_post(url, model, tok, prompt, github):
+        calls.append((url, model, github))
+        if github:
+            raise ValueError("HTTP 200 'text/plain', 4 bytes, not JSON: b'OK'")
+        return {"overall": 8}
+    monkeypatch.setattr(ai_review, "_post", fake_post)
+    assert ai_review.ask_openai(("https://models.github.ai/inference/chat/completions", "openai/gpt-4.1", "t"), "p") == {"overall": 8}
+    assert calls[0][2] is True and calls[1][0].startswith("https://models.inference.ai.azure.com")
