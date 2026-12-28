@@ -184,6 +184,11 @@ def main() -> int:
     clean_gate(spec)
     topic_gate(spec)
     winner_gate(spec)
+    sys.path.insert(0, str(ROOT / "topics"))
+    import gates                       # the two 9.5 gates (owner 2026-12-28): never post below them
+    for name, (ok, why) in (("topic", gates.topic(spec.get("queue_file", ""))), ("video", gates.video(spec))):
+        if not ok:
+            raise SystemExit(f"{name} gate: {why} (needs {gates.PASS}/10 from {gates.MIN_REVIEWERS} reviewers)")
     date = spec["date"]; record = record_path(date, spec.get("publish_time_et", "18:30"))
     if record.exists():
         print(f"{date} {spec.get('publish_time_et', '18:30')} already done — skipping"); return 0

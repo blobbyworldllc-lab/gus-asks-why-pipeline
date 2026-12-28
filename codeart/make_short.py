@@ -181,11 +181,28 @@ def _init(scenes, chunks, env, script=None):
     _G.update(scenes=scenes, chunks=chunks, env=env)
     if script is not None:
         _G["style"] = script.get("style")
+        _G["loop"] = bool(script.get("loop"))
+    _G["n"] = int(math.ceil((scenes[-1]["start"] + scenes[-1]["dur"]) * FPS))
     if script is not None:        # worker processes may start fresh (forkserver/spawn), so load the topic here too
         load_topic(script)
 
 
+LOOP_S = 0.5          # movie Shorts: the last half second dissolves into the first frame, so a replay is seamless
+
+
 def render_frame(i: int):
+    n = _G.get("n", 0)
+    k = LOOP_S * FPS
+    if _G.get("loop") and n and i > n - k:
+        data, cues = _frame(i)
+        a = np.frombuffer(data, np.uint8).astype(np.float32)
+        b = np.frombuffer(_frame(0)[0], np.uint8).astype(np.float32)
+        w = (i - (n - k)) / k
+        return bytes((a * (1 - w) + b * w).astype(np.uint8)), cues
+    return _frame(i)
+
+
+def _frame(i: int):
     T = i / FPS
     scenes = _G["scenes"]
     k = 0

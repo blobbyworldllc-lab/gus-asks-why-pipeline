@@ -28,7 +28,10 @@ def test_queued_short_has_its_own_scenes(spec):
     sc = scenes_of(spec)
     painters = [s["painter"] for s in sc]
     assert painters[0] in ("g_hook", "g_stage")                  # the question / story starts in the first second
-    assert painters[-1] == "opener" and painters.count("opener") == 1   # channel promo only at the very end
+    if (spec.get("stage") or {}).get("movie"):                   # a movie Short ends on its own stage, looping
+        assert painters[-1] == "g_stage" and "opener" not in painters
+    else:
+        assert painters[-1] == "opener" and painters.count("opener") == 1   # channel promo only at the very end
     assert "g_payoff" in painters or "g_stage" in painters
     if "g_stage" not in painters:                                # a stage builds on itself across scenes
         assert all(a != b for a, b in zip(painters, painters[1:])), painters   # no shot repeats the one before
@@ -98,7 +101,7 @@ def test_staged_short_is_acted_out_on_one_drawn_stage(spec):
     assert not run.icon_only(script)
     stage.link(script)                                          # raises on a bad beat or an unspoken word
     for sc in script["scenes"]:
-        if sc["painter"] == "g_stage":
+        if sc["painter"] == "g_stage" and not sc.get("closing"):     # the 1 s sign-off is just Gus waving
             words = sum(len(x.split()) for x in sc["lines"])
             assert len(sc["beats"]) >= max(2, words // 12), (len(sc["beats"]), words)
             assert all(not b["emoji"].startswith("draw:") or b["emoji"][5:] in stage.DRAWN
@@ -159,3 +162,27 @@ def test_art_styles():
     out = np.frombuffer(bytes(styles.sketch(img.tobytes(), 1.0)), np.uint8).reshape(styles.H, styles.W, 4)
     assert out[800:1100, 398:402, :3].mean() < 150             # its edge is an ink line
     assert out[100:200, 100:200, :3].mean() > 240              # empty board stays white
+
+
+def test_movie_mode_acting_camera_and_ending():
+    """Owner 2026-12-28 (look A picked): characters act the story out like a cartoon movie, the camera follows,
+    and the Short never stops abruptly: it ends on its own stage and dissolves back into its first frame."""
+    sys.path.insert(0, str(ROOT / "codeart"))
+    from topics import generic  # noqa: F401
+    from topics import stage
+    spec = json.loads((ROOT / "topics" / "experiments" / "popsicle-movie.json").read_text())
+    script = run.build_script(spec)
+    assert script.get("style") == "vector" and script.get("loop") is True
+    assert all(sc.get("movie") for sc in script["scenes"])
+    stage.link(script)
+    kinds = {b["do"] for sc in script["scenes"] for b in sc["beats"]}
+    assert {"act", "drop", "exit", "sky", "eyesoff"} <= kinds                  # the kid acts it all out
+    assert any(b.get("emoji") == "draw:kid" for sc in script["scenes"] for b in sc["beats"])
+    bad = {"painter": "g_stage", "lines": ["The kid dances."], "beats": [
+        {"do": "enter", "id": "k", "emoji": "draw:kid", "x": 500, "y": 800, "say": "kid"},
+        {"do": "act", "id": "k", "pose": "moonwalk", "say": "dances"}]}
+    with pytest.raises(ValueError):
+        stage.link({"scenes": [bad]})
+    src = (ROOT / "codeart" / "run.py").read_text()
+    assert "problems += ending(out)" in src                                   # no cut mid-word
+    assert "LOOP_S" in (ROOT / "codeart" / "make_short.py").read_text()

@@ -1,0 +1,187 @@
+{
+ "topic": {
+  "00a-popsicle-accident.json": {
+   "reviewers": {
+    "reviewer-a": 8.1,
+    "reviewer-b": 7.2
+   },
+   "date": "2026-12-28"
+  },
+  "00b-mars-red.json": {
+   "reviewers": {
+    "reviewer-a": 7.6,
+    "reviewer-b": 6.2
+   },
+   "date": "2026-12-28"
+  },
+  "01-archerfish.json": {
+   "reviewers": {
+    "reviewer-a": 7.3,
+    "reviewer-b": 7.6
+   },
+   "date": "2026-12-28"
+  },
+  "02-what-if-earth-stopped-spinning.json": {
+   "reviewers": {
+    "reviewer-a": 7.4,
+    "reviewer-b": 7.3
+   },
+   "date": "2026-12-28"
+  },
+  "03-steel-ship-floats.json": {
+   "reviewers": {
+    "reviewer-a": 7.9,
+    "reviewer-b": 6.7
+   },
+   "date": "2026-12-28"
+  },
+  "04-brain-freeze.json": {
+   "reviewers": {
+    "reviewer-a": 8.6,
+    "reviewer-b": 7.4
+   },
+   "date": "2026-12-28"
+  },
+  "06-electric-eel.json": {
+   "reviewers": {
+    "reviewer-a": 7.1,
+    "reviewer-b": 7.3
+   },
+   "date": "2026-12-28"
+  },
+  "07-bananas-curved.json": {
+   "reviewers": {
+    "reviewer-a": 8.7,
+    "reviewer-b": 8.2
+   },
+   "date": "2026-12-28"
+  },
+  "09-what-if-moon-disappeared.json": {
+   "reviewers": {
+    "reviewer-a": 6.9,
+    "reviewer-b": 6.1
+   },
+   "date": "2026-12-28"
+  },
+  "10-ship-bulb-bow.json": {
+   "reviewers": {
+    "reviewer-a": 6.9,
+    "reviewer-b": 5.5
+   },
+   "date": "2026-12-28"
+  },
+  "11-goosebumps.json": {
+   "reviewers": {
+    "reviewer-a": 8.5,
+    "reviewer-b": 7.9
+   },
+   "date": "2026-12-28"
+  },
+  "12-hagfish-slime.json": {
+   "reviewers": {
+    "reviewer-a": 7.5,
+    "reviewer-b": 8.3
+   },
+   "date": "2026-12-28"
+  },
+  "13-ship-knots.json": {
+   "reviewers": {
+    "reviewer-a": 6.7,
+    "reviewer-b": 5.9
+   },
+   "date": "2026-12-28"
+  },
+  "14-life-jacket-orange.json": {
+   "reviewers": {
+    "reviewer-a": 7.2,
+    "reviewer-b": 6.2
+   },
+   "date": "2026-12-28"
+  },
+  "15-what-if-sun-vanished.json": {
+   "reviewers": {
+    "reviewer-a": 7.9,
+    "reviewer-b": 8.4
+   },
+   "date": "2026-12-28"
+  },
+  "16-submarine-dive.json": {
+   "reviewers": {
+    "reviewer-a": 7.8,
+    "reviewer-b": 6.4
+   },
+   "date": "2026-12-28"
+  },
+  "17-what-if-tunnel-through-earth.json": {
+   "reviewers": {
+    "reviewer-a": 8.4,
+    "reviewer-b": 8.0
+   },
+   "date": "2026-12-28"
+  },
+  "18-bread-holes.json": {
+   "reviewers": {
+    "reviewer-a": 7.9,
+    "reviewer-b": 6.5
+   },
+   "date": "2026-12-28"
+  },
+  "19-moon-same-face.json": {
+   "reviewers": {
+    "reviewer-a": 6.5,
+    "reviewer-b": 6.3
+   },
+   "date": "2026-12-28"
+  },
+  "20-slinky-accident.json": {
+   "reviewers": {
+    "reviewer-a": 7.6,
+    "reviewer-b": 6.5
+   },
+   "date": "2026-12-28"
+  },
+  "21-sixty-minutes.json": {
+   "reviewers": {
+    "reviewer-a": 7.4,
+    "reviewer-b": 6.8
+   },
+   "date": "2026-12-28"
+  },
+  "22-school-bus-yellow.json": {
+   "reviewers": {
+    "reviewer-a": 7.9,
+    "reviewer-b": 6.4
+   },
+   "date": "2026-12-28"
+  },
+  "23-what-if-jump-on-moon.json": {
+   "reviewers": {
+    "reviewer-a": 7.8,
+    "reviewer-b": 6.9
+   },
+   "date": "2026-12-28"
+  },
+  "24-velcro-burrs.json": {
+   "reviewers": {
+    "reviewer-a": 8.2,
+    "reviewer-b": 7.0
+   },
+   "date": "2026-12-28"
+  },
+  "25-what-if-no-friction.json": {
+   "reviewers": {
+    "reviewer-a": 7.3,
+    "reviewer-b": 6.8
+   },
+   "date": "2026-12-28"
+  },
+  "26-what-if-earth-had-rings.json": {
+   "reviewers": {
+    "reviewer-a": 7.3,
+    "reviewer-b": 7.0
+   },
+   "date": "2026-12-28"
+  }
+ },
+ "video": {}
+}

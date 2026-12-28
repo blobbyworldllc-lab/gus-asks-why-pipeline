@@ -8,7 +8,8 @@ screen, and this scene's beats land on their spoken words.
 Script: "module": "generic" as usual; story scenes use "painter": "g_stage" with "beats": a list of events.
 Every event has "say": the word in this scene's lines that triggers it (it lands when that word is spoken).
 
-  enter    {"id", "emoji", "x", "y", "size", "from": "left"|"right"|"top"|"pop"}  an animal/thing appears
+  enter    {"id", "emoji", "x", "y", "size", "from": "left"|"right"|"top"|"pop", "held": id}  an animal/thing
+           appears (with "held": already in that character's hand)
   tag      {"id", "text"}                         name tag under an actor (say the name: rule 23)
   untag    {"id"}                                 its tag goes away
   move     {"id", "x", "y", "hop": px, "spin": turns, "dur": s}   moves (a jump when hop > 0)
@@ -28,6 +29,11 @@ Every event has "say": the word in this scene's lines that triggers it (it lands
   zap      {"id"}                                 lightning bolts crackle out of an actor, flash and shake
   goo      {"id", "r": size}                      a slime cloud grows round an actor to r (x its size); it stays
   exit     {"id", "to": "left"|"right"|"top"}     leaves the stage and is gone
+  sky      {"to": "day"}                          night turns to morning (art styles' backdrops brighten)
+  pickup   {"id": holder, "item": actor id}        the holder takes the item in its hand; it travels with it
+  drop     {"id": holder, "item", "x", "y"}       the holder puts the item down at (x, y)
+  act      {"id", "pose": "sleep"|"shiver"|"lick"|"cheer"|"wave"|"think", "dur": s}  a drawn character acts
+           (sleep lasts until another act; the rest last "dur", default 1.6 s)
 Stage scenery (optional, in the "stage" block, every scene): "water_y": a water surface across the stage at that
 y (the stage under it is underwater), "branch": [x0, y, x1] a twig with leaves hanging over it.
 Drawn animals (no emoji exists): "emoji": "draw:starfish" (orange) or "draw:starfish_blue", a flat five-armed
@@ -48,13 +54,13 @@ import layout as LY
 import styles as STY
 import sync
 from kit import *  # noqa: F401,F403
-from topics.generic import (G, RED, WHITE, back_out, burst, checked, clamp, cue, ease, fit_size, star, world,
+from topics.generic import (G, GS, GX, GY, RED, SAFE, WHITE, back_out, burst, checked, clamp, cue, ease, fit_size, star, world,
                             wrap2)
 
 LAND = 0.10                    # a non-text beat starts this long before its word's estimated start
 DUR = {"enter": 0.45, "tag": 0.35, "untag": 0.3, "move": 0.9, "lunge": 0.55, "kick": 0.7, "swallow": 0.9,
        "blast": 1.2, "spit": 0.9, "spray": 1.6, "note": 0.4, "stamp": 0.3, "eyes": 2.4, "eyesoff": 0.6,
-       "wander": 2.6, "shoot": 1.1, "zap": 1.4, "goo": 1.2, "exit": 0.7}
+       "wander": 2.6, "shoot": 1.1, "zap": 1.4, "goo": 1.2, "exit": 0.7, "pickup": 0.5, "drop": 0.5, "act": 0.3, "sky": 1.6}
 TEXT_EVENTS = ("tag", "note", "stamp")
 WATER = (0.45, 0.80, 1.0)
 GOO = (0.88, 0.96, 0.86)
@@ -73,6 +79,8 @@ def _words(st):
 
 
 def _when(st, ev):
+    if "at" in ev:                                   # a fixed time in the scene (a cold open at 0.0 s)
+        return float(ev["at"])
     hit = sync.spoken_at(ev.get("say", ""), _words(st)) if ev.get("say") else None
     t = (hit[0] - LAND) if hit else st.sstart[0] + 0.3
     return max(0.0, t)
@@ -113,6 +121,10 @@ class Actor:
         self.glow = -1.0             # drawn animals: progress of an "eyes" glow in this scene (-1 = none)
         self.goo = 0.0               # slime cloud round it (x its size)
         self.zap = -1.0              # progress of a zap in this scene (-1 = none)
+        self.step = None             # drawn characters: walk-cycle phase while moving
+        self.react = 0.0             # drawn characters: surprise (open mouth, arms up) after a big beat
+        self.held_by = None          # id of the character carrying it
+        self.pose, self.pose_k = None, 0.0   # drawn characters: current act and its strength 0..1
 
 
 def build(st, t_now):
@@ -125,6 +137,8 @@ def build(st, t_now):
             continue
         if prior and kind in ("blast", "spray", "lunge", "eyes", "zap"):
             continue                                     # transient effects stay in their own scene
+        if kind == "sky":
+            continue
         if kind in TEXT_EVENTS and not prior:
             t_ev = cue(st, _text_of(ev), max(t_ev, 0.0))
         sketchy = st.sc.get("_style") == "sketch" and kind == "enter"
@@ -142,9 +156,14 @@ def build(st, t_now):
                 x0 = -260 if side == "left" else W + 260
                 a.x = lerp(x0, a.x, ease_out(p))
                 a.p, a.moving = 1.0, True
+                a.step = (t_now - t_ev) * 11             # drawn characters walk on
             elif side == "top" and p < 1:
                 a.y = lerp(-260, a.y, p * p)
                 a.p, a.moving = 1.0, True
+            if ev.get("held"):                          # appears already in a character's hand
+                a.held_by = ev["held"]
+            if ev.get("from_cup") and ev["from_cup"] in actors:   # pulled out of that cup: it is empty now
+                actors[ev["from_cup"]].empty = True
             actors[a.id] = a
             if not prior:
                 fx.append(("cue", t_ev, "whoosh" if side != "pop" else "pop"))
@@ -167,6 +186,8 @@ def build(st, t_now):
             a.x, a.y = lerp(x0, ev["x"], e), lerp(y0, ev["y"], e) - ev.get("hop", 0) * math.sin(math.pi * u2)
             a.rot = 2 * math.pi * ev.get("spin", 0) * ease(u2)
             a.moving = u2 < 1
+            if a.moving:
+                a.step = (t_now - t_ev) * 11
             if not prior:
                 fx.append(("cue", t_ev, "whoosh"))
         elif kind in ("lunge", "kick"):
@@ -294,11 +315,44 @@ def build(st, t_now):
                 a.y = lerp(a.y, -320, p * p)
             else:
                 a.x = lerp(a.x, -320 if side == "left" else W + 320, p * p)
+                a.step = (t_now - t_ev) * 11                     # walks off
             a.moving = True
             if p >= 1:
                 del actors[a.id]
             if not prior:
                 fx.append(("cue", t_ev, "whoosh"))
+        elif kind == "pickup":
+            it = actors.get(ev["item"])
+            if it is None:
+                continue
+            hx, hy = a.x + a.size * 0.30, a.y + a.size * 0.02
+            v = p if not prior else 1.0
+            it.x, it.y = lerp(it.x, hx, ease(v)), lerp(it.y, hy, ease(v)) - 60 * math.sin(math.pi * v)
+            it.size = lerp(it.base, it.base * 0.6, v)
+            it.moving = v < 1
+            it.held_by = a.id if v >= 1 else None
+            if not prior:
+                fx.append(("cue", t_ev, "pop"))
+        elif kind == "drop":
+            it = actors.get(ev["item"])
+            if it is None:
+                continue
+            v = p if not prior else 1.0
+            it.held_by = None if v >= 1 else a.id
+            it.x, it.y = lerp(a.x + a.size * 0.30, ev["x"], ease(v)), lerp(a.y + a.size * 0.02, ev["y"], ease(v))
+            it.size = lerp(it.base * 0.6, it.base, v)
+            it.moving = v < 1
+            if not prior:
+                fx.append(("cue", t_ev + DUR[kind], "pop"))
+        elif kind == "act":
+            age = (t_now - t_ev) if not prior else 99.0
+            dur = ev.get("dur", 1.6)
+            if ev["pose"] == "sleep":
+                a.pose, a.pose_k = "sleep", clamp(age / 0.5)
+            elif age < dur:
+                a.pose, a.pose_k = ev["pose"], clamp(age / 0.25) * clamp((dur - age) / 0.25)
+            elif a.pose == ev["pose"] or a.pose == "sleep":
+                a.pose, a.pose_k = None, 0.0
         elif kind == "wander":
             x0, y0 = a.x, a.y
             a.x = lerp(x0, ev["x"], p) + 70 * math.sin(p * math.pi * 5) * (1 - p * 0.3)
@@ -307,6 +361,14 @@ def build(st, t_now):
             a.moving = p < 1
             if not prior:
                 fx.append(("cue", t_ev, "whoosh"))
+    for a in actors.values():                        # carried things ride in their holder's hand
+        h = actors.get(a.held_by) if a.held_by else None
+        if h is not None:
+            h.holding = True
+            a.stir = h.pose == "stir" and h.pose_k > 0.3
+            a.x, a.y = h.x + h.size * 0.30, h.y + h.size * 0.02 - abs(math.sin(h.step or 0)) * 10
+            a.size = a.base * 0.6
+            a.moving = h.moving
     return actors, notes, fx
 
 
@@ -549,7 +611,7 @@ def _actor(c, st, a, actors):
     x, y = a.x + a.dx + a.shake, a.y + a.dy + bob
     if host is not None:
         x += host.shake
-    group = host.id if host is not None else a.id
+    group = host.id if host is not None else (a.held_by or a.id)
     vis = 0.0 if (a.moving or a.dx or a.dy) else a.p
     r = a.size * 0.45
     LY.add(c, f"{a.id} {a.emoji}", "emoji", x - r, y - r, x + r, y + r, vis=vis, group=group)
@@ -695,9 +757,15 @@ def _soda_cup(c, x, y, size, rot, a, T):
     c.restore()
     c.set_source_rgba(0, 0, 0, 0.22 * a.alpha)
     c.fill()
+    if getattr(a, "empty", False):                        # the ice pop has been pulled out
+        frost = 0.0
     c.save()                                              # stick, under the soda line
-    c.translate(x + w * 0.12, y0 - size * 0.18)
-    c.rotate(0.18)
+    c.translate(x + w * 0.12 - (w * 0.25 * math.sin(T * 12) if getattr(a, "stir", False) else 0), y0 - size * 0.18)
+    c.rotate(0.18 + (0.35 * math.sin(T * 12) if getattr(a, "stir", False) else 0.0))
+    if getattr(a, "empty", False):
+        c.restore()
+        c.save()
+        c.translate(-9999, -9999)
     _rr(c, -size * 0.035, 0, size * 0.07, h * 0.95, size * 0.03)
     c.set_source_rgba(0.80, 0.60, 0.36, a.alpha)
     c.fill_preserve()
@@ -705,8 +773,8 @@ def _soda_cup(c, x, y, size, rot, a, T):
     c.set_line_width(4)
     c.stroke()
     c.restore()
-    lvl = y0 + h * 0.22                                   # soda
-    liquid = (lerp(0.96, 0.98, frost), lerp(0.36, 0.78, frost), lerp(0.55, 0.86, frost))
+    lvl = y0 + h * (0.82 if getattr(a, "empty", False) else 0.22)   # soda (a little melt left when empty)
+    liquid = (lerp(0.96, 0.98, frost), lerp(0.36, 0.55, frost), lerp(0.55, 0.70, frost))
     c.move_to(x0 + 6, lvl)
     c.line_to(x0 + w - 6, lvl)
     c.line_to(x0 + w - w * 0.08, y0 + h - 8)
@@ -728,7 +796,7 @@ def _soda_cup(c, x, y, size, rot, a, T):
     if frost > 0:                                         # frost creeping up the glass, ice sparkle
         fy = lerp(y0 + h, y0 - 4, frost)
         c.rectangle(x0 - 4, fy, w + 8, y0 + h - fy)
-        c.set_source_rgba(0.86, 0.95, 1.0, 0.55 * frost * a.alpha)
+        c.set_source_rgba(0.86, 0.95, 1.0, 0.30 * frost * a.alpha)
         c.fill()
         for j in range(7):
             sx = x0 + w * ((j * 0.31) % 1.0)
@@ -979,10 +1047,177 @@ def _hagfish(c, x, y, size, rot, a, T):
     c.restore()
 
 
+
+POSES = ("sleep", "shiver", "lick", "cheer", "wave", "think", "stir", "yawn", "pull")
+KID_SHIRT = (0.95, 0.45, 0.18)
+KID_HAIR = (0.45, 0.26, 0.12)
+
+
+def _kid(c, x, y, size, rot, a, T):
+    """A kid drawn the same way as Gus (round paper-white head, thick ink outline, dot eyes that blink, stick legs
+    with chunky shoes): orange shirt, a tuft of brown hair. Walks (legs and arms swing) while moving; on a big
+    moment ("react") the mouth pops open and both arms go up."""
+    k = size / 360.0
+    step = a.step
+    pose, pk = a.pose, a.pose_k
+    bob = -abs(math.sin(step)) * 10 if step is not None else 3 * math.sin(T * 2.4)
+    if pose == "shiver":
+        x += 7 * pk * math.sin(T * 60)
+    c.save()
+    c.translate(x, y + bob * k)
+    c.rotate(rot * 0.3 + (0.18 * pk if pose == "sleep" else 0.0) - (0.22 * pk if pose == "pull" else 0.0))
+    c.scale(k, k)
+    lw = 8
+    sw = [0.0, 0.0] if step is None else [24 * math.sin(step), -24 * math.sin(step)]
+    c.set_source_rgba(*INK, a.alpha)                                   # legs and shoes
+    c.set_line_width(lw + 3)
+    for j, lx in enumerate((-24, 24)):
+        c.move_to(lx, 96)
+        c.line_to(lx + sw[j], 150)
+    c.stroke()
+    for j, lx in enumerate((-24, 24)):
+        rrect(c, lx + sw[j] - 20 + (6 if lx > 0 else -6), 142, 40, 18, 8)
+        c.fill()
+    up = max(a.react, pk if pose == "cheer" else 0.0)
+    for side in (-1, 1):                                               # arms
+        ang = 1.2 + (0.4 * math.sin(step) * side if step is not None else 0.0)
+        ang = lerp(ang, -1.0, up)
+        if side == 1 and a.held_by is None and getattr(a, "holding", False):
+            ang = lerp(ang, 0.1, 1.0)                                  # carrying: arm out holding it
+        if pose == "wave" and side == 1:
+            ang = lerp(ang, -1.1 + 0.35 * math.sin(T * 14), pk)
+        if pose == "lick" and side == 1:
+            ang = lerp(ang, -0.5, pk)
+        if pose == "think" and side == 1:
+            ang = lerp(ang, -2.3, pk)
+        if pose == "stir" and side == 1:
+            ang = lerp(ang, 0.35 + 0.45 * math.sin(T * 12), pk)          # stirring circles
+        if pose == "yawn":
+            ang = lerp(ang, -1.25, pk)                                     # big stretch
+        if pose == "pull":
+            ang = lerp(ang, 0.05 if side == 1 else 0.25, pk)
+        if pose == "shiver":
+            ang = lerp(ang, 2.4, pk)                                   # hugging itself
+        if pose == "sleep":
+            ang = lerp(ang, 1.45, pk)
+        sx, sy = side * 52, 20
+        ex, ey = sx + side * 78 * math.cos(ang), sy + 78 * math.sin(ang)
+        c.set_source_rgba(*INK, a.alpha)
+        c.set_line_width(lw + 2)
+        c.move_to(sx, sy)
+        c.line_to(ex, ey)
+        c.stroke()
+        c.arc(ex, ey, 13, 0, 2 * math.pi)
+        c.set_source_rgba(*PAPER, a.alpha)
+        c.fill_preserve()
+        c.set_source_rgba(*INK, a.alpha)
+        c.set_line_width(5)
+        c.stroke()
+    rrect(c, -56, -6, 112, 108, 34)                                    # shirt
+    c.set_source_rgba(*KID_SHIRT, a.alpha)
+    c.fill_preserve()
+    c.set_source_rgba(*INK, a.alpha)
+    c.set_line_width(lw)
+    c.stroke()
+    c.set_source_rgba(1, 1, 1, 0.35 * a.alpha)
+    c.rectangle(-50, 30, 100, 14)
+    c.fill()
+    R = 72                                                              # head
+    c.arc(0, -78, R, 0, 2 * math.pi)
+    c.set_source_rgba(*PAPER, a.alpha)
+    c.fill_preserve()
+    c.set_source_rgba(*INK, a.alpha)
+    c.set_line_width(lw)
+    c.stroke()
+    c.move_to(-60, -112)                                               # hair tuft
+    c.curve_to(-50, -170, 40, -175, 62, -112)
+    c.curve_to(30, -135, 0, -128, -8, -150)
+    c.curve_to(-20, -128, -40, -128, -60, -112)
+    c.close_path()
+    c.set_source_rgba(*KID_HAIR, a.alpha)
+    c.fill_preserve()
+    c.set_source_rgba(*INK, a.alpha)
+    c.set_line_width(6)
+    c.stroke()
+    open_ = 0.12 if (T + len(a.id)) % 3.3 < 0.12 else 1.0             # eyes, blinking
+    if pose == "sleep" and pk > 0.5:                                    # asleep: closed eyes, floating Zs
+        c.set_source_rgba(*INK, a.alpha)
+        c.set_line_width(6)
+        for ex in (-24, 24):
+            c.arc(ex, -86, 11, 0.2, math.pi - 0.2)
+            c.stroke()
+        for j in range(3):
+            u = (T * 0.6 + j / 3) % 1.0
+            text(c, "Z", 70 + 50 * u, -150 - 120 * u, 40 + 26 * u, fill=WHITE, sw=6, alpha=1 - u)
+        c.arc(0, -52, 8, 0, 2 * math.pi)
+        c.fill()
+        c.restore()
+        return
+    for ex in (-24, 24):
+        c.save()
+        c.translate(ex, -84)
+        c.scale(1, open_)
+        c.arc(0, 0, 9 + 2 * up, 0, 2 * math.pi)
+        c.set_source_rgba(*INK, a.alpha)
+        c.fill()
+        c.arc(3, -3, 3, 0, 2 * math.pi)
+        c.set_source_rgba(1, 1, 1, a.alpha)
+        c.fill()
+        c.restore()
+    c.set_source_rgba(1.0, 0.55, 0.55, 0.45 * a.alpha)                 # cheeks
+    for ex in (-44, 44):
+        c.arc(ex, -58, 10, 0, 2 * math.pi)
+        c.fill()
+    if pose == "lick" and pk > 0.3:                                     # tongue out
+        c.arc(0, -56, 20, 0.2, math.pi - 0.2)
+        c.set_source_rgba(*INK, a.alpha)
+        c.set_line_width(6)
+        c.stroke()
+        c.save()
+        c.translate(10, -40 + 4 * math.sin(T * 10))
+        c.scale(1, 0.8)
+        c.arc(0, 0, 12, 0, math.pi)
+        c.restore()
+        c.set_source_rgba(0.95, 0.40, 0.50, a.alpha)
+        c.fill()
+    elif pose == "shiver" and pk > 0.3:                                 # chattering teeth
+        rrect(c, -18, -64, 36, 16, 5)
+        c.set_source_rgba(1, 1, 1, a.alpha)
+        c.fill_preserve()
+        c.set_source_rgba(*INK, a.alpha)
+        c.set_line_width(4)
+        c.stroke()
+        c.move_to(-18, -56 + 2 * math.sin(T * 50))
+        c.line_to(18, -56 + 2 * math.sin(T * 50))
+        c.stroke()
+    elif pose == "yawn" and pk > 0.3:                                    # huge yawn
+        c.save()
+        c.translate(0, -50)
+        c.scale(0.9, 1.3)
+        c.arc(0, 0, 18 * pk, 0, 2 * math.pi)
+        c.restore()
+        c.set_source_rgba(0.32, 0.06, 0.08, a.alpha)
+        c.fill()
+    elif up > 0.3:                                                      # mouth: O when surprised, else a grin
+        c.save()
+        c.translate(0, -48)
+        c.scale(0.8, 0.6 + 0.4 * up)
+        c.arc(0, 0, 14, 0, 2 * math.pi)
+        c.restore()
+        c.set_source_rgba(0.32, 0.06, 0.08, a.alpha)
+        c.fill()
+    else:
+        c.arc(0, -62, 20, 0.4, math.pi - 0.4)
+        c.set_source_rgba(*INK, a.alpha)
+        c.set_line_width(6)
+        c.stroke()
+    c.restore()
+
+
 DRAWN = {"starfish": lambda c, x, y, s, rot, a, T: _starfish(c, x, y, s, rot, a, T, "starfish"),
          "starfish_blue": lambda c, x, y, s, rot, a, T: _starfish(c, x, y, s, rot, a, T, "starfish_blue"),
          "soda_cup": _soda_cup, "popsicle": _popsicle, "mars": _mars,
-         "archerfish": _archerfish, "eel": _eel, "hagfish": _hagfish}
+         "archerfish": _archerfish, "eel": _eel, "hagfish": _hagfish, "kid": _kid}
 
 
 def _tag(c, st, a):
@@ -995,11 +1230,44 @@ def _tag(c, st, a):
     vis = 0.0 if a.moving else a.tag_p
     c.save()
     c.translate(a.x, y)
-    LY.add(c, f"tag {a.tag!r}", "text", -pw / 2, -ph / 2, pw / 2, ph / 2, vis=vis, group=a.id)
+    LY.add(c, f"tag {a.tag!r}", "text", -pw / 2, -ph / 2, pw / 2, ph / 2, vis=vis, group=a.id, rides=True)
     k = back_out(a.tag_p) if a.tag_p < 1 else 1.0
     c.scale(k, k)
     pill(c, 0, 0, a.tag, size=size, bg=INK, fg=WHITE)
     c.restore()
+
+
+BIG = ("eyesoff", "blast", "zap", "shoot", "kick", "swallow", "goo", "spit")
+
+
+def _director(st, actors):
+    """Movie mode: where the camera looks now. It follows the newest beat (its actor, or its note), easing from
+    the beat before over 0.7 s, close in (zoom 1.16) while the story plays and pulled back for the answer.
+    Returns (fx, fy, zoom, newest event, seconds since it)."""
+    beats = [(t, ev) for t, ev in timed(st) if t <= st.t]
+    acts = [(t, ev) for t, ev in beats if ev.get("id") in actors]      # notes are overlays: not followed
+    prior = [ev for ev in st.sc.get("_prior", []) if ev.get("do") in ("enter", "move")]
+
+    def spot(ev):
+        a = actors.get(ev.get("id"))
+        if a is not None:
+            return a.x, a.y
+        return ev.get("x", W / 2), ev.get("y", H * 0.4)
+
+    start = spot(prior[-1]) if prior else (W / 2, H * 0.40)
+    newest = beats[-1][1] if beats else None
+    since = st.t - beats[-1][0] if beats else 9.0
+    ans = [t for t, ev in beats if ev.get("style") == "answer"]
+    zoom = 1.0 + 0.12 * (1 - ease(clamp((st.t - ans[0]) / 0.8))) if ans else 1.12
+    if st.sc.get("closing"):
+        zoom = 1.0
+    if not acts:
+        return start[0], start[1], zoom, newest, since
+    t_last, last = acts[-1]
+    prev = spot(acts[-2][1]) if len(acts) > 1 else start
+    cur = spot(last)
+    u = ease(clamp((st.t - t_last) / 0.7))
+    return lerp(prev[0], cur[0], u), lerp(prev[1], cur[1], u), zoom, newest, since
 
 
 @checked
@@ -1010,9 +1278,37 @@ def g_stage(c, st):
         if item[0] == "cue":
             if st.at(item[1]):
                 st.cues.append((st.t, item[2]))
+    movie = bool(st.sc.get("movie")) and not SAFE
+    day = 0.0                                        # "sky" beats: night turning to morning
+    for ev in st.sc.get("_prior", []):
+        if ev.get("do") == "sky":
+            day = 1.0
+    for t_ev, ev in timed(st):
+        if ev.get("do") == "sky":
+            day = max(day, clamp((st.t - t_ev) / DUR["sky"]))
+    st.sc["_daylight"] = day
     focus = st.sc.get("focus")
+    newest, since = None, 9.0
+    if movie:
+        LY.film()
+        mx, my, mz, newest, since = _director(st, actors)
+        for a in actors.values():                    # characters react to the big moments
+            if newest is not None and newest.get("do") in BIG and a.emoji == "draw:kid" and since < 1.6:
+                a.react = math.sin(math.pi * clamp(since / 1.6))
     with world(c, st, push=0.03, pan=0):
-        if focus:
+        c.save()
+        if movie:
+            base = st.sc.get("movie_zoom", 1.0)
+            punch = 0.0
+            if newest is not None and newest.get("do") in BIG + ("blast",) and since < 0.5:
+                punch = 0.14 * math.sin(math.pi * clamp(since / 0.5))
+            push = 0.05 * ease(clamp(since / 2.5)) if newest is not None else 0.0
+            k = mz * base * (1 + punch + push)
+            cx, cy = lerp(W / 2, mx, 0.45), lerp(760, my, 0.15)
+            c.translate(W / 2, st.sc.get("movie_y", 710))
+            c.scale(k, k)
+            c.translate(-cx, -cy)
+        elif focus:
             fx_, fy, z = focus
             u = ease(clamp(st.t / 0.8))
             k = 1 + (min(z, 1.15) - 1) * u
@@ -1051,11 +1347,43 @@ def g_stage(c, st):
                          YELLOW, alpha=clamp(1 - age * 2))
         for a in actors.values():
             _tag(c, st, a)
+        if movie:
+            c.restore()                              # notes are overlays: they stay put while the camera moves
         by_text = {n["ev"].get("text", ""): n for n in notes if n["ev"]["do"] == "note"}
         for i, n in enumerate(notes):
             _note(c, st, n, i, by_text)
-    G(c, st, look=0.6, brow=0.5, arm=st.sc.get("gus_arm", "point"),
-      mood=st.sc.get("gus_mood", "smile"))
+        if not movie:
+            c.restore()
+    if not movie:
+        G(c, st, look=0.6, brow=0.5, arm=st.sc.get("gus_arm", "point"),
+          mood=st.sc.get("gus_mood", "smile"))
+        return
+    if newest is not None and newest.get("do") in BIG and since < 0.25:   # impact flash
+        c.rectangle(0, 0, W, H)
+        c.set_source_rgba(1, 1, 1, 0.55 * (1 - since / 0.25))
+        c.fill()
+    # Gus acts: walks on at the start, looks at the action, reacts to big moments, shrugs at the question,
+    # throws an arm up for the answer, and talks (mouth follows the voice) all the way through.
+    gx, gy, gs = st.sc.get("gus_at", (GX, GY, GS))
+    step = None
+    if st.sc.get("_i", 0) == 0 and st.t < 1.4 and st.sc.get("gus_walk_in", True):
+        gx = lerp(-170, gx, ease(clamp(st.t / 1.4)))
+        step = st.t * 9
+    nb = len([1 for t, _ in timed(st) if t <= st.t])
+    arm = ("point", "up", "shrug", "point", "glass")[nb % 5]            # a new gesture on every beat
+    mood, brow = st.sc.get("gus_mood", "smile"), 0.3
+    if newest is not None:
+        style = newest.get("style")
+        if style == "question":
+            arm, brow = "shrug", -0.4
+        elif style == "answer":
+            arm, brow = "up", 0.8
+        elif newest.get("do") in BIG and since < 1.4:
+            arm, mood, brow = "up", "wow", 1.0
+    if st.sc.get("closing"):
+        arm, mood, brow = "up", "smile", 0.6                     # Gus waves goodbye
+    look = clamp((mx - GX) / 450.0, -1.0, 1.0)
+    G(c, st, x=gx, y=gy, s=gs, look=look, brow=brow, arm=arm, mood=mood, step=step, wave=st.T)
 
 
 def _ground(c, st):
@@ -1131,7 +1459,7 @@ EVENT_KEYS = {"enter": ("id", "emoji", "x", "y"), "tag": ("id", "text"), "untag"
               "swallow": ("id", "by"), "blast": ("id",), "spit": ("id", "x", "y"), "spray": ("id", "x", "y"),
               "note": ("text", "x", "y"), "stamp": ("text", "on"), "eyes": ("id",), "eyesoff": ("id",),
               "wander": ("id", "x", "y"), "shoot": ("id", "to", "x", "y"), "zap": ("id",), "goo": ("id",),
-              "exit": ("id",)}
+              "exit": ("id",), "sky": (), "pickup": ("id", "item"), "drop": ("id", "item", "x", "y"), "act": ("id", "pose")}
 
 
 def emojis(sc) -> list:
@@ -1152,11 +1480,15 @@ def link(script: dict) -> None:
             for k in EVENT_KEYS[kind]:
                 if k not in ev:
                     raise ValueError(f"g_stage: scene {idx} beat {j} ({kind}) needs {k!r}")
-            if not ev.get("say"):
+            if not ev.get("say") and "at" not in ev:
                 raise ValueError(f"g_stage: scene {idx} beat {j} ({kind}) needs 'say' (the word it lands on)")
             said = [(t, 0.0) for line in sc.get("lines", []) for t in sync.tokens(line)]
-            if not sync.spoken_at(ev["say"], said):
+            if ev.get("say") and not sync.spoken_at(ev["say"], said):
                 raise ValueError(f"g_stage: scene {idx} beat {j}: '{ev['say']}' is never said in that scene")
+            if kind in ("pickup", "drop") and ev["item"] not in ids:
+                raise ValueError(f"g_stage: scene {idx} beat {j} ({kind}): no actor {ev['item']!r} to carry")
+            if kind == "act" and ev["pose"] not in POSES:
+                raise ValueError(f"g_stage: scene {idx} beat {j}: unknown pose {ev['pose']!r}")
             if kind in ("lunge", "kick", "shoot") and ev["to"] not in ids:
                 raise ValueError(f"g_stage: scene {idx} beat {j} ({kind}): no actor {ev['to']!r} to hit")
             if kind == "enter":
@@ -1164,7 +1496,7 @@ def link(script: dict) -> None:
                 if ev["emoji"].startswith("draw:") and ev["emoji"][5:] not in DRAWN:
                     raise ValueError(f"g_stage: scene {idx} beat {j}: no drawn animal {ev['emoji']!r}")
             elif kind in ("tag", "untag", "move", "lunge", "kick", "swallow", "blast", "spit", "spray", "eyes",
-                          "eyesoff", "wander", "shoot", "zap", "goo", "exit") and ev["id"] not in ids:
+                          "eyesoff", "wander", "shoot", "zap", "goo", "exit", "pickup", "drop", "act") and ev["id"] not in ids:
                 raise ValueError(f"g_stage: scene {idx} beat {j} ({kind}): no actor {ev['id']!r} yet")
         sc["_prior"] = list(prior)
         prior += sc["beats"]

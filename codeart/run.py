@@ -189,11 +189,21 @@ def stage_scenes(spec: dict) -> list[dict]:
         for k in ("focus", "gus_mood", "gus_arm"):
             if part.get(k) is not None:
                 sc[k] = part[k]
-        for k in ("water_y", "branch"):            # stage scenery, the same in every scene
+        for k in ("water_y", "branch", "movie", "movie_zoom", "movie_y", "gus_at", "gus_walk_in"):  # same every scene
             if st.get(k) is not None:
                 sc[k] = st[k]
         out.append(sc)
-    out.append(dict(OPENER))
+    if st.get("movie") and st.get("closing", True):   # the film ends on the same stage: everyone waves
+        kids = [b["id"] for part in ("hook", "middle", "payoff") for b in (st.get(part) or {}).get("beats", [])
+                if b.get("do") == "enter" and b.get("emoji") == "draw:kid"]
+        beats = [{"do": "note", "text": "GUS ASKS WHY", "x": 540, "y": st.get("closing_y", 1330), "style": "pop", "say": "Gus"}]
+        beats += [{"do": "act", "id": k, "pose": "wave", "dur": 1.2, "say": "asks"} for k in kids[-1:]]
+        out.append({"painter": "g_stage", "lines": ["Gus Asks Why."], "beats": beats, "cap_y": 0.15,
+                    "movie": True, "closing": True, "min_dur": 1.2,
+                    **{k: st[k] for k in ("water_y", "branch", "movie_zoom", "movie_y", "gus_at") if st.get(k) is not None},
+                    "gus_walk_in": False})
+    elif not st.get("movie"):
+        out.append(dict(OPENER))
     return out
 
 
@@ -218,6 +228,7 @@ def build_script(spec: dict) -> dict:
                 "tags": spec.get("tags", []), "sources": spec.get("sources", []), "place": None,
                 "theme": spec["stage"].get("theme", d.get("theme", "sky")), "scenes": scenes,
                 **({"style": spec["style"]} if spec.get("style") else {}),
+                **({"loop": True} if spec["stage"].get("movie") else {}),
                 **({"narrator": spec["narrator"]} if spec.get("narrator") else {})}
     scenes = [dict(painter="g_hook", lines=sentences(lines[0]), **d["hook"])]
     scenes += middle_scenes(lines[1], d)
@@ -284,6 +295,19 @@ def pacing(scenes: list[dict], durs: list[float]) -> tuple[list[str], list[str]]
     return probs, warns
 
 
+def ending(out: Path) -> list[str]:
+    """The Short must not stop mid-word (owner 2026-12-28: "they cut out abruptly"): the last 0.3 s of sound is
+    quiet (the voice has finished), and the picture is not black."""
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-sseof", "-0.3", "-i", str(out), "-af", "volumedetect", "-f", "null",
+                        "-"], capture_output=True, text=True)
+    m = re.search(r"mean_volume: (-?[\d.]+) dB", r.stderr)
+    if m is None:
+        return ["ending: could not read the last 0.3 s of sound"]
+    if float(m.group(1)) > -35:
+        return [f"ending: the sound is still going in the last 0.3 s ({m.group(1)} dB): it cuts off mid-word"]
+    return []
+
+
 def check(out: Path, work: Path) -> None:
     problems = []
     used = json.loads((work / "sfx.json").read_text()) if (work / "sfx.json").exists() else None
@@ -299,6 +323,7 @@ def check(out: Path, work: Path) -> None:
         problems.append("black frames")
     if not qc.get("under_60s"):
         problems.append(f"too long: {qc.get('duration_s')} s")
+    problems += ending(out)
     if not -18 <= float(qc.get("lufs", -99)) <= -10:
         problems.append(f"loudness {qc.get('lufs')} LUFS out of range")
     v = _probe(out, "v:0", "stream=r_frame_rate,avg_frame_rate")["streams"][0]

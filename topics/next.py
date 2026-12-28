@@ -83,8 +83,28 @@ def prescreen(spec: dict, p: Path, a) -> str:
     return ""
 
 
+import gates  # the two 9.5 gates (owner 2026-12-28): topic first, then the finished video; see topics/gates.py
+scores = gates.load()
+waiting = []
 pick = None
 for p in queue:
+    if gates.graded_and_failed(p.name, scores):          # gate 1 failed: set aside with its scores, for rework
+        (ROOT / "topics" / "gate1_failed").mkdir(exist_ok=True)
+        d = json.loads(p.read_text())
+        d["gate1"] = scores["topic"][p.name]
+        (ROOT / "topics" / "gate1_failed" / p.name).write_text(json.dumps(d, indent=1, ensure_ascii=False))
+        p.unlink()
+        print(f"gate 1 (topic) failed, set aside: {p.name}: {gates.topic(p.name, scores)[1]}")
+        continue
+    ok, why_g = gates.topic(p.name, scores)
+    if ok:
+        ok, why_g = gates.video(json.loads(p.read_text()), scores)
+        why_g = "gate 2 (video): " + why_g
+    else:
+        why_g = "gate 1 (topic): " + why_g
+    if not ok:                                            # not reviewed to 9.5 yet: it waits, it is not built
+        waiting.append(f"{p.name} ({why_g})")
+        continue
     why = duplicate_of(topic_of(p.name), json.loads(p.read_text()).get("title", ""))
     if not why:   # winner gate (owner 2026-12-17): only winning, cool, non-textbook topics get made
         from winner import problems
@@ -96,6 +116,10 @@ for p in queue:
     (ROOT / "topics" / "rejected").mkdir(exist_ok=True)
     p.rename(ROOT / "topics" / "rejected" / p.name)
     print(f"skipped {p.name}: {why}")
+if pick is None and waiting:
+    print("no queued Short has passed both 9.5 gates yet, so nothing is built for this slot:")
+    print("\n".join("  waiting: " + w for w in waiting[:30]))
+    sys.exit(3)
 if pick is None:
     raise SystemExit("every queued script copies an idea already made: add new scripts to topics/queue/")
 spec = json.loads(pick.read_text())
