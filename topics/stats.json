@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-28 04:25Z",
+ "checked": "2026-12-28 04:33Z",
  "source": "YouTube Data API + YouTube Analytics API",
  "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
  "subscribers": 32,

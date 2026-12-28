@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-27 23:30 ET",
+ "updated": "2026-12-27 23:37 ET",
  "counts": {
   "posted": 12,
   "held": 1,
   "deleted": 1,
-  "queued": 25,
-  "reserve": 14
+  "queued": 27,
+  "reserve": 12
  },
  "ideas": [
   {
@@ -274,15 +274,15 @@
    ]
   },
   {
-   "id": "what-if-moon-disappeared",
-   "title": "What if the Moon disappeared?",
+   "id": "mars-red",
+   "title": "Why is Mars red?",
    "status": "queued",
    "date": "2026-12-31",
    "video_id": "",
-   "why": "what if",
-   "proof": "his pick: oxygen-vanishing video (Dec 16)",
+   "why": "space: surprising reason",
+   "proof": "",
    "scripts": [
-    "queue/07-what-if-moon-disappeared.json"
+    "queue/07-mars-red.json"
    ]
   },
   {
@@ -298,15 +298,15 @@
    ]
   },
   {
-   "id": "mars-red",
-   "title": "Why is Mars red?",
+   "id": "what-if-moon-disappeared",
+   "title": "What if the Moon disappeared?",
    "status": "queued",
    "date": "2027-01-01",
    "video_id": "",
-   "why": "space: surprising reason",
-   "proof": "",
+   "why": "what if",
+   "proof": "his pick: oxygen-vanishing video (Dec 16)",
    "scripts": [
-    "queue/08-mars-red.json"
+    "queue/08-what-if-moon-disappeared.json"
    ]
   },
   {
@@ -358,6 +358,18 @@
    ]
   },
   {
+   "id": "archerfish",
+   "title": "How Does This Fish Hit Bugs From 5 Feet Away?",
+   "status": "queued",
+   "date": "2027-01-04",
+   "video_id": "",
+   "why": "animal trick",
+   "proof": "rattlesnake/rat 968",
+   "scripts": [
+    "queue/15-archerfish.json"
+   ]
+  },
+  {
    "id": "dead-sea-float",
    "title": "Why do you float so easily in the Dead Sea?",
    "status": "queued",
@@ -366,31 +378,7 @@
    "why": "places: surprising reason",
    "proof": "",
    "scripts": [
-    "queue/15-dead-sea-float.json"
-   ]
-  },
-  {
-   "id": "what-if-tunnel-through-earth",
-   "title": "What if you jumped into a tunnel through the Earth?",
-   "status": "queued",
-   "date": "2027-01-04",
-   "video_id": "",
-   "why": "what if",
-   "proof": "his pick: oxygen-vanishing video (Dec 16)",
-   "scripts": [
-    "queue/16-what-if-tunnel-through-earth.json"
-   ]
-  },
-  {
-   "id": "moon-same-face",
-   "title": "Why do we always see the same side of the Moon?",
-   "status": "queued",
-   "date": "2027-01-05",
-   "video_id": "",
-   "why": "space: surprising reason",
-   "proof": "",
-   "scripts": [
-    "queue/17-moon-same-face.json"
+    "queue/16-dead-sea-float.json"
    ]
   },
   {
@@ -406,15 +394,27 @@
    ]
   },
   {
-   "id": "school-bus-yellow",
-   "title": "Why are school buses yellow?",
+   "id": "what-if-tunnel-through-earth",
+   "title": "What if you jumped into a tunnel through the Earth?",
+   "status": "queued",
+   "date": "2027-01-05",
+   "video_id": "",
+   "why": "what if",
+   "proof": "his pick: oxygen-vanishing video (Dec 16)",
+   "scripts": [
+    "queue/17-what-if-tunnel-through-earth.json"
+   ]
+  },
+  {
+   "id": "moon-same-face",
+   "title": "Why do we always see the same side of the Moon?",
    "status": "queued",
    "date": "2027-01-06",
    "video_id": "",
-   "why": "everyday object everyone sees daily, like lighthouse colors (1.3K)",
-   "proof": "lighthouse colors (1.3K",
+   "why": "space: surprising reason",
+   "proof": "",
    "scripts": [
-    "queue/20-school-bus-yellow.json"
+    "queue/19-moon-same-face.json"
    ]
   },
   {
@@ -426,19 +426,19 @@
    "why": "history: surprising reason",
    "proof": "",
    "scripts": [
-    "queue/19-sixty-minutes.json"
+    "queue/20-sixty-minutes.json"
    ]
   },
   {
-   "id": "pink-lake",
-   "title": "Why is this lake in Australia bubblegum pink?",
+   "id": "school-bus-yellow",
+   "title": "Why are school buses yellow?",
    "status": "queued",
    "date": "2027-01-07",
    "video_id": "",
-   "why": "strange place mystery, like Death Valley rocks (1K)",
-   "proof": "Death Valley rocks (1K",
+   "why": "everyday object everyone sees daily, like lighthouse colors (1.3K)",
+   "proof": "lighthouse colors (1.3K",
    "scripts": [
-    "queue/22-pink-lake.json"
+    "queue/21-school-bus-yellow.json"
    ]
   },
   {
@@ -450,19 +450,19 @@
    "why": "what if",
    "proof": "his pick: oxygen-vanishing video (Dec 16)",
    "scripts": [
-    "queue/21-what-if-jump-on-moon.json"
+    "queue/22-what-if-jump-on-moon.json"
    ]
   },
   {
-   "id": "velcro-burrs",
-   "title": "How did a dog walk lead to Velcro?",
+   "id": "pink-lake",
+   "title": "Why is this lake in Australia bubblegum pink?",
    "status": "queued",
    "date": "2027-01-08",
    "video_id": "",
-   "why": "inventions: surprising reason",
-   "proof": "",
+   "why": "strange place mystery, like Death Valley rocks (1K)",
+   "proof": "Death Valley rocks (1K",
    "scripts": [
-    "queue/23-velcro-burrs.json"
+    "queue/23-pink-lake.json"
    ]
   },
   {
@@ -478,15 +478,39 @@
    ]
   },
   {
+   "id": "hagfish-slime",
+   "title": "Why Do Sharks Give Up On The Hagfish?",
+   "status": "queued",
+   "date": "2027-01-09",
+   "video_id": "",
+   "why": "weird animal or body fact",
+   "proof": "toad 1K",
+   "scripts": [
+    "queue/26-hagfish-slime.json"
+   ]
+  },
+  {
+   "id": "velcro-burrs",
+   "title": "How did a dog walk lead to Velcro?",
+   "status": "queued",
+   "date": "2027-01-09",
+   "video_id": "",
+   "why": "inventions: surprising reason",
+   "proof": "",
+   "scripts": [
+    "queue/25-velcro-burrs.json"
+   ]
+  },
+  {
    "id": "what-if-earth-had-rings",
    "title": "What if Earth had rings like Saturn?",
    "status": "queued",
-   "date": "2027-01-09",
+   "date": "2027-01-10",
    "video_id": "",
    "why": "what if",
    "proof": "his pick: oxygen-vanishing video (Dec 16)",
    "scripts": [
-    "queue/25-what-if-earth-had-rings.json"
+    "queue/27-what-if-earth-had-rings.json"
    ]
   },
   {
@@ -511,18 +535,6 @@
    "proof": "port/starboard 1.3K",
    "scripts": [
     "reserve/manhole-round.json"
-   ]
-  },
-  {
-   "id": "setaside-archerfish",
-   "title": "How Does This Fish Hit Bugs From 5 Feet Away?",
-   "status": "reserve",
-   "date": "",
-   "video_id": "",
-   "why": "",
-   "proof": "",
-   "scripts": [
-    "reserve/setaside-archerfish.json"
    ]
   },
   {
@@ -583,18 +595,6 @@
    "proof": "",
    "scripts": [
     "reserve/setaside-dolphins-half-brain.json"
-   ]
-  },
-  {
-   "id": "setaside-hagfish-slime",
-   "title": "Why Do Sharks Give Up On The Hagfish?",
-   "status": "reserve",
-   "date": "",
-   "video_id": "",
-   "why": "",
-   "proof": "",
-   "scripts": [
-    "reserve/setaside-hagfish-slime.json"
    ]
   },
   {
@@ -665,16 +665,6 @@
    "video_id": "",
    "why": "clever everyday reason",
    "proof": "airplane wing tips 1K",
-   "scripts": []
-  },
-  {
-   "id": "archerfish",
-   "title": "How does an archerfish shoot bugs out of the air?",
-   "status": "new",
-   "date": "",
-   "video_id": "",
-   "why": "animal trick",
-   "proof": "rattlesnake/rat 968",
    "scripts": []
   },
   {
@@ -755,16 +745,6 @@
    "video_id": "",
    "why": "weird animal habit",
    "proof": "",
-   "scripts": []
-  },
-  {
-   "id": "hagfish-slime",
-   "title": "",
-   "status": "new",
-   "date": "",
-   "video_id": "",
-   "why": "weird animal or body fact",
-   "proof": "toad 1K",
    "scripts": []
   },
   {
@@ -2157,43 +2137,7 @@
    "topic": "electric-eel"
   },
   {
-   "file": "queue/07-what-if-moon-disappeared.json",
-   "title": "What if the Moon disappeared?",
-   "status": "queued",
-   "lines": [
-    "What if the Moon disappeared tonight? Do you know what we would lose?",
-    "The Moon's gravity tugs on the oceans... pulling the water up... and wait, the tug is gone...",
-    "Boom! Tides would shrink to tiny ripples, nights would be much darker, and Earth's tilt could slowly wobble over thousands of years. Now you know the Moon's secret job!"
-   ],
-   "scenes": [
-    {
-     "caption": "What if the Moon vanished?",
-     "seconds": 7
-    },
-    {
-     "caption": "The Moon tugs the oceans...",
-     "seconds": 7
-    },
-    {
-     "caption": "BOOM! Tiny tides, dark nights!",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "what if",
-    "moon",
-    "ocean"
-   ],
-   "facts": [],
-   "why_views": "what if, like his pick: oxygen-vanishing video (Dec 16)",
-   "subject": "what if",
-   "order": 8,
-   "planned_date": "2026-12-31",
-   "slot": "18:30",
-   "topic": "what-if-moon-disappeared"
-  },
-  {
-   "file": "queue/08-mars-red.json",
+   "file": "queue/07-mars-red.json",
    "title": "Why is Mars red?",
    "status": "queued",
    "lines": [
@@ -2227,10 +2171,46 @@
    ],
    "why_views": "space: surprising reason behind something kids know",
    "subject": "space",
+   "order": 8,
+   "planned_date": "2026-12-31",
+   "slot": "18:30",
+   "topic": "mars-red"
+  },
+  {
+   "file": "queue/08-what-if-moon-disappeared.json",
+   "title": "What if the Moon disappeared?",
+   "status": "queued",
+   "lines": [
+    "What if the Moon disappeared tonight? Do you know what we would lose?",
+    "The Moon's gravity tugs on the oceans... pulling the water up... and wait, the tug is gone...",
+    "Boom! Tides would shrink to tiny ripples, nights would be much darker, and Earth's tilt could slowly wobble over thousands of years. Now you know the Moon's secret job!"
+   ],
+   "scenes": [
+    {
+     "caption": "What if the Moon vanished?",
+     "seconds": 7
+    },
+    {
+     "caption": "The Moon tugs the oceans...",
+     "seconds": 7
+    },
+    {
+     "caption": "BOOM! Tiny tides, dark nights!",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "what if",
+    "moon",
+    "ocean"
+   ],
+   "facts": [],
+   "why_views": "what if, like his pick: oxygen-vanishing video (Dec 16)",
+   "subject": "what if",
    "order": 9,
    "planned_date": "2027-01-01",
    "slot": "12:00",
-   "topic": "mars-red"
+   "topic": "what-if-moon-disappeared"
   },
   {
    "file": "queue/10-goosebumps.json",
@@ -2425,7 +2405,65 @@
    "topic": "submarine-dive"
   },
   {
-   "file": "queue/15-dead-sea-float.json",
+   "file": "queue/15-archerfish.json",
+   "title": "How Does This Fish Hit Bugs From 5 Feet Away?",
+   "status": "queued",
+   "lines": [
+    "How does the archerfish hit a bug 5 feet away... with nothing but water?",
+    "It presses its tongue into a groove in its mouth to make a water pipe... then squeezes its gill covers shut, and the pressure builds.",
+    "Fire! Smack! The bug falls right into its mouth... knocked down by a jet going 9 miles an hour, as fast as a bike!",
+    "How does it hit so hard? It squirts slow at first, then faster... so the back of the jet catches the front and lands as one heavy blob. All from 5 feet away!"
+   ],
+   "scenes": [
+    {
+     "caption": "A fish that shoots bugs?",
+     "seconds": 6
+    },
+    {
+     "caption": "Aim... wait...",
+     "seconds": 7
+    },
+    {
+     "caption": "POP! Lunch!",
+     "seconds": 6
+    }
+   ],
+   "tags": [
+    "archerfish",
+    "animals",
+    "why"
+   ],
+   "facts": [
+    {
+     "claim": "Archerfish shoot streams of water accurately as far as 150 cm (5 ft).",
+     "source": "https://www.aquariumofpacific.org/onlinelearningcenter/species/banded_archerfish"
+    },
+    {
+     "claim": "A groove in the roof of the mouth and a thin tongue form a tube; jaw muscles and gill covers force the water out.",
+     "source": "https://www.aquariumofpacific.org/onlinelearningcenter/species/banded_archerfish"
+    },
+    {
+     "claim": "The jet leaves the mouth at about 2 m/s and its head speeds up to about 4 m/s (about 9 mph); the tail of the jet moves faster than the head, so water collects in the head (Vailati, Zinnato, Cerbino 2012, PLoS ONE 7(10): e47867).",
+     "source": "https://air.unimi.it/retrieve/dfa8b990-81ba-748b-e053-3a05fe0a3a96/journal.pone.0047867%20%281%29.pdf"
+    },
+    {
+     "claim": "Wild archerfish shoot up to about 2 m; well-practised fish hit 100% of targets within 65 cm.",
+     "source": "https://sites.nd.edu/biomechanics-in-the-wild/2019/03/06/__trashed-2/"
+    },
+    {
+     "claim": "The water starts out slow and increases in velocity as the fish's mouth stays open, like turning a valve; the jet's tail catches up to its tip.",
+     "source": "https://sites.nd.edu/biomechanics-in-the-wild/?p=359"
+    }
+   ],
+   "why_views": "Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake)",
+   "subject": "animals",
+   "order": 15,
+   "planned_date": "2027-01-04",
+   "slot": "12:00",
+   "topic": "archerfish"
+  },
+  {
+   "file": "queue/16-dead-sea-float.json",
    "title": "Why do you float so easily in the Dead Sea?",
    "status": "queued",
    "lines": [
@@ -2459,13 +2497,13 @@
    ],
    "why_views": "places: surprising reason behind something kids know",
    "subject": "places",
-   "order": 15,
+   "order": 16,
    "planned_date": "2027-01-04",
-   "slot": "12:00",
+   "slot": "18:30",
    "topic": "dead-sea-float"
   },
   {
-   "file": "queue/16-what-if-tunnel-through-earth.json",
+   "file": "queue/17-what-if-tunnel-through-earth.json",
    "title": "What if you jumped into a tunnel through the Earth?",
    "status": "queued",
    "lines": [
@@ -2495,50 +2533,10 @@
    "facts": [],
    "why_views": "what if, like his pick: oxygen-vanishing video (Dec 16)",
    "subject": "what if",
-   "order": 16,
-   "planned_date": "2027-01-04",
-   "slot": "18:30",
-   "topic": "what-if-tunnel-through-earth"
-  },
-  {
-   "file": "queue/17-moon-same-face.json",
-   "title": "Why do we always see the same side of the Moon?",
-   "status": "queued",
-   "lines": [
-    "Do you know why we always see the same side of the Moon? The other side is always hiding!",
-    "The Moon is spinning... and it's going around the Earth too... wait for it...",
-    "Boom! It spins exactly once each time it goes around us, because Earth's pull slowed its spin long ago, so the same face always points at us. Now you know the Moon's secret!"
-   ],
-   "scenes": [
-    {
-     "caption": "Same face every night?",
-     "seconds": 7
-    },
-    {
-     "caption": "Spinning... and circling...",
-     "seconds": 7
-    },
-    {
-     "caption": "BOOM! One spin per trip!",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "why",
-    "science facts",
-    "space"
-   ],
-   "facts": [
-    "The Moon turns once on its axis in the same time it takes to orbit Earth (about 27 days).",
-    "Earth's gravity slowed the Moon's spin long ago until the two matched. This is called tidal locking.",
-    "So the same side always faces Earth."
-   ],
-   "why_views": "space: surprising reason behind something kids know",
-   "subject": "space",
    "order": 17,
    "planned_date": "2027-01-05",
    "slot": "12:00",
-   "topic": "moon-same-face"
+   "topic": "what-if-tunnel-through-earth"
   },
   {
    "file": "queue/18-slinky-accident.json",
@@ -2581,7 +2579,47 @@
    "topic": "slinky-accident"
   },
   {
-   "file": "queue/19-sixty-minutes.json",
+   "file": "queue/19-moon-same-face.json",
+   "title": "Why do we always see the same side of the Moon?",
+   "status": "queued",
+   "lines": [
+    "Do you know why we always see the same side of the Moon? The other side is always hiding!",
+    "The Moon is spinning... and it's going around the Earth too... wait for it...",
+    "Boom! It spins exactly once each time it goes around us, because Earth's pull slowed its spin long ago, so the same face always points at us. Now you know the Moon's secret!"
+   ],
+   "scenes": [
+    {
+     "caption": "Same face every night?",
+     "seconds": 7
+    },
+    {
+     "caption": "Spinning... and circling...",
+     "seconds": 7
+    },
+    {
+     "caption": "BOOM! One spin per trip!",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science facts",
+    "space"
+   ],
+   "facts": [
+    "The Moon turns once on its axis in the same time it takes to orbit Earth (about 27 days).",
+    "Earth's gravity slowed the Moon's spin long ago until the two matched. This is called tidal locking.",
+    "So the same side always faces Earth."
+   ],
+   "why_views": "space: surprising reason behind something kids know",
+   "subject": "space",
+   "order": 19,
+   "planned_date": "2027-01-06",
+   "slot": "12:00",
+   "topic": "moon-same-face"
+  },
+  {
+   "file": "queue/20-sixty-minutes.json",
    "title": "Why does an hour have 60 minutes?",
    "status": "queued",
    "lines": [
@@ -2615,13 +2653,13 @@
    ],
    "why_views": "history: surprising reason behind something kids know",
    "subject": "history",
-   "order": 19,
+   "order": 20,
    "planned_date": "2027-01-06",
-   "slot": "12:00",
+   "slot": "18:30",
    "topic": "sixty-minutes"
   },
   {
-   "file": "queue/20-school-bus-yellow.json",
+   "file": "queue/21-school-bus-yellow.json",
    "title": "Why are school buses yellow?",
    "status": "queued",
    "lines": [
@@ -2655,13 +2693,13 @@
    ],
    "why_views": "everyday object everyone sees daily, like lighthouse colors (1.3K)",
    "subject": "everyday things",
-   "order": 20,
-   "planned_date": "2027-01-06",
-   "slot": "18:30",
+   "order": 21,
+   "planned_date": "2027-01-07",
+   "slot": "12:00",
    "topic": "school-bus-yellow"
   },
   {
-   "file": "queue/21-what-if-jump-on-moon.json",
+   "file": "queue/22-what-if-jump-on-moon.json",
    "title": "What if you jumped on the Moon?",
    "status": "queued",
    "lines": [
@@ -2691,13 +2729,13 @@
    "facts": [],
    "why_views": "what if, like his pick: oxygen-vanishing video (Dec 16)",
    "subject": "what if",
-   "order": 21,
+   "order": 22,
    "planned_date": "2027-01-07",
-   "slot": "12:00",
+   "slot": "18:30",
    "topic": "what-if-jump-on-moon"
   },
   {
-   "file": "queue/22-pink-lake.json",
+   "file": "queue/23-pink-lake.json",
    "title": "Why is this lake in Australia bubblegum pink?",
    "status": "queued",
    "lines": [
@@ -2731,50 +2769,10 @@
    ],
    "why_views": "strange place mystery, like Death Valley rocks (1K)",
    "subject": "places",
-   "order": 22,
-   "planned_date": "2027-01-07",
-   "slot": "18:30",
-   "topic": "pink-lake"
-  },
-  {
-   "file": "queue/23-velcro-burrs.json",
-   "title": "How did a dog walk lead to Velcro?",
-   "status": "queued",
-   "lines": [
-    "Do you know how a walk with a dog gave us Velcro? The secret was stuck in its fur!",
-    "In 1941, an engineer named George found prickly seed burrs stuck all over his dog... he looked at them under a microscope... wait for it...",
-    "Boom! Each burr had hundreds of tiny hooks that grabbed onto loops of fur, so he copied it with hooks and loops of fabric. Now you know where Velcro came from!"
-   ],
-   "scenes": [
-    {
-     "caption": "Burrs on a dog?",
-     "seconds": 7
-    },
-    {
-     "caption": "Under the microscope...",
-     "seconds": 7
-    },
-    {
-     "caption": "BOOM! Tiny hooks!",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "why",
-    "science facts",
-    "inventions"
-   ],
-   "facts": [
-    "Swiss engineer George de Mestral noticed burrs stuck to his dog after a walk in 1941.",
-    "Under a microscope he saw tiny hooks catching on loops in fur and cloth.",
-    "He copied that idea to invent the hook-and-loop fastener he named Velcro."
-   ],
-   "why_views": "inventions: surprising reason behind something kids know",
-   "subject": "inventions",
    "order": 23,
    "planned_date": "2027-01-08",
    "slot": "12:00",
-   "topic": "velcro-burrs"
+   "topic": "pink-lake"
   },
   {
    "file": "queue/24-what-if-no-friction.json",
@@ -2813,7 +2811,102 @@
    "topic": "what-if-no-friction"
   },
   {
-   "file": "queue/25-what-if-earth-had-rings.json",
+   "file": "queue/25-velcro-burrs.json",
+   "title": "How did a dog walk lead to Velcro?",
+   "status": "queued",
+   "lines": [
+    "Do you know how a walk with a dog gave us Velcro? The secret was stuck in its fur!",
+    "In 1941, an engineer named George found prickly seed burrs stuck all over his dog... he looked at them under a microscope... wait for it...",
+    "Boom! Each burr had hundreds of tiny hooks that grabbed onto loops of fur, so he copied it with hooks and loops of fabric. Now you know where Velcro came from!"
+   ],
+   "scenes": [
+    {
+     "caption": "Burrs on a dog?",
+     "seconds": 7
+    },
+    {
+     "caption": "Under the microscope...",
+     "seconds": 7
+    },
+    {
+     "caption": "BOOM! Tiny hooks!",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science facts",
+    "inventions"
+   ],
+   "facts": [
+    "Swiss engineer George de Mestral noticed burrs stuck to his dog after a walk in 1941.",
+    "Under a microscope he saw tiny hooks catching on loops in fur and cloth.",
+    "He copied that idea to invent the hook-and-loop fastener he named Velcro."
+   ],
+   "why_views": "inventions: surprising reason behind something kids know",
+   "subject": "inventions",
+   "order": 25,
+   "planned_date": "2027-01-09",
+   "slot": "12:00",
+   "topic": "velcro-burrs"
+  },
+  {
+   "file": "queue/26-hagfish-slime.json",
+   "title": "Why Do Sharks Give Up On The Hagfish?",
+   "status": "queued",
+   "lines": [
+    "Why do sharks give up on the hagfish? It has no jaws, no scales... it looks like an easy meal!",
+    "But when the shark bites, the water turns to slime in under half a second!",
+    "How? The hagfish squirts out tiny balls of thread.",
+    "In the water they unroll like yarn into a net that traps the water... so the slime swells 10,000 times bigger.",
+    "The slime fills the shark's mouth and gills... so it swims off gagging. That's why sharks give up on the hagfish: it's too slimy to eat!"
+   ],
+   "scenes": [
+    {
+     "caption": "A bucket of super goo?",
+     "seconds": 7
+    },
+    {
+     "caption": "Threads grab the water...",
+     "seconds": 7
+    },
+    {
+     "caption": "BURST! Shark spits it out!",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "hagfish",
+    "ocean",
+    "why"
+   ],
+   "facts": [
+    {
+     "claim": "Hagfish are eel-shaped jawless fish; their skin is naked (no scales) and covers the body like a loosely fitting sock (Wikipedia, Hagfish).",
+     "source": "https://en.wikipedia.org/wiki/Hagfish"
+    },
+    {
+     "claim": "Hagfish slime grows 10,000 times its previous size in a few tenths of a second; the fibers are wound into skeins that unravel like balls of yarn (Journal of the Royal Society Interface).",
+     "source": "https://www.popsci.com/hagfish-slime-expands/"
+    },
+    {
+     "claim": "Filmed attacks: the predator's mouth and gills fill with slime and it leaves gagging; the hagfish is unharmed (Zintzen et al. 2011, Scientific Reports).",
+     "source": "https://www.nationalgeographic.com/science/article/hagfish-filmed-choking-sharks-with-slime-and-actively-hunting-fish"
+    },
+    {
+     "claim": "Hagfish slime: thread skeins unravel and, with mucus, form a fibrous network that traps large amounts of seawater.",
+     "source": "https://arxiv.org/pdf/1809.05914"
+    }
+   ],
+   "why_views": "Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake)",
+   "subject": "animals",
+   "order": 26,
+   "planned_date": "2027-01-09",
+   "slot": "18:30",
+   "topic": "hagfish-slime"
+  },
+  {
+   "file": "queue/27-what-if-earth-had-rings.json",
    "title": "What if Earth had rings like Saturn?",
    "status": "queued",
    "lines": [
@@ -2843,8 +2936,8 @@
    "facts": [],
    "why_views": "what if, like his pick: oxygen-vanishing video (Dec 16)",
    "subject": "what if",
-   "order": 25,
-   "planned_date": "2027-01-09",
+   "order": 27,
+   "planned_date": "2027-01-10",
    "slot": "12:00",
    "topic": "what-if-earth-had-rings"
   },
@@ -2913,61 +3006,6 @@
    "why_views": "clever everyday reason, like port/starboard 1.3K",
    "subject": "",
    "topic": "manhole-round"
-  },
-  {
-   "file": "reserve/setaside-archerfish.json",
-   "title": "How Does This Fish Hit Bugs From 5 Feet Away?",
-   "status": "reserve",
-   "lines": [
-    "How does the archerfish hit a bug 5 feet away... with nothing but water?",
-    "It presses its tongue into a groove in its mouth to make a water pipe... then squeezes its gill covers shut, and the pressure builds.",
-    "Fire! Smack! The bug falls right into its mouth... knocked down by a jet going 9 miles an hour, as fast as a bike!",
-    "How does it hit so hard? It squirts slow at first, then faster... so the back of the jet catches the front and lands as one heavy blob. All from 5 feet away!"
-   ],
-   "scenes": [
-    {
-     "caption": "A fish that shoots bugs?",
-     "seconds": 6
-    },
-    {
-     "caption": "Aim... wait...",
-     "seconds": 7
-    },
-    {
-     "caption": "POP! Lunch!",
-     "seconds": 6
-    }
-   ],
-   "tags": [
-    "archerfish",
-    "animals",
-    "why"
-   ],
-   "facts": [
-    {
-     "claim": "Archerfish shoot streams of water accurately as far as 150 cm (5 ft).",
-     "source": "https://www.aquariumofpacific.org/onlinelearningcenter/species/banded_archerfish"
-    },
-    {
-     "claim": "A groove in the roof of the mouth and a thin tongue form a tube; jaw muscles and gill covers force the water out.",
-     "source": "https://www.aquariumofpacific.org/onlinelearningcenter/species/banded_archerfish"
-    },
-    {
-     "claim": "The jet leaves the mouth at about 2 m/s and its head speeds up to about 4 m/s (about 9 mph); the tail of the jet moves faster than the head, so water collects in the head (Vailati, Zinnato, Cerbino 2012, PLoS ONE 7(10): e47867).",
-     "source": "https://air.unimi.it/retrieve/dfa8b990-81ba-748b-e053-3a05fe0a3a96/journal.pone.0047867%20%281%29.pdf"
-    },
-    {
-     "claim": "Wild archerfish shoot up to about 2 m; well-practised fish hit 100% of targets within 65 cm.",
-     "source": "https://sites.nd.edu/biomechanics-in-the-wild/2019/03/06/__trashed-2/"
-    },
-    {
-     "claim": "The water starts out slow and increases in velocity as the fish's mouth stays open, like turning a valve; the jet's tail catches up to its tip.",
-     "source": "https://sites.nd.edu/biomechanics-in-the-wild/?p=359"
-    }
-   ],
-   "why_views": "Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake)",
-   "subject": "animals",
-   "topic": "setaside-archerfish"
   },
   {
    "file": "reserve/setaside-axolotl-regrow.json",
@@ -3139,58 +3177,6 @@
    "topic": "setaside-dolphins-half-brain"
   },
   {
-   "file": "reserve/setaside-hagfish-slime.json",
-   "title": "Why Do Sharks Give Up On The Hagfish?",
-   "status": "reserve",
-   "lines": [
-    "Why do sharks give up on the hagfish? It has no jaws, no scales... it looks like an easy meal!",
-    "But when the shark bites, the water turns to slime in under half a second!",
-    "How? The hagfish squirts out tiny balls of thread.",
-    "In the water they unroll like yarn into a net that traps the water... so the slime swells 10,000 times bigger.",
-    "The slime fills the shark's mouth and gills... so it swims off gagging. That's why sharks give up on the hagfish: it's too slimy to eat!"
-   ],
-   "scenes": [
-    {
-     "caption": "A bucket of super goo?",
-     "seconds": 7
-    },
-    {
-     "caption": "Threads grab the water...",
-     "seconds": 7
-    },
-    {
-     "caption": "BURST! Shark spits it out!",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "hagfish",
-    "ocean",
-    "why"
-   ],
-   "facts": [
-    {
-     "claim": "Hagfish are eel-shaped jawless fish; their skin is naked (no scales) and covers the body like a loosely fitting sock (Wikipedia, Hagfish).",
-     "source": "https://en.wikipedia.org/wiki/Hagfish"
-    },
-    {
-     "claim": "Hagfish slime grows 10,000 times its previous size in a few tenths of a second; the fibers are wound into skeins that unravel like balls of yarn (Journal of the Royal Society Interface).",
-     "source": "https://www.popsci.com/hagfish-slime-expands/"
-    },
-    {
-     "claim": "Filmed attacks: the predator's mouth and gills fill with slime and it leaves gagging; the hagfish is unharmed (Zintzen et al. 2011, Scientific Reports).",
-     "source": "https://www.nationalgeographic.com/science/article/hagfish-filmed-choking-sharks-with-slime-and-actively-hunting-fish"
-    },
-    {
-     "claim": "Hagfish slime: thread skeins unravel and, with mucus, form a fibrous network that traps large amounts of seawater.",
-     "source": "https://arxiv.org/pdf/1809.05914"
-    }
-   ],
-   "why_views": "Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake)",
-   "subject": "animals",
-   "topic": "setaside-hagfish-slime"
-  },
-  {
    "file": "reserve/setaside-hippo-red-sweat.json",
    "title": "Why do hippos look like they sweat blood?",
    "status": "reserve",
@@ -3357,7 +3343,7 @@
   }
  ],
  "channel": {
-  "checked": "2026-12-28 04:25Z",
+  "checked": "2026-12-28 04:33Z",
   "source": "YouTube Data API + YouTube Analytics API",
   "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
   "subscribers": 32,
