@@ -139,13 +139,13 @@
         },
         {
           "do": "note",
-          "text": "TONGUE + GROOVE = PIPE",
+          "text": "A WATER PIPE",
           "x": 600,
           "y": 1360,
           "style": "pop",
-          "say": "groove",
-          "size": 58,
-          "max_w": 520
+          "say": "pipe",
+          "size": 78,
+          "max_w": 540
         }
       ]
     },
@@ -184,12 +184,12 @@
         },
         {
           "do": "note",
-          "text": "BACK CATCHES FRONT = ONE BLOB",
+          "text": "BACK CATCHES FRONT",
           "x": 610,
           "y": 1360,
           "style": "pop",
           "say": "catches",
-          "size": 58,
+          "size": 70,
           "max_w": 560
         }
       ]
