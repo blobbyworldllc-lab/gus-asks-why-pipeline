@@ -87,6 +87,13 @@
      "at": 0.0
     },
     {
+     "do": "goo",
+     "id": "hag",
+     "r": 0.3,
+     "dur": 0.6,
+     "at": 0.0
+    },
+    {
      "do": "tag",
      "id": "hag",
      "text": "HAGFISH",
@@ -212,8 +219,8 @@
     {
      "do": "note",
      "text": "MOUTH + GILLS FULL",
-     "x": 560,
-     "y": 560,
+     "x": 380,
+     "y": 640,
      "style": "pop",
      "say": "gills",
      "size": 68
@@ -233,6 +240,23 @@
      "style": "answer",
      "say": "give",
      "max_w": 560
+    },
+    {
+     "do": "goo",
+     "id": "hag",
+     "r": 0.05,
+     "dur": 0.8,
+     "say": "eat"
+    },
+    {
+     "do": "enter",
+     "id": "shark2",
+     "emoji": "draw:shark",
+     "x": 840,
+     "y": 520,
+     "size": 360,
+     "from": "right",
+     "say": "eat"
     }
    ]
   },
