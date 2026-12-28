@@ -198,7 +198,7 @@ def build(st, t_now):
                 fx.append(("panel", ev, t_now - t_ev))
             continue
         elif a is None:
-            if kind == "note" and ev.get("off") and not prior:      # "off": a word that takes the note away
+            if kind == "note" and ev.get("off"):      # "off": a word that takes the note away (a kept note too)
                 hit = sync.spoken_at(ev["off"], st.sc.get("_words") or [])
                 if hit is not None and t_now >= hit[0]:
                     continue
