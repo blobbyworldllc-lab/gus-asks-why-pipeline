@@ -11,7 +11,7 @@ Every event has "say": the word in this scene's lines that triggers it (it lands
   enter    {"id", "emoji", "x", "y", "size", "from": "left"|"right"|"top"|"pop", "held": id}  an animal/thing
            appears (with "held": already in that character's hand; with "at": 0 and no side it is already
            there, fully drawn, in frame 0: the hook frame shows the subject, not an empty stage)
-  tag      {"id", "text"}                         name tag under an actor (say the name: rule 23)
+  tag      {"id", "text", "dy"}                         name tag under an actor (say the name: rule 23)
   untag    {"id"}                                 its tag goes away
   move     {"id", "x", "y", "hop": px, "spin": turns, "dur": s}   moves (a jump when hop > 0)
   lunge    {"id", "to": actor id, "reach": 0..1}  darts toward another actor and back (a strike that misses)
@@ -32,6 +32,8 @@ Every event has "say": the word in this scene's lines that triggers it (it lands
   zap      {"id"}                                 lightning bolts crackle out of an actor, which shudders
   squeeze  {"id", "dur"}                          the actor squeezes hard: it puffs up and trembles under pressure,
                                                   then lets go
+  dart     {"id", "to", "reach"}                  darts toward the other actor and backs off without touching
+                                                  (set-up motion, allowed before the key action)
   bite     {"id", "to": actor id, "latch"}       darts in, its jaws clamp on the other actor and hold, then lets go ("latch": stays on, later scenes too, until it exits)
   gag      {"id"}                                 a drawn shark's mouth hangs open full of slime, it shakes its head
   panel    {"kind", "x", "y", "r", "step", "dur"}  a round close-up window that draws how it works (PANELS below);
@@ -73,7 +75,7 @@ from topics.generic import (G, GS, GX, GY, RED, SAFE, WHITE, back_out, burst, ch
 LAND = 0.10                    # a non-text beat starts this long before its word's estimated start
 DUR = {"enter": 0.45, "tag": 0.35, "untag": 0.3, "move": 0.9, "lunge": 0.55, "kick": 0.7, "swallow": 0.9,
        "blast": 1.2, "spit": 0.9, "spray": 1.6, "note": 0.4, "stamp": 0.3, "eyes": 2.4, "eyesoff": 0.6,
-       "wander": 2.6, "shoot": 1.6, "zap": 1.4, "goo": 1.2, "squeeze": 1.4, "measure": 0.8, "bite": 1.3, "panel": 2.6, "gag": 1.0, "exit": 0.7, "pickup": 0.5, "drop": 0.5, "act": 0.3, "sky": 1.6}
+       "wander": 2.6, "shoot": 1.6, "zap": 1.4, "goo": 1.2, "squeeze": 1.4, "measure": 0.8, "bite": 1.3, "dart": 0.9, "panel": 2.6, "gag": 1.0, "exit": 0.7, "pickup": 0.5, "drop": 0.5, "act": 0.3, "sky": 1.6}
 TEXT_EVENTS = ("tag", "note", "stamp")
 WATER = (0.45, 0.80, 1.0)
 GOO = (0.88, 0.96, 0.86)
@@ -199,6 +201,7 @@ def build(st, t_now):
             continue
         elif kind == "tag":
             a.tag, a.tag_p = ev["text"], p
+            a.tag_dy = ev.get("dy", 0)                 # nudge the name tag closer to a thin drawn animal
         elif kind == "untag":
             a.tag_p = 1 - p if a.tag else 0.0
             if p >= 1:
@@ -346,6 +349,15 @@ def build(st, t_now):
                     fx.append(("cue", t_ev + bd * fr, "slap"))
                     if fr <= p < fr + 0.6 / bd:
                         fx.append(("star", lerp(a.x, b.x, 0.62), lerp(a.y, b.y, 0.62), (p - fr) * bd * 0.5))
+        elif kind == "dart":                           # set-up motion: darts toward the other actor and backs
+            b = actors.get(ev["to"])                    # off, no contact (not a key action: owner's set-up rule)
+            if b is not None and p < 1:
+                k = math.sin(math.pi * p) ** 0.7
+                reach = ev.get("reach", 0.45)
+                a.dx, a.dy = (b.x - a.x) * reach * k, (b.y - a.y) * reach * k
+                a.moving = True
+                if not prior and p < 0.2:
+                    fx.append(("cue", t_ev, "whoosh"))
         elif kind == "gag":
             a.gag = ease(p)
             if not prior:
@@ -1416,7 +1428,7 @@ DRAWN = {"starfish": lambda c, x, y, s, rot, a, T: _starfish(c, x, y, s, rot, a,
 def _tag(c, st, a):
     if not a.tag or a.tag_p <= 0 or a.inside:
         return
-    y = a.y + a.size * 0.5 + 44
+    y = a.y + a.size * 0.5 + 44 + getattr(a, "tag_dy", 0)
     size = fit_size(c, a.tag, 46, 400, "ExtraBold", 26, pad=1.1)
     e = text_size(c, a.tag, size, "ExtraBold")
     pw, ph = e.x_advance + size * 1.1, size * 1.6
@@ -1838,7 +1850,7 @@ EVENT_KEYS = {"enter": ("id", "emoji", "x", "y"), "tag": ("id", "text"), "untag"
               "swallow": ("id", "by"), "blast": ("id",), "spit": ("id", "x", "y"), "spray": ("id", "x", "y"),
               "note": ("text", "x", "y"), "stamp": ("text", "on"), "eyes": ("id",), "eyesoff": ("id",),
               "wander": ("id", "x", "y"), "shoot": ("id", "to", "x", "y"), "zap": ("id",), "goo": ("id",),
-              "exit": ("id",), "sky": (), "squeeze": ("id",), "measure": ("id", "to"), "bite": ("id", "to"), "gag": ("id",),
+              "exit": ("id",), "sky": (), "squeeze": ("id",), "measure": ("id", "to"), "bite": ("id", "to"), "dart": ("id", "to"), "gag": ("id",),
               "panel": ("kind", "x", "y"), "pickup": ("id", "item"), "drop": ("id", "item", "x", "y"), "act": ("id", "pose")}
 
 
@@ -1876,7 +1888,7 @@ def link(script: dict) -> None:
                                      f"action happens once per Short (no repeats)")
             if kind == "act" and ev["pose"] not in POSES:
                 raise ValueError(f"g_stage: scene {idx} beat {j}: unknown pose {ev['pose']!r}")
-            if kind in ("lunge", "kick", "shoot", "measure", "bite") and ev["to"] not in ids:
+            if kind in ("lunge", "kick", "shoot", "measure", "bite", "dart") and ev["to"] not in ids:
                 raise ValueError(f"g_stage: scene {idx} beat {j} ({kind}): no actor {ev['to']!r} to hit")
             if kind == "enter":
                 ids.add(ev["id"])
@@ -1884,7 +1896,7 @@ def link(script: dict) -> None:
                     raise ValueError(f"g_stage: scene {idx} beat {j}: no drawn animal {ev['emoji']!r}")
             elif kind in ("tag", "untag", "move", "lunge", "kick", "swallow", "blast", "spit", "spray", "eyes",
                           "eyesoff", "wander", "shoot", "zap", "goo", "exit", "pickup", "drop", "act", "squeeze",
-                          "measure", "bite", "gag") and ev["id"] not in ids:
+                          "measure", "bite", "dart", "gag") and ev["id"] not in ids:
                 raise ValueError(f"g_stage: scene {idx} beat {j} ({kind}): no actor {ev['id']!r} yet")
         sc["_prior"] = list(prior)
         prior += sc["beats"]
