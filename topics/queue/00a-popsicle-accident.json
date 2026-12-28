@@ -62,5 +62,126 @@
  "narrator": {
   "tts": "kokoro",
   "voice": "af_heart"
+ },
+ "stage": {
+  "theme": "snow",
+  "hook": {
+   "gus_mood": "smile",
+   "beats": [
+    {
+     "do": "enter",
+     "id": "kid",
+     "emoji": "🧒",
+     "x": 600,
+     "y": 760,
+     "size": 300,
+     "from": "left",
+     "say": "kid"
+    },
+    {
+     "do": "note",
+     "text": "11 YEARS OLD",
+     "x": 520,
+     "y": 470,
+     "style": "pop",
+     "say": "11"
+    },
+    {
+     "do": "note",
+     "text": "INVENTED BY ACCIDENT?",
+     "x": 600,
+     "y": 1070,
+     "style": "question",
+     "say": "accident",
+     "max_w": 520
+    },
+    {
+     "do": "enter",
+     "id": "moon",
+     "emoji": "🌙",
+     "x": 870,
+     "y": 470,
+     "size": 150,
+     "from": "top",
+     "say": "night"
+    }
+   ]
+  },
+  "middle": {
+   "beats": [
+    {
+     "do": "tag",
+     "id": "kid",
+     "text": "FRANK",
+     "say": "Frank"
+    },
+    {
+     "do": "note",
+     "text": "1905",
+     "x": 330,
+     "y": 470,
+     "style": "pop",
+     "keep": true,
+     "say": "1905"
+    },
+    {
+     "do": "move",
+     "id": "kid",
+     "x": 400,
+     "y": 760,
+     "say": "left"
+    },
+    {
+     "do": "enter",
+     "id": "cup",
+     "emoji": "draw:soda_cup",
+     "x": 700,
+     "y": 820,
+     "size": 280,
+     "from": "pop",
+     "say": "cup"
+    },
+    {
+     "do": "tag",
+     "id": "cup",
+     "text": "FRUITY SODA",
+     "say": "soda"
+    }
+   ]
+  },
+  "payoff": {
+   "gus_mood": "smile",
+   "beats": [
+    {
+     "do": "eyesoff",
+     "id": "cup",
+     "say": "froze"
+    },
+    {
+     "do": "tag",
+     "id": "cup",
+     "text": "FROZE SOLID",
+     "say": "solid"
+    },
+    {
+     "do": "enter",
+     "id": "pop",
+     "emoji": "draw:popsicle",
+     "x": 650,
+     "y": 465,
+     "size": 230,
+     "from": "top",
+     "say": "pulled"
+    },
+    {
+     "do": "note",
+     "text": "THE FIRST ICE POP",
+     "x": 560,
+     "y": 1180,
+     "style": "answer",
+     "say": "first"
+    }
+   ]
+  }
  }
 }

@@ -27,13 +27,14 @@ def scenes_of(spec):
 def test_queued_short_has_its_own_scenes(spec):
     sc = scenes_of(spec)
     painters = [s["painter"] for s in sc]
-    assert painters[0] == "g_hook"                               # the question in the first second
+    assert painters[0] in ("g_hook", "g_stage")                  # the question / story starts in the first second
     assert painters[-1] == "opener" and painters.count("opener") == 1   # channel promo only at the very end
-    assert "g_payoff" in painters
-    assert all(a != b for a, b in zip(painters, painters[1:])), painters   # no shot repeats the one before
+    assert "g_payoff" in painters or "g_stage" in painters
+    if "g_stage" not in painters:                                # a stage builds on itself across scenes
+        assert all(a != b for a, b in zip(painters, painters[1:])), painters   # no shot repeats the one before
     assert sync.script_problems({"scenes": sc}) == []              # every on-screen word is said in its scene
     for s in sc:
-        if s["painter"] in ("opener", "g_hook"):
+        if s["painter"] in ("opener", "g_hook", "g_stage"):
             continue
         words = sum(len(x.split()) for x in s["lines"])
         assert words <= 26, (s["painter"], s["lines"])           # about 4 s of speech at most per shot
@@ -80,3 +81,38 @@ def test_captions_light_up_the_words_the_picture_shows():
     hook = sc[0]
     assert "cats" in hook["hi"] and "purr" in hook["hi"]
     assert all(s.get("hi") for s in sc if s["painter"] not in ("opener",))
+
+
+STAGED = [s for s in SPECS if s.get("stage")]
+
+
+@pytest.mark.skipif(not STAGED, reason="no staged scripts")
+@pytest.mark.parametrize("spec", STAGED, ids=[s.get("title", "")[:40] for s in STAGED])
+def test_staged_short_is_acted_out_on_one_drawn_stage(spec):
+    """Drawn scenes: every beat is valid, lands on a word its scene says, and something new happens on the stage
+    every few seconds (owner 2026-12-28: not too fast, not too slow)."""
+    sys.path.insert(0, str(ROOT / "codeart"))
+    from topics import generic  # noqa: F401  (loads stage.py after the helpers it imports)
+    from topics import stage
+    script = run.build_script(spec)
+    assert not run.icon_only(script)
+    stage.link(script)                                          # raises on a bad beat or an unspoken word
+    for sc in script["scenes"]:
+        if sc["painter"] == "g_stage":
+            words = sum(len(x.split()) for x in sc["lines"])
+            assert len(sc["beats"]) >= max(2, words // 12), (len(sc["beats"]), words)
+            assert all(not b["emoji"].startswith("draw:") or b["emoji"][5:] in stage.DRAWN
+                       for b in sc["beats"] if b["do"] == "enter")
+
+
+def test_pacing_check():
+    stage_sc = {"painter": "g_stage", "beats": [{}] * 3}
+    assert run.pacing([stage_sc], [6.0]) == ([], [])
+    assert run.pacing([stage_sc], [20.0])[0]                    # 3 beats in 20 s: sits still too long
+    assert run.pacing([{"painter": "g_labels"}], [0.8])[0]       # too fast
+    assert run.pacing([{"painter": "g_labels"}], [8.0])[1]       # long icon hold: warned, still posts
+
+
+def test_staged_scripts_go_first():
+    src = (ROOT / "topics" / "next.py").read_text()
+    assert "queue = [p for p in queue if _staged(p)]" in src

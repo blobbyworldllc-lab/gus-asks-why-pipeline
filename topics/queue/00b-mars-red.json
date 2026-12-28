@@ -63,5 +63,114 @@
  "narrator": {
   "tts": "kokoro",
   "voice": "af_heart"
+ },
+ "stage": {
+  "theme": "night",
+  "hook": {
+   "beats": [
+    {
+     "do": "enter",
+     "id": "mars",
+     "emoji": "draw:mars",
+     "x": 640,
+     "y": 600,
+     "size": 380,
+     "from": "pop",
+     "say": "Mars"
+    },
+    {
+     "do": "note",
+     "text": "WHY IS MARS RED?",
+     "x": 600,
+     "y": 1000,
+     "style": "question",
+     "max_w": 560,
+     "say": "red"
+    }
+   ]
+  },
+  "middle": {
+   "beats": [
+    {
+     "do": "move",
+     "id": "mars",
+     "x": 760,
+     "y": 540,
+     "say": "covered"
+    },
+    {
+     "do": "enter",
+     "id": "rock",
+     "emoji": "🪨",
+     "x": 380,
+     "y": 760,
+     "size": 200,
+     "from": "left",
+     "say": "rocks"
+    },
+    {
+     "do": "tag",
+     "id": "rock",
+     "text": "ROCKS",
+     "say": "rocks"
+    },
+    {
+     "do": "enter",
+     "id": "iron",
+     "emoji": "🔩",
+     "x": 650,
+     "y": 880,
+     "size": 160,
+     "from": "pop",
+     "say": "iron"
+    },
+    {
+     "do": "tag",
+     "id": "iron",
+     "text": "IRON",
+     "say": "iron"
+    }
+   ]
+  },
+  "payoff": {
+   "gus_mood": "smile",
+   "beats": [
+    {
+     "do": "blast",
+     "id": "mars",
+     "say": "Boom"
+    },
+    {
+     "do": "eyesoff",
+     "id": "mars",
+     "say": "rust"
+    },
+    {
+     "do": "enter",
+     "id": "bike",
+     "emoji": "🚲",
+     "x": 400,
+     "y": 470,
+     "size": 200,
+     "from": "left",
+     "say": "bike"
+    },
+    {
+     "do": "tag",
+     "id": "bike",
+     "text": "OLD BIKE",
+     "say": "bike"
+    },
+    {
+     "do": "note",
+     "text": "RUST MAKES IT RED",
+     "x": 620,
+     "y": 1210,
+     "style": "answer",
+     "max_w": 520,
+     "say": "red"
+    }
+   ]
+  }
  }
 }
