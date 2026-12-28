@@ -118,14 +118,16 @@
      "id": "shark",
      "to": "hag",
      "say": "give",
-     "dur": 1.0
+     "dur": 1.0,
+     "reach": 0.6
     },
     {
      "do": "dart",
      "id": "shark",
      "to": "hag",
      "say": "scales",
-     "dur": 1.0
+     "dur": 1.0,
+     "reach": 0.6
     }
    ]
   },
@@ -136,7 +138,8 @@
      "id": "shark",
      "to": "hag",
      "say": "bites",
-     "latch": true
+     "latch": true,
+     "dur": 1.2
     },
     {
      "do": "goo",
@@ -159,6 +162,13 @@
   },
   "middle2": {
    "beats": [
+    {
+     "do": "goo",
+     "id": "hag",
+     "r": 0.8,
+     "dur": 0.4,
+     "say": "squirts"
+    },
     {
      "do": "panel",
      "kind": "hag_threads",
@@ -206,14 +216,14 @@
      "y": 560,
      "style": "pop",
      "say": "gills",
-     "size": 56
+     "size": 68
     },
     {
      "do": "exit",
      "id": "shark",
      "to": "right",
      "say": "swims",
-     "dur": 2.0
+     "dur": 3.0
     },
     {
      "do": "note",
@@ -221,7 +231,7 @@
      "x": 610,
      "y": 1360,
      "style": "answer",
-     "say": "eat",
+     "say": "give",
      "max_w": 560
     }
    ]
