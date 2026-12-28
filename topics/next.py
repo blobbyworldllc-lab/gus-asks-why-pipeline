@@ -43,6 +43,18 @@ if os.environ.get("GITHUB_ACTIONS") == "true" and os.environ.get("ALL_SECRETS"):
 queue = sorted((ROOT / "topics" / "queue").glob("*.json"))
 if not queue:
     raise SystemExit("topic queue is empty: add scripts to topics/queue/")
+
+
+def _staged(p: Path) -> bool:
+    try:
+        return bool(json.loads(p.read_text()).get("stage"))
+    except ValueError:
+        return False
+
+
+# Drawn, acted-out Shorts first (owner 2026-12-27: icon-card Shorts "won't even pass for a basic video"). A queue
+# with none left still posts its icon version, so a day's slot is never lost.
+queue = [p for p in queue if _staged(p)] + [p for p in queue if not _staged(p)]
 # skip (and set aside) any script whose idea was already posted, held or deleted, or a near copy
 sys.path.insert(0, str(ROOT / "topics"))
 from ideas import duplicate_of, topic_of

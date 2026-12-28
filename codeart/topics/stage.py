@@ -509,8 +509,159 @@ def _starfish(c, x, y, size, rot, a, T, kind="starfish"):
     c.restore()
 
 
+def _rr(c, x, y, w, h, r):
+    c.new_sub_path()
+    c.arc(x + w - r, y + r, r, -math.pi / 2, 0)
+    c.arc(x + w - r, y + h - r, r, 0, math.pi / 2)
+    c.arc(x + r, y + h - r, r, math.pi / 2, math.pi)
+    c.arc(x + r, y + r, r, math.pi, 1.5 * math.pi)
+    c.close_path()
+
+
+def _soda_cup(c, x, y, size, rot, a, T):
+    """A clear cup of fruity pink soda with a wooden stirring stick; "eyesoff" freezes it (frost creeps up the
+    glass, the soda turns icy, the bubbles stop)."""
+    frost = 1.0 - a.eyes                                  # 0 = liquid, 1 = frozen solid
+    w, h = size * 0.62, size * 0.78
+    x0, y0 = x - w / 2, y - h / 2 + size * 0.08
+    c.save()
+    c.translate(x, y)
+    c.rotate(rot)
+    c.translate(-x, -y)
+    c.save()                                              # shadow
+    c.translate(x, y0 + h + 6)
+    c.scale(1, 0.18)
+    c.arc(0, 0, w * 0.62, 0, 2 * math.pi)
+    c.restore()
+    c.set_source_rgba(0, 0, 0, 0.22 * a.alpha)
+    c.fill()
+    c.save()                                              # stick, under the soda line
+    c.translate(x + w * 0.12, y0 - size * 0.18)
+    c.rotate(0.18)
+    _rr(c, -size * 0.035, 0, size * 0.07, h * 0.95, size * 0.03)
+    c.set_source_rgba(0.80, 0.60, 0.36, a.alpha)
+    c.fill_preserve()
+    c.set_source_rgba(0.45, 0.30, 0.15, a.alpha)
+    c.set_line_width(4)
+    c.stroke()
+    c.restore()
+    lvl = y0 + h * 0.22                                   # soda
+    liquid = (lerp(0.96, 0.98, frost), lerp(0.36, 0.78, frost), lerp(0.55, 0.86, frost))
+    c.move_to(x0 + 6, lvl)
+    c.line_to(x0 + w - 6, lvl)
+    c.line_to(x0 + w - w * 0.08, y0 + h - 8)
+    c.line_to(x0 + w * 0.08, y0 + h - 8)
+    c.close_path()
+    g = cairo.LinearGradient(0, lvl, 0, y0 + h)
+    g.add_color_stop_rgba(0, *liquid, 0.95 * a.alpha)
+    g.add_color_stop_rgba(1, liquid[0] * 0.8, liquid[1] * 0.7, liquid[2] * 0.8, 0.95 * a.alpha)
+    c.set_source(g)
+    c.fill()
+    if frost < 0.6:                                       # fizzing bubbles while it is still soda
+        for j in range(9):
+            u = (T * 0.6 + j * 0.37) % 1.0
+            bx = x0 + w * (0.2 + 0.6 * ((j * 0.618) % 1.0))
+            by = lerp(y0 + h - 14, lvl + 6, u)
+            c.arc(bx, by, size * 0.012 * (1 + j % 3), 0, 2 * math.pi)
+            c.set_source_rgba(1, 1, 1, 0.7 * (1 - u) * (1 - frost / 0.6) * a.alpha)
+            c.fill()
+    if frost > 0:                                         # frost creeping up the glass, ice sparkle
+        fy = lerp(y0 + h, y0 - 4, frost)
+        c.rectangle(x0 - 4, fy, w + 8, y0 + h - fy)
+        c.set_source_rgba(0.86, 0.95, 1.0, 0.55 * frost * a.alpha)
+        c.fill()
+        for j in range(7):
+            sx = x0 + w * ((j * 0.31) % 1.0)
+            sy = lerp(y0 + h, fy, (j * 0.53) % 1.0)
+            star(c, sx, sy, 10 + 6 * math.sin(T * 4 + j), (1, 1, 1), alpha=frost * a.alpha)
+    _rr(c, x0, y0, w, h, size * 0.05)                     # the glass
+    c.set_source_rgba(1, 1, 1, 0.16 * a.alpha)
+    c.fill_preserve()
+    c.set_source_rgba(*INK, a.alpha)
+    c.set_line_width(7)
+    c.stroke()
+    c.move_to(x0 + w * 0.16, y0 + 18)
+    c.line_to(x0 + w * 0.16, y0 + h - 24)
+    c.set_source_rgba(1, 1, 1, 0.55 * a.alpha)
+    c.set_line_width(9)
+    c.stroke()
+    c.restore()
+
+
+def _popsicle(c, x, y, size, rot, a, T):
+    """A pink ice pop on a wooden stick, with a bite-sized shine and a little frost."""
+    w, h = size * 0.46, size * 0.62
+    c.save()
+    c.translate(x, y)
+    c.rotate(rot)
+    _rr(c, -size * 0.06, h * 0.2, size * 0.12, size * 0.42, size * 0.05)          # stick
+    c.set_source_rgba(0.82, 0.62, 0.38, a.alpha)
+    c.fill_preserve()
+    c.set_source_rgba(*INK, a.alpha)
+    c.set_line_width(6)
+    c.stroke()
+    _rr(c, -w / 2, -h / 2 - size * 0.08, w, h, w * 0.45)                          # the ice
+    g = cairo.LinearGradient(-w / 2, 0, w / 2, 0)
+    g.add_color_stop_rgba(0, 0.98, 0.42, 0.58, a.alpha)
+    g.add_color_stop_rgba(1, 0.86, 0.22, 0.42, a.alpha)
+    c.set_source(g)
+    c.fill_preserve()
+    c.set_source_rgba(*INK, a.alpha)
+    c.set_line_width(8)
+    c.stroke()
+    _rr(c, -w * 0.3, -h / 2, w * 0.14, h * 0.62, w * 0.07)                        # shine
+    c.set_source_rgba(1, 1, 1, 0.6 * a.alpha)
+    c.fill()
+    for j in range(4):
+        star(c, w * (0.1 + 0.25 * j) - w / 2, -h / 2 - size * 0.04 + 22 * j, 9 + 4 * math.sin(T * 3 + j),
+             (1, 1, 1), alpha=0.8 * a.alpha)
+    c.restore()
+
+
+def _mars(c, x, y, size, rot, a, T):
+    """Mars: a dusty planet with craters; "eyesoff" rusts it, grey-brown iron turning rust red as it happens."""
+    rust = 1.0 - a.eyes
+    R = size * 0.46
+    base = (lerp(0.55, 0.86, rust), lerp(0.50, 0.32, rust), lerp(0.46, 0.18, rust))
+    c.save()
+    glow(c, x, y, R * 1.5, (base[0], base[1] * 0.8, base[2] * 0.6), 0.35 * a.alpha)
+    g = cairo.RadialGradient(x - R * 0.35, y - R * 0.35, R * 0.1, x, y, R)
+    g.add_color_stop_rgba(0, min(1, base[0] + 0.15), min(1, base[1] + 0.12), min(1, base[2] + 0.1), a.alpha)
+    g.add_color_stop_rgba(1, base[0] * 0.55, base[1] * 0.5, base[2] * 0.5, a.alpha)
+    c.arc(x, y, R, 0, 2 * math.pi)
+    c.set_source(g)
+    c.fill_preserve()
+    c.set_source_rgba(*INK, a.alpha)
+    c.set_line_width(7)
+    c.stroke()
+    c.save()
+    c.arc(x, y, R - 4, 0, 2 * math.pi)
+    c.clip()
+    spin = (T * 0.05 + rot) % 1.0                         # craters drift slowly: the planet turns
+    for j, (u, v, r) in enumerate(((0.2, -0.3, 0.16), (0.55, 0.25, 0.11), (0.9, -0.05, 0.09), (0.35, 0.45, 0.07),
+                                   (0.75, -0.45, 0.06))):
+        cx = x + R * (((u + spin) % 1.2) * 2 - 1.2)
+        cy = y + R * v
+        c.arc(cx, cy, R * r, 0, 2 * math.pi)
+        c.set_source_rgba(base[0] * 0.6, base[1] * 0.55, base[2] * 0.55, 0.75 * a.alpha)
+        c.fill()
+        c.arc(cx - R * r * 0.2, cy - R * r * 0.2, R * r * 0.6, 0, 2 * math.pi)
+        c.set_source_rgba(1, 1, 1, 0.10 * a.alpha)
+        c.fill()
+    c.restore()
+    if 0.02 < rust < 0.98:                                # rust spreading: specks popping red
+        for j in range(14):
+            ang = j * 2.4
+            rr = R * (0.2 + 0.7 * ((j * 0.37) % 1.0))
+            c.arc(x + rr * math.cos(ang), y + rr * math.sin(ang), 6 + 4 * math.sin(T * 6 + j), 0, 2 * math.pi)
+            c.set_source_rgba(0.95, 0.35, 0.15, 0.8 * a.alpha)
+            c.fill()
+    c.restore()
+
+
 DRAWN = {"starfish": lambda c, x, y, s, rot, a, T: _starfish(c, x, y, s, rot, a, T, "starfish"),
-         "starfish_blue": lambda c, x, y, s, rot, a, T: _starfish(c, x, y, s, rot, a, T, "starfish_blue")}
+         "starfish_blue": lambda c, x, y, s, rot, a, T: _starfish(c, x, y, s, rot, a, T, "starfish_blue"),
+         "soda_cup": _soda_cup, "popsicle": _popsicle, "mars": _mars}
 
 
 def _tag(c, st, a):

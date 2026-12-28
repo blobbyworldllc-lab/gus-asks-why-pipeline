@@ -27,7 +27,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-CREDIT = "Emoji graphics: Twemoji, CC BY 4.0."
+CREDIT = "Emoji graphics: Fluent Emoji by Microsoft (MIT) and Twemoji (CC BY 4.0)."
 # Channel promo (video rule: every video has one) as a short sign-off at the END, not a 4-second break right after
 # the hook: viewers decide in the first 1-3 seconds whether to swipe, so the story must keep moving (owner
 # 2026-12-27: the Shorts felt like the same shots over and over and "won't even pass for a basic video").
@@ -175,6 +175,30 @@ def payoff_scenes(line: str, d: dict, prev: str, used_e: set) -> list[dict]:
     return out + beat_scenes([[x] for x in after], "g_payoff", used_e)
 
 
+def stage_scenes(spec: dict) -> list[dict]:
+    """A script with a "stage" block is acted out on one drawn stage (topics/stage.py g_stage): drawn props and
+    characters enter, move, freeze, get tagged, beat by beat, each beat landing on its spoken word, and the stage
+    keeps building across the hook, middle and answer instead of cutting to a new icon card.
+      "stage": {"theme": "snow", "hook": {"beats": [...]}, "middle": {...}, "payoff": {...}}
+    A part may give "lines" to split its narration line into several scenes: [{"upto": "word", "beats": []}]."""
+    st = spec["stage"]
+    out = []
+    for key, line in zip(("hook", "middle", "payoff"), spec["lines"]):
+        part = st.get(key) or {}
+        sc = {"painter": "g_stage", "lines": sentences(line), "beats": part.get("beats", []), "cap_y": 0.15}
+        for k in ("focus", "gus_mood", "gus_arm"):
+            if part.get(k) is not None:
+                sc[k] = part[k]
+        out.append(sc)
+    out.append(dict(OPENER))
+    return out
+
+
+def icon_only(script: dict) -> bool:
+    """True when a built Short is only icon cards (no drawn stage): the plain look the owner rejected Dec 27."""
+    return not any(sc.get("painter") == "g_stage" for sc in script.get("scenes", []))
+
+
 def build_script(spec: dict) -> dict:
     d = spec.get("draw")
     if not d:
@@ -182,6 +206,15 @@ def build_script(spec: dict) -> dict:
     lines = spec["lines"]
     if len(lines) != 3:
         raise SystemExit(f"code-drawn Shorts need 3 narration lines, got {len(lines)}")
+    if spec.get("stage"):                    # a drawn, acted-out story: one stage that keeps building
+        scenes = stage_scenes(spec)
+        desc = spec.get("description", spec["title"])
+        if CREDIT not in desc:
+            desc = desc.rstrip() + "\n\nAnimated with code. Narration is an AI voice. " + CREDIT
+        return {"id": spec.get("id", "short"), "module": "generic", "title": spec["title"], "description": desc,
+                "tags": spec.get("tags", []), "sources": spec.get("sources", []), "place": None,
+                "theme": spec["stage"].get("theme", d.get("theme", "sky")), "scenes": scenes,
+                **({"narrator": spec["narrator"]} if spec.get("narrator") else {})}
     scenes = [dict(painter="g_hook", lines=sentences(lines[0]), **d["hook"])]
     scenes += middle_scenes(lines[1], d)
     used = {sc.get("emoji") for sc in scenes} | {st.get("emoji") for sc in scenes for st in sc.get("steps", [])}
@@ -222,6 +255,31 @@ def no_swoosh_precheck() -> None:
     print("swoosh check: ok (no swoosh sounds can be mixed in)")
 
 
+PACE_MIN, PACE_MAX_GAP, PACE_MAX_HOLD = 1.2, 4.0, 7.0
+
+
+def pacing(scenes: list[dict], durs: list[float]) -> tuple[list[str], list[str]]:
+    """Not too fast, not too slow (owner 2026-12-28). Returns (problems, warnings).
+    - no scene shorter than PACE_MIN s (no frantic cuts);
+    - a drawn stage scene must change (a beat lands) at least every PACE_MAX_GAP s on average;
+    - a single-picture icon scene longer than PACE_MAX_HOLD s is a warning (it still posts, so a day's Short
+      is never lost to it; give that script a "stage" block)."""
+    probs, warns = [], []
+    for i, (sc, d) in enumerate(zip(scenes, durs)):
+        name = f"scene {i + 1} ({sc.get('painter')})"
+        if sc.get("painter") == "opener":
+            continue
+        if d < PACE_MIN:
+            probs.append(f"{name} lasts {d:.1f} s: too fast to follow")
+        if sc.get("painter") == "g_stage":
+            n = len(sc.get("beats", []))
+            if d / (n + 1) > PACE_MAX_GAP:
+                probs.append(f"{name}: {n} beats in {d:.1f} s, the picture sits still too long")
+        elif d > PACE_MAX_HOLD:
+            warns.append(f"{name} holds one picture for {d:.1f} s")
+    return probs, warns
+
+
 def check(out: Path, work: Path) -> None:
     problems = []
     used = json.loads((work / "sfx.json").read_text()) if (work / "sfx.json").exists() else None
@@ -255,6 +313,14 @@ def check(out: Path, work: Path) -> None:
     dups = [i for i in range(1, len(hashes)) if hashes[i] == hashes[i - 1]]
     if dups:
         problems.append(f"{len(dups)} duplicated frames (first at {dups[0] / FPS:.2f}s): motion stops or stutters")
+    sp, tl = work.parent / "code_script.json", work / "timeline.json"
+    if sp.exists() and tl.exists():
+        scenes = json.loads(sp.read_text()).get("scenes", [])
+        durs = [float(x.get("dur", 0)) for x in json.loads(tl.read_text())]
+        pp, pw = pacing(scenes, durs)
+        problems += pp
+        for w in pw:
+            print(f"pacing warning: {w}")
     if problems:
         raise SystemExit("CODE-DRAWN SHORT FAILED ITS CHECKS - not uploading:\n  " + "\n  ".join(problems))
     print(f"code-drawn checks: ok ({len(pts)} frames at {FPS} fps, in sync, no black or duplicate frames)")
