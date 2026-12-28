@@ -109,5 +109,47 @@
     "round": 2
    }
   }
+ ],
+ "round3": [
+  {
+   "file": "12-hagfish-slime.json",
+   "title": "This Fish Turns Water Into Slime",
+   "lines": [
+    "When a shark bites this fish, it fills the water with slime in less than a second!",
+    "The hagfish shoots out tiny threads... they unroll, grab the water, and swell into a giant blob of slime.",
+    "The slime clogs the shark's gills, so the shark spits it out... then the hagfish ties itself in a knot to wipe the slime off!"
+   ],
+   "frame0": "a shark mid-bite on a hagfish as a huge cloud of slime explodes, filling the frame",
+   "ending": "the hagfish ties itself in a knot and slides it down its body; dissolves back to frame 0",
+   "gate1": {
+    "reviewers": {
+     "reviewer-a": 9.1,
+     "reviewer-b": 9.2
+    },
+    "date": "2026-12-28",
+    "round": 3,
+    "next_fix": "Both reviewers: lead with the shark's failure as a why question ('Why Sharks Spit Out This Fish'), say 'squirts', slime in under a second, keep the knot ending; space it from other animal-defense Shorts."
+   }
+  },
+  {
+   "file": "04-brain-freeze.json",
+   "title": "Why Ice Cream Gives You Brain Freeze",
+   "lines": [
+    "Brain freeze isn't in your brain... it's your mouth tricking it!",
+    "Ice cream chills the roof of your mouth, so the blood vessels there shrink... then suddenly swell back up. The same nerve also feels your forehead, so your brain blames your head!",
+    "The fix: press your warm tongue to the roof of your mouth, and the freeze melts away!"
+   ],
+   "frame0": "a giant close-up of a kid mid-bite, an icy blue patch on the roof of the mouth and a glowing nerve line running up to the forehead",
+   "ending": "the tongue presses up, the red forehead fades, the kid grins; dissolves back to frame 0",
+   "gate1": {
+    "reviewers": {
+     "reviewer-a": 8.7,
+     "reviewer-b": 8.6
+    },
+    "date": "2026-12-28",
+    "round": 3,
+    "next_fix": "Both reviewers: one reason only (the nerve mix-up), drop 'isn't in your brain', open on the question 'Why does ice cream make your forehead hurt?', keep the tongue fix."
+   }
+  }
  ]
 }
