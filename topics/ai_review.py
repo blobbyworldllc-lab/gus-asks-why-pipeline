@@ -71,7 +71,11 @@ def ask_openai(cred: tuple[str, str, str], prompt: str) -> dict:
     req = urllib.request.Request(url, data=body, method="POST", headers={
         "Authorization": f"Bearer {tok}", "Content-Type": "application/json", "Accept": "application/json"})
     with urllib.request.urlopen(req, timeout=120) as r:
-        out = json.loads(r.read())
+        raw, status = r.read(), r.status
+    try:
+        out = json.loads(raw)
+    except json.JSONDecodeError:                       # say what came back (never the key) so it can be fixed
+        raise ValueError(f"HTTP {status}, {len(raw)} bytes, not JSON: {raw[:200]!r}")
     return parse(out["choices"][0]["message"]["content"])
 
 
