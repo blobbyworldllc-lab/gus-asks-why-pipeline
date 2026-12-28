@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27 23:37 ET",
+ "updated": "2026-12-27 23:43 ET",
  "counts": {
   "posted": 12,
   "held": 1,
@@ -123,7 +123,7 @@
    "scripts": [
     "used/2026-12-26-1200-00a-cant-tickle-yourself.json"
    ],
-   "views": 119
+   "views": 163
   },
   {
    "id": "00b-honey-never-spoils",
@@ -136,7 +136,7 @@
    "scripts": [
     "used/2026-12-26-1830-00b-honey-never-spoils.json"
    ],
-   "views": 161
+   "views": 156
   },
   {
    "id": "00a-phone-hello",
@@ -149,7 +149,7 @@
    "scripts": [
     "used/2026-12-27-1200-00a-phone-hello.json"
    ],
-   "views": 875
+   "views": 876
   },
   {
    "id": "00b-airplane-window-hole",
@@ -162,7 +162,7 @@
    "scripts": [
     "used/2026-12-27-1830-00b-airplane-window-hole.json"
    ],
-   "views": 823
+   "views": 815
   },
   {
    "id": "onion",
@@ -1738,7 +1738,7 @@
    "video_id": "vRYgK2LQnng",
    "topic": "00a-cant-tickle-yourself",
    "note": "Uploaded with a publish time; goes public at the slot.",
-   "views": 119
+   "views": 163
   },
   {
    "file": "used/2026-12-26-1830-00b-honey-never-spoils.json",
@@ -1780,7 +1780,7 @@
    "video_id": "vQAb-xd4TDM",
    "topic": "00b-honey-never-spoils",
    "note": "Uploaded with a publish time; goes public at the slot.",
-   "views": 161
+   "views": 156
   },
   {
    "file": "used/2026-12-27-1200-00a-phone-hello.json",
@@ -1822,7 +1822,7 @@
    "video_id": "T3sCbR8JEUI",
    "topic": "00a-phone-hello",
    "note": "Uploaded with a publish time; goes public at the slot.",
-   "views": 875
+   "views": 876
   },
   {
    "file": "used/2026-12-27-1830-00b-airplane-window-hole.json",
@@ -1860,7 +1860,7 @@
    "video_id": "3yTIEbtz1Ug",
    "topic": "00b-airplane-window-hole",
    "note": "Uploaded with a publish time; goes public at the slot.",
-   "views": 823
+   "views": 815
   },
   {
    "file": "queue/00a-steel-ship-floats.json",
@@ -3343,7 +3343,7 @@
   }
  ],
  "channel": {
-  "checked": "2026-12-28 04:33Z",
+  "checked": "2026-12-28 04:39Z",
   "source": "YouTube Data API + YouTube Analytics API",
   "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
   "subscribers": 32,
@@ -3352,15 +3352,15 @@
     "title": "Why do airplane windows have a tiny hole?",
     "published": "2026-12-27",
     "privacy": "public",
-    "views": 823,
-    "likes": 11,
+    "views": 815,
+    "likes": 12,
     "comments": 0
    },
    "T3sCbR8JEUI": {
     "title": "Why do we say hello when we answer the phone?",
     "published": "2026-12-27",
     "privacy": "public",
-    "views": 875,
+    "views": 876,
     "likes": 10,
     "comments": 0
    },
@@ -3368,7 +3368,7 @@
     "title": "Why does honey never go bad?",
     "published": "2026-12-26",
     "privacy": "public",
-    "views": 161,
+    "views": 156,
     "likes": 4,
     "comments": 0
    },
@@ -3376,7 +3376,7 @@
     "title": "Why can't you tickle yourself?",
     "published": "2026-12-26",
     "privacy": "public",
-    "views": 119,
+    "views": 163,
     "likes": 2,
     "comments": 0
    },

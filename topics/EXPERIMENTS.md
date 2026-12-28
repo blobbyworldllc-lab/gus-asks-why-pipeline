@@ -1,12 +1,12 @@
 # Gus Asks Why experiments (updated 2026-12-28, written by topics/experiments.py)
 
-View check: **ok** (median views last 7 days 161, prior 7 days 45.0, 257.8%)
+View check: **ok** (median views last 7 days 163, prior 7 days 45.0, 262.2%)
 Scored Shorts: 47. Retention: needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)
 
 ## slot
 | arm | Shorts | median score | status |
 |---|---|---|---|
-| 12:00 | 4 | 4.576 | best |
+| 12:00 | 4 | 4.152 | best |
 | 18:30 | 6 | 0.421 | retired |
 
 ## length
@@ -14,7 +14,7 @@ Scored Shorts: 47. Retention: needs re-sign-in: channel key lacks yt-analytics.r
 |---|---|---|---|
 | short | 1 | 0.447 | testing |
 | medium | 7 | 0.396 | retired |
-| long | 2 | 4.282 | best |
+| long | 2 | 3.759 | best |
 
 ## hook
 | arm | Shorts | median score | status |

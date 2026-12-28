@@ -1,17 +1,17 @@
 {
- "updated": "2026-12-28 04:37Z",
+ "updated": "2026-12-28 04:43Z",
  "scored_shorts": 47,
  "alarm": {
   "state": "ok",
-  "median_last7": 161,
+  "median_last7": 163,
   "median_prior7": 45.0,
-  "change_pct": 257.8
+  "change_pct": 262.2
  },
  "factors": {
   "slot": {
    "12:00": {
     "n": 4,
-    "median": 4.576,
+    "median": 4.152,
     "status": "best"
    },
    "18:30": {
@@ -33,7 +33,7 @@
    },
    "long": {
     "n": 2,
-    "median": 4.282,
+    "median": 3.759,
     "status": "best"
    }
   },
