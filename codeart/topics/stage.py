@@ -551,12 +551,12 @@ def _jet(c, x0, y0, x1, y1, age):
         u = min(u, 1.0)
         x = lerp(x0, x1, u) + rng.uniform(-4, 4)
         y = lerp(y0, y1, u) + rng.uniform(-4, 4) - 34 * math.sin(math.pi * u)
-        circle(c, x, y, 18 + 4 * (1 - u), WATER, alpha=0.95 * fade)
+        circle(c, x, y, 26 + 6 * (1 - u), WATER, alpha=0.95 * fade)
     u = clamp(age / fly)
     if u < 1:                                               # the blob at the head
         hx = lerp(x0, x1, u)
         hy = lerp(y0, y1, u) - 34 * math.sin(math.pi * u)
-        circle(c, hx, hy, 22 + 40 * u, WATER, alpha=0.97)
+        circle(c, hx, hy, 32 + 40 * u, WATER, alpha=0.97)
         circle(c, hx - 8, hy - 10, 7 + 9 * u, (1, 1, 1), alpha=0.75)
     k = clamp((age - fly) / 0.9)
     if 0 < k < 1:
