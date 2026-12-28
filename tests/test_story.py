@@ -61,3 +61,8 @@ def test_cold_view_words():
     import cold_view
     tl = [{"start": 0, "dur": 4, "lines": ["one two three four"]}, {"start": 4, "dur": 4, "lines": ["five six seven eight"]}]
     assert cold_view.words_in_first(tl, 5) == "one two three four five"
+
+
+def test_ooze_is_a_reaction_not_a_second_key_action():
+    src = (ROOT / "codeart" / "topics" / "stage.py").read_text()
+    assert '"ooze": 1.4' in src and "ooze" not in flow.KEY_ACTIONS
