@@ -309,14 +309,17 @@ def lighthouse(c, x, base, h, pattern="plain", lamp=0.0, night=True, reveal=1.0,
 # ----------------------------------------------------------------- the mascot
 
 def gus(c, x, y, s=1.0, talk=0.0, t=0.0, blink_seed=0.0, look=0.0, brow=0.0, hat=True,
-        arm="down", prop=None, mood="neutral", wave=0.0):
+        arm="down", prop=None, mood="neutral", wave=0.0, step=None):
     """Gus, the channel's mascot: a round-headed little sea captain. (x, y) is the centre of the head.
 
     talk: 0..1 mouth opening. look: -1..1 eye direction. brow: -1 (worried) .. 1 (raised).
     arm: "down" | "point" | "up" | "glass" | "shrug". prop: None | "spyglass" | "stopwatch" | "chart".
+    step: walk-cycle phase (radians) while walking: legs swing and the body bobs; None = standing.
+    mood "wow": an open O mouth (surprised) when not talking.
     """
     c.save()
-    c.translate(x, y + math.sin(t * 2.2) * 3 * s)
+    bob = -abs(math.sin(step)) * 14 * s if step is not None else math.sin(t * 2.2) * 3 * s
+    c.translate(x, y + bob)
     c.scale(s, s)
     R = 110
     lw = 7
@@ -335,12 +338,14 @@ def gus(c, x, y, s=1.0, talk=0.0, t=0.0, blink_seed=0.0, look=0.0, brow=0.0, hat
     # legs
     c.set_source_rgb(*INK)
     c.set_line_width(lw + 3)
-    for lx in (-34, 34):
+    swing = [0.0, 0.0] if step is None else [28 * math.sin(step), -28 * math.sin(step)]
+    lift = [0.0, 0.0] if step is None else [max(0, -math.cos(step)) * 14, max(0, math.cos(step)) * 14]
+    for j, lx in enumerate((-34, 34)):
         c.move_to(lx, R * 0.78 + 186)
-        c.line_to(lx, R * 0.78 + 250)
+        c.line_to(lx + swing[j], R * 0.78 + 250 - lift[j])
     c.stroke()
-    for lx in (-34, 34):
-        rrect(c, lx - 26 + (8 if lx > 0 else -8), R * 0.78 + 238, 52, 22, 10)
+    for j, lx in enumerate((-34, 34)):
+        rrect(c, lx + swing[j] - 26 + (8 if lx > 0 else -8), R * 0.78 + 238 - lift[j], 52, 22, 10)
         c.fill()
 
     def arm_line(side, angle, length=120):
@@ -362,6 +367,8 @@ def gus(c, x, y, s=1.0, talk=0.0, t=0.0, blink_seed=0.0, look=0.0, brow=0.0, hat
         return ex, ey
 
     left_a, right_a = 1.25, 1.25
+    if step is not None:                      # arms swing against the legs
+        left_a, right_a = 1.25 + 0.35 * math.sin(step), 1.25 - 0.35 * math.sin(step)
     if arm == "point":
         right_a = -0.25
     elif arm == "up":
@@ -457,7 +464,17 @@ def gus(c, x, y, s=1.0, talk=0.0, t=0.0, blink_seed=0.0, look=0.0, brow=0.0, hat
         c.stroke()
     else:
         c.set_line_width(6)
-        if mood == "smile":
+        if mood == "wow":
+            c.save()
+            c.translate(ex * 0.5, my)
+            c.scale(0.8, 1.0)
+            c.arc(0, 0, 18, 0, 2 * math.pi)
+            c.restore()
+            c.set_source_rgb(0.32, 0.06, 0.08)
+            c.fill_preserve()
+            c.set_source_rgb(*INK)
+            c.set_line_width(5)
+        elif mood == "smile":
             c.arc(ex * 0.5, my - 16, 26, 0.35, math.pi - 0.35)
         elif mood == "flat":
             c.move_to(-18 + ex * 0.5, my)

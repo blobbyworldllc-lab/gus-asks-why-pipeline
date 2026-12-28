@@ -57,6 +57,11 @@ def _layer(c, y, col, amp, wl, phase, alpha=1.0):
 def vector(c, st):
     T = st.T
     top, bot, far, mid, near, shape = VEC.get(st.sc.get("_theme"), VEC["snow"])
+    day = st.sc.get("_daylight", 0.0)
+    if day > 0:                                                    # morning comes: sky and hills brighten
+        mix = lambda a, b: tuple(x + (y - x) * day for x, y in zip(a, b))  # noqa: E731
+        top, bot = mix(top, (0.40, 0.66, 0.95)), mix(bot, (1.0, 0.84, 0.66))
+        far, mid = mix(far, (0.55, 0.70, 0.90)), mix(mid, (0.70, 0.82, 0.96))
     g = cairo.LinearGradient(0, 0, 0, H)
     g.add_color_stop_rgb(0, *top)
     g.add_color_stop_rgb(1, *bot)
@@ -70,13 +75,13 @@ def vector(c, st):
         c.arc(x + 30 * math.sin(T * 0.2 + j), y + 20 * math.cos(T * 0.17 + j), r, 0, 2 * math.pi)
         c.set_source(rg)
         c.fill()
-    for j in range(26):                                                # far stars / sparks
+    for j in range(26):                                                # far stars / sparks (fade by day)
         x, y = _hash(j) * W, _hash(j, 2) * H * 0.55
         k = 0.5 + 0.5 * math.sin(T * 2.4 + j * 1.7)
-        _spark(c, x, y, 5 + 7 * k, shape, 0.35 + 0.5 * k)
-    _layer(c, H * 0.58, far, 70, 900, 0.4 + T * 0.04)
-    _layer(c, H * 0.66, mid, 55, 620, 2.1 - T * 0.07)
-    _layer(c, H * 0.76, near, 35, 480, 1.2 + T * 0.10)
+        _spark(c, x, y, 5 + 7 * k, shape, (0.35 + 0.5 * k) * (1 - day))
+    _layer(c, H * 0.38, far, 70, 900, 0.4 + T * 0.04)
+    _layer(c, H * 0.44, mid, 55, 620, 2.1 - T * 0.07)
+    _layer(c, H * 0.49, near, 22, 480, 1.2 + T * 0.10)     # the ground the characters stand on
     for j in range(34):                                                # drifting flat shapes, near ones faster
         depth = 0.4 + 0.6 * _hash(j, 5)
         x = (_hash(j, 3) * (W + 200) + 25 * math.sin(T * 0.7 + j) * depth) % (W + 200) - 100
@@ -200,7 +205,7 @@ def paper(c, st):
         _flake(c, x1, y1 + 18, 26, sw * 2, (0, 0, 0), 0.2)
         c.restore()
         _flake(c, x1, y1 + 18, 26, sw * 2, (1, 1, 1), 1.0)
-    for i, (y, amp, wl, sp) in enumerate(((0.60, 60, 700, 10), (0.68, 45, 520, 22), (0.77, 30, 420, 40))):
+    for i, (y, amp, wl, sp) in enumerate(((0.38, 60, 700, 10), (0.44, 45, 520, 22), (0.49, 22, 420, 40))):
         _torn(c, H * y, layers[i], amp, wl, i * 1.7, 30 + i, 60 * math.sin(T * 0.25) * (i + 1) + T * sp)
     c.save()
     c.scale(2, 2)
@@ -262,7 +267,7 @@ def board(c, st):
     c.set_source_rgb(0.55, 0.58, 0.65)
     c.set_line_width(5)
     rng = random.Random(9)
-    for y in (H * 0.66, H * 0.74):
+    for y in (H * 0.49, H * 0.56):
         c.move_to(-40, y)
         for x in range(0, W + 81, 80):
             c.line_to(x, y + rng.uniform(-9, 9))

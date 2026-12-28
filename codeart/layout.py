@@ -42,12 +42,13 @@ class Frame:
         self.label, self.t, self.T = label, t, T
         self.band = caption_band(cap_y) if cap_y is not None else None
         self.items = []
+        self.film = False
 
-    def add(self, c, name, kind, x0, y0, x1, y1, vis=1.0, group=None):
+    def add(self, c, name, kind, x0, y0, x1, y1, vis=1.0, group=None, rides=False):
         pts = [c.user_to_device(x, y) for x, y in ((x0, y0), (x1, y0), (x0, y1), (x1, y1))]
         xs, ys = [p[0] for p in pts], [p[1] for p in pts]
         box = (min(xs), min(ys), max(xs), max(ys))
-        self.items.append({"name": name, "kind": kind, "box": box, "vis": vis, "group": group or name})
+        self.items.append({"name": name, "kind": kind, "box": box, "vis": vis, "group": group or name, "rides": rides})
         return box
 
     def problems(self) -> list:
@@ -56,6 +57,8 @@ class Frame:
         for it in shown:
             if it["kind"] == "gus":
                 continue
+            if self.film and (it["kind"] == "emoji" or it.get("rides")):
+                continue          # film camera: a character may run off the edge or under a caption, like a movie
             x0, y0, x1, y1 = it["box"]
             if x0 < MARGIN or y0 < MARGIN or x1 > W - MARGIN or y1 > H - MARGIN:
                 out.append(f"{it['name']} leaves the frame {_fmt(it['box'])}")
@@ -94,10 +97,18 @@ def begin(label: str, st, cap_y) -> Frame:
     return _cur
 
 
-def add(c, name, kind, x0, y0, x1, y1, vis=1.0, group=None):
+def add(c, name, kind, x0, y0, x1, y1, vis=1.0, group=None, rides=False):
+    """rides: a name tag that moves with its character (film camera: may leave the frame with it)."""
     if _cur is not None:
-        return _cur.add(c, name, kind, x0, y0, x1, y1, vis, group)
+        return _cur.add(c, name, kind, x0, y0, x1, y1, vis, group, rides)
     return None
+
+
+def film() -> None:
+    """The scene's camera follows the action (topics/stage.py movie mode): characters may leave the frame or pass
+    under the captions; words still may not, and nothing may overlap words or Gus."""
+    if _cur is not None:
+        _cur.film = True
 
 
 def end() -> None:

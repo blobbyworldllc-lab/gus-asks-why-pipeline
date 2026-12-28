@@ -1,4 +1,6 @@
 # Gus Asks Why — daily Shorts pipeline
+**Rules for anyone (person or AI) working here: [AGENTS.md](AGENTS.md).** Top-Shorts study: [docs/TOP_SHORTS_STUDY.md](docs/TOP_SHORTS_STUDY.md).
+
 One Short a day, published 6:30 p.m. ET. Scenes + script land in inbox/; GitHub Actions does narration, captions, stitching, upload and scheduling. Secrets live in GitHub Secrets only.
 
 ## Scenes are drawn with code, free (2026-12-22)
