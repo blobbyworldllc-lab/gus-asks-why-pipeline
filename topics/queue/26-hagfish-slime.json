@@ -209,20 +209,23 @@
         {
           "do": "goo",
           "id": "shark",
-          "r": 0.7,
+          "r": 0.9,
           "say": "fills"
         },
         {
           "do": "gag",
           "id": "shark",
-          "say": "fills"
+          "say": "fills",
+          "dur": 1.6
         },
         {
-          "do": "tag",
-          "id": "shark",
+          "do": "note",
           "text": "MOUTH + GILLS FULL",
+          "x": 380,
+          "y": 640,
+          "style": "pop",
           "say": "gills",
-          "dy": -230
+          "size": 68
         },
         {
           "do": "exit",
