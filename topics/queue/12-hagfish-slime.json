@@ -90,7 +90,8 @@
      "do": "tag",
      "id": "hag",
      "text": "HAGFISH",
-     "at": 0.0
+     "at": 0.0,
+     "dy": -150
     },
     {
      "do": "note",
@@ -113,12 +114,18 @@
      "at": 0.0
     },
     {
-     "do": "move",
+     "do": "dart",
      "id": "shark",
-     "x": 835,
-     "y": 512,
-     "dur": 3.5,
-     "say": "sharks"
+     "to": "hag",
+     "say": "give",
+     "dur": 1.0
+    },
+    {
+     "do": "dart",
+     "id": "shark",
+     "to": "hag",
+     "say": "scales",
+     "dur": 1.0
     }
    ]
   },
