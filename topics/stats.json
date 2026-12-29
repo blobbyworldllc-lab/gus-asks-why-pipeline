@@ -1,30 +1,30 @@
 {
- "checked": "2026-12-28 21:26Z",
+ "checked": "2026-12-29 15:33Z",
  "source": "YouTube Data API + YouTube Analytics API",
  "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
  "subscribers": 30,
  "videos": {
+  "bjNq-H98HO4": {
+   "title": "How Does The Archerfish Hit Bugs 5 Feet Away?",
+   "published": "2026-12-28",
+   "privacy": "public",
+   "views": 222,
+   "likes": 1,
+   "comments": 0
+  },
   "lLj7BxSnIoM": {
    "title": "Why Do Sharks Give Up On The Hagfish?",
    "published": "2026-12-28",
    "privacy": "public",
-   "views": 295,
-   "likes": 3,
-   "comments": 0
-  },
-  "bjNq-H98HO4": {
-   "title": "How Does The Archerfish Hit Bugs 5 Feet Away?",
-   "published": "2026-12-28",
-   "privacy": "private",
-   "views": 0,
-   "likes": 0,
+   "views": 533,
+   "likes": 4,
    "comments": 0
   },
   "3yTIEbtz1Ug": {
    "title": "Why do airplane windows have a tiny hole?",
    "published": "2026-12-27",
    "privacy": "public",
-   "views": 836,
+   "views": 949,
    "likes": 10,
    "comments": 0
   },
@@ -32,15 +32,15 @@
    "title": "Why do we say hello when we answer the phone?",
    "published": "2026-12-27",
    "privacy": "public",
-   "views": 883,
-   "likes": 9,
+   "views": 1012,
+   "likes": 10,
    "comments": 0
   },
   "vQAb-xd4TDM": {
    "title": "Why does honey never go bad?",
    "published": "2026-12-26",
    "privacy": "public",
-   "views": 228,
+   "views": 258,
    "likes": 6,
    "comments": 0
   },
@@ -88,7 +88,7 @@
    "title": "Why does the sea cucumber shoot out its own guts?",
    "published": "2026-12-22",
    "privacy": "public",
-   "views": 1252,
+   "views": 1253,
    "likes": 7,
    "comments": 0
   },

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28 16:26 ET",
+ "updated": "2026-12-29 10:33 ET",
  "counts": {
   "posted": 14,
   "held": 1,
@@ -58,7 +58,7 @@
    "scripts": [
     "used/2026-12-22-1830-01-sea-cucumber-guts.json"
    ],
-   "views": 1252
+   "views": 1253
   },
   {
    "id": "01-sloth-poop-answer",
@@ -136,7 +136,7 @@
    "scripts": [
     "used/2026-12-26-1830-00b-honey-never-spoils.json"
    ],
-   "views": 228
+   "views": 258
   },
   {
    "id": "00a-phone-hello",
@@ -149,7 +149,7 @@
    "scripts": [
     "used/2026-12-27-1200-00a-phone-hello.json"
    ],
-   "views": 883
+   "views": 1012
   },
   {
    "id": "00b-airplane-window-hole",
@@ -162,7 +162,7 @@
    "scripts": [
     "used/2026-12-27-1830-00b-airplane-window-hole.json"
    ],
-   "views": 836
+   "views": 949
   },
   {
    "id": "14-archerfish",
@@ -175,7 +175,7 @@
    "scripts": [
     "used/2026-12-28-1830-14-archerfish.json"
    ],
-   "views": 0
+   "views": 222
   },
   {
    "id": "25-hagfish-slime",
@@ -188,7 +188,7 @@
    "scripts": [
     "used/2026-12-28-1200-25-hagfish-slime.json"
    ],
-   "views": 295
+   "views": 533
   },
   {
    "id": "onion",
@@ -216,46 +216,46 @@
    ]
   },
   {
-   "id": "ship-knots",
-   "title": "Why is ship speed measured in knots?",
+   "id": "goosebumps",
+   "title": "Why do you get goosebumps?",
    "status": "queued",
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "video_id": "",
-   "why": "nautical word origin, like port and starboard (1.3K)",
-   "proof": "port and starboard (1.3K",
+   "why": "weird animal or body fact",
+   "proof": "yawn 940",
    "scripts": [
-    "queue/00b-ship-knots.json"
+    "queue/00b-goosebumps.json"
+   ]
+  },
+  {
+   "id": "life-jacket-orange",
+   "title": "Why are life jackets bright orange?",
+   "status": "queued",
+   "date": "2026-12-30",
+   "video_id": "",
+   "why": "everyday object reason, like lighthouse colors (1.3K)",
+   "proof": "lighthouse colors (1.3K",
+   "scripts": [
+    "queue/00a-life-jacket-orange.json"
    ]
   },
   {
    "id": "steel-ship-floats",
    "title": "Why does a steel nail sink but a giant steel ship float?",
    "status": "queued",
-   "date": "2026-12-29",
+   "date": "2026-12-31",
    "video_id": "",
    "why": "everyday science surprise, like roller coaster (1.1K)",
    "proof": "roller coaster (1.1K",
    "scripts": [
-    "queue/00a-steel-ship-floats.json"
-   ]
-  },
-  {
-   "id": "brain-freeze",
-   "title": "Why Does Ice Cream Give You Brain Freeze?",
-   "status": "queued",
-   "date": "2026-12-30",
-   "video_id": "",
-   "why": "weird animal or body fact",
-   "proof": "wrinkly fingers 1.2K",
-   "scripts": [
-    "queue/03-brain-freeze.json"
+    "queue/02-steel-ship-floats.json"
    ]
   },
   {
    "id": "what-if-earth-stopped-spinning",
    "title": "What if Earth suddenly stopped spinning?",
    "status": "queued",
-   "date": "2026-12-30",
+   "date": "2026-12-31",
    "video_id": "",
    "why": "what if",
    "proof": "his pick: oxygen-vanishing video (Dec 16)",
@@ -264,142 +264,142 @@
    ]
   },
   {
+   "id": "brain-freeze",
+   "title": "Why Does Ice Cream Give You Brain Freeze?",
+   "status": "queued",
+   "date": "2027-01-01",
+   "video_id": "",
+   "why": "weird animal or body fact",
+   "proof": "wrinkly fingers 1.2K",
+   "scripts": [
+    "queue/03-brain-freeze.json"
+   ]
+  },
+  {
    "id": "popsicle-accident",
    "title": "How did a kid invent the Popsicle by accident?",
    "status": "queued",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "video_id": "",
    "why": "inventions: surprising reason",
    "proof": "",
    "scripts": [
-    "queue/04-popsicle-accident.json"
+    "queue/05-popsicle-accident.json"
+   ]
+  },
+  {
+   "id": "ship-knots",
+   "title": "Why is ship speed measured in knots?",
+   "status": "queued",
+   "date": "2027-01-02",
+   "video_id": "",
+   "why": "nautical word origin, like port and starboard (1.3K)",
+   "proof": "port and starboard (1.3K",
+   "scripts": [
+    "queue/06-ship-knots.json"
    ]
   },
   {
    "id": "what-if-moon-disappeared",
    "title": "What if the Moon disappeared?",
    "status": "queued",
-   "date": "2026-12-31",
-   "video_id": "",
-   "why": "what if",
-   "proof": "his pick: oxygen-vanishing video (Dec 16)",
-   "scripts": [
-    "queue/06-what-if-moon-disappeared.json"
-   ]
-  },
-  {
-   "id": "goosebumps",
-   "title": "Why do you get goosebumps?",
-   "status": "queued",
-   "date": "2027-01-01",
-   "video_id": "",
-   "why": "weird animal or body fact",
-   "proof": "yawn 940",
-   "scripts": [
-    "queue/08-goosebumps.json"
-   ]
-  },
-  {
-   "id": "ship-bulb-bow",
-   "title": "Why do giant ships have a bulb under the front?",
-   "status": "queued",
-   "date": "2027-01-01",
-   "video_id": "",
-   "why": "hidden reason behind a machine, like airplane wing tips (1K)",
-   "proof": "airplane wing tips (1K",
-   "scripts": [
-    "queue/07-ship-bulb-bow.json"
-   ]
-  },
-  {
-   "id": "life-jacket-orange",
-   "title": "Why are life jackets bright orange?",
-   "status": "queued",
-   "date": "2027-01-02",
-   "video_id": "",
-   "why": "everyday object reason, like lighthouse colors (1.3K)",
-   "proof": "lighthouse colors (1.3K",
-   "scripts": [
-    "queue/09-life-jacket-orange.json"
-   ]
-  },
-  {
-   "id": "what-if-sun-vanished",
-   "title": "What if the Sun disappeared?",
-   "status": "queued",
    "date": "2027-01-02",
    "video_id": "",
    "why": "what if",
    "proof": "his pick: oxygen-vanishing video (Dec 16)",
    "scripts": [
-    "queue/10-what-if-sun-vanished.json"
-   ]
-  },
-  {
-   "id": "submarine-dive",
-   "title": "How does a submarine sink and float back up?",
-   "status": "queued",
-   "date": "2027-01-03",
-   "video_id": "",
-   "why": "how a machine works, like microwave (1K)",
-   "proof": "microwave (1K",
-   "scripts": [
-    "queue/11-submarine-dive.json"
-   ]
-  },
-  {
-   "id": "what-if-tunnel-through-earth",
-   "title": "What if you jumped into a tunnel through the Earth?",
-   "status": "queued",
-   "date": "2027-01-03",
-   "video_id": "",
-   "why": "what if",
-   "proof": "his pick: oxygen-vanishing video (Dec 16)",
-   "scripts": [
-    "queue/12-what-if-tunnel-through-earth.json"
-   ]
-  },
-  {
-   "id": "sixty-minutes",
-   "title": "Why does an hour have 60 minutes?",
-   "status": "queued",
-   "date": "2027-01-04",
-   "video_id": "",
-   "why": "history: surprising reason",
-   "proof": "",
-   "scripts": [
-    "queue/13-sixty-minutes.json"
-   ]
-  },
-  {
-   "id": "slinky-accident",
-   "title": "How was the Slinky invented by accident?",
-   "status": "queued",
-   "date": "2027-01-04",
-   "video_id": "",
-   "why": "inventions: surprising reason",
-   "proof": "",
-   "scripts": [
-    "queue/14-slinky-accident.json"
+    "queue/07-what-if-moon-disappeared.json"
    ]
   },
   {
    "id": "school-bus-yellow",
    "title": "Why are school buses yellow?",
    "status": "queued",
-   "date": "2027-01-05",
+   "date": "2027-01-03",
    "video_id": "",
    "why": "everyday object everyone sees daily, like lighthouse colors (1.3K)",
    "proof": "lighthouse colors (1.3K",
    "scripts": [
-    "queue/15-school-bus-yellow.json"
+    "queue/10-school-bus-yellow.json"
+   ]
+  },
+  {
+   "id": "ship-bulb-bow",
+   "title": "Why do giant ships have a bulb under the front?",
+   "status": "queued",
+   "date": "2027-01-03",
+   "video_id": "",
+   "why": "hidden reason behind a machine, like airplane wing tips (1K)",
+   "proof": "airplane wing tips (1K",
+   "scripts": [
+    "queue/08-ship-bulb-bow.json"
+   ]
+  },
+  {
+   "id": "submarine-dive",
+   "title": "How does a submarine sink and float back up?",
+   "status": "queued",
+   "date": "2027-01-04",
+   "video_id": "",
+   "why": "how a machine works, like microwave (1K)",
+   "proof": "microwave (1K",
+   "scripts": [
+    "queue/12-submarine-dive.json"
+   ]
+  },
+  {
+   "id": "what-if-sun-vanished",
+   "title": "What if the Sun disappeared?",
+   "status": "queued",
+   "date": "2027-01-04",
+   "video_id": "",
+   "why": "what if",
+   "proof": "his pick: oxygen-vanishing video (Dec 16)",
+   "scripts": [
+    "queue/11-what-if-sun-vanished.json"
+   ]
+  },
+  {
+   "id": "sixty-minutes",
+   "title": "Why does an hour have 60 minutes?",
+   "status": "queued",
+   "date": "2027-01-05",
+   "video_id": "",
+   "why": "history: surprising reason",
+   "proof": "",
+   "scripts": [
+    "queue/14-sixty-minutes.json"
+   ]
+  },
+  {
+   "id": "what-if-tunnel-through-earth",
+   "title": "What if you jumped into a tunnel through the Earth?",
+   "status": "queued",
+   "date": "2027-01-05",
+   "video_id": "",
+   "why": "what if",
+   "proof": "his pick: oxygen-vanishing video (Dec 16)",
+   "scripts": [
+    "queue/13-what-if-tunnel-through-earth.json"
+   ]
+  },
+  {
+   "id": "slinky-accident",
+   "title": "How was the Slinky invented by accident?",
+   "status": "queued",
+   "date": "2027-01-06",
+   "video_id": "",
+   "why": "inventions: surprising reason",
+   "proof": "",
+   "scripts": [
+    "queue/15-slinky-accident.json"
    ]
   },
   {
    "id": "what-if-jump-on-moon",
    "title": "What if you jumped on the Moon?",
    "status": "queued",
-   "date": "2027-01-05",
+   "date": "2027-01-06",
    "video_id": "",
    "why": "what if",
    "proof": "his pick: oxygen-vanishing video (Dec 16)",
@@ -411,7 +411,7 @@
    "id": "velcro-burrs",
    "title": "How did a dog walk lead to Velcro?",
    "status": "queued",
-   "date": "2027-01-06",
+   "date": "2027-01-07",
    "video_id": "",
    "why": "inventions: surprising reason",
    "proof": "",
@@ -423,7 +423,7 @@
    "id": "what-if-no-friction",
    "title": "What if friction disappeared?",
    "status": "queued",
-   "date": "2027-01-06",
+   "date": "2027-01-07",
    "video_id": "",
    "why": "what if",
    "proof": "his pick: oxygen-vanishing video (Dec 16)",
@@ -435,7 +435,7 @@
    "id": "what-if-earth-had-rings",
    "title": "What if Earth had rings like Saturn?",
    "status": "queued",
-   "date": "2027-01-07",
+   "date": "2027-01-08",
    "video_id": "",
    "why": "what if",
    "proof": "his pick: oxygen-vanishing video (Dec 16)",
@@ -1614,7 +1614,7 @@
    "video_id": "SRxQWBusEqw",
    "topic": "01-sea-cucumber-guts",
    "note": "Uploaded with a publish time; goes public at the slot.",
-   "views": 1252
+   "views": 1253
   },
   {
    "file": "used/2026-12-24-1200-01-sloth-poop-answer.json",
@@ -1850,7 +1850,7 @@
    "video_id": "vQAb-xd4TDM",
    "topic": "00b-honey-never-spoils",
    "note": "Uploaded with a publish time; goes public at the slot.",
-   "views": 228
+   "views": 258
   },
   {
    "file": "used/2026-12-27-1200-00a-phone-hello.json",
@@ -1892,7 +1892,7 @@
    "video_id": "T3sCbR8JEUI",
    "topic": "00a-phone-hello",
    "note": "Uploaded with a publish time; goes public at the slot.",
-   "views": 883
+   "views": 1012
   },
   {
    "file": "used/2026-12-27-1830-00b-airplane-window-hole.json",
@@ -1930,7 +1930,7 @@
    "video_id": "3yTIEbtz1Ug",
    "topic": "00b-airplane-window-hole",
    "note": "Uploaded with a publish time; goes public at the slot.",
-   "views": 836
+   "views": 949
   },
   {
    "file": "used/2026-12-28-1200-25-hagfish-slime.json",
@@ -1987,7 +1987,7 @@
    "video_id": "lLj7BxSnIoM",
    "topic": "25-hagfish-slime",
    "note": "Uploaded with a publish time; goes public at the slot.",
-   "views": 295
+   "views": 533
   },
   {
    "file": "used/2026-12-28-1830-14-archerfish.json",
@@ -2047,87 +2047,83 @@
    "video_id": "bjNq-H98HO4",
    "topic": "14-archerfish",
    "note": "Uploaded with a publish time; goes public at the slot.",
-   "views": 0
+   "views": 222
   },
   {
-   "file": "queue/00a-steel-ship-floats.json",
-   "title": "Why does a steel nail sink but a giant steel ship float?",
+   "file": "queue/00a-life-jacket-orange.json",
+   "title": "Why are life jackets bright orange?",
    "status": "queued",
    "lines": [
-    "Do you know why a tiny steel nail sinks, but a giant steel ship floats? The secret is hiding in its shape!",
-    "Drop a nail in water and plop, it sinks... but a ship weighs way, way more... wait for it...",
-    "Boom! A ship is hollow and full of air, so it pushes away a huge amount of water, and that water pushes back up as hard as the ship weighs, so it floats. Now you know the secret of floating ships!"
+    "Do you know why life jackets and lifeboats are always bright orange? There's a secret rescue reason!",
+    "Out at sea, almost everything is blue water and gray waves... so wait for it...",
+    "Pop! Orange stands out more than almost any color against blue water, so rescuers can spot you fast, even from a helicopter. Now you know the secret of rescue orange!"
    ],
    "scenes": [
     {
-     "caption": "Nail sinks... ship floats?",
+     "caption": "Why always orange?",
      "seconds": 7
     },
     {
-     "caption": "Way heavier... so why?",
+     "caption": "Blue sea... gray waves...",
      "seconds": 7
     },
     {
-     "caption": "BOOM! The shape pushes water!",
+     "caption": "POP! Easy to spot!",
      "seconds": 7
     }
    ],
    "tags": [
     "why",
     "science facts",
-    "steel ship floats"
+    "life jacket orange"
    ],
    "facts": [
-    "Water pushes up on anything in it with a force equal to the weight of the water it moves aside (Archimedes' principle).",
-    "A solid nail moves aside very little water, so it sinks.",
-    "A ship's hollow hull moves aside water that weighs as much as the whole ship, so it floats."
+    "Life jackets, lifeboats and rescue gear use a bright orange often called international orange.",
+    "Orange is nearly the opposite of blue, so it stands out strongly against the sea and sky.",
+    "That makes a person in the water easier to find from boats and aircraft."
    ],
-   "why_views": "everyday science surprise, like roller coaster (1.1K)",
-   "subject": "ships",
+   "why_views": "everyday object reason, like lighthouse colors (1.3K)",
+   "subject": "everyday things",
    "order": 1,
-   "planned_date": "2026-12-29",
+   "planned_date": "2026-12-30",
    "slot": "12:00",
-   "topic": "steel-ship-floats"
+   "topic": "life-jacket-orange"
   },
   {
-   "file": "queue/00b-ship-knots.json",
-   "title": "Why is ship speed measured in knots?",
+   "file": "queue/00b-goosebumps.json",
+   "title": "Why do you get goosebumps?",
    "status": "queued",
    "lines": [
-    "Do you know why sailors measure a ship's speed in knots, like the knots on a rope?",
-    "Long ago, sailors threw a wooden board on a long rope off the back of the ship... the rope had knots tied at equal spaces... wait for it...",
-    "Boom! They counted how many knots slid out while a little sand timer ran, so more knots meant a faster ship. Now you know the secret behind knots!"
+    "Do you know why you get goosebumps? It is a secret left over from long, long ago!",
+    "When you are cold or scared... tiny muscles in your skin pull every hair up straight...",
+    "Pop! Furry animals do this to puff up, stay warm and look bigger. We lost the fur, but kept the bumps! Now you know your skin's old trick!"
    ],
    "scenes": [
     {
-     "caption": "Speed in KNOTS?",
+     "caption": "Why do we get goosebumps?",
      "seconds": 7
     },
     {
-     "caption": "A rope... with knots...",
+     "caption": "Tiny muscles pull hairs up",
      "seconds": 7
     },
     {
-     "caption": "BOOM! Count the knots!",
+     "caption": "POP! An old fur trick!",
      "seconds": 7
     }
    ],
    "tags": [
-    "why",
-    "science facts",
-    "ship knots"
+    "goosebumps",
+    "body",
+    "why"
    ],
-   "facts": [
-    "Sailors once measured speed with a chip log: a wooden board tied to a line with knots at equal spacing.",
-    "They counted the knots that ran out while a small sandglass timed a set number of seconds.",
-    "The count gave the speed, and one knot today means one nautical mile per hour."
-   ],
-   "why_views": "nautical word origin, like port and starboard (1.3K)",
-   "subject": "history",
+   "facts": [],
+   "why_views": "Surprising reason behind something kids feel every day, the type that got 1K+ views (wrinkly fingers, stomach acid)",
+   "subject": "body",
    "order": 2,
-   "planned_date": "2026-12-29",
+   "planned_date": "2026-12-30",
    "slot": "18:30",
-   "topic": "ship-knots"
+   "topic": "goosebumps"
   },
   {
    "file": "queue/01-what-if-earth-stopped-spinning.json",
@@ -2161,9 +2157,49 @@
    "why_views": "what if, like his pick: oxygen-vanishing video (Dec 16)",
    "subject": "what if",
    "order": 3,
-   "planned_date": "2026-12-30",
+   "planned_date": "2026-12-31",
    "slot": "12:00",
    "topic": "what-if-earth-stopped-spinning"
+  },
+  {
+   "file": "queue/02-steel-ship-floats.json",
+   "title": "Why does a steel nail sink but a giant steel ship float?",
+   "status": "queued",
+   "lines": [
+    "Do you know why a tiny steel nail sinks, but a giant steel ship floats? The secret is hiding in its shape!",
+    "Drop a nail in water and plop, it sinks... but a ship weighs way, way more... wait for it...",
+    "Boom! A ship is hollow and full of air, so it pushes away a huge amount of water, and that water pushes back up as hard as the ship weighs, so it floats. Now you know the secret of floating ships!"
+   ],
+   "scenes": [
+    {
+     "caption": "Nail sinks... ship floats?",
+     "seconds": 7
+    },
+    {
+     "caption": "Way heavier... so why?",
+     "seconds": 7
+    },
+    {
+     "caption": "BOOM! The shape pushes water!",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science facts",
+    "steel ship floats"
+   ],
+   "facts": [
+    "Water pushes up on anything in it with a force equal to the weight of the water it moves aside (Archimedes' principle).",
+    "A solid nail moves aside very little water, so it sinks.",
+    "A ship's hollow hull moves aside water that weighs as much as the whole ship, so it floats."
+   ],
+   "why_views": "everyday science surprise, like roller coaster (1.1K)",
+   "subject": "ships",
+   "order": 4,
+   "planned_date": "2026-12-31",
+   "slot": "18:30",
+   "topic": "steel-ship-floats"
   },
   {
    "file": "queue/03-brain-freeze.json",
@@ -2202,13 +2238,13 @@
    ],
    "why_views": "Surprising reason behind something kids feel every day, the type that got 1K+ views (wrinkly fingers, stomach acid)",
    "subject": "body",
-   "order": 4,
-   "planned_date": "2026-12-30",
-   "slot": "18:30",
+   "order": 5,
+   "planned_date": "2027-01-01",
+   "slot": "12:00",
    "topic": "brain-freeze"
   },
   {
-   "file": "queue/04-popsicle-accident.json",
+   "file": "queue/05-popsicle-accident.json",
    "title": "How did a kid invent the Popsicle by accident?",
    "status": "queued",
    "lines": [
@@ -2242,13 +2278,53 @@
    ],
    "why_views": "inventions: surprising reason behind something kids know",
    "subject": "inventions",
-   "order": 5,
-   "planned_date": "2026-12-31",
-   "slot": "12:00",
+   "order": 6,
+   "planned_date": "2027-01-01",
+   "slot": "18:30",
    "topic": "popsicle-accident"
   },
   {
-   "file": "queue/06-what-if-moon-disappeared.json",
+   "file": "queue/06-ship-knots.json",
+   "title": "Why is ship speed measured in knots?",
+   "status": "queued",
+   "lines": [
+    "Do you know why sailors measure a ship's speed in knots, like the knots on a rope?",
+    "Long ago, sailors threw a wooden board on a long rope off the back of the ship... the rope had knots tied at equal spaces... wait for it...",
+    "Boom! They counted how many knots slid out while a little sand timer ran, so more knots meant a faster ship. Now you know the secret behind knots!"
+   ],
+   "scenes": [
+    {
+     "caption": "Speed in KNOTS?",
+     "seconds": 7
+    },
+    {
+     "caption": "A rope... with knots...",
+     "seconds": 7
+    },
+    {
+     "caption": "BOOM! Count the knots!",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science facts",
+    "ship knots"
+   ],
+   "facts": [
+    "Sailors once measured speed with a chip log: a wooden board tied to a line with knots at equal spacing.",
+    "They counted the knots that ran out while a small sandglass timed a set number of seconds.",
+    "The count gave the speed, and one knot today means one nautical mile per hour."
+   ],
+   "why_views": "nautical word origin, like port and starboard (1.3K)",
+   "subject": "history",
+   "order": 7,
+   "planned_date": "2027-01-02",
+   "slot": "12:00",
+   "topic": "ship-knots"
+  },
+  {
+   "file": "queue/07-what-if-moon-disappeared.json",
    "title": "What if the Moon disappeared?",
    "status": "queued",
    "lines": [
@@ -2278,13 +2354,13 @@
    "facts": [],
    "why_views": "what if, like his pick: oxygen-vanishing video (Dec 16)",
    "subject": "what if",
-   "order": 6,
-   "planned_date": "2026-12-31",
+   "order": 8,
+   "planned_date": "2027-01-02",
    "slot": "18:30",
    "topic": "what-if-moon-disappeared"
   },
   {
-   "file": "queue/07-ship-bulb-bow.json",
+   "file": "queue/08-ship-bulb-bow.json",
    "title": "Why do giant ships have a bulb under the front?",
    "status": "queued",
    "lines": [
@@ -2318,281 +2394,13 @@
    ],
    "why_views": "hidden reason behind a machine, like airplane wing tips (1K)",
    "subject": "ships",
-   "order": 7,
-   "planned_date": "2027-01-01",
+   "order": 9,
+   "planned_date": "2027-01-03",
    "slot": "12:00",
    "topic": "ship-bulb-bow"
   },
   {
-   "file": "queue/08-goosebumps.json",
-   "title": "Why do you get goosebumps?",
-   "status": "queued",
-   "lines": [
-    "Do you know why you get goosebumps? It is a secret left over from long, long ago!",
-    "When you are cold or scared... tiny muscles in your skin pull every hair up straight...",
-    "Pop! Furry animals do this to puff up, stay warm and look bigger. We lost the fur, but kept the bumps! Now you know your skin's old trick!"
-   ],
-   "scenes": [
-    {
-     "caption": "Why do we get goosebumps?",
-     "seconds": 7
-    },
-    {
-     "caption": "Tiny muscles pull hairs up",
-     "seconds": 7
-    },
-    {
-     "caption": "POP! An old fur trick!",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "goosebumps",
-    "body",
-    "why"
-   ],
-   "facts": [],
-   "why_views": "Surprising reason behind something kids feel every day, the type that got 1K+ views (wrinkly fingers, stomach acid)",
-   "subject": "body",
-   "order": 8,
-   "planned_date": "2027-01-01",
-   "slot": "18:30",
-   "topic": "goosebumps"
-  },
-  {
-   "file": "queue/09-life-jacket-orange.json",
-   "title": "Why are life jackets bright orange?",
-   "status": "queued",
-   "lines": [
-    "Do you know why life jackets and lifeboats are always bright orange? There's a secret rescue reason!",
-    "Out at sea, almost everything is blue water and gray waves... so wait for it...",
-    "Pop! Orange stands out more than almost any color against blue water, so rescuers can spot you fast, even from a helicopter. Now you know the secret of rescue orange!"
-   ],
-   "scenes": [
-    {
-     "caption": "Why always orange?",
-     "seconds": 7
-    },
-    {
-     "caption": "Blue sea... gray waves...",
-     "seconds": 7
-    },
-    {
-     "caption": "POP! Easy to spot!",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "why",
-    "science facts",
-    "life jacket orange"
-   ],
-   "facts": [
-    "Life jackets, lifeboats and rescue gear use a bright orange often called international orange.",
-    "Orange is nearly the opposite of blue, so it stands out strongly against the sea and sky.",
-    "That makes a person in the water easier to find from boats and aircraft."
-   ],
-   "why_views": "everyday object reason, like lighthouse colors (1.3K)",
-   "subject": "everyday things",
-   "order": 9,
-   "planned_date": "2027-01-02",
-   "slot": "12:00",
-   "topic": "life-jacket-orange"
-  },
-  {
-   "file": "queue/10-what-if-sun-vanished.json",
-   "title": "What if the Sun disappeared?",
-   "status": "queued",
-   "lines": [
-    "What if the Sun disappeared right now? Do you know how long it would take you to notice?",
-    "Sunlight takes time to travel to us... about eight minutes... so the Sun would still be shining in your sky... wait for it...",
-    "Boom! Eight minutes later it goes dark, and Earth zooms off in a straight line through space. Now you know sunlight is a secret message from the past!"
-   ],
-   "scenes": [
-    {
-     "caption": "What if the Sun vanished?",
-     "seconds": 7
-    },
-    {
-     "caption": "Light takes 8 minutes to reach us...",
-     "seconds": 7
-    },
-    {
-     "caption": "BOOM! Dark, 8 minutes later!",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "what if",
-    "sun",
-    "light"
-   ],
-   "facts": [],
-   "why_views": "what if, like his pick: oxygen-vanishing video (Dec 16)",
-   "subject": "what if",
-   "order": 10,
-   "planned_date": "2027-01-02",
-   "slot": "18:30",
-   "topic": "what-if-sun-vanished"
-  },
-  {
-   "file": "queue/11-submarine-dive.json",
-   "title": "How does a submarine sink and float back up?",
-   "status": "queued",
-   "lines": [
-    "Do you know how a submarine can sink deep down and then float back up? It has a secret!",
-    "Inside, it has giant hidden tanks... and when it wants to dive, it opens them... wait for it...",
-    "Boom! Seawater rushes into the tanks to make it heavy so it sinks, and to come up it blasts air in to push the water out, so it floats again. Now you know the submarine's secret!"
-   ],
-   "scenes": [
-    {
-     "caption": "Sink... then float?",
-     "seconds": 7
-    },
-    {
-     "caption": "Hidden tanks open...",
-     "seconds": 7
-    },
-    {
-     "caption": "BOOM! Water in, air out!",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "why",
-    "science facts",
-    "submarine dive"
-   ],
-   "facts": [
-    "Submarines have ballast tanks.",
-    "To dive, the tanks are flooded with seawater, making the submarine heavier.",
-    "To rise, compressed air blows the water out, making it lighter so it floats up."
-   ],
-   "why_views": "how a machine works, like microwave (1K)",
-   "subject": "inventions",
-   "order": 11,
-   "planned_date": "2027-01-03",
-   "slot": "12:00",
-   "topic": "submarine-dive"
-  },
-  {
-   "file": "queue/12-what-if-tunnel-through-earth.json",
-   "title": "What if you jumped into a tunnel through the Earth?",
-   "status": "queued",
-   "lines": [
-    "What if you jumped into a tunnel straight through the Earth? Do you know how long the fall would take?",
-    "You fall faster... and faster... and at the very center you would float with no weight at all... wait...",
-    "Boom! You'd pop out the other side about 42 minutes later, then fall back again, like a giant bouncing yo-yo. Now you know the secret of the Earth tunnel!"
-   ],
-   "scenes": [
-    {
-     "caption": "A tunnel through Earth?",
-     "seconds": 7
-    },
-    {
-     "caption": "Faster... then floating at the center",
-     "seconds": 7
-    },
-    {
-     "caption": "BOOM! 42 minutes to the other side!",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "what if",
-    "earth",
-    "gravity"
-   ],
-   "facts": [],
-   "why_views": "what if, like his pick: oxygen-vanishing video (Dec 16)",
-   "subject": "what if",
-   "order": 12,
-   "planned_date": "2027-01-03",
-   "slot": "18:30",
-   "topic": "what-if-tunnel-through-earth"
-  },
-  {
-   "file": "queue/13-sixty-minutes.json",
-   "title": "Why does an hour have 60 minutes?",
-   "status": "queued",
-   "lines": [
-    "Do you know why an hour has 60 minutes and not 100? The secret is thousands of years old!",
-    "Long ago in ancient Babylon, people didn't count in tens like us... they counted in sixties... wait for it...",
-    "Boom! Sixty splits evenly into lots of numbers, so it was easy to share, and we still use their way for minutes and seconds. Now you know why an hour has 60 minutes!"
-   ],
-   "scenes": [
-    {
-     "caption": "Why 60 minutes?",
-     "seconds": 7
-    },
-    {
-     "caption": "They counted in sixties...",
-     "seconds": 7
-    },
-    {
-     "caption": "BOOM! Easy to split!",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "why",
-    "science facts",
-    "history"
-   ],
-   "facts": [
-    "The ancient Babylonians (and Sumerians before them) used a counting system based on 60.",
-    "60 can be divided evenly by 2, 3, 4, 5, 6, 10, 12, 15, 20 and 30.",
-    "That base-60 system still survives in 60 minutes per hour and 60 seconds per minute."
-   ],
-   "why_views": "history: surprising reason behind something kids know",
-   "subject": "history",
-   "order": 13,
-   "planned_date": "2027-01-04",
-   "slot": "12:00",
-   "topic": "sixty-minutes"
-  },
-  {
-   "file": "queue/14-slinky-accident.json",
-   "title": "How was the Slinky invented by accident?",
-   "status": "queued",
-   "lines": [
-    "Do you know how the Slinky was invented by accident? The secret was a falling spring!",
-    "In 1943, an engineer named Richard was working with springs... when one fell off a shelf... wait for it...",
-    "Boom! Instead of just falling, the spring flipped end over end down onto the floor, and that gave him the idea for a toy. Now you know where the Slinky came from!"
-   ],
-   "scenes": [
-    {
-     "caption": "A toy by accident?",
-     "seconds": 7
-    },
-    {
-     "caption": "A spring falls...",
-     "seconds": 7
-    },
-    {
-     "caption": "BOOM! It walks!",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "why",
-    "science facts",
-    "inventions"
-   ],
-   "facts": [
-    "In 1943 engineer Richard James knocked a spring off a shelf.",
-    "It stepped down end over end instead of just dropping.",
-    "He and his wife Betty turned it into the Slinky toy, first sold in 1945."
-   ],
-   "why_views": "inventions: surprising reason behind something kids know",
-   "subject": "inventions",
-   "order": 14,
-   "planned_date": "2027-01-04",
-   "slot": "18:30",
-   "topic": "slinky-accident"
-  },
-  {
-   "file": "queue/15-school-bus-yellow.json",
+   "file": "queue/10-school-bus-yellow.json",
    "title": "Why are school buses yellow?",
    "status": "queued",
    "lines": [
@@ -2626,10 +2434,202 @@
    ],
    "why_views": "everyday object everyone sees daily, like lighthouse colors (1.3K)",
    "subject": "everyday things",
-   "order": 15,
+   "order": 10,
+   "planned_date": "2027-01-03",
+   "slot": "18:30",
+   "topic": "school-bus-yellow"
+  },
+  {
+   "file": "queue/11-what-if-sun-vanished.json",
+   "title": "What if the Sun disappeared?",
+   "status": "queued",
+   "lines": [
+    "What if the Sun disappeared right now? Do you know how long it would take you to notice?",
+    "Sunlight takes time to travel to us... about eight minutes... so the Sun would still be shining in your sky... wait for it...",
+    "Boom! Eight minutes later it goes dark, and Earth zooms off in a straight line through space. Now you know sunlight is a secret message from the past!"
+   ],
+   "scenes": [
+    {
+     "caption": "What if the Sun vanished?",
+     "seconds": 7
+    },
+    {
+     "caption": "Light takes 8 minutes to reach us...",
+     "seconds": 7
+    },
+    {
+     "caption": "BOOM! Dark, 8 minutes later!",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "what if",
+    "sun",
+    "light"
+   ],
+   "facts": [],
+   "why_views": "what if, like his pick: oxygen-vanishing video (Dec 16)",
+   "subject": "what if",
+   "order": 11,
+   "planned_date": "2027-01-04",
+   "slot": "12:00",
+   "topic": "what-if-sun-vanished"
+  },
+  {
+   "file": "queue/12-submarine-dive.json",
+   "title": "How does a submarine sink and float back up?",
+   "status": "queued",
+   "lines": [
+    "Do you know how a submarine can sink deep down and then float back up? It has a secret!",
+    "Inside, it has giant hidden tanks... and when it wants to dive, it opens them... wait for it...",
+    "Boom! Seawater rushes into the tanks to make it heavy so it sinks, and to come up it blasts air in to push the water out, so it floats again. Now you know the submarine's secret!"
+   ],
+   "scenes": [
+    {
+     "caption": "Sink... then float?",
+     "seconds": 7
+    },
+    {
+     "caption": "Hidden tanks open...",
+     "seconds": 7
+    },
+    {
+     "caption": "BOOM! Water in, air out!",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science facts",
+    "submarine dive"
+   ],
+   "facts": [
+    "Submarines have ballast tanks.",
+    "To dive, the tanks are flooded with seawater, making the submarine heavier.",
+    "To rise, compressed air blows the water out, making it lighter so it floats up."
+   ],
+   "why_views": "how a machine works, like microwave (1K)",
+   "subject": "inventions",
+   "order": 12,
+   "planned_date": "2027-01-04",
+   "slot": "18:30",
+   "topic": "submarine-dive"
+  },
+  {
+   "file": "queue/13-what-if-tunnel-through-earth.json",
+   "title": "What if you jumped into a tunnel through the Earth?",
+   "status": "queued",
+   "lines": [
+    "What if you jumped into a tunnel straight through the Earth? Do you know how long the fall would take?",
+    "You fall faster... and faster... and at the very center you would float with no weight at all... wait...",
+    "Boom! You'd pop out the other side about 42 minutes later, then fall back again, like a giant bouncing yo-yo. Now you know the secret of the Earth tunnel!"
+   ],
+   "scenes": [
+    {
+     "caption": "A tunnel through Earth?",
+     "seconds": 7
+    },
+    {
+     "caption": "Faster... then floating at the center",
+     "seconds": 7
+    },
+    {
+     "caption": "BOOM! 42 minutes to the other side!",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "what if",
+    "earth",
+    "gravity"
+   ],
+   "facts": [],
+   "why_views": "what if, like his pick: oxygen-vanishing video (Dec 16)",
+   "subject": "what if",
+   "order": 13,
    "planned_date": "2027-01-05",
    "slot": "12:00",
-   "topic": "school-bus-yellow"
+   "topic": "what-if-tunnel-through-earth"
+  },
+  {
+   "file": "queue/14-sixty-minutes.json",
+   "title": "Why does an hour have 60 minutes?",
+   "status": "queued",
+   "lines": [
+    "Do you know why an hour has 60 minutes and not 100? The secret is thousands of years old!",
+    "Long ago in ancient Babylon, people didn't count in tens like us... they counted in sixties... wait for it...",
+    "Boom! Sixty splits evenly into lots of numbers, so it was easy to share, and we still use their way for minutes and seconds. Now you know why an hour has 60 minutes!"
+   ],
+   "scenes": [
+    {
+     "caption": "Why 60 minutes?",
+     "seconds": 7
+    },
+    {
+     "caption": "They counted in sixties...",
+     "seconds": 7
+    },
+    {
+     "caption": "BOOM! Easy to split!",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science facts",
+    "history"
+   ],
+   "facts": [
+    "The ancient Babylonians (and Sumerians before them) used a counting system based on 60.",
+    "60 can be divided evenly by 2, 3, 4, 5, 6, 10, 12, 15, 20 and 30.",
+    "That base-60 system still survives in 60 minutes per hour and 60 seconds per minute."
+   ],
+   "why_views": "history: surprising reason behind something kids know",
+   "subject": "history",
+   "order": 14,
+   "planned_date": "2027-01-05",
+   "slot": "18:30",
+   "topic": "sixty-minutes"
+  },
+  {
+   "file": "queue/15-slinky-accident.json",
+   "title": "How was the Slinky invented by accident?",
+   "status": "queued",
+   "lines": [
+    "Do you know how the Slinky was invented by accident? The secret was a falling spring!",
+    "In 1943, an engineer named Richard was working with springs... when one fell off a shelf... wait for it...",
+    "Boom! Instead of just falling, the spring flipped end over end down onto the floor, and that gave him the idea for a toy. Now you know where the Slinky came from!"
+   ],
+   "scenes": [
+    {
+     "caption": "A toy by accident?",
+     "seconds": 7
+    },
+    {
+     "caption": "A spring falls...",
+     "seconds": 7
+    },
+    {
+     "caption": "BOOM! It walks!",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science facts",
+    "inventions"
+   ],
+   "facts": [
+    "In 1943 engineer Richard James knocked a spring off a shelf.",
+    "It stepped down end over end instead of just dropping.",
+    "He and his wife Betty turned it into the Slinky toy, first sold in 1945."
+   ],
+   "why_views": "inventions: surprising reason behind something kids know",
+   "subject": "inventions",
+   "order": 15,
+   "planned_date": "2027-01-06",
+   "slot": "12:00",
+   "topic": "slinky-accident"
   },
   {
    "file": "queue/16-what-if-jump-on-moon.json",
@@ -2663,7 +2663,7 @@
    "why_views": "what if, like his pick: oxygen-vanishing video (Dec 16)",
    "subject": "what if",
    "order": 16,
-   "planned_date": "2027-01-05",
+   "planned_date": "2027-01-06",
    "slot": "18:30",
    "topic": "what-if-jump-on-moon"
   },
@@ -2703,7 +2703,7 @@
    "why_views": "inventions: surprising reason behind something kids know",
    "subject": "inventions",
    "order": 17,
-   "planned_date": "2027-01-06",
+   "planned_date": "2027-01-07",
    "slot": "12:00",
    "topic": "velcro-burrs"
   },
@@ -2739,7 +2739,7 @@
    "why_views": "what if, like his pick: oxygen-vanishing video (Dec 16)",
    "subject": "what if",
    "order": 18,
-   "planned_date": "2027-01-06",
+   "planned_date": "2027-01-07",
    "slot": "18:30",
    "topic": "what-if-no-friction"
   },
@@ -2775,7 +2775,7 @@
    "why_views": "what if, like his pick: oxygen-vanishing video (Dec 16)",
    "subject": "what if",
    "order": 19,
-   "planned_date": "2027-01-07",
+   "planned_date": "2027-01-08",
    "slot": "12:00",
    "topic": "what-if-earth-had-rings"
   },
@@ -3366,32 +3366,32 @@
   }
  ],
  "channel": {
-  "checked": "2026-12-28 21:26Z",
+  "checked": "2026-12-29 15:33Z",
   "source": "YouTube Data API + YouTube Analytics API",
   "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
   "subscribers": 30,
   "videos": {
+   "bjNq-H98HO4": {
+    "title": "How Does The Archerfish Hit Bugs 5 Feet Away?",
+    "published": "2026-12-28",
+    "privacy": "public",
+    "views": 222,
+    "likes": 1,
+    "comments": 0
+   },
    "lLj7BxSnIoM": {
     "title": "Why Do Sharks Give Up On The Hagfish?",
     "published": "2026-12-28",
     "privacy": "public",
-    "views": 295,
-    "likes": 3,
-    "comments": 0
-   },
-   "bjNq-H98HO4": {
-    "title": "How Does The Archerfish Hit Bugs 5 Feet Away?",
-    "published": "2026-12-28",
-    "privacy": "private",
-    "views": 0,
-    "likes": 0,
+    "views": 533,
+    "likes": 4,
     "comments": 0
    },
    "3yTIEbtz1Ug": {
     "title": "Why do airplane windows have a tiny hole?",
     "published": "2026-12-27",
     "privacy": "public",
-    "views": 836,
+    "views": 949,
     "likes": 10,
     "comments": 0
    },
@@ -3399,15 +3399,15 @@
     "title": "Why do we say hello when we answer the phone?",
     "published": "2026-12-27",
     "privacy": "public",
-    "views": 883,
-    "likes": 9,
+    "views": 1012,
+    "likes": 10,
     "comments": 0
    },
    "vQAb-xd4TDM": {
     "title": "Why does honey never go bad?",
     "published": "2026-12-26",
     "privacy": "public",
-    "views": 228,
+    "views": 258,
     "likes": 6,
     "comments": 0
    },
@@ -3455,7 +3455,7 @@
     "title": "Why does the sea cucumber shoot out its own guts?",
     "published": "2026-12-22",
     "privacy": "public",
-    "views": 1252,
+    "views": 1253,
     "likes": 7,
     "comments": 0
    },

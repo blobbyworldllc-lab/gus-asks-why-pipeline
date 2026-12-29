@@ -1,22 +1,22 @@
 {
- "updated": "2026-12-28 21:26Z",
- "scored_shorts": 49,
+ "updated": "2026-12-29 15:33Z",
+ "scored_shorts": 51,
  "alarm": {
   "state": "ok",
-  "median_last7": 228,
-  "median_prior7": 45.0,
-  "change_pct": 406.7
+  "median_last7": 949,
+  "median_prior7": 32.5,
+  "change_pct": 2820.0
  },
  "factors": {
   "slot": {
    "12:00": {
-    "n": 4,
-    "median": 3.102,
+    "n": 5,
+    "median": 2.131,
     "status": "best"
    },
    "18:30": {
-    "n": 6,
-    "median": 0.421,
+    "n": 7,
+    "median": 0.447,
     "status": "retired"
    }
   },
@@ -27,25 +27,25 @@
     "status": "testing"
    },
    "medium": {
-    "n": 7,
-    "median": 0.396,
-    "status": "retired"
+    "n": 9,
+    "median": 2.131,
+    "status": "best"
    },
    "long": {
     "n": 2,
-    "median": 2.757,
-    "status": "best"
+    "median": 0.995,
+    "status": "live"
    }
   },
   "hook": {
    "do you know question": {
-    "n": 9,
-    "median": 0.447,
+    "n": 11,
+    "median": 1.985,
     "status": "best"
    },
    "direct question": {
     "n": 1,
-    "median": 0.102,
+    "median": 0.074,
     "status": "testing"
    },
    "fact first, then question": {
@@ -56,8 +56,8 @@
   },
   "title": {
    "why": {
-    "n": 36,
-    "median": 1.261,
+    "n": 38,
+    "median": 1.309,
     "status": "best"
    },
    "how": {
@@ -72,7 +72,7 @@
    },
    "what if": {
     "n": 1,
-    "median": 0.102,
+    "median": 0.074,
     "status": "testing"
    },
    "other": {
@@ -108,9 +108,9 @@
     "status": "live"
    },
    "history": {
-    "n": 0,
-    "median": null,
-    "status": "untested"
+    "n": 1,
+    "median": 3.922,
+    "status": "testing"
    },
    "inventions": {
     "n": 3,
@@ -123,9 +123,9 @@
     "status": "retired"
    },
    "everyday things": {
-    "n": 5,
-    "median": 0.875,
-    "status": "retired"
+    "n": 6,
+    "median": 1.488,
+    "status": "live"
    },
    "ships": {
     "n": 3,
@@ -134,14 +134,14 @@
    },
    "what if": {
     "n": 1,
-    "median": 0.102,
+    "median": 0.074,
     "status": "testing"
    }
   },
   "voice": {
    "af_heart": {
-    "n": 10,
-    "median": 0.421,
+    "n": 12,
+    "median": 1.216,
     "status": "best"
    },
    "af_bella": {
@@ -156,7 +156,7 @@
    "short": 17,
    "test_factor": null,
    "want": {
-    "length": "long",
+    "length": "medium",
     "hook": "do you know question",
     "title": "why",
     "voice": "af_heart"
@@ -166,7 +166,7 @@
    "short": 18,
    "test_factor": null,
    "want": {
-    "length": "long",
+    "length": "medium",
     "hook": "do you know question",
     "title": "why",
     "voice": "af_heart"
@@ -174,7 +174,7 @@
   }
  ],
  "picked": [
-  "steel-ship-floats",
-  "ship-knots"
+  "life-jacket-orange",
+  "goosebumps"
  ]
 }

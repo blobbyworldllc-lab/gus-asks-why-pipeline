@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-28 21:26Z",
+ "checked": "2026-12-29 15:33Z",
  "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
  "method": "views vs Shorts posted within 4 days x avg % watched vs channel median; winner 2+ Shorts and score >= 1.2, loser 3+ and < 0.75",
  "subjects": {
@@ -8,7 +8,7 @@
    "score": 1.88,
    "status": "winner",
    "weight": 3,
-   "views": 6305,
+   "views": 6306,
    "avg_view_pct": null,
    "best": "Why does this beetle shoot boiling spray from its bottom?"
   },
@@ -35,7 +35,7 @@
    "score": 0.45,
    "status": "loser",
    "weight": 0,
-   "views": 1264,
+   "views": 1294,
    "avg_view_pct": null,
    "best": "How do microwave ovens heat food without getting hot?"
   },
@@ -49,13 +49,13 @@
    "best": "Why doesn't your stomach acid digest your own stomach?"
   },
   "history": {
-   "n": 0,
-   "score": null,
-   "status": "untested",
+   "n": 1,
+   "score": 3.92,
+   "status": "testing",
    "weight": 1,
-   "views": 0,
+   "views": 1012,
    "avg_view_pct": null,
-   "best": ""
+   "best": "Why do we say hello when we answer the phone?"
   },
   "inventions": {
    "n": 3,
@@ -76,11 +76,11 @@
    "best": "How do Death Valley's rocks move by themselves?"
   },
   "everyday things": {
-   "n": 5,
-   "score": 0.88,
-   "status": "testing",
-   "weight": 1,
-   "views": 1498,
+   "n": 6,
+   "score": 1.49,
+   "status": "winner",
+   "weight": 3,
+   "views": 2447,
    "avg_view_pct": null,
    "best": "Why can't quicksand actually pull you all the way under?"
   },
@@ -95,7 +95,7 @@
   },
   "what if": {
    "n": 1,
-   "score": 0.1,
+   "score": 0.07,
    "status": "testing",
    "weight": 1,
    "views": 73,
@@ -112,29 +112,13 @@
    "rel_retention": 1.0,
    "score": 8.976
   },
-  "ZNjbeBJUEtM": {
-   "title": "Why does this lizard squirt blood from its eyes?",
-   "subject": "weird animal defenses",
-   "views": 1286,
-   "rel_views": 5.913,
-   "rel_retention": 1.0,
-   "score": 5.913
-  },
   "SRxQWBusEqw": {
    "title": "Why does the sea cucumber shoot out its own guts?",
    "subject": "weird animal defenses",
-   "views": 1252,
-   "rel_views": 5.756,
+   "views": 1253,
+   "rel_views": 5.389,
    "rel_retention": 1.0,
-   "score": 5.756
-  },
-  "4pxE3iY06iU": {
-   "title": "Why do ships have one red light and one green light?",
-   "subject": "ships",
-   "views": 1198,
-   "rel_views": 5.508,
-   "rel_retention": 1.0,
-   "score": 5.508
+   "score": 5.389
   },
   "4-Lt4SVq48w": {
    "title": "How does a starfish with no brain find its way home?",
@@ -160,6 +144,14 @@
    "rel_retention": 1.0,
    "score": 4.24
   },
+  "T3sCbR8JEUI": {
+   "title": "Why do we say hello when we answer the phone?",
+   "subject": "history",
+   "views": 1012,
+   "rel_views": 3.922,
+   "rel_retention": 1.0,
+   "score": 3.922
+  },
   "UABSTzOLu8c": {
    "title": "Why do your feet get pins and needles when they fall asleep?",
    "subject": "body",
@@ -167,6 +159,14 @@
    "rel_views": 3.86,
    "rel_retention": 1.0,
    "score": 3.86
+  },
+  "3yTIEbtz1Ug": {
+   "title": "Why do airplane windows have a tiny hole?",
+   "subject": "everyday things",
+   "views": 949,
+   "rel_views": 3.678,
+   "rel_retention": 1.0,
+   "score": 3.678
   },
   "6MBE6p7_vtc": {
    "title": "Why do solar flares happen on the Sun?",
@@ -184,6 +184,14 @@
    "rel_retention": 1.0,
    "score": 2.52
   },
+  "ZNjbeBJUEtM": {
+   "title": "Why does this lizard squirt blood from its eyes?",
+   "subject": "weird animal defenses",
+   "views": 1286,
+   "rel_views": 2.131,
+   "rel_retention": 1.0,
+   "score": 2.131
+  },
   "xFPOeJ-kFv4": {
    "title": "Why is lightning always shaped like a jagged zig-zag?",
    "subject": "everyday things",
@@ -191,6 +199,14 @@
    "rel_views": 2.1,
    "rel_retention": 1.0,
    "score": 2.1
+  },
+  "4pxE3iY06iU": {
+   "title": "Why do ships have one red light and one green light?",
+   "subject": "ships",
+   "views": 1198,
+   "rel_views": 1.985,
+   "rel_retention": 1.0,
+   "score": 1.985
   },
   "wLngxGNeaOE": {
    "title": "Why do you suddenly twitch and feel like you're falling asleep?",
@@ -427,18 +443,10 @@
   "vQAb-xd4TDM": {
    "title": "Why does honey never go bad?",
    "subject": "food",
-   "views": 228,
-   "rel_views": 0.325,
+   "views": 258,
+   "rel_views": 0.263,
    "rel_retention": 1.0,
-   "score": 0.325
-  },
-  "vRYgK2LQnng": {
-   "title": "Why can't you tickle yourself?",
-   "subject": "body",
-   "views": 207,
-   "rel_views": 0.29,
-   "rel_retention": 1.0,
-   "score": 0.29
+   "score": 0.263
   },
   "RYd40FrWInQ": {
    "title": "How do ancient trees in Petrified Forest turn into solid rock?",
@@ -447,6 +455,14 @@
    "rel_views": 0.22,
    "rel_retention": 1.0,
    "score": 0.22
+  },
+  "vRYgK2LQnng": {
+   "title": "Why can't you tickle yourself?",
+   "subject": "body",
+   "views": 207,
+   "rel_views": 0.211,
+   "rel_retention": 1.0,
+   "score": 0.211
   },
   "eD6ajtjBAuw": {
    "title": "Why is space pitch black when the sun is right there?",
@@ -484,17 +500,17 @@
    "title": "What if all the oxygen on Earth vanished for 5 seconds?",
    "subject": "what if",
    "views": 73,
-   "rel_views": 0.102,
+   "rel_views": 0.074,
    "rel_retention": 1.0,
-   "score": 0.102
+   "score": 0.074
   },
   "1xDDqZ7FX9I": {
    "title": "Why do sloths climb all the way down to poop?",
    "subject": "animals",
    "views": 5,
-   "rel_views": 0.007,
+   "rel_views": 0.005,
    "rel_retention": 1.0,
-   "score": 0.007
+   "score": 0.005
   }
  }
 }
