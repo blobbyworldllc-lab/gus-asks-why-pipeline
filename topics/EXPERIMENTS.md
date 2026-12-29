@@ -40,7 +40,7 @@ Scored Shorts: 51. Retention: needs re-sign-in: channel key lacks yt-analytics.r
 | space | 4 | 0.73 | retired |
 | food | 3 | 0.447 | live |
 | body | 10 | 1.399 | live |
-| history | 1 | 3.926 | testing |
+| history | 1 | 3.93 | testing |
 | inventions | 3 | 1.186 | live |
 | places | 5 | 0.552 | retired |
 | everyday things | 6 | 1.488 | live |
