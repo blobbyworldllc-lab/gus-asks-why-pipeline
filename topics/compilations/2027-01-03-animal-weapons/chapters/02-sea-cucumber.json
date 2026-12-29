@@ -58,7 +58,7 @@
      "do": "note",
      "text": "AND LIVES",
      "x": 1200,
-     "y": 906,
+     "y": 902,
      "style": "pop",
      "size": 44,
      "max_w": 1150,
@@ -68,6 +68,11 @@
   },
   "middle": {
    "beats": [
+    {
+     "do": "untag",
+     "id": "cuc",
+     "at": 1.0
+    },
     {
      "do": "bite",
      "id": "crab",
@@ -79,7 +84,7 @@
      "do": "note",
      "text": "NO TEETH, CAN'T RUN",
      "x": 1200,
-     "y": 906,
+     "y": 902,
      "style": "pop",
      "size": 44,
      "max_w": 1150,
@@ -116,8 +121,8 @@
      "do": "panel",
      "kind": "cucumber_tubes",
      "x": 400,
-     "y": 470,
-     "r": 145,
+     "y": 405,
+     "r": 140,
      "dur": 3.2,
      "say": "pump",
      "point": [
@@ -129,7 +134,7 @@
      "do": "note",
      "text": "20 TIMES LONGER",
      "x": 1200,
-     "y": 906,
+     "y": 902,
      "style": "pop",
      "size": 44,
      "max_w": 1150,
@@ -149,7 +154,7 @@
      "do": "note",
      "text": "STICKY IN UNDER 10 SECONDS",
      "x": 1200,
-     "y": 906,
+     "y": 902,
      "style": "pop",
      "size": 44,
      "max_w": 1150,
@@ -172,7 +177,7 @@
     {
      "do": "note",
      "text": "NEW TUBES IN A FEW WEEKS",
-     "x": 490,
+     "x": 530,
      "y": 266,
      "style": "pop",
      "size": 46,
@@ -183,7 +188,7 @@
      "do": "note",
      "text": "BEATS BEING EATEN",
      "x": 1200,
-     "y": 900,
+     "y": 894,
      "style": "answer",
      "size": 40,
      "max_w": 1150,

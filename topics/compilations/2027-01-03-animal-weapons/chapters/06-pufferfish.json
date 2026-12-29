@@ -10,7 +10,7 @@
   "Pufferfish swim slowly, so when a big fish comes hunting, it can't outrun it.",
   "Instead it gulps water into its super stretchy stomach, again and again, as fast as it can.",
   "It swells to several times its normal size: a ball that's too big to bite!",
-  "And if a fish bites anyway, a pufferfish is full of a poison up to 1,200 times deadlier than cyanide. That's why it blows up like a balloon: a puffed-up, poison ball is one meal no fish wants."
+  "And if a fish bites anyway, a pufferfish is full of a poison up to 1,200 times deadlier than cyanide. So it puffs up like a balloon: a puffed-up, poison ball is one meal no fish wants."
  ],
  "stage": {
   "theme": "coral",
@@ -48,7 +48,7 @@
      "do": "note",
      "text": "NEVER SWALLOWED",
      "x": 1200,
-     "y": 906,
+     "y": 902,
      "style": "pop",
      "size": 44,
      "max_w": 1150,
@@ -58,6 +58,11 @@
   },
   "middle": {
    "beats": [
+    {
+     "do": "untag",
+     "id": "puff",
+     "at": 1.0
+    },
     {
      "do": "enter",
      "id": "big",
@@ -87,7 +92,7 @@
      "do": "note",
      "text": "CAN'T OUTRUN IT",
      "x": 1200,
-     "y": 906,
+     "y": 902,
      "style": "pop",
      "size": 44,
      "max_w": 1150,
@@ -108,7 +113,7 @@
      "do": "note",
      "text": "GULPS WATER",
      "x": 1200,
-     "y": 906,
+     "y": 902,
      "style": "pop",
      "size": 44,
      "max_w": 1150,
@@ -117,7 +122,7 @@
     {
      "do": "note",
      "text": "AGAIN AND AGAIN",
-     "x": 490,
+     "x": 530,
      "y": 266,
      "style": "pop",
      "size": 46,
@@ -148,7 +153,7 @@
      "do": "note",
      "text": "SEVERAL TIMES ITS SIZE",
      "x": 1200,
-     "y": 906,
+     "y": 902,
      "style": "pop",
      "size": 44,
      "max_w": 1150,
@@ -171,7 +176,7 @@
     {
      "do": "note",
      "text": "1,200 TIMES DEADLIER THAN CYANIDE",
-     "x": 490,
+     "x": 530,
      "y": 266,
      "style": "pop",
      "size": 42,
@@ -189,7 +194,7 @@
      "do": "note",
      "text": "ONE MEAL NO FISH WANTS",
      "x": 1200,
-     "y": 900,
+     "y": 894,
      "style": "answer",
      "size": 40,
      "max_w": 1150,
@@ -205,7 +210,7 @@
     {
      "do": "squeeze",
      "id": "puff",
-     "say": "blows",
+     "say": "puffs",
      "dur": 1.2
     }
    ]

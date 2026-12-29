@@ -400,8 +400,9 @@ def render(spec: dict, work: Path) -> Path:
         os.environ["CODEART_CHAPTER"] = "1"
     else:
         os.environ.pop("CODEART_CHAPTER", None)
-    # owner rule 2026-12-29: 4K (draw.SCALE). The whiteboard style filters the picture at its drawn size: 1080p.
-    os.environ["CODEART_SCALE"] = "1" if script.get("style") == "sketch" else os.environ.get("UHD_SCALE", "2")
+    # owner 2026-12-29: render fast at the drawn size (1080p) to keep GitHub Actions minutes low; a video is
+    # upscaled to 4K only after it is approved (shorts/longform.py::upscale). UHD_SCALE=2 renders 4K directly.
+    os.environ["CODEART_SCALE"] = "1" if script.get("style") == "sketch" else os.environ.get("UHD_SCALE", "1")
     if spec.get("wide"):               # a long video's chapter drawn at 1920 x 1080 (draw.py)
         os.environ["CODEART_WIDE"] = "1"
     else:

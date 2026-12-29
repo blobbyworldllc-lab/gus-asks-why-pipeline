@@ -78,24 +78,81 @@
     "Chapters are vertical with a blurred fill: render natively at 16:9",
     "Thumbnail: one big action moment and 3-4 words"
    ]
+  },
+  {
+   "date": "2026-12-29",
+   "build": "wide animated film, 1080p, 6:44",
+   "hash": "6d74b310166c8d59",
+   "scores": {
+    "A": 6.9,
+    "B": 6.94
+   },
+   "result": "fail",
+   "still_to_fix": [
+    "actions land late or are not acted: mantis crack/break, toad gulp and throw-up, eel fish swim/stun, octopus seal dive and ink, skunk stamp and spray",
+    "black fade between chapters",
+    "close-up circles cover Gus",
+    "sea cucumber label 5x vs said 20 times",
+    "same layout every chapter, Gus one pose",
+    "every chapter ends 'That's why'",
+    "outro static icons",
+    "thumbnail: one hero action, no clipped labels"
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "build": "fix round 1, 1080p, 6:38",
+   "hash": "02d906ab5363a9f0",
+   "scores": {
+    "A": 7.52,
+    "B": 7.17
+   },
+   "result": "fail",
+   "still_to_fix": [
+    "bodies slide instead of limbs acting (mantis strike, octopus jet)",
+    "sprays start from the wrong spot (lizard eye, skunk rear, octopus funnel)",
+    "name tags on bodies",
+    "panel labels clipped",
+    "shrimp flips upright",
+    "beetle tank wording; wolves vs dog",
+    "sets look alike",
+    "outro static",
+    "thumbnail close-up"
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "build": "fix round 2, 720p draft, 6:39",
+   "hash": "914d824d93d6c697",
+   "scores": {
+    "A": 7.22,
+    "B": 7.19
+   },
+   "result": "fail",
+   "still_to_fix": [
+    "thumbnail (rebuilt as one hero shot after this review)",
+    "sea cucumber: crab grab and tubes on the body",
+    "pufferfish gulps",
+    "skunk stamp and rear spray",
+    "outro: each animal replays its move",
+    "small orange labels, garbled NOT YET stamp, clipped panel text, eel panel 541 V vs 860 said",
+    "hagfish bridge line says wolf",
+    "same wide layout every chapter"
+   ]
   }
  ],
  "film": true,
  "intro_scene": "intro.json",
  "outro_scene": "outro.json",
- "thumb_words": "Weapons that sound fake",
+ "thumb_words": "BLOOD FROM ITS EYES?!",
  "thumb_frames": [
   [
    "01-horned-lizard",
-   30.5
-  ],
-  [
-   "06-pufferfish",
-   26.0
-  ],
-  [
-   "07-electric-eel",
-   27.0
+   21.3,
+   0.273,
+   0.167,
+   0.857,
+   0.75
   ]
  ]
 }

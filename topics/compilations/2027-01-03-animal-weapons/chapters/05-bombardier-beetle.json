@@ -8,12 +8,12 @@
  "lines": [
   "Slime stops a shark before it swallows. But what if a toad has already swallowed you? Why do toads throw up the bombardier beetle?",
   "The toad flicks out its tongue and gulps the beetle down whole. Game over? Not yet.",
-  "Inside the beetle are two tanks. One holds fuel, the other holds a trigger that sets it off.",
+  "Inside the beetle are two chambers. One stores the fuel, the other holds a trigger that sets it off.",
   "The beetle mixes them, and bang! A spray at 100 degrees Celsius blasts out in hundreds of pops every second, right inside the toad's stomach.",
-  "The toad throws the beetle back up, alive. In one study, 43 percent of swallowed beetles escaped like this. That's why toads throw it up: nobody wants a boiling bomb in their belly."
+  "The toad throws the beetle back up, alive. In one study, 43 percent of swallowed beetles escaped like this. No wonder toads throw it up: nobody wants a boiling bomb in their belly."
  ],
  "stage": {
-  "theme": "sky",
+  "theme": "forest",
   "hook": {
    "gus_mood": "smile",
    "gus_arm": "shrug",
@@ -72,6 +72,16 @@
   "middle": {
    "beats": [
     {
+     "do": "untag",
+     "id": "bug",
+     "at": 1.0
+    },
+    {
+     "do": "untag",
+     "id": "toad",
+     "at": 1.0
+    },
+    {
      "do": "swallow",
      "id": "bug",
      "by": "toad",
@@ -91,7 +101,7 @@
      "do": "note",
      "text": "GAME OVER?",
      "x": 1200,
-     "y": 906,
+     "y": 902,
      "style": "pop",
      "size": 44,
      "max_w": 1150,
@@ -112,10 +122,10 @@
      "do": "panel",
      "kind": "beetle_tanks",
      "x": 400,
-     "y": 470,
-     "r": 145,
+     "y": 405,
+     "r": 140,
      "dur": 3.4,
-     "say": "tanks",
+     "say": "chambers",
      "point": [
       920,
       740
@@ -126,7 +136,7 @@
      "do": "note",
      "text": "FUEL + TRIGGER",
      "x": 1200,
-     "y": 906,
+     "y": 902,
      "style": "pop",
      "size": 44,
      "max_w": 1150,
@@ -142,8 +152,8 @@
      "do": "panel",
      "kind": "beetle_tanks",
      "x": 400,
-     "y": 470,
-     "r": 145,
+     "y": 405,
+     "r": 140,
      "dur": 2.6,
      "say": "mixes",
      "point": [
@@ -161,7 +171,7 @@
      "do": "note",
      "text": "100 DEGREES",
      "x": 1200,
-     "y": 906,
+     "y": 902,
      "style": "pop",
      "size": 44,
      "max_w": 1150,
@@ -170,7 +180,7 @@
     {
      "do": "note",
      "text": "HUNDREDS OF POPS EVERY SECOND",
-     "x": 490,
+     "x": 530,
      "y": 266,
      "style": "pop",
      "size": 46,
@@ -207,7 +217,7 @@
     {
      "do": "note",
      "text": "43 PERCENT ESCAPED",
-     "x": 490,
+     "x": 530,
      "y": 266,
      "style": "pop",
      "size": 46,
@@ -218,7 +228,7 @@
      "do": "note",
      "text": "NOBODY WANTS A BOILING BOMB",
      "x": 1200,
-     "y": 900,
+     "y": 894,
      "style": "answer",
      "size": 40,
      "max_w": 1150,
@@ -229,7 +239,7 @@
   "acting": true
  },
  "draw": {
-  "theme": "sky",
+  "theme": "forest",
   "hook": {
    "emoji": "🪲",
    "question": "WHY THROW IT UP?"

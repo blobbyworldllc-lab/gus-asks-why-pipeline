@@ -24,6 +24,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from draw import H, SCALE, W, caption  # noqa: E402
+PW, PH = int(round(W * SCALE)) // 2 * 2, int(round(H * SCALE)) // 2 * 2    # picture size in pixels
 import steady  # noqa: E402
 import acting  # noqa: E402
 import styles  # noqa: E402
@@ -206,7 +207,8 @@ def render_frame(i: int):
 
 def luma(data: bytes) -> float:
     """Mean brightness of a frame (for steady.flashes)."""
-    return float(np.frombuffer(data, np.uint8).reshape(H * SCALE, W * SCALE, 4)[::12 * SCALE, ::12 * SCALE, :3].mean())
+    st = max(1, int(round(12 * SCALE)))
+    return float(np.frombuffer(data, np.uint8).reshape(PH, PW, 4)[::st, ::st, :3].mean())
 
 
 def steady_report(track: list, lum: list, out: Path, step: int = 1) -> list:
@@ -240,7 +242,7 @@ def _frame(i: int):
     env = _G["env"]
     st = SceneTime(t=t, dur=sc["dur"], sent=sent, sp=min(1, max(0, (t - s0) / max(sd, 0.1))), sstart=sc["sstart"],
                    talk=float(env[min(i, len(env) - 1)]), T=T, sc=sc)
-    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W * SCALE, H * SCALE)
+    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, PW, PH)
     c = SafeContext(surf)
     c.set_antialias(cairo.ANTIALIAS_BEST)
     c.scale(SCALE, SCALE)                            # 4K: the same drawing, rendered finer
@@ -261,7 +263,7 @@ def _frame(i: int):
 
 def still(i, path):
     data = render_frame(i)[0]
-    surf = cairo.ImageSurface.create_for_data(bytearray(data), cairo.FORMAT_ARGB32, W * SCALE, H * SCALE)
+    surf = cairo.ImageSurface.create_for_data(bytearray(data), cairo.FORMAT_ARGB32, PW, PH)
     surf.write_to_png(str(path))
 
 
@@ -529,7 +531,7 @@ def main():
         print("stills written", flush=True)
         return
     vid = out / "video_only.mp4"
-    enc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgra", "-s", f"{W * SCALE}x{H * SCALE}",
+    enc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgra", "-s", f"{PW}x{PH}",
                             "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "18",
                             "-pix_fmt", "yuv420p", str(vid)], stdin=subprocess.PIPE)
     cues, track, lum = [], [], []

@@ -48,7 +48,7 @@
      "do": "note",
      "text": "CAN'T EVEN FIND IT",
      "x": 1200,
-     "y": 906,
+     "y": 902,
      "style": "pop",
      "size": 44,
      "max_w": 1150,
@@ -58,6 +58,11 @@
   },
   "middle": {
    "beats": [
+    {
+     "do": "untag",
+     "id": "octo",
+     "at": 1.0
+    },
     {
      "do": "enter",
      "id": "seal",
@@ -80,14 +85,14 @@
      "id": "seal",
      "to": "octo",
      "say": "dives",
-     "reach": 0.4,
+     "reach": 0.6,
      "dur": 1.0
     },
     {
      "do": "note",
      "text": "NO SHELL, NO BONES",
      "x": 1200,
-     "y": 906,
+     "y": 902,
      "style": "pop",
      "size": 44,
      "max_w": 1150,
@@ -110,13 +115,17 @@
      "x": 1230,
      "y": 650,
      "color": "ink",
-     "say": "blasts"
+     "say": "blasts",
+     "from": [
+      0.0,
+      0.25
+     ]
     },
     {
      "do": "note",
      "text": "BLACK INK",
      "x": 1200,
-     "y": 906,
+     "y": 902,
      "style": "pop",
      "size": 44,
      "max_w": 1150,
@@ -149,7 +158,7 @@
      "do": "note",
      "text": "THE SIZE OF THE OCTOPUS",
      "x": 1200,
-     "y": 906,
+     "y": 902,
      "style": "pop",
      "size": 44,
      "max_w": 1150,
@@ -171,14 +180,14 @@
     {
      "do": "exit",
      "id": "octo",
-     "to": "top",
+     "to": "left",
      "say": "jets",
-     "dur": 1.2
+     "dur": 1.4
     },
     {
      "do": "note",
      "text": "ONE OF ITS 3 HEARTS STOPS",
-     "x": 490,
+     "x": 530,
      "y": 266,
      "style": "pop",
      "size": 46,
@@ -189,7 +198,7 @@
      "do": "note",
      "text": "THE SEAL GRABS A CLOUD",
      "x": 1200,
-     "y": 900,
+     "y": 894,
      "style": "answer",
      "size": 40,
      "max_w": 1150,

@@ -18,7 +18,7 @@ import cairo
 W, H = (1920, 1080) if os.environ.get("CODEART_WIDE") == "1" else (1080, 1920)
 # Owner rule 2026-12-29: videos in 4K (3840 x 2160 long, 2160 x 3840 Shorts) at 30 fps, every size proportional to
 # the frame. The scene is drawn in W x H units and the picture is rendered SCALE times finer (run.py sets it).
-SCALE = int(os.environ.get("CODEART_SCALE", "1"))
+SCALE = float(os.environ.get("CODEART_SCALE", "1"))   # e.g. 2/3 = a fast 720p review draft
 FONT = "Inter"
 
 INK = (0.07, 0.07, 0.09)

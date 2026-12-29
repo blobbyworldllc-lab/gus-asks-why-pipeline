@@ -57,7 +57,7 @@
      "do": "note",
      "text": "SIZE OF YOUR HAND",
      "x": 1200,
-     "y": 906,
+     "y": 902,
      "style": "pop",
      "size": 44,
      "max_w": 1150,
@@ -83,6 +83,16 @@
   "middle": {
    "beats": [
     {
+     "do": "untag",
+     "id": "liz",
+     "at": 1.0
+    },
+    {
+     "do": "untag",
+     "id": "coy",
+     "at": 1.0
+    },
+    {
      "do": "move",
      "id": "coy",
      "x": 1380,
@@ -100,7 +110,7 @@
      "do": "note",
      "text": "VEINS SHUT",
      "x": 1200,
-     "y": 906,
+     "y": 902,
      "style": "pop",
      "size": 44,
      "max_w": 1150,
@@ -109,7 +119,7 @@
     {
      "do": "note",
      "text": "BLOOD HAS NOWHERE TO GO",
-     "x": 490,
+     "x": 530,
      "y": 266,
      "style": "pop",
      "size": 46,
@@ -125,8 +135,8 @@
      "do": "panel",
      "kind": "lizard_eye",
      "x": 400,
-     "y": 470,
-     "r": 145,
+     "y": 405,
+     "r": 140,
      "dur": 3.4,
      "say": "pressure",
      "point": [
@@ -138,7 +148,7 @@
      "do": "note",
      "text": "TINY VESSELS BURST",
      "x": 1200,
-     "y": 906,
+     "y": 902,
      "style": "pop",
      "size": 44,
      "max_w": 1150,
@@ -166,7 +176,11 @@
      "x": 1300,
      "y": 600,
      "color": "blood",
-     "say": "jet"
+     "say": "jet",
+     "from": [
+      0.42,
+      -0.12
+     ]
     },
     {
      "do": "measure",
@@ -178,7 +192,7 @@
      "do": "note",
      "text": "UP TO 5 FEET",
      "x": 1200,
-     "y": 906,
+     "y": 902,
      "style": "pop",
      "size": 44,
      "max_w": 1150,
@@ -193,7 +207,7 @@
     {
      "do": "note",
      "text": "TASTES FOUL TO DOGS",
-     "x": 490,
+     "x": 530,
      "y": 266,
      "style": "pop",
      "size": 46,
@@ -211,7 +225,7 @@
      "do": "note",
      "text": "NOT WORTH IT",
      "x": 1200,
-     "y": 900,
+     "y": 894,
      "style": "answer",
      "size": 40,
      "max_w": 1150,

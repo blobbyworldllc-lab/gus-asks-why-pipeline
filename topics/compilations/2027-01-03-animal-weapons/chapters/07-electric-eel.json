@@ -59,10 +59,15 @@
   "middle": {
    "beats": [
     {
+     "do": "untag",
+     "id": "eel",
+     "at": 1.0
+    },
+    {
      "do": "note",
      "text": "80 PERCENT ELECTRIC ORGANS",
      "x": 1200,
-     "y": 906,
+     "y": 902,
      "style": "pop",
      "size": 44,
      "max_w": 1150,
@@ -72,8 +77,8 @@
      "do": "panel",
      "kind": "eel_cells",
      "x": 400,
-     "y": 470,
-     "r": 145,
+     "y": 405,
+     "r": 140,
      "dur": 3.0,
      "say": "cells",
      "point": [
@@ -91,8 +96,8 @@
      "do": "panel",
      "kind": "eel_cells",
      "x": 400,
-     "y": 470,
-     "r": 145,
+     "y": 405,
+     "r": 140,
      "dur": 3.6,
      "say": "lined",
      "point": [
@@ -110,7 +115,7 @@
      "do": "note",
      "text": "CHARGES ADD UP",
      "x": 1200,
-     "y": 906,
+     "y": 902,
      "style": "pop",
      "size": 44,
      "max_w": 1150,
@@ -130,7 +135,7 @@
     {
      "do": "move",
      "id": "fish",
-     "x": 1560,
+     "x": 1420,
      "y": 560,
      "say": "swims",
      "dur": 1.0
@@ -138,13 +143,14 @@
     {
      "do": "zap",
      "id": "eel",
-     "say": "fires"
+     "say": "fires",
+     "to": "fish"
     },
     {
      "do": "note",
      "text": "860 VOLTS",
      "x": 1200,
-     "y": 906,
+     "y": 902,
      "style": "pop",
      "size": 44,
      "max_w": 1150,
@@ -168,9 +174,10 @@
      "id": "fish",
      "x": 1600,
      "y": 620,
-     "spin": 1,
+     "spin": 0.5,
      "say": "stunned",
-     "dur": 1.0
+     "dur": 1.0,
+     "hop": 50
     },
     {
      "do": "swallow",
@@ -186,7 +193,7 @@
     {
      "do": "note",
      "text": "ISN'T AN EEL: A KNIFEFISH",
-     "x": 490,
+     "x": 530,
      "y": 266,
      "style": "pop",
      "size": 46,
@@ -197,7 +204,7 @@
      "do": "note",
      "text": "THE SHOCK DOES THE HITTING",
      "x": 1200,
-     "y": 900,
+     "y": 894,
      "style": "answer",
      "size": 40,
      "max_w": 1150,

@@ -64,7 +64,7 @@
      "do": "note",
      "text": "JUST PUNCHES",
      "x": 1200,
-     "y": 906,
+     "y": 902,
      "style": "pop",
      "size": 44,
      "max_w": 1150,
@@ -100,6 +100,11 @@
   "middle": {
    "beats": [
     {
+     "do": "untag",
+     "id": "shrimp",
+     "at": 1.0
+    },
+    {
      "do": "move",
      "id": "snail",
      "x": 1480,
@@ -112,7 +117,7 @@
      "do": "note",
      "text": "HARD SHELL",
      "x": 1200,
-     "y": 906,
+     "y": 902,
      "style": "pop",
      "size": 44,
      "max_w": 1150,
@@ -159,7 +164,7 @@
     {
      "do": "note",
      "text": "LOCKS ITS CLUB",
-     "x": 490,
+     "x": 530,
      "y": 266,
      "style": "pop",
      "size": 46,
@@ -181,8 +186,8 @@
      "do": "panel",
      "kind": "mantis_spring",
      "x": 400,
-     "y": 470,
-     "r": 145,
+     "y": 405,
+     "r": 140,
      "dur": 3.4,
      "say": "spring",
      "point": [
@@ -194,7 +199,7 @@
      "do": "note",
      "text": "LIKE A SLINGSHOT",
      "x": 1200,
-     "y": 906,
+     "y": 902,
      "style": "pop",
      "size": 44,
      "max_w": 1150,
@@ -210,15 +215,16 @@
      "do": "kick",
      "id": "shrimp",
      "to": "snail",
-     "x": 1620,
-     "y": 620,
-     "reach": 0.5,
+     "x": 1480,
+     "y": 745,
+     "reach": 0.15,
+     "stay": true,
      "say": "flies"
     },
     {
      "do": "note",
      "text": "23 METERS A SECOND",
-     "x": 490,
+     "x": 530,
      "y": 266,
      "style": "pop",
      "size": 46,
@@ -229,7 +235,7 @@
      "do": "note",
      "text": "50 MILES AN HOUR",
      "x": 1200,
-     "y": 906,
+     "y": 902,
      "style": "pop",
      "size": 44,
      "max_w": 1150,
@@ -250,7 +256,7 @@
     {
      "do": "note",
      "text": "BUBBLES HIT A SECOND TIME",
-     "x": 490,
+     "x": 530,
      "y": 266,
      "style": "pop",
      "size": 46,
@@ -261,7 +267,7 @@
      "do": "note",
      "text": "TWO HITS FROM ONE PUNCH",
      "x": 1200,
-     "y": 900,
+     "y": 894,
      "style": "answer",
      "size": 40,
      "max_w": 1150,
@@ -289,7 +295,13 @@
     {
      "do": "break",
      "id": "snail",
-     "say": "smashes"
+     "say": "second"
+    },
+    {
+     "do": "squeeze",
+     "id": "shrimp",
+     "say": "smashes",
+     "dur": 1.0
     },
     {
      "do": "move",
@@ -298,7 +310,6 @@
      "y": 566,
      "say": "punch",
      "hop": 90,
-     "spin": 1,
      "dur": 1.0
     }
    ]

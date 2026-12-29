@@ -20,7 +20,7 @@
      "emoji": "draw:horned_lizard",
      "x": 760,
      "y": 470,
-     "size": 150,
+     "size": 185,
      "from": "pop",
      "say": "blood"
     },
@@ -30,7 +30,7 @@
      "emoji": "draw:sea_cucumber",
      "x": 1010,
      "y": 470,
-     "size": 150,
+     "size": 185,
      "from": "pop",
      "say": "sticky"
     },
@@ -40,7 +40,7 @@
      "emoji": "draw:skunk",
      "x": 1260,
      "y": 470,
-     "size": 150,
+     "size": 185,
      "from": "pop",
      "say": "stink"
     },
@@ -50,7 +50,7 @@
      "emoji": "draw:hagfish",
      "x": 1510,
      "y": 470,
-     "size": 150,
+     "size": 185,
      "from": "pop",
      "say": "slime"
     },
@@ -60,7 +60,7 @@
      "emoji": "🪲",
      "x": 1760,
      "y": 470,
-     "size": 150,
+     "size": 185,
      "from": "pop",
      "say": "boiling"
     }
@@ -74,7 +74,7 @@
      "emoji": "🐡",
      "x": 760,
      "y": 720,
-     "size": 150,
+     "size": 185,
      "from": "pop",
      "say": "balloon"
     },
@@ -84,7 +84,7 @@
      "emoji": "draw:eel",
      "x": 1010,
      "y": 720,
-     "size": 150,
+     "size": 185,
      "from": "pop",
      "say": "electric"
     },
@@ -94,7 +94,7 @@
      "emoji": "🐙",
      "x": 1260,
      "y": 720,
-     "size": 150,
+     "size": 185,
      "from": "pop",
      "say": "ink"
     },
@@ -104,7 +104,7 @@
      "emoji": "draw:archerfish",
      "x": 1510,
      "y": 720,
-     "size": 150,
+     "size": 185,
      "from": "pop",
      "say": "water"
     },
@@ -114,7 +114,7 @@
      "emoji": "draw:mantis_shrimp",
      "x": 1760,
      "y": 720,
-     "size": 150,
+     "size": 185,
      "from": "pop",
      "say": "punch"
     }
@@ -128,7 +128,7 @@
      "do": "note",
      "text": "WHICH ONE WOULD YOU WANT?",
      "x": 1200,
-     "y": 900,
+     "y": 894,
      "style": "answer",
      "size": 40,
      "max_w": 1150,

@@ -66,12 +66,12 @@ def test_the_mantis_shrimp_shell_cracks_then_breaks():
     assert "bubbles" in kinds
 
 
-def test_videos_render_in_4k_and_long_videos_join_in_4k():
+def test_render_fast_then_upscale_the_approved_video_to_4k():
     src = (ROOT / "codeart/run.py").read_text()
-    assert 'os.environ.get("UHD_SCALE", "2")' in src
+    assert 'os.environ.get("UHD_SCALE", "1")' in src        # owner: keep GitHub Actions minutes low
     sys.path.insert(0, str(ROOT / "shorts"))
     import longform
-    assert (longform.UW, longform.UH) == (3840, 2160)
+    assert (longform.UW, longform.UH) == (3840, 2160) and callable(longform.upscale)
 
 
 def test_wide_text_stays_in_the_safe_zone():

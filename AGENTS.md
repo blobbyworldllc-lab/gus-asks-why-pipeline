@@ -45,8 +45,11 @@ fix the code. Tests in tests/ pin most of them.
    e.g. fontSize: Math.round(height * 0.05)) so the same design scales cleanly between 16:9 and 9:16. Text stays
    in safe zones: at least 10% in from every edge on 16:9; on 9:16 nothing important in the bottom 20% or the
    right 15% (the Shorts buttons and title). The code engine draws in 1920 x 1080 / 1080 x 1920 units and renders
-   them `draw.SCALE` times finer (run.py sets 2 = 4K); `shorts/longform.py::segment` joins long videos at
-   3840 x 2160; `codeart/layout.py` keeps text out of the Shorts UI zones.
+   them `draw.SCALE` times finer. **Render fast, upscale after approval** (owner 2026-12-29: "We only get
+   2,000 to GitHub Actions ... First, worry about getting it approved through the reviewers ... then you worry
+   about upscaling to 4K"): videos render at the drawn size (1080p, `UHD_SCALE` 1) and only an approved video is
+   upscaled to 4K with free ffmpeg lanczos (`shorts/longform.py::upscale`); `codeart/layout.py` keeps text out of
+   the Shorts UI zones and, on 16:9, 10% in from every edge.
 
 ## Owner feedback is baked in (owner 2026-12-28: "how can we make sure this is baked into every video?")
 - `FEEDBACK_CHECKLIST.md` lists every note the owner has given and the check that enforces it (Auto = code

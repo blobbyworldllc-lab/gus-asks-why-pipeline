@@ -48,7 +48,7 @@
      "do": "note",
      "text": "NO JAWS, NO SCALES",
      "x": 1200,
-     "y": 906,
+     "y": 902,
      "style": "pop",
      "say": "scales",
      "size": 44,
@@ -94,6 +94,11 @@
   "middle": {
    "beats": [
     {
+     "do": "untag",
+     "id": "hag",
+     "at": 1.0
+    },
+    {
      "do": "bite",
      "id": "shark",
      "to": "hag",
@@ -112,7 +117,7 @@
      "do": "note",
      "text": "UNDER HALF A SECOND",
      "x": 1200,
-     "y": 906,
+     "y": 902,
      "style": "pop",
      "size": 44,
      "max_w": 1150,
@@ -133,8 +138,8 @@
      "kind": "hag_threads",
      "step": "balls",
      "x": 400,
-     "y": 470,
-     "r": 145,
+     "y": 405,
+     "r": 140,
      "dur": 2.0,
      "say": "squirts",
      "point": [
@@ -146,7 +151,7 @@
      "do": "note",
      "text": "TINY BALLS OF THREAD",
      "x": 1200,
-     "y": 906,
+     "y": 902,
      "style": "pop",
      "say": "squirts",
      "size": 44,
@@ -173,7 +178,7 @@
     {
      "do": "note",
      "text": "MOUTH + GILLS FULL",
-     "x": 490,
+     "x": 530,
      "y": 266,
      "style": "pop",
      "say": "gills",
@@ -199,7 +204,7 @@
      "do": "note",
      "text": "TOO SLIMY TO EAT",
      "x": 1200,
-     "y": 900,
+     "y": 894,
      "style": "answer",
      "say": "give",
      "max_w": 1150,
@@ -221,8 +226,8 @@
      "kind": "hag_threads",
      "step": "unroll",
      "x": 400,
-     "y": 470,
-     "r": 145,
+     "y": 405,
+     "r": 140,
      "dur": 3.2,
      "say": "unroll",
      "point": [
@@ -240,7 +245,7 @@
      "do": "note",
      "text": "NET HOLDS WATER",
      "x": 1200,
-     "y": 906,
+     "y": 902,
      "style": "pop",
      "say": "holds",
      "size": 44,
@@ -249,7 +254,7 @@
     {
      "do": "note",
      "text": "10,000 TIMES BIGGER",
-     "x": 490,
+     "x": 530,
      "y": 266,
      "style": "pop",
      "say": "bigger",

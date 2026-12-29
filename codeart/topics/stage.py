@@ -345,7 +345,12 @@ def build(st, t_now):
                 a.pose, a.pose_k = None, 0.0
             if kind == "lunge":
                 fx.append(("speed", a, b, k))
-            if kind == "kick" and p > 0.5:
+            if kind == "kick" and p > 0.5 and ev.get("stay"):   # the target takes the hit where it is
+                if not prior:
+                    b.hit_t = t_ev + DUR[kind] * 0.5
+                    if 0 < (t_now - t_ev) - DUR[kind] * 0.5 < 0.5:
+                        fx.append(("star", (a.x + b.x) / 2 + (b.x - a.x) * 0.3, b.y, (t_now - t_ev) - DUR[kind] * 0.5))
+            elif kind == "kick" and p > 0.5:
                 v = clamp((p - 0.5) / 0.5) if not prior else 1.0
                 bx0, by0 = b.x, b.y
                 b.x, b.y = lerp(bx0, ev["x"], ease_out(v)), lerp(by0, ev["y"], ease_out(v)) - 120 * math.sin(math.pi * v)
@@ -371,6 +376,7 @@ def build(st, t_now):
             if p < 0.55:                                      # flies (tongue-quick) into the mouth
                 v = p / 0.55
                 a.x, a.y = lerp(a.x, mx, ease(v)), lerp(a.y, my, ease(v)) - 80 * math.sin(math.pi * v)
+                fx.append(("tongue", mx, my, a.x, a.y, eater.base, v))      # the tongue reels it in
                 a.size = lerp(a.base, a.base * 0.5, v)
                 a.moving = True
             else:
@@ -454,7 +460,8 @@ def build(st, t_now):
         elif kind == "ooze":
             fx.append(("ooze", a.x, a.y - a.size * 0.1, a.size, (t_now - t_ev), ev.get("dur", DUR["ooze"])))
         elif kind == "spray":
-            fx.append(("spray", a.x, a.y - a.size * 0.1, ev["x"], ev["y"], (t_now - t_ev), ev.get("color", "hot")))
+            fdx, fdy = ev.get("from", [0.0, -0.1])           # where on the body it fires from (x its size)
+            fx.append(("spray", a.x + fdx * a.size, a.y + fdy * a.size, ev["x"], ev["y"], (t_now - t_ev), ev.get("color", "hot")))
             if not prior and t_now - t_ev < SPRAY_KICK:
                 d = math.hypot(ev["x"] - a.x, ev["y"] - a.y) or 1.0
                 a.spraying = (t_now - t_ev, (ev["x"] - a.x) / d, (ev["y"] - a.y) / d)
@@ -535,6 +542,11 @@ def build(st, t_now):
                 fx.append(("measure", a.x + mdx * a.size, a.y + mdy * a.size, b.x, b.y, p if not prior else 1.0))
         elif kind == "zap":
             a.zap = p if p < 1 else -1.0
+            b = actors.get(ev.get("to")) if ev.get("to") else None
+            if b is not None and p < 1:                  # the shock arcs across the water into the target
+                fx.append(("arc", a.x, a.y, b.x, b.y, p, t_now - t_ev))
+                if not prior:
+                    b.hit_t = t_ev + 0.15
             a.shake = 14 * (1 - p) * math.sin((t_now - t_ev) * 60)
             fx.append(("zap", a.x, a.y, a.size, p, t_now - t_ev))
             if not prior:
@@ -789,7 +801,7 @@ def _zap(c, x, y, size, p, age):
     c.set_line_join(cairo.LINE_JOIN_ROUND)
     for j in range(9):
         ang = j * 2 * math.pi / 9 + seed * 0.4
-        ln = size * (0.55 + 0.35 * ((j * 7 + seed) % 5) / 4) * (0.6 + 0.4 * k)
+        ln = size * (0.40 + 0.25 * ((j * 7 + seed) % 5) / 4) * (0.6 + 0.4 * k)   # short: never over Gus
         sx, sy = x + math.cos(ang) * size * 0.18, y + math.sin(ang) * size * 0.12
         c.set_source_rgba(1.0, 0.75, 0.1, 0.9 * k)
         _bolt(c, sx, sy, ang, ln, seed * 31 + j, 16)
@@ -932,7 +944,7 @@ def _cracks(c, x, y, size, k, seed):
     c.set_line_cap(cairo.LINE_CAP_ROUND)
     ox, oy = x - size * 0.22, y + size * 0.02
     for i in range(n):
-        reach = size * (0.30 if i < 3 else 0.42) * (grow if i < 3 else min(1.0, k - 1))
+        reach = size * (0.40 if i < 3 else 0.55) * (grow if i < 3 else min(1.0, k - 1))
         ang = -1.3 + i * (2.6 / max(1, n - 1)) + rnd.uniform(-0.2, 0.2)
         pts, px, py = [(ox, oy)], ox, oy
         for sseg in range(4):
@@ -940,7 +952,7 @@ def _cracks(c, x, y, size, k, seed):
             ang += rnd.uniform(-0.6, 0.6)
             px, py = px + math.cos(ang) * step, py + math.sin(ang) * step
             pts.append((px, py))
-        for lw, col in ((size * 0.028, INK), (size * 0.009, (1, 1, 1))):
+        for lw, col in ((size * 0.045, INK), (size * 0.014, (1, 1, 1))):
             c.set_line_width(lw)
             c.set_source_rgba(*col, 0.95)
             c.move_to(*pts[0])
@@ -1872,7 +1884,7 @@ def _mantis_shrimp(c, x, y, size, rot, a, T):
     sxh, syh = hx + 10, hy + 12
     a1 = lerp(lerp(0.75, -0.55, cock), 0.05, strike)
     a2 = a1 + lerp(lerp(-2.55, -2.95, cock), 0.0, strike)
-    l1, l2 = 78, 70 + 40 * strike
+    l1, l2 = 78, 70 + 120 * strike
     ex1, ey1 = sxh + l1 * math.cos(a1), syh + l1 * math.sin(a1)
     ex2, ey2 = ex1 + l2 * math.cos(a2), ey1 + l2 * math.sin(a2)
     if strike > 0.25:                                       # the blur of the strike
@@ -2338,6 +2350,24 @@ def g_stage(c, st):
                 _zap(c, *f[1:])
             elif f[0] == "bubbles":
                 _bubbles(c, *f[1:], st.T)
+            elif f[0] == "arc":
+                _, ax_, ay_, bx_, by_, p_, age_ = f
+                ang = math.atan2(by_ - ay_, bx_ - ax_)
+                ln = math.hypot(bx_ - ax_, by_ - ay_)
+                seed = int(age_ * 14)
+                for lw, col in ((16, (1.0, 0.75, 0.1)), (6, (1, 1, 0.85))):
+                    c.set_source_rgba(*col, 0.95 * (1 - p_))
+                    _bolt(c, ax_, ay_, ang, ln, seed * 17, lw)
+            elif f[0] == "tongue":
+                _, mx_, my_, px_, py_, sz_, v_ = f
+                c.save()
+                c.set_line_cap(cairo.LINE_CAP_ROUND)
+                c.set_source_rgba(0.93, 0.36, 0.52, 1)
+                c.set_line_width(sz_ * 0.06)
+                c.move_to(mx_, my_)
+                c.line_to(px_, py_)
+                c.stroke()
+                c.restore()
             elif f[0] == "slime":
                 _slime(c, *f[1:])
             elif f[0] == "star":
@@ -2623,7 +2653,7 @@ def _panel_jet_merge(c, r, u, ev):
 
 
 def _lab(c, t, x, y, a=1.0, size=36):
-    text(c, t, x, y, size, fill=(1, 1, 1), sw=7, alpha=a)
+    text(c, t, x, y, size * 0.8, fill=(1, 1, 1), sw=7, alpha=a)     # reviewers: labels were clipped by the window
 
 
 def _panel_lizard_eye(c, r, u, ev):
@@ -2700,8 +2730,7 @@ def _panel_cucumber_tubes(c, r, u, ev):
         if grow < 0.98:
             circle(c, -r * 0.85 + length * 0.5, y0, 9, (0.40, 0.75, 1.0), alpha=0.95 * (1 - grow))
     _lab(c, "WATER IN", -r * 0.20, -r * 0.72, clamp(u / 0.1) * (1 - clamp((u - 0.5) / 0.1)), 34)
-    n20 = max(1, int(round(lerp(1, 20, grow))))
-    _lab(c, f"{n20}x LONGER", 0, r * 0.74, clamp((u - 0.2) / 0.1), 44)
+    _lab(c, "UP TO 20x LONGER", 0, r * 0.74, clamp((u - 0.2) / 0.1), 40)     # the number said, from the start
     if u > 0.82:
         _lab(c, "STICKY!", 0, -r * 0.72, clamp((u - 0.82) / 0.08), 44)
 
