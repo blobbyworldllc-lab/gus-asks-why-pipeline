@@ -6,11 +6,11 @@
   "fastest punch"
  ],
  "lines": [
-  "The archerfish hits from far away. This next one just punches, up close. How does the mantis shrimp smash open a snail's shell?",
-  "The snail hides inside its hard shell, and most hunters give up. The mantis shrimp pulls its club back and locks it.",
+  "How does the mantis shrimp smash open a snail's shell? Small shrimp, big attitude. It just punches.",
+  "The snail hides in its hard shell, and most hunters give up. Not this one. It pulls its club back and locks it.",
   "A tiny saddle-shaped spring in its arm bends tight and stores energy, like pulling back a slingshot.",
-  "Then the latch lets go: the club flies out at 23 meters a second, about 50 miles an hour, and cracks the shell!",
-  "The strike is so fast the water rips into bubbles, and when they pop they hit the shell a second time. That's how it smashes shells: two hits from one punch."
+  "Then the latch lets go: the club flies out at about 50 miles an hour, and cracks the shell!",
+  "It's so fast the water rips into bubbles, and when they pop, they hit the shell a second time. Some aquariums even need extra strong tanks, because big ones can crack glass! That's how it smashes shells: two hits from one punch."
  ],
  "stage": {
   "theme": "rubble",
@@ -69,31 +69,6 @@
      "size": 44,
      "max_w": 1150,
      "say": "punches"
-    },
-    {
-     "do": "enter",
-     "id": "archer",
-     "emoji": "draw:archerfish",
-     "x": 1650,
-     "y": 420,
-     "size": 221,
-     "from": "right",
-     "say": "archerfish"
-    },
-    {
-     "do": "spray",
-     "id": "archer",
-     "x": 1990,
-     "y": 330,
-     "color": "water",
-     "say": "hits"
-    },
-    {
-     "do": "exit",
-     "id": "archer",
-     "to": "right",
-     "say": "away",
-     "dur": 0.7
     }
    ]
   },
@@ -210,6 +185,11 @@
   "middle3": {
    "gus_mood": "smile",
    "gus_arm": "up",
+   "focus": [
+    1250,
+    700,
+    1.1
+   ],
    "beats": [
     {
      "do": "kick",
@@ -220,16 +200,6 @@
      "reach": 0.15,
      "stay": true,
      "say": "flies"
-    },
-    {
-     "do": "note",
-     "text": "23 METERS A SECOND",
-     "x": 530,
-     "y": 266,
-     "style": "pop",
-     "size": 46,
-     "max_w": 470,
-     "say": "meters"
     },
     {
      "do": "note",
@@ -261,7 +231,8 @@
      "style": "pop",
      "size": 46,
      "max_w": 470,
-     "say": "second"
+     "say": "second",
+     "off": "aquariums"
     },
     {
      "do": "note",
@@ -278,7 +249,7 @@
      "id": "shrimp",
      "to": "snail",
      "reach": 0.2,
-     "say": "strike"
+     "say": "fast"
     },
     {
      "do": "bubbles",
@@ -311,6 +282,24 @@
      "say": "punch",
      "hop": 90,
      "dur": 1.0
+    },
+    {
+     "do": "note",
+     "text": "CAN CRACK GLASS",
+     "x": 530,
+     "y": 266,
+     "style": "pop",
+     "size": 46,
+     "max_w": 470,
+     "say": "glass",
+     "off": "smashes"
+    },
+    {
+     "do": "dart",
+     "id": "shrimp",
+     "to": "snail",
+     "reach": 0.1,
+     "say": "crack"
     }
    ]
   },

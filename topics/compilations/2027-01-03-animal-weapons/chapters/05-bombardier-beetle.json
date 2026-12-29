@@ -6,11 +6,11 @@
   "toad"
  ],
  "lines": [
-  "Slime stops a shark before it swallows. But what if a toad has already swallowed you? Why do toads throw up the bombardier beetle?",
-  "The toad flicks out its tongue and gulps the beetle down whole. Game over? Not yet.",
+  "Why do toads throw up the bombardier beetle? Most bugs are done for once a toad swallows them. This one isn't.",
+  "The toad flicks out its tongue and gulps the beetle down whole. Game over? Not yet!",
   "Inside the beetle are two chambers. One stores the fuel, the other holds a trigger that sets it off.",
   "The beetle mixes them, and bang! A spray at 100 degrees Celsius blasts out in hundreds of pops every second, right inside the toad's stomach.",
-  "The toad throws the beetle back up, alive. In one study, 43 percent of swallowed beetles escaped like this. No wonder toads throw it up: nobody wants a boiling bomb in their belly."
+  "Yuck! The toad throws the beetle back up, alive. In one study, 43 percent of swallowed beetles escaped like this. No wonder: nobody wants a boiling bomb in their belly."
  ],
  "stage": {
   "theme": "forest",
@@ -86,8 +86,8 @@
      "id": "bug",
      "by": "toad",
      "mouth": [
-      0.05,
-      -0.12
+      0.0,
+      0.16
      ],
      "belly": [
       0.0,
@@ -105,12 +105,17 @@
      "style": "pop",
      "size": 44,
      "max_w": 1150,
-     "say": "game"
+     "say": "game",
+     "off": "yet"
     },
     {
-     "do": "stamp",
-     "text": "NOT YET",
-     "on": "GAME OVER?",
+     "do": "note",
+     "text": "NOT YET!",
+     "x": 1200,
+     "y": 902,
+     "style": "pop",
+     "size": 44,
+     "max_w": 1150,
      "say": "yet"
     }
    ]

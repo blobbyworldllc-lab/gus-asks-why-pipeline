@@ -30,6 +30,7 @@ Every event has "say": the word in this scene's lines that triggers it (it lands
                                                   "fall": seconds the target takes to fall to (x, y)),
                                                   which is knocked down to (x, y) spinning (the archerfish shot)
   zap      {"id"}                                 lightning bolts crackle out of an actor, which shudders
+  puff     {"id", "hold"}                         a living character puffs itself up like a balloon, holds it, lets go
   squeeze  {"id", "dur"}                          the actor squeezes hard: it puffs up and trembles under pressure,
                                                   then lets go
   dart     {"id", "to", "reach"}                  darts toward the other actor and backs off without touching
@@ -80,7 +81,7 @@ from topics.generic import (G, GS, GX, GY, RED, SAFE, UNDERWATER, WHITE, back_ou
 LAND = 0.10                    # a non-text beat starts this long before its word's estimated start
 DUR = {"enter": 0.45, "tag": 0.35, "untag": 0.3, "move": 0.9, "lunge": 0.55, "kick": 0.7, "swallow": 0.9,
        "blast": 1.2, "spit": 0.9, "spray": 1.6, "note": 0.4, "stamp": 0.3, "eyes": 2.4, "eyesoff": 0.6,
-       "wander": 2.6, "shoot": 1.6, "zap": 1.4, "goo": 1.2, "squeeze": 1.4, "measure": 0.8, "bite": 1.3, "dart": 0.9, "panel": 2.6, "gag": 1.0, "ooze": 1.4, "tubes": 2.0, "exit": 0.7, "pickup": 0.5, "drop": 0.5, "act": 0.3, "sky": 1.6,
+       "wander": 2.6, "shoot": 1.6, "zap": 1.4, "goo": 1.2, "squeeze": 1.4, "puff": 3.6, "measure": 0.8, "bite": 1.3, "dart": 0.9, "panel": 2.6, "gag": 1.0, "ooze": 1.4, "tubes": 2.0, "exit": 0.7, "pickup": 0.5, "drop": 0.5, "act": 0.3, "sky": 1.6,
        "crack": 0.5, "break": 0.9, "bubbles": 1.2}
 TEXT_EVENTS = ("tag", "note", "stamp")
 WATER = (0.45, 0.80, 1.0)
@@ -102,7 +103,17 @@ def _words(st):
 def _when(st, ev):
     if "at" in ev:                                   # a fixed time in the scene (a cold open at 0.0 s)
         return float(ev["at"])
-    hit = sync.spoken_at(ev.get("say", ""), _words(st)) if ev.get("say") else None
+    say, nth = ev.get("say", ""), 1
+    if "#" in say:                                    # "gulp#2": the second time that word is said
+        say, nth = say.split("#")[0], int(say.split("#")[1])
+    hit = None
+    if say:
+        ws = _words(st)
+        for _ in range(nth):
+            hit = sync.spoken_at(say, ws)
+            if hit is None:
+                break
+            ws = [w for w in ws if w[1] > hit[0]]
     t = (hit[0] - LAND) if hit else st.sstart[0] + 0.3
     return max(0.0, t)
 
@@ -158,6 +169,8 @@ class Actor:
         self.t_now = 0.0
         self.crack = 0.0             # cracks spreading over it: 0 none, 1 cracked, 2 badly cracked (stays)
         self.broken = 0.0            # broken apart: the two halves fall open and shards fly (stays)
+        self.puff = 0.0              # puffed up like a balloon ("puff"), 0..1
+        self.press = 0.0             # straining under a squeeze, 0..1
 
 
 IDLE_AMP = 90.0       # px: an idle scoot spans at most this (small enough to stay clear of neighbours)
@@ -226,6 +239,8 @@ def _acting(st, t_now, actors, winds, busy_end, next_beat):
     wet = st.sc.get("_theme") in UNDERWATER or bool(st.sc.get("water_y"))
     for a in actors.values():
         if a.inside or a.held_by or a.p < 1 or a.moving or a.dx or a.dy or a.emoji == "draw:kid":
+            continue
+        if a.emoji[5:] in LIVING:             # they act in place with their own bodies (LIVING)
             continue
         idle = t_now - busy_end.get(a.id, -1e9)
         until = next_beat.get(a.id, 1e9) - t_now
@@ -497,10 +512,19 @@ def build(st, t_now):
             if not prior:
                 fx.append(("cue", t_ev, "whoosh"))
                 fx.append(("cue", t_ev + t_hit, "slap"))
+        elif kind == "puff":                        # puffs up like a balloon, holds it, then lets it go
+            hold = ev.get("hold", 2.4)
+            age = (t_now - t_ev) if not prior else 99.0
+            a.puff = clamp(age / 0.6) if age < 0.6 + hold else clamp(1 - (age - 0.6 - hold) / 0.6)
+            if not prior and age < 0.1:
+                fx.append(("cue", t_ev, "pop"))
         elif kind == "squeeze":
             if p < 1:                                  # squash in, hold under pressure (trembling), spring back
                 sq = clamp(p / 0.25) if p < 0.75 else clamp((1 - p) / 0.25)
-                a.size = a.base * (1 + 0.16 * ease(sq) + 0.02 * math.sin((t_now - t_ev) * 40) * (0.25 < p < 0.75))
+                a.press = ease(sq)
+                living = a.emoji[5:] in LIVING                # a living character strains with its own body
+                a.size = a.base * (1 + (0.03 if living else 0.16) * ease(sq)
+                                   + (0 if living else 0.02) * math.sin((t_now - t_ev) * 40) * (0.25 < p < 0.75))
                 fx.append(("pressure", a.x - a.size * 0.12, a.y, a.size, p))
             if not prior:
                 fx.append(("cue", t_ev, "pop"))
@@ -993,7 +1017,7 @@ def _body_pose(a, T, wet):
     t, base, s = a.t_now, a.base, _seed(a)
     dx = dy = rot = 0.0
     sx = sy = 1.0
-    if not a.moving:
+    if not a.moving and a.emoji[5:] not in LIVING:
         b = math.sin(T * 2.4 + s)
         sy, sx = sy * (1 + 0.03 * b), sx * (1 - 0.018 * b)
     if a.wind:
@@ -1057,7 +1081,8 @@ def _actor(c, st, a, actors):
     look = st.sc.get("_style")
     drawing = look == "sketch" and getattr(a, "drawn_in", False) and a.p < 1
     size = a.size * (back_out(a.p) if a.p < 1 and not drawing else 1.0)
-    rot = a.rot + 0.04 * math.sin(st.T * 1.7 + len(a.id)) + prot
+    living = a.emoji[5:] in LIVING
+    rot = a.rot + (0.0 if living else 0.04 * math.sin(st.T * 1.7 + len(a.id))) + prot
     stretch, ang = 0.0, 0.0
     b = _PREV.get(a.id)
     if b is not None and not SAFE and not a.inside:
@@ -1068,7 +1093,12 @@ def _actor(c, st, a, actors):
             rot += max(-0.22, min(0.22, vx / 120))   # and leans into it
         qdx, qdy, qrot, qsx, qsy = _body_pose(b, st.T - 1 / 30, wet)
         bx, by = b.x + b.dx + b.shake + b.ax + qdx, b.y + b.dy + b.ay + qdy
-        ACT.note(a.id, math.hypot(x - bx, y - bob - by) + a.size * 0.5 * (abs(psx - qsx) + abs(psy - qsy) + abs(prot - qrot)))
+        limb = 0.0
+        if living:                                 # their legs, tail and head moving count as acting
+            kk = a.size / 360.0
+            pa, pb = LIVING_PTS[a.emoji[5:]](a, st.T), LIVING_PTS[a.emoji[5:]](b, st.T - 1 / 30)
+            limb = max(math.hypot(u[0] - v[0], u[1] - v[1]) for u, v in zip(pa, pb)) * kk
+        ACT.note(a.id, limb + math.hypot(x - bx, y - bob - by) + a.size * 0.5 * (abs(psx - qsx) + abs(psy - qsy) + abs(prot - qrot)))
 
     def body():
         if a.emoji.startswith("draw:"):
@@ -1611,150 +1641,460 @@ def _tubes(c, x0, y0, b, age, dur, T):
     c.restore()
 
 
+
+# Owner 2026-12-29 (round 3): "The first one ... looks like a drawn cartoon ... the animations are like shaking
+# and trying to show as if they are moving, but it results in repetition." The horned lizard and the coyote are
+# LIVING characters: they never scoot or wobble on the spot. They act in place with their own bodies (legs that
+# step, a tail that sways, a head that looks round, push-ups, blinks, sniffs, panting), on a schedule that never
+# repeats the same way, and their limb motion is what the acting gate measures (LIVING_PTS).
+LIVING = ("horned_lizard", "coyote")
+
+
+def _hsh(*v):
+    """A steady pseudo-random number in [0, 1) from integers (the same every frame, so motion is smooth)."""
+    h = 2166136261
+    for x in v:
+        h = ((h ^ (int(x) & 0xffffffff)) * 16777619) & 0xffffffff
+    return (h % 10007) / 10007.0
+
+
+def _event(T, s, period, dur, salt=0):
+    """Progress 0..1 of an occasional event (a blink, a push-up, a look), or -1. One per period, at a different
+    moment of each period, and some periods skip it, so it never ticks like a clock."""
+    n = int(T // period)
+    for m in (n, n - 1):
+        if _hsh(s, m, salt, 7) < 0.25:                       # a quarter of the periods: nothing happens
+            continue
+        start = m * period + _hsh(s, m, salt) * max(0.0, period - dur)
+        if start <= T < start + dur:
+            return (T - start) / dur
+    return -1.0
+
+
+def _bump(p):
+    """0 -> 1 -> 0 over an event's progress (smooth); 0 outside it."""
+    return 0.0 if p < 0 else math.sin(math.pi * p) ** 2
+
+
+def _liz_geom(a, T):
+    """Where the horned lizard's parts are this frame (units at size 360, facing right, centre of the body at 0,0,
+    ground at y 68). Pure: the same (a, T) always gives the same pose."""
+    s = _seed(a)
+    t = a.t_now if a.t_now else T
+    walk = a.moving and a.step is not None
+    ph = (a.step or 0.0) * 0.9
+    puff = ease(clamp(getattr(a, "puff", 0.0)))
+    press = getattr(a, "press", 0.0)
+    pu = _bump(_event(t, s, 2.9, 1.0, 1)) if not walk and press == 0 and puff < 0.5 else 0.0   # a push-up display
+    nod = math.sin(math.pi * 4 * clamp((_event(t, s, 2.9, 1.0, 1)) if pu else 0.0)) * pu
+    look = 0.20 * math.sin(t * 1.30 + s) + 0.12 * math.sin(t * 2.10 + 2 * s)        # it looks round, never a tick
+    hit = (t - a.hit_t) if a.hit_t is not None else 9.0
+    recoil = math.exp(-5 * hit) * math.sin(hit * 18) if 0 <= hit < 1.0 else 0.0
+    spray = 0.0
+    if a.spraying:
+        age = a.spraying[0]
+        spray = (1 - age / SPRAY_KICK) * (0.6 + 0.4 * math.sin(age * 28))
+    tremble = press * 0.05 * math.sin(t * 46)
+    head = -0.10 * pu - 0.22 * puff + look * (1 - puff) * (1 - press) - 0.10 * nod + tremble - 0.12 * spray + 0.25 * recoil
+    lift = 16 * pu + 6 * puff                                  # the front of the body rises on its legs
+    body_rot = -0.07 * pu - 0.04 * spray
+    sx, sy = 1 + 0.28 * puff + 0.05 * press, 1 + 0.36 * puff + 0.07 * press + 0.025 * math.sin(t * 2.1 + s)
+    sway = (0.55 if walk else 0.38) * math.sin(t * (2.6 if walk else 1.7) + s) + 0.25 * _bump(_event(t, s, 2.3, 0.5, 2))
+    tail = []
+    px, py, ang = -118 * sx, 10.0, math.pi + 0.10
+    for i in range(5):
+        ang += sway * (0.22 + 0.12 * i)
+        ln = 44 - 5 * i
+        px, py = px + math.cos(ang) * ln, py + math.sin(ang) * ln * 0.6
+        tail.append((px, py))
+    legs = []
+    for j, (lx, side) in enumerate(((78, 1), (-70, 1), (88, -1), (-60, -1))):
+        pair = 0 if j in (0, 3) else 1                          # diagonal pairs step together
+        stp = math.sin(ph + pair * math.pi) if walk else 0.0
+        up = max(0.0, math.sin(ph + pair * math.pi + math.pi / 2)) if walk else 0.0
+        reach = 18 * stp + (8 * math.sin(t * 0.5 + j) if not walk else 0)
+        front = lx > 0
+        ext = (lift if front else 0) + (puff * 8)
+        hip = (lx * sx, 18 - (lift * 0.8 if front else 0))
+        knee = (lx * sx + (22 if front else -22) + reach * 0.5, 40 - ext * 0.3 - up * 10)
+        foot = (lx * sx + (10 if front else -6) + reach, 68 - up * 14)
+        legs.append((hip, knee, foot, side))
+    blink = 1.0 if _event(t, s, 2.3, 0.16, 3) >= 0 else 0.0
+    hx, hy = 128 * sx, -18 - lift * 0.7
+    eye = (hx + 40 * math.cos(head) + 14 * math.sin(head), hy + 40 * math.sin(head) - 14 * math.cos(head))
+    snout = (hx + 80 * math.cos(head), hy + 80 * math.sin(head))
+    pts = [tail[-1], tail[2], eye, snout, (0, -60 * sy - lift * 0.5)] + [l[2] for l in legs]
+    return dict(sx=sx, sy=sy, head=head, lift=lift, body_rot=body_rot, tail=tail, legs=legs, blink=blink, eye=eye,
+                puff=puff, press=press, pts=pts, throat=0.5 + 0.5 * math.sin(t * 7.5 + s))
+
+
 def _horned_lizard(c, x, y, size, rot, a, T):
-    """A Texas horned lizard, side-on and flat: a wide sandy body ringed with spikes, a crown of horns on its head
-    (facing right), short legs and a stubby tail."""
+    """A Texas horned lizard, side-on facing right, drawn to act: a wide, flat, sandy body patterned with dark
+    blotches and rows of spiky scales, a fringe of spines down its sides, a crown of horns, four jointed legs that
+    step in diagonal pairs, a tapering tail that sways, a throat that pumps, eyes that blink. It does push-ups and
+    looks round between beats, puffs up like a spiky balloon ("puff"), strains and reddens under pressure
+    ("squeeze"), and its eyes burst and squirt ("eyes", "spray")."""
+    g = _liz_geom(a, T)
     k = size / 360.0
+    al = a.alpha
+    sand, dark, belly = (0.86, 0.71, 0.48), (0.42, 0.28, 0.17), (0.93, 0.84, 0.66)
     c.save()
     c.translate(x, y)
     c.scale(k, k)
-    c.rotate(0.03 * math.sin(T * 2))
-    sq = 1 + 0.08 * getattr(a, "squeeze", 0.0)
-    c.set_source_rgba(*INK, a.alpha)
-    for side in (-1, 1):                                  # legs
-        for lx in (-70, 60):
-            c.set_line_width(14)
-            c.move_to(lx, 20)
-            c.line_to(lx + side * 18, 70)
-            c.stroke()
-    c.save()
-    c.scale(1.0 * sq, 0.55 * sq)
-    c.arc(0, 0, 130, 0, 2 * math.pi)
-    g = cairo.LinearGradient(0, -130, 0, 130)
-    g.add_color_stop_rgba(0, 0.86, 0.72, 0.50, a.alpha)
-    g.add_color_stop_rgba(1, 0.70, 0.52, 0.32, a.alpha)
-    c.set_source(g)
-    c.fill_preserve()
-    c.set_source_rgba(*INK, a.alpha)
-    c.set_line_width(8)
-    c.stroke()
-    c.restore()
-    for i in range(14):                                    # fringe spikes round the body
-        ang = math.pi + i * math.pi / 13
-        bx, by = math.cos(ang) * 128, math.sin(ang) * 70
-        tx, ty = math.cos(ang) * 158, math.sin(ang) * 92
-        c.move_to(bx - 9, by)
-        c.line_to(tx, ty)
-        c.line_to(bx + 9, by)
-        c.close_path()
-        c.set_source_rgba(0.62, 0.44, 0.26, a.alpha)
-        c.fill()
-    for i in range(10):                                    # back spots
-        circle(c, -90 + i * 20, -20 + 14 * math.sin(i * 1.7), 8, (0.48, 0.32, 0.20), alpha=a.alpha)
-    c.move_to(-125, 0)                                     # tail
-    c.line_to(-200, 10)
-    c.line_to(-125, 22)
-    c.close_path()
-    c.set_source_rgba(0.76, 0.58, 0.36, a.alpha)
+    c.save()                                                   # a soft shadow on the ground
+    c.translate(0, 72)
+    c.scale(1.0, 0.16)
+    c.arc(0, 0, 150 * g["sx"], 0, 2 * math.pi)
+    c.set_source_rgba(0, 0, 0, 0.16 * al)
     c.fill()
-    hx = 150                                               # head with a crown of horns
-    c.save()
-    c.translate(hx, -18)
-    c.scale(1, 0.75)
-    c.arc(0, 0, 50, 0, 2 * math.pi)
-    c.set_source_rgba(0.84, 0.68, 0.46, a.alpha)
-    c.fill_preserve()
-    c.set_source_rgba(*INK, a.alpha)
-    c.set_line_width(7)
-    c.stroke()
     c.restore()
-    for j in range(5):
-        ang = -2.6 + j * 0.42
-        bx, by = hx + math.cos(ang) * 40, -18 + math.sin(ang) * 32
-        tx, ty = hx + math.cos(ang) * 82, -18 + math.sin(ang) * 66
-        c.move_to(bx - 8, by)
-        c.line_to(tx, ty)
-        c.line_to(bx + 8, by)
-        c.close_path()
-        c.set_source_rgba(0.55, 0.38, 0.22, a.alpha)
-        c.fill()
-    circle(c, hx + 16, -26, 11, (1, 1, 1), alpha=a.alpha, stroke=INK, lw=3)
-    circle(c, hx + 19, -26, 5, INK, alpha=a.alpha)
-    if a.glow >= 0:                                         # "eyes": the eyelid vessels swell and burst
-        g = a.glow
-        for ring in range(3):
-            ph = (g * 3 + ring * 0.33) % 1.0
-            c.set_source_rgba(0.88, 0.08, 0.12, 0.9 * (1 - ph))
-            c.set_line_width(5)
-            c.arc(hx + 16, -26, 14 + 40 * ph, 0, 2 * math.pi)
+    c.translate(-60, 68)                                       # pivot on the back legs for the push-up
+    c.rotate(g["body_rot"])
+    c.translate(60, -68)
+    c.set_line_cap(cairo.LINE_CAP_ROUND)
+    c.set_line_join(cairo.LINE_JOIN_ROUND)
+
+    def leg(hip, knee, foot, shade):
+        col = tuple(v * shade for v in sand)
+        for w, cc in ((22, INK), (15, col)):
+            c.set_line_width(w)
+            c.set_source_rgba(*cc, al)
+            c.move_to(*hip)
+            c.line_to(*knee)
+            c.line_to(*foot)
             c.stroke()
-        if g > 0.6:
+        c.set_source_rgba(*INK, al)
+        c.set_line_width(4)
+        for tdx in (-9, 0, 9):                                 # toes
+            c.move_to(*foot)
+            c.line_to(foot[0] + tdx + 8, foot[1] + 4)
+            c.stroke()
+
+    for hip, knee, foot, side in g["legs"]:                    # far legs, behind the body
+        if side < 0:
+            leg(hip, knee, foot, 0.78)
+    pts = g["tail"]                                            # tail: thick at the body, thin at the tip
+    c.move_to(-110 * g["sx"], -6)
+    prev = (-110 * g["sx"], 4)
+    for i, (px, py) in enumerate(pts):
+        w = 17 - 3.4 * i
+        c.line_to(px, py - w)
+    tip = pts[-1]
+    c.line_to(tip[0] - 6, tip[1])
+    for i, (px, py) in reversed(list(enumerate(pts))):
+        w = 17 - 3.4 * i
+        c.line_to(px, py + w)
+    c.line_to(prev[0], 22)
+    c.close_path()
+    c.set_source_rgba(*sand, al)
+    c.fill_preserve()
+    c.set_source_rgba(*INK, al)
+    c.set_line_width(6)
+    c.stroke()
+    for i, (px, py) in enumerate(pts[:3]):                     # tail bands
+        circle(c, px, py, 6 - i, dark, alpha=al)
+    sx, sy = g["sx"], g["sy"]
+    c.save()                                                   # side fringe: a row of spines along the belly edge
+    for i in range(11):
+        u = -1 + 2 * i / 10
+        bx = u * 120 * sx
+        by = 40 * sy * math.sqrt(max(0.0, 1 - u * u * 0.85)) + 6
+        ln = 16 + 10 * g["puff"]
+        c.move_to(bx - 7, by - 4)
+        c.line_to(bx + 3, by + ln)
+        c.line_to(bx + 9, by - 4)
+        c.close_path()
+        c.set_source_rgba(*tuple(v * 0.85 for v in sand), al)
+        c.fill_preserve()
+        c.set_source_rgba(*INK, al)
+        c.set_line_width(3)
+        c.stroke()
+    c.restore()
+    c.save()                                                   # the body: wide and flat, puffs up
+    c.translate(0, -g["lift"] * 0.4)
+    c.scale(sx, sy)
+    c.move_to(-125, 8)
+    c.curve_to(-120, -55, 70, -70, 125, -20)
+    c.curve_to(135, 10, 110, 48, 40, 50)
+    c.curve_to(-30, 54, -120, 50, -125, 8)
+    c.close_path()
+    grd = cairo.LinearGradient(0, -65, 0, 50)
+    grd.add_color_stop_rgba(0, *sand, al)
+    grd.add_color_stop_rgba(1, *belly, al)
+    c.set_source(grd)
+    c.fill_preserve()
+    c.set_source_rgba(*INK, al)
+    c.set_line_width(7 / max(sx, sy))
+    c.stroke()
+    for i, (bx, by, r) in enumerate(((-78, -24, 10), (-32, -36, 12), (14, -38, 12), (58, -28, 10),
+                                     (-55, 0, 7), (-8, -10, 8), (36, -6, 7))):
+        circle(c, bx, by, r + 4, (0.97, 0.90, 0.74), alpha=al)        # dark blotches with pale rims
+        circle(c, bx, by, r, dark, alpha=al)
+    for i in range(9):                                         # rows of little back spikes
+        bx = -95 + i * 24
+        by = -46 - 10 * math.sin((i + 1) / 10 * math.pi)
+        c.move_to(bx - 5, by + 6)
+        c.line_to(bx + 2, by - 8 - 4 * g["puff"])
+        c.line_to(bx + 7, by + 6)
+        c.close_path()
+        c.set_source_rgba(*dark, al)
+        c.fill()
+    c.restore()
+    for hip, knee, foot, side in g["legs"]:                    # near legs, in front
+        if side > 0:
+            leg(hip, knee, foot, 1.0)
+    hx, hy = 128 * sx, -18 - g["lift"] * 0.7                   # the head turns on the neck
+    c.save()
+    c.translate(hx, hy)
+    c.rotate(g["head"])
+    th = 6 + 6 * g["throat"]                                   # the throat pumps as it breathes
+    c.move_to(-10, 14)
+    c.curve_to(10, 22 + th, 40, 26 + th, 62, 14)
+    c.set_source_rgba(*belly, al)
+    c.line_to(-10, 14)
+    c.fill()
+    red = clamp(g["press"] * 1.2 + (0.6 if a.glow >= 0 else 0.0))   # blood fills the head under pressure
+    hc = (lerp(0.86, 0.80, red), lerp(0.70, 0.34, red), lerp(0.47, 0.28, red))
+    c.move_to(-14, -26)
+    c.curve_to(20, -44, 64, -34, 80, -6)
+    c.curve_to(86, 6, 74, 18, 54, 20)
+    c.curve_to(30, 24, -4, 22, -16, 14)
+    c.close_path()
+    c.set_source_rgba(*hc, al)
+    c.fill_preserve()
+    c.set_source_rgba(*INK, al)
+    c.set_line_width(6)
+    c.stroke()
+    c.set_line_width(3.5)                                       # mouth
+    c.move_to(80, 4)
+    c.curve_to(60, 10, 40, 12, 22, 10)
+    c.stroke()
+    for (bx, by, ang, ln) in ((-8, -26, -2.35, 52), (6, -32, -2.0, 46), (22, -36, -1.75, 34), (36, -36, -1.5, 24),
+                              (-16, -14, -2.75, 36), (-18, 2, -3.0, 30)):
+        tx, ty = bx + math.cos(ang) * ln, by + math.sin(ang) * ln   # the crown of horns, the two big ones at the back
+        c.move_to(bx - 6, by + 3)
+        c.line_to(tx, ty)
+        c.line_to(bx + 6, by - 3)
+        c.close_path()
+        c.set_source_rgba(0.62, 0.44, 0.26, al)
+        c.fill_preserve()
+        c.set_source_rgba(*INK, al)
+        c.set_line_width(3)
+        c.stroke()
+    ex, ey = 40, -14
+    circle(c, ex, ey, 15, (0.98, 0.95, 0.85), alpha=al, stroke=INK, lw=4)
+    bulge = 1 + 0.25 * g["press"]
+    if g["blink"] and a.glow < 0 and g["press"] == 0:
+        c.set_source_rgba(*INK, al)
+        c.set_line_width(4)
+        c.move_to(ex - 14, ey)
+        c.curve_to(ex - 5, ey + 7, ex + 5, ey + 7, ex + 14, ey)
+        c.stroke()
+    else:
+        circle(c, ex + 4, ey, 7 * bulge, INK, alpha=al)
+        circle(c, ex + 6, ey - 3, 2.5, (1, 1, 1), alpha=al)
+    c.set_source_rgba(*INK, al)                                 # brow ridge
+    c.set_line_width(5)
+    c.move_to(ex - 18, ey - 15 - 4 * g["press"])
+    c.line_to(ex + 16, ey - 19)
+    c.stroke()
+    if a.glow >= 0:                                             # "eyes": the eyelid vessels swell and burst
+        gl = a.glow
+        for ring in range(3):
+            phs = (gl * 3 + ring * 0.33) % 1.0
+            c.set_source_rgba(0.88, 0.08, 0.12, 0.9 * (1 - phs))
+            c.set_line_width(5)
+            c.arc(ex, ey, 18 + 40 * phs, 0, 2 * math.pi)
+            c.stroke()
+        if gl > 0.6:
             for d_ in range(5):
                 ang = -1.9 + d_ * 0.5
-                rr = 18 + 60 * (g - 0.6) / 0.4
-                circle(c, hx + 16 + math.cos(ang) * rr, -26 + math.sin(ang) * rr, 6, (0.86, 0.08, 0.12), alpha=a.alpha)
+                rr = 20 + 60 * (gl - 0.6) / 0.4
+                circle(c, ex + math.cos(ang) * rr, ey + math.sin(ang) * rr, 6, (0.86, 0.08, 0.12), alpha=al)
     c.restore()
+    c.restore()
+
+
+def _coy_geom(a, T):
+    """Where the coyote's parts are this frame (units at size 360, facing left, ground at y 120)."""
+    s = _seed(a)
+    t = a.t_now if a.t_now else T
+    walk = a.moving and a.step is not None
+    ph = (a.step or 0.0) * 1.1
+    hurt_t = max([v for v in (a.hit_t, a.flinch_t) if v is not None and v <= t] or [-9.0])
+    hurt = t - hurt_t
+    shake = math.exp(-2.2 * hurt) * math.sin(hurt * 26) if 0 <= hurt < 1.8 else 0.0     # it shakes its head
+    yuck = 1.0 if 0 <= hurt < 99 and hurt_t > -9 else 0.0
+    sniff = _event(t, s, 2.6, 1.0, 4) if not walk and not yuck else -1.0
+    sn = _bump(sniff)
+    pant = 0.5 + 0.5 * math.sin(t * 9 + s) if not sn else 0.0
+    head = -0.30 * sn + 0.08 * math.sin(t * 0.8 + s) + 0.42 * shake + (0.10 * math.sin(ph) if walk else 0)
+    snout_twitch = 3 * math.sin(t * 40) * sn
+    wag = (0.10 if yuck else 0.35) * math.sin(t * (6 if not yuck else 2) + s)
+    tail_base = -0.2 if not yuck else 0.9                       # tucked once it's had a face full
+    ears = 0.35 * _bump(_event(t, s, 1.9, 0.35, 5)) + (0.5 if yuck else 0)
+    legs = []
+    for j, (lx, pair, side) in enumerate(((-85, 0, 1), (75, 1, 1), (-60, 1, -1), (100, 0, -1))):
+        sw = math.sin(ph + pair * math.pi) if walk else 0.0
+        up = max(0.0, math.sin(ph + pair * math.pi + math.pi / 2)) if walk else 0.0
+        shift = 6 * math.sin(t * 0.6 + s) if not walk else 0.0      # weight shifts from foot to foot
+        hip = (lx, 10)
+        if lx > 0:                                              # hind leg: knee forward, hock back
+            knee = (lx - 20 + 14 * sw, 52 - 8 * up)
+            hock = (lx + 16 + 18 * sw, 88 - 14 * up)
+        else:                                                   # foreleg: nearly straight
+            knee = (lx + 2 + 12 * sw, 62 - 10 * up)
+            hock = (lx + 0 + 22 * sw, 96 - 14 * up)
+        foot = (lx + 4 + 30 * sw + shift, 120 - 16 * up)
+        legs.append((hip, knee, hock, foot, side))
+    bob = -abs(math.sin(ph)) * 8 if walk else 2 * math.sin(t * 9 + s) * pant
+    pts = [(-150 + 60 * math.cos(head), -60 + 60 * math.sin(head)), (190, -10 + 60 * math.sin(tail_base + wag))]
+    pts += [l[3] for l in legs]
+    return dict(head=head, sn=sn, snout=snout_twitch, pant=pant, wag=wag, tail_base=tail_base, ears=ears, legs=legs,
+                bob=bob, yuck=yuck, shake=shake, pts=pts, blink=_event(t, s, 2.7, 0.15, 6) >= 0)
 
 
 def _coyote(c, x, y, size, rot, a, T):
-    """A coyote, side view facing left: tan body, grey back, pointed ears and snout, bushy tail, four legs that
-    trot while it moves."""
+    """A coyote, side view facing left, drawn to act: jointed legs that trot in pairs, a bushy tail that wags, a
+    head that turns, sniffs along the ground with a twitching nose and pants with its tongue out, ears that flick.
+    When it gets a face full of something it shakes its head hard, screws its eyes shut, sticks its tongue out in
+    disgust and tucks its tail."""
+    g = _coy_geom(a, T)
     k = size / 360.0
+    al = a.alpha
+    fur, back, pale = (0.80, 0.62, 0.42), (0.55, 0.48, 0.42), (0.94, 0.86, 0.72)
     c.save()
     c.translate(x, y)
     c.scale(k, k)
-    step = (a.step or 0.0) if a.moving else 0.0
-    leg = 16 * math.sin(T * 10) if a.moving else 0.0
-    c.set_source_rgba(0.55, 0.42, 0.28, a.alpha)
-    c.set_line_width(18)
+    c.save()                                                   # a soft shadow on the ground
+    c.translate(0, 126)
+    c.scale(1.0, 0.14)
+    c.arc(0, 0, 170, 0, 2 * math.pi)
+    c.set_source_rgba(0, 0, 0, 0.16 * al)
+    c.fill()
+    c.restore()
+    c.translate(0, g["bob"])
     c.set_line_cap(cairo.LINE_CAP_ROUND)
-    for lx, ph in ((-80, 1), (-50, -1), (60, -1), (90, 1)):
-        c.move_to(lx, 20)
-        c.line_to(lx + ph * leg, 120)
+    c.set_line_join(cairo.LINE_JOIN_ROUND)
+
+    def leg(hip, knee, hock, foot, shade):
+        col = tuple(v * shade for v in fur)
+        for w, cc in ((26, INK), (19, col)):
+            c.set_line_width(w)
+            c.set_source_rgba(*cc, al)
+            c.move_to(*hip)
+            c.line_to(*knee)
+            c.line_to(*hock)
+            c.line_to(*foot)
+            c.stroke()
+        circle(c, foot[0] - 4, foot[1] - 2, 11, tuple(v * shade * 0.8 for v in fur), alpha=al, stroke=INK, lw=4)
+
+    for hip, knee, hock, foot, side in g["legs"]:
+        if side < 0:
+            leg(hip, knee, hock, foot, 0.72)
+    hb = (-108 + math.cos(g["head"]) * -40 - math.sin(g["head"]) * -40, -36 + math.sin(g["head"]) * -40 + math.cos(g["head"]) * -40)
+    for w, cc in ((70, INK), (58, fur)):                       # the neck joins head and chest
+        c.set_line_width(w)
+        c.set_source_rgba(*cc, al)
+        c.move_to(-80, -10)
+        c.line_to(*hb)
         c.stroke()
-    c.move_to(110, -10)                                     # bushy tail
-    c.curve_to(170, -20, 200, 40, 180, 80)
-    c.curve_to(160, 40, 140, 20, 110, 20)
+    c.save()                                                    # bushy tail with a dark tip
+    c.translate(118, -8)
+    c.rotate(g["tail_base"] + g["wag"])
+    c.move_to(0, -14)
+    c.curve_to(40, -26, 80, -8, 96, 18)
+    c.curve_to(70, 30, 30, 22, 0, 14)
     c.close_path()
-    c.set_source_rgba(0.62, 0.50, 0.36, a.alpha)
+    c.set_source_rgba(*back, al)
     c.fill_preserve()
-    c.set_source_rgba(*INK, a.alpha)
+    c.set_source_rgba(*INK, al)
     c.set_line_width(6)
     c.stroke()
-    c.save()
-    c.scale(1, 0.48)
-    c.arc(0, 0, 125, 0, 2 * math.pi)
-    g = cairo.LinearGradient(0, -125, 0, 125)
-    g.add_color_stop_rgba(0, 0.58, 0.52, 0.46, a.alpha)
-    g.add_color_stop_rgba(1, 0.86, 0.70, 0.48, a.alpha)
-    c.set_source(g)
-    c.fill_preserve()
-    c.set_source_rgba(*INK, a.alpha)
-    c.set_line_width(12)
-    c.stroke()
+    circle(c, 88, 14, 12, (0.20, 0.18, 0.17), alpha=al)
     c.restore()
-    hx, hy = -130, -60                                      # head and snout, facing left
-    c.move_to(hx + 40, hy - 40)
-    c.line_to(hx - 90, hy + 10)
-    c.line_to(hx + 30, hy + 45)
+    c.move_to(-120, -20)                                        # body: deep chest, slim waist
+    c.curve_to(-110, -62, 60, -66, 122, -22)
+    c.curve_to(140, 4, 120, 40, 90, 38)
+    c.curve_to(40, 30, -30, 52, -100, 40)
+    c.curve_to(-130, 30, -134, 0, -120, -20)
     c.close_path()
-    c.set_source_rgba(0.82, 0.66, 0.46, a.alpha)
+    grd = cairo.LinearGradient(0, -66, 0, 50)
+    grd.add_color_stop_rgba(0, *back, al)
+    grd.add_color_stop_rgba(0.45, *fur, al)
+    grd.add_color_stop_rgba(1, *pale, al)
+    c.set_source(grd)
     c.fill_preserve()
-    c.set_source_rgba(*INK, a.alpha)
+    c.set_source_rgba(*INK, al)
+    c.set_line_width(7)
+    c.stroke()
+    for hip, knee, hock, foot, side in g["legs"]:
+        if side > 0:
+            leg(hip, knee, hock, foot, 1.0)
+    c.save()                                                    # the head, turning at the shoulder
+    c.translate(-108, -36)
+    c.rotate(g["head"])
+    hx, hy = -62, -46
+    c.move_to(hx + 34, hy - 28)                                 # skull and long snout
+    c.curve_to(hx - 10, hy - 40, hx - 60, hy - 14, hx - 92 + g["snout"], hy + 2)
+    c.curve_to(hx - 96 + g["snout"], hy + 10, hx - 84, hy + 18, hx - 60, hy + 18)
+    c.curve_to(hx - 30, hy + 30, hx + 20, hy + 30, hx + 34, hy + 10)
+    c.close_path()
+    c.set_source_rgba(*fur, al)
+    c.fill_preserve()
+    c.set_source_rgba(*INK, al)
     c.set_line_width(6)
     c.stroke()
-    circle(c, hx - 88, hy + 10, 10, INK, alpha=a.alpha)
-    for ex in (20, 50):                                     # pointed ears
-        c.move_to(hx + ex - 18, hy - 30)
-        c.line_to(hx + ex, hy - 95)
-        c.line_to(hx + ex + 18, hy - 30)
-        c.close_path()
-        c.set_source_rgba(0.70, 0.56, 0.40, a.alpha)
+    c.move_to(hx - 58, hy + 16)                                 # pale cheek and muzzle
+    c.curve_to(hx - 30, hy + 28, hx + 10, hy + 26, hx + 24, hy + 12)
+    c.set_source_rgba(*pale, al)
+    c.set_line_width(8)
+    c.stroke()
+    circle(c, hx - 92 + g["snout"], hy + 4, 8, INK, alpha=al)  # nose
+    opn = 10 * g["pant"] + (12 if g["yuck"] else 0)
+    if opn > 1:                                                 # mouth open: panting, or tongue out in disgust
+        c.move_to(hx - 80, hy + 16)
+        c.curve_to(hx - 60, hy + 18 + opn, hx - 40, hy + 18 + opn, hx - 24, hy + 16)
+        c.set_source_rgba(0.35, 0.10, 0.10, al)
         c.fill_preserve()
-        c.set_source_rgba(*INK, a.alpha)
+        c.set_source_rgba(*INK, al)
+        c.set_line_width(4)
         c.stroke()
-    circle(c, hx - 15, hy - 5, 9, INK, alpha=a.alpha)
+        tl = 8 + 1.2 * opn
+        c.move_to(hx - 66, hy + 18)
+        c.curve_to(hx - 70, hy + 18 + tl, hx - 52, hy + 22 + tl, hx - 50, hy + 18)
+        c.set_source_rgba(0.92, 0.45, 0.50, al)
+        c.fill()
+    for j, ex_ in enumerate((0, 22)):                           # ears flick
+        c.save()
+        c.translate(hx + 14 + ex_, hy - 26)
+        c.rotate(0.15 + g["ears"] * (1 if j else 0.7))
+        c.move_to(-12, 4)
+        c.line_to(2, -50)
+        c.line_to(14, 4)
+        c.close_path()
+        c.set_source_rgba(*(back if j else fur), al)
+        c.fill_preserve()
+        c.set_source_rgba(*INK, al)
+        c.set_line_width(5)
+        c.stroke()
+        c.restore()
+    ex, ey = hx - 30, hy - 10
+    c.set_source_rgba(*INK, al)
+    if g["yuck"] and abs(g["shake"]) > 0.05 or g["blink"]:      # eyes screwed shut
+        c.set_line_width(5)
+        c.move_to(ex - 10, ey - 4)
+        c.line_to(ex, ey + 2)
+        c.line_to(ex + 10, ey - 4)
+        c.stroke()
+    else:
+        circle(c, ex, ey, 9, (0.98, 0.85, 0.30), alpha=al, stroke=INK, lw=3)
+        circle(c, ex - 2, ey, 4.5, INK, alpha=al)
     c.restore()
+    c.restore()
+
+
+LIVING_PTS = {"horned_lizard": lambda a, T: _liz_geom(a, T)["pts"], "coyote": lambda a, T: _coy_geom(a, T)["pts"]}
 
 
 def _skunk(c, x, y, size, rot, a, T):
@@ -2804,8 +3144,7 @@ def _panel_eel_cells(c, r, u, ev):
         _bolt(c, w * 0.6, -r * 0.1, -0.4, r * 0.25 * k + 1, 3, 4)
         _lab(c, "TINY CHARGE", 0, r * 0.62, clamp((u - 0.2) / 0.1), 38)
     else:
-        volts = int(round(lerp(1, 860, ease(clamp(u / 0.85)))))
-        _lab(c, f"ADDS UP: {volts} V", 0, r * 0.62, 1.0, 40)
+        _lab(c, "860 VOLTS", 0, r * 0.62, clamp((u - 0.80) / 0.1), 40)   # only the said figure, never a count
 
 
 def _panel_mantis_spring(c, r, u, ev):
@@ -2847,7 +3186,7 @@ EVENT_KEYS = {"enter": ("id", "emoji", "x", "y"), "tag": ("id", "text"), "untag"
               "note": ("text", "x", "y"), "stamp": ("text", "on"), "eyes": ("id",), "eyesoff": ("id",),
               "wander": ("id", "x", "y"), "shoot": ("id", "to", "x", "y"), "zap": ("id",), "goo": ("id",), "ooze": ("id",),
               "tubes": ("id", "to"),
-              "exit": ("id",), "sky": (), "squeeze": ("id",), "measure": ("id", "to"), "bite": ("id", "to"), "dart": ("id", "to"), "gag": ("id",),
+              "exit": ("id",), "sky": (), "squeeze": ("id",), "puff": ("id",), "measure": ("id", "to"), "bite": ("id", "to"), "dart": ("id", "to"), "gag": ("id",),
               "panel": ("kind", "x", "y"), "pickup": ("id", "item"), "drop": ("id", "item", "x", "y"), "act": ("id", "pose"),
               "crack": ("id",), "break": ("id",), "bubbles": ("id",)}
 
@@ -2878,7 +3217,7 @@ def unacted(sc) -> list:
         if line.strip().endswith("?"):                # the question poses it; the story acts it out
             continue
         toks = sync.tokens(line)
-        at = [i for b in acts for i, w in enumerate(toks) if sync.same_word(sync.tokens(b["say"])[0], w)]
+        at = [i for b in acts for i, w in enumerate(toks) if sync.same_word(sync.tokens(b["say"].split("#")[0])[0], w)]
         for i, w in enumerate(toks):
             if w in ACTION_WORDS and not any(abs(i - j) <= 3 for j in at):
                 misses.append(f"'{w}' in \"{line}\"")
@@ -2902,7 +3241,7 @@ def link(script: dict) -> None:
             if not ev.get("say") and "at" not in ev:
                 raise ValueError(f"g_stage: scene {idx} beat {j} ({kind}) needs 'say' (the word it lands on)")
             said = [(t, 0.0) for line in sc.get("lines", []) for t in sync.tokens(line)]
-            if ev.get("say") and not sync.spoken_at(ev["say"], said):
+            if ev.get("say") and not sync.spoken_at(ev["say"].split("#")[0], said):
                 raise ValueError(f"g_stage: scene {idx} beat {j}: '{ev['say']}' is never said in that scene")
             if kind in ("pickup", "drop") and ev["item"] not in ids:
                 raise ValueError(f"g_stage: scene {idx} beat {j} ({kind}): no actor {ev['item']!r} to carry")
@@ -2922,7 +3261,7 @@ def link(script: dict) -> None:
                 if ev["emoji"].startswith("draw:") and ev["emoji"][5:] not in DRAWN:
                     raise ValueError(f"g_stage: scene {idx} beat {j}: no drawn animal {ev['emoji']!r}")
             elif kind in ("tag", "untag", "move", "lunge", "kick", "swallow", "blast", "spit", "spray", "eyes",
-                          "eyesoff", "wander", "shoot", "zap", "goo", "exit", "pickup", "drop", "act", "squeeze",
+                          "eyesoff", "wander", "shoot", "zap", "goo", "exit", "pickup", "drop", "act", "squeeze", "puff",
                           "measure", "bite", "dart", "gag", "ooze", "tubes", "crack", "break", "bubbles") and ev["id"] not in ids:
                 raise ValueError(f"g_stage: scene {idx} beat {j} ({kind}): no actor {ev['id']!r} yet")
         if sc.get("acting") and unacted(sc):

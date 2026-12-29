@@ -6,11 +6,11 @@
   "animal defense"
  ],
  "lines": [
-  "Why does this lizard squirt blood out of its eyes? The horned lizard is about the size of your hand, and to a coyote it looks like an easy snack.",
-  "The coyote sniffs closer. So the lizard squeezes shut the veins that drain its head, and the blood has nowhere to go.",
-  "The pressure builds and builds... until tiny vessels around its eyelids burst.",
-  "A jet of blood shoots out, up to 5 feet, right at the coyote's face!",
-  "That blood tastes foul to dogs and coyotes, so the coyote backs off and leaves. That's why it squirts blood: a snack that tastes this bad isn't worth it."
+  "Why does this lizard squirt blood out of its eyes? Meet the horned lizard. It's about the size of your hand, and to a coyote, it looks like a crunchy little snack.",
+  "The coyote sniffs closer. First, the lizard puffs up like a spiky balloon. Nope, not scary enough. So it squeezes shut the veins that drain its head, and the blood has nowhere to go.",
+  "The pressure builds and builds... until tiny vessels around its eyes burst.",
+  "Splat! A jet of blood shoots out, up to 5 feet, right in the coyote's face!",
+  "And here's the thing: that blood tastes awful to dogs and coyotes. So the coyote backs off and leaves. That's why it squirts blood: a snack this gross just isn't worth it."
  ],
  "stage": {
   "theme": "desert",
@@ -95,16 +95,41 @@
     {
      "do": "move",
      "id": "coy",
-     "x": 1380,
+     "x": 1480,
      "y": 573,
      "say": "sniffs",
-     "dur": 1.0
+     "dur": 1.2
+    },
+    {
+     "do": "puff",
+     "id": "liz",
+     "say": "puffs",
+     "hold": 2.2
+    },
+    {
+     "do": "note",
+     "text": "PUFFS UP LIKE A BALLOON",
+     "x": 1200,
+     "y": 902,
+     "style": "pop",
+     "size": 44,
+     "max_w": 1150,
+     "say": "balloon",
+     "off": "squeezes"
+    },
+    {
+     "do": "move",
+     "id": "coy",
+     "x": 1440,
+     "y": 573,
+     "say": "scary",
+     "dur": 0.9
     },
     {
      "do": "squeeze",
      "id": "liz",
      "say": "squeezes",
-     "dur": 1.6
+     "dur": 1.8
     },
     {
      "do": "note",
@@ -145,6 +170,12 @@
      ]
     },
     {
+     "do": "squeeze",
+     "id": "liz",
+     "say": "builds",
+     "dur": 2.2
+    },
+    {
      "do": "note",
      "text": "TINY VESSELS BURST",
      "x": 1200,
@@ -173,13 +204,13 @@
     {
      "do": "spray",
      "id": "liz",
-     "x": 1300,
-     "y": 600,
+     "x": 1225,
+     "y": 480,
      "color": "blood",
      "say": "jet",
      "from": [
-      0.42,
-      -0.12
+      0.47,
+      -0.09
      ]
     },
     {
@@ -206,20 +237,28 @@
    "beats": [
     {
      "do": "note",
-     "text": "TASTES FOUL TO DOGS",
+     "text": "TASTES AWFUL TO DOGS",
      "x": 530,
      "y": 266,
      "style": "pop",
      "size": 46,
      "max_w": 470,
-     "say": "foul"
+     "say": "awful"
+    },
+    {
+     "do": "move",
+     "id": "coy",
+     "x": 1540,
+     "y": 573,
+     "say": "backs",
+     "dur": 0.9
     },
     {
      "do": "exit",
      "id": "coy",
      "to": "right",
      "say": "leaves",
-     "dur": 1.4
+     "dur": 1.6
     },
     {
      "do": "note",
@@ -237,7 +276,7 @@
      "x": 860,
      "y": 566,
      "say": "squirts",
-     "hop": 70,
+     "hop": 60,
      "dur": 0.7
     }
    ]

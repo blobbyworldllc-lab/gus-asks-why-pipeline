@@ -49,12 +49,16 @@ def test_every_chapter_is_a_drawn_stage_with_a_sourced_fact_and_a_number():
         assert any(ch.isdigit() for ch in " ".join(s["lines"]))
 
 
-def test_each_chapter_links_to_the_one_before():
-    """A story through-line, not a pile of clips: every chapter after the first opens by naming the last one's trick."""
+def test_each_chapter_stands_alone_and_the_cards_link_them():
+    """Owner 2026-12-29: "if we make one videos like this, then we can split those out into shorts". Each chapter
+    opens on its own question (no bridge line naming the last one's trick, so it cuts cleanly into a Short), and
+    the film links them with music-only number cards instead (plan "stings")."""
     plan, specs = _first()
     words = ("blood", "sticky", "smell", "slime", "swallowed", "puffing", "eel", "octopus", "archerfish")
     for prev_word, s in zip(words, specs[1:]):
-        assert prev_word in s["lines"][0].lower(), s["id"]
+        assert s["lines"][0].split()[0] in ("Why", "How"), s["id"]
+        assert prev_word not in s["lines"][0].lower().split("?")[0], s["id"]
+    assert plan.get("stings") is True
 
 
 def test_gate_catches_repeats_backdrops_casts_and_missing_facts():

@@ -6,11 +6,11 @@
   "animal defense"
  ],
  "lines": [
-  "The beetle gets out after being swallowed. The pufferfish makes sure it never gets swallowed at all. Why does the pufferfish blow up like a balloon?",
-  "Pufferfish swim slowly, so when a big fish comes hunting, it can't outrun it.",
-  "Instead it gulps water into its super stretchy stomach, again and again, as fast as it can.",
-  "It swells to several times its normal size: a ball that's too big to bite!",
-  "And if a fish bites anyway, a pufferfish is full of a poison up to 1,200 times deadlier than cyanide. So it puffs up like a balloon: a puffed-up, poison ball is one meal no fish wants."
+  "Why does the pufferfish blow up like a balloon? It's a slow swimmer. Like, really slow. So when a big fish comes hunting, it can't outrun it.",
+  "Instead, it sucks in water, fast. Gulp! Gulp! Gulp! Right into a super stretchy stomach.",
+  "It swells to several times its size: a ball that's way too big to bite!",
+  "And if a fish bites anyway? Bad idea. A pufferfish is full of a poison up to 1,200 times deadlier than cyanide.",
+  "That's why it blows up like a balloon: a big, poison ball is one meal no fish wants."
  ],
  "stage": {
   "theme": "coral",
@@ -45,23 +45,12 @@
      "at": 0.0
     },
     {
-     "do": "note",
-     "text": "NEVER SWALLOWED",
-     "x": 1200,
-     "y": 902,
-     "style": "pop",
-     "size": 44,
-     "max_w": 1150,
-     "say": "never"
-    }
-   ]
-  },
-  "middle": {
-   "beats": [
-    {
-     "do": "untag",
+     "do": "move",
      "id": "puff",
-     "at": 1.0
+     "x": 900,
+     "y": 621,
+     "say": "slow",
+     "dur": 1.8
     },
     {
      "do": "enter",
@@ -81,14 +70,6 @@
      "dy": -169
     },
     {
-     "do": "move",
-     "id": "puff",
-     "x": 900,
-     "y": 621,
-     "say": "slowly",
-     "dur": 1.6
-    },
-    {
      "do": "note",
      "text": "CAN'T OUTRUN IT",
      "x": 1200,
@@ -100,18 +81,21 @@
     }
    ]
   },
-  "middle2": {
-   "gus_arm": "point",
+  "middle": {
    "beats": [
     {
-     "do": "squeeze",
+     "do": "untag",
      "id": "puff",
-     "say": "gulps",
-     "dur": 2.2
+     "at": 1.0
+    },
+    {
+     "do": "untag",
+     "id": "big",
+     "at": 1.0
     },
     {
      "do": "note",
-     "text": "GULPS WATER",
+     "text": "SUCKS IN WATER",
      "x": 1200,
      "y": 902,
      "style": "pop",
@@ -120,25 +104,46 @@
      "say": "water"
     },
     {
+     "do": "move",
+     "id": "puff",
+     "x": 900,
+     "y": 607,
+     "size": 364,
+     "say": "gulp#1",
+     "dur": 0.35
+    },
+    {
+     "do": "move",
+     "id": "puff",
+     "x": 900,
+     "y": 586,
+     "size": 403,
+     "say": "gulp#2",
+     "dur": 0.35
+    },
+    {
+     "do": "move",
+     "id": "puff",
+     "x": 900,
+     "y": 566,
+     "size": 442,
+     "say": "gulp#3",
+     "dur": 0.35
+    },
+    {
      "do": "note",
-     "text": "AGAIN AND AGAIN",
+     "text": "SUPER STRETCHY STOMACH",
      "x": 530,
      "y": 266,
      "style": "pop",
      "size": 46,
      "max_w": 470,
-     "say": "again"
+     "say": "stretchy"
     }
    ]
   },
-  "middle3": {
-   "gus_mood": "smile",
-   "gus_arm": "up",
-   "focus": [
-    960,
-    640,
-    1.08
-   ],
+  "middle2": {
+   "gus_arm": "point",
    "beats": [
     {
      "do": "move",
@@ -169,10 +174,27 @@
     }
    ]
   },
-  "payoff": {
+  "middle3": {
    "gus_mood": "smile",
-   "gus_arm": "point",
+   "gus_arm": "up",
    "beats": [
+    {
+     "do": "bite",
+     "id": "big",
+     "to": "puff",
+     "say": "bites",
+     "dur": 0.9
+    },
+    {
+     "do": "note",
+     "text": "BAD IDEA",
+     "x": 1200,
+     "y": 902,
+     "style": "pop",
+     "size": 44,
+     "max_w": 1150,
+     "say": "idea"
+    },
     {
      "do": "note",
      "text": "1,200 TIMES DEADLIER THAN CYANIDE",
@@ -182,12 +204,24 @@
      "size": 42,
      "max_w": 470,
      "say": "cyanide"
+    }
+   ]
+  },
+  "payoff": {
+   "gus_mood": "smile",
+   "gus_arm": "point",
+   "beats": [
+    {
+     "do": "squeeze",
+     "id": "puff",
+     "say": "blows",
+     "dur": 1.2
     },
     {
      "do": "exit",
      "id": "big",
      "to": "right",
-     "say": "ball",
+     "say": "poison",
      "dur": 1.2
     },
     {
@@ -199,19 +233,6 @@
      "size": 40,
      "max_w": 1150,
      "say": "wants"
-    },
-    {
-     "do": "bite",
-     "id": "big",
-     "to": "puff",
-     "say": "bites",
-     "dur": 0.9
-    },
-    {
-     "do": "squeeze",
-     "id": "puff",
-     "say": "puffs",
-     "dur": 1.2
     }
    ]
   },

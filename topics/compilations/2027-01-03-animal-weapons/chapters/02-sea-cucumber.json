@@ -6,11 +6,11 @@
   "animal defense"
  ],
  "lines": [
-  "Squirting blood is wild. But this next animal throws its own insides at its enemy and lives. Why do some sea cucumbers shoot out their insides?",
-  "A hungry crab grabs the soft, slow sea cucumber. It can't run and it has no teeth, so it squeezes its whole body hard.",
-  "Out of its back end shoot white tubes. They pump full of water and stretch up to 20 times longer.",
-  "The tubes turn sticky the moment they touch something, and they glue onto the crab in under 10 seconds.",
-  "While the crab fights the sticky mess, the sea cucumber crawls away and grows new tubes in a few weeks. That's why it shoots out its insides: losing some parts beats being eaten."
+  "Why would a sea cucumber shoot out its own insides? Picture a squishy pickle on the sea floor. No teeth, no speed, and a hungry crab just found it.",
+  "The crab grabs on. The sea cucumber can't run, so it does something wild: it squeezes its whole body, hard.",
+  "Out of its back end shoot white tubes! They pump full of water and stretch up to 20 times longer.",
+  "The second they touch something, they turn super sticky, and they glue onto the crab in under 10 seconds.",
+  "While the crab fights the sticky mess, the sea cucumber just crawls away, and grows new tubes in a few weeks. That's why it shoots out its insides: losing a few parts beats being lunch."
  ],
  "stage": {
   "theme": "seagrass",
@@ -36,13 +36,23 @@
     },
     {
      "do": "note",
-     "text": "WHY SHOOT OUT THEIR INSIDES?",
+     "text": "SHOOT OUT ITS OWN INSIDES?",
      "x": 490,
      "y": 300,
      "style": "question",
      "size": 54,
      "max_w": 520,
      "at": 0.0
+    },
+    {
+     "do": "note",
+     "text": "NO TEETH, NO SPEED",
+     "x": 1200,
+     "y": 902,
+     "style": "pop",
+     "size": 44,
+     "max_w": 1150,
+     "say": "teeth"
     },
     {
      "do": "enter",
@@ -52,17 +62,7 @@
      "y": 560,
      "size": 299,
      "from": "left",
-     "say": "next"
-    },
-    {
-     "do": "note",
-     "text": "AND LIVES",
-     "x": 1200,
-     "y": 902,
-     "style": "pop",
-     "size": 44,
-     "max_w": 1150,
-     "say": "lives"
+     "say": "crab"
     }
    ]
   },
@@ -78,23 +78,8 @@
      "id": "crab",
      "to": "cuc",
      "say": "grabs",
-     "dur": 1.3
-    },
-    {
-     "do": "note",
-     "text": "NO TEETH, CAN'T RUN",
-     "x": 1200,
-     "y": 902,
-     "style": "pop",
-     "size": 44,
-     "max_w": 1150,
-     "say": "teeth"
-    },
-    {
-     "do": "squeeze",
-     "id": "cuc",
-     "say": "squeezes",
-     "dur": 1.6
+     "dur": 2.0,
+     "latch": true
     },
     {
      "do": "move",
@@ -103,6 +88,22 @@
      "y": 551,
      "say": "run",
      "dur": 1.1
+    },
+    {
+     "do": "squeeze",
+     "id": "cuc",
+     "say": "squeezes",
+     "dur": 1.6
+    },
+    {
+     "do": "note",
+     "text": "IT CAN'T RUN",
+     "x": 1200,
+     "y": 902,
+     "style": "pop",
+     "size": 44,
+     "max_w": 1150,
+     "say": "run"
     }
    ]
   },
@@ -186,7 +187,7 @@
     },
     {
      "do": "note",
-     "text": "BEATS BEING EATEN",
+     "text": "BEATS BEING LUNCH",
      "x": 1200,
      "y": 894,
      "style": "answer",
@@ -199,6 +200,15 @@
      "id": "cuc",
      "say": "shoots",
      "dur": 1.2
+    },
+    {
+     "do": "move",
+     "id": "crab",
+     "x": 700,
+     "y": 560,
+     "say": "fights",
+     "hop": 50,
+     "dur": 0.6
     }
    ]
   },

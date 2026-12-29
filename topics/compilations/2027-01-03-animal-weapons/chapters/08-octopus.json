@@ -6,11 +6,11 @@
   "ocean"
  ],
  "lines": [
-  "The eel's weapon is invisible. The octopus makes sure its hunter can't even find it. Why does an octopus squirt ink?",
-  "A hungry seal dives straight at the octopus. It has no shell and no bones, so it can't fight back.",
-  "So it squeezes a sac of black ink and blasts it out through its funnel.",
+  "Why does an octopus squirt ink? It has no shell and no bones. Basically, it's a soft snack with arms.",
+  "And a hungry seal just spotted it. The seal dives straight at the octopus.",
+  "So the octopus squeezes a sac of black ink and blasts it out through its funnel.",
   "The ink spreads into a dark cloud, and some comes out as a thick blob about the size of the octopus itself: a fake octopus!",
-  "The seal bites the fake while the real octopus jets away. While it jets, one of its 3 hearts stops beating. That's why it squirts ink: the seal grabs a cloud."
+  "The seal bites the fake, while the real octopus jets away. Fun fact: it has 3 hearts, and one of them stops beating, right then. That's why it squirts ink: the seal grabs a cloud."
  ],
  "stage": {
   "theme": "kelp",
@@ -46,13 +46,22 @@
     },
     {
      "do": "note",
-     "text": "CAN'T EVEN FIND IT",
+     "text": "NO SHELL, NO BONES",
      "x": 1200,
      "y": 902,
      "style": "pop",
      "size": 44,
      "max_w": 1150,
-     "say": "find"
+     "say": "bones"
+    },
+    {
+     "do": "move",
+     "id": "octo",
+     "x": 800,
+     "y": 580,
+     "say": "arms",
+     "hop": 40,
+     "dur": 0.6
     }
    ]
   },
@@ -77,7 +86,7 @@
      "do": "tag",
      "id": "seal",
      "text": "SEAL",
-     "say": "hungry",
+     "say": "spotted",
      "dy": -156
     },
     {
@@ -87,16 +96,6 @@
      "say": "dives",
      "reach": 0.6,
      "dur": 1.0
-    },
-    {
-     "do": "note",
-     "text": "NO SHELL, NO BONES",
-     "x": 1200,
-     "y": 902,
-     "style": "pop",
-     "size": 44,
-     "max_w": 1150,
-     "say": "bones"
     }
    ]
   },
@@ -186,7 +185,7 @@
     },
     {
      "do": "note",
-     "text": "ONE OF ITS 3 HEARTS STOPS",
+     "text": "3 HEARTS: ONE STOPS",
      "x": 530,
      "y": 266,
      "style": "pop",
