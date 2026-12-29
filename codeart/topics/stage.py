@@ -1982,7 +1982,7 @@ def _coy_geom(a, T):
         sw = math.sin(ph + pair * math.pi) if walk else 0.0
         up = max(0.0, math.sin(ph + pair * math.pi + math.pi / 2)) if walk else 0.0
         shift = 6 * math.sin(t * 0.6 + s) if not walk else 0.0      # weight shifts from foot to foot
-        hip = (lx, 10)
+        hip = (lx, -4)
         if lx > 0:                                              # hind leg: knee forward, hock back
             knee = (lx - 20 + 14 * sw, 52 - 8 * up)
             hock = (lx + 16 + 18 * sw, 88 - 14 * up)
@@ -2045,16 +2045,17 @@ def _blinking(a, T, salt=9):
 
 
 def _coyote(c, x, y, size, rot, a, T):
-    """A coyote, side view facing left, true to the real animal in cartoon form: lean and leggy, a grizzled grey
-    back over tawny sides, a white belly and throat, cinnamon legs, a slender fox-like muzzle with white lips edged
-    in black and a pale face mask, long upright pointed ears, an amber eye, and a bushy straight tail with a black tip
-    carried DOWN. Fur shows as soft tufts on the chest, cheeks and tail. It trots on jointed legs, sniffs with its
-    nose to the ground, pants, flicks its ears and wags; after a face full of something it shakes its head, screws
-    its eyes shut, sticks its tongue out and tucks its tail."""
+    """A coyote, side view facing left, true to the real animal in cartoon form: one smooth, rounded body with a
+    flowing back line, a deep chest that tapers to a tucked waist and a round rump, a proper neck rising into a
+    rounded head, a moderate fox-like muzzle with a black nose and white lips, long upright ears, an amber eye, a
+    grizzled grey back over tawny sides with a white belly and throat, cinnamon legs that bend at real joints (a
+    muscled thigh and a backward hock behind, a straight foreleg with a wrist in front), and a bushy black-tipped tail
+    carried low. It trots, sniffs, pants, flicks its ears and wags; after a face full of something it shakes its
+    head, screws its eyes shut, sticks its tongue out and tucks its tail."""
     g = _coy_geom(a, T)
     k = size / 360.0
     al = a.alpha
-    tawny, grey, white, cinna = (0.82, 0.64, 0.44), (0.58, 0.55, 0.52), (0.97, 0.94, 0.88), (0.78, 0.50, 0.30)
+    tawny, grey, white, cinna = (0.82, 0.64, 0.44), (0.60, 0.56, 0.52), (0.97, 0.94, 0.88), (0.78, 0.50, 0.30)
     c.save()
     c.translate(x, y)
     c.scale(k, k)
@@ -2069,11 +2070,10 @@ def _coyote(c, x, y, size, rot, a, T):
     c.set_line_cap(cairo.LINE_CAP_ROUND)
     c.set_line_join(cairo.LINE_JOIN_ROUND)
 
-    def leg(hip, knee, hock, foot, shade, hind):
+    def lower_leg(knee, hock, foot, shade, hind):
         col = tuple(v * shade for v in cinna)
-        segs = ((hip, knee, 28 if hind else 24), (knee, hock, 17), (hock, foot, 13))
-        for extra, cc in ((8, INK), (0, col)):                 # one outline round the whole leg, then the fill
-            for (p0, p1, w) in segs:                           # thick at the top, slim at the paw
+        for extra, cc in ((8, INK), (0, col)):                 # one outline round the whole lower leg
+            for (p0, p1, w) in ((knee, hock, 18 if hind else 17), (hock, foot, 13)):
                 c.set_line_width(w + extra)
                 c.set_source_rgba(*cc, al)
                 c.move_to(*p0)
@@ -2086,147 +2086,160 @@ def _coyote(c, x, y, size, rot, a, T):
         c.restore()
         _fill(c, tuple(v * shade for v in (0.34, 0.25, 0.20)), al, 4)
 
-    for hip, knee, hock, foot, side in g["legs"]:
+    def upper_leg(hip, knee, shade, hind):
+        """A muscled thigh (behind) or shoulder (in front): a rounded shape from the body down to the knee."""
+        col = tuple(v * shade for v in cinna)
+        hx_, hy_ = hip
+        kx_, ky_ = knee
+        w0 = 30 if hind else 22
+        back = 14 if hind else 0                               # a thigh bulges out behind
+        c.move_to(hx_ - w0, hy_ - 24)
+        c.curve_to(hx_ - w0 - 4, hy_ + 14, kx_ - 14, ky_ - 16, kx_ - 10, ky_)
+        c.curve_to(kx_ - 8, ky_ + 12, kx_ + 8, ky_ + 12, kx_ + 10, ky_)    # a rounded knee
+        c.curve_to(kx_ + 18, ky_ - 20, hx_ + w0 + back + 8, hy_ + 18, hx_ + w0 + back, hy_ - 24)
+        c.close_path()
+        _fill(c, col, al, 6)
+
+    for hip, knee, hock, foot, side in g["legs"]:              # far legs, behind the body
         if side < 0:
-            leg(hip, knee, hock, foot, 0.72, hip[0] > 0)
-    c.save()                                                   # bushy tail, black tip, carried down
-    c.translate(122, -22)
-    c.rotate(0.95 + g["tail_base"] * 0.45 + g["wag"] * 0.5)
-    c.move_to(0, -16)
-    for i in range(7):                                         # tufted upper edge
-        u = (i + 1) / 7
-        c.line_to(110 * u - 6, -16 - 10 * math.sin(math.pi * u) + (6 if i % 2 else -2))
-    c.curve_to(124, -6, 124, 22, 104, 26)
-    for i in range(6, -1, -1):                                 # tufted lower edge
-        u = (i + 0.5) / 7
-        c.line_to(110 * u, 22 + 8 * math.sin(math.pi * u) + (5 if i % 2 else -1))
-    c.line_to(0, 18)
+            lower_leg(knee, hock, foot, 0.74, hip[0] > 0)
+            upper_leg(hip, knee, 0.74, hip[0] > 0)
+    for hip, knee, hock, foot, side in g["legs"]:              # near legs come out from under the body
+        if side > 0:
+            lower_leg(knee, hock, foot, 1.0, hip[0] > 0)
+            upper_leg(hip, knee, 1.0, hip[0] > 0)
+    c.save()                                                   # bushy tail, black tip, carried low
+    c.translate(118, -28)
+    c.rotate(1.05 + g["tail_base"] * 0.45 + g["wag"] * 0.5)
+    c.move_to(0, -14)
+    c.curve_to(40, -26, 86, -16, 108, 6)
+    c.curve_to(122, 22, 110, 40, 92, 38)
+    c.curve_to(58, 36, 24, 22, 0, 16)
     c.close_path()
-    _fill(c, None, al, 6, (0, -26, 0, 30, grey, tawny))
-    c.move_to(90, -10)
-    c.curve_to(118, -8, 126, 18, 104, 26)
-    c.curve_to(94, 22, 86, 6, 90, -10)
+    _fill(c, None, al, 6, (0, -24, 0, 38, grey, tawny))
+    c.move_to(88, -6)
+    c.curve_to(118, 0, 122, 30, 96, 38)
+    c.curve_to(84, 30, 82, 10, 88, -6)
     c.set_source_rgba(0.10, 0.09, 0.09, al)
     c.fill()
     c.restore()
-    c.save()                                                   # the neck, under the body's outline
-    c.translate(-100, -36)
-    c.rotate(g["head"])
-    c.move_to(60, 10)
-    c.curve_to(30, -40, -8, -56, -40, -60)
-    c.line_to(-64, -8)
-    c.curve_to(-40, 20, 0, 40, 60, 50)
+    c.move_to(-128, -78)                                       # one body: neck, flowing back, round rump,
+    c.curve_to(-110, -84, -84, -66, -58, -56)                  #   tucked waist, deep chest, throat
+    c.curve_to(-10, -46, 60, -58, 104, -46)
+    c.curve_to(136, -38, 146, -10, 136, 8)
+    c.curve_to(128, 24, 106, 28, 86, 18)
+    c.curve_to(56, 6, 24, 12, -20, 26)
+    c.curve_to(-60, 40, -100, 36, -114, 14)
+    c.curve_to(-126, -6, -148, -30, -156, -52)
     c.close_path()
-    _fill(c, None, al, OUT, (0, -60, 0, 50, (0.66, 0.60, 0.54), tawny))
-    c.move_to(-60, -2)                                         # white throat, low on the neck
-    c.curve_to(-40, 18, -6, 34, 40, 44)
-    c.curve_to(-6, 44, -44, 28, -60, -2)
+    _fill(c, None, al, OUT, (0, -84, 0, 50, (0.64, 0.59, 0.54), tawny))
+    c.move_to(-104, 24)                                        # white belly
+    c.curve_to(-70, 40, -30, 32, 10, 20)
+    c.curve_to(-30, 38, -76, 46, -104, 24)
     c.set_source_rgba(*white, al)
     c.fill()
-    c.restore()
-    c.move_to(-112, -20)                                       # body: deep chest, level back, tucked waist
-    c.curve_to(-104, -60, -20, -60, 50, -56)
-    c.curve_to(110, -54, 140, -36, 138, -4)
-    c.curve_to(136, 26, 110, 40, 84, 30)
-    c.curve_to(50, 20, 10, 30, -40, 44)
-    c.curve_to(-80, 54, -116, 40, -118, 10)
-    c.close_path()
-    _fill(c, None, al, OUT, (0, -60, 0, 48, (0.66, 0.60, 0.54), tawny))
-    c.move_to(-100, 36)                                        # white belly
-    c.curve_to(-60, 50, -20, 40, 20, 30)
-    c.curve_to(-10, 46, -60, 58, -100, 36)
+    c.move_to(-150, -48)                                       # white throat down the front of the neck
+    c.curve_to(-134, -18, -120, -2, -110, 12)
+    c.curve_to(-128, -4, -146, -22, -150, -48)
     c.set_source_rgba(*white, al)
     c.fill()
-    c.set_source_rgba(0.30, 0.28, 0.27, al)                    # grizzled black-tipped guard hairs on the back
-    c.set_line_width(4)
-    for i in range(9):
-        bx = -70 + i * 22
-        c.move_to(bx, -56 + 2 * math.sin(i))
-        c.line_to(bx + 6, -48 + 2 * math.sin(i))
+    c.set_source_rgba(0.32, 0.30, 0.29, al)                    # grizzled black-tipped guard hairs on the back
+    c.set_line_width(3.5)
+    for i in range(10):
+        bx = -60 + i * 18
+        by = -52 + 6 * math.sin(i * 0.7) - (2 if i > 6 else 0)
+        c.move_to(bx, by)
+        c.line_to(bx + 5, by + 7)
         c.stroke()
-    for hip, knee, hock, foot, side in g["legs"]:
-        if side > 0:
-            leg(hip, knee, hock, foot, 1.0, hip[0] > 0)
-    c.save()                                                   # neck and head, turning at the shoulders
-    c.translate(-100, -36)
+    c.set_source_rgba(*INK, al)                                # muscle lines: the thigh and the shoulder
+    c.set_line_width(4)
+    c.arc(96, -4, 30, math.pi * 0.95, math.pi * 1.55)
+    c.stroke()
+    c.arc(-84, -2, 24, math.pi * 1.45, math.pi * 2.05)
+    c.stroke()
+    c.save()                                                   # the head turns on the top of the neck
+    c.translate(-138, -78)
     c.rotate(g["head"])
-    hx, hy = -54, -46
-    for j, (ex_, tilt) in enumerate(((22, 0.12), (2, -0.06))):  # long upright pointed ears (far one darker)
+    hx, hy = -22, -16
+    for j, (ex_, tilt) in enumerate(((20, 0.10), (0, -0.08))):  # long upright pointed ears (far one darker)
         c.save()
-        c.translate(hx + ex_, hy - 24)
+        c.translate(hx + ex_, hy - 28)
         c.rotate(tilt + g["ears"] * (0.8 if j else 0.5))
-        c.move_to(-17, 6)
-        c.curve_to(-14, -30, -4, -58, 3, -70)
-        c.curve_to(10, -58, 20, -30, 19, 6)
+        c.move_to(-16, 6)
+        c.curve_to(-13, -26, -4, -50, 2, -60)
+        c.curve_to(9, -50, 18, -26, 17, 6)
         c.close_path()
         _fill(c, tuple(v * (0.78 if j else 1.0) for v in cinna), al, 6)
         c.move_to(-7, 0)
-        c.curve_to(-5, -22, 0, -40, 3, -48)
-        c.curve_to(6, -40, 10, -22, 10, 0)
+        c.curve_to(-5, -20, 0, -36, 2, -42)
+        c.curve_to(5, -36, 9, -20, 9, 0)
         c.close_path()
         c.set_source_rgba(0.98, 0.90, 0.82, al)
         c.fill()
         c.restore()
     sn = g["snout"]
-    opn = 10 * g["pant"] + (14 if g["yuck"] else 0)
-    c.move_to(hx + 36, hy - 26)                                # skull and slender fox-like muzzle
-    c.curve_to(hx + 14, hy - 50, hx - 36, hy - 40, hx - 60, hy - 18)
-    c.curve_to(hx - 84, hy - 8, hx - 110 + sn, hy - 4, hx - 118 + sn, hy + 4)
-    c.curve_to(hx - 118 + sn, hy + 12, hx - 104, hy + 14, hx - 90, hy + 14)
-    c.curve_to(hx - 60, hy + 18, hx - 20, hy + 26, hx + 12, hy + 22)
-    for i in range(3):                                         # cheek ruff
-        c.line_to(hx + 22 + i * 6, hy + 16 - i * 10 + (6 if i % 2 else 0))
-    c.curve_to(hx + 44, hy - 6, hx + 44, hy - 16, hx + 36, hy - 26)
+    opn = 9 * g["pant"] + (13 if g["yuck"] else 0)
+    c.move_to(hx + 34, hy - 6)                                 # a rounded skull and a moderate muzzle
+    c.curve_to(hx + 34, hy - 40, hx - 10, hy - 46, hx - 32, hy - 28)
+    c.curve_to(hx - 50, hy - 16, hx - 70 + sn, hy - 10, hx - 82 + sn, hy - 2)
+    c.curve_to(hx - 88 + sn, hy + 4, hx - 84 + sn, hy + 12, hx - 72, hy + 12)
+    c.curve_to(hx - 44, hy + 16, hx - 10, hy + 26, hx + 14, hy + 22)
+    c.curve_to(hx + 30, hy + 18, hx + 36, hy + 8, hx + 34, hy - 6)
     c.close_path()
-    _fill(c, None, al, OUT, (0, hy - 50, 0, hy + 26, tawny, cinna))
-    c.move_to(hx - 44, hy - 18)                                # pale face mask round the eye
-    c.curve_to(hx - 20, hy - 34, hx + 6, hy - 22, hx - 4, hy - 4)
-    c.curve_to(hx - 20, hy + 4, hx - 40, hy - 4, hx - 44, hy - 18)
+    _fill(c, None, al, OUT, (0, hy - 46, 0, hy + 26, tawny, cinna))
+    c.move_to(hx - 38, hy - 22)                                # pale face mask round the eye
+    c.curve_to(hx - 18, hy - 36, hx + 6, hy - 24, hx - 2, hy - 6)
+    c.curve_to(hx - 16, hy + 2, hx - 34, hy - 6, hx - 38, hy - 22)
     c.set_source_rgba(0.96, 0.88, 0.76, al)
     c.fill()
-    c.move_to(hx - 104, hy + 13)                               # white lips and jaw, edged in black
-    c.curve_to(hx - 64, hy + 17 + opn, hx - 14, hy + 30, hx + 18, hy + 18)
-    c.curve_to(hx - 14, hy + 40 + opn * 0.5, hx - 70, hy + 34 + opn, hx - 104, hy + 13)
+    c.move_to(hx - 74, hy + 11)                                # white lips and jaw, edged in black
+    c.curve_to(hx - 44, hy + 15 + opn, hx - 8, hy + 28, hx + 16, hy + 18)
+    c.curve_to(hx - 10, hy + 36 + opn * 0.5, hx - 52, hy + 30 + opn, hx - 74, hy + 11)
     c.set_source_rgba(*white, al)
     c.fill_preserve()
     c.set_source_rgba(*INK, al)
     c.set_line_width(5)
     c.stroke()
     if opn > 2:                                                # tongue: panting, or out in disgust
-        tl = 10 + 1.4 * opn
-        c.move_to(hx - 82, hy + 20)
-        c.curve_to(hx - 88, hy + 22 + tl, hx - 64, hy + 26 + tl, hx - 62, hy + 22)
+        tl = 8 + 1.3 * opn
+        c.move_to(hx - 58, hy + 18)
+        c.curve_to(hx - 64, hy + 20 + tl, hx - 42, hy + 24 + tl, hx - 40, hy + 20)
         _fill(c, (0.93, 0.47, 0.53), al, 3)
     c.save()                                                   # black nose
-    c.translate(hx - 116 + sn, hy + 2)
+    c.translate(hx - 82 + sn, hy + 1)
     c.scale(1.2, 0.9)
     c.arc(0, 0, 9, 0, 2 * math.pi)
     c.restore()
     c.set_source_rgba(0.08, 0.07, 0.07, al)
     c.fill()
-    ex, ey = hx - 24, hy - 18
+    ex, ey = hx - 18, hy - 18
     shut = (g["yuck"] and abs(g["shake"]) > 0.05) or g["blink"]
     if shut:
         c.set_source_rgba(*INK, al)
         c.set_line_width(5)
-        c.move_to(ex - 11, ey - 3)
+        c.move_to(ex - 10, ey - 3)
         c.line_to(ex, ey + 3)
-        c.line_to(ex + 11, ey - 3)
+        c.line_to(ex + 10, ey - 3)
         c.stroke()
     else:                                                      # an almond amber eye with a dark rim
         c.save()
         c.translate(ex, ey)
-        c.rotate(0.2)
-        c.scale(1.35, 1.0)
-        c.arc(0, 0, 9, 0, 2 * math.pi)
+        c.rotate(0.15)
+        c.scale(1.25, 1.0)
+        c.arc(0, 0, 11, 0, 2 * math.pi)
         c.restore()
-        _fill(c, (0.95, 0.70, 0.22), al, 4)
-        circle(c, ex - 3, ey, 4.5, INK, alpha=al)
-        circle(c, ex - 1.5, ey - 2.5, 1.8, (1, 1, 1), alpha=al)
-    c.set_source_rgba(*INK, al)                                # dark line from the eye toward the muzzle
-    c.set_line_width(4)
-    c.move_to(ex - 12, ey + 3)
-    c.line_to(ex - 26, ey + 10)
+        _fill(c, (0.97, 0.74, 0.24), al, 4)
+        circle(c, ex - 3, ey + 1, 6, INK, alpha=al)
+        circle(c, ex - 1, ey - 2.5, 2.4, (1, 1, 1), alpha=al)
+    brow = -4 if g["yuck"] else (3 * g["sn"])                  # an expressive brow: curious, or scrunched
+    c.set_source_rgba(*INK, al)
+    c.set_line_width(5)
+    c.move_to(ex - 14, ey - 13 + brow)
+    c.curve_to(ex - 6, ey - 18, ex + 6, ey - 18, ex + 13, ey - 12 - brow)
+    c.stroke()
+    c.set_line_width(4)                                        # dark line from the eye toward the muzzle
+    c.move_to(ex - 13, ey + 4)
+    c.line_to(ex - 22, ey + 10)
     c.stroke()
     c.restore()
     c.restore()
