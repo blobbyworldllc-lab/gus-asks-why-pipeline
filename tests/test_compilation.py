@@ -152,3 +152,65 @@ def test_layout_skips_shorts_buttons_only_for_chapters(monkeypatch):
     assert any("Shorts buttons" in p for p in fr.problems())
     monkeypatch.setenv("CODEART_CHAPTER", "1")
     assert not any("Shorts buttons" in p for p in fr.problems())
+
+
+def test_first_compilation_is_one_wide_animated_film():
+    """Owner 2026-12-29: "Needs to be animated more not a copy of the shorts joined together"."""
+    plan, specs = _first()
+    assert plan["film"] is True
+    assert plan["_intro"]["wide"] and plan["_outro"]["wide"]          # intro and recap are drawn scenes, not cards
+    assert all(s["wide"] for s in specs)
+    bad = copy.deepcopy(specs)
+    del bad[3]["wide"]
+    assert any("not drawn wide" in p for p in compilation.problems(plan, bad, used=set()))
+    changed = copy.deepcopy(plan)
+    changed["_outro"]["lines"][0] += " Wow."
+    assert compilation.plan_hash(changed, specs) != compilation.plan_hash(plan, specs)
+
+
+def test_each_chapter_has_its_own_set_and_real_drawn_animals():
+    import importlib
+    themes = [s["stage"]["theme"] for s in _first()[1]]
+    assert len(set(themes)) >= 8                                       # not one reef set five times
+    sys.path.insert(0, str(ROOT / "codeart" / "topics"))
+    import stage
+    import generic
+    for name in ("horned_lizard", "coyote", "skunk", "mantis_shrimp", "ink_blob", "sea_cucumber"):
+        assert name in stage.DRAWN
+    for t in ("seagrass", "deepsea", "coral", "kelp", "rubble", "river"):
+        assert t in generic.BACKDROPS and t in generic.UNDERWATER or t == "river"
+    used = {b.get("emoji") for s in _first()[1] for part in s["stage"].values() if isinstance(part, dict)
+            for b in part.get("beats", []) if b.get("do") == "enter"}
+    assert {"draw:horned_lizard", "draw:coyote", "draw:skunk", "draw:mantis_shrimp", "draw:ink_blob"} <= used
+
+
+def test_wide_frames_are_16_by_9(monkeypatch):
+    import importlib
+    import subprocess as sp
+    out = sp.run([sys.executable, "-c", "import draw; print(draw.W, draw.H)"], cwd=str(ROOT / "codeart"),
+                 env={**__import__("os").environ, "CODEART_WIDE": "1"}, capture_output=True, text=True)
+    assert out.stdout.split() == ["1920", "1080"]
+    out = sp.run([sys.executable, "-c", "import draw; print(draw.W, draw.H)"], cwd=str(ROOT / "codeart"),
+                 env={k: v for k, v in __import__("os").environ.items() if k != "CODEART_WIDE"}, capture_output=True,
+                 text=True)
+    assert out.stdout.split() == ["1080", "1920"]                    # Shorts stay vertical
+
+
+def test_film_joins_scenes_with_no_cards(tmp_path):
+    import shutil
+    import subprocess as sp
+    import longform
+    if not shutil.which("ffmpeg"):
+        return
+    vids = []
+    for i, col in enumerate(("red", "blue")):
+        v = tmp_path / f"v{i}.mp4"
+        sp.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", f"color={col}:s=1920x1080:d=11:r=30",
+                "-f", "lavfi", "-i", "sine=frequency=440:duration=11", "-shortest", "-c:v", "libx264", "-c:a", "aac",
+                str(v)], check=True)
+        vids.append(v)
+    built = longform.film([{"title": "Intro", "video": str(vids[0])}, {"title": "Why?", "video": str(vids[1])}],
+                          tmp_path / "out", [(vids[0], 1.0), (vids[1], 1.0)], "Weapons that sound fake", {})
+    assert [m[1] for m in built["chapters"]] == ["Intro", "Why?"] and built["chapters"][1][0] >= 10
+    assert 21.5 <= built["seconds"] <= 22.5                            # the two scenes and nothing else
+    assert Path(built["thumb"]).exists()

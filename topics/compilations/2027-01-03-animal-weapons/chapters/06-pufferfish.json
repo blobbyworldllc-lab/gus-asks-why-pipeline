@@ -13,7 +13,7 @@
   "And if a fish bites anyway, a pufferfish is full of a poison up to 1,200 times deadlier than cyanide. That's why it blows up like a balloon: a puffed-up, poison ball is one meal no fish wants."
  ],
  "stage": {
-  "theme": "reef",
+  "theme": "coral",
   "hook": {
    "gus_mood": "smile",
    "gus_arm": "shrug",
@@ -22,9 +22,9 @@
      "do": "enter",
      "id": "puff",
      "emoji": "🐡",
-     "x": 600,
-     "y": 1000,
-     "size": 300,
+     "x": 960,
+     "y": 621,
+     "size": 338,
      "at": 0.0
     },
     {
@@ -32,26 +32,26 @@
      "id": "puff",
      "text": "PUFFERFISH",
      "at": 0.0,
-     "dy": -130
+     "dy": -156
     },
     {
      "do": "note",
      "text": "WHY BLOW UP LIKE A BALLOON?",
-     "x": 330,
-     "y": 460,
+     "x": 490,
+     "y": 300,
      "style": "question",
-     "size": 68,
-     "max_w": 480,
+     "size": 54,
+     "max_w": 520,
      "at": 0.0
     },
     {
      "do": "note",
      "text": "NEVER SWALLOWED",
-     "x": 610,
-     "y": 1320,
+     "x": 1200,
+     "y": 906,
      "style": "pop",
-     "size": 72,
-     "max_w": 560,
+     "size": 44,
+     "max_w": 1150,
      "say": "never"
     }
    ]
@@ -62,9 +62,9 @@
      "do": "enter",
      "id": "big",
      "emoji": "🐟",
-     "x": 880,
-     "y": 560,
-     "size": 300,
+     "x": 1560,
+     "y": 520,
+     "size": 364,
      "from": "right",
      "say": "big"
     },
@@ -73,16 +73,24 @@
      "id": "big",
      "text": "BIG FISH",
      "say": "hunting",
-     "dy": -140
+     "dy": -169
+    },
+    {
+     "do": "move",
+     "id": "puff",
+     "x": 900,
+     "y": 621,
+     "say": "slowly",
+     "dur": 1.6
     },
     {
      "do": "note",
      "text": "CAN'T OUTRUN IT",
-     "x": 610,
-     "y": 1320,
+     "x": 1200,
+     "y": 906,
      "style": "pop",
-     "size": 72,
-     "max_w": 560,
+     "size": 44,
+     "max_w": 1150,
      "say": "outrun"
     }
    ]
@@ -99,21 +107,21 @@
     {
      "do": "note",
      "text": "GULPS WATER",
-     "x": 610,
-     "y": 1320,
+     "x": 1200,
+     "y": 906,
      "style": "pop",
-     "size": 72,
-     "max_w": 560,
+     "size": 44,
+     "max_w": 1150,
      "say": "water"
     },
     {
      "do": "note",
      "text": "AGAIN AND AGAIN",
-     "x": 610,
-     "y": 1470,
+     "x": 490,
+     "y": 266,
      "style": "pop",
-     "size": 72,
-     "max_w": 560,
+     "size": 46,
+     "max_w": 470,
      "say": "again"
     }
    ]
@@ -121,24 +129,29 @@
   "middle3": {
    "gus_mood": "smile",
    "gus_arm": "up",
+   "focus": [
+    960,
+    640,
+    1.08
+   ],
    "beats": [
     {
      "do": "move",
      "id": "puff",
-     "x": 600,
-     "y": 960,
-     "size": 480,
+     "x": 960,
+     "y": 551,
+     "size": 470,
      "say": "swells",
      "dur": 1.4
     },
     {
      "do": "note",
      "text": "SEVERAL TIMES ITS SIZE",
-     "x": 610,
-     "y": 1320,
+     "x": 1200,
+     "y": 906,
      "style": "pop",
-     "size": 72,
-     "max_w": 600,
+     "size": 44,
+     "max_w": 1150,
      "say": "several"
     },
     {
@@ -146,7 +159,7 @@
      "id": "big",
      "to": "puff",
      "say": "bite",
-     "reach": 0.35,
+     "reach": 0.3,
      "dur": 1.0
     }
    ]
@@ -158,11 +171,11 @@
     {
      "do": "note",
      "text": "1,200 TIMES DEADLIER THAN CYANIDE",
-     "x": 440,
-     "y": 580,
+     "x": 490,
+     "y": 266,
      "style": "pop",
-     "size": 60,
-     "max_w": 600,
+     "size": 42,
+     "max_w": 470,
      "say": "cyanide"
     },
     {
@@ -175,18 +188,32 @@
     {
      "do": "note",
      "text": "ONE MEAL NO FISH WANTS",
-     "x": 610,
-     "y": 1360,
+     "x": 1200,
+     "y": 900,
      "style": "answer",
-     "size": 72,
-     "max_w": 560,
+     "size": 40,
+     "max_w": 1150,
      "say": "wants"
+    },
+    {
+     "do": "bite",
+     "id": "big",
+     "to": "puff",
+     "say": "bites",
+     "dur": 0.9
+    },
+    {
+     "do": "squeeze",
+     "id": "puff",
+     "say": "blows",
+     "dur": 1.2
     }
    ]
-  }
+  },
+  "acting": true
  },
  "draw": {
-  "theme": "ocean",
+  "theme": "coral",
   "hook": {
    "emoji": "🐡",
    "question": "WHY BLOW UP LIKE A BALLOON?"
@@ -222,5 +249,6 @@
   "payoff": 4
  },
  "chapter": true,
- "description": "Why does the pufferfish blow up like a balloon?"
+ "description": "Why does the pufferfish blow up like a balloon?",
+ "wide": true
 }

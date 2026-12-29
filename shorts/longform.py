@@ -22,6 +22,7 @@ import textwrap
 from pathlib import Path
 
 W, H, FPS = 1920, 1080, 30
+UW, UH = 3840, 2160          # owner rule 2026-12-29: long videos in 4K (16:9 MainVideo)
 FADE = 0.4
 
 
@@ -205,6 +206,65 @@ def build(chapters: list[dict], intro: str, outro: str, title: str, out_dir: Pat
     _run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", "-movflags", "+faststart", str(mp4)])
     thumb = thumbnail(out_dir / "thumb.png", style.get("thumb_title", title), Path(chapters[0]["video"]) if chapters else None,
                       style)
+    return {"mp4": str(mp4), "thumb": str(thumb), "chapters": marks, "seconds": round(seconds(mp4), 1)}
+
+
+def segment(video: Path, out: Path) -> float:
+    """A wide (16:9) drawn scene as it is, with a short fade in and out, re-encoded so all segments join cleanly."""
+    dur = seconds(video)
+    _run(["ffmpeg", "-y", "-i", str(video), "-filter_complex",
+          f"[0:v]scale={UW}:{UH}:flags=lanczos,setsar=1,fade=t=in:st=0:d={FADE},fade=t=out:st={dur - FADE:.3f}:d={FADE},format=yuv420p[v];"
+          f"[0:a]aresample=48000,aformat=channel_layouts=stereo[a]",
+          "-map", "[v]", "-map", "[a]", "-r", str(FPS), "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+          "-c:a", "aac", "-b:a", "160k", str(out)])
+    return dur
+
+
+def collage(path: Path, frames: list[tuple[Path, float]], words: str, style: dict) -> Path:
+    """1280x720 thumbnail: three action frames side by side, a few huge words across the bottom."""
+    from PIL import Image, ImageDraw
+    img = Image.new("RGB", (1280, 720), style.get("bg", (20, 24, 40)))
+    w = 1280 // max(1, len(frames))
+    for i, (video, t) in enumerate(frames):
+        fr = path.with_name(f"_thumb{i}.png")
+        try:
+            _run(["ffmpeg", "-y", "-ss", f"{t:.2f}", "-i", str(video), "-frames:v", "1", str(fr)])
+            f = Image.open(fr).convert("RGB")
+            f = f.resize((int(f.width * 720 / f.height), 720))
+            left = (f.width - w) // 2
+            img.paste(f.crop((left, 0, left + w, 720)), (i * w, 0))
+        except (subprocess.CalledProcessError, OSError):
+            pass
+    d = ImageDraw.Draw(img)
+    for i in range(1, len(frames)):
+        d.line([(i * w, 0), (i * w, 720)], fill=(255, 255, 255), width=8)
+    f = _font(style.get("font_bold"), 108)
+    lines = _wrap(d, words.upper(), f, 1200)[:2]
+    y = 720 - 40 - len(lines) * 118
+    d.rectangle([0, y - 20, 1280, 720], fill=(0, 0, 0))
+    for ln in lines:
+        tw = d.textlength(ln, font=f)
+        d.text(((1280 - tw) / 2, y), ln, font=f, fill=style.get("accent", (255, 196, 0)))
+        y += 118
+    img.save(path)
+    return path
+
+
+def film(scenes: list[dict], out_dir: Path, thumb_frames: list[tuple[Path, float]], thumb_words: str,
+         style: dict) -> dict:
+    """One continuous animated film from wide drawn scenes (owner 2026-12-29: "not a copy of the shorts joined
+    together"): no title cards; each scene starts a YouTube chapter. scenes: [{"title", "video"}]."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    segs, marks, t = [], [], 0.0
+    for i, sc in enumerate(scenes):
+        segs.append(out_dir / f"s{i:03d}.mp4")
+        marks.append((int(t), sc["title"]))
+        t += segment(Path(sc["video"]), segs[-1])
+    lst = out_dir / "list.txt"
+    lst.write_text("".join(f"file '{x.resolve()}'\n" for x in segs))
+    mp4 = out_dir / "long.mp4"
+    _run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", "-movflags", "+faststart", str(mp4)])
+    thumb = collage(out_dir / "thumb.png", thumb_frames, thumb_words, style)
     return {"mp4": str(mp4), "thumb": str(thumb), "chapters": marks, "seconds": round(seconds(mp4), 1)}
 
 

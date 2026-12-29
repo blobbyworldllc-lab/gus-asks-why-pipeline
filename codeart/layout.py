@@ -18,11 +18,12 @@ from __future__ import annotations
 
 import os
 
-from draw import H, W
+from draw import H, SCALE, W
 
 UI_ZONES = (("Shorts buttons (right 15%, 55-85% height)", (W * 0.85, H * 0.55, W, H * 0.85)),
             ("Shorts title bar (bottom 20%)", (0, H * 0.80, W, H)))
 MARGIN = 8
+SAFE16 = 0.10     # owner rule 2026-12-29: on 16:9, text stays 10% in from every edge (TV overscan)
 VIS_MIN = 0.6
 TOL = 2.0          # overlaps of a couple of pixels (anti-aliasing) are ignored
 
@@ -45,7 +46,7 @@ class Frame:
         self.film = False
 
     def add(self, c, name, kind, x0, y0, x1, y1, vis=1.0, group=None, rides=False):
-        pts = [c.user_to_device(x, y) for x, y in ((x0, y0), (x1, y0), (x0, y1), (x1, y1))]
+        pts = [tuple(v / SCALE for v in c.user_to_device(x, y)) for x, y in ((x0, y0), (x1, y0), (x0, y1), (x1, y1))]
         xs, ys = [p[0] for p in pts], [p[1] for p in pts]
         box = (min(xs), min(ys), max(xs), max(ys))
         self.items.append({"name": name, "kind": kind, "box": box, "vis": vis, "group": group or name, "rides": rides})
@@ -60,8 +61,12 @@ class Frame:
             if self.film and (it["kind"] == "emoji" or it.get("rides")):
                 continue          # film camera: a character may run off the edge or under a caption, like a movie
             x0, y0, x1, y1 = it["box"]
-            if x0 < MARGIN or y0 < MARGIN or x1 > W - MARGIN or y1 > H - MARGIN:
+            e = 0.5 if SCALE > 1 else 0.0          # 4K: device pixels divided back can land a hair over
+            if x0 < MARGIN - e or y0 < MARGIN - e or x1 > W - MARGIN + e or y1 > H - MARGIN + e:
                 out.append(f"{it['name']} leaves the frame {_fmt(it['box'])}")
+            if W > H and it["kind"] == "text" and not it.get("rides") and (
+                    x0 < SAFE16 * W - TOL or y0 < SAFE16 * H - TOL or x1 > (1 - SAFE16) * W + TOL or y1 > (1 - SAFE16) * H + TOL):
+                out.append(f"{it['name']} is outside the 16:9 safe zone (10% in from every edge) {_fmt(it['box'])}")
             # a chapter of a long video plays in a 16:9 frame, where the Shorts buttons and title bar never sit
             for zname, z in (() if os.environ.get("CODEART_CHAPTER") == "1" else UI_ZONES):
                 if _overlap(it["box"], z) > TOL:

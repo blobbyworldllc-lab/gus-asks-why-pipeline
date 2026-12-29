@@ -2,8 +2,8 @@
  "slug": "2027-01-03-animal-weapons",
  "title": "Why Do These 10 Animals Have Such Weird Weapons?",
  "thumb_title": "10 Animals With Weapons That Sound Fake",
- "intro": "This lizard fires blood out of its eyes, straight at a coyote's face. And it's only number one. By number ten, a shrimp throws a punch faster than you can blink.",
- "outro": "Blood from the eyes, sticky tubes, a stink spray, a slime net, a boiling bomb, a spiky balloon, an electric shock, an ink cloud, a water bullet and a super punch. Which one would you want? Tell us in the comments.",
+ "intro": "Ten animals, ten weapons that sound made up, and every one is real. This lizard fires blood out of its eyes, straight at a coyote's face. And it's only number one. By number ten, a shrimp throws a punch faster than you can blink.",
+ "outro": "Blood from the eyes, sticky tubes, a stink spray, a slime net and a boiling bomb. A puffed-up balloon, an electric shock, an ink cloud, a water bullet and a super punch. Which one would you want? Tell us in the comments.",
  "chapters": [
   "01-horned-lizard.json",
   "02-sea-cucumber.json",
@@ -15,18 +15,6 @@
   "08-octopus.json",
   "09-archerfish.json",
   "10-mantis-shrimp.json"
- ],
- "recap": [
-  "Horned lizard: blood from its eyes",
-  "Sea cucumber: sticky tubes",
-  "Skunk: a stink spray it aims",
-  "Hagfish: a slime net",
-  "Bombardier beetle: a boiling bomb",
-  "Pufferfish: a spiky balloon",
-  "Electric eel: an 860-volt shock",
-  "Octopus: an ink cloud",
-  "Archerfish: a water bullet",
-  "Mantis shrimp: a 50 mph punch"
  ],
  "tags": [
   "animals",
@@ -91,5 +79,23 @@
     "Thumbnail: one big action moment and 3-4 words"
    ]
   }
+ ],
+ "film": true,
+ "intro_scene": "intro.json",
+ "outro_scene": "outro.json",
+ "thumb_words": "Weapons that sound fake",
+ "thumb_frames": [
+  [
+   "01-horned-lizard",
+   30.5
+  ],
+  [
+   "06-pufferfish",
+   26.0
+  ],
+  [
+   "07-electric-eel",
+   27.0
+  ]
  ]
 }

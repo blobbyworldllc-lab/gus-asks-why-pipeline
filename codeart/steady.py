@@ -27,14 +27,15 @@ def reset() -> None:
 
 
 def note(c, label: str) -> None:
-    xx, _, _, _, x0, y0 = c.get_matrix()
+    from draw import SCALE
+    xx, _, _, _, x0, y0 = (v / SCALE for v in c.get_matrix())
     CAM.append((label, round(xx, 5), round(x0, 2), round(y0, 2)))
 
 
 def check(track: list, step: int = 1) -> list[str]:
     """track: [(frame, scene, [(label, zoom, x0, y0), ...]), ...] in frame order. step = frames between entries."""
     series: dict = {}
-    for f, scene, cams in track:
+    for f, scene, cams, *_ in track:
         seen: dict = {}
         for label, k, x0, y0 in cams:
             n = seen.get(label, 0)

@@ -23,8 +23,9 @@ import cairo
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from draw import H, W, caption  # noqa: E402
+from draw import H, SCALE, W, caption  # noqa: E402
 import steady  # noqa: E402
+import acting  # noqa: E402
 import styles  # noqa: E402
 from scenes import PAINTERS, SceneTime  # noqa: E402
 import tts  # noqa: E402
@@ -205,7 +206,7 @@ def render_frame(i: int):
 
 def luma(data: bytes) -> float:
     """Mean brightness of a frame (for steady.flashes)."""
-    return float(np.frombuffer(data, np.uint8).reshape(H, W, 4)[::12, ::12, :3].mean())
+    return float(np.frombuffer(data, np.uint8).reshape(H * SCALE, W * SCALE, 4)[::12 * SCALE, ::12 * SCALE, :3].mean())
 
 
 def steady_report(track: list, lum: list, out: Path, step: int = 1) -> list:
@@ -215,9 +216,17 @@ def steady_report(track: list, lum: list, out: Path, step: int = 1) -> list:
     return probs
 
 
+def acting_report(track: list, out: Path, step: int = 1) -> list:
+    """Owner 2026-12-29: animate the characters a lot more. Written for run.check (scripts with "acting")."""
+    probs, lv = acting.check(track, FPS, step)
+    (out / "acting.json").write_text(json.dumps({"passed": not probs, "problems": probs, **lv}, indent=1))
+    return probs
+
+
 def _frame(i: int):
     T = i / FPS
     steady.reset()
+    acting.reset()
     scenes = _G["scenes"]
     k = 0
     while k + 1 < len(scenes) and T >= scenes[k + 1]["start"]:
@@ -231,9 +240,10 @@ def _frame(i: int):
     env = _G["env"]
     st = SceneTime(t=t, dur=sc["dur"], sent=sent, sp=min(1, max(0, (t - s0) / max(sd, 0.1))), sstart=sc["sstart"],
                    talk=float(env[min(i, len(env) - 1)]), T=T, sc=sc)
-    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
+    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W * SCALE, H * SCALE)
     c = SafeContext(surf)
     c.set_antialias(cairo.ANTIALIAS_BEST)
+    c.scale(SCALE, SCALE)                            # 4K: the same drawing, rendered finer
     PAINTERS[sc["painter"]](c, st)
     if _G.get("style") == "sketch":                  # whiteboard look: the picture becomes marker line art
         surf.flush()
@@ -246,12 +256,12 @@ def _frame(i: int):
             break
     surf.flush()
     cues = [(sc["start"] + ct, name) for ct, name in st.cues]
-    return bytes(surf.get_data()), cues, (i, k, list(steady.CAM))
+    return bytes(surf.get_data()), cues, (i, k, list(steady.CAM), list(acting.MOTION))
 
 
 def still(i, path):
     data = render_frame(i)[0]
-    surf = cairo.ImageSurface.create_for_data(bytearray(data), cairo.FORMAT_ARGB32, W, H)
+    surf = cairo.ImageSurface.create_for_data(bytearray(data), cairo.FORMAT_ARGB32, W * SCALE, H * SCALE)
     surf.write_to_png(str(path))
 
 
@@ -504,6 +514,11 @@ def main():
         if shaky:
             print(f"SHAKE PROBLEM: {shaky[0]}", flush=True)
             sys.exit(3)
+        if script.get("acting"):
+            stiff = acting_report(track, out, step=3)
+            if stiff:
+                print(f"STIFF PROBLEM: {stiff[0]}", flush=True)
+                sys.exit(3)
         print("layout check passed (steady camera too)", flush=True)
         return
     if a.stills:
@@ -514,7 +529,7 @@ def main():
         print("stills written", flush=True)
         return
     vid = out / "video_only.mp4"
-    enc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgra", "-s", f"{W}x{H}",
+    enc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgra", "-s", f"{W * SCALE}x{H * SCALE}",
                             "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "18",
                             "-pix_fmt", "yuv420p", str(vid)], stdin=subprocess.PIPE)
     cues, track, lum = [], [], []
@@ -529,6 +544,8 @@ def main():
     enc.stdin.close()
     enc.wait()
     steady_report(track, lum, out)
+    if script.get("acting"):
+        acting_report(track, out)
     audio = mix(voice, total, scenes, cues, out)
     final = out / f"{script['id']}.mp4"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(vid), "-i", str(audio), "-c:v", "copy", "-c:a", "aac",

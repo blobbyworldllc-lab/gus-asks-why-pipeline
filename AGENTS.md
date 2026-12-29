@@ -28,6 +28,25 @@ fix the code. Tests in tests/ pin most of them.
    0.3 s (`codeart/run.py ending`).
 7. **Subjects fill the frame** (top Shorts do): the subject takes at least half the frame; no big empty band.
 8. Gus Asks Why is NOT a kids channel. No duplicate topics (check posted and queued first).
+9. **Animated a lot, not pictures moving a little** (owner 2026-12-29: "the animations are still pictures that
+   are moving a little bit here and there. We just want to increase the animation level"). Bodies act: wind-up
+   before an action, squash and stretch, follow-through on landing, hit wobble, limbs and jointed parts moving
+   (e.g. the mantis shrimp's club cocks, locks and swings). Scripts with "acting" in the stage block also get
+   idle acting between beats. Enforced: `codeart/acting.py` fails a video whose characters stand still over
+   2.5 s or move under 45% of the time (`acting.json`, checked by `run.check` and `--layout-check`).
+10. **What we say is what the animation does, at that moment** (owner 2026-12-29: "You have to show the shell
+   crack ... what we are talking exactly is what the animation is doing"). Every action word the narration says
+   (hits, cracks, sprays, swallows, pops ...) is acted out by a beat on it or within 3 words of it, and the action
+   keeps going and evolving (cracks spread, then the shell breaks). Enforced for "acting" scripts:
+   `codeart/topics/stage.py::unacted`, called by `link`; beats `crack`, `break`, `bubbles` show damage.
+11. **4K, sizes proportional, safe zones** (owner 2026-12-29, universal for Shorts and long videos): long videos
+   are 3840 x 2160 (16:9, "MainVideo"), Shorts 2160 x 3840 (9:16, "YouTubeShort"), 30 fps. Never hardcode pixel
+   sizes: fonts, padding and shapes come from the frame's width and height (in Remotion, from useVideoConfig(),
+   e.g. fontSize: Math.round(height * 0.05)) so the same design scales cleanly between 16:9 and 9:16. Text stays
+   in safe zones: at least 10% in from every edge on 16:9; on 9:16 nothing important in the bottom 20% or the
+   right 15% (the Shorts buttons and title). The code engine draws in 1920 x 1080 / 1080 x 1920 units and renders
+   them `draw.SCALE` times finer (run.py sets 2 = 4K); `shorts/longform.py::segment` joins long videos at
+   3840 x 2160; `codeart/layout.py` keeps text out of the Shorts UI zones.
 
 ## Owner feedback is baked in (owner 2026-12-28: "how can we make sure this is baked into every video?")
 - `FEEDBACK_CHECKLIST.md` lists every note the owner has given and the check that enforces it (Auto = code

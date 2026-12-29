@@ -195,7 +195,8 @@ def stage_scenes(spec: dict) -> list[dict]:
         for k in ("focus", "gus_mood", "gus_arm"):
             if part.get(k) is not None:
                 sc[k] = part[k]
-        for k in ("water_y", "branch", "movie", "movie_zoom", "movie_y", "gus_at", "gus_walk_in"):  # same every scene
+        for k in ("water_y", "branch", "movie", "movie_zoom", "movie_y", "movie_cy", "gus_at", "gus_walk_in",
+                  "acting"):  # same every scene
             if st.get(k) is not None:
                 sc[k] = st[k]
         out.append(sc)
@@ -236,6 +237,7 @@ def build_script(spec: dict) -> dict:
                 "tags": spec.get("tags", []), "sources": spec.get("sources", []), "place": None,
                 "theme": spec["stage"].get("theme", d.get("theme", "sky")), "scenes": scenes,
                 **({"style": spec["style"]} if spec.get("style") else {}),
+                **({"acting": True} if spec["stage"].get("acting") else {}),
                 # last 0.5 s dissolves into frame 0; a chapter of a long video (spec "chapter") ends on its own
                 # last frame instead, so the long video never shows a chapter's opening shot twice
                 **({"loop": True} if not spec["stage"].get("end_card") and not spec.get("chapter") else {}),
@@ -340,6 +342,13 @@ def check(out: Path, work: Path, chapter: bool = False) -> None:
     elif not qc.get("under_60s"):
         problems.append(f"too long: {qc.get('duration_s')} s")
     problems += ending(out)
+    aj = work / "acting.json"
+    if (work.parent / "code_script.json").exists() and json.loads((work.parent / "code_script.json").read_text()).get("acting"):
+        if not aj.exists():
+            problems.append("acting.json missing: can't prove the characters are animated")
+        elif not json.loads(aj.read_text()).get("passed"):
+            problems.append("the characters are too stiff (owner: animate them more, not pictures moving a little): "
+                            + "; ".join(json.loads(aj.read_text())["problems"][:2]))
     sj = work / "steady.json"
     if not sj.exists():
         problems.append("steady.json missing: can't prove the picture doesn't shake")
@@ -391,6 +400,12 @@ def render(spec: dict, work: Path) -> Path:
         os.environ["CODEART_CHAPTER"] = "1"
     else:
         os.environ.pop("CODEART_CHAPTER", None)
+    # owner rule 2026-12-29: 4K (draw.SCALE). The whiteboard style filters the picture at its drawn size: 1080p.
+    os.environ["CODEART_SCALE"] = "1" if script.get("style") == "sketch" else os.environ.get("UHD_SCALE", "2")
+    if spec.get("wide"):               # a long video's chapter drawn at 1920 x 1080 (draw.py)
+        os.environ["CODEART_WIDE"] = "1"
+    else:
+        os.environ.pop("CODEART_WIDE", None)
     try:
         subprocess.run(cmd, check=True, env=dict(os.environ, PYTHONPATH=str(HERE)))
     except subprocess.CalledProcessError:

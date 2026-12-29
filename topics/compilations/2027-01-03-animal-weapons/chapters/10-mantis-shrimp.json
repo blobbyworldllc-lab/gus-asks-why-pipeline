@@ -13,7 +13,7 @@
   "The strike is so fast the water rips into bubbles, and when they pop they hit the shell a second time. That's how it smashes shells: two hits from one punch."
  ],
  "stage": {
-  "theme": "reef",
+  "theme": "rubble",
   "hook": {
    "gus_mood": "smile",
    "gus_arm": "shrug",
@@ -21,19 +21,19 @@
     {
      "do": "enter",
      "id": "shrimp",
-     "emoji": "🦐",
-     "x": 560,
-     "y": 960,
-     "size": 380,
+     "emoji": "draw:mantis_shrimp",
+     "x": 900,
+     "y": 566,
+     "size": 442,
      "at": 0.0
     },
     {
      "do": "enter",
      "id": "snail",
-     "emoji": "🐌",
-     "x": 880,
-     "y": 780,
-     "size": 230,
+     "emoji": "🐚",
+     "x": 1460,
+     "y": 669,
+     "size": 247,
      "at": 0.0
     },
     {
@@ -41,58 +41,129 @@
      "id": "shrimp",
      "text": "MANTIS SHRIMP",
      "at": 0.0,
-     "dy": -150
+     "dy": -182
     },
     {
      "do": "note",
      "text": "SMASH OPEN A SHELL?",
-     "x": 330,
-     "y": 460,
+     "x": 490,
+     "y": 300,
      "style": "question",
-     "size": 68,
-     "max_w": 480,
+     "size": 54,
+     "max_w": 520,
      "at": 0.0
+    },
+    {
+     "do": "dart",
+     "id": "shrimp",
+     "to": "snail",
+     "reach": 0.35,
+     "say": "punches"
     },
     {
      "do": "note",
      "text": "JUST PUNCHES",
-     "x": 610,
-     "y": 1320,
+     "x": 1200,
+     "y": 906,
      "style": "pop",
-     "size": 72,
-     "max_w": 560,
+     "size": 44,
+     "max_w": 1150,
      "say": "punches"
+    },
+    {
+     "do": "enter",
+     "id": "archer",
+     "emoji": "draw:archerfish",
+     "x": 1650,
+     "y": 420,
+     "size": 221,
+     "from": "right",
+     "say": "archerfish"
+    },
+    {
+     "do": "spray",
+     "id": "archer",
+     "x": 1990,
+     "y": 330,
+     "color": "water",
+     "say": "hits"
+    },
+    {
+     "do": "exit",
+     "id": "archer",
+     "to": "right",
+     "say": "away",
+     "dur": 0.7
     }
    ]
   },
   "middle": {
    "beats": [
     {
+     "do": "move",
+     "id": "snail",
+     "x": 1480,
+     "y": 669,
+     "hop": 40,
+     "dur": 0.5,
+     "say": "hides"
+    },
+    {
      "do": "note",
      "text": "HARD SHELL",
-     "x": 610,
-     "y": 1320,
+     "x": 1200,
+     "y": 906,
      "style": "pop",
-     "size": 72,
-     "max_w": 560,
+     "size": 44,
+     "max_w": 1150,
      "say": "hides"
+    },
+    {
+     "do": "enter",
+     "id": "crab",
+     "emoji": "🦀",
+     "x": 1740,
+     "y": 710,
+     "size": 169,
+     "from": "right",
+     "say": "shell"
+    },
+    {
+     "do": "dart",
+     "id": "crab",
+     "to": "snail",
+     "reach": 0.5,
+     "say": "hunters"
+    },
+    {
+     "do": "exit",
+     "id": "crab",
+     "to": "right",
+     "say": "give",
+     "dur": 0.7
     },
     {
      "do": "move",
      "id": "shrimp",
-     "x": 500,
-     "y": 970,
+     "x": 860,
+     "y": 566,
      "say": "pulls",
      "dur": 0.9
     },
     {
+     "do": "act",
+     "id": "shrimp",
+     "pose": "cock",
+     "say": "locks"
+    },
+    {
      "do": "note",
      "text": "LOCKS ITS CLUB",
-     "x": 610,
-     "y": 1470,
+     "x": 490,
+     "y": 266,
      "style": "pop",
-     "size": 72,
-     "max_w": 560,
+     "size": 46,
+     "max_w": 470,
      "say": "locks"
     }
    ]
@@ -109,24 +180,24 @@
     {
      "do": "panel",
      "kind": "mantis_spring",
-     "x": 300,
-     "y": 560,
-     "r": 190,
+     "x": 400,
+     "y": 470,
+     "r": 145,
      "dur": 3.4,
      "say": "spring",
      "point": [
-      520,
-      960
+      1020,
+      700
      ]
     },
     {
      "do": "note",
      "text": "LIKE A SLINGSHOT",
-     "x": 610,
-     "y": 1320,
+     "x": 1200,
+     "y": 906,
      "style": "pop",
-     "size": 72,
-     "max_w": 560,
+     "size": 44,
+     "max_w": 1150,
      "say": "slingshot"
     }
    ]
@@ -139,29 +210,36 @@
      "do": "kick",
      "id": "shrimp",
      "to": "snail",
-     "x": 880,
-     "y": 640,
+     "x": 1620,
+     "y": 620,
+     "reach": 0.5,
      "say": "flies"
     },
     {
      "do": "note",
      "text": "23 METERS A SECOND",
-     "x": 610,
-     "y": 1320,
+     "x": 490,
+     "y": 266,
      "style": "pop",
-     "size": 76,
-     "max_w": 560,
+     "size": 46,
+     "max_w": 470,
      "say": "meters"
     },
     {
      "do": "note",
      "text": "50 MILES AN HOUR",
-     "x": 610,
-     "y": 1470,
+     "x": 1200,
+     "y": 906,
      "style": "pop",
-     "size": 80,
-     "max_w": 560,
+     "size": 44,
+     "max_w": 1150,
      "say": "miles"
+    },
+    {
+     "do": "crack",
+     "id": "snail",
+     "level": 1,
+     "say": "cracks"
     }
    ]
   },
@@ -170,35 +248,65 @@
    "gus_arm": "point",
    "beats": [
     {
-     "do": "blast",
-     "id": "snail",
-     "say": "bubbles"
-    },
-    {
      "do": "note",
      "text": "BUBBLES HIT A SECOND TIME",
-     "x": 380,
-     "y": 640,
+     "x": 490,
+     "y": 266,
      "style": "pop",
-     "size": 72,
-     "max_w": 480,
+     "size": 46,
+     "max_w": 470,
      "say": "second"
     },
     {
      "do": "note",
      "text": "TWO HITS FROM ONE PUNCH",
-     "x": 610,
-     "y": 1360,
+     "x": 1200,
+     "y": 900,
      "style": "answer",
-     "size": 72,
-     "max_w": 560,
+     "size": 40,
+     "max_w": 1150,
      "say": "punch"
+    },
+    {
+     "do": "dart",
+     "id": "shrimp",
+     "to": "snail",
+     "reach": 0.2,
+     "say": "strike"
+    },
+    {
+     "do": "bubbles",
+     "id": "snail",
+     "say": "bubbles",
+     "pop": "pop"
+    },
+    {
+     "do": "crack",
+     "id": "snail",
+     "level": 2,
+     "say": "hit"
+    },
+    {
+     "do": "break",
+     "id": "snail",
+     "say": "smashes"
+    },
+    {
+     "do": "move",
+     "id": "shrimp",
+     "x": 860,
+     "y": 566,
+     "say": "punch",
+     "hop": 90,
+     "spin": 1,
+     "dur": 1.0
     }
    ]
-  }
+  },
+  "acting": true
  },
  "draw": {
-  "theme": "reef",
+  "theme": "rubble",
   "hook": {
    "emoji": "🦐",
    "question": "HOW DOES IT SMASH SHELLS?"
@@ -238,5 +346,6 @@
   "payoff": 4
  },
  "chapter": true,
- "description": "How does a mantis shrimp smash a snail shell?"
+ "description": "How does a mantis shrimp smash a snail shell?",
+ "wide": true
 }

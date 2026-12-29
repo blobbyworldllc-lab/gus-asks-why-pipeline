@@ -13,7 +13,7 @@
   "The slime fills the shark's mouth and gills... so it swims off gagging. That's why sharks give up on the hagfish: it's too slimy to eat!"
  ],
  "stage": {
-  "theme": "reef",
+  "theme": "deepsea",
   "hook": {
    "gus_mood": "smile",
    "gus_arm": "shrug",
@@ -22,9 +22,9 @@
      "do": "enter",
      "id": "hag",
      "emoji": "draw:hagfish",
-     "x": 530,
-     "y": 960,
-     "size": 500,
+     "x": 962,
+     "y": 551,
+     "size": 470,
      "from": "pop",
      "at": 0.0
     },
@@ -32,9 +32,9 @@
      "do": "enter",
      "id": "shark",
      "emoji": "draw:shark",
-     "x": 840,
-     "y": 520,
-     "size": 360,
+     "x": 1505,
+     "y": 458,
+     "size": 351,
      "at": 0.0
     },
     {
@@ -42,26 +42,26 @@
      "id": "hag",
      "text": "HAGFISH",
      "at": 0.0,
-     "dy": -160
+     "dy": -166
     },
     {
      "do": "note",
      "text": "NO JAWS, NO SCALES",
-     "x": 610,
-     "y": 1320,
+     "x": 1200,
+     "y": 906,
      "style": "pop",
      "say": "scales",
-     "size": 72,
-     "max_w": 560
+     "size": 44,
+     "max_w": 1150
     },
     {
      "do": "note",
      "text": "WHY DO SHARKS GIVE UP?",
-     "x": 330,
-     "y": 460,
+     "x": 490,
+     "y": 300,
      "style": "question",
-     "size": 72,
-     "max_w": 480,
+     "size": 54,
+     "max_w": 520,
      "at": 0.0
     },
     {
@@ -83,9 +83,9 @@
     {
      "do": "move",
      "id": "shark",
-     "x": 860,
-     "y": 540,
-     "size": 400,
+     "x": 1540,
+     "y": 482,
+     "size": 390,
      "say": "meal",
      "dur": 0.6
     }
@@ -111,11 +111,11 @@
     {
      "do": "note",
      "text": "UNDER HALF A SECOND",
-     "x": 610,
-     "y": 1320,
+     "x": 1200,
+     "y": 906,
      "style": "pop",
-     "size": 80,
-     "max_w": 560,
+     "size": 44,
+     "max_w": 1150,
      "say": "half"
     }
    ]
@@ -132,24 +132,25 @@
      "do": "panel",
      "kind": "hag_threads",
      "step": "balls",
-     "x": 300,
-     "y": 535,
-     "r": 180,
+     "x": 400,
+     "y": 470,
+     "r": 145,
      "dur": 2.0,
      "say": "squirts",
      "point": [
-      470,
-      945
+      858,
+      610
      ]
     },
     {
      "do": "note",
      "text": "TINY BALLS OF THREAD",
-     "x": 610,
-     "y": 1320,
+     "x": 1200,
+     "y": 906,
      "style": "pop",
      "say": "squirts",
-     "size": 76
+     "size": 44,
+     "max_w": 1150
     }
    ]
   },
@@ -172,12 +173,13 @@
     {
      "do": "note",
      "text": "MOUTH + GILLS FULL",
-     "x": 380,
-     "y": 640,
+     "x": 490,
+     "y": 266,
      "style": "pop",
      "say": "gills",
-     "size": 68,
-     "off": "swims"
+     "size": 46,
+     "off": "swims",
+     "max_w": 470
     },
     {
      "do": "exit",
@@ -196,11 +198,12 @@
     {
      "do": "note",
      "text": "TOO SLIMY TO EAT",
-     "x": 610,
-     "y": 1360,
+     "x": 1200,
+     "y": 900,
      "style": "answer",
      "say": "give",
-     "max_w": 560
+     "max_w": 1150,
+     "size": 40
     },
     {
      "do": "goo",
@@ -217,14 +220,14 @@
      "do": "panel",
      "kind": "hag_threads",
      "step": "unroll",
-     "x": 300,
-     "y": 535,
-     "r": 180,
+     "x": 400,
+     "y": 470,
+     "r": 145,
      "dur": 3.2,
      "say": "unroll",
      "point": [
-      470,
-      945
+      858,
+      610
      ]
     },
     {
@@ -236,28 +239,29 @@
     {
      "do": "note",
      "text": "NET HOLDS WATER",
-     "x": 610,
-     "y": 1320,
+     "x": 1200,
+     "y": 906,
      "style": "pop",
      "say": "holds",
-     "size": 72,
-     "max_w": 560
+     "size": 44,
+     "max_w": 1150
     },
     {
      "do": "note",
      "text": "10,000 TIMES BIGGER",
-     "x": 610,
-     "y": 1430,
+     "x": 490,
+     "y": 266,
      "style": "pop",
      "say": "bigger",
-     "size": 84,
-     "max_w": 560
+     "size": 46,
+     "max_w": 470
     }
    ]
-  }
+  },
+  "acting": true
  },
  "draw": {
-  "theme": "reef",
+  "theme": "deepsea",
   "hook": {
    "emoji": "🐟",
    "question": "FISH CAN FILL?"
@@ -317,5 +321,6 @@
  },
  "from_short": "topics/used/2026-12-28-1200-25-hagfish-slime.json",
  "chapter": true,
- "description": "Why do sharks give up on the hagfish?"
+ "description": "Why do sharks give up on the hagfish?",
+ "wide": true
 }

@@ -70,16 +70,18 @@ from __future__ import annotations
 import emoji as EM
 import layout as LY
 import styles as STY
+import acting as ACT
 import steady
 import sync
 from kit import *  # noqa: F401,F403
-from topics.generic import (G, GS, GX, GY, RED, SAFE, WHITE, back_out, burst, checked, clamp, cue, ease, fit_size, star, world,
-                            wrap2)
+from topics.generic import (G, GS, GX, GY, RED, SAFE, UNDERWATER, WHITE, back_out, burst, checked, clamp, cue, ease, fit_size,
+                            star, world, wrap2)
 
 LAND = 0.10                    # a non-text beat starts this long before its word's estimated start
 DUR = {"enter": 0.45, "tag": 0.35, "untag": 0.3, "move": 0.9, "lunge": 0.55, "kick": 0.7, "swallow": 0.9,
        "blast": 1.2, "spit": 0.9, "spray": 1.6, "note": 0.4, "stamp": 0.3, "eyes": 2.4, "eyesoff": 0.6,
-       "wander": 2.6, "shoot": 1.6, "zap": 1.4, "goo": 1.2, "squeeze": 1.4, "measure": 0.8, "bite": 1.3, "dart": 0.9, "panel": 2.6, "gag": 1.0, "ooze": 1.4, "exit": 0.7, "pickup": 0.5, "drop": 0.5, "act": 0.3, "sky": 1.6}
+       "wander": 2.6, "shoot": 1.6, "zap": 1.4, "goo": 1.2, "squeeze": 1.4, "measure": 0.8, "bite": 1.3, "dart": 0.9, "panel": 2.6, "gag": 1.0, "ooze": 1.4, "tubes": 2.0, "exit": 0.7, "pickup": 0.5, "drop": 0.5, "act": 0.3, "sky": 1.6,
+       "crack": 0.5, "break": 0.9, "bubbles": 1.2}
 TEXT_EVENTS = ("tag", "note", "stamp")
 WATER = (0.45, 0.80, 1.0)
 GOO = (0.88, 0.96, 0.86)
@@ -146,17 +148,116 @@ class Actor:
         self.react = 0.0             # drawn characters: surprise (open mouth, arms up) after a big beat
         self.held_by = None          # id of the character carrying it
         self.pose, self.pose_k = None, 0.0   # drawn characters: current act and its strength 0..1
+        # acting (owner 2026-12-29: "animated more", not pictures that move a little): scene times of the moments
+        # the body reacts to, read by _body_pose for squash and stretch, follow-through and wind-ups
+        self.land_t = self.hit_t = self.flinch_t = None
+        self.flinch_from = (0.0, 0.0)
+        self.wind = None             # (k 0..1, ux, uy): crouching and pulling back before its next action
+        self.spraying = None         # (age, ux, uy): recoil while it sprays
+        self.ax = self.ay = 0.0      # idle acting offset (scenes with "acting"), already weighted
+        self.t_now = 0.0
+        self.crack = 0.0             # cracks spreading over it: 0 none, 1 cracked, 2 badly cracked (stays)
+        self.broken = 0.0            # broken apart: the two halves fall open and shards fly (stays)
+
+
+IDLE_AMP = 90.0       # px: an idle scoot spans at most this (small enough to stay clear of neighbours)
+WIND = 0.32           # s: a body crouches and pulls back this long before it acts (anticipation)
+REL = 0.12            # s: ... and springs out of the crouch this fast as the action starts
+SPRAY_KICK = 1.4      # s: a sprayer recoils with each pulse this long
+WIND_KINDS = ("move", "lunge", "kick", "bite", "dart", "shoot", "spit", "spray", "zap", "squeeze", "tubes", "exit")
+FLINCH_KINDS = ("kick", "bite", "shoot", "blast", "zap", "spray", "lunge", "spit", "swallow", "tubes")
+
+
+def _beat_len(ev):
+    kind = ev["do"]
+    return float(ev.get("dur", DUR.get(kind, 0.6) * ev.get("slow", 1.0) + ev.get("fall", 0)))
+
+
+def _seed(a):
+    return sum(map(ord, a.id))
+
+
+def _idle(a, t, wet):
+    """Idle acting (scenes with "acting"): every few seconds the animal scoots or swims to its other spot with a
+    hop, then holds. Returns (dx, dy, seconds since it landed or None)."""
+    s = _seed(a)
+    period = 2.0 + (s % 7) * 0.10
+    tt = t + s * 0.53
+    j, u = int(tt // period), tt % period
+    amp = min(IDLE_AMP, 0.20 * a.base) / 2
+    src, dst = (1, -1) if j % 2 else (-1, 1)
+    go = 0.62
+    if u < go:
+        v = ease(u / go)
+        return lerp(src, dst, v) * amp, -math.sin(math.pi * v) * (0.05 if wet else 0.11) * a.base, None
+    return dst * amp, 0.0, u - go
+
+
+def _acting(st, t_now, actors, winds, busy_end, next_beat):
+    """After the replay: wind-ups before actions, bystanders flinching at big moments, idle acting."""
+    for a in actors.values():
+        a.t_now = t_now
+    for aid, (k, ev) in winds.items():
+        a = actors.get(aid)
+        if a is None or a.inside:
+            continue
+        b = actors.get(ev.get("to")) if ev.get("to") else None
+        if b is not None:
+            tx, ty = b.x, b.y
+        elif "x" in ev and "y" in ev:
+            tx, ty = ev["x"], ev["y"]
+        elif ev["do"] == "exit":
+            tx, ty = (-9e3 if ev.get("to") == "left" else 9e3, a.y) if ev.get("to") != "top" else (a.x, -9e3)
+        else:
+            tx, ty = a.x, a.y
+        d = math.hypot(tx - a.x, ty - a.y)
+        a.wind = (k, (tx - a.x) / d, (ty - a.y) / d) if d > 1 else (k, 0.0, 0.0)
+    for t_ev, ev in timed(st):
+        if ev["do"] in FLINCH_KINDS and t_ev <= t_now < t_ev + 1.2:
+            doer = actors.get(ev.get("id"))
+            if doer is None:
+                continue
+            for o in actors.values():
+                if o.id in (ev.get("id"), ev.get("to"), ev.get("by")) or o.inside or o.held_by:
+                    continue
+                o.flinch_t, o.flinch_from = t_ev + 0.1, (doer.x, doer.y)
+    if not st.sc.get("acting"):
+        return
+    wet = st.sc.get("_theme") in UNDERWATER or bool(st.sc.get("water_y"))
+    for a in actors.values():
+        if a.inside or a.held_by or a.p < 1 or a.moving or a.dx or a.dy or a.emoji == "draw:kid":
+            continue
+        idle = t_now - busy_end.get(a.id, -1e9)
+        until = next_beat.get(a.id, 1e9) - t_now
+        w = ease(clamp((idle - 0.3) / 0.6)) * ease(clamp((until - WIND - 0.2) / 0.6))
+        if w <= 0:
+            continue
+        ox, oy, landed = _idle(a, t_now, wet)
+        a.ax, a.ay = ox * w, oy * w
+        if landed is not None and w > 0.6 and landed < 0.7:
+            a.land_t = t_now - landed
 
 
 def build(st, t_now):
     """Replay every event up to scene time t_now: earlier g_stage scenes fully, this scene by its clock."""
     actors, notes, fx = {}, [], []
     seq = [(-1e9, ev, True) for ev in st.sc.get("_prior", [])] + [(t, ev, False) for t, ev in timed(st)]
+    winds, busy_end, next_beat = {}, {}, {}
     for t_ev, ev, prior in seq:
         kind = ev["do"]
+        aid = ev.get("id")
+        if not prior and aid and kind not in ("tag", "untag", "note", "stamp", "panel", "act", "eyes", "eyesoff", "goo",
+                                              "ooze", "crack", "bubbles"):     # these leave its body free to act
+            if t_ev > t_now:                         # its next beat: idle acting fades out before it
+                next_beat[aid] = min(next_beat.get(aid, 1e9), t_ev)
+            else:
+                busy_end[aid] = max(busy_end.get(aid, -1e9), t_ev + _beat_len(ev))
+            if kind in WIND_KINDS and t_ev - WIND < t_now <= t_ev + REL:
+                k = ease(clamp((t_now - (t_ev - WIND)) / WIND)) if t_now <= t_ev else 1 - clamp((t_now - t_ev) / REL)
+                winds[aid] = (k, ev)
         if prior and kind in ("note", "stamp") and not ev.get("keep", False):
             continue
-        if prior and kind in ("blast", "spray", "lunge", "eyes", "zap"):
+        if prior and kind in ("blast", "spray", "lunge", "eyes", "zap", "bubbles"):
             continue                                     # transient effects stay in their own scene
         if kind == "sky":
             continue
@@ -192,6 +293,7 @@ def build(st, t_now):
                 actors[ev["from_cup"]].empty = True
             actors[a.id] = a
             if not prior:
+                a.land_t = t_ev + ev.get("dur", DUR["enter"])     # it lands (or pops in) and settles
                 fx.append(("cue", t_ev, "whoosh" if side != "pop" else "pop"))
         elif kind == "panel":
             if not prior:
@@ -229,6 +331,7 @@ def build(st, t_now):
             if a.moving:
                 a.step = (t_now - t_ev) * 11
             if not prior:
+                a.land_t = t_ev + ev.get("dur", DUR["move"])
                 fx.append(("cue", t_ev, "whoosh"))
         elif kind in ("lunge", "kick"):
             b = actors.get(ev["to"])
@@ -238,6 +341,8 @@ def build(st, t_now):
             k = math.sin(math.pi * p) if p < 1 else 0.0
             a.dx, a.dy = (b.x - a.x) * reach * k, (b.y - a.y) * reach * k
             a.moving = p < 1
+            if a.pose == "cock" and p > 0.15:                # the latch lets go: the club is no longer cocked
+                a.pose, a.pose_k = None, 0.0
             if kind == "lunge":
                 fx.append(("speed", a, b, k))
             if kind == "kick" and p > 0.5:
@@ -246,6 +351,8 @@ def build(st, t_now):
                 b.x, b.y = lerp(bx0, ev["x"], ease_out(v)), lerp(by0, ev["y"], ease_out(v)) - 120 * math.sin(math.pi * v)
                 b.rot = (1 - v) * 0.0 + 2 * math.pi * ease_out(v) if v < 1 else 0.0
                 b.moving = v < 1
+                if not prior:
+                    b.hit_t, b.land_t = t_ev + DUR[kind] * 0.5, t_ev + DUR[kind]
                 if not prior and 0 < (t_now - t_ev) - DUR[kind] * 0.5 < 0.5:
                     fx.append(("star", (a.x + b.x) / 2, (a.y + b.y) / 2, (t_now - t_ev) - DUR[kind] * 0.5))
             if not prior:
@@ -274,6 +381,7 @@ def build(st, t_now):
                     eater.belly = (bdx, bdy, br, clamp((p - 0.55) / 0.45))
             a.tag = None
             if not prior:
+                eater.hit_t = t_ev + DUR[kind] * 0.55                # the gulp
                 fx.append(("cue", t_ev, "whoosh"))
                 fx.append(("cue", t_ev + DUR[kind] * 0.55, "pop"))
         elif kind == "blast":
@@ -282,6 +390,8 @@ def build(st, t_now):
                 continue
             k = 1 - p
             host.shake = 18 * k * math.sin((t_now - t_ev) * 55)
+            if not prior:
+                host.hit_t = t_ev
             if host.belly:
                 bdx, bdy, br, _ = host.belly
                 fx.append(("blast", host.x + bdx * host.base, host.y + bdy * host.base, br * host.base, p))
@@ -308,11 +418,46 @@ def build(st, t_now):
                     eater.belly = None
             fx.append(("slime", mx, my, a.x, a.y, v))
             if not prior:
+                a.land_t, eater.hit_t = t_ev + DUR[kind], t_ev
                 fx.append(("cue", t_ev, "whoosh"))
+        elif kind == "tubes":                       # sticky white tubes shoot out and wrap round another actor
+            b = actors.get(ev["to"])
+            if b is not None:
+                fx.append(("tubes", a.x + a.size * ev.get("from_dx", -0.4), a.y, b, (t_now - t_ev) if not prior else 99.0,
+                           ev.get("dur", DUR["tubes"])))
+                if not prior:
+                    b.hit_t = t_ev + 0.5
+                    fx.append(("cue", t_ev, "pop"))
+        elif kind == "crack":                     # cracks spread across it where it was hit, and stay
+            lv = float(ev.get("level", 1))
+            a.crack = max(a.crack, lv - 1 + ease_out(p))
+            if not prior:
+                a.hit_t = t_ev
+                fx.append(("cue", t_ev, "slap"))
+        elif kind == "break":                     # it breaks open: two halves fall apart, shards fly
+            a.broken = ease_out(p) if not prior else 1.0
+            a.crack = max(a.crack, 2.0)
+            a.moving = p < 1 and not prior
+            if not prior:
+                a.hit_t = t_ev
+                fx.append(("cue", t_ev, "slap"))
+        elif kind == "bubbles":                   # cavitation: bubbles boil up round it, then collapse and hit it
+            pop = ev.get("pop")
+            hit = sync.spoken_at(pop, st.sc.get("_words") or _words(st)) if pop else None
+            t_pop = (hit[0] - LAND) if hit else t_ev + 1.0
+            fx.append(("bubbles", a.x, a.y, a.size, t_now - t_ev, max(0.4, t_pop - t_ev)))
+            if t_now >= t_pop:
+                a.hit_t = t_pop
+            if not prior:
+                fx.append(("cue", t_ev, "pop"))
+                fx.append(("cue", t_pop, "pop"))
         elif kind == "ooze":
             fx.append(("ooze", a.x, a.y - a.size * 0.1, a.size, (t_now - t_ev), ev.get("dur", DUR["ooze"])))
         elif kind == "spray":
             fx.append(("spray", a.x, a.y - a.size * 0.1, ev["x"], ev["y"], (t_now - t_ev), ev.get("color", "hot")))
+            if not prior and t_now - t_ev < SPRAY_KICK:
+                d = math.hypot(ev["x"] - a.x, ev["y"] - a.y) or 1.0
+                a.spraying = (t_now - t_ev, (ev["x"] - a.x) / d, (ev["y"] - a.y) / d)
             if not prior:
                 fx.append(("cue", t_ev, "whoosh"))
         elif kind == "eyes":
@@ -340,6 +485,8 @@ def build(st, t_now):
                 b.x, b.y = lerp(bx0, ev["x"], ease_out(v)), lerp(by0, ev["y"], v * v) - 90 * math.sin(math.pi * v)
                 b.rot = 2 * math.pi * 1.5 * v if v < 1 else 0.0
                 b.moving = v < 1
+                if not prior:
+                    b.hit_t, b.land_t = t_ev + t_hit, t_ev + t_hit + fall
             if not prior:
                 fx.append(("cue", t_ev, "whoosh"))
                 fx.append(("cue", t_ev + t_hit, "slap"))
@@ -359,6 +506,8 @@ def build(st, t_now):
                 k = ease(clamp(p / fr)) if (p < 1 - fr or latch) else ease(clamp((1 - p) / fr))
                 a.dx, a.dy = (b.x - a.x) * 0.62 * k, (b.y - a.y) * 0.62 * k
                 a.moving = p < 1
+                if not prior:
+                    b.hit_t = t_ev + bd * fr
                 if fr <= p < 1 - fr or (latch and p >= fr):
                     a.snap = min(1.0, (p - fr) * bd / 1.2)    # jaws clamp, then hold shut
                 if not prior:
@@ -435,8 +584,8 @@ def build(st, t_now):
         elif kind == "act":
             age = (t_now - t_ev) if not prior else 99.0
             dur = ev.get("dur", 1.6)
-            if ev["pose"] == "sleep":
-                a.pose, a.pose_k = "sleep", clamp(age / 0.5)
+            if ev["pose"] in ("sleep", "tailup", "cock"):         # held until another act (a skunk keeps its tail up)
+                a.pose, a.pose_k = ev["pose"], clamp(age / 0.5)
             elif age < dur:
                 a.pose, a.pose_k = ev["pose"], clamp(age / 0.25) * clamp((dur - age) / 0.25)
             elif a.pose == ev["pose"] or a.pose == "sleep":
@@ -449,6 +598,7 @@ def build(st, t_now):
             a.moving = p < 1
             if not prior:
                 fx.append(("cue", t_ev, "whoosh"))
+    _acting(st, t_now, actors, winds, busy_end, next_beat)
     for a in actors.values():                        # carried things ride in their holder's hand
         h = actors.get(a.held_by) if a.held_by else None
         if h is not None:
@@ -486,13 +636,14 @@ def _belly(c, x, y, r, k, T):
 
 SPRAY_COLORS = {"hot": HOT, "blood": [(0.86, 0.08, 0.12), (0.66, 0.03, 0.08), (0.95, 0.22, 0.22)],
                 "stink": [(0.78, 0.86, 0.22), (0.55, 0.70, 0.12), (0.90, 0.95, 0.45)],
-                "ink": [(0.10, 0.08, 0.16), (0.20, 0.16, 0.28), (0.05, 0.05, 0.08)]}
+                "ink": [(0.10, 0.08, 0.16), (0.20, 0.16, 0.28), (0.05, 0.05, 0.08)],
+                "water": [(0.55, 0.85, 1.0), (0.35, 0.70, 0.95), (0.85, 0.95, 1.0)]}
 
 
 def _spray(c, x0, y0, x1, y1, age, color="hot"):
     """A jet of droplets arcing from (x0, y0) to (x1, y1): hot droplets with steam puffs where they land, or
     ("color": "blood") a red jet with a splat and no steam (the horned lizard)."""
-    if age <= 0 or age > DUR["spray"] + 0.6:
+    if age <= 0 or age > (4.5 if color == "ink" else DUR["spray"] + 0.6):
         return
     rng = random.Random(7)
     n = 46
@@ -509,11 +660,12 @@ def _spray(c, x0, y0, x1, y1, age, color="hot"):
     k = clamp((age - 0.45) / 1.2)
     if color == "ink":                                # a dark ink cloud spreads where it lands and stays a while
         k2 = clamp((age - 0.4) / 1.6)
+        fade = 1 - clamp((age - 3.6) / 0.9)
         if k2 > 0:
-            for j in range(8):
-                a = j * 0.79
-                circle(c, x1 + math.cos(a) * 70 * k2, y1 + math.sin(a) * 45 * k2, 40 + 50 * k2,
-                       SPRAY_COLORS["ink"][j % 3], alpha=0.75 * (1 - 0.6 * k2))
+            for j in range(10):
+                a = j * 0.63
+                circle(c, x1 + math.cos(a) * 150 * k2, y1 + math.sin(a) * 90 * k2, 60 + 110 * k2,
+                       SPRAY_COLORS["ink"][j % 3], alpha=0.78 * (1 - 0.5 * k2) * fade)
         return
     if color == "blood":
         if 0 < k < 1:
@@ -769,32 +921,205 @@ def _note(c, st, n, idx, notes_by_text):
     c.restore()
 
 
+def _cracks(c, x, y, size, k, seed):
+    """Jagged cracks spreading from the hit point (the side facing left, where strikes come from). k: 0..2."""
+    import random
+    rnd = random.Random(seed)
+    n = 3 if k <= 1 else 6
+    grow = min(1.0, k) if k <= 1 else 1.0
+    c.save()
+    c.set_line_join(cairo.LINE_JOIN_ROUND)
+    c.set_line_cap(cairo.LINE_CAP_ROUND)
+    ox, oy = x - size * 0.22, y + size * 0.02
+    for i in range(n):
+        reach = size * (0.30 if i < 3 else 0.42) * (grow if i < 3 else min(1.0, k - 1))
+        ang = -1.3 + i * (2.6 / max(1, n - 1)) + rnd.uniform(-0.2, 0.2)
+        pts, px, py = [(ox, oy)], ox, oy
+        for sseg in range(4):
+            step = reach / 4
+            ang += rnd.uniform(-0.6, 0.6)
+            px, py = px + math.cos(ang) * step, py + math.sin(ang) * step
+            pts.append((px, py))
+        for lw, col in ((size * 0.028, INK), (size * 0.009, (1, 1, 1))):
+            c.set_line_width(lw)
+            c.set_source_rgba(*col, 0.95)
+            c.move_to(*pts[0])
+            for q in pts[1:]:
+                c.line_to(*q)
+            c.stroke()
+    c.restore()
+
+
+def _bubbles(c, x, y, size, age, t_pop, T):
+    """Cavitation: a cloud of bubbles boils up between the striker and the target, then they collapse at t_pop and
+    each pop sends a little shock ring into the target."""
+    if age < 0 or age > t_pop + 0.7:
+        return
+    for i in range(11):
+        ang = i * 2.39
+        r0 = size * (0.25 + 0.30 * ((i * 37) % 10) / 10)
+        bx = x - size * 0.45 + math.cos(ang) * r0 * 0.7
+        by = y + math.sin(ang) * r0 * 0.5 - 20 * math.sin(T * 3 + i)
+        if age < t_pop:
+            rad = size * (0.05 + 0.04 * (i % 3)) * ease_out(clamp(age / 0.35 - i * 0.03)) * (1 + 0.1 * math.sin(T * 9 + i))
+            circle(c, bx, by, max(0.0, rad), (1, 1, 1), alpha=0.35, stroke=(1, 1, 1), lw=4)
+        else:
+            u = (age - t_pop) / 0.7
+            rad = size * 0.07 * (1 - clamp(u * 3))
+            if rad > 0:
+                circle(c, bx, by, rad, (1, 1, 1), alpha=0.5)
+            c.set_source_rgba(1, 1, 1, 0.8 * (1 - u))
+            c.set_line_width(4)
+            c.arc(bx, by, size * 0.04 + size * 0.18 * u, 0, 2 * math.pi)
+            c.stroke()
+
+
+def _body_pose(a, T, wet):
+    """How the body bends this frame (on top of where the beats put it): breathing, the crouch before an action,
+    squash on landing, the wobble of a hit, a flinch at a big moment, recoil while spraying, a shudder while it
+    zaps, and its gait while it travels. Returns (dx, dy, rot, sx, sy)."""
+    t, base, s = a.t_now, a.base, _seed(a)
+    dx = dy = rot = 0.0
+    sx = sy = 1.0
+    if not a.moving:
+        b = math.sin(T * 2.4 + s)
+        sy, sx = sy * (1 + 0.03 * b), sx * (1 - 0.018 * b)
+    if a.wind:
+        k, ux, uy = a.wind
+        sx, sy = sx * (1 + 0.16 * k), sy * (1 - 0.18 * k)
+        dx, dy = dx - ux * 0.12 * base * k, dy - uy * 0.06 * base * k
+        if abs(ux) > 0.2:
+            rot -= math.copysign(0.14 * k, ux)
+    if a.land_t is not None and 0 <= t - a.land_t < 0.7:
+        e = math.exp(-6 * (t - a.land_t)) * math.cos(20 * (t - a.land_t))
+        sx, sy = sx * (1 + 0.16 * e), sy * (1 - 0.20 * e)
+    if a.hit_t is not None and 0 <= t - a.hit_t < 1.1:
+        u = t - a.hit_t
+        e = math.exp(-4.5 * u)
+        sx, sy = sx * (1 - 0.24 * e * math.cos(24 * u)), sy * (1 + 0.20 * e * math.cos(24 * u))
+        rot += 0.30 * e * math.sin(22 * u)
+    if a.flinch_t is not None and 0 <= t - a.flinch_t < 0.9:
+        u = t - a.flinch_t
+        k = math.sin(math.pi * u / 0.9) * math.exp(-2 * u)
+        fx_, fy_ = a.flinch_from
+        d = math.hypot(a.x - fx_, a.y - fy_) or 1.0
+        dx, dy = dx + (a.x - fx_) / d * 0.10 * base * k, dy + (a.y - fy_) / d * 0.05 * base * k
+        sx, sy = sx * (1 + 0.08 * k), sy * (1 - 0.10 * k)
+        rot += math.copysign(0.15 * k, a.x - fx_)
+    if a.spraying:
+        age, ux, uy = a.spraying
+        k = (1 - age / SPRAY_KICK) * (0.5 + 0.5 * math.sin(age * 30))
+        dx, dy = dx - ux * 0.07 * base * k, dy - uy * 0.07 * base * k
+        sx, sy = sx * (1 + 0.08 * k), sy * (1 - 0.08 * k)
+    if 0 <= a.zap < 1:
+        j = math.sin(T * 48) * (1 - a.zap)
+        sx, sy = sx * (1 + 0.09 * j), sy * (1 - 0.09 * j)
+    if a.moving and a.step is not None:
+        if wet:
+            rot += 0.12 * math.sin(a.step * 0.6)
+        else:
+            dy -= abs(math.sin(a.step * 0.55)) * 0.07 * base
+    return dx, dy, rot, sx, sy
+
+
+TURNED = ("eel", "hagfish", "sea_cucumber", "horned_lizard", "coyote", "skunk", "mantis_shrimp", "ink_blob")
+_PREV: dict = {}       # the actors one frame earlier (g_stage sets it): how fast each body moves, for stretch
+
+
 def _actor(c, st, a, actors):
     host = actors.get(a.inside) if a.inside else None
     if host is not None and host.belly is None:
         return
-    bob = 0.0 if a.moving else 6 * math.sin(st.T * 2.2 + hash(a.id) % 7)
-    x, y = a.x + a.dx + a.shake, a.y + a.dy + bob
+    wet = st.sc.get("_theme") in UNDERWATER or bool(st.sc.get("water_y"))
+    bob = 0.0 if (a.moving or st.sc.get("acting")) else 6 * math.sin(st.T * 2.2 + hash(a.id) % 7)
+    pdx, pdy, prot, psx, psy = _body_pose(a, st.T, wet) if not SAFE else (0.0, 0.0, 0.0, 1.0, 1.0)
+    x, y = a.x + a.dx + a.shake + a.ax + pdx, a.y + a.dy + bob + a.ay + pdy
     if host is not None:
         x += host.shake
     group = host.id if host is not None else (a.held_by or a.id)
     vis = 0.0 if (a.moving or a.dx or a.dy) else a.p
     r = a.size * 0.45
-    LY.add(c, f"{a.id} {a.emoji}", "emoji", x - r, y - r, x + r, y + r, vis=vis, group=group)
+    pad = 0.35 * a.size * a.broken                                             # its broken halves lie apart
+    LY.add(c, f"{a.id} {a.emoji}", "emoji", a.x + a.dx - r - pad, a.y + a.dy - r,
+           a.x + a.dx + r + pad, a.y + a.dy + r, vis=vis, group=group)
     look = st.sc.get("_style")
     drawing = look == "sketch" and getattr(a, "drawn_in", False) and a.p < 1
     size = a.size * (back_out(a.p) if a.p < 1 and not drawing else 1.0)
-    rot = a.rot + 0.04 * math.sin(st.T * 1.7 + len(a.id))
+    rot = a.rot + 0.04 * math.sin(st.T * 1.7 + len(a.id)) + prot
+    stretch, ang = 0.0, 0.0
+    b = _PREV.get(a.id)
+    if b is not None and not SAFE and not a.inside:
+        vx, vy = (a.x + a.dx + a.ax) - (b.x + b.dx + b.ax), (a.y + a.dy + a.ay) - (b.y + b.dy + b.ay)
+        sp = math.hypot(vx, vy)
+        if sp > 2:                                   # squash and stretch: a fast body stretches along its path
+            stretch, ang = min(0.30, (sp - 2) / 60), math.atan2(vy, vx)
+            rot += max(-0.22, min(0.22, vx / 120))   # and leans into it
+        qdx, qdy, qrot, qsx, qsy = _body_pose(b, st.T - 1 / 30, wet)
+        bx, by = b.x + b.dx + b.shake + b.ax + qdx, b.y + b.dy + b.ay + qdy
+        ACT.note(a.id, math.hypot(x - bx, y - bob - by) + a.size * 0.5 * (abs(psx - qsx) + abs(psy - qsy) + abs(prot - qrot)))
 
     def body():
         if a.emoji.startswith("draw:"):
+            if a.emoji[5:] in TURNED and rot:          # these draw themselves upright: turn them here
+                c.translate(x, y)
+                c.rotate(rot)
+                c.translate(-x, -y)
             DRAWN[a.emoji[5:]](c, x, y, size, rot, a, st.T)
         else:
             EM.draw(c, a.emoji, x, y, size, rot=rot, alpha=a.alpha)
 
+    def broken_body():                               # cracks on top; broken: two halves fall apart, shards fly
+        if a.broken <= 0:
+            body()
+        else:
+            b = a.broken
+            for side in (-1, 1):
+                c.save()
+                c.translate(x + side * 0.30 * size * b, y + 0.18 * size * b * b)
+                c.rotate(side * 0.55 * b)
+                c.translate(-x, -y)
+                c.rectangle(x - size if side < 0 else x, y - size, size, 2 * size)
+                c.clip()
+                body()
+                c.restore()
+            for j in range(7):                       # shards
+                ang = -2.6 + j * 0.75
+                dist = size * (0.2 + 0.55 * b)
+                sx_, sy_ = x + math.cos(ang) * dist, y + math.sin(ang) * dist + 0.4 * size * b * b
+                c.save()
+                c.translate(sx_, sy_)
+                c.rotate(j + 6 * b)
+                c.move_to(0, -size * 0.05)
+                c.line_to(size * 0.04, size * 0.04)
+                c.line_to(-size * 0.04, size * 0.03)
+                c.close_path()
+                c.set_source_rgba(0.85, 0.80, 0.95, max(0.0, 1 - b * 0.6))
+                c.fill_preserve()
+                c.set_source_rgba(*INK, max(0.0, 1 - b * 0.6))
+                c.set_line_width(3)
+                c.stroke()
+                c.restore()
+        if a.crack > 0 and a.broken < 0.2:
+            _cracks(c, x, y, size, a.crack, _seed(a))
+
+    def bent():                                      # the body squashes about its feet and stretches as it flies
+        c.save()
+        fy = y + size * 0.40
+        c.translate(x, fy)
+        c.scale(psx, psy)
+        c.translate(-x, -fy)
+        if stretch:
+            c.translate(x, y)
+            c.rotate(ang)
+            c.scale(1 + stretch, 1 / (1 + stretch))
+            c.rotate(-ang)
+            c.translate(-x, -y)
+        broken_body()
+        c.restore()
+
     reach = a.size * 0.7
     if look == "paper":
-        STY.sticker(c, body, (x - reach, y - reach, x + reach, y + reach), st.T, seed=len(a.id))
+        STY.sticker(c, bent, (x - reach, y - reach, x + reach, y + reach), st.T, seed=len(a.id))
     elif drawing:                                    # sketch: drawn in left to right by a hand with a marker
         edge = x - reach + 2 * reach * a.p
         c.save()
@@ -804,7 +1129,7 @@ def _actor(c, st, a, actors):
         c.restore()
         EM.draw(c, "✍️", edge + 30, y + reach * 0.35 * math.sin(a.p * math.pi * 6), 150, rot=0.2)
     else:
-        body()
+        bent()
     if a.belly and a.belly[3] > 0:
         bdx, bdy, br, bk = a.belly
         _belly(c, x + bdx * a.base, y + bdy * a.base, br * a.base, bk, st.T)
@@ -1250,6 +1575,352 @@ def _sea_cucumber(c, x, y, size, rot, a, T):
     c.restore()
 
 
+def _tubes(c, x0, y0, b, age, dur, T):
+    """Sea-cucumber tubes: white sticky strands shoot from (x0, y0) to actor b, then coil round it and stay."""
+    u = ease(clamp(age / (dur * 0.5)))
+    w = clamp((age - dur * 0.5) / (dur * 0.5))
+    c.save()
+    c.set_line_cap(cairo.LINE_CAP_ROUND)
+    for j in range(6):
+        tx, ty = b.x + (j - 2.5) * b.size * 0.08, b.y + (j % 3 - 1) * b.size * 0.12
+        ex, ey = lerp(x0, tx, u), lerp(y0, ty, u)
+        c.set_source_rgba(0.98, 0.98, 0.94, 0.95)
+        c.set_line_width(12)
+        c.move_to(x0, y0 + (j - 2.5) * 6)
+        c.curve_to(lerp(x0, ex, 0.4), y0 - 80 + 20 * math.sin(T * 3 + j), lerp(x0, ex, 0.7), ey + 50, ex, ey)
+        c.stroke()
+    if w > 0:                                         # the tubes coil round the attacker
+        for k in range(4):
+            r = b.size * (0.30 + 0.06 * k)
+            c.set_source_rgba(0.98, 0.98, 0.94, 0.9)
+            c.set_line_width(10)
+            c.arc(b.x, b.y, r, k * 0.8, k * 0.8 + 2 * math.pi * w * 0.9)
+            c.stroke()
+    c.restore()
+
+
+def _horned_lizard(c, x, y, size, rot, a, T):
+    """A Texas horned lizard, side-on and flat: a wide sandy body ringed with spikes, a crown of horns on its head
+    (facing right), short legs and a stubby tail."""
+    k = size / 360.0
+    c.save()
+    c.translate(x, y)
+    c.scale(k, k)
+    c.rotate(0.03 * math.sin(T * 2))
+    sq = 1 + 0.08 * getattr(a, "squeeze", 0.0)
+    c.set_source_rgba(*INK, a.alpha)
+    for side in (-1, 1):                                  # legs
+        for lx in (-70, 60):
+            c.set_line_width(14)
+            c.move_to(lx, 20)
+            c.line_to(lx + side * 18, 70)
+            c.stroke()
+    c.save()
+    c.scale(1.0 * sq, 0.55 * sq)
+    c.arc(0, 0, 130, 0, 2 * math.pi)
+    g = cairo.LinearGradient(0, -130, 0, 130)
+    g.add_color_stop_rgba(0, 0.86, 0.72, 0.50, a.alpha)
+    g.add_color_stop_rgba(1, 0.70, 0.52, 0.32, a.alpha)
+    c.set_source(g)
+    c.fill_preserve()
+    c.set_source_rgba(*INK, a.alpha)
+    c.set_line_width(8)
+    c.stroke()
+    c.restore()
+    for i in range(14):                                    # fringe spikes round the body
+        ang = math.pi + i * math.pi / 13
+        bx, by = math.cos(ang) * 128, math.sin(ang) * 70
+        tx, ty = math.cos(ang) * 158, math.sin(ang) * 92
+        c.move_to(bx - 9, by)
+        c.line_to(tx, ty)
+        c.line_to(bx + 9, by)
+        c.close_path()
+        c.set_source_rgba(0.62, 0.44, 0.26, a.alpha)
+        c.fill()
+    for i in range(10):                                    # back spots
+        circle(c, -90 + i * 20, -20 + 14 * math.sin(i * 1.7), 8, (0.48, 0.32, 0.20), alpha=a.alpha)
+    c.move_to(-125, 0)                                     # tail
+    c.line_to(-200, 10)
+    c.line_to(-125, 22)
+    c.close_path()
+    c.set_source_rgba(0.76, 0.58, 0.36, a.alpha)
+    c.fill()
+    hx = 150                                               # head with a crown of horns
+    c.save()
+    c.translate(hx, -18)
+    c.scale(1, 0.75)
+    c.arc(0, 0, 50, 0, 2 * math.pi)
+    c.set_source_rgba(0.84, 0.68, 0.46, a.alpha)
+    c.fill_preserve()
+    c.set_source_rgba(*INK, a.alpha)
+    c.set_line_width(7)
+    c.stroke()
+    c.restore()
+    for j in range(5):
+        ang = -2.6 + j * 0.42
+        bx, by = hx + math.cos(ang) * 40, -18 + math.sin(ang) * 32
+        tx, ty = hx + math.cos(ang) * 82, -18 + math.sin(ang) * 66
+        c.move_to(bx - 8, by)
+        c.line_to(tx, ty)
+        c.line_to(bx + 8, by)
+        c.close_path()
+        c.set_source_rgba(0.55, 0.38, 0.22, a.alpha)
+        c.fill()
+    circle(c, hx + 16, -26, 11, (1, 1, 1), alpha=a.alpha, stroke=INK, lw=3)
+    circle(c, hx + 19, -26, 5, INK, alpha=a.alpha)
+    if a.glow >= 0:                                         # "eyes": the eyelid vessels swell and burst
+        g = a.glow
+        for ring in range(3):
+            ph = (g * 3 + ring * 0.33) % 1.0
+            c.set_source_rgba(0.88, 0.08, 0.12, 0.9 * (1 - ph))
+            c.set_line_width(5)
+            c.arc(hx + 16, -26, 14 + 40 * ph, 0, 2 * math.pi)
+            c.stroke()
+        if g > 0.6:
+            for d_ in range(5):
+                ang = -1.9 + d_ * 0.5
+                rr = 18 + 60 * (g - 0.6) / 0.4
+                circle(c, hx + 16 + math.cos(ang) * rr, -26 + math.sin(ang) * rr, 6, (0.86, 0.08, 0.12), alpha=a.alpha)
+    c.restore()
+
+
+def _coyote(c, x, y, size, rot, a, T):
+    """A coyote, side view facing left: tan body, grey back, pointed ears and snout, bushy tail, four legs that
+    trot while it moves."""
+    k = size / 360.0
+    c.save()
+    c.translate(x, y)
+    c.scale(k, k)
+    step = (a.step or 0.0) if a.moving else 0.0
+    leg = 16 * math.sin(T * 10) if a.moving else 0.0
+    c.set_source_rgba(0.55, 0.42, 0.28, a.alpha)
+    c.set_line_width(18)
+    c.set_line_cap(cairo.LINE_CAP_ROUND)
+    for lx, ph in ((-80, 1), (-50, -1), (60, -1), (90, 1)):
+        c.move_to(lx, 20)
+        c.line_to(lx + ph * leg, 120)
+        c.stroke()
+    c.move_to(110, -10)                                     # bushy tail
+    c.curve_to(170, -20, 200, 40, 180, 80)
+    c.curve_to(160, 40, 140, 20, 110, 20)
+    c.close_path()
+    c.set_source_rgba(0.62, 0.50, 0.36, a.alpha)
+    c.fill_preserve()
+    c.set_source_rgba(*INK, a.alpha)
+    c.set_line_width(6)
+    c.stroke()
+    c.save()
+    c.scale(1, 0.48)
+    c.arc(0, 0, 125, 0, 2 * math.pi)
+    g = cairo.LinearGradient(0, -125, 0, 125)
+    g.add_color_stop_rgba(0, 0.58, 0.52, 0.46, a.alpha)
+    g.add_color_stop_rgba(1, 0.86, 0.70, 0.48, a.alpha)
+    c.set_source(g)
+    c.fill_preserve()
+    c.set_source_rgba(*INK, a.alpha)
+    c.set_line_width(12)
+    c.stroke()
+    c.restore()
+    hx, hy = -130, -60                                      # head and snout, facing left
+    c.move_to(hx + 40, hy - 40)
+    c.line_to(hx - 90, hy + 10)
+    c.line_to(hx + 30, hy + 45)
+    c.close_path()
+    c.set_source_rgba(0.82, 0.66, 0.46, a.alpha)
+    c.fill_preserve()
+    c.set_source_rgba(*INK, a.alpha)
+    c.set_line_width(6)
+    c.stroke()
+    circle(c, hx - 88, hy + 10, 10, INK, alpha=a.alpha)
+    for ex in (20, 50):                                     # pointed ears
+        c.move_to(hx + ex - 18, hy - 30)
+        c.line_to(hx + ex, hy - 95)
+        c.line_to(hx + ex + 18, hy - 30)
+        c.close_path()
+        c.set_source_rgba(0.70, 0.56, 0.40, a.alpha)
+        c.fill_preserve()
+        c.set_source_rgba(*INK, a.alpha)
+        c.stroke()
+    circle(c, hx - 15, hy - 5, 9, INK, alpha=a.alpha)
+    c.restore()
+
+
+def _skunk(c, x, y, size, rot, a, T):
+    """A skunk, side view facing right: black body with a white stripe, a big bushy tail that lifts straight up
+    (act pose "tailup") before it sprays."""
+    k = size / 360.0
+    up = a.pose_k if a.pose == "tailup" else 0.0
+    c.save()
+    c.translate(x, y)
+    c.scale(k, k)
+    c.set_source_rgba(0.10, 0.10, 0.12, a.alpha)
+    c.set_line_width(18)
+    c.set_line_cap(cairo.LINE_CAP_ROUND)
+    for lx in (-70, -40, 50, 80):
+        c.move_to(lx, 30)
+        c.line_to(lx, 95)
+        c.stroke()
+    c.save()                                                # tail: lies back, then swings straight up
+    c.translate(-110, -10)
+    c.rotate(lerp(-0.25, -1.45, ease(up)) + 0.05 * math.sin(T * 3))
+    c.move_to(0, 0)
+    c.curve_to(-60, -40, -160, -30, -200, 20)
+    c.curve_to(-150, 70, -60, 60, 0, 30)
+    c.close_path()
+    c.set_source_rgba(0.12, 0.12, 0.14, a.alpha)
+    c.fill_preserve()
+    c.set_source_rgba(*INK, a.alpha)
+    c.set_line_width(6)
+    c.stroke()
+    c.move_to(-10, 8)
+    c.curve_to(-70, -15, -140, -10, -185, 18)
+    c.set_source_rgba(0.96, 0.96, 0.96, a.alpha)
+    c.set_line_width(14)
+    c.stroke()
+    c.restore()
+    c.save()
+    c.scale(1, 0.55)
+    c.arc(0, 0, 125, 0, 2 * math.pi)
+    c.set_source_rgba(0.12, 0.12, 0.14, a.alpha)
+    c.fill_preserve()
+    c.set_source_rgba(*INK, a.alpha)
+    c.set_line_width(10)
+    c.stroke()
+    c.restore()
+    c.move_to(130, -40)                                     # the white stripe from nose to tail
+    c.curve_to(60, -80, -40, -75, -120, -30)
+    c.set_source_rgba(0.96, 0.96, 0.96, a.alpha)
+    c.set_line_width(22)
+    c.stroke()
+    circle(c, 140, -30, 48, (0.12, 0.12, 0.14), alpha=a.alpha, stroke=INK, lw=6)
+    circle(c, 185, -20, 10, INK, alpha=a.alpha)
+    circle(c, 150, -42, 8, (1, 1, 1), alpha=a.alpha)
+    c.restore()
+
+
+def _mantis_shrimp(c, x, y, size, rot, a, T):
+    """A peacock mantis shrimp, side view facing right: a long segmented green body that ripples as it swims, legs
+    that paddle, a tail fan that flexes, eyes on stalks that swivel on their own, two flicking antennae, and a
+    jointed striking club. The club folds at rest, cocks back and locks (act "cock", or the crouch before a kick)
+    and is flung straight out on a strike."""
+    k = size / 360.0
+    strike = clamp(abs(a.dx) / max(1.0, a.size * 0.3)) if a.dx else 0.0
+    cock = max(a.pose_k if a.pose == "cock" else 0.0, a.wind[0] if a.wind else 0.0) * (1 - strike)
+    swim = 1.0 if a.moving or a.ax or a.ay else 0.0
+    ph = a.step if a.step is not None else T * 3
+    c.save()
+    c.translate(x, y)
+    c.scale(k, k)
+    cols = [(0.20, 0.70, 0.45), (0.25, 0.62, 0.70), (0.30, 0.75, 0.40), (0.95, 0.55, 0.20)]
+    wave = 6 + 16 * swim
+    ys = [wave * math.sin(T * (2 + 4 * swim) + i * 0.7) for i in range(6)]
+    tail = 0.25 * math.sin(T * (2 + 5 * swim) + 0.6) + 0.35 * cock      # the tail fan flexes (and braces to strike)
+    c.save()
+    c.translate(-190, ys[0])
+    c.rotate(tail)
+    for j_, (dy, w) in enumerate(((-34, 0.95), (0, 1.0), (34, 0.95))):
+        c.move_to(0, 0)
+        c.line_to(-62 * w, dy - 10)
+        c.line_to(-62 * w, dy + 10)
+        c.close_path()
+        c.set_source_rgba(0.95, 0.45 + 0.05 * j_, 0.25, a.alpha)
+        c.fill_preserve()
+        c.set_source_rgba(*INK, a.alpha)
+        c.set_line_width(4)
+        c.stroke()
+    c.restore()
+    c.set_source_rgba(0.95, 0.55, 0.20, a.alpha)            # legs paddle in a wave down the body
+    c.set_line_width(8)
+    c.set_line_cap(cairo.LINE_CAP_ROUND)
+    for i in range(5):
+        lx = -120 + i * 40
+        sw = math.sin(ph * (1.6 if swim else 1.0) - i * 0.9) * (18 if swim else 7)
+        c.move_to(lx, 26 + ys[min(5, i + 1)])
+        c.curve_to(lx + sw * 0.4, 50, lx - 6 + sw, 62, lx - 10 + sw * 1.2, 76)
+        c.stroke()
+    for i in range(6):                                      # body segments, tail end at left
+        c.save()
+        c.translate(-150 + i * 46, ys[i])
+        c.scale(1, 0.7)
+        c.arc(0, 0, 40 + i * 3, 0, 2 * math.pi)
+        c.set_source_rgba(*cols[i % 3], a.alpha)
+        c.fill_preserve()
+        c.set_source_rgba(*INK, a.alpha)
+        c.set_line_width(6)
+        c.stroke()
+        c.restore()
+    hx, hy = 120, ys[5]
+    for j in (-1, 1):                                       # antennae flick
+        f = math.sin(T * 3.1 + j * 1.7)
+        c.set_source_rgba(*INK, a.alpha)
+        c.set_line_width(4)
+        c.move_to(hx + 30, hy - 20)
+        c.curve_to(hx + 90, hy - 70 + 20 * f, hx + 150, hy - 60 + 30 * f, hx + 190, hy - 110 + 25 * f + j * 18)
+        c.stroke()
+    for j in (-1, 1):                                       # eyes on stalks, each swivelling on its own
+        sa = -1.25 + 0.30 * math.sin(T * 1.3 + j * 2.1) + 0.25 * cock * j
+        ex, ey = hx + 6 + 60 * math.cos(sa) + j * 10, hy - 30 + 60 * math.sin(sa)
+        c.set_source_rgba(*INK, a.alpha)
+        c.set_line_width(6)
+        c.move_to(hx + 6, hy - 30)
+        c.line_to(ex, ey)
+        c.stroke()
+        circle(c, ex, ey - 8, 15, (0.95, 0.40, 0.60), alpha=a.alpha, stroke=INK, lw=4)
+        circle(c, ex + 4, ey - 9, 5, INK, alpha=a.alpha)
+    # the club: two segments from the shoulder. rest: folded under the head; cock: raised and pulled back;
+    # strike: flung straight forward
+    sxh, syh = hx + 10, hy + 12
+    a1 = lerp(lerp(0.75, -0.55, cock), 0.05, strike)
+    a2 = a1 + lerp(lerp(-2.55, -2.95, cock), 0.0, strike)
+    l1, l2 = 78, 70 + 40 * strike
+    ex1, ey1 = sxh + l1 * math.cos(a1), syh + l1 * math.sin(a1)
+    ex2, ey2 = ex1 + l2 * math.cos(a2), ey1 + l2 * math.sin(a2)
+    if strike > 0.25:                                       # the blur of the strike
+        for n in range(3):
+            c.set_source_rgba(1, 1, 1, 0.35 * strike / (n + 1))
+            c.set_line_width(10)
+            c.arc(sxh, syh, l1 + l2 - n * 22, a2 - 1.2 * strike, a2 - 0.1)
+            c.stroke()
+    c.set_line_width(18)
+    c.set_source_rgba(0.95, 0.30, 0.35, a.alpha)
+    c.move_to(sxh, syh)
+    c.line_to(ex1, ey1)
+    c.line_to(ex2, ey2)
+    c.stroke_preserve()
+    c.set_source_rgba(*INK, a.alpha)
+    c.set_line_width(4)
+    c.stroke()
+    circle(c, ex1, ey1, 24, (0.95, 0.25, 0.30), alpha=a.alpha, stroke=INK, lw=5)     # the hammer heel
+    if cock > 0.5 and strike == 0:                          # locked: a little latch pin shows
+        circle(c, sxh + 4, syh - 4, 9, YELLOW, alpha=a.alpha * (cock - 0.5) * 2, stroke=INK, lw=3)
+    c.restore()
+
+
+def _ink_blob(c, x, y, size, rot, a, T):
+    """An octopus-shaped decoy of dark ink (a pseudomorph): a wobbling purple-black blob with stubby arms."""
+    k = size / 360.0
+    c.save()
+    c.translate(x, y)
+    c.scale(k, k)
+    c.set_source_rgba(0.12, 0.08, 0.18, 0.92 * a.alpha)
+    c.save()
+    c.scale(1, 0.85)
+    c.arc(0, -40, 120 + 6 * math.sin(T * 2), 0, 2 * math.pi)
+    c.fill()
+    c.restore()
+    for j in range(6):
+        bx = -100 + j * 40
+        c.set_line_width(36)
+        c.set_line_cap(cairo.LINE_CAP_ROUND)
+        c.move_to(bx, 40)
+        c.curve_to(bx + 10 * math.sin(T * 2 + j), 100, bx - 20, 140, bx + 15 * math.sin(T * 1.5 + j), 170)
+        c.stroke()
+    for j in range(5):                                       # wisps drifting off
+        circle(c, -140 + j * 70 + 10 * math.sin(T + j), -150 - 20 * j % 60, 26, (0.20, 0.14, 0.28),
+               alpha=0.5 * a.alpha)
+    c.restore()
+
+
 def _shark(c, x, y, size, rot, a, T):
     """A flat cartoon shark, side view, facing left: grey back, white belly, fins, teeth. While biting its jaws
     snap; with "gag" its mouth hangs open full of slime and it shakes its head."""
@@ -1350,7 +2021,7 @@ def _shark(c, x, y, size, rot, a, T):
     c.restore()
 
 
-POSES = ("sleep", "shiver", "lick", "cheer", "wave", "think", "stir", "yawn", "pull")
+POSES = ("sleep", "shiver", "lick", "cheer", "wave", "think", "stir", "yawn", "pull", "tailup", "cock")
 KID_SHIRT = (0.95, 0.45, 0.18)
 KID_HAIR = (0.45, 0.26, 0.12)
 
@@ -1520,19 +2191,20 @@ DRAWN = {"starfish": lambda c, x, y, s, rot, a, T: _starfish(c, x, y, s, rot, a,
          "starfish_blue": lambda c, x, y, s, rot, a, T: _starfish(c, x, y, s, rot, a, T, "starfish_blue"),
          "soda_cup": _soda_cup, "popsicle": _popsicle, "mars": _mars,
          "archerfish": _archerfish, "eel": _eel, "hagfish": _hagfish, "kid": _kid, "shark": _shark,
-         "sea_cucumber": _sea_cucumber}
+         "sea_cucumber": _sea_cucumber, "horned_lizard": _horned_lizard, "coyote": _coyote, "skunk": _skunk,
+         "mantis_shrimp": _mantis_shrimp, "ink_blob": _ink_blob}
 
 
 def _tag(c, st, a):
     if not a.tag or a.tag_p <= 0 or a.inside:
         return
-    y = a.y + a.size * 0.5 + 44 + getattr(a, "tag_dy", 0)
+    y = a.y + a.ay + a.size * 0.5 + 44 + getattr(a, "tag_dy", 0)
     size = fit_size(c, a.tag, 46, 400, "ExtraBold", 26, pad=1.1)
     e = text_size(c, a.tag, size, "ExtraBold")
     pw, ph = e.x_advance + size * 1.1, size * 1.6
     vis = 0.0 if a.moving else a.tag_p
     c.save()
-    c.translate(a.x, y)
+    c.translate(a.x + a.ax, y)
     LY.add(c, f"tag {a.tag!r}", "text", -pw / 2, -ph / 2, pw / 2, ph / 2, vis=vis, group=a.id, rides=True)
     k = back_out(a.tag_p) if a.tag_p < 1 else 1.0
     c.scale(k, k)
@@ -1585,6 +2257,9 @@ SPRING = 2.0          # movie camera follow speed (critically damped spring, rad
 def g_stage(c, st):
     """{"beats": [...]}: the one growing scene. See the module docstring for the beat types."""
     actors, notes, fx = build(st, st.t)
+    _PREV.clear()
+    if not SAFE and st.t >= 1 / 30:
+        _PREV.update(build(st, st.t - 1 / 30)[0])
     for item in fx:
         if item[0] == "cue":
             if st.at(item[1]):
@@ -1638,6 +2313,8 @@ def g_stage(c, st):
         for f in fx:
             if f[0] == "ooze":
                 _ooze(c, *f[1:], st.T)
+            elif f[0] == "tubes":
+                _tubes(c, *f[1:], st.T)
         for a in actors.values():
             if not a.inside:
                 _actor(c, st, a, actors)
@@ -1659,6 +2336,8 @@ def g_stage(c, st):
                 _pressure(c, *f[1:], st.T)
             elif f[0] == "zap":
                 _zap(c, *f[1:])
+            elif f[0] == "bubbles":
+                _bubbles(c, *f[1:], st.T)
             elif f[0] == "slime":
                 _slime(c, *f[1:])
             elif f[0] == "star":
@@ -2138,12 +2817,43 @@ EVENT_KEYS = {"enter": ("id", "emoji", "x", "y"), "tag": ("id", "text"), "untag"
               "swallow": ("id", "by"), "blast": ("id",), "spit": ("id", "x", "y"), "spray": ("id", "x", "y"),
               "note": ("text", "x", "y"), "stamp": ("text", "on"), "eyes": ("id",), "eyesoff": ("id",),
               "wander": ("id", "x", "y"), "shoot": ("id", "to", "x", "y"), "zap": ("id",), "goo": ("id",), "ooze": ("id",),
+              "tubes": ("id", "to"),
               "exit": ("id",), "sky": (), "squeeze": ("id",), "measure": ("id", "to"), "bite": ("id", "to"), "dart": ("id", "to"), "gag": ("id",),
-              "panel": ("kind", "x", "y"), "pickup": ("id", "item"), "drop": ("id", "item", "x", "y"), "act": ("id", "pose")}
+              "panel": ("kind", "x", "y"), "pickup": ("id", "item"), "drop": ("id", "item", "x", "y"), "act": ("id", "pose"),
+              "crack": ("id",), "break": ("id",), "bubbles": ("id",)}
 
 
 def emojis(sc) -> list:
     return [ev["emoji"] for ev in sc.get("beats", []) if ev.get("do") == "enter"]
+
+
+# Owner 2026-12-29: "you're talking about it in words while you're showing it ... You have to show the shell crack ...
+# what we are talking exactly is what the animation is doing." In a scene with "acting", every action word the
+# narration says must be acted out on screen right there: a beat (not a text) lands on it or within 3 words of it.
+ACTION_WORDS = set("""punch punches punched hit hits smash smashes smashed crack cracks cracked break breaks broke
+fire fires fired shoot shoots shot spray sprays sprayed squirt squirts spit spits bite bites grab grabs grabbed wrap
+wraps wrapped swallow swallows eat eats gulp gulps blow blows puff puffs inflates zap zaps shock shocks sting stings
+jump jumps leap leaps swim swims swam run runs flee flees hide hides chase chases attack attacks throw throws knock
+knocks flies fly pull pulls lock locks bend bends ooze oozes squeeze squeezes explode explodes pop pops rip rips strike
+strikes launch launches choke chokes gag gags lift lifts aim aims slam slams snap snaps spin spins curl curls stick
+sticks blast blasts burst bursts boil boils swell swells shrink shrinks escape escapes drop drops fall falls dive dives
+lunge lunges flip flips shake shakes roll rolls tangle tangles clog clogs sneak sneaks""".split())
+NOT_ACTION = ("tag", "untag", "note", "stamp", "measure", "sky")
+
+
+def unacted(sc) -> list:
+    """Action words this scene says with nothing acted out on them (scenes with "acting")."""
+    misses = []
+    acts = [b for b in sc.get("beats", []) if b.get("do") not in NOT_ACTION and b.get("say")]
+    for line in sc.get("lines", []):
+        if line.strip().endswith("?"):                # the question poses it; the story acts it out
+            continue
+        toks = sync.tokens(line)
+        at = [i for b in acts for i, w in enumerate(toks) if sync.same_word(sync.tokens(b["say"])[0], w)]
+        for i, w in enumerate(toks):
+            if w in ACTION_WORDS and not any(abs(i - j) <= 3 for j in at):
+                misses.append(f"'{w}' in \"{line}\"")
+    return misses
 
 
 def link(script: dict) -> None:
@@ -2176,7 +2886,7 @@ def link(script: dict) -> None:
                                      f"action happens once per Short (no repeats)")
             if kind == "act" and ev["pose"] not in POSES:
                 raise ValueError(f"g_stage: scene {idx} beat {j}: unknown pose {ev['pose']!r}")
-            if kind in ("lunge", "kick", "shoot", "measure", "bite", "dart") and ev["to"] not in ids:
+            if kind in ("lunge", "kick", "shoot", "measure", "bite", "dart", "tubes") and ev["to"] not in ids:
                 raise ValueError(f"g_stage: scene {idx} beat {j} ({kind}): no actor {ev['to']!r} to hit")
             if kind == "enter":
                 ids.add(ev["id"])
@@ -2184,8 +2894,11 @@ def link(script: dict) -> None:
                     raise ValueError(f"g_stage: scene {idx} beat {j}: no drawn animal {ev['emoji']!r}")
             elif kind in ("tag", "untag", "move", "lunge", "kick", "swallow", "blast", "spit", "spray", "eyes",
                           "eyesoff", "wander", "shoot", "zap", "goo", "exit", "pickup", "drop", "act", "squeeze",
-                          "measure", "bite", "dart", "gag", "ooze") and ev["id"] not in ids:
+                          "measure", "bite", "dart", "gag", "ooze", "tubes", "crack", "break", "bubbles") and ev["id"] not in ids:
                 raise ValueError(f"g_stage: scene {idx} beat {j} ({kind}): no actor {ev['id']!r} yet")
+        if sc.get("acting") and unacted(sc):
+            raise ValueError(f"g_stage: scene {idx}: the narration says an action the picture doesn't act out "
+                             f"(owner: what we say is what the animation does): {'; '.join(unacted(sc)[:4])}")
         sc["_prior"] = list(prior)
         prior += sc["beats"]
 

@@ -1,0 +1,189 @@
+{
+ "title": "Why Do These 10 Animals Have Such Weird Weapons?",
+ "chapter": true,
+ "wide": true,
+ "lines": [
+  "Ten animals, ten weapons that sound made up, and every one is real.",
+  "This lizard fires blood out of its eyes, straight at a coyote's face.",
+  "And it's only number one.",
+  "By number ten, a shrimp throws a punch faster than you can blink."
+ ],
+ "stage": {
+  "theme": "sky",
+  "acting": true,
+  "hook": {
+   "gus_mood": "smile",
+   "gus_arm": "up",
+   "beats": [
+    {
+     "do": "note",
+     "text": "TEN WEAPONS THAT SOUND MADE UP",
+     "x": 1150,
+     "y": 340,
+     "style": "question",
+     "size": 60,
+     "max_w": 900,
+     "say": "weapons"
+    },
+    {
+     "do": "enter",
+     "id": "puff",
+     "emoji": "🐡",
+     "x": 1000,
+     "y": 640,
+     "size": 170,
+     "from": "pop",
+     "say": "animals"
+    },
+    {
+     "do": "enter",
+     "id": "octo",
+     "emoji": "🐙",
+     "x": 1300,
+     "y": 640,
+     "size": 170,
+     "from": "pop",
+     "say": "real"
+    },
+    {
+     "do": "enter",
+     "id": "bug",
+     "emoji": "🪲",
+     "x": 1600,
+     "y": 640,
+     "size": 150,
+     "from": "pop",
+     "say": "every"
+    }
+   ]
+  },
+  "middle": {
+   "beats": [
+    {
+     "do": "exit",
+     "id": "puff",
+     "to": "top",
+     "say": "lizard",
+     "dur": 0.6
+    },
+    {
+     "do": "exit",
+     "id": "octo",
+     "to": "top",
+     "say": "lizard",
+     "dur": 0.6
+    },
+    {
+     "do": "exit",
+     "id": "bug",
+     "to": "top",
+     "say": "lizard",
+     "dur": 0.6
+    },
+    {
+     "do": "enter",
+     "id": "liz",
+     "emoji": "draw:horned_lizard",
+     "x": 900,
+     "y": 664,
+     "size": 320,
+     "from": "left",
+     "say": "lizard"
+    },
+    {
+     "do": "enter",
+     "id": "coy",
+     "emoji": "draw:coyote",
+     "x": 1560,
+     "y": 640,
+     "size": 300,
+     "from": "right",
+     "say": "coyote's"
+    },
+    {
+     "do": "spray",
+     "id": "liz",
+     "x": 1380,
+     "y": 620,
+     "color": "blood",
+     "say": "fires"
+    }
+   ]
+  },
+  "middle2": {
+   "beats": [
+    {
+     "do": "note",
+     "text": "NUMBER ONE",
+     "x": 1200,
+     "y": 906,
+     "style": "pop",
+     "size": 44,
+     "max_w": 1150,
+     "say": "one"
+    }
+   ]
+  },
+  "payoff": {
+   "gus_mood": "smile",
+   "gus_arm": "point",
+   "beats": [
+    {
+     "do": "exit",
+     "id": "coy",
+     "to": "right",
+     "say": "ten",
+     "dur": 0.8
+    },
+    {
+     "do": "enter",
+     "id": "shrimp",
+     "emoji": "draw:mantis_shrimp",
+     "x": 1400,
+     "y": 650,
+     "size": 300,
+     "from": "right",
+     "say": "shrimp"
+    },
+    {
+     "do": "note",
+     "text": "NUMBER TEN",
+     "x": 490,
+     "y": 266,
+     "style": "pop",
+     "size": 46,
+     "max_w": 470,
+     "say": "ten"
+    },
+    {
+     "do": "note",
+     "text": "FASTER THAN YOU CAN BLINK",
+     "x": 1200,
+     "y": 900,
+     "style": "answer",
+     "size": 40,
+     "max_w": 1150,
+     "say": "blink"
+    }
+   ]
+  }
+ },
+ "draw": {
+  "theme": "sky",
+  "hook": {
+   "emoji": "🦎",
+   "question": "10 WEAPONS"
+  },
+  "middle": {
+   "painter": "g_labels",
+   "emoji": "🦐",
+   "labels": [
+    "NUMBER ONE"
+   ]
+  },
+  "payoff": {
+   "emoji": "🦐",
+   "answer": "FASTER THAN YOU CAN BLINK"
+  }
+ }
+}

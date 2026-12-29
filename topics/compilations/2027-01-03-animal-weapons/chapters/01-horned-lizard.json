@@ -21,19 +21,19 @@
     {
      "do": "enter",
      "id": "liz",
-     "emoji": "🦎",
-     "x": 500,
-     "y": 1010,
-     "size": 380,
+     "emoji": "draw:horned_lizard",
+     "x": 860,
+     "y": 566,
+     "size": 442,
      "at": 0.0
     },
     {
      "do": "enter",
      "id": "coy",
-     "emoji": "🐺",
-     "x": 880,
-     "y": 900,
-     "size": 300,
+     "emoji": "draw:coyote",
+     "x": 1560,
+     "y": 573,
+     "size": 429,
      "at": 0.0
     },
     {
@@ -41,26 +41,26 @@
      "id": "liz",
      "text": "HORNED LIZARD",
      "at": 0.0,
-     "dy": -150
+     "dy": -169
     },
     {
      "do": "note",
      "text": "BLOOD OUT OF ITS EYES?",
-     "x": 330,
-     "y": 460,
+     "x": 490,
+     "y": 300,
      "style": "question",
-     "size": 68,
-     "max_w": 480,
+     "size": 54,
+     "max_w": 520,
      "at": 0.0
     },
     {
      "do": "note",
      "text": "SIZE OF YOUR HAND",
-     "x": 610,
-     "y": 1320,
+     "x": 1200,
+     "y": 906,
      "style": "pop",
-     "size": 72,
-     "max_w": 560,
+     "size": 44,
+     "max_w": 1150,
      "say": "hand"
     },
     {
@@ -68,15 +68,15 @@
      "id": "coy",
      "text": "COYOTE",
      "say": "coyote",
-     "dy": -150
+     "dy": -195
     },
     {
-     "do": "dart",
+     "do": "move",
      "id": "coy",
-     "to": "liz",
+     "x": 1460,
+     "y": 573,
      "say": "snack",
-     "dur": 1.0,
-     "reach": 0.5
+     "dur": 1.0
     }
    ]
   },
@@ -85,8 +85,8 @@
     {
      "do": "move",
      "id": "coy",
-     "x": 860,
-     "y": 920,
+     "x": 1380,
+     "y": 573,
      "say": "sniffs",
      "dur": 1.0
     },
@@ -99,21 +99,21 @@
     {
      "do": "note",
      "text": "VEINS SHUT",
-     "x": 610,
-     "y": 1320,
+     "x": 1200,
+     "y": 906,
      "style": "pop",
-     "size": 80,
-     "max_w": 560,
+     "size": 44,
+     "max_w": 1150,
      "say": "veins"
     },
     {
      "do": "note",
      "text": "BLOOD HAS NOWHERE TO GO",
-     "x": 610,
-     "y": 1470,
+     "x": 490,
+     "y": 266,
      "style": "pop",
-     "size": 72,
-     "max_w": 600,
+     "size": 46,
+     "max_w": 470,
      "say": "nowhere"
     }
    ]
@@ -124,24 +124,29 @@
     {
      "do": "panel",
      "kind": "lizard_eye",
-     "x": 300,
-     "y": 560,
-     "r": 190,
-     "dur": 3.6,
+     "x": 400,
+     "y": 470,
+     "r": 145,
+     "dur": 3.4,
      "say": "pressure",
      "point": [
-      600,
-      940
+      1020,
+      640
      ]
     },
     {
      "do": "note",
      "text": "TINY VESSELS BURST",
-     "x": 610,
-     "y": 1320,
+     "x": 1200,
+     "y": 906,
      "style": "pop",
-     "size": 72,
-     "max_w": 560,
+     "size": 44,
+     "max_w": 1150,
+     "say": "burst"
+    },
+    {
+     "do": "eyes",
+     "id": "liz",
      "say": "burst"
     }
    ]
@@ -149,12 +154,17 @@
   "middle3": {
    "gus_mood": "smile",
    "gus_arm": "up",
+   "focus": [
+    1120,
+    640,
+    1.1
+   ],
    "beats": [
     {
      "do": "spray",
      "id": "liz",
-     "x": 850,
-     "y": 860,
+     "x": 1300,
+     "y": 600,
      "color": "blood",
      "say": "jet"
     },
@@ -167,11 +177,11 @@
     {
      "do": "note",
      "text": "UP TO 5 FEET",
-     "x": 610,
-     "y": 1320,
+     "x": 1200,
+     "y": 906,
      "style": "pop",
-     "size": 84,
-     "max_w": 560,
+     "size": 44,
+     "max_w": 1150,
      "say": "feet"
     }
    ]
@@ -183,11 +193,11 @@
     {
      "do": "note",
      "text": "TASTES FOUL TO DOGS",
-     "x": 380,
-     "y": 640,
+     "x": 490,
+     "y": 266,
      "style": "pop",
-     "size": 72,
-     "max_w": 480,
+     "size": 46,
+     "max_w": 470,
      "say": "foul"
     },
     {
@@ -200,15 +210,25 @@
     {
      "do": "note",
      "text": "NOT WORTH IT",
-     "x": 610,
-     "y": 1360,
+     "x": 1200,
+     "y": 900,
      "style": "answer",
-     "size": 72,
-     "max_w": 560,
+     "size": 40,
+     "max_w": 1150,
      "say": "worth"
+    },
+    {
+     "do": "move",
+     "id": "liz",
+     "x": 860,
+     "y": 566,
+     "say": "squirts",
+     "hop": 70,
+     "dur": 0.7
     }
    ]
-  }
+  },
+  "acting": true
  },
  "draw": {
   "theme": "desert",
@@ -251,5 +271,6 @@
   "payoff": 4
  },
  "chapter": true,
- "description": "Why does this lizard squirt blood out of its eyes?"
+ "description": "Why does this lizard squirt blood out of its eyes?",
+ "wide": true
 }

@@ -43,13 +43,25 @@ sys.path.insert(0, str(TOPICS))
 
 
 def load(d: Path) -> tuple[dict, list[dict]]:
+    """The plan, with its intro and outro scenes (plan["_intro"], plan["_outro"]) when it has them, and its chapters."""
     plan = json.loads((d / "plan.json").read_text())
     specs = []
     for name in plan["chapters"]:
         s = json.loads((d / "chapters" / name).read_text())
         s.setdefault("id", Path(name).stem)
         specs.append(s)
+    for key in ("intro", "outro"):
+        f = plan.get(f"{key}_scene")
+        if f:
+            sc = json.loads((d / f).read_text())
+            sc.setdefault("id", key)
+            plan[f"_{key}"] = sc
     return plan, specs
+
+
+def scene_text(plan: dict, key: str) -> str:
+    sc = plan.get(f"_{key}")
+    return " ".join(sc["lines"]) if sc else plan.get(key, "")
 
 
 def plan_hash(plan: dict, specs: list[dict]) -> str:
@@ -57,11 +69,18 @@ def plan_hash(plan: dict, specs: list[dict]) -> str:
     it must be reviewed again."""
     blob = {"title": plan.get("title"), "intro": plan.get("intro"), "outro": plan.get("outro"),
             "chapters": [{k: s.get(k) for k in ("title", "lines", "stage", "facts")} for s in specs]}
+    for key in ("intro", "outro"):                    # an animated intro/outro scene is part of what was reviewed
+        if plan.get(f"_{key}"):
+            blob[f"{key}_scene"] = {k: plan[f"_{key}"].get(k) for k in ("lines", "stage")}
+    if plan.get("thumb_words"):
+        blob["thumb"] = [plan.get("thumb_words"), plan.get("thumb_frames")]
     return hashlib.sha256(json.dumps(blob, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:16]
 
 
 def spoken(plan: dict, specs: list[dict]) -> list[str]:
-    return [plan.get("intro", "")] + [str(x) for s in specs for x in s["lines"]] + [plan.get("outro", "")]
+    intro = plan["_intro"]["lines"] if plan.get("_intro") else [plan.get("intro", "")]
+    outro = plan["_outro"]["lines"] if plan.get("_outro") else [plan.get("outro", "")]
+    return list(intro) + [str(x) for s in specs for x in s["lines"]] + list(outro)
 
 
 def _cast(spec: dict) -> frozenset:
@@ -111,6 +130,14 @@ def problems(plan: dict, specs: list[dict], used: set[str] | None = None) -> lis
             out.append(f"{name} says no number")
         if re.sub(r"^\d+-", "", str(s.get("id"))) in used:
             out.append(f"{name} was already in a posted compilation")
+    if plan.get("film"):                     # one animated film: every scene drawn wide, intro and outro included
+        for key in ("intro", "outro"):
+            sc = plan.get(f"_{key}")
+            if not sc or not sc.get("stage") or not sc.get("wide"):
+                out.append(f"the {key} is not a wide drawn scene")
+        for i, s in enumerate(specs, 1):
+            if not s.get("wide"):
+                out.append(f"chapter {i} ({s.get('id')}) is not drawn wide (16:9)")
     themes = [(s.get("stage") or {}).get("theme") for s in specs]
     for i in range(1, len(themes)):
         if themes[i] == themes[i - 1]:
@@ -170,13 +197,29 @@ def description(plan: dict, specs: list[dict], marks: list[tuple[int, str]]) -> 
             u = f.get("source", "")
             if u.startswith("http") and u not in src:
                 src.append(u)
-    return (f"{plan['intro']}\n\n{longform.chapter_lines(marks)}\n\nSources:\n" + "\n".join(src) +
+    return (f"{scene_text(plan, 'intro')}\n\n{longform.chapter_lines(marks)}\n\nSources:\n" + "\n".join(src) +
             "\n\nA new why every week on Gus Asks Why.\n#Science #Animals #GusAsksWhy")
 
 
 def build(d: Path, plan: dict, specs: list[dict], work: Path, make_video, say, style: dict) -> dict:
     """Render every chapter (free, code-drawn) and join them into the long video. Raises if any check fails."""
     import longform
+    if plan.get("film"):                  # one animated film: intro, chapters and outro are all drawn wide scenes
+        scenes, vids = [], {}
+        for key, title in (("intro", "Intro"),):
+            sc = json.loads(json.dumps(plan["_intro"]))
+            scenes.append({"title": title, "video": str(make_video(sc, work / "intro"))})
+        for s in specs:
+            spec = json.loads(json.dumps(s))
+            vids[s["id"]] = make_video(spec, work / spec["id"])
+            scenes.append({"title": s["title"], "video": str(vids[s["id"]])})
+        sc = json.loads(json.dumps(plan["_outro"]))
+        scenes.append({"title": plan.get("outro_title", "Recap"), "video": str(make_video(sc, work / "outro"))})
+        frames = [(Path(vids[cid]), t) for cid, t in plan.get("thumb_frames", []) if cid in vids]
+        built = longform.film(scenes, work / "long", frames, plan.get("thumb_words", plan["title"]), style)
+        if not MIN_S <= built["seconds"] <= MAX_S:
+            raise RuntimeError(f"compilation is {built['seconds']} s long (needs {MIN_S:.0f}-{MAX_S:.0f})")
+        return built
     parts = []
     recap = plan.get("recap") or []
     for i, s in enumerate(specs):
