@@ -28,30 +28,30 @@
     {
      "do": "enter",
      "id": "puff",
-     "emoji": "🐡",
+     "emoji": "draw:pufferfish",
      "x": 1000,
      "y": 640,
-     "size": 170,
+     "size": 230,
      "from": "pop",
      "say": "animals"
     },
     {
      "do": "enter",
      "id": "octo",
-     "emoji": "🐙",
+     "emoji": "draw:octopus",
      "x": 1300,
      "y": 640,
-     "size": 170,
+     "size": 230,
      "from": "pop",
      "say": "real"
     },
     {
      "do": "enter",
      "id": "bug",
-     "emoji": "🪲",
+     "emoji": "draw:beetle",
      "x": 1600,
      "y": 640,
-     "size": 150,
+     "size": 210,
      "from": "pop",
      "say": "every"
     }

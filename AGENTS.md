@@ -71,6 +71,15 @@ fix the code. Tests in tests/ pin most of them.
    the transitions are the music cards). Each chapter can later be cut into a 9:16 Short by re-rendering the
    same chapter script in the vertical layout (the beats are layout-independent; text stays in both formats'
    safe zones). Don't plan separate Shorts and long videos for the same story.
+16. **Every animal looks like the real animal, in cartoon form** (owner 2026-12-29: "The wolf doesn't look like a
+   wolf at all", "They should look like the real animal in a cartoon animated form"). True anatomy, proportions,
+   markings and colours, drawn like the shark, archerfish and mantis shrimp: one clean bold silhouette, thick ink
+   outline, flat colour with a soft gradient, a bright eye. No emoji stickers next to drawn animals
+   (`codeart/topics/stage.py::ANIMALS`; a kind ending in "_l" faces left). Check every new animal on a still
+   against a real photo before rendering.
+17. **Thumbnails are drawn for the purpose** (owner 2026-12-29: "that icon ... doesn't look enticing"): one big,
+   clear hero animal mid-action, high contrast, 2-4 big words, and the picture shows exactly what the words say
+   (`shorts/longform.py::hero_thumb`, plan "thumb_hero").
 
 ## Owner feedback is baked in (owner 2026-12-28: "how can we make sure this is baked into every video?")
 - `FEEDBACK_CHECKLIST.md` lists every note the owner has given and the check that enforces it (Auto = code

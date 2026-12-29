@@ -6,7 +6,7 @@
   "why"
  ],
  "lines": [
-  "How does the archerfish hit a bug 5 feet away... with nothing but water? This little fish is a sharpshooter.",
+  "Meet the sharpshooter of the fish world. How does the archerfish hit a bug 5 feet away... with nothing but water?",
   "It presses its tongue into a groove in its mouth, and makes a tiny water pipe.",
   "Then it snaps its gill flaps shut. The water comes out slow, then faster... so the back of the jet catches up to the front and they join into one big blob!",
   "Fire! Smack! The heavy blob hits the bug at 9 miles an hour, about as fast as a bike. The bug drops onto the water, and the fish swims over and gulps it down. That's how it hunts with water: its mouth is a water gun."
@@ -36,7 +36,7 @@
     {
      "do": "enter",
      "id": "bug",
-     "emoji": "🪲",
+     "emoji": "draw:beetle",
      "x": 1418,
      "y": 343,
      "size": 166,

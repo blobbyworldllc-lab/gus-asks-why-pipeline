@@ -68,7 +68,7 @@ def test_chapters_stand_alone_so_they_can_be_cut_into_shorts():
     names = [p.stem.split("-", 1)[1].replace("-", " ") for p in sorted((FIRST / "chapters").glob("*.json"))]
     for p in sorted((FIRST / "chapters").glob("*.json")):
         first = json.loads(p.read_text())["lines"][0]
-        assert first.split()[0] in ("Why", "How"), p.name     # opens on its own question
+        assert "?" in first and any(w in first.split("?")[0] for w in ("Why", "why", "How", "how")), p.name  # own question
         others = [n for n in names if n.split()[-1] not in p.stem]
         assert not any(n.split()[-1] in first.lower() for n in others), (p.name, first)   # no bridge line
 
@@ -81,3 +81,32 @@ def test_said_word_can_name_its_nth_time():
     t1 = stage._when(st, {"say": "gulp#1"})
     t3 = stage._when(st, {"say": "gulp#3"})
     assert t3 > t1
+
+
+def test_every_animal_is_drawn_not_an_emoji_sticker():
+    """Owner 2026-12-29: "They should look like the real animal in a cartoon animated form"."""
+    for f in [FIRST / "intro.json", FIRST / "outro.json"] + sorted((FIRST / "chapters").glob("*.json")):
+        st = json.loads(f.read_text())["stage"]
+        for part in st.values():
+            if isinstance(part, dict):
+                for b in part.get("beats", []):
+                    if b["do"] == "enter":
+                        assert b["emoji"].startswith("draw:"), (f.name, b["emoji"])
+                        assert b["emoji"][5:] in stage.DRAWN, b["emoji"]
+
+
+def test_drawn_animals_draw_and_face_both_ways():
+    import cairo
+    s = cairo.ImageSurface(cairo.FORMAT_ARGB32, 400, 400)
+    c = cairo.Context(s)
+    for kind in stage.ANIMALS:
+        for k in (kind, kind + "_l"):
+            a = _actor(k, t_now=1.0)
+            stage.DRAWN[k](c, 200, 200, 300, 0.0, a, 1.0)
+
+
+def test_drawn_thumbnail_shows_the_words():
+    plan = json.loads((FIRST / "plan.json").read_text())
+    th = plan["thumb_hero"]
+    assert 2 <= len(th["words"].replace("|", " ").split()) <= 4
+    assert "BLOOD" in th["words"] and th.get("jet")            # the picture shows what the words say

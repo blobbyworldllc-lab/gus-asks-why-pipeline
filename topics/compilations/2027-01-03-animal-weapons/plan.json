@@ -148,6 +148,15 @@
     6.3
    ],
    "note": "round 3 rebuild (acted opener, music cards, new narration); stricter brief; main notes: emoji animals beside drawn ones, same opening and closing pattern in every chapter, 2 s cards too short, no pause after reveals, thumbnail shows no blood"
+  },
+  {
+   "round": 5,
+   "date": "2026-12-29",
+   "scores": [
+    6.3,
+    6.8
+   ],
+   "note": "all animals drawn, hero thumbnail (7.2), 3.2 s cards; real-animal check fails: skunk, hagfish, electric eel, seal, mantis shrimp; ch1 jet arcs over the coyote; same layout each chapter; long x-ray hold ch5; even 0.4 s sentence gaps"
   }
  ],
  "film": true,
@@ -164,5 +173,36 @@
    0.75
   ]
  ],
- "stings": true
+ "stings": true,
+ "thumb_hero": {
+  "words": "BLOOD FROM|ITS EYES?!",
+  "hero": {
+   "kind": "draw:horned_lizard",
+   "x": 330,
+   "y": 545,
+   "size": 540,
+   "glow": 0.9,
+   "puff": 0.3,
+   "t": 1.2
+  },
+  "foe": {
+   "kind": "draw:coyote",
+   "id": "coy",
+   "x": 1120,
+   "y": 500,
+   "size": 470,
+   "flinch_t": 0.75,
+   "t": 1.0
+  },
+  "jet": {
+   "from": [
+    584,
+    496
+   ],
+   "to": [
+    860,
+    385
+   ]
+  }
+ }
 }

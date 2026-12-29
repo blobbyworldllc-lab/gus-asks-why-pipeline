@@ -212,12 +212,18 @@ def build(d: Path, plan: dict, specs: list[dict], work: Path, make_video, say, s
         for s in specs:
             spec = json.loads(json.dumps(s))
             vids[s["id"]] = make_video(spec, work / spec["id"])
-            scenes.append({"title": s["title"], "video": str(vids[s["id"]])})
+            hero = next((b["emoji"] for b in (s.get("stage", {}).get("hook") or {}).get("beats", [])
+                         if b.get("do") == "enter"), None)
+            scenes.append({"title": s["title"], "video": str(vids[s["id"]]), "hero": hero})
         sc = json.loads(json.dumps(plan["_outro"]))
         scenes.append({"title": plan.get("outro_title", "Recap"), "video": str(make_video(sc, work / "outro"))})
         frames = [(Path(vids[f[0]]), *f[1:]) for f in plan.get("thumb_frames", []) if f[0] in vids]
         built = longform.film(scenes, work / "long", frames, plan.get("thumb_words", plan["title"]), style,
                                stings=plan.get("stings", False))
+        th = plan.get("thumb_hero")         # owner 2026-12-29: a drawn hero thumbnail, not a frame collage
+        if th:
+            built["thumb"] = str(longform.hero_thumb(work / "long" / "thumb.png", th["words"], th["hero"], th.get("foe"),
+                                                     jet=th.get("jet")))
         if not MIN_S <= built["seconds"] <= MAX_S:
             raise RuntimeError(f"compilation is {built['seconds']} s long (needs {MIN_S:.0f}-{MAX_S:.0f})")
         return built

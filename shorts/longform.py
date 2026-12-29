@@ -285,7 +285,7 @@ def collage(path: Path, frames: list[tuple[Path, float]], words: str, style: dic
     return path
 
 
-STING = {"intro": 2.9, "transition": 1.7, "outro": 4.2}     # s: music.py's sting lengths
+STING = {"intro": 2.9, "transition": 3.2, "halfway": 4.6, "outro": 4.2}     # s: music.py's sting lengths
 
 
 def _frame_png(video: Path, out: Path, last: bool = False) -> Path:
@@ -295,7 +295,20 @@ def _frame_png(video: Path, out: Path, last: bool = False) -> Path:
     return out
 
 
-def bumper(kind: str, bg: Path, out: Path, n: int = 0) -> float:
+def _hero(kind_emoji: str, x: float, y: float, size: float, t: float, c) -> None:
+    """The next chapter's animal, drawn and acting (its own idle motion), on a number card."""
+    import sys as _sys
+    here = Path(__file__).resolve().parent
+    if str(here.parent / "codeart") not in _sys.path:
+        _sys.path.insert(0, str(here.parent / "codeart"))
+    from topics import generic  # noqa: F401  (loads topics.stage)
+    stage = _sys.modules["topics.stage"]
+    a = stage.Actor({"id": "hero", "emoji": kind_emoji, "x": x, "y": y, "size": size})
+    a.t_now = t
+    stage.DRAWN[kind_emoji[5:]](c, x, y, size, 0.0, a, t)
+
+
+def bumper(kind: str, bg: Path, out: Path, n: int = 0, hero: str | None = None, long: bool = False) -> float:
     """A short music bumper (owner 2026-12-29: intro music at the start and end, music-only transitions between
     chapters, never music under the narration). Drawn like the film: the scene behind it, softly dimmed, and
     Gus or the chapter's number acting on top. The camera stays still; only the drawings move.
@@ -309,7 +322,8 @@ def bumper(kind: str, bg: Path, out: Path, n: int = 0) -> float:
     _sys.path[:0] = [str(here), str(here.parent / "codeart")]
     import music
     import draw as D
-    audio = {"intro": music.intro, "outro": music.outro}.get(kind, lambda: music.transition(n))()
+    audio = {"intro": music.intro, "outro": music.outro}.get(
+        kind, lambda: music.transition(n, STING["halfway"] if long else STING["transition"]))()
     dur = len(audio) / music.SR
     wav = out.with_suffix(".wav")
     import soundfile as sf
@@ -330,14 +344,14 @@ def bumper(kind: str, bg: Path, out: Path, n: int = 0) -> float:
         c.set_source_rgba(0.05, 0.07, 0.12, 0.45 * dim)
         c.paint()
         if kind == "transition":
-            k = D.back_out(min(1.0, max(0.0, (t - 0.25) / 0.35)))
-            out_k = min(1.0, max(0.0, (t - (dur - 0.35)) / 0.35))
-            y = H / 2 - 40 - D.ease(out_k) * (H / 2 + 260)              # pops in, holds, then rises away
+            gone = 1.0 - D.ease(min(1.0, max(0.0, (t - (dur - 0.9)) / 0.45)))     # cleared before the dissolve
+            k = D.back_out(min(1.0, max(0.0, (t - 0.25) / 0.35))) * gone
+            bx = W * (0.36 if hero else 0.5)
             r = 175 * k
             if r > 1:
                 c.save()
-                c.translate(W / 2, y)
-                c.rotate(0.06 * math.sin(t * 5) * (1 - out_k))
+                c.translate(bx, H / 2 - 40)
+                c.rotate(0.06 * math.sin(t * 5))
                 c.arc(0, 0, r, 0, 2 * math.pi)
                 c.set_source_rgb(*D.YELLOW)
                 c.fill_preserve()
@@ -346,6 +360,11 @@ def bumper(kind: str, bg: Path, out: Path, n: int = 0) -> float:
                 c.stroke()
                 D.text(c, str(n), 0, 78 * k, 230 * k, fill=D.INK, stroke=D.INK, sw=1)
                 c.restore()
+            if hero and hero.startswith("draw:"):                    # the next animal pops in and acts
+                hk = D.back_out(min(1.0, max(0.0, (t - 0.55) / 0.4))) * gone
+                if hk > 0.02:
+                    hop = 40 * abs(math.sin(min(1.0, max(0.0, (t - 0.95) / 0.5)) * math.pi))
+                    _hero(hero, W * 0.64, H / 2 - 10 - hop, 440 * hk, t, c)
         else:
             inn = D.back_out(min(1.0, t / 0.6))
             leave = D.ease(min(1.0, max(0.0, (t - (dur - 0.5)) / 0.5))) if kind == "intro" else 0.0
@@ -378,7 +397,8 @@ def film(scenes: list[dict], out_dir: Path, thumb_frames: list[tuple[Path, float
             t += durs[-1] - XFADE
         elif stings and 0 < i < last:
             segs.append(out_dir / f"b{i:03d}.mp4")
-            durs.append(bumper("transition", _frame_png(Path(sc["video"]), out_dir / f"b{i:03d}.png"), segs[-1], i))
+            durs.append(bumper("transition", _frame_png(Path(sc["video"]), out_dir / f"b{i:03d}.png"), segs[-1], i,
+                               hero=sc.get("hero"), long=(i == (last + 1) // 2)))   # a longer breather halfway
             marks.append((int(t), sc["title"]))
             t += durs[-1] - XFADE
         else:
@@ -452,3 +472,70 @@ def upload(yt, mp4: str, thumb: str, title: str, description: str, tags: list[st
 
 if __name__ == "__main__":
     print(json.dumps({"W": W, "H": H}))
+
+
+def hero_thumb(path: Path, words: str, hero: dict, foe: dict | None = None, sky=((0.36, 0.66, 0.98), (0.98, 0.86, 0.62)),
+               ground=(0.93, 0.70, 0.40), jet=None) -> Path:
+    """A thumbnail drawn for the purpose, in the film's style (owner 2026-12-29: the old one "doesn't look
+    enticing"): one big, clear hero animal mid-action, a high-contrast scene, 2-4 big words, and a picture that
+    shows exactly what the words say. hero/foe: {"kind": "draw:...", "x", "y", "size", plus actor fields such as
+    "glow", "puff", "flinch_t", "t"}; jet: {"from": [x, y], "to": [x, y], "color": (r, g, b)} a bold stream between
+    them. Drawn at 1280 x 720, YouTube's thumbnail size."""
+    import sys as _sys
+    import cairo
+    here = Path(__file__).resolve().parent
+    if str(here.parent / "codeart") not in _sys.path:
+        _sys.path.insert(0, str(here.parent / "codeart"))
+    import draw as D
+    from topics import generic  # noqa: F401
+    stage = _sys.modules["topics.stage"]
+    TW, TH = 1280, 720
+    s = cairo.ImageSurface(cairo.FORMAT_RGB24, TW, TH)
+    c = cairo.Context(s)
+    g = cairo.LinearGradient(0, 0, 0, TH)
+    g.add_color_stop_rgb(0, *sky[0])
+    g.add_color_stop_rgb(0.62, *sky[1])
+    c.set_source(g)
+    c.paint()
+    c.arc(TW * 0.86, TH * 0.14, 70, 0, 2 * math.pi)
+    c.set_source_rgb(1.0, 0.90, 0.45)
+    c.fill()
+    c.move_to(0, TH * 0.66)                                    # dunes
+    c.curve_to(TW * 0.3, TH * 0.58, TW * 0.6, TH * 0.72, TW, TH * 0.62)
+    c.line_to(TW, TH)
+    c.line_to(0, TH)
+    c.close_path()
+    c.set_source_rgb(*ground)
+    c.fill()
+
+    def actor(d):
+        a = stage.Actor({"id": d.get("id", "h"), "emoji": d["kind"], "x": d["x"], "y": d["y"], "size": d["size"]})
+        for k, v in d.items():
+            if k not in ("kind", "x", "y", "size", "id"):
+                setattr(a, k, v)
+        a.t_now = d.get("t", 1.0)
+        stage.DRAWN[d["kind"][5:]](c, d["x"], d["y"], d["size"], 0.0, a, a.t_now)
+
+    if foe:
+        actor(foe)
+    actor(hero)
+    if jet:
+        (x0, y0), (x1, y1), col = jet["from"], jet["to"], jet.get("color", (0.85, 0.05, 0.08))
+        mx, my = (x0 + x1) / 2, min(y0, y1) - 90
+        for lw, cc in ((34, (0.25, 0.0, 0.02)), (24, col), (8, (1.0, 0.55, 0.55))):
+            c.set_line_cap(cairo.LINE_CAP_ROUND)
+            c.set_source_rgb(*cc)
+            c.set_line_width(lw)
+            c.move_to(x0, y0)
+            c.curve_to(mx - 60, my, mx + 60, my, x1, y1)
+            c.stroke()
+        for j in range(9):                                     # the splash where it hits
+            a_ = j * 0.7
+            r = 10 + (j % 3) * 6
+            stage.circle(c, x1 + math.cos(a_) * 46, y1 + math.sin(a_) * 34, r, col)
+    lines = words.split("|") if "|" in words else [words]
+    size = 118 if len(lines) > 1 else 104
+    for i, ln in enumerate(lines):
+        D.text(c, ln, TW * 0.5, 120 + i * (size * 1.02), size, fill=D.YELLOW, sw=18)
+    s.write_to_png(str(path))
+    return path

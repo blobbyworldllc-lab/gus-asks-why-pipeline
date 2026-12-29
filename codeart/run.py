@@ -195,6 +195,8 @@ def stage_scenes(spec: dict) -> list[dict]:
         for k in ("focus", "gus_mood", "gus_arm"):
             if part.get(k) is not None:
                 sc[k] = part[k]
+        if part.get("hold"):               # owner 2026-12-29: a short breather held on the big moment, no talk
+            sc["tail"] = 0.22 + min(0.6, float(part["hold"]))
         for k in ("water_y", "branch", "movie", "movie_zoom", "movie_y", "movie_cy", "gus_at", "gus_walk_in",
                   "acting"):  # same every scene
             if st.get(k) is not None:
