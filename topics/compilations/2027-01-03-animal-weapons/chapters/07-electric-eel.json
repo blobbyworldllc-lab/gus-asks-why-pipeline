@@ -1,0 +1,240 @@
+{
+ "title": "How does an electric eel knock out a fish without touching it?",
+ "tags": [
+  "electric eel",
+  "knifefish",
+  "river"
+ ],
+ "lines": [
+  "Puffing up is a shield. This next fish carries a weapon you can't even see. How does the electric eel knock out a fish without touching it?",
+  "About 80 percent of its body is electric organs, packed with stacks of special cells.",
+  "Each cell makes only a tiny charge. But they're lined up like batteries in a flashlight, so the charges add up.",
+  "When a fish swims close, the eel fires them all at once: the strongest kind can hit 860 volts!",
+  "The fish is stunned before the eel ever reaches it, then the eel gulps it down. The twist: the electric eel isn't an eel at all, it's a knifefish. That's how it knocks out a fish without touching it: the shock does the hitting."
+ ],
+ "stage": {
+  "theme": "forest",
+  "water_y": 430,
+  "hook": {
+   "gus_mood": "smile",
+   "gus_arm": "shrug",
+   "beats": [
+    {
+     "do": "enter",
+     "id": "eel",
+     "emoji": "draw:eel",
+     "x": 560,
+     "y": 970,
+     "size": 500,
+     "at": 0.0
+    },
+    {
+     "do": "tag",
+     "id": "eel",
+     "text": "ELECTRIC EEL",
+     "at": 0.0,
+     "dy": -130
+    },
+    {
+     "do": "note",
+     "text": "HOW, WITHOUT TOUCHING?",
+     "x": 330,
+     "y": 460,
+     "style": "question",
+     "size": 68,
+     "max_w": 480,
+     "at": 0.0
+    },
+    {
+     "do": "enter",
+     "id": "fish",
+     "emoji": "🐟",
+     "x": 920,
+     "y": 480,
+     "size": 180,
+     "from": "right",
+     "say": "fish"
+    }
+   ]
+  },
+  "middle": {
+   "beats": [
+    {
+     "do": "note",
+     "text": "80 PERCENT ELECTRIC ORGANS",
+     "x": 610,
+     "y": 1320,
+     "style": "pop",
+     "size": 72,
+     "max_w": 600,
+     "say": "organs"
+    },
+    {
+     "do": "panel",
+     "kind": "eel_cells",
+     "step": "one",
+     "x": 290,
+     "y": 545,
+     "r": 190,
+     "dur": 3.0,
+     "say": "cells",
+     "point": [
+      600,
+      900
+     ]
+    }
+   ]
+  },
+  "middle2": {
+   "gus_arm": "point",
+   "beats": [
+    {
+     "do": "panel",
+     "kind": "eel_cells",
+     "step": "stack",
+     "x": 290,
+     "y": 545,
+     "r": 190,
+     "dur": 3.6,
+     "say": "lined",
+     "point": [
+      600,
+      900
+     ]
+    },
+    {
+     "do": "eyes",
+     "id": "eel",
+     "say": "batteries"
+    },
+    {
+     "do": "note",
+     "text": "CHARGES ADD UP",
+     "x": 610,
+     "y": 1320,
+     "style": "pop",
+     "size": 72,
+     "max_w": 560,
+     "say": "add"
+    }
+   ]
+  },
+  "middle3": {
+   "gus_mood": "smile",
+   "gus_arm": "up",
+   "beats": [
+    {
+     "do": "move",
+     "id": "fish",
+     "x": 950,
+     "y": 580,
+     "say": "swims",
+     "dur": 1.0
+    },
+    {
+     "do": "zap",
+     "id": "eel",
+     "say": "fires"
+    },
+    {
+     "do": "note",
+     "text": "860 VOLTS",
+     "x": 610,
+     "y": 1320,
+     "style": "pop",
+     "size": 90,
+     "max_w": 560,
+     "say": "volts"
+    }
+   ]
+  },
+  "payoff": {
+   "gus_mood": "smile",
+   "gus_arm": "point",
+   "beats": [
+    {
+     "do": "move",
+     "id": "fish",
+     "x": 950,
+     "y": 640,
+     "spin": 1,
+     "say": "stunned",
+     "dur": 1.0
+    },
+    {
+     "do": "swallow",
+     "id": "fish",
+     "by": "eel",
+     "mouth": [
+      0.5,
+      0.0
+     ],
+     "say": "gulps",
+     "dur": 1.2
+    },
+    {
+     "do": "note",
+     "text": "ISN'T AN EEL: A KNIFEFISH",
+     "x": 380,
+     "y": 640,
+     "style": "pop",
+     "size": 72,
+     "max_w": 480,
+     "say": "knifefish"
+    },
+    {
+     "do": "note",
+     "text": "THE SHOCK DOES THE HITTING",
+     "x": 610,
+     "y": 1360,
+     "style": "answer",
+     "size": 72,
+     "max_w": 560,
+     "say": "hitting"
+    }
+   ]
+  }
+ },
+ "draw": {
+  "theme": "forest",
+  "hook": {
+   "emoji": "⚡",
+   "question": "HOW, WITHOUT TOUCHING?"
+  },
+  "middle": {
+   "painter": "g_labels",
+   "emoji": "🔋",
+   "labels": [
+    "CHARGES ADD UP"
+   ]
+  },
+  "payoff": {
+   "emoji": "⚡",
+   "answer": "THE SHOCK DOES THE HITTING"
+  }
+ },
+ "facts": [
+  {
+   "claim": "Electric eels are eel-shaped knifefish, not true eels; three electric organs make up 80 percent of the body; Electrophorus voltai produced 860 volts, the strongest known.",
+   "source": "https://www.smithsonianmag.com/smithsonian-institution/smithsonian-researchers-triple-number-electric-eel-fish-species-including-one-record-setting-shock-ability-180973079/"
+  },
+  {
+   "claim": "The organs are stacks of modified muscle cells (electrocytes) with a positive and a negative side; strong shocks stun prey.",
+   "source": "https://www.nhm.ac.uk/discover/how-do-electric-eels-work.html"
+  }
+ ],
+ "story": {
+  "setup": 0,
+  "problem": 0,
+  "build_up": [
+   1,
+   2
+  ],
+  "key_action": 3,
+  "reveal": 2,
+  "number": 3,
+  "payoff": 4
+ },
+ "chapter": true,
+ "description": "How does an electric eel knock out a fish without touching it?"
+}

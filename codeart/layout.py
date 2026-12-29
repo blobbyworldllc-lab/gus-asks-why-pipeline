@@ -62,7 +62,8 @@ class Frame:
             x0, y0, x1, y1 = it["box"]
             if x0 < MARGIN or y0 < MARGIN or x1 > W - MARGIN or y1 > H - MARGIN:
                 out.append(f"{it['name']} leaves the frame {_fmt(it['box'])}")
-            for zname, z in UI_ZONES:
+            # a chapter of a long video plays in a 16:9 frame, where the Shorts buttons and title bar never sit
+            for zname, z in (() if os.environ.get("CODEART_CHAPTER") == "1" else UI_ZONES):
                 if _overlap(it["box"], z) > TOL:
                     out.append(f"{it['name']} is in the {zname} {_fmt(it['box'])}")
             if self.band and _overlap(it["box"], self.band) > TOL:

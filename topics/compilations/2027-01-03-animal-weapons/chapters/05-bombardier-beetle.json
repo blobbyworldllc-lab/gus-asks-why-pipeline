@@ -1,0 +1,252 @@
+{
+ "title": "Why do toads throw up the bombardier beetle?",
+ "tags": [
+  "bombardier beetle",
+  "beetle",
+  "toad"
+ ],
+ "lines": [
+  "Slime stops a shark before it swallows. But what if a toad has already swallowed you? Why do toads throw up the bombardier beetle?",
+  "The toad flicks out its tongue and gulps the beetle down whole. Game over? Not yet.",
+  "Inside the beetle are two tanks. One holds fuel, the other holds a trigger that sets it off.",
+  "The beetle mixes them, and bang! A spray at 100 degrees Celsius blasts out in hundreds of pops every second, right inside the toad's stomach.",
+  "The toad throws the beetle back up, alive. In one study, 43 percent of swallowed beetles escaped like this. That's why toads throw it up: nobody wants a boiling bomb in their belly."
+ ],
+ "stage": {
+  "theme": "forest",
+  "hook": {
+   "gus_mood": "smile",
+   "gus_arm": "shrug",
+   "beats": [
+    {
+     "do": "enter",
+     "id": "toad",
+     "emoji": "🐸",
+     "x": 640,
+     "y": 960,
+     "size": 460,
+     "at": 0.0
+    },
+    {
+     "do": "enter",
+     "id": "bug",
+     "emoji": "🪲",
+     "x": 840,
+     "y": 560,
+     "size": 190,
+     "at": 0.0
+    },
+    {
+     "do": "tag",
+     "id": "bug",
+     "text": "BOMBARDIER BEETLE",
+     "at": 0.0,
+     "dy": -120
+    },
+    {
+     "do": "note",
+     "text": "WHY THROW UP THE BEETLE?",
+     "x": 330,
+     "y": 460,
+     "style": "question",
+     "size": 68,
+     "max_w": 480,
+     "at": 0.0
+    },
+    {
+     "do": "tag",
+     "id": "toad",
+     "text": "TOAD",
+     "say": "toad",
+     "dy": -190
+    }
+   ]
+  },
+  "middle": {
+   "beats": [
+    {
+     "do": "swallow",
+     "id": "bug",
+     "by": "toad",
+     "mouth": [
+      0.05,
+      -0.12
+     ],
+     "belly": [
+      0.0,
+      0.12,
+      0.3
+     ],
+     "say": "gulps",
+     "dur": 1.2
+    },
+    {
+     "do": "note",
+     "text": "GAME OVER?",
+     "x": 610,
+     "y": 1320,
+     "style": "pop",
+     "size": 80,
+     "max_w": 560,
+     "say": "game"
+    },
+    {
+     "do": "stamp",
+     "text": "NOT YET",
+     "on": "GAME OVER?",
+     "say": "yet"
+    }
+   ]
+  },
+  "middle2": {
+   "gus_arm": "point",
+   "beats": [
+    {
+     "do": "panel",
+     "kind": "beetle_tanks",
+     "step": "tanks",
+     "x": 290,
+     "y": 545,
+     "r": 190,
+     "dur": 3.4,
+     "say": "tanks",
+     "point": [
+      640,
+      1010
+     ]
+    },
+    {
+     "do": "note",
+     "text": "FUEL + TRIGGER",
+     "x": 610,
+     "y": 1320,
+     "style": "pop",
+     "size": 72,
+     "max_w": 560,
+     "say": "fuel"
+    }
+   ]
+  },
+  "middle3": {
+   "gus_mood": "smile",
+   "gus_arm": "up",
+   "beats": [
+    {
+     "do": "panel",
+     "kind": "beetle_tanks",
+     "step": "mix",
+     "x": 290,
+     "y": 545,
+     "r": 190,
+     "dur": 2.6,
+     "say": "mixes",
+     "point": [
+      640,
+      1010
+     ]
+    },
+    {
+     "do": "blast",
+     "id": "bug",
+     "say": "bang"
+    },
+    {
+     "do": "note",
+     "text": "100 DEGREES",
+     "x": 610,
+     "y": 1320,
+     "style": "pop",
+     "size": 84,
+     "max_w": 560,
+     "say": "degrees"
+    },
+    {
+     "do": "note",
+     "text": "HUNDREDS OF POPS EVERY SECOND",
+     "x": 610,
+     "y": 1470,
+     "style": "pop",
+     "size": 72,
+     "max_w": 620,
+     "say": "pops"
+    }
+   ]
+  },
+  "payoff": {
+   "gus_mood": "smile",
+   "gus_arm": "point",
+   "beats": [
+    {
+     "do": "spit",
+     "id": "bug",
+     "x": 860,
+     "y": 620,
+     "hop": 220,
+     "say": "throws",
+     "dur": 1.0
+    },
+    {
+     "do": "note",
+     "text": "43 PERCENT ESCAPED",
+     "x": 380,
+     "y": 640,
+     "style": "pop",
+     "size": 72,
+     "max_w": 480,
+     "say": "escaped"
+    },
+    {
+     "do": "note",
+     "text": "NOBODY WANTS A BOILING BOMB",
+     "x": 610,
+     "y": 1360,
+     "style": "answer",
+     "size": 72,
+     "max_w": 560,
+     "say": "nobody"
+    }
+   ]
+  }
+ },
+ "draw": {
+  "theme": "forest",
+  "hook": {
+   "emoji": "🪲",
+   "question": "WHY THROW IT UP?"
+  },
+  "middle": {
+   "painter": "g_labels",
+   "emoji": "🧪",
+   "labels": [
+    "TWO TANKS"
+   ]
+  },
+  "payoff": {
+   "emoji": "🐸",
+   "answer": "NO BOMB IN MY BELLY"
+  }
+ },
+ "facts": [
+  {
+   "claim": "Bombardier beetles keep hydrogen peroxide and hydroquinones apart from the enzymes that trigger them; mixed, they explode into a spray of about 100 degrees Celsius, fired at 368 to 735 pulses a second.",
+   "source": "https://www.nationalgeographic.com/science/article/how-this-beetle-creates-500-explosions-per-second-in-its-bum"
+  },
+  {
+   "claim": "Of swallowed beetles that could spray, 43 percent were vomited up by toads 12 to 107 minutes later, all alive (Sugiura and Sato 2018).",
+   "source": "https://www.nationalgeographic.com/animals/article/beetle-survives-toad-vomit-animals"
+  }
+ ],
+ "story": {
+  "setup": 0,
+  "problem": 1,
+  "build_up": [
+   2
+  ],
+  "key_action": 3,
+  "reveal": 4,
+  "number": 3,
+  "payoff": 4
+ },
+ "chapter": true,
+ "description": "Why do toads throw up the bombardier beetle?"
+}

@@ -1,0 +1,227 @@
+{
+ "title": "Why do some sea cucumbers shoot out their insides?",
+ "tags": [
+  "sea cucumber",
+  "ocean",
+  "animal defense"
+ ],
+ "lines": [
+  "Squirting blood is wild. But this next animal throws its own insides at its enemy and lives. Why do some sea cucumbers shoot out their insides?",
+  "A hungry crab grabs the soft, slow sea cucumber. It can't run and it has no teeth, so it squeezes its whole body hard.",
+  "Out of its back end shoot white tubes. They pump full of water and stretch up to 20 times longer.",
+  "The tubes turn sticky the moment they touch something, and they glue onto the crab in under 10 seconds.",
+  "While the crab fights the sticky mess, the sea cucumber crawls away and grows new tubes in a few weeks. That's why it shoots out its insides: losing some parts beats being eaten."
+ ],
+ "stage": {
+  "theme": "reef",
+  "hook": {
+   "gus_mood": "smile",
+   "gus_arm": "shrug",
+   "beats": [
+    {
+     "do": "enter",
+     "id": "cuc",
+     "emoji": "draw:sea_cucumber",
+     "x": 640,
+     "y": 1000,
+     "size": 420,
+     "at": 0.0
+    },
+    {
+     "do": "tag",
+     "id": "cuc",
+     "text": "SEA CUCUMBER",
+     "at": 0.0,
+     "dy": -120
+    },
+    {
+     "do": "note",
+     "text": "WHY SHOOT OUT THEIR INSIDES?",
+     "x": 330,
+     "y": 460,
+     "style": "question",
+     "size": 68,
+     "max_w": 480,
+     "at": 0.0
+    },
+    {
+     "do": "enter",
+     "id": "crab",
+     "emoji": "🦀",
+     "x": 860,
+     "y": 560,
+     "size": 280,
+     "from": "right",
+     "say": "next"
+    },
+    {
+     "do": "note",
+     "text": "AND LIVES",
+     "x": 610,
+     "y": 1320,
+     "style": "pop",
+     "size": 72,
+     "max_w": 560,
+     "say": "lives"
+    }
+   ]
+  },
+  "middle": {
+   "beats": [
+    {
+     "do": "bite",
+     "id": "crab",
+     "to": "cuc",
+     "say": "grabs",
+     "dur": 1.3
+    },
+    {
+     "do": "note",
+     "text": "NO TEETH, CAN'T RUN",
+     "x": 610,
+     "y": 1320,
+     "style": "pop",
+     "size": 72,
+     "max_w": 560,
+     "say": "teeth"
+    },
+    {
+     "do": "squeeze",
+     "id": "cuc",
+     "say": "squeezes",
+     "dur": 1.6
+    }
+   ]
+  },
+  "middle2": {
+   "gus_arm": "point",
+   "beats": [
+    {
+     "do": "ooze",
+     "id": "cuc",
+     "say": "shoot",
+     "dur": 2.2
+    },
+    {
+     "do": "panel",
+     "kind": "cucumber_tubes",
+     "x": 300,
+     "y": 560,
+     "r": 190,
+     "dur": 3.4,
+     "say": "pump",
+     "point": [
+      400,
+      1000
+     ]
+    },
+    {
+     "do": "note",
+     "text": "20 TIMES LONGER",
+     "x": 610,
+     "y": 1320,
+     "style": "pop",
+     "size": 80,
+     "max_w": 560,
+     "say": "longer"
+    }
+   ]
+  },
+  "middle3": {
+   "beats": [
+    {
+     "do": "goo",
+     "id": "crab",
+     "r": 0.9,
+     "say": "glue"
+    },
+    {
+     "do": "note",
+     "text": "STICKY IN UNDER 10 SECONDS",
+     "x": 610,
+     "y": 1320,
+     "style": "pop",
+     "size": 72,
+     "max_w": 600,
+     "say": "seconds"
+    }
+   ]
+  },
+  "payoff": {
+   "gus_mood": "smile",
+   "gus_arm": "up",
+   "beats": [
+    {
+     "do": "move",
+     "id": "cuc",
+     "x": 580,
+     "y": 1010,
+     "say": "crawls",
+     "dur": 1.8
+    },
+    {
+     "do": "note",
+     "text": "NEW TUBES IN A FEW WEEKS",
+     "x": 380,
+     "y": 640,
+     "style": "pop",
+     "size": 72,
+     "max_w": 480,
+     "say": "weeks"
+    },
+    {
+     "do": "note",
+     "text": "BEATS BEING EATEN",
+     "x": 610,
+     "y": 1360,
+     "style": "answer",
+     "size": 72,
+     "max_w": 560,
+     "say": "beats"
+    }
+   ]
+  }
+ },
+ "draw": {
+  "theme": "ocean",
+  "hook": {
+   "emoji": "🦀",
+   "question": "SHOOTS ITS INSIDES?"
+  },
+  "middle": {
+   "painter": "g_labels",
+   "emoji": "🧵",
+   "labels": [
+    "STICKY TUBES"
+   ]
+  },
+  "payoff": {
+   "emoji": "🦀",
+   "answer": "LOSE PARTS, NOT YOUR LIFE"
+  }
+ },
+ "facts": [
+  {
+   "claim": "Sea cucumbers expel internal organs (evisceration) to defend against predators such as crabs and fish; some species fire Cuvierian tubules.",
+   "source": "https://en.wikipedia.org/wiki/Evisceration_(autotomy)"
+  },
+  {
+   "claim": "Water forced into Cuvierian tubules makes them stretch up to 20 times their length; they turn sticky on contact and grip in under ten seconds; organs regrow in a few weeks (tubules in about 17 days to five weeks).",
+   "source": "https://en.wikipedia.org/wiki/Cuvierian_tubules"
+  }
+ ],
+ "story": {
+  "setup": 0,
+  "problem": 1,
+  "build_up": [
+   1,
+   2
+  ],
+  "key_action": 2,
+  "reveal": 3,
+  "number": 2,
+  "payoff": 4
+ },
+ "chapter": true,
+ "description": "Why do some sea cucumbers shoot out their insides?"
+}

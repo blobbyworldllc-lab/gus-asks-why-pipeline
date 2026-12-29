@@ -1,0 +1,226 @@
+{
+ "title": "Why do hungry wolves leave the skunk alone?",
+ "tags": [
+  "skunk",
+  "animal defense",
+  "smell"
+ ],
+ "lines": [
+  "Sticky tubes only work up close. The skunk says back off from far away, with a smell. Why do even hungry wolves leave the skunk alone?",
+  "A curious dog wanders too close. First the skunk warns it: it stamps its feet, hisses and lifts its tail.",
+  "Under its tail are two scent glands, and muscles beside them let it aim, like a pair of water pistols.",
+  "The dog doesn't listen, so the skunk fires: a stinking spray that hits up to 10 feet away!",
+  "The spray stings the eyes, and people can smell it up to 3.5 miles away. That's why hungry wolves leave the skunk alone: one meal isn't worth a face full of it."
+ ],
+ "stage": {
+  "theme": "night",
+  "hook": {
+   "gus_mood": "smile",
+   "gus_arm": "shrug",
+   "beats": [
+    {
+     "do": "enter",
+     "id": "skunk",
+     "emoji": "🦨",
+     "x": 520,
+     "y": 1010,
+     "size": 380,
+     "at": 0.0
+    },
+    {
+     "do": "tag",
+     "id": "skunk",
+     "text": "SKUNK",
+     "at": 0.0,
+     "dy": -150
+    },
+    {
+     "do": "note",
+     "text": "WHY LEAVE THE SKUNK ALONE?",
+     "x": 330,
+     "y": 460,
+     "style": "question",
+     "size": 68,
+     "max_w": 480,
+     "at": 0.0
+    },
+    {
+     "do": "note",
+     "text": "BACK OFF",
+     "x": 610,
+     "y": 1320,
+     "style": "pop",
+     "size": 72,
+     "max_w": 560,
+     "say": "back"
+    }
+   ]
+  },
+  "middle": {
+   "beats": [
+    {
+     "do": "enter",
+     "id": "dog",
+     "emoji": "🐕",
+     "x": 880,
+     "y": 940,
+     "size": 300,
+     "from": "right",
+     "say": "dog"
+    },
+    {
+     "do": "tag",
+     "id": "dog",
+     "text": "DOG",
+     "say": "dog",
+     "dy": -140
+    },
+    {
+     "do": "move",
+     "id": "skunk",
+     "x": 520,
+     "y": 1010,
+     "hop": 60,
+     "say": "stamps",
+     "dur": 0.8
+    },
+    {
+     "do": "note",
+     "text": "STAMPS AND HISSES",
+     "x": 610,
+     "y": 1470,
+     "style": "pop",
+     "size": 72,
+     "max_w": 600,
+     "say": "hisses"
+    }
+   ]
+  },
+  "middle2": {
+   "gus_arm": "point",
+   "beats": [
+    {
+     "do": "note",
+     "text": "TWO SCENT GLANDS",
+     "x": 610,
+     "y": 1320,
+     "style": "pop",
+     "size": 72,
+     "max_w": 560,
+     "say": "glands"
+    },
+    {
+     "do": "note",
+     "text": "AIM LIKE WATER PISTOLS",
+     "x": 440,
+     "y": 600,
+     "style": "pop",
+     "size": 64,
+     "max_w": 600,
+     "say": "pistols"
+    }
+   ]
+  },
+  "middle3": {
+   "gus_mood": "smile",
+   "gus_arm": "up",
+   "beats": [
+    {
+     "do": "spray",
+     "id": "skunk",
+     "x": 860,
+     "y": 900,
+     "color": "stink",
+     "say": "fires"
+    },
+    {
+     "do": "measure",
+     "id": "skunk",
+     "to": "dog",
+     "say": "feet"
+    },
+    {
+     "do": "note",
+     "text": "UP TO 10 FEET",
+     "x": 610,
+     "y": 1320,
+     "style": "pop",
+     "size": 84,
+     "max_w": 560,
+     "say": "feet"
+    }
+   ]
+  },
+  "payoff": {
+   "gus_mood": "smile",
+   "gus_arm": "point",
+   "beats": [
+    {
+     "do": "exit",
+     "id": "dog",
+     "to": "right",
+     "say": "stings",
+     "dur": 1.2
+    },
+    {
+     "do": "note",
+     "text": "SMELL IT 3.5 MILES AWAY",
+     "x": 440,
+     "y": 620,
+     "style": "pop",
+     "size": 64,
+     "max_w": 600,
+     "say": "miles"
+    },
+    {
+     "do": "note",
+     "text": "ONE MEAL ISN'T WORTH IT",
+     "x": 610,
+     "y": 1360,
+     "style": "answer",
+     "size": 72,
+     "max_w": 560,
+     "say": "worth"
+    }
+   ]
+  }
+ },
+ "draw": {
+  "theme": "night",
+  "hook": {
+   "emoji": "🦨",
+   "question": "WHY LEAVE THE SKUNK ALONE?"
+  },
+  "middle": {
+   "painter": "g_labels",
+   "emoji": "💨",
+   "labels": [
+    "TWO SCENT GLANDS"
+   ]
+  },
+  "payoff": {
+   "emoji": "🦨",
+   "answer": "ONE MEAL ISN'T WORTH IT"
+  }
+ },
+ "facts": [
+  {
+   "claim": "Skunks spray from their anal glands, with muscles beside the glands for aiming, accurately up to 3 m (10 ft); before spraying they hiss, stamp their feet and raise their tails; people can smell it up to 5.6 km (3.5 miles) downwind; it can cause irritation and temporary blindness; wolves, foxes and badgers seldom attack skunks.",
+   "source": "https://en.wikipedia.org/wiki/Skunk"
+  }
+ ],
+ "story": {
+  "setup": 0,
+  "problem": 1,
+  "build_up": [
+   1,
+   2
+  ],
+  "key_action": 3,
+  "reveal": 2,
+  "number": 3,
+  "payoff": 4
+ },
+ "chapter": true,
+ "description": "Why do hungry wolves leave the skunk alone?"
+}

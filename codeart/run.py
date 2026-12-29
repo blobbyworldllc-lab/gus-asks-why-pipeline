@@ -236,7 +236,9 @@ def build_script(spec: dict) -> dict:
                 "tags": spec.get("tags", []), "sources": spec.get("sources", []), "place": None,
                 "theme": spec["stage"].get("theme", d.get("theme", "sky")), "scenes": scenes,
                 **({"style": spec["style"]} if spec.get("style") else {}),
-                **({"loop": True} if not spec["stage"].get("end_card") else {}),   # last 0.5 s dissolves into frame 0
+                # last 0.5 s dissolves into frame 0; a chapter of a long video (spec "chapter") ends on its own
+                # last frame instead, so the long video never shows a chapter's opening shot twice
+                **({"loop": True} if not spec["stage"].get("end_card") and not spec.get("chapter") else {}),
                 **({"narrator": spec["narrator"]} if spec.get("narrator") else {})}
     scenes = [dict(painter="g_hook", lines=sentences(lines[0]), **d["hook"])]
     scenes += middle_scenes(lines[1], d)
@@ -316,7 +318,10 @@ def ending(out: Path) -> list[str]:
     return []
 
 
-def check(out: Path, work: Path) -> None:
+CHAPTER_MAX_S = 90.0      # a chapter of a long video (spec "chapter": true) may run past a Short's 60 s
+
+
+def check(out: Path, work: Path, chapter: bool = False) -> None:
     problems = []
     used = json.loads((work / "sfx.json").read_text()) if (work / "sfx.json").exists() else None
     if used is None:
@@ -329,7 +334,10 @@ def check(out: Path, work: Path) -> None:
     qc = json.loads((work / "qc.json").read_text())
     if qc.get("black_segments", 1) != 0:
         problems.append("black frames")
-    if not qc.get("under_60s"):
+    if chapter:
+        if float(qc.get("duration_s") or 999) > CHAPTER_MAX_S:
+            problems.append(f"chapter too long: {qc.get('duration_s')} s (max {CHAPTER_MAX_S:.0f})")
+    elif not qc.get("under_60s"):
         problems.append(f"too long: {qc.get('duration_s')} s")
     problems += ending(out)
     sj = work / "steady.json"
@@ -379,6 +387,10 @@ def render(spec: dict, work: Path) -> Path:
     sp.write_text(json.dumps(script, indent=1, ensure_ascii=False))
     out_dir = work / "code"
     cmd = [sys.executable, str(HERE / "make_short.py"), str(sp), "--out", str(out_dir)]
+    if spec.get("chapter"):            # no Shorts buttons or title bar over a long video's chapter (layout.py)
+        os.environ["CODEART_CHAPTER"] = "1"
+    else:
+        os.environ.pop("CODEART_CHAPTER", None)
     try:
         subprocess.run(cmd, check=True, env=dict(os.environ, PYTHONPATH=str(HERE)))
     except subprocess.CalledProcessError:
@@ -387,7 +399,10 @@ def render(spec: dict, work: Path) -> Path:
         print("render failed a check: re-rendering once in safe layout (no camera push, narrower hook)", flush=True)
         subprocess.run(cmd, check=True, env=dict(os.environ, PYTHONPATH=str(HERE), CODEART_SAFE="1"))
     out = out_dir / f"{script['id']}.mp4"
-    check(out, out_dir)
+    if spec.get("chapter"):
+        check(out, out_dir, chapter=True)
+    else:
+        check(out, out_dir)
     return out
 
 

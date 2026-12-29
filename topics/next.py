@@ -13,6 +13,13 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--slot", default="18:30")
 ap.add_argument("--date", default=dt.datetime.now(ZoneInfo("America/New_York")).date().isoformat())
 a = ap.parse_args()
+if a.slot == "12:00":     # the weekly long video, Sundays, even when no Short is built today (topics/weekly_hook.py)
+    try:
+        sys.path.insert(0, str(ROOT / "topics"))
+        import weekly_hook
+        weekly_hook.main()
+    except Exception as e:    # noqa: BLE001 never costs the day's Shorts
+        print(f"weekly long video skipped: {type(e).__name__}: {str(e)[:200]}")
 
 
 def record(date: str, slot: str) -> Path:
