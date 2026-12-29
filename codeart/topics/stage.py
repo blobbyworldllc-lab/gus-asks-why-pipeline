@@ -312,7 +312,7 @@ def build(st, t_now):
         elif kind == "ooze":
             fx.append(("ooze", a.x, a.y - a.size * 0.1, a.size, (t_now - t_ev), ev.get("dur", DUR["ooze"])))
         elif kind == "spray":
-            fx.append(("spray", a.x, a.y - a.size * 0.1, ev["x"], ev["y"], (t_now - t_ev)))
+            fx.append(("spray", a.x, a.y - a.size * 0.1, ev["x"], ev["y"], (t_now - t_ev), ev.get("color", "hot")))
             if not prior:
                 fx.append(("cue", t_ev, "whoosh"))
         elif kind == "eyes":
@@ -484,8 +484,14 @@ def _belly(c, x, y, r, k, T):
     c.restore()
 
 
-def _spray(c, x0, y0, x1, y1, age):
-    """A jet of hot droplets arcing from (x0, y0) to (x1, y1), then steam puffs where it lands."""
+SPRAY_COLORS = {"hot": HOT, "blood": [(0.86, 0.08, 0.12), (0.66, 0.03, 0.08), (0.95, 0.22, 0.22)],
+                "stink": [(0.78, 0.86, 0.22), (0.55, 0.70, 0.12), (0.90, 0.95, 0.45)],
+                "ink": [(0.10, 0.08, 0.16), (0.20, 0.16, 0.28), (0.05, 0.05, 0.08)]}
+
+
+def _spray(c, x0, y0, x1, y1, age, color="hot"):
+    """A jet of droplets arcing from (x0, y0) to (x1, y1): hot droplets with steam puffs where they land, or
+    ("color": "blood") a red jet with a splat and no steam (the horned lizard)."""
     if age <= 0 or age > DUR["spray"] + 0.6:
         return
     rng = random.Random(7)
@@ -498,9 +504,24 @@ def _spray(c, x0, y0, x1, y1, age):
         sx, sy = rng.uniform(-16, 16), rng.uniform(-16, 16)
         x = lerp(x0, x1, u) + sx * u
         y = lerp(y0, y1, u) - 140 * math.sin(math.pi * u) + sy * u
-        col = HOT[i % 3]
+        col = SPRAY_COLORS.get(color, HOT)[i % 3]
         circle(c, x, y, 12 * (1 - 0.5 * u) + 3, col, alpha=0.95)
     k = clamp((age - 0.45) / 1.2)
+    if color == "ink":                                # a dark ink cloud spreads where it lands and stays a while
+        k2 = clamp((age - 0.4) / 1.6)
+        if k2 > 0:
+            for j in range(8):
+                a = j * 0.79
+                circle(c, x1 + math.cos(a) * 70 * k2, y1 + math.sin(a) * 45 * k2, 40 + 50 * k2,
+                       SPRAY_COLORS["ink"][j % 3], alpha=0.75 * (1 - 0.6 * k2))
+        return
+    if color == "blood":
+        if 0 < k < 1:
+            for j in range(6):
+                a = j * 1.05
+                circle(c, x1 + math.cos(a) * 46 * k, y1 + math.sin(a) * 30 * k, 18 * (1 - 0.4 * k),
+                       SPRAY_COLORS["blood"][j % 3], alpha=0.9 * (1 - k))
+        return
     if 0 < k < 1:
         for j in range(7):
             a = j * 0.9
@@ -604,13 +625,12 @@ def _bolt(c, x, y, ang, length, seed, lw):
 
 
 def _zap(c, x, y, size, p, age):
-    """Lightning bolts crackling out of an actor, re-drawn every few frames, with a white flash."""
+    """Lightning bolts crackling out of an actor, re-drawn every few frames. No white flash: on a big actor it lit
+    up the whole picture, which steady.py rightly fails (owner 2026-12-28: no flashes)."""
     if p >= 1:
         return
     k = 1 - p
-    glow(c, x, y, size * 1.1, BOLT, 0.55 * k)
-    if age < 0.15:
-        circle(c, x, y, size * 0.9, (1, 1, 1), alpha=0.5 * (1 - age / 0.15))
+    glow(c, x, y, size * 0.8, BOLT, 0.35 * k * clamp(age / 0.25))
     seed = int(age * 14)
     c.save()
     c.set_line_cap(cairo.LINE_CAP_ROUND)
@@ -1193,6 +1213,43 @@ def _hagfish(c, x, y, size, rot, a, T):
 
 
 
+def _sea_cucumber(c, x, y, size, rot, a, T):
+    """A sea cucumber: a fat, soft, brown sausage lying on the sea floor, covered in pale bumps, a ring of short
+    frilly tentacles at its front (right) end. It squeezes (squeeze) and fires white sticky threads (ooze)."""
+    c.save()
+    L, Hh = size * 0.95, size * 0.30
+    breathe = 1 + 0.03 * math.sin(T * 2.0)
+    c.save()
+    c.translate(x, y)
+    c.scale(1.0, breathe)
+    _rr(c, -L / 2, -Hh / 2, L, Hh, Hh / 2)
+    g = cairo.LinearGradient(0, -Hh / 2, 0, Hh / 2)
+    g.add_color_stop_rgba(0, 0.62, 0.40, 0.24, a.alpha)
+    g.add_color_stop_rgba(1, 0.45, 0.27, 0.16, a.alpha)
+    c.set_source(g)
+    c.fill_preserve()
+    c.set_source_rgba(*INK, a.alpha)
+    c.set_line_width(7)
+    c.stroke()
+    rng = random.Random(11)
+    for _ in range(16):                                     # bumps
+        bx = rng.uniform(-L * 0.42, L * 0.36)
+        by = rng.uniform(-Hh * 0.38, Hh * 0.05)
+        circle(c, bx, by, size * rng.uniform(0.018, 0.03), (0.86, 0.70, 0.52), alpha=a.alpha)
+    c.restore()
+    hx = x + L / 2 - size * 0.02                            # frilly tentacles at the front end
+    for k in range(5):
+        ang = -0.9 + 0.45 * k + 0.12 * math.sin(T * 3 + k)
+        tx, ty = hx + math.cos(ang) * size * 0.11, y + math.sin(ang) * size * 0.11
+        c.set_source_rgba(0.92, 0.78, 0.55, a.alpha)
+        c.set_line_width(9)
+        c.move_to(hx, y)
+        c.line_to(tx, ty)
+        c.stroke()
+        circle(c, tx, ty, size * 0.022, (0.98, 0.88, 0.70), alpha=a.alpha, stroke=INK, lw=3)
+    c.restore()
+
+
 def _shark(c, x, y, size, rot, a, T):
     """A flat cartoon shark, side view, facing left: grey back, white belly, fins, teeth. While biting its jaws
     snap; with "gag" its mouth hangs open full of slime and it shakes its head."""
@@ -1462,7 +1519,8 @@ def _kid(c, x, y, size, rot, a, T):
 DRAWN = {"starfish": lambda c, x, y, s, rot, a, T: _starfish(c, x, y, s, rot, a, T, "starfish"),
          "starfish_blue": lambda c, x, y, s, rot, a, T: _starfish(c, x, y, s, rot, a, T, "starfish_blue"),
          "soda_cup": _soda_cup, "popsicle": _popsicle, "mars": _mars,
-         "archerfish": _archerfish, "eel": _eel, "hagfish": _hagfish, "kid": _kid, "shark": _shark}
+         "archerfish": _archerfish, "eel": _eel, "hagfish": _hagfish, "kid": _kid, "shark": _shark,
+         "sea_cucumber": _sea_cucumber}
 
 
 def _tag(c, st, a):
@@ -1885,7 +1943,191 @@ def _panel_jet_merge(c, r, u, ev):
     text(c, "BLOB!", x1 - r * 0.05, -r * 0.42, 54, fill=(1, 1, 1), sw=8, alpha=blob)
 
 
-PANELS = {"archer_mouth": _panel_archer_mouth, "hag_threads": _panel_hag_threads, "jet_merge": _panel_jet_merge}
+def _lab(c, t, x, y, a=1.0, size=36):
+    text(c, t, x, y, size, fill=(1, 1, 1), sw=7, alpha=a)
+
+
+def _panel_lizard_eye(c, r, u, ev):
+    """The horned lizard's eye up close: the veins that drain the head squeeze shut (a clamp), blood pools in the
+    small vessels round the eyelid, they swell (a pressure bar fills) and pop at the end."""
+    c.set_source_rgb(0.86, 0.72, 0.50)                               # scaly skin
+    c.paint()
+    swell = ease(clamp(u / 0.8))
+    for k in range(7):                                               # little vessels round the eye, swelling
+        ang = -2.6 + k * 0.62
+        x0, y0 = math.cos(ang) * r * 0.30, math.sin(ang) * r * 0.22
+        x1, y1 = math.cos(ang) * r * 0.75, math.sin(ang) * r * 0.62
+        c.set_source_rgba(0.80, 0.08, 0.12, 0.95)
+        c.set_line_width(6 + 16 * swell)
+        c.set_line_cap(cairo.LINE_CAP_ROUND)
+        c.move_to(x0, y0)
+        c.curve_to(lerp(x0, x1, 0.4) + 12, lerp(y0, y1, 0.4) - 10, lerp(x0, x1, 0.7) - 8, lerp(y0, y1, 0.7) + 6, x1, y1)
+        c.stroke()
+    c.save()                                                         # the eye
+    c.scale(1.0, 0.62)
+    c.arc(0, 0, r * 0.30, 0, 2 * math.pi)
+    c.set_source_rgb(0.98, 0.86, 0.25)
+    c.fill_preserve()
+    c.set_source_rgb(*INK)
+    c.set_line_width(6)
+    c.stroke()
+    c.restore()
+    circle(c, 0, 0, r * 0.11, INK)
+    # the drain vein squeezed shut: a clamp closes on it
+    shut = ease(clamp(u / 0.3))
+    c.set_source_rgb(0.55, 0.10, 0.20)
+    c.rectangle(-r, r * 0.55, 2 * r, r * 0.16)
+    c.fill()
+    for side in (-1, 1):
+        c.set_source_rgb(0.25, 0.25, 0.30)
+        c.rectangle(-r * 0.10, r * 0.63 + side * lerp(r * 0.24, r * 0.08, shut) - r * 0.04, r * 0.20, r * 0.08)
+        c.fill()
+    _lab(c, "VEIN SHUT", 0, r * 0.88, clamp((u - 0.15) / 0.1), 32)
+    bar = clamp((u - 0.25) / 0.6)                                    # pressure gauge
+    c.set_source_rgb(1, 1, 1)
+    _rr(c, -r * 0.55, -r * 0.86, r * 1.1, r * 0.12, r * 0.05)
+    c.fill()
+    c.set_source_rgb(0.90, 0.10, 0.12)
+    _rr(c, -r * 0.55, -r * 0.86, r * 1.1 * bar + 1, r * 0.12, r * 0.05)
+    c.fill()
+    _lab(c, "PRESSURE", 0, -r * 0.60, clamp((u - 0.25) / 0.1), 32)
+    pop = clamp((u - 0.86) / 0.14)
+    if pop > 0:
+        for j in range(8):
+            ang = j * 0.79
+            circle(c, math.cos(ang) * r * (0.35 + 0.4 * pop), math.sin(ang) * r * (0.25 + 0.3 * pop),
+                   r * 0.05 * (1 - 0.5 * pop), (0.90, 0.06, 0.10))
+        _lab(c, "POP!", r * 0.42, -r * 0.22, pop, 44)
+
+
+def _panel_cucumber_tubes(c, r, u, ev):
+    """Sea cucumber threads up close: folded white tubes fill with water (blue arrows) and stretch out long,
+    a ruler counts up to 20x, and they turn sticky (shine) at the end."""
+    c.set_source_rgb(0.10, 0.36, 0.55)
+    c.paint()
+    grow = ease(clamp((u - 0.15) / 0.65))
+    for k in range(4):
+        y0 = -r * 0.45 + k * r * 0.30
+        length = lerp(r * 0.12, r * 1.75, grow)
+        c.set_source_rgba(0.97, 0.97, 0.93, 1)
+        c.set_line_width(16)
+        c.set_line_cap(cairo.LINE_CAP_ROUND)
+        c.move_to(-r * 0.85, y0)
+        n = 20
+        for j in range(1, n + 1):
+            d = length * j / n
+            c.line_to(-r * 0.85 + d, y0 + 8 * math.sin(j * 1.3 + k) * (1 - grow * 0.6))
+        c.stroke()
+        if grow < 0.98:
+            circle(c, -r * 0.85 + length * 0.5, y0, 9, (0.40, 0.75, 1.0), alpha=0.95 * (1 - grow))
+    _lab(c, "WATER IN", -r * 0.20, -r * 0.72, clamp(u / 0.1) * (1 - clamp((u - 0.5) / 0.1)), 34)
+    n20 = max(1, int(round(lerp(1, 20, grow))))
+    _lab(c, f"{n20}x LONGER", 0, r * 0.74, clamp((u - 0.2) / 0.1), 44)
+    if u > 0.82:
+        _lab(c, "STICKY!", 0, -r * 0.72, clamp((u - 0.82) / 0.08), 44)
+
+
+def _panel_beetle_tanks(c, r, u, ev):
+    """Inside the bombardier beetle: two tanks (FUEL and TRIGGER) side by side with a valve between; on
+    "mix" the valve opens, they flow into one chamber and it flashes hot."""
+    c.set_source_rgb(0.20, 0.16, 0.12)
+    c.paint()
+    mix = ev.get("step") == "mix"
+    for side, name, col in ((-1, "FUEL", (0.40, 0.75, 0.30)), (1, "TRIGGER", (0.95, 0.70, 0.20))):
+        cx = side * r * 0.45
+        _rr(c, cx - r * 0.30, -r * 0.55, r * 0.60, r * 0.80, r * 0.12)
+        c.set_source_rgb(1, 1, 1)
+        c.set_line_width(6)
+        c.stroke_preserve()
+        level = 1.0 - (ease(clamp(u / 0.6)) * 0.6 if mix else 0.0)
+        c.save()
+        c.clip()
+        c.set_source_rgb(*col)
+        c.rectangle(cx - r * 0.30, -r * 0.55 + r * 0.80 * (1 - level * clamp(u / 0.2 + (1 if mix else 0))),
+                    r * 0.60, r * 0.80)
+        c.fill()
+        c.restore()
+        _lab(c, name, cx, -r * 0.68, clamp(u / 0.15 + (1 if mix else 0)), 32)
+    if mix:
+        k = ease(clamp(u / 0.6))
+        _rr(c, -r * 0.35, r * 0.35, r * 0.70, r * 0.42, r * 0.1)          # the reaction chamber
+        c.set_source_rgb(lerp(0.4, 1.0, k), lerp(0.4, 0.45, k), lerp(0.4, 0.10, k))
+        c.fill_preserve()
+        c.set_source_rgb(1, 1, 1)
+        c.stroke()
+        for side in (-1, 1):                                          # flow down into it
+            c.set_source_rgba(0.95, 0.85, 0.40, 0.9 * k)
+            c.set_line_width(12)
+            c.move_to(side * r * 0.45, r * 0.25)
+            c.line_to(side * r * 0.18, r * 0.45)
+            c.stroke()
+        if u > 0.65:
+            h = clamp((u - 0.65) / 0.35)
+            for j in range(6):
+                circle(c, math.cos(j) * r * 0.25 * h, r * 0.55 + math.sin(j) * r * 0.12 * h, r * 0.08 * (1 - h) + 6,
+                       (1, 1, 1), alpha=0.8 * (1 - h))
+            _lab(c, "100°C!", 0, r * 0.88, h, 44)
+    else:
+        _lab(c, "KEPT APART", 0, r * 0.62, clamp((u - 0.4) / 0.15), 38)
+
+
+def _panel_eel_cells(c, r, u, ev):
+    """Electric eel cells up close: flat cells like coins, each with a + and a - side; "one" shows a single cell
+    with a tiny spark; "stack" lines them up in a row and a meter adds their charges up."""
+    c.set_source_rgb(0.12, 0.14, 0.22)
+    c.paint()
+    stack = ev.get("step") == "stack"
+    n = 7 if stack else 1
+    show = n if not stack else max(1, int(1 + ease(clamp(u / 0.7)) * (n - 1)))
+    w = r * 0.20
+    x0 = -(n - 1) * w * 0.55
+    for i in range(show):
+        cx = x0 + i * w * 1.1 if stack else 0
+        _rr(c, cx - w * 0.45, -r * 0.35, w * 0.9, r * 0.70, w * 0.2)
+        c.set_source_rgb(0.98, 0.78, 0.30)
+        c.fill_preserve()
+        c.set_source_rgb(*INK)
+        c.set_line_width(4)
+        c.stroke()
+        text(c, "+", cx, -r * 0.18, 34, fill=INK, sw=0)
+        text(c, "-", cx, r * 0.22, 40, fill=INK, sw=0)
+    if not stack:
+        k = clamp((u - 0.3) / 0.4)
+        _bolt(c, w * 0.6, -r * 0.1, -0.4, r * 0.25 * k + 1, 3, 4)
+        _lab(c, "TINY CHARGE", 0, r * 0.62, clamp((u - 0.2) / 0.1), 38)
+    else:
+        volts = int(round(lerp(1, 860, ease(clamp(u / 0.85)))))
+        _lab(c, f"ADDS UP: {volts} V", 0, r * 0.62, 1.0, 40)
+
+
+def _panel_mantis_spring(c, r, u, ev):
+    """The mantis shrimp's arm up close: a saddle-shaped spring (a curved band) bends tighter and tighter as the
+    club is cocked (a latch holds it), storing energy (a bar fills)."""
+    c.set_source_rgb(0.10, 0.40, 0.48)
+    c.paint()
+    k = ease(clamp(u / 0.75))
+    bend = lerp(0.15, 0.85, k)
+    c.set_source_rgb(0.98, 0.45, 0.30)
+    c.set_line_width(30)
+    c.set_line_cap(cairo.LINE_CAP_ROUND)
+    c.move_to(-r * 0.6, r * 0.10)
+    c.curve_to(-r * 0.2, r * 0.10 - r * bend, r * 0.2, r * 0.10 - r * bend, r * 0.6, r * 0.10)
+    c.stroke()
+    _lab(c, "SADDLE SPRING", 0, r * 0.42, clamp(u / 0.15), 34)
+    circle(c, r * 0.62, r * 0.10, r * 0.10, (0.25, 0.25, 0.30))       # the latch
+    _lab(c, "LATCH", r * 0.62, -r * 0.08, clamp((u - 0.2) / 0.1), 28)
+    c.set_source_rgb(1, 1, 1)
+    _rr(c, -r * 0.55, -r * 0.80, r * 1.1, r * 0.12, r * 0.05)
+    c.fill()
+    c.set_source_rgb(1.0, 0.80, 0.15)
+    _rr(c, -r * 0.55, -r * 0.80, r * 1.1 * k + 1, r * 0.12, r * 0.05)
+    c.fill()
+    _lab(c, "ENERGY STORED", 0, -r * 0.55, clamp((u - 0.1) / 0.1), 32)
+
+
+PANELS = {"archer_mouth": _panel_archer_mouth, "hag_threads": _panel_hag_threads, "jet_merge": _panel_jet_merge,
+          "lizard_eye": _panel_lizard_eye, "cucumber_tubes": _panel_cucumber_tubes, "beetle_tanks": _panel_beetle_tanks,
+          "eel_cells": _panel_eel_cells, "mantis_spring": _panel_mantis_spring}
 KEY_ACTIONS = ("shoot", "kick", "swallow", "spit", "blast", "zap", "lunge", "bite", "spray")
 
 

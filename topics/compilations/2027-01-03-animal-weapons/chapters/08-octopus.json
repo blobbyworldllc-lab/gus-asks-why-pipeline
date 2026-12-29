@@ -1,0 +1,246 @@
+{
+ "title": "Why does an octopus squirt ink?",
+ "tags": [
+  "octopus",
+  "ink",
+  "ocean"
+ ],
+ "lines": [
+  "The eel's weapon is invisible. The octopus makes sure its hunter can't even find it. Why does an octopus squirt ink?",
+  "A hungry seal dives straight at the octopus. It has no shell and no bones, so it can't fight back.",
+  "So it squeezes a sac of black ink and blasts it out through its funnel.",
+  "The ink spreads into a dark cloud, and some comes out as a thick blob about the size of the octopus itself: a fake octopus!",
+  "The seal bites the fake while the real octopus jets away. While it jets, one of its 3 hearts stops beating. That's why it squirts ink: the seal grabs a cloud."
+ ],
+ "stage": {
+  "theme": "reef",
+  "hook": {
+   "gus_mood": "smile",
+   "gus_arm": "shrug",
+   "beats": [
+    {
+     "do": "enter",
+     "id": "octo",
+     "emoji": "🐙",
+     "x": 540,
+     "y": 1000,
+     "size": 360,
+     "at": 0.0
+    },
+    {
+     "do": "tag",
+     "id": "octo",
+     "text": "OCTOPUS",
+     "at": 0.0,
+     "dy": -150
+    },
+    {
+     "do": "note",
+     "text": "WHY SQUIRT INK?",
+     "x": 330,
+     "y": 460,
+     "style": "question",
+     "size": 68,
+     "max_w": 480,
+     "at": 0.0
+    },
+    {
+     "do": "note",
+     "text": "CAN'T EVEN FIND IT",
+     "x": 610,
+     "y": 1320,
+     "style": "pop",
+     "size": 72,
+     "max_w": 560,
+     "say": "find"
+    }
+   ]
+  },
+  "middle": {
+   "beats": [
+    {
+     "do": "enter",
+     "id": "seal",
+     "emoji": "🦭",
+     "x": 880,
+     "y": 560,
+     "size": 300,
+     "from": "top",
+     "say": "seal"
+    },
+    {
+     "do": "tag",
+     "id": "seal",
+     "text": "SEAL",
+     "say": "hungry",
+     "dy": -130
+    },
+    {
+     "do": "dart",
+     "id": "seal",
+     "to": "octo",
+     "say": "dives",
+     "reach": 0.4,
+     "dur": 1.0
+    },
+    {
+     "do": "note",
+     "text": "NO SHELL, NO BONES",
+     "x": 610,
+     "y": 1320,
+     "style": "pop",
+     "size": 72,
+     "max_w": 560,
+     "say": "bones"
+    }
+   ]
+  },
+  "middle2": {
+   "gus_arm": "point",
+   "beats": [
+    {
+     "do": "squeeze",
+     "id": "octo",
+     "say": "squeezes",
+     "dur": 1.4
+    },
+    {
+     "do": "spray",
+     "id": "octo",
+     "x": 800,
+     "y": 720,
+     "color": "ink",
+     "say": "blasts"
+    },
+    {
+     "do": "note",
+     "text": "BLACK INK",
+     "x": 610,
+     "y": 1320,
+     "style": "pop",
+     "size": 80,
+     "max_w": 560,
+     "say": "ink"
+    }
+   ]
+  },
+  "middle3": {
+   "gus_mood": "smile",
+   "gus_arm": "up",
+   "beats": [
+    {
+     "do": "enter",
+     "id": "fake",
+     "emoji": "🐙",
+     "x": 850,
+     "y": 860,
+     "size": 230,
+     "from": "pop",
+     "say": "blob"
+    },
+    {
+     "do": "tag",
+     "id": "fake",
+     "text": "FAKE",
+     "say": "fake",
+     "dy": -120
+    },
+    {
+     "do": "note",
+     "text": "THE SIZE OF THE OCTOPUS",
+     "x": 610,
+     "y": 1320,
+     "style": "pop",
+     "size": 72,
+     "max_w": 600,
+     "say": "size"
+    }
+   ]
+  },
+  "payoff": {
+   "gus_mood": "smile",
+   "gus_arm": "point",
+   "beats": [
+    {
+     "do": "bite",
+     "id": "seal",
+     "to": "fake",
+     "say": "bites",
+     "dur": 1.3
+    },
+    {
+     "do": "exit",
+     "id": "octo",
+     "to": "top",
+     "say": "jets",
+     "dur": 1.2
+    },
+    {
+     "do": "note",
+     "text": "ONE OF ITS 3 HEARTS STOPS",
+     "x": 380,
+     "y": 640,
+     "style": "pop",
+     "size": 72,
+     "max_w": 480,
+     "say": "hearts"
+    },
+    {
+     "do": "note",
+     "text": "THE SEAL GRABS A CLOUD",
+     "x": 610,
+     "y": 1360,
+     "style": "answer",
+     "size": 72,
+     "max_w": 560,
+     "say": "cloud"
+    }
+   ]
+  }
+ },
+ "draw": {
+  "theme": "ocean",
+  "hook": {
+   "emoji": "🐙",
+   "question": "WHY SQUIRT INK?"
+  },
+  "middle": {
+   "painter": "g_labels",
+   "emoji": "🖤",
+   "labels": [
+    "BLACK INK"
+   ]
+  },
+  "payoff": {
+   "emoji": "🦭",
+   "answer": "THE SEAL GRABS A CLOUD"
+  }
+ },
+ "facts": [
+  {
+   "claim": "Octopuses shoot ink through their funnel; mixed with mucus it forms a dark cloud or a thick blob, a smoke-screen or decoy; octopuses have three hearts.",
+   "source": "https://en.wikipedia.org/wiki/Octopus"
+  },
+  {
+   "claim": "Some ink clouds (pseudomorphs, 'false bodies') are roughly the same volume as the octopus and look like it; predators attack them by mistake while the octopus jets away.",
+   "source": "https://en.wikipedia.org/wiki/Cephalopod_ink"
+  },
+  {
+   "claim": "The octopus's systemic heart stops while it swims by jet propulsion.",
+   "source": "https://en.wikipedia.org/wiki/Octopus"
+  }
+ ],
+ "story": {
+  "setup": 0,
+  "problem": 1,
+  "build_up": [
+   2
+  ],
+  "key_action": 2,
+  "reveal": 3,
+  "number": 4,
+  "payoff": 4
+ },
+ "chapter": true,
+ "description": "Why does an octopus squirt ink?"
+}

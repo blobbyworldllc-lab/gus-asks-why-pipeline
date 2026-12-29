@@ -66,12 +66,48 @@ def card(path: Path, title: str, body: list[str], style: dict, label: str = "", 
         d.text((left_pad, y), ln, font=ft, fill=style.get("fg", (255, 255, 255)))
         y += int(sh * 0.1)
     y += int(sh * 0.03)
+    if len(body) > 6:                      # a long list (a 10-chapter recap) in two columns, so nothing runs off
+        fbd = _font(fm, int(sh * 0.04))
+        half = (len(body) + 1) // 2
+        for col, items in enumerate((body[:half], body[half:])):
+            yy = y
+            for para in items:
+                d.text((left_pad + col * aw // 2, yy), _wrap(d, para, fbd, aw // 2 - 30)[0], font=fbd,
+                       fill=style.get("muted", (210, 215, 230)))
+                yy += int(sh * 0.06)
+        img.save(path)
+        return path
     fbd = _font(fm, int(sh * 0.05))
     for para in body:
         for ln in _wrap(d, para, fbd, aw)[:6]:
             d.text((left_pad, y), ln, font=fbd, fill=style.get("muted", (210, 215, 230)))
             y += int(sh * 0.065)
         y += int(sh * 0.02)
+    img.save(path)
+    return path
+
+
+def side_label(path: Path, label: str, title: str, style: dict, size=(W, H)) -> Path:
+    """A see-through overlay for a chapter: its number and question in a dark panel at the left, over the blurred
+    side of the frame (the chapter itself plays full height in the middle)."""
+    from PIL import Image, ImageDraw
+    sw, sh = size
+    side = (sw - int(sh * 9 / 16)) // 2
+    img = Image.new("RGBA", size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    pad = 40
+    fb = style.get("font_bold")
+    fl, ft = _font(fb, int(sh * 0.04)), _font(fb, int(sh * 0.055))
+    lines = _wrap(d, title, ft, side - 2 * pad - 40)[:5]
+    h = int(sh * 0.07) + len(lines) * int(sh * 0.068) + 50
+    d.rounded_rectangle([pad, 60, side - pad, 60 + h], 28, fill=(*style.get("bg", (20, 24, 40)), 215))
+    tw = d.textlength(label, font=fl)
+    d.rounded_rectangle([pad + 20, 80, pad + 20 + tw + 30, 80 + int(sh * 0.055)], 14, fill=style.get("accent", (255, 196, 0)))
+    d.text((pad + 35, 84), label, font=fl, fill=style.get("bg", (20, 24, 40)))
+    y = 80 + int(sh * 0.075)
+    for ln in lines:
+        d.text((pad + 20, y), ln, font=ft, fill=style.get("fg", (255, 255, 255)))
+        y += int(sh * 0.068)
     img.save(path)
     return path
 
@@ -108,10 +144,13 @@ def still(png: Path, text: str, out: Path, say, min_s: float = 3.5) -> float:
 
 
 def clip(video: Path, side: Path, out: Path) -> float:
-    """The Short, unchanged, standing in a 16:9 frame beside its chapter card."""
+    """The chapter, unchanged, full height in the middle of the 16:9 frame (the subject as big as it can be), with a
+    blurred, dimmed copy of itself filling the sides and its chapter label (side, a see-through PNG) over the left."""
     dur = seconds(video)
     _run(["ffmpeg", "-y", "-loop", "1", "-framerate", str(FPS), "-i", str(side), "-i", str(video), "-filter_complex",
-          f"[1:v]scale=-2:{H - 80},setsar=1[s];[0:v][s]overlay=x=W-w-120:y=40,"
+          f"[1:v]split[a][b];[a]scale={W}:-2,crop={W}:{H},boxblur=24:2,eq=brightness=-0.12,setsar=1[bg];"
+          f"[b]scale=-2:{H},setsar=1[fg];[bg][fg]overlay=x=(W-w)/2:y=0[m];[0:v]format=rgba[lab];"
+          f"[m][lab]overlay=0:0,"
           f"fade=t=in:st=0:d={FADE},fade=t=out:st={dur - FADE:.3f}:d={FADE},format=yuv420p[v];"
           f"[1:a]aresample=48000,aformat=channel_layouts=stereo[a]",
           "-map", "[v]", "-map", "[a]", "-t", f"{dur:.3f}", "-r", str(FPS), "-c:v", "libx264", "-preset", "veryfast",
@@ -140,13 +179,13 @@ def build(chapters: list[dict], intro: str, outro: str, title: str, out_dir: Pat
     out_dir.mkdir(parents=True, exist_ok=True)
     segs, marks, t = [], [], 0.0
     # The intro card lists the questions; the narrator reads the intro (never the same words on screen and aloud).
-    p = card(out_dir / "intro.png", title, [f"{i}. {c['title']}" for i, c in enumerate(chapters, 1)][:5], style,
-             label=style.get("intro_label", "THIS WEEK"))
+    listing = [f"{i}. {c['title']}" for i, c in enumerate(chapters, 1)][:5] if style.get("intro_list", True) else []
+    p = card(out_dir / "intro.png", title, listing, style, label=style.get("intro_label", "THIS WEEK"))
     segs.append(out_dir / "s000.mp4")
     t += still(p, intro, segs[-1], say, min_s=10)   # YouTube chapters need 10 s each
     marks.append((0, "Intro"))
     for i, ch in enumerate(chapters, 1):
-        side = card(out_dir / f"side{i:02d}.png", ch["title"], [], style, label=f"CHAPTER {i}", area_w=900)
+        side = side_label(out_dir / f"side{i:02d}.png", f"CHAPTER {i}", ch["title"], style)
         segs.append(out_dir / f"s{i:02d}a.mp4")
         marks.append((int(t), ch["title"]))
         t += clip(Path(ch["video"]), side, segs[-1])
@@ -155,7 +194,7 @@ def build(chapters: list[dict], intro: str, outro: str, title: str, out_dir: Pat
                      label=ch.get("card_label", "BONUS FACT"))
             segs.append(out_dir / f"s{i:02d}b.mp4")
             t += still(p, ch["card_say"], segs[-1], say)
-    recap = [f"{i}. {c['title']}" for i, c in enumerate(chapters, 1)][:8]
+    recap = [f"{i}. {c.get('recap', c['title'])}" for i, c in enumerate(chapters, 1)][:12]
     p = card(out_dir / "outro.png", style.get("outro_title", "That's the week"), recap, style, label="RECAP")
     segs.append(out_dir / "s999.mp4")
     marks.append((int(t), "Recap"))

@@ -1,0 +1,226 @@
+{
+ "title": "Why does the pufferfish blow up like a balloon?",
+ "tags": [
+  "pufferfish",
+  "ocean",
+  "animal defense"
+ ],
+ "lines": [
+  "The beetle gets out after being swallowed. The pufferfish makes sure it never gets swallowed at all. Why does the pufferfish blow up like a balloon?",
+  "Pufferfish swim slowly, so when a big fish comes hunting, it can't outrun it.",
+  "Instead it gulps water into its super stretchy stomach, again and again, as fast as it can.",
+  "It swells to several times its normal size: a ball that's too big to bite!",
+  "And if a fish bites anyway, a pufferfish is full of a poison up to 1,200 times deadlier than cyanide. That's why it blows up like a balloon: a puffed-up, poison ball is one meal no fish wants."
+ ],
+ "stage": {
+  "theme": "reef",
+  "hook": {
+   "gus_mood": "smile",
+   "gus_arm": "shrug",
+   "beats": [
+    {
+     "do": "enter",
+     "id": "puff",
+     "emoji": "🐡",
+     "x": 600,
+     "y": 1000,
+     "size": 300,
+     "at": 0.0
+    },
+    {
+     "do": "tag",
+     "id": "puff",
+     "text": "PUFFERFISH",
+     "at": 0.0,
+     "dy": -130
+    },
+    {
+     "do": "note",
+     "text": "WHY BLOW UP LIKE A BALLOON?",
+     "x": 330,
+     "y": 460,
+     "style": "question",
+     "size": 68,
+     "max_w": 480,
+     "at": 0.0
+    },
+    {
+     "do": "note",
+     "text": "NEVER SWALLOWED",
+     "x": 610,
+     "y": 1320,
+     "style": "pop",
+     "size": 72,
+     "max_w": 560,
+     "say": "never"
+    }
+   ]
+  },
+  "middle": {
+   "beats": [
+    {
+     "do": "enter",
+     "id": "big",
+     "emoji": "🐟",
+     "x": 880,
+     "y": 560,
+     "size": 300,
+     "from": "right",
+     "say": "big"
+    },
+    {
+     "do": "tag",
+     "id": "big",
+     "text": "BIG FISH",
+     "say": "hunting",
+     "dy": -140
+    },
+    {
+     "do": "note",
+     "text": "CAN'T OUTRUN IT",
+     "x": 610,
+     "y": 1320,
+     "style": "pop",
+     "size": 72,
+     "max_w": 560,
+     "say": "outrun"
+    }
+   ]
+  },
+  "middle2": {
+   "gus_arm": "point",
+   "beats": [
+    {
+     "do": "squeeze",
+     "id": "puff",
+     "say": "gulps",
+     "dur": 2.2
+    },
+    {
+     "do": "note",
+     "text": "GULPS WATER",
+     "x": 610,
+     "y": 1320,
+     "style": "pop",
+     "size": 72,
+     "max_w": 560,
+     "say": "water"
+    },
+    {
+     "do": "note",
+     "text": "AGAIN AND AGAIN",
+     "x": 610,
+     "y": 1470,
+     "style": "pop",
+     "size": 72,
+     "max_w": 560,
+     "say": "again"
+    }
+   ]
+  },
+  "middle3": {
+   "gus_mood": "smile",
+   "gus_arm": "up",
+   "beats": [
+    {
+     "do": "move",
+     "id": "puff",
+     "x": 600,
+     "y": 960,
+     "size": 480,
+     "say": "swells",
+     "dur": 1.4
+    },
+    {
+     "do": "note",
+     "text": "SEVERAL TIMES ITS SIZE",
+     "x": 610,
+     "y": 1320,
+     "style": "pop",
+     "size": 72,
+     "max_w": 600,
+     "say": "several"
+    },
+    {
+     "do": "dart",
+     "id": "big",
+     "to": "puff",
+     "say": "bite",
+     "reach": 0.35,
+     "dur": 1.0
+    }
+   ]
+  },
+  "payoff": {
+   "gus_mood": "smile",
+   "gus_arm": "point",
+   "beats": [
+    {
+     "do": "note",
+     "text": "1,200 TIMES DEADLIER THAN CYANIDE",
+     "x": 440,
+     "y": 580,
+     "style": "pop",
+     "size": 60,
+     "max_w": 600,
+     "say": "cyanide"
+    },
+    {
+     "do": "exit",
+     "id": "big",
+     "to": "right",
+     "say": "ball",
+     "dur": 1.2
+    },
+    {
+     "do": "note",
+     "text": "ONE MEAL NO FISH WANTS",
+     "x": 610,
+     "y": 1360,
+     "style": "answer",
+     "size": 72,
+     "max_w": 560,
+     "say": "wants"
+    }
+   ]
+  }
+ },
+ "draw": {
+  "theme": "ocean",
+  "hook": {
+   "emoji": "🐡",
+   "question": "WHY BLOW UP LIKE A BALLOON?"
+  },
+  "middle": {
+   "painter": "g_labels",
+   "emoji": "💧",
+   "labels": [
+    "GULPS WATER"
+   ]
+  },
+  "payoff": {
+   "emoji": "🐡",
+   "answer": "ONE MEAL NO FISH WANTS"
+  }
+ },
+ "facts": [
+  {
+   "claim": "Pufferfish are slow swimmers; they quickly ingest huge amounts of water into highly elastic stomachs and swell to several times their normal size; some have spines; their tetrodotoxin is up to 1,200 times more poisonous than cyanide.",
+   "source": "https://www.nationalgeographic.com/animals/fish/facts/pufferfish"
+  }
+ ],
+ "story": {
+  "setup": 0,
+  "problem": 1,
+  "build_up": [
+   1,
+   2
+  ],
+  "key_action": 3,
+  "reveal": 3,
+  "number": 4,
+  "payoff": 4
+ },
+ "chapter": true,
+ "description": "Why does the pufferfish blow up like a balloon?"
+}

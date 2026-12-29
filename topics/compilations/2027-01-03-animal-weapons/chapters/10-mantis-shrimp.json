@@ -1,0 +1,242 @@
+{
+ "title": "How does a mantis shrimp smash a snail shell?",
+ "tags": [
+  "mantis shrimp",
+  "reef",
+  "fastest punch"
+ ],
+ "lines": [
+  "The archerfish hits from far away. This next one just punches, up close. How does the mantis shrimp smash open a snail's shell?",
+  "The snail hides inside its hard shell, and most hunters give up. The mantis shrimp pulls its club back and locks it.",
+  "A tiny saddle-shaped spring in its arm bends tight and stores energy, like pulling back a slingshot.",
+  "Then the latch lets go: the club flies out at 23 meters a second, about 50 miles an hour, and cracks the shell!",
+  "The strike is so fast the water rips into bubbles, and when they pop they hit the shell a second time. That's how it smashes shells: two hits from one punch."
+ ],
+ "stage": {
+  "theme": "reef",
+  "hook": {
+   "gus_mood": "smile",
+   "gus_arm": "shrug",
+   "beats": [
+    {
+     "do": "enter",
+     "id": "shrimp",
+     "emoji": "🦐",
+     "x": 560,
+     "y": 960,
+     "size": 380,
+     "at": 0.0
+    },
+    {
+     "do": "enter",
+     "id": "snail",
+     "emoji": "🐌",
+     "x": 880,
+     "y": 780,
+     "size": 230,
+     "at": 0.0
+    },
+    {
+     "do": "tag",
+     "id": "shrimp",
+     "text": "MANTIS SHRIMP",
+     "at": 0.0,
+     "dy": -150
+    },
+    {
+     "do": "note",
+     "text": "SMASH OPEN A SHELL?",
+     "x": 330,
+     "y": 460,
+     "style": "question",
+     "size": 68,
+     "max_w": 480,
+     "at": 0.0
+    },
+    {
+     "do": "note",
+     "text": "JUST PUNCHES",
+     "x": 610,
+     "y": 1320,
+     "style": "pop",
+     "size": 72,
+     "max_w": 560,
+     "say": "punches"
+    }
+   ]
+  },
+  "middle": {
+   "beats": [
+    {
+     "do": "note",
+     "text": "HARD SHELL",
+     "x": 610,
+     "y": 1320,
+     "style": "pop",
+     "size": 72,
+     "max_w": 560,
+     "say": "hides"
+    },
+    {
+     "do": "move",
+     "id": "shrimp",
+     "x": 500,
+     "y": 970,
+     "say": "pulls",
+     "dur": 0.9
+    },
+    {
+     "do": "note",
+     "text": "LOCKS ITS CLUB",
+     "x": 610,
+     "y": 1470,
+     "style": "pop",
+     "size": 72,
+     "max_w": 560,
+     "say": "locks"
+    }
+   ]
+  },
+  "middle2": {
+   "gus_arm": "point",
+   "beats": [
+    {
+     "do": "squeeze",
+     "id": "shrimp",
+     "say": "bends",
+     "dur": 1.6
+    },
+    {
+     "do": "panel",
+     "kind": "mantis_spring",
+     "x": 300,
+     "y": 560,
+     "r": 190,
+     "dur": 3.4,
+     "say": "spring",
+     "point": [
+      520,
+      960
+     ]
+    },
+    {
+     "do": "note",
+     "text": "LIKE A SLINGSHOT",
+     "x": 610,
+     "y": 1320,
+     "style": "pop",
+     "size": 72,
+     "max_w": 560,
+     "say": "slingshot"
+    }
+   ]
+  },
+  "middle3": {
+   "gus_mood": "smile",
+   "gus_arm": "up",
+   "beats": [
+    {
+     "do": "kick",
+     "id": "shrimp",
+     "to": "snail",
+     "x": 880,
+     "y": 640,
+     "say": "flies"
+    },
+    {
+     "do": "note",
+     "text": "23 METERS A SECOND",
+     "x": 610,
+     "y": 1320,
+     "style": "pop",
+     "size": 76,
+     "max_w": 560,
+     "say": "meters"
+    },
+    {
+     "do": "note",
+     "text": "50 MILES AN HOUR",
+     "x": 610,
+     "y": 1470,
+     "style": "pop",
+     "size": 80,
+     "max_w": 560,
+     "say": "miles"
+    }
+   ]
+  },
+  "payoff": {
+   "gus_mood": "smile",
+   "gus_arm": "point",
+   "beats": [
+    {
+     "do": "blast",
+     "id": "snail",
+     "say": "bubbles"
+    },
+    {
+     "do": "note",
+     "text": "BUBBLES HIT A SECOND TIME",
+     "x": 380,
+     "y": 640,
+     "style": "pop",
+     "size": 72,
+     "max_w": 480,
+     "say": "second"
+    },
+    {
+     "do": "note",
+     "text": "TWO HITS FROM ONE PUNCH",
+     "x": 610,
+     "y": 1360,
+     "style": "answer",
+     "size": 72,
+     "max_w": 560,
+     "say": "punch"
+    }
+   ]
+  }
+ },
+ "draw": {
+  "theme": "reef",
+  "hook": {
+   "emoji": "🦐",
+   "question": "HOW DOES IT SMASH SHELLS?"
+  },
+  "middle": {
+   "painter": "g_labels",
+   "emoji": "🏹",
+   "labels": [
+    "SPRING LOCKED"
+   ]
+  },
+  "payoff": {
+   "emoji": "🐌",
+   "answer": "2 HITS, 1 PUNCH"
+  }
+ },
+ "facts": [
+  {
+   "claim": "Peacock mantis shrimp strikes reach peak speeds of 23 meters per second; a saddle-shaped spring stores elastic energy when the appendage is cocked; they smash snails, crabs and clams.",
+   "source": "https://newsarchive.berkeley.edu/news/media/releases/2004/04/21_shrimp.shtml"
+  },
+  {
+   "claim": "The strike forms cavitation bubbles whose collapse adds a second force on the target.",
+   "source": "https://pateklab.biology.duke.edu/research/mechanics-of-ultrafast-movement/mechanics-of-movement-mantis-shrimp/"
+  }
+ ],
+ "story": {
+  "setup": 0,
+  "problem": 1,
+  "build_up": [
+   1,
+   2
+  ],
+  "key_action": 3,
+  "reveal": 4,
+  "number": 3,
+  "payoff": 4
+ },
+ "chapter": true,
+ "description": "How does a mantis shrimp smash a snail shell?"
+}

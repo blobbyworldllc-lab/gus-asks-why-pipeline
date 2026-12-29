@@ -1,0 +1,286 @@
+{
+ "title": "How does the archerfish hit bugs 5 feet away?",
+ "tags": [
+  "archerfish",
+  "animals",
+  "why"
+ ],
+ "lines": [
+  "The octopus fires ink to escape. The archerfish fires water to hunt. How does the archerfish hit a bug 5 feet away... with nothing but water?",
+  "It presses its tongue into a groove in its mouth... and makes a tiny water pipe.",
+  "Then it snaps its gill flaps shut. The water comes out slow, then faster... so the back of the jet catches up to the front and they join into one big blob!",
+  "Fire! Smack! The heavy blob hits the bug at 9 miles an hour, about as fast as a bike. The bug drops onto the water, and the fish swims over and gulps it down. That's how it hunts with water: its mouth is a water gun."
+ ],
+ "stage": {
+  "theme": "forest",
+  "water_y": 780,
+  "branch": [
+   540,
+   480,
+   1080
+  ],
+  "hook": {
+   "gus_mood": "smile",
+   "gus_arm": "shrug",
+   "beats": [
+    {
+     "do": "enter",
+     "id": "fish",
+     "emoji": "draw:archerfish",
+     "x": 605,
+     "y": 1000,
+     "size": 480,
+     "from": "pop",
+     "at": 0.0
+    },
+    {
+     "do": "enter",
+     "id": "bug",
+     "emoji": "🪲",
+     "x": 790,
+     "y": 430,
+     "size": 170,
+     "from": "pop",
+     "at": 0.0
+    },
+    {
+     "do": "tag",
+     "id": "fish",
+     "text": "ARCHERFISH",
+     "at": 0.0,
+     "dy": -170
+    },
+    {
+     "do": "eyes",
+     "id": "fish",
+     "say": "bug"
+    },
+    {
+     "do": "note",
+     "text": "5 FEET AWAY",
+     "x": 360,
+     "y": 610,
+     "style": "pop",
+     "size": 84,
+     "max_w": 520,
+     "at": 0.0
+    },
+    {
+     "do": "note",
+     "text": "HOW? JUST WATER?",
+     "x": 600,
+     "y": 1400,
+     "style": "question",
+     "size": 76,
+     "max_w": 560,
+     "at": 0.0
+    }
+   ]
+  },
+  "middle": {
+   "beats": [
+    {
+     "do": "panel",
+     "kind": "archer_mouth",
+     "x": 290,
+     "y": 540,
+     "r": 180,
+     "dur": 3.2,
+     "say": "presses",
+     "point": [
+      829.8,
+      994.6
+     ]
+    },
+    {
+     "do": "note",
+     "text": "TONGUE = PIPE",
+     "x": 655,
+     "y": 1360,
+     "style": "pop",
+     "say": "tongue",
+     "size": 72,
+     "max_w": 500
+    }
+   ]
+  },
+  "middle2": {
+   "gus_arm": "point",
+   "beats": [
+    {
+     "do": "squeeze",
+     "id": "fish",
+     "say": "snaps",
+     "dur": 1.6
+    },
+    {
+     "do": "note",
+     "text": "GILL FLAPS SHUT",
+     "x": 655,
+     "y": 1360,
+     "style": "pop",
+     "say": "shut",
+     "size": 72,
+     "max_w": 500,
+     "off": "comes"
+    },
+    {
+     "do": "panel",
+     "kind": "jet_merge",
+     "x": 290,
+     "y": 562,
+     "r": 215,
+     "dur": 6.0,
+     "say": "slow",
+     "point": [
+      823,
+      917
+     ]
+    },
+    {
+     "do": "note",
+     "text": "BACK CATCHES FRONT",
+     "x": 655,
+     "y": 1360,
+     "style": "pop",
+     "say": "catches",
+     "size": 70,
+     "max_w": 500
+    }
+   ]
+  },
+  "payoff": {
+   "gus_mood": "smile",
+   "gus_arm": "up",
+   "beats": [
+    {
+     "do": "shoot",
+     "id": "fish",
+     "to": "bug",
+     "mouth": [
+      0.42,
+      -0.13
+     ],
+     "say": "fire",
+     "slow": 2.2,
+     "fall": 4.8,
+     "x": 860,
+     "y": 688
+    },
+    {
+     "do": "note",
+     "text": "ONE HEAVY BLOB",
+     "x": 655,
+     "y": 1360,
+     "style": "pop",
+     "say": "blob",
+     "size": 72,
+     "max_w": 500,
+     "off": "miles"
+    },
+    {
+     "do": "move",
+     "id": "fish",
+     "x": 690,
+     "y": 880,
+     "dur": 1.0,
+     "say": "swims"
+    },
+    {
+     "do": "swallow",
+     "id": "bug",
+     "by": "fish",
+     "mouth": [
+      0.42,
+      -0.13
+     ],
+     "say": "gulps",
+     "belly": null,
+     "dur": 1.6
+    },
+    {
+     "do": "note",
+     "text": "9 MPH = BIKE SPEED",
+     "x": 655,
+     "y": 1360,
+     "style": "pop",
+     "say": "miles",
+     "size": 78,
+     "max_w": 500,
+     "off": "mouth"
+    },
+    {
+     "do": "note",
+     "text": "ITS MOUTH IS A WATER GUN",
+     "x": 655,
+     "y": 1360,
+     "style": "answer",
+     "say": "gun",
+     "max_w": 560
+    }
+   ]
+  }
+ },
+ "draw": {
+  "theme": "reef",
+  "hook": {
+   "emoji": "💨",
+   "question": "FISH CAN SHOOT BUGS RIGHT?"
+  },
+  "middle": {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "💧",
+     "label": "ARCHERFISH AIMS"
+    },
+    {
+     "emoji": "👄",
+     "label": "SQUEEZES ITS MOUTH"
+    }
+   ]
+  },
+  "payoff": {
+   "emoji": "💡",
+   "answer": "SHARPSHOOTER OF THE RIVER"
+  }
+ },
+ "facts": [
+  {
+   "claim": "Archerfish shoot streams of water accurately as far as 150 cm (5 ft).",
+   "source": "https://www.aquariumofpacific.org/onlinelearningcenter/species/banded_archerfish"
+  },
+  {
+   "claim": "A groove in the roof of the mouth and a thin tongue form a tube; jaw muscles and gill covers force the water out.",
+   "source": "https://www.aquariumofpacific.org/onlinelearningcenter/species/banded_archerfish"
+  },
+  {
+   "claim": "The jet leaves the mouth at about 2 m/s and its head speeds up to about 4 m/s (about 9 mph); the tail of the jet moves faster than the head, so water collects in the head (Vailati, Zinnato, Cerbino 2012, PLoS ONE 7(10): e47867).",
+   "source": "https://air.unimi.it/retrieve/dfa8b990-81ba-748b-e053-3a05fe0a3a96/journal.pone.0047867%20%281%29.pdf"
+  },
+  {
+   "claim": "Wild archerfish shoot up to about 2 m; well-practised fish hit 100% of targets within 65 cm.",
+   "source": "https://sites.nd.edu/biomechanics-in-the-wild/2019/03/06/__trashed-2/"
+  },
+  {
+   "claim": "The water starts out slow and increases in velocity as the fish's mouth stays open, like turning a valve; the jet's tail catches up to its tip.",
+   "source": "https://sites.nd.edu/biomechanics-in-the-wild/?p=359"
+  }
+ ],
+ "story": {
+  "setup": 0,
+  "problem": 0,
+  "build_up": [
+   1,
+   2
+  ],
+  "key_action": 3,
+  "reveal": 2,
+  "number": 3,
+  "payoff": 3,
+  "loop": true
+ },
+ "from_short": "topics/used/2026-12-28-1830-14-archerfish.json",
+ "chapter": true,
+ "description": "How does the archerfish hit bugs 5 feet away?"
+}

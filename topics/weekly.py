@@ -259,6 +259,26 @@ def run(yt, today: dt.date | None = None, now: dt.datetime | None = None, make_v
     WEEKLY.mkdir(parents=True, exist_ok=True)
     rec_p = record_for(sun)
     rec = json.loads(rec_p.read_text()) if rec_p.exists() else {}
+    # First choice (owner 2026-12-29, "Build the compilation"): a reviewed 6-8 minute compilation of drawn-stage
+    # chapters (topics/compilation.py). Only with none ready does the old week-of-Shorts video run (its gate holds it).
+    import compilation
+    ready = compilation.next_ready()
+    if ready:
+        rec["tries"] = rec.get("tries", 0) + 1
+        rec_p.write_text(json.dumps(rec, indent=1))
+        try:
+            if make_video is None:
+                sys.path.insert(0, str(ROOT))
+                from shorts.daily.claude_inbox import make_video
+            sys.path.insert(0, str(ROOT / "shorts"))
+            rec = compilation.run(yt, rec, ready, publish_time(now), make_video, tts_say, STYLE,
+                                  ROOT / "daily" / f"weekly-{sun}")
+        except Exception as e:                                    # noqa: BLE001 never costs the day's Short
+            rec.update(status="failed", compilation=ready[1].get("slug", ready[0].name),
+                       error=f"{type(e).__name__}: {str(e)[:300]}")
+            traceback.print_exc()
+        rec_p.write_text(json.dumps(rec, indent=1, ensure_ascii=False))
+        return rec
     chs = pick(sun)
     if len(chs) < MIN_CH:
         rec.update(status="skipped", why=f"only {len(chs)} Shorts posted that week (needs {MIN_CH})")

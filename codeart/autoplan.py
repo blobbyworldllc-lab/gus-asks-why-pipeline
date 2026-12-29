@@ -278,7 +278,7 @@ def _sync_problems(spec: dict) -> list[str]:
 def ensure(spec: dict) -> dict:
     """Give spec a draw plan if it lacks one and send it to the free code-drawn engine. Returns spec.
     A plan whose icon Twemoji can't serve gets plain icons instead, so the render never stops on an icon."""
-    if spec.get("draw") and _sync_problems(spec):
+    if spec.get("draw") and not spec.get("stage") and _sync_problems(spec):   # a drawn stage never shows "draw"
         # e.g. "OXYGEN GONE FOR 5 SECONDS?" while the narration says "five": the render would fail its
         # sync check, so use the code plan, whose words are all lifted from the narration
         print("draw plan replaced (text not said in its scene): " + "; ".join(_sync_problems(spec))[:200])

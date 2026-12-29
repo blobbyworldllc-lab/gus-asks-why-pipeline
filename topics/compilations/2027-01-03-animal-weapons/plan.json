@@ -1,0 +1,95 @@
+{
+ "slug": "2027-01-03-animal-weapons",
+ "title": "Why Do These 10 Animals Have Such Weird Weapons?",
+ "thumb_title": "10 Animals With Weapons That Sound Fake",
+ "intro": "This lizard fires blood out of its eyes, straight at a coyote's face. And it's only number one. By number ten, a shrimp throws a punch faster than you can blink.",
+ "outro": "Blood from the eyes, sticky tubes, a stink spray, a slime net, a boiling bomb, a spiky balloon, an electric shock, an ink cloud, a water bullet and a super punch. Which one would you want? Tell us in the comments.",
+ "chapters": [
+  "01-horned-lizard.json",
+  "02-sea-cucumber.json",
+  "03-skunk.json",
+  "04-hagfish.json",
+  "05-bombardier-beetle.json",
+  "06-pufferfish.json",
+  "07-electric-eel.json",
+  "08-octopus.json",
+  "09-archerfish.json",
+  "10-mantis-shrimp.json"
+ ],
+ "recap": [
+  "Horned lizard: blood from its eyes",
+  "Sea cucumber: sticky tubes",
+  "Skunk: a stink spray it aims",
+  "Hagfish: a slime net",
+  "Bombardier beetle: a boiling bomb",
+  "Pufferfish: a spiky balloon",
+  "Electric eel: an 860-volt shock",
+  "Octopus: an ink cloud",
+  "Archerfish: a water bullet",
+  "Mantis shrimp: a 50 mph punch"
+ ],
+ "tags": [
+  "animals",
+  "animal facts",
+  "science",
+  "why",
+  "gus asks why",
+  "animal defenses",
+  "compilation",
+  "horned lizard",
+  "skunk",
+  "pufferfish",
+  "octopus",
+  "electric eel",
+  "mantis shrimp",
+  "archerfish",
+  "hagfish",
+  "bombardier beetle"
+ ],
+ "why_these": "Animal-weapon Shorts are the channel's winners: horned lizard 1,286 views, sea cucumber 1,252, bombardier beetle 377, hagfish 295 (topics/database.json, Dec 28). Skunk, pufferfish, eel, mantis shrimp and archerfish extend the same theme.",
+ "outro_title": "Which one would you want?",
+ "review_history": [
+  {
+   "date": "2026-12-29",
+   "passed": false,
+   "note": "First full build (6 min 34 s) scored by two independent reviewers; held. Script fixes since: eel payoff no longer contradicts itself, archerfish gets a real payoff, hagfish and archerfish loop leftovers removed, octopus heart line, 'some sea cucumbers', recap shows all 10, intro opens on the action.",
+   "reviewers": {
+    "reviewer-a": {
+     "overall": 6.6,
+     "items": {
+      "hook": 6.5,
+      "story_links": 8.3,
+      "clarity": 8.2,
+      "facts": 8.4,
+      "visual_variety": 4.8,
+      "acting_motion": 5.8,
+      "pacing": 7.0,
+      "payoff": 7.2,
+      "title_thumbnail": 5.3
+     }
+    },
+    "reviewer-b": {
+     "overall": 5.2,
+     "items": {
+      "hook": 5.0,
+      "story_links": 7.0,
+      "clarity": 7.5,
+      "facts": 8.0,
+      "visual_variety": 3.5,
+      "acting_motion": 4.0,
+      "pacing": 5.5,
+      "payoff": 5.5,
+      "title_thumbnail": 4.5
+     }
+    }
+   },
+   "still_to_fix": [
+    "Five underwater chapters share one reef set and every chapter has the same layout: give each chapter its own set and framing",
+    "Wrong-looking characters: horned lizard is a plain gecko, coyote is a wolf head, mantis shrimp has no club, the ink decoy is a second octopus: draw them",
+    "Key actions too small to see: tubes wrapping the crab, the skunk's tail lift and spray hit, the mantis strike and cracked shell, the spreading ink cloud",
+    "Chapters are vertical with a blurred fill: render natively at 16:9",
+    "Thumbnail: one big action moment and 3-4 words"
+   ]
+  }
+ ]
+}

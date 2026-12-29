@@ -1,0 +1,255 @@
+{
+ "title": "Why does this lizard squirt blood out of its eyes?",
+ "tags": [
+  "horned lizard",
+  "lizard",
+  "animal defense"
+ ],
+ "lines": [
+  "Why does this lizard squirt blood out of its eyes? The horned lizard is about the size of your hand, and to a coyote it looks like an easy snack.",
+  "The coyote sniffs closer. So the lizard squeezes shut the veins that drain its head, and the blood has nowhere to go.",
+  "The pressure builds and builds... until tiny vessels around its eyelids burst.",
+  "A jet of blood shoots out, up to 5 feet, right at the coyote's face!",
+  "That blood tastes foul to dogs and coyotes, so the coyote backs off and leaves. That's why it squirts blood: a snack that tastes this bad isn't worth it."
+ ],
+ "stage": {
+  "theme": "desert",
+  "hook": {
+   "gus_mood": "smile",
+   "gus_arm": "shrug",
+   "beats": [
+    {
+     "do": "enter",
+     "id": "liz",
+     "emoji": "🦎",
+     "x": 500,
+     "y": 1010,
+     "size": 380,
+     "at": 0.0
+    },
+    {
+     "do": "enter",
+     "id": "coy",
+     "emoji": "🐺",
+     "x": 880,
+     "y": 900,
+     "size": 300,
+     "at": 0.0
+    },
+    {
+     "do": "tag",
+     "id": "liz",
+     "text": "HORNED LIZARD",
+     "at": 0.0,
+     "dy": -150
+    },
+    {
+     "do": "note",
+     "text": "BLOOD OUT OF ITS EYES?",
+     "x": 330,
+     "y": 460,
+     "style": "question",
+     "size": 68,
+     "max_w": 480,
+     "at": 0.0
+    },
+    {
+     "do": "note",
+     "text": "SIZE OF YOUR HAND",
+     "x": 610,
+     "y": 1320,
+     "style": "pop",
+     "size": 72,
+     "max_w": 560,
+     "say": "hand"
+    },
+    {
+     "do": "tag",
+     "id": "coy",
+     "text": "COYOTE",
+     "say": "coyote",
+     "dy": -150
+    },
+    {
+     "do": "dart",
+     "id": "coy",
+     "to": "liz",
+     "say": "snack",
+     "dur": 1.0,
+     "reach": 0.5
+    }
+   ]
+  },
+  "middle": {
+   "beats": [
+    {
+     "do": "move",
+     "id": "coy",
+     "x": 860,
+     "y": 920,
+     "say": "sniffs",
+     "dur": 1.0
+    },
+    {
+     "do": "squeeze",
+     "id": "liz",
+     "say": "squeezes",
+     "dur": 1.6
+    },
+    {
+     "do": "note",
+     "text": "VEINS SHUT",
+     "x": 610,
+     "y": 1320,
+     "style": "pop",
+     "size": 80,
+     "max_w": 560,
+     "say": "veins"
+    },
+    {
+     "do": "note",
+     "text": "BLOOD HAS NOWHERE TO GO",
+     "x": 610,
+     "y": 1470,
+     "style": "pop",
+     "size": 72,
+     "max_w": 600,
+     "say": "nowhere"
+    }
+   ]
+  },
+  "middle2": {
+   "gus_arm": "point",
+   "beats": [
+    {
+     "do": "panel",
+     "kind": "lizard_eye",
+     "x": 300,
+     "y": 560,
+     "r": 190,
+     "dur": 3.6,
+     "say": "pressure",
+     "point": [
+      600,
+      940
+     ]
+    },
+    {
+     "do": "note",
+     "text": "TINY VESSELS BURST",
+     "x": 610,
+     "y": 1320,
+     "style": "pop",
+     "size": 72,
+     "max_w": 560,
+     "say": "burst"
+    }
+   ]
+  },
+  "middle3": {
+   "gus_mood": "smile",
+   "gus_arm": "up",
+   "beats": [
+    {
+     "do": "spray",
+     "id": "liz",
+     "x": 850,
+     "y": 860,
+     "color": "blood",
+     "say": "jet"
+    },
+    {
+     "do": "measure",
+     "id": "liz",
+     "to": "coy",
+     "say": "feet"
+    },
+    {
+     "do": "note",
+     "text": "UP TO 5 FEET",
+     "x": 610,
+     "y": 1320,
+     "style": "pop",
+     "size": 84,
+     "max_w": 560,
+     "say": "feet"
+    }
+   ]
+  },
+  "payoff": {
+   "gus_mood": "smile",
+   "gus_arm": "point",
+   "beats": [
+    {
+     "do": "note",
+     "text": "TASTES FOUL TO DOGS",
+     "x": 380,
+     "y": 640,
+     "style": "pop",
+     "size": 72,
+     "max_w": 480,
+     "say": "foul"
+    },
+    {
+     "do": "exit",
+     "id": "coy",
+     "to": "right",
+     "say": "leaves",
+     "dur": 1.4
+    },
+    {
+     "do": "note",
+     "text": "NOT WORTH IT",
+     "x": 610,
+     "y": 1360,
+     "style": "answer",
+     "size": 72,
+     "max_w": 560,
+     "say": "worth"
+    }
+   ]
+  }
+ },
+ "draw": {
+  "theme": "desert",
+  "hook": {
+   "emoji": "🦎",
+   "question": "BLOOD FROM ITS EYES?"
+  },
+  "middle": {
+   "painter": "g_labels",
+   "emoji": "🩸",
+   "labels": [
+    "PRESSURE BUILDS"
+   ]
+  },
+  "payoff": {
+   "emoji": "🐺",
+   "answer": "TOO GROSS TO EAT"
+  }
+ },
+ "facts": [
+  {
+   "claim": "Texas horned lizards squirt blood from the corners of their eyes up to 5 ft (1.5 m); they restrict blood flow leaving the head, raising pressure until small vessels round the eyelids rupture.",
+   "source": "https://en.wikipedia.org/wiki/Texas_horned_lizard"
+  },
+  {
+   "claim": "The blood is foul-tasting to canine predators (wolves, coyotes, dogs); it does little against birds.",
+   "source": "https://www.popsci.com/environment/why-horned-lizards-squirt-blood-from-eyes/"
+  }
+ ],
+ "story": {
+  "setup": 0,
+  "problem": 0,
+  "build_up": [
+   1,
+   2
+  ],
+  "key_action": 3,
+  "reveal": 2,
+  "number": 3,
+  "payoff": 4
+ },
+ "chapter": true,
+ "description": "Why does this lizard squirt blood out of its eyes?"
+}
