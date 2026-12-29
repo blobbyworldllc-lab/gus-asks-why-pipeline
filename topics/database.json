@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29 10:33 ET",
+ "updated": "2026-12-29 10:57 ET",
  "counts": {
   "posted": 14,
   "held": 1,
@@ -149,7 +149,7 @@
    "scripts": [
     "used/2026-12-27-1200-00a-phone-hello.json"
    ],
-   "views": 1012
+   "views": 1013
   },
   {
    "id": "00b-airplane-window-hole",
@@ -175,7 +175,7 @@
    "scripts": [
     "used/2026-12-28-1830-14-archerfish.json"
    ],
-   "views": 222
+   "views": 223
   },
   {
    "id": "25-hagfish-slime",
@@ -188,7 +188,7 @@
    "scripts": [
     "used/2026-12-28-1200-25-hagfish-slime.json"
    ],
-   "views": 533
+   "views": 535
   },
   {
    "id": "onion",
@@ -248,7 +248,7 @@
    "why": "everyday science surprise, like roller coaster (1.1K)",
    "proof": "roller coaster (1.1K",
    "scripts": [
-    "queue/02-steel-ship-floats.json"
+    "queue/04-steel-ship-floats.json"
    ]
   },
   {
@@ -261,18 +261,6 @@
    "proof": "his pick: oxygen-vanishing video (Dec 16)",
    "scripts": [
     "queue/01-what-if-earth-stopped-spinning.json"
-   ]
-  },
-  {
-   "id": "brain-freeze",
-   "title": "Why Does Ice Cream Give You Brain Freeze?",
-   "status": "queued",
-   "date": "2027-01-01",
-   "video_id": "",
-   "why": "weird animal or body fact",
-   "proof": "wrinkly fingers 1.2K",
-   "scripts": [
-    "queue/03-brain-freeze.json"
    ]
   },
   {
@@ -291,12 +279,24 @@
    "id": "ship-knots",
    "title": "Why is ship speed measured in knots?",
    "status": "queued",
-   "date": "2027-01-02",
+   "date": "2027-01-01",
    "video_id": "",
    "why": "nautical word origin, like port and starboard (1.3K)",
    "proof": "port and starboard (1.3K",
    "scripts": [
     "queue/06-ship-knots.json"
+   ]
+  },
+  {
+   "id": "school-bus-yellow",
+   "title": "Why are school buses yellow?",
+   "status": "queued",
+   "date": "2027-01-02",
+   "video_id": "",
+   "why": "everyday object everyone sees daily, like lighthouse colors (1.3K)",
+   "proof": "lighthouse colors (1.3K",
+   "scripts": [
+    "queue/08-school-bus-yellow.json"
    ]
   },
   {
@@ -312,15 +312,15 @@
    ]
   },
   {
-   "id": "school-bus-yellow",
-   "title": "Why are school buses yellow?",
+   "id": "brain-freeze",
+   "title": "Why Does Ice Cream Give You Brain Freeze?",
    "status": "queued",
    "date": "2027-01-03",
    "video_id": "",
-   "why": "everyday object everyone sees daily, like lighthouse colors (1.3K)",
-   "proof": "lighthouse colors (1.3K",
+   "why": "weird animal or body fact",
+   "proof": "wrinkly fingers 1.2K",
    "scripts": [
-    "queue/10-school-bus-yellow.json"
+    "queue/09-brain-freeze.json"
    ]
   },
   {
@@ -332,7 +332,7 @@
    "why": "hidden reason behind a machine, like airplane wing tips (1K)",
    "proof": "airplane wing tips (1K",
    "scripts": [
-    "queue/08-ship-bulb-bow.json"
+    "queue/10-ship-bulb-bow.json"
    ]
   },
   {
@@ -1892,7 +1892,7 @@
    "video_id": "T3sCbR8JEUI",
    "topic": "00a-phone-hello",
    "note": "Uploaded with a publish time; goes public at the slot.",
-   "views": 1012
+   "views": 1013
   },
   {
    "file": "used/2026-12-27-1830-00b-airplane-window-hole.json",
@@ -1987,7 +1987,7 @@
    "video_id": "lLj7BxSnIoM",
    "topic": "25-hagfish-slime",
    "note": "Uploaded with a publish time; goes public at the slot.",
-   "views": 533
+   "views": 535
   },
   {
    "file": "used/2026-12-28-1830-14-archerfish.json",
@@ -2047,7 +2047,7 @@
    "video_id": "bjNq-H98HO4",
    "topic": "14-archerfish",
    "note": "Uploaded with a publish time; goes public at the slot.",
-   "views": 222
+   "views": 223
   },
   {
    "file": "queue/00a-life-jacket-orange.json",
@@ -2131,7 +2131,7 @@
    "status": "queued",
    "lines": [
     "What if Earth suddenly stopped spinning? Do you know what would happen to you?",
-    "Right now the ground under you is zooming east... up to a thousand miles an hour... and wait, it suddenly stops...",
+    "Right now the ground under you is zooming east... up to 1,000 miles an hour... and wait, it suddenly stops...",
     "Boom! Everything not stuck down keeps flying east, and one day would last a whole year: six months of sun, six months of night. Now you know the secret speed you never feel!"
    ],
    "scenes": [
@@ -2153,7 +2153,12 @@
     "earth",
     "spinning"
    ],
-   "facts": [],
+   "facts": [
+    {
+     "claim": "A point on Earth's equator travels about 1,000 miles per hour as Earth spins once in 24 hours; points closer to the poles travel more slowly.",
+     "source": "https://sealevel.jpl.nasa.gov/ocean-observation/understanding-climate/the-earth/"
+    }
+   ],
    "why_views": "what if, like his pick: oxygen-vanishing video (Dec 16)",
    "subject": "what if",
    "order": 3,
@@ -2162,7 +2167,7 @@
    "topic": "what-if-earth-stopped-spinning"
   },
   {
-   "file": "queue/02-steel-ship-floats.json",
+   "file": "queue/04-steel-ship-floats.json",
    "title": "Why does a steel nail sink but a giant steel ship float?",
    "status": "queued",
    "lines": [
@@ -2202,48 +2207,6 @@
    "topic": "steel-ship-floats"
   },
   {
-   "file": "queue/03-brain-freeze.json",
-   "title": "Why Does Ice Cream Give You Brain Freeze?",
-   "status": "queued",
-   "lines": [
-    "Why does ice cream make your forehead hurt? It's your mouth tricking your brain!",
-    "The cold makes the blood vessels in the roof of your mouth shrink... then they suddenly swell back up to warm it.",
-    "The nerve that feels that also covers your forehead, so your brain blames your head... for a few seconds.",
-    "The fix: press your warm tongue to the roof of your mouth!"
-   ],
-   "scenes": [
-    {
-     "caption": "Why does brain freeze happen?",
-     "seconds": 7
-    },
-    {
-     "caption": "The roof of your mouth gets cold",
-     "seconds": 7
-    },
-    {
-     "caption": "BOOM! Warm tongue fix!",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "brain freeze",
-    "body",
-    "why"
-   ],
-   "facts": [
-    {
-     "claim": "Brain freeze usually lasts a few seconds to two minutes; vessels in the head expand to warm the area; press the tongue or thumb to the roof of the mouth.",
-     "source": "https://my.clevelandclinic.org/health/symptoms/21478-brain-freeze"
-    }
-   ],
-   "why_views": "Surprising reason behind something kids feel every day, the type that got 1K+ views (wrinkly fingers, stomach acid)",
-   "subject": "body",
-   "order": 5,
-   "planned_date": "2027-01-01",
-   "slot": "12:00",
-   "topic": "brain-freeze"
-  },
-  {
    "file": "queue/05-popsicle-accident.json",
    "title": "How did a kid invent the Popsicle by accident?",
    "status": "queued",
@@ -2278,9 +2241,9 @@
    ],
    "why_views": "inventions: surprising reason behind something kids know",
    "subject": "inventions",
-   "order": 6,
+   "order": 5,
    "planned_date": "2027-01-01",
-   "slot": "18:30",
+   "slot": "12:00",
    "topic": "popsicle-accident"
   },
   {
@@ -2318,9 +2281,9 @@
    ],
    "why_views": "nautical word origin, like port and starboard (1.3K)",
    "subject": "history",
-   "order": 7,
-   "planned_date": "2027-01-02",
-   "slot": "12:00",
+   "order": 6,
+   "planned_date": "2027-01-01",
+   "slot": "18:30",
    "topic": "ship-knots"
   },
   {
@@ -2354,53 +2317,13 @@
    "facts": [],
    "why_views": "what if, like his pick: oxygen-vanishing video (Dec 16)",
    "subject": "what if",
-   "order": 8,
+   "order": 7,
    "planned_date": "2027-01-02",
-   "slot": "18:30",
+   "slot": "12:00",
    "topic": "what-if-moon-disappeared"
   },
   {
-   "file": "queue/08-ship-bulb-bow.json",
-   "title": "Why do giant ships have a bulb under the front?",
-   "status": "queued",
-   "lines": [
-    "Do you know why giant ships have a big round bulb hiding under the water at the front?",
-    "When a ship pushes through the sea, it makes a big wave at its front... and that wave slows it down... wait for it...",
-    "Boom! The bulb makes its own little wave that cancels out much of the big one, so the ship slides through easier and saves fuel. Now you know the ship's secret nose!"
-   ],
-   "scenes": [
-    {
-     "caption": "A secret bulb?",
-     "seconds": 7
-    },
-    {
-     "caption": "A big wave... slows it",
-     "seconds": 7
-    },
-    {
-     "caption": "BOOM! Wave canceled!",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "why",
-    "science facts",
-    "ship bulb bow"
-   ],
-   "facts": [
-    "The round bulb under the front of many big ships is called a bulbous bow.",
-    "It makes its own wave that partly cancels the ship's bow wave.",
-    "Less wave means less push-back from the water, so the ship uses less fuel at its usual speed."
-   ],
-   "why_views": "hidden reason behind a machine, like airplane wing tips (1K)",
-   "subject": "ships",
-   "order": 9,
-   "planned_date": "2027-01-03",
-   "slot": "12:00",
-   "topic": "ship-bulb-bow"
-  },
-  {
-   "file": "queue/10-school-bus-yellow.json",
+   "file": "queue/08-school-bus-yellow.json",
    "title": "Why are school buses yellow?",
    "status": "queued",
    "lines": [
@@ -2434,10 +2357,92 @@
    ],
    "why_views": "everyday object everyone sees daily, like lighthouse colors (1.3K)",
    "subject": "everyday things",
+   "order": 8,
+   "planned_date": "2027-01-02",
+   "slot": "18:30",
+   "topic": "school-bus-yellow"
+  },
+  {
+   "file": "queue/09-brain-freeze.json",
+   "title": "Why Does Ice Cream Give You Brain Freeze?",
+   "status": "queued",
+   "lines": [
+    "Why does ice cream make your forehead hurt? It's your mouth tricking your brain!",
+    "The cold makes the blood vessels in the roof of your mouth shrink... then they suddenly swell back up to warm it.",
+    "The nerve that feels that also covers your forehead, so your brain blames your head... for up to 2 minutes.",
+    "The fix: press your warm tongue to the roof of your mouth!"
+   ],
+   "scenes": [
+    {
+     "caption": "Why does brain freeze happen?",
+     "seconds": 7
+    },
+    {
+     "caption": "The roof of your mouth gets cold",
+     "seconds": 7
+    },
+    {
+     "caption": "BOOM! Warm tongue fix!",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "brain freeze",
+    "body",
+    "why"
+   ],
+   "facts": [
+    {
+     "claim": "Brain freeze usually lasts a few seconds to two minutes; vessels in the head expand to warm the area; press the tongue or thumb to the roof of the mouth.",
+     "source": "https://my.clevelandclinic.org/health/symptoms/21478-brain-freeze"
+    }
+   ],
+   "why_views": "Surprising reason behind something kids feel every day, the type that got 1K+ views (wrinkly fingers, stomach acid)",
+   "subject": "body",
+   "order": 9,
+   "planned_date": "2027-01-03",
+   "slot": "12:00",
+   "topic": "brain-freeze"
+  },
+  {
+   "file": "queue/10-ship-bulb-bow.json",
+   "title": "Why do giant ships have a bulb under the front?",
+   "status": "queued",
+   "lines": [
+    "Do you know why giant ships have a big round bulb hiding under the water at the front?",
+    "When a ship pushes through the sea, it makes a big wave at its front... and that wave slows it down... wait for it...",
+    "Boom! The bulb makes its own little wave that cancels out much of the big one, so the ship slides through easier and saves fuel. Now you know the ship's secret nose!"
+   ],
+   "scenes": [
+    {
+     "caption": "A secret bulb?",
+     "seconds": 7
+    },
+    {
+     "caption": "A big wave... slows it",
+     "seconds": 7
+    },
+    {
+     "caption": "BOOM! Wave canceled!",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science facts",
+    "ship bulb bow"
+   ],
+   "facts": [
+    "The round bulb under the front of many big ships is called a bulbous bow.",
+    "It makes its own wave that partly cancels the ship's bow wave.",
+    "Less wave means less push-back from the water, so the ship uses less fuel at its usual speed."
+   ],
+   "why_views": "hidden reason behind a machine, like airplane wing tips (1K)",
+   "subject": "ships",
    "order": 10,
    "planned_date": "2027-01-03",
    "slot": "18:30",
-   "topic": "school-bus-yellow"
+   "topic": "ship-bulb-bow"
   },
   {
    "file": "queue/11-what-if-sun-vanished.json",
@@ -3366,7 +3371,7 @@
   }
  ],
  "channel": {
-  "checked": "2026-12-29 15:33Z",
+  "checked": "2026-12-29 15:57Z",
   "source": "YouTube Data API + YouTube Analytics API",
   "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
   "subscribers": 30,
@@ -3375,7 +3380,7 @@
     "title": "How Does The Archerfish Hit Bugs 5 Feet Away?",
     "published": "2026-12-28",
     "privacy": "public",
-    "views": 222,
+    "views": 223,
     "likes": 1,
     "comments": 0
    },
@@ -3383,7 +3388,7 @@
     "title": "Why Do Sharks Give Up On The Hagfish?",
     "published": "2026-12-28",
     "privacy": "public",
-    "views": 533,
+    "views": 535,
     "likes": 4,
     "comments": 0
    },
@@ -3399,7 +3404,7 @@
     "title": "Why do we say hello when we answer the phone?",
     "published": "2026-12-27",
     "privacy": "public",
-    "views": 1012,
+    "views": 1013,
     "likes": 10,
     "comments": 0
    },

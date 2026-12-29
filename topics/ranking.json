@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-29 15:33Z",
+ "checked": "2026-12-29 15:57Z",
  "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
  "method": "views vs Shorts posted within 4 days x avg % watched vs channel median; winner 2+ Shorts and score >= 1.2, loser 3+ and < 0.75",
  "subjects": {
@@ -50,10 +50,10 @@
   },
   "history": {
    "n": 1,
-   "score": 3.92,
+   "score": 3.93,
    "status": "testing",
    "weight": 1,
-   "views": 1012,
+   "views": 1013,
    "avg_view_pct": null,
    "best": "Why do we say hello when we answer the phone?"
   },
@@ -147,10 +147,10 @@
   "T3sCbR8JEUI": {
    "title": "Why do we say hello when we answer the phone?",
    "subject": "history",
-   "views": 1012,
-   "rel_views": 3.922,
+   "views": 1013,
+   "rel_views": 3.926,
    "rel_retention": 1.0,
-   "score": 3.922
+   "score": 3.926
   },
   "UABSTzOLu8c": {
    "title": "Why do your feet get pins and needles when they fall asleep?",

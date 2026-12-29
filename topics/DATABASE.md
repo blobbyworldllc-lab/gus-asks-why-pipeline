@@ -1,6 +1,6 @@
 # Gus Asks Why database
 
-Updated 2026-12-29 10:33 ET by `topics/build_db.py` (runs by itself after every Short and refill).
+Updated 2026-12-29 10:57 ET by `topics/build_db.py` (runs by itself after every Short and refill).
 
 | Status | Scripts |
 |---|---|
@@ -19,13 +19,13 @@ The daily run makes these from the top, two a day (12:00 PM and 6:30 PM ET). Bef
 | 1 | 2026-12-30 | 12:00 | everyday things | Why are life jackets bright orange? | everyday object reason, like lighthouse colors (1.3K) | `queue/00a-life-jacket-orange.json` |
 | 2 | 2026-12-30 | 18:30 | body | Why do you get goosebumps? | Surprising reason behind something kids feel every day, the type that got 1K+ views (wrinkly fingers, stomach acid) | `queue/00b-goosebumps.json` |
 | 3 | 2026-12-31 | 12:00 | what if | What if Earth suddenly stopped spinning? | what if, like his pick: oxygen-vanishing video (Dec 16) | `queue/01-what-if-earth-stopped-spinning.json` |
-| 4 | 2026-12-31 | 18:30 | ships | Why does a steel nail sink but a giant steel ship float? | everyday science surprise, like roller coaster (1.1K) | `queue/02-steel-ship-floats.json` |
-| 5 | 2027-01-01 | 12:00 | body | Why Does Ice Cream Give You Brain Freeze? | Surprising reason behind something kids feel every day, the type that got 1K+ views (wrinkly fingers, stomach acid) | `queue/03-brain-freeze.json` |
-| 6 | 2027-01-01 | 18:30 | inventions | How did a kid invent the Popsicle by accident? | inventions: surprising reason behind something kids know | `queue/05-popsicle-accident.json` |
-| 7 | 2027-01-02 | 12:00 | history | Why is ship speed measured in knots? | nautical word origin, like port and starboard (1.3K) | `queue/06-ship-knots.json` |
-| 8 | 2027-01-02 | 18:30 | what if | What if the Moon disappeared? | what if, like his pick: oxygen-vanishing video (Dec 16) | `queue/07-what-if-moon-disappeared.json` |
-| 9 | 2027-01-03 | 12:00 | ships | Why do giant ships have a bulb under the front? | hidden reason behind a machine, like airplane wing tips (1K) | `queue/08-ship-bulb-bow.json` |
-| 10 | 2027-01-03 | 18:30 | everyday things | Why are school buses yellow? | everyday object everyone sees daily, like lighthouse colors (1.3K) | `queue/10-school-bus-yellow.json` |
+| 4 | 2026-12-31 | 18:30 | ships | Why does a steel nail sink but a giant steel ship float? | everyday science surprise, like roller coaster (1.1K) | `queue/04-steel-ship-floats.json` |
+| 5 | 2027-01-01 | 12:00 | inventions | How did a kid invent the Popsicle by accident? | inventions: surprising reason behind something kids know | `queue/05-popsicle-accident.json` |
+| 6 | 2027-01-01 | 18:30 | history | Why is ship speed measured in knots? | nautical word origin, like port and starboard (1.3K) | `queue/06-ship-knots.json` |
+| 7 | 2027-01-02 | 12:00 | what if | What if the Moon disappeared? | what if, like his pick: oxygen-vanishing video (Dec 16) | `queue/07-what-if-moon-disappeared.json` |
+| 8 | 2027-01-02 | 18:30 | everyday things | Why are school buses yellow? | everyday object everyone sees daily, like lighthouse colors (1.3K) | `queue/08-school-bus-yellow.json` |
+| 9 | 2027-01-03 | 12:00 | body | Why Does Ice Cream Give You Brain Freeze? | Surprising reason behind something kids feel every day, the type that got 1K+ views (wrinkly fingers, stomach acid) | `queue/09-brain-freeze.json` |
+| 10 | 2027-01-03 | 18:30 | ships | Why do giant ships have a bulb under the front? | hidden reason behind a machine, like airplane wing tips (1K) | `queue/10-ship-bulb-bow.json` |
 | 11 | 2027-01-04 | 12:00 | what if | What if the Sun disappeared? | what if, like his pick: oxygen-vanishing video (Dec 16) | `queue/11-what-if-sun-vanished.json` |
 | 12 | 2027-01-04 | 18:30 | inventions | How does a submarine sink and float back up? | how a machine works, like microwave (1K) | `queue/12-submarine-dive.json` |
 | 13 | 2027-01-05 | 12:00 | what if | What if you jumped into a tunnel through the Earth? | what if, like his pick: oxygen-vanishing video (Dec 16) | `queue/13-what-if-tunnel-through-earth.json` |
@@ -38,7 +38,7 @@ The daily run makes these from the top, two a day (12:00 PM and 6:30 PM ET). Bef
 
 ## Channel results
 
-Views read 2026-12-29 15:33Z (YouTube Data API + YouTube Analytics API). Refreshed by itself every day.
+Views read 2026-12-29 15:57Z (YouTube Data API + YouTube Analytics API). Refreshed by itself every day.
 
 | Views | Title | Video |
 |---|---|---|
@@ -53,7 +53,7 @@ Views read 2026-12-29 15:33Z (YouTube Data API + YouTube Analytics API). Refresh
 | 1,089 | How do Death Valley's rocks move by themselves? | [I5bymdBtnaw](https://youtube.com/shorts/I5bymdBtnaw) |
 | 1,031 | Why do toads throw up this beetle? | [QyPVo5PbCjU](https://youtube.com/shorts/QyPVo5PbCjU) |
 | 1,015 | How do microwave ovens heat food without getting hot? | [xheBrI1Drj0](https://youtube.com/shorts/xheBrI1Drj0) |
-| 1,012 | Why do we say hello when we answer the phone? | [T3sCbR8JEUI](https://youtube.com/shorts/T3sCbR8JEUI) |
+| 1,013 | Why do we say hello when we answer the phone? | [T3sCbR8JEUI](https://youtube.com/shorts/T3sCbR8JEUI) |
 | 1,007 | Why do airplane wings curl up at the tips? | [6c5nTxKnHjc](https://youtube.com/shorts/6c5nTxKnHjc) |
 | 968 | Why do rattlesnakes miss this tiny rat? | [8qkCqbiPXk4](https://youtube.com/shorts/8qkCqbiPXk4) |
 | 962 | How does a starfish with no brain find its way home? | [4-Lt4SVq48w](https://youtube.com/shorts/4-Lt4SVq48w) |
@@ -61,12 +61,12 @@ Views read 2026-12-29 15:33Z (YouTube Data API + YouTube Analytics API). Refresh
 | 945 | Why do we yawn when we see someone else yawn? | [Wg6L4_L9MXI](https://youtube.com/shorts/Wg6L4_L9MXI) |
 | 943 | Why doesn't your stomach acid digest your own stomach? | [ZG64bjPmdSA](https://youtube.com/shorts/ZG64bjPmdSA) |
 | 548 | Why do solar flares happen on the Sun? | [6MBE6p7_vtc](https://youtube.com/shorts/6MBE6p7_vtc) |
-| 533 | Why Do Sharks Give Up On The Hagfish? | [lLj7BxSnIoM](https://youtube.com/shorts/lLj7BxSnIoM) |
+| 535 | Why Do Sharks Give Up On The Hagfish? | [lLj7BxSnIoM](https://youtube.com/shorts/lLj7BxSnIoM) |
 | 377 | Why does this beetle shoot boiling spray from its bottom? | [YRtxTZx8lV8](https://youtube.com/shorts/YRtxTZx8lV8) |
 | 356 | How do rangers predict Old Faithful in Yellowstone? | [Ltx74vUPK8I](https://youtube.com/shorts/Ltx74vUPK8I) |
 | 258 | Why does honey never go bad? | [vQAb-xd4TDM](https://youtube.com/shorts/vQAb-xd4TDM) |
 | 242 | Why do stars twinkle at night, but planets don't? | [YOP4DsEJkh4](https://youtube.com/shorts/YOP4DsEJkh4) |
-| 222 | How Does The Archerfish Hit Bugs 5 Feet Away? | [bjNq-H98HO4](https://youtube.com/shorts/bjNq-H98HO4) |
+| 223 | How Does The Archerfish Hit Bugs 5 Feet Away? | [bjNq-H98HO4](https://youtube.com/shorts/bjNq-H98HO4) |
 | 212 | Why can't quicksand actually pull you all the way under? | [0Zrx-YI3uWw](https://youtube.com/shorts/0Zrx-YI3uWw) |
 | 210 | How do ancient trees in Petrified Forest turn into solid rock? | [RYd40FrWInQ](https://youtube.com/shorts/RYd40FrWInQ) |
 | 207 | Why can't you tickle yourself? | [vRYgK2LQnng](https://youtube.com/shorts/vRYgK2LQnng) |
@@ -127,13 +127,13 @@ Views read 2026-12-29 15:33Z (YouTube Data API + YouTube Analytics API). Refresh
 | 17 | queued | planned 2026-12-30 | 12:00 | Why are life jackets bright orange? |  | `queue/00a-life-jacket-orange.json` |
 | 18 | queued | planned 2026-12-30 | 18:30 | Why do you get goosebumps? |  | `queue/00b-goosebumps.json` |
 | 19 | queued | planned 2026-12-31 | 12:00 | What if Earth suddenly stopped spinning? |  | `queue/01-what-if-earth-stopped-spinning.json` |
-| 20 | queued | planned 2026-12-31 | 18:30 | Why does a steel nail sink but a giant steel ship float? |  | `queue/02-steel-ship-floats.json` |
-| 21 | queued | planned 2027-01-01 | 12:00 | Why Does Ice Cream Give You Brain Freeze? |  | `queue/03-brain-freeze.json` |
-| 22 | queued | planned 2027-01-01 | 18:30 | How did a kid invent the Popsicle by accident? |  | `queue/05-popsicle-accident.json` |
-| 23 | queued | planned 2027-01-02 | 12:00 | Why is ship speed measured in knots? |  | `queue/06-ship-knots.json` |
-| 24 | queued | planned 2027-01-02 | 18:30 | What if the Moon disappeared? |  | `queue/07-what-if-moon-disappeared.json` |
-| 25 | queued | planned 2027-01-03 | 12:00 | Why do giant ships have a bulb under the front? |  | `queue/08-ship-bulb-bow.json` |
-| 26 | queued | planned 2027-01-03 | 18:30 | Why are school buses yellow? |  | `queue/10-school-bus-yellow.json` |
+| 20 | queued | planned 2026-12-31 | 18:30 | Why does a steel nail sink but a giant steel ship float? |  | `queue/04-steel-ship-floats.json` |
+| 21 | queued | planned 2027-01-01 | 12:00 | How did a kid invent the Popsicle by accident? |  | `queue/05-popsicle-accident.json` |
+| 22 | queued | planned 2027-01-01 | 18:30 | Why is ship speed measured in knots? |  | `queue/06-ship-knots.json` |
+| 23 | queued | planned 2027-01-02 | 12:00 | What if the Moon disappeared? |  | `queue/07-what-if-moon-disappeared.json` |
+| 24 | queued | planned 2027-01-02 | 18:30 | Why are school buses yellow? |  | `queue/08-school-bus-yellow.json` |
+| 25 | queued | planned 2027-01-03 | 12:00 | Why Does Ice Cream Give You Brain Freeze? |  | `queue/09-brain-freeze.json` |
+| 26 | queued | planned 2027-01-03 | 18:30 | Why do giant ships have a bulb under the front? |  | `queue/10-ship-bulb-bow.json` |
 | 27 | queued | planned 2027-01-04 | 12:00 | What if the Sun disappeared? |  | `queue/11-what-if-sun-vanished.json` |
 | 28 | queued | planned 2027-01-04 | 18:30 | How does a submarine sink and float back up? |  | `queue/12-submarine-dive.json` |
 | 29 | queued | planned 2027-01-05 | 12:00 | What if you jumped into a tunnel through the Earth? |  | `queue/13-what-if-tunnel-through-earth.json` |
@@ -319,7 +319,7 @@ _Uploaded with a publish time; goes public at the slot._
 
 _Uploaded with a publish time; goes public at the slot._
 
-**Views:** 1,012
+**Views:** 1,013
 
 | Scene | Narration | Caption |
 |---|---|---|
@@ -352,7 +352,7 @@ _Uploaded with a publish time; goes public at the slot._
 
 _Uploaded with a publish time; goes public at the slot._
 
-**Views:** 533
+**Views:** 535
 
 | Scene | Narration | Caption |
 |---|---|---|
@@ -374,7 +374,7 @@ _Uploaded with a publish time; goes public at the slot._
 
 _Uploaded with a publish time; goes public at the slot._
 
-**Views:** 222
+**Views:** 223
 
 | Scene | Narration | Caption |
 |---|---|---|
@@ -448,12 +448,15 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 | Scene | Narration | Caption |
 |---|---|---|
 | 1 | What if Earth suddenly stopped spinning? Do you know what would happen to you? | What if Earth stopped spinning? |
-| 2 | Right now the ground under you is zooming east... up to a thousand miles an hour... and wait, it suddenly stops... | You're zooming 1,000 mph east... |
+| 2 | Right now the ground under you is zooming east... up to 1,000 miles an hour... and wait, it suddenly stops... | You're zooming 1,000 mph east... |
 | 3 | Boom! Everything not stuck down keeps flying east, and one day would last a whole year: six months of sun, six months of night. Now you know the secret speed you never feel! | BOOM! A day lasts a year! |
+
+**Facts:**
+- {'claim': "A point on Earth's equator travels about 1,000 miles per hour as Earth spins once in 24 hours; points closer to the poles travel more slowly.", 'source': 'https://sealevel.jpl.nasa.gov/ocean-observation/understanding-climate/the-earth/'}
 
 ### 20. Why does a steel nail sink but a giant steel ship float?
 
-**Status:** queued · **Date:** 2026-12-31 · **Slot:** 18:30 ET · **File:** `queue/02-steel-ship-floats.json`
+**Status:** queued · **Date:** 2026-12-31 · **Slot:** 18:30 ET · **File:** `queue/04-steel-ship-floats.json`
 
 | Scene | Narration | Caption |
 |---|---|---|
@@ -466,23 +469,9 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 - A solid nail moves aside very little water, so it sinks.
 - A ship's hollow hull moves aside water that weighs as much as the whole ship, so it floats.
 
-### 21. Why Does Ice Cream Give You Brain Freeze?
+### 21. How did a kid invent the Popsicle by accident?
 
-**Status:** queued · **Date:** 2027-01-01 · **Slot:** 12:00 ET · **File:** `queue/03-brain-freeze.json`
-
-| Scene | Narration | Caption |
-|---|---|---|
-| 1 | Why does ice cream make your forehead hurt? It's your mouth tricking your brain! | Why does brain freeze happen? |
-| 2 | The cold makes the blood vessels in the roof of your mouth shrink... then they suddenly swell back up to warm it. | The roof of your mouth gets cold |
-| 3 | The nerve that feels that also covers your forehead, so your brain blames your head... for a few seconds. | BOOM! Warm tongue fix! |
-| 4 | The fix: press your warm tongue to the roof of your mouth! |  |
-
-**Facts:**
-- {'claim': 'Brain freeze usually lasts a few seconds to two minutes; vessels in the head expand to warm the area; press the tongue or thumb to the roof of the mouth.', 'source': 'https://my.clevelandclinic.org/health/symptoms/21478-brain-freeze'}
-
-### 22. How did a kid invent the Popsicle by accident?
-
-**Status:** queued · **Date:** 2027-01-01 · **Slot:** 18:30 ET · **File:** `queue/05-popsicle-accident.json`
+**Status:** queued · **Date:** 2027-01-01 · **Slot:** 12:00 ET · **File:** `queue/05-popsicle-accident.json`
 
 | Scene | Narration | Caption |
 |---|---|---|
@@ -495,9 +484,9 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 - It froze, and he ate it off the stick.
 - He later patented frozen ice pops on a stick in 1923.
 
-### 23. Why is ship speed measured in knots?
+### 22. Why is ship speed measured in knots?
 
-**Status:** queued · **Date:** 2027-01-02 · **Slot:** 12:00 ET · **File:** `queue/06-ship-knots.json`
+**Status:** queued · **Date:** 2027-01-01 · **Slot:** 18:30 ET · **File:** `queue/06-ship-knots.json`
 
 | Scene | Narration | Caption |
 |---|---|---|
@@ -510,9 +499,9 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 - They counted the knots that ran out while a small sandglass timed a set number of seconds.
 - The count gave the speed, and one knot today means one nautical mile per hour.
 
-### 24. What if the Moon disappeared?
+### 23. What if the Moon disappeared?
 
-**Status:** queued · **Date:** 2027-01-02 · **Slot:** 18:30 ET · **File:** `queue/07-what-if-moon-disappeared.json`
+**Status:** queued · **Date:** 2027-01-02 · **Slot:** 12:00 ET · **File:** `queue/07-what-if-moon-disappeared.json`
 
 | Scene | Narration | Caption |
 |---|---|---|
@@ -520,24 +509,9 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 | 2 | The Moon's gravity tugs on the oceans... pulling the water up... and wait, the tug is gone... | The Moon tugs the oceans... |
 | 3 | Boom! Tides would shrink to tiny ripples, nights would be much darker, and Earth's tilt could slowly wobble over thousands of years. Now you know the Moon's secret job! | BOOM! Tiny tides, dark nights! |
 
-### 25. Why do giant ships have a bulb under the front?
+### 24. Why are school buses yellow?
 
-**Status:** queued · **Date:** 2027-01-03 · **Slot:** 12:00 ET · **File:** `queue/08-ship-bulb-bow.json`
-
-| Scene | Narration | Caption |
-|---|---|---|
-| 1 | Do you know why giant ships have a big round bulb hiding under the water at the front? | A secret bulb? |
-| 2 | When a ship pushes through the sea, it makes a big wave at its front... and that wave slows it down... wait for it... | A big wave... slows it |
-| 3 | Boom! The bulb makes its own little wave that cancels out much of the big one, so the ship slides through easier and saves fuel. Now you know the ship's secret nose! | BOOM! Wave canceled! |
-
-**Facts:**
-- The round bulb under the front of many big ships is called a bulbous bow.
-- It makes its own wave that partly cancels the ship's bow wave.
-- Less wave means less push-back from the water, so the ship uses less fuel at its usual speed.
-
-### 26. Why are school buses yellow?
-
-**Status:** queued · **Date:** 2027-01-03 · **Slot:** 18:30 ET · **File:** `queue/10-school-bus-yellow.json`
+**Status:** queued · **Date:** 2027-01-02 · **Slot:** 18:30 ET · **File:** `queue/08-school-bus-yellow.json`
 
 | Scene | Narration | Caption |
 |---|---|---|
@@ -549,6 +523,35 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 - In 1939 a US conference on school buses picked one standard yellow color.
 - It was chosen because it is very easy to see, including at the edge of your vision.
 - Black lettering on it is also easy to read.
+
+### 25. Why Does Ice Cream Give You Brain Freeze?
+
+**Status:** queued · **Date:** 2027-01-03 · **Slot:** 12:00 ET · **File:** `queue/09-brain-freeze.json`
+
+| Scene | Narration | Caption |
+|---|---|---|
+| 1 | Why does ice cream make your forehead hurt? It's your mouth tricking your brain! | Why does brain freeze happen? |
+| 2 | The cold makes the blood vessels in the roof of your mouth shrink... then they suddenly swell back up to warm it. | The roof of your mouth gets cold |
+| 3 | The nerve that feels that also covers your forehead, so your brain blames your head... for up to 2 minutes. | BOOM! Warm tongue fix! |
+| 4 | The fix: press your warm tongue to the roof of your mouth! |  |
+
+**Facts:**
+- {'claim': 'Brain freeze usually lasts a few seconds to two minutes; vessels in the head expand to warm the area; press the tongue or thumb to the roof of the mouth.', 'source': 'https://my.clevelandclinic.org/health/symptoms/21478-brain-freeze'}
+
+### 26. Why do giant ships have a bulb under the front?
+
+**Status:** queued · **Date:** 2027-01-03 · **Slot:** 18:30 ET · **File:** `queue/10-ship-bulb-bow.json`
+
+| Scene | Narration | Caption |
+|---|---|---|
+| 1 | Do you know why giant ships have a big round bulb hiding under the water at the front? | A secret bulb? |
+| 2 | When a ship pushes through the sea, it makes a big wave at its front... and that wave slows it down... wait for it... | A big wave... slows it |
+| 3 | Boom! The bulb makes its own little wave that cancels out much of the big one, so the ship slides through easier and saves fuel. Now you know the ship's secret nose! | BOOM! Wave canceled! |
+
+**Facts:**
+- The round bulb under the front of many big ships is called a bulbous bow.
+- It makes its own wave that partly cancels the ship's bow wave.
+- Less wave means less push-back from the water, so the ship uses less fuel at its usual speed.
 
 ### 27. What if the Sun disappeared?
 
@@ -884,14 +887,14 @@ No idea marked posted, held or deleted is ever made again, and neither is a near
 | Do you know why sloths climb all the way down just to poop? | deleted | 2026-12-16 | [kCSLsvXADSw](https://youtube.com/shorts/kCSLsvXADSw) | weird animal habit | `used/2026-12-16-1830-sloth-poop.json` |
 | Why do you get goosebumps? | queued | 2026-12-30 |  | weird animal or body fact | `queue/00b-goosebumps.json` |
 | Why are life jackets bright orange? | queued | 2026-12-30 |  | everyday object reason, like lighthouse colors (1.3K) | `queue/00a-life-jacket-orange.json` |
-| Why does a steel nail sink but a giant steel ship float? | queued | 2026-12-31 |  | everyday science surprise, like roller coaster (1.1K) | `queue/02-steel-ship-floats.json` |
+| Why does a steel nail sink but a giant steel ship float? | queued | 2026-12-31 |  | everyday science surprise, like roller coaster (1.1K) | `queue/04-steel-ship-floats.json` |
 | What if Earth suddenly stopped spinning? | queued | 2026-12-31 |  | what if | `queue/01-what-if-earth-stopped-spinning.json` |
-| Why Does Ice Cream Give You Brain Freeze? | queued | 2027-01-01 |  | weird animal or body fact | `queue/03-brain-freeze.json` |
 | How did a kid invent the Popsicle by accident? | queued | 2027-01-01 |  | inventions: surprising reason | `queue/05-popsicle-accident.json` |
-| Why is ship speed measured in knots? | queued | 2027-01-02 |  | nautical word origin, like port and starboard (1.3K) | `queue/06-ship-knots.json` |
+| Why is ship speed measured in knots? | queued | 2027-01-01 |  | nautical word origin, like port and starboard (1.3K) | `queue/06-ship-knots.json` |
+| Why are school buses yellow? | queued | 2027-01-02 |  | everyday object everyone sees daily, like lighthouse colors (1.3K) | `queue/08-school-bus-yellow.json` |
 | What if the Moon disappeared? | queued | 2027-01-02 |  | what if | `queue/07-what-if-moon-disappeared.json` |
-| Why are school buses yellow? | queued | 2027-01-03 |  | everyday object everyone sees daily, like lighthouse colors (1.3K) | `queue/10-school-bus-yellow.json` |
-| Why do giant ships have a bulb under the front? | queued | 2027-01-03 |  | hidden reason behind a machine, like airplane wing tips (1K) | `queue/08-ship-bulb-bow.json` |
+| Why Does Ice Cream Give You Brain Freeze? | queued | 2027-01-03 |  | weird animal or body fact | `queue/09-brain-freeze.json` |
+| Why do giant ships have a bulb under the front? | queued | 2027-01-03 |  | hidden reason behind a machine, like airplane wing tips (1K) | `queue/10-ship-bulb-bow.json` |
 | How does a submarine sink and float back up? | queued | 2027-01-04 |  | how a machine works, like microwave (1K) | `queue/12-submarine-dive.json` |
 | What if the Sun disappeared? | queued | 2027-01-04 |  | what if | `queue/11-what-if-sun-vanished.json` |
 | Why does an hour have 60 minutes? | queued | 2027-01-05 |  | history: surprising reason | `queue/14-sixty-minutes.json` |

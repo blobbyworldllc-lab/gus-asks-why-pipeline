@@ -63,5 +63,46 @@
  "narrator": {
   "tts": "kokoro",
   "voice": "af_heart"
+ },
+ "gate1": {
+  "lines_hash": "963d70020c95c1a5",
+  "date": "2026-12-28",
+  "rubric": "v2",
+  "reviewers": {
+   "panel-a": {
+    "overall": 5.6,
+    "items": {
+     "topic_potential": 6.5,
+     "hook": 5.5,
+     "what": 8.5,
+     "number": 2,
+     "how": 8,
+     "interesting": 7,
+     "clarity": 8,
+     "dialogue": 6,
+     "payoff_loop": 4.5,
+     "storyboard": 2
+    }
+   },
+   "panel-b": {
+    "overall": 5.25,
+    "items": {
+     "topic_potential": 6.5,
+     "hook": 5,
+     "what": 8,
+     "number": 2,
+     "how": 7.5,
+     "interesting": 6,
+     "clarity": 7.5,
+     "dialogue": 5.5,
+     "payoff_loop": 4.5,
+     "storyboard": 0
+    }
+   }
+  },
+  "weaker_than": [
+   "Zack D. Films 'The Reason The McFlurry Spoon Looks Weird': same 'why does it look weird' shape, but ours gives no fuel-saving number, opens 'Do you know', ends on an outro and has no storyboard.",
+   "The Reason The McFlurry Spoon Looks Weird: theirs makes an odd shape the hook on frame 0; ours has no fuel-saving number and no storyboard."
+  ]
  }
 }
