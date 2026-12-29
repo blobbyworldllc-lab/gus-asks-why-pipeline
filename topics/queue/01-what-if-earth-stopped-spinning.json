@@ -8,7 +8,7 @@
  ],
  "lines": [
   "What if Earth suddenly stopped spinning? Do you know what would happen to you?",
-  "Right now the ground under you is zooming east... up to a thousand miles an hour... and wait, it suddenly stops...",
+  "Right now the ground under you is zooming east... up to 1,000 miles an hour... and wait, it suddenly stops...",
   "Boom! Everything not stuck down keeps flying east, and one day would last a whole year: six months of sun, six months of night. Now you know the secret speed you never feel!"
  ],
  "scenes": [
@@ -57,5 +57,14 @@
    "answer": "SPEED YOU NEVER FEEL"
   }
  },
- "draw_source": "autoplan"
+ "draw_source": "autoplan",
+ "facts": [
+  {
+   "claim": "A point on Earth's equator travels about 1,000 miles per hour as Earth spins once in 24 hours; points closer to the poles travel more slowly.",
+   "source": "https://sealevel.jpl.nasa.gov/ocean-observation/understanding-climate/the-earth/"
+  }
+ ],
+ "sources": [
+  "https://sealevel.jpl.nasa.gov/ocean-observation/understanding-climate/the-earth/"
+ ]
 }
