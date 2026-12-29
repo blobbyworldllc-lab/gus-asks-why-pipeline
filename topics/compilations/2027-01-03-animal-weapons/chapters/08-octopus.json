@@ -10,7 +10,7 @@
   "And a hungry seal just spotted it. The seal dives straight at the octopus.",
   "So the octopus squeezes a sac of black ink and blasts it out through its funnel.",
   "The ink spreads into a dark cloud, and some comes out as a thick blob about the size of the octopus itself: a fake octopus!",
-  "The seal bites the fake, while the real octopus jets away. Fun fact: it has 3 hearts, and one of them stops beating, right then. That's why it squirts ink: the seal grabs a cloud."
+  "The seal bites the fake, while the real octopus jets away. Oh, and get this: it has 3 hearts, and one of them stops beating, right then. That's why it squirts ink: the seal grabs a cloud."
  ],
  "stage": {
   "theme": "kelp",
@@ -21,7 +21,7 @@
     {
      "do": "enter",
      "id": "octo",
-     "emoji": "🐙",
+     "emoji": "draw:octopus",
      "x": 800,
      "y": 580,
      "size": 416,
@@ -75,7 +75,7 @@
     {
      "do": "enter",
      "id": "seal",
-     "emoji": "🦭",
+     "emoji": "draw:seal_l",
      "x": 1700,
      "y": 450,
      "size": 338,
@@ -144,7 +144,7 @@
      "y": 614,
      "size": 351,
      "from": "pop",
-     "say": "blob"
+     "say": "spreads"
     },
     {
      "do": "tag",
@@ -162,8 +162,16 @@
      "size": 44,
      "max_w": 1150,
      "say": "size"
+    },
+    {
+     "do": "goo",
+     "id": "fake",
+     "r": 1.5,
+     "ink": true,
+     "say": "cloud"
     }
-   ]
+   ],
+   "hold": 0.55
   },
   "payoff": {
    "gus_mood": "smile",

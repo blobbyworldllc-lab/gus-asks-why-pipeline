@@ -391,7 +391,8 @@ def build(st, t_now):
             if p < 0.55:                                      # flies (tongue-quick) into the mouth
                 v = p / 0.55
                 a.x, a.y = lerp(a.x, mx, ease(v)), lerp(a.y, my, ease(v)) - 80 * math.sin(math.pi * v)
-                fx.append(("tongue", mx, my, a.x, a.y, eater.base, v))      # the tongue reels it in
+                if not ev.get("suck"):                         # a fish sucks its prey in: no tongue
+                    fx.append(("tongue", mx, my, a.x, a.y, eater.base, v))  # the tongue reels it in
                 a.size = lerp(a.base, a.base * 0.5, v)
                 a.moving = True
             else:
@@ -444,8 +445,11 @@ def build(st, t_now):
         elif kind == "tubes":                       # sticky white tubes shoot out and wrap round another actor
             b = actors.get(ev["to"])
             if b is not None:
-                fx.append(("tubes", a.x + a.size * ev.get("from_dx", -0.4), a.y, b, (t_now - t_ev) if not prior else 99.0,
-                           ev.get("dur", DUR["tubes"])))
+                age_ = (t_now - t_ev) if not prior else 99.0
+                dur_ = ev.get("dur", DUR["tubes"])
+                fx.append(("tubes", a.x + a.size * ev.get("from_dx", -0.4), a.y, b, age_, dur_))
+                if age_ > dur_ * 0.5:
+                    fx.append(("tubewrap", b, clamp((age_ - dur_ * 0.5) / (dur_ * 0.5))))
                 if not prior:
                     b.hit_t = t_ev + 0.5
                     fx.append(("cue", t_ev, "pop"))
@@ -580,6 +584,7 @@ def build(st, t_now):
             if g0 is None or g0[0] is not ev:
                 a._goo0 = (ev, a.goo)
             a.goo = lerp(a._goo0[1], ev.get("r", 1.0), ease_out(p))
+            a.goo_ink = bool(ev.get("ink"))                # "ink": a dark ink cloud instead of slime
             if not prior:
                 fx.append(("cue", t_ev, "pop"))
         elif kind == "exit":
@@ -858,12 +863,20 @@ def _ooze(c, x, y, size, age, dur, T):
     c.restore()
 
 
-def _goo(c, x, y, size, g, T):
-    """A white-green slime cloud of r = g x size round (x, y), with stringy threads, wobbling."""
+def _goo(c, x, y, size, g, T, ink=False):
+    """A white-green slime cloud of r = g x size round (x, y), with stringy threads, wobbling. ink: a dark ink
+    cloud that billows and spreads instead."""
     if g <= 0.02:
         return
     R = size * g * 0.5
     rng = random.Random(5)
+    if ink:
+        for j in range(22):
+            a = j * 2.4 + 0.25 * math.sin(T * 0.9 + j)
+            d = R * (0.2 + 0.75 * rng.random())
+            r = R * (0.28 + 0.22 * rng.random()) * (1 + 0.08 * math.sin(T * 1.7 + j))
+            circle(c, x + math.cos(a) * d, y + math.sin(a) * d * 0.75, r, (0.10, 0.08, 0.14), alpha=0.42)
+        return
     c.save()
     for j in range(16):
         a = j * 2.4 + 0.3 * math.sin(T * 1.3 + j)
@@ -1058,7 +1071,9 @@ def _body_pose(a, T, wet):
     return dx, dy, rot, sx, sy
 
 
-TURNED = ("eel", "hagfish", "sea_cucumber", "horned_lizard", "coyote", "skunk", "mantis_shrimp", "ink_blob")
+TURNED = ("eel", "hagfish", "sea_cucumber", "horned_lizard", "coyote", "skunk", "mantis_shrimp", "ink_blob", "pufferfish",
+          "fish", "crab", "dog", "toad", "seal", "snail", "beetle", "octopus")
+TURNED = TURNED + tuple(k + "_l" for k in TURNED)
 _PREV: dict = {}       # the actors one frame earlier (g_stage sets it): how fast each body moves, for stretch
 
 
@@ -1178,8 +1193,15 @@ def _actor(c, st, a, actors):
         for o in actors.values():                    # whatever is inside is drawn in the window, on top
             if o.inside == a.id:
                 ox, oy = x + bdx * a.base, y + bdy * a.base
-                EM.draw(c, o.emoji, ox + o.shake, oy + 4 * math.sin(st.T * 3), o.size,
-                        rot=0.2 * math.sin(st.T * 2.5))
+                if o.emoji.startswith("draw:"):            # a drawn animal in the x-ray window
+                    c.save()
+                    c.translate(ox + o.shake, oy + 4 * math.sin(st.T * 3))
+                    c.rotate(0.2 * math.sin(st.T * 2.5))
+                    DRAWN[o.emoji[5:]](c, 0, 0, o.size, 0.0, o, st.T)
+                    c.restore()
+                else:
+                    EM.draw(c, o.emoji, ox + o.shake, oy + 4 * math.sin(st.T * 3), o.size,
+                            rot=0.2 * math.sin(st.T * 2.5))
 
 
 STAR_COLORS = {"starfish": ((1.0, 0.56, 0.24), (0.80, 0.32, 0.10)),
@@ -1624,19 +1646,35 @@ def _tubes(c, x0, y0, b, age, dur, T):
     c.save()
     c.set_line_cap(cairo.LINE_CAP_ROUND)
     for j in range(6):
-        tx, ty = b.x + (j - 2.5) * b.size * 0.08, b.y + (j % 3 - 1) * b.size * 0.12
+        tx, ty = b.x + b.dx + (j - 2.5) * b.size * 0.08, b.y + b.dy + (j % 3 - 1) * b.size * 0.12
         ex, ey = lerp(x0, tx, u), lerp(y0, ty, u)
         c.set_source_rgba(0.98, 0.98, 0.94, 0.95)
         c.set_line_width(12)
         c.move_to(x0, y0 + (j - 2.5) * 6)
         c.curve_to(lerp(x0, ex, 0.4), y0 - 80 + 20 * math.sin(T * 3 + j), lerp(x0, ex, 0.7), ey + 50, ex, ey)
         c.stroke()
-    if w > 0:                                         # the tubes coil round the attacker
-        for k in range(4):
-            r = b.size * (0.30 + 0.06 * k)
-            c.set_source_rgba(0.98, 0.98, 0.94, 0.9)
-            c.set_line_width(10)
-            c.arc(b.x, b.y, r, k * 0.8, k * 0.8 + 2 * math.pi * w * 0.9)
+    c.restore()
+
+
+def _tubewrap(c, b, w):
+    """The tubes wrap round the attacker: sticky white bands loop over its body, one after another (drawn on top
+    of it, so the wrap reads)."""
+    c.save()
+    c.set_line_cap(cairo.LINE_CAP_ROUND)
+    for k in range(4):
+        v = clamp(w * 4 - k)
+        if v <= 0:
+            continue
+        cy = b.y + b.dy + b.size * (-0.12 + 0.10 * k)
+        rx, ry = b.size * 0.42, b.size * 0.10
+        for lw, col in ((16, (0.35, 0.35, 0.32)), (11, (0.99, 0.99, 0.95))):
+            c.save()
+            c.translate(b.x + b.dx, cy)
+            c.scale(1, ry / rx)
+            c.set_line_width(lw)
+            c.set_source_rgba(*col, 0.95)
+            c.arc(0, 0, rx, 0.2 + k, 0.2 + k + 2 * math.pi * v * 0.95)
+            c.restore()
             c.stroke()
     c.restore()
 
@@ -1647,7 +1685,7 @@ def _tubes(c, x0, y0, b, age, dur, T):
 # LIVING characters: they never scoot or wobble on the spot. They act in place with their own bodies (legs that
 # step, a tail that sways, a head that looks round, push-ups, blinks, sniffs, panting), on a schedule that never
 # repeats the same way, and their limb motion is what the acting gate measures (LIVING_PTS).
-LIVING = ("horned_lizard", "coyote")
+LIVING = ("horned_lizard", "coyote", "coyote_l")
 
 
 def _hsh(*v):
@@ -1954,15 +1992,62 @@ def _coy_geom(a, T):
                 bob=bob, yuck=yuck, shake=shake, pts=pts, blink=_event(t, s, 2.7, 0.15, 6) >= 0)
 
 
+
+
+# ---------------------------------------------------------------- drawn animals (owner 2026-12-29, round 4)
+# "The wolf doesn't look like a wolf at all ... I asked you to refer the previous ones": every animal is drawn in
+# the style of the ones he liked (the shark, archerfish, eel, mantis shrimp): one clean bold silhouette, a thick ink
+# outline, flat colour with a soft gradient, a big bright eye with a highlight, and parts that move on their own.
+# No emoji stickers next to drawn animals. A kind ending in "_l" faces left (mirrored).
+OUT = 7
+
+
+def _eye(c, x, y, r, al, look=(0.25, 0.0), blink=False, iris=None):
+    if blink:
+        c.set_source_rgba(*INK, al)
+        c.set_line_width(max(3, r * 0.35))
+        c.move_to(x - r, y)
+        c.curve_to(x - r * 0.4, y + r * 0.5, x + r * 0.4, y + r * 0.5, x + r, y)
+        c.stroke()
+        return
+    circle(c, x, y, r, (1, 1, 1), alpha=al, stroke=INK, lw=max(3, r * 0.28))
+    px, py = x + look[0] * r, y + look[1] * r
+    if iris:
+        circle(c, px, py, r * 0.62, iris, alpha=al)
+    circle(c, px, py, r * 0.42, INK, alpha=al)
+    circle(c, px + r * 0.18, py - r * 0.22, r * 0.16, (1, 1, 1), alpha=al)
+
+
+def _fill(c, col, al, lw=OUT, grad=None):
+    if grad:
+        x0, y0, x1, y1, top, bot = grad
+        g = cairo.LinearGradient(x0, y0, x1, y1)
+        g.add_color_stop_rgba(0, *top, al)
+        g.add_color_stop_rgba(1, *bot, al)
+        c.set_source(g)
+    else:
+        c.set_source_rgba(*col, al)
+    c.fill_preserve()
+    c.set_source_rgba(*INK, al)
+    c.set_line_width(lw)
+    c.stroke()
+
+
+def _blinking(a, T, salt=9):
+    t = a.t_now if a.t_now else T
+    return _event(t, _seed(a), 2.6, 0.15, salt) >= 0
+
+
 def _coyote(c, x, y, size, rot, a, T):
-    """A coyote, side view facing left, drawn to act: jointed legs that trot in pairs, a bushy tail that wags, a
-    head that turns, sniffs along the ground with a twitching nose and pants with its tongue out, ears that flick.
-    When it gets a face full of something it shakes its head hard, screws its eyes shut, sticks its tongue out in
-    disgust and tucks its tail."""
+    """A coyote, side view facing left, drawn like the shark and the archerfish: a lean tan-and-grey body, a pale
+    throat and belly, slim rusty legs with dark paws, a long narrow muzzle with a black nose, big upright pointed
+    ears, an amber eye, and a bushy tail with a black tip carried low. It trots on jointed legs, sniffs with its
+    nose to the ground, pants, flicks its ears and wags; after a face full of something it shakes its head, screws
+    its eyes shut, sticks its tongue out and tucks its tail."""
     g = _coy_geom(a, T)
     k = size / 360.0
     al = a.alpha
-    fur, back, pale = (0.80, 0.62, 0.42), (0.55, 0.48, 0.42), (0.94, 0.86, 0.72)
+    tan, grey, cream, rust = (0.80, 0.63, 0.43), (0.56, 0.52, 0.48), (0.96, 0.91, 0.80), (0.74, 0.48, 0.28)
     c.save()
     c.translate(x, y)
     c.scale(k, k)
@@ -1978,8 +2063,8 @@ def _coyote(c, x, y, size, rot, a, T):
     c.set_line_join(cairo.LINE_JOIN_ROUND)
 
     def leg(hip, knee, hock, foot, shade):
-        col = tuple(v * shade for v in fur)
-        for w, cc in ((26, INK), (19, col)):
+        col = tuple(v * shade for v in rust)
+        for w, cc in ((24, INK), (16, col)):
             c.set_line_width(w)
             c.set_source_rgba(*cc, al)
             c.move_to(*hip)
@@ -1987,114 +2072,658 @@ def _coyote(c, x, y, size, rot, a, T):
             c.line_to(*hock)
             c.line_to(*foot)
             c.stroke()
-        circle(c, foot[0] - 4, foot[1] - 2, 11, tuple(v * shade * 0.8 for v in fur), alpha=al, stroke=INK, lw=4)
+        c.save()
+        c.translate(foot[0] - 6, foot[1] - 2)
+        c.scale(1.4, 0.8)
+        c.arc(0, 0, 10, 0, 2 * math.pi)
+        c.restore()
+        _fill(c, tuple(v * shade for v in (0.30, 0.22, 0.18)), al, 4)
 
     for hip, knee, hock, foot, side in g["legs"]:
         if side < 0:
-            leg(hip, knee, hock, foot, 0.72)
-    hb = (-108 + math.cos(g["head"]) * -40 - math.sin(g["head"]) * -40, -36 + math.sin(g["head"]) * -40 + math.cos(g["head"]) * -40)
-    for w, cc in ((70, INK), (58, fur)):                       # the neck joins head and chest
-        c.set_line_width(w)
-        c.set_source_rgba(*cc, al)
-        c.move_to(-80, -10)
-        c.line_to(*hb)
-        c.stroke()
-    c.save()                                                    # bushy tail with a dark tip
-    c.translate(118, -8)
-    c.rotate(g["tail_base"] + g["wag"])
-    c.move_to(0, -14)
-    c.curve_to(40, -26, 80, -8, 96, 18)
-    c.curve_to(70, 30, 30, 22, 0, 14)
+            leg(hip, knee, hock, foot, 0.75)
+    c.save()                                                   # bushy tail, black tip, carried low
+    c.translate(122, -18)
+    c.rotate(0.55 + g["tail_base"] * 0.5 + g["wag"] * 0.6)
+    c.move_to(0, -16)
+    c.curve_to(36, -24, 78, -6, 104, 20)
+    c.curve_to(118, 34, 112, 50, 98, 50)
+    c.curve_to(64, 46, 26, 24, 0, 18)
     c.close_path()
-    c.set_source_rgba(*back, al)
-    c.fill_preserve()
-    c.set_source_rgba(*INK, al)
-    c.set_line_width(6)
-    c.stroke()
-    circle(c, 88, 14, 12, (0.20, 0.18, 0.17), alpha=al)
+    _fill(c, None, al, 6, (0, -20, 0, 50, grey, tan))
+    c.move_to(92, 18)
+    c.curve_to(110, 26, 118, 44, 100, 50)
+    c.curve_to(92, 48, 86, 36, 92, 18)
+    c.set_source_rgba(0.12, 0.10, 0.10, al)
+    c.fill()
     c.restore()
-    c.move_to(-120, -20)                                        # body: deep chest, slim waist
-    c.curve_to(-110, -62, 60, -66, 122, -22)
-    c.curve_to(140, 4, 120, 40, 90, 38)
-    c.curve_to(40, 30, -30, 52, -100, 40)
-    c.curve_to(-130, 30, -134, 0, -120, -20)
+    c.move_to(-118, -6)                                        # body: deep chest, level back, tucked belly
+    c.curve_to(-120, -52, -40, -58, 40, -54)
+    c.curve_to(100, -52, 140, -34, 136, 0)
+    c.curve_to(134, 30, 108, 42, 80, 36)
+    c.curve_to(40, 26, -10, 44, -70, 48)
+    c.curve_to(-110, 46, -122, 24, -118, -6)
     c.close_path()
-    grd = cairo.LinearGradient(0, -66, 0, 50)
-    grd.add_color_stop_rgba(0, *back, al)
-    grd.add_color_stop_rgba(0.45, *fur, al)
-    grd.add_color_stop_rgba(1, *pale, al)
-    c.set_source(grd)
-    c.fill_preserve()
-    c.set_source_rgba(*INK, al)
-    c.set_line_width(7)
+    _fill(c, None, al, OUT, (0, -58, 0, 48, (0.64, 0.56, 0.48), tan))
+    c.move_to(-90, 40)                                         # pale underside
+    c.curve_to(-40, 44, 20, 30, 70, 32)
+    c.curve_to(30, 40, -30, 54, -90, 40)
+    c.set_source_rgba(*cream, al)
+    c.fill()
+    c.move_to(-60, -50)                                        # grizzled grey saddle along the back
+    c.curve_to(0, -62, 80, -56, 120, -34)
+    c.set_source_rgba(*grey, al)
+    c.set_line_width(10)
     c.stroke()
     for hip, knee, hock, foot, side in g["legs"]:
         if side > 0:
             leg(hip, knee, hock, foot, 1.0)
-    c.save()                                                    # the head, turning at the shoulder
-    c.translate(-108, -36)
+    c.save()                                                   # neck and head, turning at the shoulders
+    c.translate(-100, -36)
     c.rotate(g["head"])
-    hx, hy = -62, -46
-    c.move_to(hx + 34, hy - 28)                                 # skull and long snout
-    c.curve_to(hx - 10, hy - 40, hx - 60, hy - 14, hx - 92 + g["snout"], hy + 2)
-    c.curve_to(hx - 96 + g["snout"], hy + 10, hx - 84, hy + 18, hx - 60, hy + 18)
-    c.curve_to(hx - 30, hy + 30, hx + 20, hy + 30, hx + 34, hy + 10)
+    c.move_to(30, 4)                                           # a short thick neck, the head held forward
+    c.curve_to(14, -26, -10, -46, -36, -54)
+    c.line_to(-62, -8)
+    c.curve_to(-44, 14, -10, 34, 30, 40)
     c.close_path()
-    c.set_source_rgba(*fur, al)
+    _fill(c, None, al, OUT, (0, -80, 0, 40, tan, cream))
+    c.move_to(-20, 8)                                          # the near edge of the neck sits under the chest
+    c.curve_to(0, 20, 20, 28, 34, 30)
+    c.set_source_rgba(*tan, al)
+    c.set_line_width(14)
+    c.stroke()
+    hx, hy = -54, -46
+    for j, (ex_, tilt) in enumerate(((18, 0.10), (-4, -0.10))):   # big upright ears (far one darker)
+        c.save()
+        c.translate(hx + ex_, hy - 26)
+        c.rotate(tilt + g["ears"] * (0.8 if j else 0.5))
+        c.move_to(-18, 6)
+        c.line_to(2, -62)
+        c.line_to(20, 6)
+        c.close_path()
+        _fill(c, tuple(v * (0.8 if j else 1.0) for v in rust), al, 6)
+        c.move_to(-8, 2)
+        c.line_to(3, -42)
+        c.line_to(11, 2)
+        c.close_path()
+        c.set_source_rgba(0.96, 0.82, 0.74, al)
+        c.fill()
+        c.restore()
+    sn = g["snout"]
+    opn = 10 * g["pant"] + (14 if g["yuck"] else 0)
+    c.move_to(hx + 34, hy - 30)                                # skull and long narrow muzzle, nose at the tip
+    c.curve_to(hx + 10, hy - 52, hx - 40, hy - 40, hx - 62, hy - 18)
+    c.curve_to(hx - 84, hy - 8, hx - 112 + sn, hy - 4, hx - 118 + sn, hy + 4)
+    c.curve_to(hx - 118 + sn, hy + 12, hx - 104, hy + 14, hx - 90, hy + 14)
+    c.curve_to(hx - 60, hy + 18, hx - 20, hy + 26, hx + 10, hy + 22)
+    c.curve_to(hx + 34, hy + 18, hx + 46, hy - 6, hx + 34, hy - 30)
+    c.close_path()
+    _fill(c, None, al, OUT, (0, hy - 52, 0, hy + 26, tan, rust))
+    c.move_to(hx - 100, hy + 14)                               # pale cheek and jaw
+    c.curve_to(hx - 60, hy + 18 + opn, hx - 10, hy + 30, hx + 22, hy + 16)
+    c.curve_to(hx - 10, hy + 40 + opn * 0.5, hx - 70, hy + 34 + opn, hx - 100, hy + 14)
+    c.set_source_rgba(*cream, al)
     c.fill_preserve()
     c.set_source_rgba(*INK, al)
-    c.set_line_width(6)
+    c.set_line_width(4)
     c.stroke()
-    c.move_to(hx - 58, hy + 16)                                 # pale cheek and muzzle
-    c.curve_to(hx - 30, hy + 28, hx + 10, hy + 26, hx + 24, hy + 12)
-    c.set_source_rgba(*pale, al)
-    c.set_line_width(8)
-    c.stroke()
-    circle(c, hx - 92 + g["snout"], hy + 4, 8, INK, alpha=al)  # nose
-    opn = 10 * g["pant"] + (12 if g["yuck"] else 0)
-    if opn > 1:                                                 # mouth open: panting, or tongue out in disgust
-        c.move_to(hx - 80, hy + 16)
-        c.curve_to(hx - 60, hy + 18 + opn, hx - 40, hy + 18 + opn, hx - 24, hy + 16)
-        c.set_source_rgba(0.35, 0.10, 0.10, al)
-        c.fill_preserve()
-        c.set_source_rgba(*INK, al)
-        c.set_line_width(4)
-        c.stroke()
-        tl = 8 + 1.2 * opn
-        c.move_to(hx - 66, hy + 18)
-        c.curve_to(hx - 70, hy + 18 + tl, hx - 52, hy + 22 + tl, hx - 50, hy + 18)
-        c.set_source_rgba(0.92, 0.45, 0.50, al)
-        c.fill()
-    for j, ex_ in enumerate((0, 22)):                           # ears flick
-        c.save()
-        c.translate(hx + 14 + ex_, hy - 26)
-        c.rotate(0.15 + g["ears"] * (1 if j else 0.7))
-        c.move_to(-12, 4)
-        c.line_to(2, -50)
-        c.line_to(14, 4)
-        c.close_path()
-        c.set_source_rgba(*(back if j else fur), al)
-        c.fill_preserve()
+    if opn > 2:                                                # tongue: panting, or out in disgust
+        tl = 10 + 1.4 * opn
+        c.move_to(hx - 80, hy + 20)
+        c.curve_to(hx - 86, hy + 22 + tl, hx - 62, hy + 26 + tl, hx - 60, hy + 22)
+        _fill(c, (0.93, 0.47, 0.53), al, 3)
+    c.save()                                                   # black nose
+    c.translate(hx - 116 + sn, hy + 2)
+    c.scale(1.2, 0.9)
+    c.arc(0, 0, 9, 0, 2 * math.pi)
+    c.restore()
+    c.set_source_rgba(0.08, 0.07, 0.07, al)
+    c.fill()
+    ex, ey = hx - 30, hy - 20
+    shut = (g["yuck"] and abs(g["shake"]) > 0.05) or g["blink"]
+    if shut:
         c.set_source_rgba(*INK, al)
         c.set_line_width(5)
-        c.stroke()
-        c.restore()
-    ex, ey = hx - 30, hy - 10
-    c.set_source_rgba(*INK, al)
-    if g["yuck"] and abs(g["shake"]) > 0.05 or g["blink"]:      # eyes screwed shut
-        c.set_line_width(5)
-        c.move_to(ex - 10, ey - 4)
-        c.line_to(ex, ey + 2)
-        c.line_to(ex + 10, ey - 4)
+        c.move_to(ex - 12, ey - 3)
+        c.line_to(ex, ey + 3)
+        c.line_to(ex + 12, ey - 3)
         c.stroke()
     else:
-        circle(c, ex, ey, 9, (0.98, 0.85, 0.30), alpha=al, stroke=INK, lw=3)
-        circle(c, ex - 2, ey, 4.5, INK, alpha=al)
+        _eye(c, ex, ey, 12, al, look=(-0.35, 0.1), iris=(0.95, 0.70, 0.20))
+    c.set_source_rgba(*INK, al)                                # dark eye line toward the muzzle
+    c.set_line_width(4)
+    c.move_to(ex - 12, ey + 4)
+    c.line_to(ex - 26, ey + 10)
+    c.stroke()
     c.restore()
     c.restore()
 
 
-LIVING_PTS = {"horned_lizard": lambda a, T: _liz_geom(a, T)["pts"], "coyote": lambda a, T: _coy_geom(a, T)["pts"]}
+def _pufferfish(c, x, y, size, rot, a, T):
+    """A pufferfish facing right: a round yellow-tan body with brown spots, a pale belly, small fins that whirr,
+    a little pursed mouth and big worried eyes. When it swells (squeeze, or a bigger size) the spines stand up."""
+    k = size / 360.0
+    al = a.alpha
+    t = a.t_now or T
+    puffed = clamp((a.size / a.base - 1) / 0.25) if a.base else 0.0
+    puffed = max(puffed, getattr(a, "press", 0.0))
+    c.save()
+    c.translate(x, y)
+    c.scale(k, k)
+    r = 120 * (1 + 0.15 * puffed)
+    tw = 0.35 * math.sin(t * 9)                                # tail fin flicks
+    c.save()
+    c.translate(-r * 0.92, 0)
+    c.rotate(tw)
+    c.move_to(0, 0)
+    c.curve_to(-40, -40, -70, -46, -76, -30)
+    c.line_to(-60, 0)
+    c.line_to(-76, 30)
+    c.curve_to(-70, 46, -40, 40, 0, 0)
+    _fill(c, (0.93, 0.72, 0.30), al, 6)
+    c.restore()
+    for i in range(18):                                        # spines (stand up when puffed)
+        ang = i * 2 * math.pi / 18
+        ln = 10 + 30 * puffed
+        bx, by = math.cos(ang) * r * 0.96, math.sin(ang) * r * 0.96
+        tx, ty = math.cos(ang) * (r + ln), math.sin(ang) * (r + ln)
+        c.move_to(bx - math.sin(ang) * 8, by + math.cos(ang) * 8)
+        c.line_to(tx, ty)
+        c.line_to(bx + math.sin(ang) * 8, by - math.cos(ang) * 8)
+        c.close_path()
+        _fill(c, (0.85, 0.66, 0.30), al, 3)
+    c.save()
+    c.scale(1.08 - 0.08 * puffed, 1.0)
+    c.arc(0, 0, r, 0, 2 * math.pi)
+    _fill(c, None, al, OUT, (0, -r, 0, r, (0.95, 0.80, 0.36), (0.99, 0.95, 0.82)))
+    c.restore()
+    for (sx_, sy_, sr) in ((-50, -50, 10), (-10, -70, 8), (20, -40, 9), (-70, -10, 8), (-30, -20, 7), (40, -70, 6)):
+        circle(c, sx_ * r / 120, sy_ * r / 120, sr, (0.60, 0.42, 0.22), alpha=al)
+    fl = math.sin(t * 22) * 0.6                                # side fin whirrs
+    c.save()
+    c.translate(10, 20)
+    c.rotate(-0.4 + fl * 0.5)
+    c.move_to(0, 0)
+    c.curve_to(-20, 20, -40, 26, -46, 10)
+    c.curve_to(-40, -4, -20, -6, 0, 0)
+    _fill(c, (0.93, 0.72, 0.30), al, 4)
+    c.restore()
+    _eye(c, r * 0.48, -r * 0.30, 24, al, look=(0.3, 0.0), blink=_blinking(a, T))
+    mo = 6 + 4 * math.sin(t * 6) + 10 * a.snap
+    c.save()
+    c.translate(r * 0.98, r * 0.08)
+    c.scale(1, mo / 10)
+    c.arc(0, 0, 10, 0, 2 * math.pi)
+    c.restore()
+    _fill(c, (0.65, 0.30, 0.25), al, 4)
+    c.restore()
+
+
+def _fish(c, x, y, size, rot, a, T):
+    """A plain sea fish facing right (the big hunter or the little prey): a long blue-grey body with a silver belly,
+    a forked tail that sweeps, fins, a big eye and a mouth that opens to bite."""
+    k = size / 360.0
+    al = a.alpha
+    t = a.t_now or T
+    c.save()
+    c.translate(x, y)
+    c.scale(k, k)
+    sw = math.sin(t * 7) * (0.35 if not a.moving else 0.6)
+    c.save()
+    c.translate(-120, 0)
+    c.rotate(sw)
+    c.move_to(0, 0)
+    c.line_to(-70, -56)
+    c.curve_to(-54, -20, -54, 20, -70, 56)
+    c.close_path()
+    _fill(c, (0.36, 0.52, 0.70), al, 6)
+    c.restore()
+    c.move_to(-60, -46)                                        # dorsal fin
+    c.curve_to(-30, -96, 30, -90, 50, -50)
+    _fill(c, (0.36, 0.52, 0.70), al, 5)
+    bite = a.snap
+    c.move_to(-130, 0)                                         # body
+    c.curve_to(-90, -70, 80, -78, 150, -14)
+    c.line_to(160 + 6 * bite, 4 - 14 * bite)
+    c.line_to(150, 16 + 14 * bite)
+    c.curve_to(80, 70, -90, 70, -130, 0)
+    c.close_path()
+    _fill(c, None, al, OUT, (0, -78, 0, 70, (0.40, 0.58, 0.78), (0.92, 0.95, 0.97)))
+    c.move_to(40, -40)                                          # gill line
+    c.curve_to(56, -10, 56, 20, 40, 44)
+    c.set_source_rgba(*INK, al)
+    c.set_line_width(4)
+    c.stroke()
+    fl = math.sin(t * 9) * 0.4
+    c.save()
+    c.translate(10, 20)
+    c.rotate(0.5 + fl)
+    c.move_to(0, 0)
+    c.curve_to(-30, 20, -56, 22, -60, 8)
+    c.curve_to(-40, 0, -20, -4, 0, 0)
+    _fill(c, (0.36, 0.52, 0.70), al, 4)
+    c.restore()
+    _eye(c, 98, -20, 18, al, look=(0.4, 0.0), blink=_blinking(a, T))
+    c.restore()
+
+
+def _crab(c, x, y, size, rot, a, T):
+    """A red crab, front-on: a wide shell, two big claws that open and snap, eye stalks that look around, and
+    four pairs of legs that scuttle."""
+    k = size / 360.0
+    al = a.alpha
+    t = a.t_now or T
+    red, dark = (0.90, 0.32, 0.22), (0.72, 0.22, 0.16)
+    c.save()
+    c.translate(x, y)
+    c.scale(k, k)
+    walk = a.moving or a.ax or a.dx
+    c.set_line_cap(cairo.LINE_CAP_ROUND)
+    for side in (-1, 1):                                       # legs
+        for i in range(4):
+            ph = t * (14 if walk else 2) + i * 1.3 + (side > 0) * 1.5
+            lift = 10 * math.sin(ph) if walk else 3 * math.sin(ph)
+            bx, by = side * (60 + i * 16), 30 + i * 6
+            kx, ky = side * (110 + i * 18), 10 + i * 10 - lift
+            fx_, fy_ = side * (130 + i * 20), 80 + i * 6 - abs(lift)
+            for w, cc in ((16, INK), (10, dark)):
+                c.set_source_rgba(*cc, al)
+                c.set_line_width(w)
+                c.move_to(bx, by)
+                c.line_to(kx, ky)
+                c.line_to(fx_, fy_)
+                c.stroke()
+    snap = a.snap
+    for side in (-1, 1):                                       # claws: open, snap shut
+        op = 0.45 * (0.5 + 0.5 * math.sin(t * 3 + side)) * (1 - snap)
+        c.save()
+        c.translate(side * 92, -30)
+        for w, cc in ((22, INK), (14, red)):
+            c.set_source_rgba(*cc, al)
+            c.set_line_width(w)
+            c.move_to(-side * 20, 30)
+            c.line_to(side * 30, -10)
+            c.stroke()
+        c.translate(side * 40, -30)
+        c.rotate(-side * 0.3)
+        c.move_to(0, 20)
+        c.curve_to(side * 50, 30, side * 70, -10, side * 54, -46)
+        c.curve_to(side * 40, -20, side * 20, -10, 0, -14)
+        c.close_path()
+        _fill(c, red, al, 6)
+        c.save()
+        c.rotate(-side * op)
+        c.move_to(0, -14)
+        c.curve_to(side * 14, -50, side * 34, -64, side * 46, -56)
+        c.curve_to(side * 36, -40, side * 20, -24, 0, -14)
+        _fill(c, red, al, 5)
+        c.restore()
+        c.restore()
+    c.save()                                                   # shell
+    c.scale(1.0, 0.62)
+    c.arc(0, 10, 100, 0, 2 * math.pi)
+    c.restore()
+    _fill(c, None, al, OUT, (0, -60, 0, 70, (0.96, 0.42, 0.30), (0.80, 0.24, 0.16)))
+    for i, (sx_, sy_) in enumerate(((-40, -10), (0, -24), (40, -10), (-20, 20), (24, 22))):
+        circle(c, sx_, sy_, 6, (0.98, 0.70, 0.60), alpha=al)
+    lk = 0.35 * math.sin(t * 1.7)
+    for side in (-1, 1):                                       # eye stalks
+        c.set_source_rgba(*INK, al)
+        c.set_line_width(8)
+        c.move_to(side * 22, -50)
+        c.line_to(side * 28 + 10 * lk, -92)
+        c.stroke()
+        _eye(c, side * 28 + 10 * lk, -100, 13, al, look=(lk, 0.1), blink=_blinking(a, T, 11 + side))
+    c.restore()
+
+
+def _dog(c, x, y, size, rot, a, T):
+    """A curious dog, side view facing right: a brown-and-white body, floppy ears that swing, a wagging tail, a
+    snout that sniffs, legs that trot. After a hit it shakes its head and its ears flap."""
+    k = size / 360.0
+    al = a.alpha
+    t = a.t_now or T
+    brown, white = (0.70, 0.46, 0.26), (0.97, 0.94, 0.88)
+    hurt = (t - a.flinch_t) if a.flinch_t is not None else 9.0
+    shake = math.exp(-2 * hurt) * math.sin(hurt * 24) if 0 <= hurt < 1.8 else 0.0
+    c.save()
+    c.translate(x, y)
+    c.scale(k, k)
+    c.save()
+    c.translate(0, 120)
+    c.scale(1.0, 0.14)
+    c.arc(0, 0, 150, 0, 2 * math.pi)
+    c.set_source_rgba(0, 0, 0, 0.16 * al)
+    c.fill()
+    c.restore()
+    walk = a.moving and a.step is not None
+    ph = (a.step or 0) * 1.1
+    c.set_line_cap(cairo.LINE_CAP_ROUND)
+    for i, (lx, pr, shade) in enumerate(((-70, 0, 0.8), (70, 1, 0.8), (-50, 1, 1.0), (90, 0, 1.0))):
+        sw = math.sin(ph + pr * math.pi) if walk else 0.0
+        for w, cc in ((26, INK), (18, tuple(v * shade for v in brown))):
+            c.set_source_rgba(*cc, al)
+            c.set_line_width(w)
+            c.move_to(lx, 20)
+            c.line_to(lx + 26 * sw, 112)
+            c.stroke()
+        circle(c, lx + 26 * sw + 6, 112, 12, white, alpha=al, stroke=INK, lw=4)
+    wag = 0.5 * math.sin(t * (12 if not shake else 4))
+    c.save()                                                   # tail wags
+    c.translate(-110, -20)
+    c.rotate(-0.8 + wag)
+    c.move_to(0, 0)
+    c.curve_to(-20, -30, -30, -60, -20, -80)
+    c.set_source_rgba(*INK, al)
+    c.set_line_width(20)
+    c.stroke_preserve()
+    c.set_source_rgba(*brown, al)
+    c.set_line_width(12)
+    c.stroke()
+    c.restore()
+    c.move_to(-120, -10)                                       # body
+    c.curve_to(-120, -60, 100, -60, 120, -20)
+    c.curve_to(130, 20, 100, 44, 60, 44)
+    c.line_to(-80, 44)
+    c.curve_to(-120, 44, -124, 20, -120, -10)
+    c.close_path()
+    _fill(c, brown, al)
+    c.move_to(-60, 44)
+    c.curve_to(-20, 20, 40, 20, 80, 44)
+    c.set_source_rgba(*white, al)
+    c.fill()
+    c.save()                                                   # head
+    c.translate(110, -50)
+    c.rotate(0.45 * shake + 0.06 * math.sin(t * 1.3))
+    c.save()
+    c.scale(1.1, 0.95)
+    c.arc(0, 0, 52, 0, 2 * math.pi)
+    c.restore()
+    _fill(c, brown, al)
+    sn = 3 * math.sin(t * 30) if not walk else 0
+    c.move_to(30, -6)                                          # snout
+    c.curve_to(70, -12, 92 + sn, 0, 90 + sn, 22)
+    c.curve_to(80, 36, 40, 36, 24, 26)
+    c.close_path()
+    _fill(c, white, al, 6)
+    circle(c, 90 + sn, 4, 11, INK, alpha=al)
+    c.save()                                                   # floppy ear swings
+    c.translate(-16, -30)
+    c.rotate(0.3 + 0.25 * math.sin(t * 4) + 0.8 * shake)
+    c.move_to(0, 0)
+    c.curve_to(-30, 10, -40, 60, -20, 76)
+    c.curve_to(0, 70, 10, 30, 0, 0)
+    _fill(c, (0.45, 0.28, 0.16), al, 6)
+    c.restore()
+    if abs(shake) > 0.05:
+        c.set_source_rgba(*INK, al)
+        c.set_line_width(5)
+        c.move_to(6, -16)
+        c.line_to(18, -8)
+        c.line_to(30, -16)
+        c.stroke()
+    else:
+        _eye(c, 18, -12, 14, al, look=(0.4, 0.0), blink=_blinking(a, T))
+    c.restore()
+    c.restore()
+
+
+def _toad(c, x, y, size, rot, a, T):
+    """A fat toad, side view facing right: a warty olive body, a pale belly, bent back legs, golden bulging eyes,
+    a wide mouth and a throat that pumps. Its long sticky tongue flicks out when it lunges."""
+    k = size / 360.0
+    al = a.alpha
+    t = a.t_now or T
+    olive, pale = (0.52, 0.56, 0.28), (0.92, 0.88, 0.66)
+    c.save()
+    c.translate(x, y)
+    c.scale(k, k)
+    c.save()
+    c.translate(0, 110)
+    c.scale(1.0, 0.14)
+    c.arc(0, 0, 150, 0, 2 * math.pi)
+    c.set_source_rgba(0, 0, 0, 0.16 * al)
+    c.fill()
+    c.restore()
+    c.move_to(-110, 40)                                        # back leg folded
+    c.curve_to(-170, 30, -170, 110, -100, 110)
+    c.line_to(-30, 110)
+    c.curve_to(-40, 80, -70, 70, -110, 40)
+    _fill(c, (0.46, 0.50, 0.24), al)
+    c.move_to(-130, 30)                                        # body
+    c.curve_to(-140, -60, 60, -90, 120, -30)
+    c.curve_to(150, 10, 120, 70, 60, 80)
+    c.curve_to(-20, 96, -120, 90, -130, 30)
+    c.close_path()
+    _fill(c, None, al, OUT, (0, -90, 0, 96, (0.58, 0.62, 0.30), (0.46, 0.50, 0.24)))
+    for (wx, wy, wr) in ((-80, -30, 10), (-40, -50, 9), (0, -50, 8), (-60, 10, 8), (30, -30, 7), (-100, 0, 7)):
+        circle(c, wx, wy, wr, (0.40, 0.42, 0.20), alpha=al)   # warts
+    th = 8 + 8 * math.sin(t * 6)                              # throat pumps
+    c.move_to(40, 60)
+    c.curve_to(70, 80 + th, 110, 70 + th, 130, 40)
+    c.curve_to(100, 50, 70, 60, 40, 60)
+    _fill(c, pale, al, 5)
+    for w, cc in ((22, INK), (14, (0.46, 0.50, 0.24))):       # front leg
+        c.set_source_rgba(*cc, al)
+        c.set_line_width(w)
+        c.move_to(60, 60)
+        c.line_to(70, 110)
+        c.line_to(96, 112)
+        c.stroke()
+    lunge = clamp(abs(a.dx) / max(1.0, a.size * 0.1)) if a.dx else 0.0
+    if lunge > 0.05 or a.snap > 0.05:                         # the tongue flicks out
+        ln = 120 * max(lunge, a.snap)
+        c.set_source_rgba(0.90, 0.45, 0.50, al)
+        c.set_line_width(14)
+        c.move_to(130, 10)
+        c.line_to(130 + ln, 0)
+        c.stroke()
+        circle(c, 130 + ln, 0, 12, (0.90, 0.45, 0.50), alpha=al)
+    c.move_to(80, 10)                                          # wide mouth
+    c.curve_to(110, 22, 130, 18, 144, 0)
+    c.set_source_rgba(*INK, al)
+    c.set_line_width(5)
+    c.stroke()
+    circle(c, 76, -60, 30, (0.58, 0.62, 0.30), alpha=al, stroke=INK, lw=6)
+    _eye(c, 80, -64, 20, al, look=(0.3, 0), blink=_blinking(a, T), iris=(0.95, 0.75, 0.25))
+    c.restore()
+
+
+def _seal(c, x, y, size, rot, a, T):
+    """A grey seal swimming, facing right: a sleek torpedo body with dark spots, flippers that paddle, a rear
+    flipper fan that sweeps, big black eyes, whiskers, and a mouth that opens to bite."""
+    k = size / 360.0
+    al = a.alpha
+    t = a.t_now or T
+    c.save()
+    c.translate(x, y)
+    c.scale(k, k)
+    sw = math.sin(t * 5) * 0.4
+    c.save()
+    c.translate(-130, 0)
+    c.rotate(sw)
+    for s_ in (-1, 1):
+        c.move_to(0, 0)
+        c.curve_to(-30, s_ * 10, -60, s_ * 40, -70, s_ * 30)
+        c.curve_to(-50, s_ * 10, -30, 0, 0, 0)
+        _fill(c, (0.42, 0.44, 0.48), al, 5)
+    c.restore()
+    c.move_to(-140, 0)                                         # body
+    c.curve_to(-100, -64, 80, -70, 150, -16)
+    c.curve_to(170, 0, 170, 20, 150, 26)
+    c.curve_to(80, 70, -100, 60, -140, 0)
+    c.close_path()
+    _fill(c, None, al, OUT, (0, -70, 0, 60, (0.58, 0.60, 0.64), (0.82, 0.83, 0.85)))
+    for (sx_, sy_, sr) in ((-60, -30, 8), (-20, -40, 6), (20, -30, 7), (-90, -10, 6), (50, -36, 5)):
+        circle(c, sx_, sy_, sr, (0.40, 0.42, 0.46), alpha=al)
+    pf = math.sin(t * 6) * 0.5
+    c.save()
+    c.translate(40, 30)
+    c.rotate(0.6 + pf)
+    c.move_to(0, 0)
+    c.curve_to(-20, 30, -30, 60, -10, 66)
+    c.curve_to(10, 60, 16, 30, 0, 0)
+    _fill(c, (0.44, 0.46, 0.50), al, 5)
+    c.restore()
+    bite = a.snap
+    c.move_to(150, 8)                                          # mouth
+    c.line_to(120, 12 + 12 * bite)
+    c.set_source_rgba(*INK, al)
+    c.set_line_width(5)
+    c.stroke()
+    circle(c, 160, -4, 8, INK, alpha=al)
+    for j in range(3):
+        c.move_to(140, 4 + j * 6)
+        c.line_to(180, -6 + j * 10)
+        c.set_line_width(2)
+        c.stroke()
+    _eye(c, 112, -28, 16, al, look=(0.35, 0.05), blink=_blinking(a, T))
+    c.restore()
+
+
+def _snail(c, x, y, size, rot, a, T):
+    """A sea snail: a thick spiral shell (it cracks and breaks under the crack/break beats like a drawn shell),
+    and a soft body that peeks out on the left with eye stalks, or hides when it is hit."""
+    k = size / 360.0
+    al = a.alpha
+    t = a.t_now or T
+    c.save()
+    c.translate(x, y)
+    c.scale(k, k)
+    hide = 1.0 if (a.hit_t is not None) else 0.0
+    out_ = (1 - hide) * (0.6 + 0.4 * math.sin(t * 1.1))
+    hx = -70 - 70 * out_
+    c.move_to(80, 96)                                          # soft foot, the head out in front
+    c.line_to(hx + 10, 96)
+    c.curve_to(hx - 30, 96, hx - 34, 40, hx + 6, 36)
+    c.curve_to(hx + 40, 34, -40, 60, 40, 60)
+    c.close_path()
+    _fill(c, (0.88, 0.76, 0.66), al, 5)
+    if out_ > 0.2:
+        for j in (-1, 1):
+            c.set_source_rgba(*INK, al)
+            c.set_line_width(7)
+            c.move_to(hx, 44)
+            c.line_to(hx - 14 + j * 14, 44 - 60 * out_)
+            c.stroke()
+            circle(c, hx - 14 + j * 14, 44 - 60 * out_, 8, INK, alpha=al)
+    c.arc(0, -10, 100, 0, 2 * math.pi)                        # shell
+    _fill(c, None, al, OUT, (0, -100, 0, 100, (0.96, 0.80, 0.55), (0.80, 0.52, 0.32)))
+    c.set_source_rgba(*INK, al)                                # spiral
+    c.set_line_width(6)
+    pts = [(math.cos(th) * (90 - th * 9), math.sin(th) * (90 - th * 9)) for th in [i * 0.25 for i in range(38)]]
+    c.move_to(*pts[0])
+    for p_ in pts[1:]:
+        c.line_to(*p_)
+    c.stroke()
+    c.restore()
+
+
+def _beetle(c, x, y, size, rot, a, T):
+    """A bombardier beetle, side view facing right: a shiny dark-blue body with orange wing cases, an orange
+    head with feelers that twitch, six jointed legs that scuttle."""
+    k = size / 360.0
+    al = a.alpha
+    t = a.t_now or T
+    c.save()
+    c.translate(x, y)
+    c.scale(k, k)
+    c.set_line_cap(cairo.LINE_CAP_ROUND)
+    walk = a.moving or a.ax
+    for i in range(3):
+        for side in (0, 1):
+            ph = t * (18 if walk else 3) + i * 2.1 + side * math.pi
+            sw = 14 * math.sin(ph)
+            bx = -40 + i * 50
+            c.set_source_rgba(*INK, al if side else al * 0.7)
+            c.set_line_width(9)
+            c.move_to(bx, 30)
+            c.line_to(bx + sw + 14, 70)
+            c.line_to(bx + sw + 4, 104)
+            c.stroke()
+    c.move_to(-130, 10)                                        # wing cases
+    c.curve_to(-130, -70, 60, -80, 80, -10)
+    c.curve_to(80, 40, -100, 60, -130, 10)
+    _fill(c, None, al, OUT, (0, -80, 0, 50, (0.20, 0.28, 0.55), (0.06, 0.08, 0.20)))
+    c.move_to(-120, -6)                                        # the seam between the wing cases
+    c.curve_to(-60, -26, 20, -26, 76, -8)
+    c.set_source_rgba(0.40, 0.55, 0.85, al)
+    c.set_line_width(4)
+    c.stroke()
+    c.move_to(60, -50)                                         # orange thorax
+    c.curve_to(96, -50, 104, 30, 66, 34)
+    c.curve_to(76, 0, 74, -30, 60, -50)
+    _fill(c, (0.95, 0.55, 0.18), al, 5)
+    circle(c, -30, -36, 10, (1, 1, 1), alpha=0.45 * al)       # shine
+    c.save()                                                   # head and feelers
+    c.translate(110, 0)
+    c.arc(0, 0, 40, 0, 2 * math.pi)
+    _fill(c, (0.95, 0.55, 0.18), al)
+    for j in (-1, 1):
+        f = math.sin(t * 7 + j)
+        c.set_source_rgba(*INK, al)
+        c.set_line_width(5)
+        c.move_to(26, -20)
+        c.curve_to(60, -60 + 10 * f, 90, -60 + j * 10, 110, -40 + 12 * f + j * 8)
+        c.stroke()
+    _eye(c, 16, -8, 11, al, look=(0.4, 0), blink=_blinking(a, T))
+    c.restore()
+    c.restore()
+
+
+def _octopus(c, x, y, size, rot, a, T):
+    """A red octopus, front-on: a round head (mantle) that breathes, big eyes, a funnel at the side, and eight
+    curling arms with suckers that wave in a ripple, each on its own."""
+    k = size / 360.0
+    al = a.alpha
+    t = a.t_now or T
+    c.save()
+    c.translate(x, y)
+    c.scale(k, k)
+    col = (0.88, 0.36, 0.32)
+    c.set_line_cap(cairo.LINE_CAP_ROUND)
+    for i in (0, 7, 1, 6, 2, 5, 3, 4):                         # arms fan out and curl up at the tips
+        u = (i - 3.5) / 3.5
+        pts = []
+        ang = math.pi / 2 - u * 1.15
+        px, py = u * 70, 30
+        for j in range(7):
+            ang += 0.18 * math.sin(t * 2.4 + i * 0.9 + j * 0.7) - u * 0.16 * (j > 2)
+            px, py = px + math.cos(ang) * 26, py + math.sin(ang) * 26
+            pts.append((px, py))
+        base = u * 70 / 0.6
+        for w, cc in ((30, INK), (22, col if i % 2 else tuple(v * 0.88 for v in col))):
+            c.set_source_rgba(*cc, al)
+            c.set_line_width(w)
+            c.move_to(base * 0.6, 30)
+            for p_ in pts:
+                c.line_to(*p_)
+            c.stroke()
+        for p_ in pts[:4:2]:
+            circle(c, p_[0], p_[1], 4, (0.98, 0.80, 0.74), alpha=al)
+    br = 1 + 0.04 * math.sin(t * 2.5)
+    c.save()                                                   # mantle
+    c.scale(br, br)
+    c.move_to(-90, 40)
+    c.curve_to(-110, -60, -60, -140, 0, -140)
+    c.curve_to(60, -140, 110, -60, 90, 40)
+    c.close_path()
+    _fill(c, None, al, OUT, (0, -140, 0, 40, (0.95, 0.46, 0.40), (0.80, 0.30, 0.28)))
+    c.restore()
+    for (sx_, sy_) in ((-40, -100), (30, -110), (-10, -70), (50, -60)):
+        circle(c, sx_, sy_, 7, (0.98, 0.70, 0.62), alpha=al)
+    bl = _blinking(a, T)
+    _eye(c, -36, -10, 22, al, look=(0, 0.2), blink=bl)
+    _eye(c, 36, -10, 22, al, look=(0, 0.2), blink=bl)
+    c.restore()
+
+
+ANIMALS = {"coyote": _coyote, "pufferfish": _pufferfish, "fish": _fish, "crab": _crab, "dog": _dog, "toad": _toad,
+           "seal": _seal, "snail": _snail, "beetle": _beetle, "octopus": _octopus}
+
+
+LIVING_PTS = {"horned_lizard": lambda a, T: _liz_geom(a, T)["pts"], "coyote": lambda a, T: _coy_geom(a, T)["pts"],
+              "coyote_l": lambda a, T: _coy_geom(a, T)["pts"]}
 
 
 def _skunk(c, x, y, size, rot, a, T):
@@ -2539,12 +3168,23 @@ def _kid(c, x, y, size, rot, a, T):
     c.restore()
 
 
+
+def _mirrored(f, c, x, y, size, rot, a, T):
+    c.save()
+    c.translate(x, y)
+    c.scale(-1, 1)
+    c.translate(-x, -y)
+    f(c, x, y, size, rot, a, T)
+    c.restore()
+
 DRAWN = {"starfish": lambda c, x, y, s, rot, a, T: _starfish(c, x, y, s, rot, a, T, "starfish"),
          "starfish_blue": lambda c, x, y, s, rot, a, T: _starfish(c, x, y, s, rot, a, T, "starfish_blue"),
          "soda_cup": _soda_cup, "popsicle": _popsicle, "mars": _mars,
          "archerfish": _archerfish, "eel": _eel, "hagfish": _hagfish, "kid": _kid, "shark": _shark,
          "sea_cucumber": _sea_cucumber, "horned_lizard": _horned_lizard, "coyote": _coyote, "skunk": _skunk,
-         "mantis_shrimp": _mantis_shrimp, "ink_blob": _ink_blob}
+         "mantis_shrimp": _mantis_shrimp, "ink_blob": _ink_blob, **ANIMALS}
+for _k in list(DRAWN):                              # a kind ending in "_l" faces left (mirrored)
+    DRAWN[_k + "_l"] = (lambda f: lambda c, x, y, s, rot, a, T: _mirrored(f, c, x, y, s, rot, a, T))(DRAWN[_k])
 
 
 def _tag(c, st, a):
@@ -2661,7 +3301,8 @@ def g_stage(c, st):
                 _spray(c, *f[1:])
         for a in actors.values():                    # slime clouds sit behind every animal
             if not a.inside:
-                _goo(c, a.x + a.dx + a.shake, a.y + a.dy - a.base * 0.15, a.base, a.goo, st.T)   # where it is drawn
+                _goo(c, a.x + a.dx + a.shake, a.y + a.dy - a.base * 0.15, a.base, a.goo, st.T,   # where it is drawn
+                     getattr(a, "goo_ink", False))
         for f in fx:
             if f[0] == "ooze":
                 _ooze(c, *f[1:], st.T)
@@ -2680,6 +3321,8 @@ def g_stage(c, st):
                          YELLOW, alpha=1 - p)
             elif f[0] == "speed":
                 _speed(c, *f[1:])
+            elif f[0] == "tubewrap":
+                _tubewrap(c, *f[1:])
             elif f[0] == "jet":
                 _jet(c, *f[1:])
             elif f[0] == "measure":

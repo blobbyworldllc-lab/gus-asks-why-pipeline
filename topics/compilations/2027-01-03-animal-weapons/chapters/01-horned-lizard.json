@@ -229,7 +229,8 @@
      "max_w": 1150,
      "say": "feet"
     }
-   ]
+   ],
+   "hold": 0.55
   },
   "payoff": {
    "gus_mood": "smile",

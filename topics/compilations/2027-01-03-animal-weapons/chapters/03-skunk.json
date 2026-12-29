@@ -6,14 +6,14 @@
   "smell"
  ],
  "lines": [
-  "Why do even hungry predators leave the skunk alone? It's small, it's slow, and it doesn't really fight. But it has a secret weapon under its tail.",
+  "This little guy has a secret weapon under its tail. So why do even hungry predators leave the skunk alone? It's small, it's slow, and it doesn't really fight.",
   "A curious dog sneaks up behind it. First the skunk warns it: it stamps its feet, hisses, and lifts its tail. In skunk, that means: last chance, buddy!",
   "Under its tail are two scent glands, and muscles let it aim them, like a pair of water pistols.",
   "The dog doesn't listen. So the skunk fires backwards: a stinking spray that hits up to 10 feet away!",
   "It stings the eyes, and people can smell it up to 3.5 miles away. So most predators stay away: one meal isn't worth a face full of that."
  ],
  "stage": {
-  "theme": "night",
+  "theme": "sky",
   "hook": {
    "gus_mood": "smile",
    "gus_arm": "shrug",
@@ -66,7 +66,7 @@
     {
      "do": "enter",
      "id": "dog",
-     "emoji": "🐕",
+     "emoji": "draw:dog",
      "x": 700,
      "y": 628,
      "size": 325,
@@ -260,7 +260,7 @@
   "acting": true
  },
  "draw": {
-  "theme": "night",
+  "theme": "sky",
   "hook": {
    "emoji": "🦨",
    "question": "WHY LEAVE THE SKUNK ALONE?"

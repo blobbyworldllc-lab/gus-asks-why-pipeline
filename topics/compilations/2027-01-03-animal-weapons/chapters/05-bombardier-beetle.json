@@ -21,7 +21,7 @@
     {
      "do": "enter",
      "id": "toad",
-     "emoji": "🐸",
+     "emoji": "draw:toad",
      "x": 950,
      "y": 551,
      "size": 470,
@@ -30,7 +30,7 @@
     {
      "do": "enter",
      "id": "bug",
-     "emoji": "🪲",
+     "emoji": "draw:beetle_l",
      "x": 1500,
      "y": 600,
      "size": 221,
@@ -86,8 +86,8 @@
      "id": "bug",
      "by": "toad",
      "mouth": [
-      0.0,
-      0.16
+      0.39,
+      0.03
      ],
      "belly": [
       0.0,
@@ -118,7 +118,8 @@
      "max_w": 1150,
      "say": "yet"
     }
-   ]
+   ],
+   "hold": 0.55
   },
   "middle2": {
    "gus_arm": "point",

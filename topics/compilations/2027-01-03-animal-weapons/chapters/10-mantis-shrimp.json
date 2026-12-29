@@ -6,11 +6,11 @@
   "fastest punch"
  ],
  "lines": [
-  "How does the mantis shrimp smash open a snail's shell? Small shrimp, big attitude. It just punches.",
+  "Small shrimp, big attitude. How does the mantis shrimp smash open a snail's shell? It just punches.",
   "The snail hides in its hard shell, and most hunters give up. Not this one. It pulls its club back and locks it.",
   "A tiny saddle-shaped spring in its arm bends tight and stores energy, like pulling back a slingshot.",
   "Then the latch lets go: the club flies out at about 50 miles an hour, and cracks the shell!",
-  "It's so fast the water rips into bubbles, and when they pop, they hit the shell a second time. Some aquariums even need extra strong tanks, because big ones can crack glass! That's how it smashes shells: two hits from one punch."
+  "It's so fast the water rips into bubbles, and when they pop, they hit the shell a second time. Two hits, one punch! Some aquariums even need extra strong tanks, because big ones can crack glass!"
  ],
  "stage": {
   "theme": "rubble",
@@ -30,7 +30,7 @@
     {
      "do": "enter",
      "id": "snail",
-     "emoji": "🐚",
+     "emoji": "draw:snail",
      "x": 1460,
      "y": 669,
      "size": 247,
@@ -101,7 +101,7 @@
     {
      "do": "enter",
      "id": "crab",
-     "emoji": "🦀",
+     "emoji": "draw:crab",
      "x": 1740,
      "y": 710,
      "size": 169,
@@ -217,7 +217,8 @@
      "level": 1,
      "say": "cracks"
     }
-   ]
+   ],
+   "hold": 0.55
   },
   "payoff": {
    "gus_mood": "smile",
@@ -236,7 +237,7 @@
     },
     {
      "do": "note",
-     "text": "TWO HITS FROM ONE PUNCH",
+     "text": "TWO HITS, ONE PUNCH",
      "x": 1200,
      "y": 894,
      "style": "answer",
@@ -271,7 +272,7 @@
     {
      "do": "squeeze",
      "id": "shrimp",
-     "say": "smashes",
+     "say": "two",
      "dur": 1.0
     },
     {
@@ -291,8 +292,7 @@
      "style": "pop",
      "size": 46,
      "max_w": 470,
-     "say": "glass",
-     "off": "smashes"
+     "say": "glass"
     },
     {
      "do": "dart",

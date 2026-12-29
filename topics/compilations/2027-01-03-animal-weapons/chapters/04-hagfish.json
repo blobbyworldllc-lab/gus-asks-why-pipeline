@@ -10,7 +10,7 @@
   "But the moment a shark bites, the water around it turns to slime, in under half a second!",
   "How? The hagfish squirts out tiny balls of thread.",
   "In the water, they unroll like yarn into a net that holds the water. So the slime swells 10,000 times bigger!",
-  "Now the shark's mouth and gills are full of goo, so it swims off, gagging. That's why sharks give up on the hagfish: it's way too slimy to eat!"
+  "Now the shark's mouth and gills are full of goo, so it swims off, gagging. Gross? Yes. Genius? Also yes. It's just too slimy to eat!"
  ],
  "stage": {
   "theme": "deepsea",
@@ -123,7 +123,8 @@
      "max_w": 1150,
      "say": "half"
     }
-   ]
+   ],
+   "hold": 0.55
   },
   "middle2": {
    "beats": [
@@ -206,7 +207,7 @@
      "x": 1200,
      "y": 894,
      "style": "answer",
-     "say": "give",
+     "say": "slimy",
      "max_w": 1150,
      "size": 40
     },

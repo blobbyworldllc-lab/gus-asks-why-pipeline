@@ -6,11 +6,11 @@
   "animal defense"
  ],
  "lines": [
-  "Why would a sea cucumber shoot out its own insides? Picture a squishy pickle on the sea floor. No teeth, no speed, and a hungry crab just found it.",
-  "The crab grabs on. The sea cucumber can't run, so it does something wild: it squeezes its whole body, hard.",
+  "Meet the sea cucumber: basically a squishy pickle on the sea floor. No teeth, no speed. So why would it shoot out its own insides?",
+  "Uh-oh. A hungry crab just found it, and the crab grabs on. The sea cucumber can't run, so it does something wild: it squeezes its whole body, hard.",
   "Out of its back end shoot white tubes! They pump full of water and stretch up to 20 times longer.",
   "The second they touch something, they turn super sticky, and they glue onto the crab in under 10 seconds.",
-  "While the crab fights the sticky mess, the sea cucumber just crawls away, and grows new tubes in a few weeks. That's why it shoots out its insides: losing a few parts beats being lunch."
+  "While the crab fights the sticky mess, the sea cucumber just crawls away, and grows new tubes in a few weeks. Losing a few parts? Totally worth it, if you don't become lunch."
  ],
  "stage": {
   "theme": "seagrass",
@@ -53,16 +53,6 @@
      "size": 44,
      "max_w": 1150,
      "say": "teeth"
-    },
-    {
-     "do": "enter",
-     "id": "crab",
-     "emoji": "🦀",
-     "x": 720,
-     "y": 560,
-     "size": 299,
-     "from": "left",
-     "say": "crab"
     }
    ]
   },
@@ -74,12 +64,21 @@
      "at": 1.0
     },
     {
+     "do": "enter",
+     "id": "crab",
+     "emoji": "draw:crab",
+     "x": 720,
+     "y": 560,
+     "size": 299,
+     "from": "left",
+     "say": "crab"
+    },
+    {
      "do": "bite",
      "id": "crab",
      "to": "cuc",
      "say": "grabs",
-     "dur": 2.0,
-     "latch": true
+     "dur": 2.2
     },
     {
      "do": "move",
@@ -141,7 +140,8 @@
      "max_w": 1150,
      "say": "longer"
     }
-   ]
+   ],
+   "hold": 0.55
   },
   "middle3": {
    "beats": [
@@ -187,18 +187,18 @@
     },
     {
      "do": "note",
-     "text": "BEATS BEING LUNCH",
+     "text": "DON'T BECOME LUNCH",
      "x": 1200,
      "y": 894,
      "style": "answer",
      "size": 40,
      "max_w": 1150,
-     "say": "beats"
+     "say": "lunch"
     },
     {
      "do": "ooze",
      "id": "cuc",
-     "say": "shoots",
+     "say": "parts",
      "dur": 1.2
     },
     {

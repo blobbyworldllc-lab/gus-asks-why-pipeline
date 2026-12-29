@@ -80,7 +80,7 @@
     {
      "do": "enter",
      "id": "bug",
-     "emoji": "🪲",
+     "emoji": "draw:beetle",
      "x": 1760,
      "y": 470,
      "size": 185,
@@ -99,7 +99,7 @@
     {
      "do": "enter",
      "id": "puff",
-     "emoji": "🐡",
+     "emoji": "draw:pufferfish",
      "x": 760,
      "y": 720,
      "size": 185,
@@ -130,7 +130,7 @@
     {
      "do": "enter",
      "id": "octo",
-     "emoji": "🐙",
+     "emoji": "draw:octopus",
      "x": 1260,
      "y": 720,
      "size": 185,

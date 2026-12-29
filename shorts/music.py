@@ -95,10 +95,10 @@ def _master(x: np.ndarray, fade_out: float = 0.25) -> np.ndarray:
 BEAT = 60 / 124                  # a light, bouncy tempo
 
 
-def transition(n: int = 1) -> np.ndarray:
-    """About 1.7 s between chapters: a whoosh into a rising four-note run and a bright landing chord. The run
-    climbs a little higher for each chapter, so the countdown feels like it builds."""
-    dur = 1.7
+def transition(n: int = 1, dur: float = 3.2) -> np.ndarray:
+    """About 3 s between chapters: a whoosh into a rising four-note run, a bright landing chord, then a soft little
+    groove that lets the viewer breathe before the next chapter. The run climbs a little higher for each chapter,
+    so the countdown feels like it builds. A longer one (dur) works as the halfway breather."""
     buf = np.zeros(int(dur * SR))
     _add(buf, _whoosh(0.45), 0.0, 0.10)
     roots = ["C", "D", "F", "G", "A"]
@@ -113,7 +113,14 @@ def transition(n: int = 1) -> np.ndarray:
     for nm in scale[:3]:
         _add(buf, _pluck(_note(nm) / 2, 1.2, 0.6), land, 0.35)
     _add(buf, _pad([_note(nm) / 2 for nm in scale[:3]], dur - land), land, 0.30)
-    return _master(buf, 0.35)
+    beats = int((dur - land - 0.5) / BEAT)
+    for b in range(1, beats + 1):                       # a light groove under the card
+        t0 = land + b * BEAT
+        if b % 2 == 0:
+            _add(buf, _kick(), t0, 0.35)
+        _add(buf, _shaker(seed=b + n), t0 + BEAT / 2, 0.45)
+        _add(buf, _pluck(_note(scale[(b * 2) % 4]), 0.5, 0.7), t0, 0.30)
+    return _master(buf, 0.6)
 
 
 def _groove(buf: np.ndarray, start: float, bars: int) -> None:

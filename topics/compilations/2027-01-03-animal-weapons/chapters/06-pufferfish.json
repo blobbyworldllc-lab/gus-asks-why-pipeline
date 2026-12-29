@@ -10,7 +10,7 @@
   "Instead, it sucks in water, fast. Gulp! Gulp! Gulp! Right into a super stretchy stomach.",
   "It swells to several times its size: a ball that's way too big to bite!",
   "And if a fish bites anyway? Bad idea. A pufferfish is full of a poison up to 1,200 times deadlier than cyanide.",
-  "That's why it blows up like a balloon: a big, poison ball is one meal no fish wants."
+  "Big, round, and full of poison: that's one meal no fish wants."
  ],
  "stage": {
   "theme": "coral",
@@ -21,7 +21,7 @@
     {
      "do": "enter",
      "id": "puff",
-     "emoji": "🐡",
+     "emoji": "draw:pufferfish",
      "x": 960,
      "y": 621,
      "size": 338,
@@ -55,7 +55,7 @@
     {
      "do": "enter",
      "id": "big",
-     "emoji": "🐟",
+     "emoji": "draw:fish_l",
      "x": 1560,
      "y": 520,
      "size": 364,
@@ -172,7 +172,8 @@
      "reach": 0.3,
      "dur": 1.0
     }
-   ]
+   ],
+   "hold": 0.55
   },
   "middle3": {
    "gus_mood": "smile",
@@ -214,7 +215,7 @@
     {
      "do": "squeeze",
      "id": "puff",
-     "say": "blows",
+     "say": "round",
      "dur": 1.2
     },
     {

@@ -56,7 +56,7 @@ def test_each_chapter_stands_alone_and_the_cards_link_them():
     plan, specs = _first()
     words = ("blood", "sticky", "smell", "slime", "swallowed", "puffing", "eel", "octopus", "archerfish")
     for prev_word, s in zip(words, specs[1:]):
-        assert s["lines"][0].split()[0] in ("Why", "How"), s["id"]
+        assert "?" in s["lines"][0], s["id"]
         assert prev_word not in s["lines"][0].lower().split("?")[0], s["id"]
     assert plan.get("stings") is True
 
