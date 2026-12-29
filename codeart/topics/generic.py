@@ -28,7 +28,9 @@ RED = (0.86, 0.17, 0.15)
 GREEN = (0.20, 0.66, 0.34)
 GX, GY, GS = W * 0.19, H * 0.685, 0.8          # Gus's spot in most scenes
 SAFE_R = W * 0.85 - 12                          # right edge for anything below 55% height (Shorts buttons)
-THEMES = ("sky", "ocean", "desert", "forest", "night", "lab", "city", "snow", "reef")
+THEMES = ("sky", "ocean", "desert", "forest", "night", "lab", "city", "snow", "reef", "seagrass", "deepsea", "coral",
+          "kelp", "rubble", "river")
+UNDERWATER = ("reef", "seagrass", "deepsea", "coral", "kelp", "rubble", "river")
 
 
 # =================================================================== small helpers
@@ -255,7 +257,7 @@ def G(c, st, x=GX, y=GY, s=GS, slide=False, **kw):
     kw.setdefault("t", st.T)
     kw.setdefault("mood", "smile")
     gus(c, x, y, s, **kw)
-    if st.sc.get("_theme") == "reef":
+    if st.sc.get("_theme") in UNDERWATER:
         dive_helmet(c, x, y, s, kw.get("t", st.T))
     LY.add(c, "Gus", "gus", x - 112 * s, y - 150 * s, x + 112 * s, y + 276 * s, vis=vis, group="gus")
     return y
@@ -619,6 +621,194 @@ def bg_reef(c, st):
     drift_particles(c, T, 16, 5, -40, fy, -45, 20, bubble)
 
 
+def _water(c, st, top, bot, rays=0.20, floor=((0.93, 0.83, 0.60), (0.76, 0.62, 0.40)), fy_k=0.80, bubbles=16):
+    """Shared under-water stage: water gradient, light rays, a wavy floor; returns the floor y."""
+    T = st.T
+    sky(c, top, bot)
+    if rays:
+        c.save()
+        for j in range(5):
+            x0 = W * (0.08 + 0.22 * j) + 40 * math.sin(T * 0.3 + j)
+            g = cairo.LinearGradient(0, 0, 0, H * fy_k)
+            g.add_color_stop_rgba(0, 1, 1, 1, rays)
+            g.add_color_stop_rgba(1, 1, 1, 1, 0.0)
+            c.set_source(g)
+            c.move_to(x0 - 30, 0)
+            c.line_to(x0 + 50, 0)
+            c.line_to(x0 + 170, H * fy_k)
+            c.line_to(x0 + 60, H * fy_k)
+            c.close_path()
+            c.fill()
+        c.restore()
+    fy = H * fy_k
+    c.move_to(-20, fy)
+    for x in range(-20, W + 40, 40):
+        c.line_to(x, fy + 14 * math.sin(x / 160 + 0.7))
+    c.line_to(W + 20, H)
+    c.line_to(-20, H)
+    c.close_path()
+    g = cairo.LinearGradient(0, fy, 0, H)
+    g.add_color_stop_rgb(0, *floor[0])
+    g.add_color_stop_rgb(1, *floor[1])
+    c.set_source(g)
+    c.fill()
+
+    def bubble(c, x, y, a, b, i):
+        r = 5 + 9 * a
+        c.set_source_rgba(1, 1, 1, 0.45)
+        c.set_line_width(2.5)
+        c.arc(x, y, r, 0, 2 * math.pi)
+        c.stroke()
+    if bubbles:
+        drift_particles(c, T, bubbles, 5, -40, fy, -45, 20, bubble)
+    return fy
+
+
+def _blades(c, T, fy, n, seed, cols, hmin, hmax, lw=10, sway=22):
+    c.set_line_cap(cairo.LINE_CAP_ROUND)
+    for i in range(n):
+        a = frac(math.sin((i + 1) * 12.9898 + seed) * 43758.5453)
+        b = frac(math.sin((i + 1) * 78.233 + seed) * 24634.6345)
+        bx = a * (W + 40) - 20
+        h = hmin + (hmax - hmin) * b
+        sw = sway * math.sin(T * 1.1 + i * 0.7)
+        c.set_source_rgb(*cols[i % len(cols)])
+        c.set_line_width(lw)
+        c.move_to(bx, fy + 16)
+        c.curve_to(bx + sw, fy - h * 0.35, bx - sw, fy - h * 0.7, bx + sw * 1.4, fy - h)
+        c.stroke()
+
+
+def bg_seagrass(c, st):
+    """A shallow seagrass meadow: green-blue water, a carpet of swaying grass across the whole floor."""
+    fy = _water(c, st, (0.45, 0.80, 0.78), (0.10, 0.42, 0.40), floor=((0.86, 0.82, 0.58), (0.66, 0.62, 0.40)))
+    _blades(c, st.T, fy, 60, 3, [(0.22, 0.58, 0.30), (0.30, 0.68, 0.36), (0.18, 0.48, 0.26)], 60, 150, lw=9)
+
+
+def bg_deepsea(c, st):
+    """The deep sea: dark blue fading to black, no sunlight, marine snow drifting down, a dim mud floor, and a few
+    glowing specks."""
+    T = st.T
+    fy = _water(c, st, (0.05, 0.12, 0.26), (0.01, 0.03, 0.08), rays=0, floor=((0.22, 0.20, 0.24), (0.10, 0.09, 0.12)),
+                bubbles=0)
+
+    def snow(c, x, y, a, b, i):
+        c.set_source_rgba(0.85, 0.90, 1.0, 0.35 + 0.3 * a)
+        c.arc(x, y, 2 + 3 * a, 0, 2 * math.pi)
+        c.fill()
+    drift_particles(c, T, 60, 9, -20, fy, 30, 18, snow)
+    for i in range(7):
+        a = frac(math.sin(i * 41.3) * 9134.7)
+        b = frac(math.sin(i * 17.9) * 5521.3)
+        glow(c, a * W, b * fy * 0.9, 26, (0.4, 0.9, 1.0), 0.25 + 0.2 * math.sin(T * 2 + i))
+
+
+def bg_coral(c, st):
+    """A bright coral reef: clear blue water, light rays, pink and orange branching corals and round brain corals."""
+    T = st.T
+    fy = _water(c, st, (0.30, 0.72, 0.95), (0.05, 0.36, 0.66), rays=0.24)
+    c.set_line_cap(cairo.LINE_CAP_ROUND)
+    for i, (k, col) in enumerate(((0.06, (0.98, 0.45, 0.55)), (0.30, (1.0, 0.62, 0.25)), (0.70, (0.80, 0.40, 0.90)),
+                                  (0.94, (0.98, 0.45, 0.55)))):
+        bx = W * k
+        c.set_source_rgb(*col)
+        for j in range(5):
+            ang = -math.pi / 2 + (j - 2) * 0.32 + 0.05 * math.sin(T + i + j)
+            ln = 70 + 30 * (j % 2)
+            c.set_line_width(18)
+            c.move_to(bx, fy + 10)
+            mx, my = bx + math.cos(ang) * ln, fy + 10 + math.sin(ang) * ln
+            c.line_to(mx, my)
+            c.line_to(mx + math.cos(ang - 0.4) * ln * 0.6, my + math.sin(ang - 0.4) * ln * 0.6)
+            c.stroke()
+    for i, k in enumerate((0.18, 0.52, 0.82)):
+        cx = W * k
+        c.save()
+        c.translate(cx, fy + 20)
+        c.scale(1, 0.6)
+        circle(c, 0, 0, 60, (0.70, 0.78, 0.35))
+        c.set_source_rgba(0.45, 0.55, 0.20, 0.8)
+        c.set_line_width(4)
+        for r in (20, 36, 50):
+            c.arc(0, 0, r, math.pi, 2 * math.pi)
+            c.stroke()
+        c.restore()
+
+
+def bg_kelp(c, st):
+    """A kelp forest at dusk: green-blue water, tall kelp stalks with leaves swaying from the rocky floor to the top."""
+    T = st.T
+    fy = _water(c, st, (0.20, 0.45, 0.50), (0.04, 0.18, 0.22), rays=0.12, floor=((0.45, 0.42, 0.38), (0.28, 0.26, 0.24)))
+    for i in range(9):
+        a = frac(math.sin((i + 1) * 12.9898 + 4) * 43758.5453)
+        bx = (i + 0.5) / 9 * W + (a - 0.5) * 60
+        c.set_source_rgb(*((0.42, 0.46, 0.15) if i % 2 else (0.52, 0.52, 0.18)))
+        c.set_line_width(12)
+        c.move_to(bx, fy)
+        pts = []
+        for j in range(1, 11):
+            yy = fy - fy * j / 10
+            xx = bx + 30 * math.sin(T * 0.8 + i + j * 0.5)
+            pts.append((xx, yy))
+            c.line_to(xx, yy)
+        c.stroke()
+        for j, (xx, yy) in enumerate(pts[::2]):
+            side = 1 if j % 2 else -1
+            c.save()
+            c.translate(xx, yy)
+            c.rotate(side * 0.6 + 0.1 * math.sin(T + j))
+            c.scale(1, 0.35)
+            circle(c, side * 40, 0, 40, (0.55, 0.58, 0.20), alpha=0.9)
+            c.restore()
+    for i in range(6):                                            # rocks
+        a = frac(math.sin(i * 41.3) * 9134.7)
+        c.save()
+        c.translate(a * W, fy + 30)
+        c.scale(1, 0.55)
+        circle(c, 0, 0, 50 + 30 * (i % 3), (0.36, 0.34, 0.33))
+        c.restore()
+
+
+def bg_rubble(c, st):
+    """Shallow turquoise water over a rubble floor of broken coral and stones, with the mouth of a burrow."""
+    fy = _water(c, st, (0.40, 0.85, 0.85), (0.10, 0.50, 0.58), rays=0.22, floor=((0.88, 0.84, 0.72), (0.70, 0.66, 0.55)))
+    for i in range(26):
+        a = frac(math.sin(i * 41.3 + 2) * 9134.7)
+        b = frac(math.sin(i * 17.9 + 2) * 5521.3)
+        c.save()
+        c.translate(a * W, fy + 20 + b * (H - fy - 30))
+        c.rotate(a * 3)
+        c.scale(1, 0.55)
+        circle(c, 0, 0, 12 + 18 * b, ((0.80, 0.76, 0.70), (0.62, 0.60, 0.58), (0.92, 0.80, 0.78))[i % 3])
+        c.restore()
+    c.save()                                                     # burrow mouth
+    c.translate(W * 0.12, fy + 30)
+    c.scale(1, 0.35)
+    circle(c, 0, 0, 70, (0.20, 0.17, 0.14))
+    c.restore()
+
+
+def bg_river(c, st):
+    """Under a murky Amazon river: olive-brown water, faint light, a mud floor, and tree roots hanging in from the
+    bank at the top."""
+    T = st.T
+    fy = _water(c, st, (0.42, 0.48, 0.28), (0.18, 0.20, 0.10), rays=0.08, floor=((0.36, 0.28, 0.18), (0.22, 0.17, 0.10)),
+                bubbles=10)
+    c.set_line_cap(cairo.LINE_CAP_ROUND)
+    for i in range(8):
+        a = frac(math.sin((i + 1) * 12.9898 + 7) * 43758.5453)
+        bx = a * W
+        c.set_source_rgb(0.30, 0.22, 0.12)
+        c.set_line_width(14 - i % 3 * 3)
+        c.move_to(bx, -10)
+        c.curve_to(bx + 30, H * 0.12, bx - 40 + 10 * math.sin(T * 0.6 + i), H * 0.22, bx + 20, H * (0.26 + 0.05 * (i % 3)))
+        c.stroke()
+    for i in range(30):                                          # floating silt
+        a = frac(math.sin(i * 9.1) * 7531.3)
+        b = frac(math.sin(i * 3.7) * 3317.9)
+        circle(c, (a * W + T * 12) % W, b * fy, 3, (0.70, 0.66, 0.45), alpha=0.25)
+
+
 def dive_helmet(c, x, y, s, t):
     """A clear bubble helmet over Gus's head (centre x, y), so he can stand on the sea floor."""
     y = y + math.sin(t * 2.2) * 3 * s
@@ -643,7 +833,8 @@ def dive_helmet(c, x, y, s, t):
 
 BACKDROPS = {"sky": bg_sky, "ocean": bg_ocean, "desert": bg_desert, "forest": bg_forest, "night": bg_night,
              "lab": bg_lab, "city": bg_city, "snow": bg_snow,
-             "reef": bg_reef}
+             "reef": bg_reef, "seagrass": bg_seagrass, "deepsea": bg_deepsea, "coral": bg_coral, "kelp": bg_kelp,
+             "rubble": bg_rubble, "river": bg_river}
 
 
 @contextmanager

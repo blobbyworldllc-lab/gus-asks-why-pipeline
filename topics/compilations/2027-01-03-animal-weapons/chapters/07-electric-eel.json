@@ -13,8 +13,7 @@
   "The fish is stunned before the eel ever reaches it, then the eel gulps it down. The twist: the electric eel isn't an eel at all, it's a knifefish. That's how it knocks out a fish without touching it: the shock does the hitting."
  ],
  "stage": {
-  "theme": "forest",
-  "water_y": 430,
+  "theme": "river",
   "hook": {
    "gus_mood": "smile",
    "gus_arm": "shrug",
@@ -23,9 +22,9 @@
      "do": "enter",
      "id": "eel",
      "emoji": "draw:eel",
-     "x": 560,
-     "y": 970,
-     "size": 500,
+     "x": 1000,
+     "y": 551,
+     "size": 470,
      "at": 0.0
     },
     {
@@ -33,25 +32,25 @@
      "id": "eel",
      "text": "ELECTRIC EEL",
      "at": 0.0,
-     "dy": -130
+     "dy": -121
     },
     {
      "do": "note",
      "text": "HOW, WITHOUT TOUCHING?",
-     "x": 330,
-     "y": 460,
+     "x": 490,
+     "y": 300,
      "style": "question",
-     "size": 68,
-     "max_w": 480,
+     "size": 54,
+     "max_w": 520,
      "at": 0.0
     },
     {
      "do": "enter",
      "id": "fish",
      "emoji": "🐟",
-     "x": 920,
-     "y": 480,
-     "size": 180,
+     "x": 1640,
+     "y": 420,
+     "size": 176,
      "from": "right",
      "say": "fish"
     }
@@ -60,28 +59,33 @@
   "middle": {
    "beats": [
     {
+     "do": "untag",
+     "id": "eel",
+     "at": 1.0
+    },
+    {
      "do": "note",
      "text": "80 PERCENT ELECTRIC ORGANS",
-     "x": 610,
-     "y": 1320,
+     "x": 1200,
+     "y": 902,
      "style": "pop",
-     "size": 72,
-     "max_w": 600,
+     "size": 44,
+     "max_w": 1150,
      "say": "organs"
     },
     {
      "do": "panel",
      "kind": "eel_cells",
-     "step": "one",
-     "x": 290,
-     "y": 545,
-     "r": 190,
+     "x": 400,
+     "y": 405,
+     "r": 140,
      "dur": 3.0,
      "say": "cells",
      "point": [
-      600,
-      900
-     ]
+      1000,
+      680
+     ],
+     "step": "one"
     }
    ]
   },
@@ -91,16 +95,16 @@
     {
      "do": "panel",
      "kind": "eel_cells",
-     "step": "stack",
-     "x": 290,
-     "y": 545,
-     "r": 190,
+     "x": 400,
+     "y": 405,
+     "r": 140,
      "dur": 3.6,
      "say": "lined",
      "point": [
-      600,
-      900
-     ]
+      1000,
+      680
+     ],
+     "step": "stack"
     },
     {
      "do": "eyes",
@@ -110,11 +114,11 @@
     {
      "do": "note",
      "text": "CHARGES ADD UP",
-     "x": 610,
-     "y": 1320,
+     "x": 1200,
+     "y": 902,
      "style": "pop",
-     "size": 72,
-     "max_w": 560,
+     "size": 44,
+     "max_w": 1150,
      "say": "add"
     }
    ]
@@ -122,29 +126,42 @@
   "middle3": {
    "gus_mood": "smile",
    "gus_arm": "up",
+   "focus": [
+    1200,
+    600,
+    1.08
+   ],
    "beats": [
     {
      "do": "move",
      "id": "fish",
-     "x": 950,
-     "y": 580,
+     "x": 1420,
+     "y": 560,
      "say": "swims",
      "dur": 1.0
     },
     {
      "do": "zap",
      "id": "eel",
-     "say": "fires"
+     "say": "fires",
+     "to": "fish"
     },
     {
      "do": "note",
      "text": "860 VOLTS",
-     "x": 610,
-     "y": 1320,
+     "x": 1200,
+     "y": 902,
      "style": "pop",
-     "size": 90,
-     "max_w": 560,
+     "size": 44,
+     "max_w": 1150,
      "say": "volts"
+    },
+    {
+     "do": "dart",
+     "id": "eel",
+     "to": "fish",
+     "reach": 0.2,
+     "say": "hit"
     }
    ]
   },
@@ -155,11 +172,12 @@
     {
      "do": "move",
      "id": "fish",
-     "x": 950,
-     "y": 640,
-     "spin": 1,
+     "x": 1600,
+     "y": 620,
+     "spin": 0.5,
      "say": "stunned",
-     "dur": 1.0
+     "dur": 1.0,
+     "hop": 50
     },
     {
      "do": "swallow",
@@ -175,28 +193,40 @@
     {
      "do": "note",
      "text": "ISN'T AN EEL: A KNIFEFISH",
-     "x": 380,
-     "y": 640,
+     "x": 530,
+     "y": 266,
      "style": "pop",
-     "size": 72,
-     "max_w": 480,
+     "size": 46,
+     "max_w": 470,
      "say": "knifefish"
     },
     {
      "do": "note",
      "text": "THE SHOCK DOES THE HITTING",
-     "x": 610,
-     "y": 1360,
+     "x": 1200,
+     "y": 894,
      "style": "answer",
-     "size": 72,
-     "max_w": 560,
+     "size": 40,
+     "max_w": 1150,
      "say": "hitting"
+    },
+    {
+     "do": "squeeze",
+     "id": "eel",
+     "say": "knocks",
+     "dur": 1.0
+    },
+    {
+     "do": "eyes",
+     "id": "eel",
+     "say": "shock"
     }
    ]
-  }
+  },
+  "acting": true
  },
  "draw": {
-  "theme": "forest",
+  "theme": "river",
   "hook": {
    "emoji": "⚡",
    "question": "HOW, WITHOUT TOUCHING?"
@@ -236,5 +266,6 @@
   "payoff": 4
  },
  "chapter": true,
- "description": "How does an electric eel knock out a fish without touching it?"
+ "description": "How does an electric eel knock out a fish without touching it?",
+ "wide": true
 }

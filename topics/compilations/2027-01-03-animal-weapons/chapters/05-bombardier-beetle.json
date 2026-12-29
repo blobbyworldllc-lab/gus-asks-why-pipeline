@@ -8,9 +8,9 @@
  "lines": [
   "Slime stops a shark before it swallows. But what if a toad has already swallowed you? Why do toads throw up the bombardier beetle?",
   "The toad flicks out its tongue and gulps the beetle down whole. Game over? Not yet.",
-  "Inside the beetle are two tanks. One holds fuel, the other holds a trigger that sets it off.",
+  "Inside the beetle are two chambers. One stores the fuel, the other holds a trigger that sets it off.",
   "The beetle mixes them, and bang! A spray at 100 degrees Celsius blasts out in hundreds of pops every second, right inside the toad's stomach.",
-  "The toad throws the beetle back up, alive. In one study, 43 percent of swallowed beetles escaped like this. That's why toads throw it up: nobody wants a boiling bomb in their belly."
+  "The toad throws the beetle back up, alive. In one study, 43 percent of swallowed beetles escaped like this. No wonder toads throw it up: nobody wants a boiling bomb in their belly."
  ],
  "stage": {
   "theme": "forest",
@@ -22,18 +22,18 @@
      "do": "enter",
      "id": "toad",
      "emoji": "🐸",
-     "x": 640,
-     "y": 960,
-     "size": 460,
+     "x": 950,
+     "y": 551,
+     "size": 470,
      "at": 0.0
     },
     {
      "do": "enter",
      "id": "bug",
      "emoji": "🪲",
-     "x": 840,
-     "y": 560,
-     "size": 190,
+     "x": 1500,
+     "y": 600,
+     "size": 221,
      "at": 0.0
     },
     {
@@ -41,16 +41,16 @@
      "id": "bug",
      "text": "BOMBARDIER BEETLE",
      "at": 0.0,
-     "dy": -120
+     "dy": -143
     },
     {
      "do": "note",
      "text": "WHY THROW UP THE BEETLE?",
-     "x": 330,
-     "y": 460,
+     "x": 490,
+     "y": 300,
      "style": "question",
-     "size": 68,
-     "max_w": 480,
+     "size": 54,
+     "max_w": 520,
      "at": 0.0
     },
     {
@@ -58,12 +58,29 @@
      "id": "toad",
      "text": "TOAD",
      "say": "toad",
-     "dy": -190
+     "dy": -221
+    },
+    {
+     "do": "dart",
+     "id": "toad",
+     "to": "bug",
+     "reach": 0.3,
+     "say": "swallows"
     }
    ]
   },
   "middle": {
    "beats": [
+    {
+     "do": "untag",
+     "id": "bug",
+     "at": 1.0
+    },
+    {
+     "do": "untag",
+     "id": "toad",
+     "at": 1.0
+    },
     {
      "do": "swallow",
      "id": "bug",
@@ -83,11 +100,11 @@
     {
      "do": "note",
      "text": "GAME OVER?",
-     "x": 610,
-     "y": 1320,
+     "x": 1200,
+     "y": 902,
      "style": "pop",
-     "size": 80,
-     "max_w": 560,
+     "size": 44,
+     "max_w": 1150,
      "say": "game"
     },
     {
@@ -104,25 +121,25 @@
     {
      "do": "panel",
      "kind": "beetle_tanks",
-     "step": "tanks",
-     "x": 290,
-     "y": 545,
-     "r": 190,
+     "x": 400,
+     "y": 405,
+     "r": 140,
      "dur": 3.4,
-     "say": "tanks",
+     "say": "chambers",
      "point": [
-      640,
-      1010
-     ]
+      920,
+      740
+     ],
+     "step": "tanks"
     },
     {
      "do": "note",
      "text": "FUEL + TRIGGER",
-     "x": 610,
-     "y": 1320,
+     "x": 1200,
+     "y": 902,
      "style": "pop",
-     "size": 72,
-     "max_w": 560,
+     "size": 44,
+     "max_w": 1150,
      "say": "fuel"
     }
    ]
@@ -134,16 +151,16 @@
     {
      "do": "panel",
      "kind": "beetle_tanks",
-     "step": "mix",
-     "x": 290,
-     "y": 545,
-     "r": 190,
+     "x": 400,
+     "y": 405,
+     "r": 140,
      "dur": 2.6,
      "say": "mixes",
      "point": [
-      640,
-      1010
-     ]
+      920,
+      740
+     ],
+     "step": "mix"
     },
     {
      "do": "blast",
@@ -153,22 +170,34 @@
     {
      "do": "note",
      "text": "100 DEGREES",
-     "x": 610,
-     "y": 1320,
+     "x": 1200,
+     "y": 902,
      "style": "pop",
-     "size": 84,
-     "max_w": 560,
+     "size": 44,
+     "max_w": 1150,
      "say": "degrees"
     },
     {
      "do": "note",
      "text": "HUNDREDS OF POPS EVERY SECOND",
-     "x": 610,
-     "y": 1470,
+     "x": 530,
+     "y": 266,
      "style": "pop",
-     "size": 72,
-     "max_w": 620,
+     "size": 46,
+     "max_w": 470,
      "say": "pops"
+    },
+    {
+     "do": "squeeze",
+     "id": "toad",
+     "say": "degrees",
+     "dur": 1.6
+    },
+    {
+     "do": "bubbles",
+     "id": "toad",
+     "say": "pops",
+     "pop": "stomach"
     }
    ]
   },
@@ -179,34 +208,35 @@
     {
      "do": "spit",
      "id": "bug",
-     "x": 860,
-     "y": 620,
-     "hop": 220,
+     "x": 1500,
+     "y": 560,
+     "hop": 200,
      "say": "throws",
      "dur": 1.0
     },
     {
      "do": "note",
      "text": "43 PERCENT ESCAPED",
-     "x": 380,
-     "y": 640,
+     "x": 530,
+     "y": 266,
      "style": "pop",
-     "size": 72,
-     "max_w": 480,
+     "size": 46,
+     "max_w": 470,
      "say": "escaped"
     },
     {
      "do": "note",
      "text": "NOBODY WANTS A BOILING BOMB",
-     "x": 610,
-     "y": 1360,
+     "x": 1200,
+     "y": 894,
      "style": "answer",
-     "size": 72,
-     "max_w": 560,
+     "size": 40,
+     "max_w": 1150,
      "say": "nobody"
     }
    ]
-  }
+  },
+  "acting": true
  },
  "draw": {
   "theme": "forest",
@@ -248,5 +278,6 @@
   "payoff": 4
  },
  "chapter": true,
- "description": "Why do toads throw up the bombardier beetle?"
+ "description": "Why do toads throw up the bombardier beetle?",
+ "wide": true
 }

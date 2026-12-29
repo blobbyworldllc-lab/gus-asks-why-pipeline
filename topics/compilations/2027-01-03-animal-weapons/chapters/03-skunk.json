@@ -1,16 +1,16 @@
 {
- "title": "Why do hungry wolves leave the skunk alone?",
+ "title": "Why do hungry predators leave the skunk alone?",
  "tags": [
   "skunk",
   "animal defense",
   "smell"
  ],
  "lines": [
-  "Sticky tubes only work up close. The skunk says back off from far away, with a smell. Why do even hungry wolves leave the skunk alone?",
+  "Sticky tubes only work up close. The skunk says back off from far away, with a smell. Why do even hungry predators leave the skunk alone?",
   "A curious dog wanders too close. First the skunk warns it: it stamps its feet, hisses and lifts its tail.",
   "Under its tail are two scent glands, and muscles beside them let it aim, like a pair of water pistols.",
   "The dog doesn't listen, so the skunk fires: a stinking spray that hits up to 10 feet away!",
-  "The spray stings the eyes, and people can smell it up to 3.5 miles away. That's why hungry wolves leave the skunk alone: one meal isn't worth a face full of it."
+  "The spray stings the eyes, and people can smell it up to 3.5 miles away. So most predators stay away: one meal isn't worth a face full of it."
  ],
  "stage": {
   "theme": "night",
@@ -21,10 +21,10 @@
     {
      "do": "enter",
      "id": "skunk",
-     "emoji": "🦨",
-     "x": 520,
-     "y": 1010,
-     "size": 380,
+     "emoji": "draw:skunk",
+     "x": 900,
+     "y": 566,
+     "size": 442,
      "at": 0.0
     },
     {
@@ -32,26 +32,26 @@
      "id": "skunk",
      "text": "SKUNK",
      "at": 0.0,
-     "dy": -150
+     "dy": -182
     },
     {
      "do": "note",
      "text": "WHY LEAVE THE SKUNK ALONE?",
-     "x": 330,
-     "y": 460,
+     "x": 490,
+     "y": 300,
      "style": "question",
-     "size": 68,
-     "max_w": 480,
+     "size": 54,
+     "max_w": 520,
      "at": 0.0
     },
     {
      "do": "note",
      "text": "BACK OFF",
-     "x": 610,
-     "y": 1320,
+     "x": 1200,
+     "y": 902,
      "style": "pop",
-     "size": 72,
-     "max_w": 560,
+     "size": 44,
+     "max_w": 1150,
      "say": "back"
     }
    ]
@@ -59,12 +59,17 @@
   "middle": {
    "beats": [
     {
+     "do": "untag",
+     "id": "skunk",
+     "at": 1.0
+    },
+    {
      "do": "enter",
      "id": "dog",
      "emoji": "🐕",
-     "x": 880,
-     "y": 940,
-     "size": 300,
+     "x": 1560,
+     "y": 621,
+     "size": 338,
      "from": "right",
      "say": "dog"
     },
@@ -73,25 +78,31 @@
      "id": "dog",
      "text": "DOG",
      "say": "dog",
-     "dy": -140
+     "dy": -169
     },
     {
      "do": "move",
      "id": "skunk",
-     "x": 520,
-     "y": 1010,
-     "hop": 60,
+     "x": 900,
+     "y": 566,
+     "hop": 70,
      "say": "stamps",
-     "dur": 0.8
+     "dur": 0.6
+    },
+    {
+     "do": "act",
+     "id": "skunk",
+     "pose": "tailup",
+     "say": "lifts"
     },
     {
      "do": "note",
      "text": "STAMPS AND HISSES",
-     "x": 610,
-     "y": 1470,
+     "x": 1200,
+     "y": 902,
      "style": "pop",
-     "size": 72,
-     "max_w": 600,
+     "size": 44,
+     "max_w": 1150,
      "say": "hisses"
     }
    ]
@@ -102,22 +113,35 @@
     {
      "do": "note",
      "text": "TWO SCENT GLANDS",
-     "x": 610,
-     "y": 1320,
+     "x": 1200,
+     "y": 902,
      "style": "pop",
-     "size": 72,
-     "max_w": 560,
+     "size": 44,
+     "max_w": 1150,
      "say": "glands"
+    },
+    {
+     "do": "squeeze",
+     "id": "skunk",
+     "say": "muscles",
+     "dur": 1.4
     },
     {
      "do": "note",
      "text": "AIM LIKE WATER PISTOLS",
-     "x": 440,
-     "y": 600,
+     "x": 530,
+     "y": 266,
      "style": "pop",
-     "size": 64,
-     "max_w": 600,
+     "size": 46,
+     "max_w": 470,
      "say": "pistols"
+    },
+    {
+     "do": "dart",
+     "id": "skunk",
+     "to": "dog",
+     "reach": 0.08,
+     "say": "aim"
     }
    ]
   },
@@ -128,10 +152,14 @@
     {
      "do": "spray",
      "id": "skunk",
-     "x": 860,
-     "y": 900,
+     "x": 1500,
+     "y": 660,
      "color": "stink",
-     "say": "fires"
+     "say": "fires",
+     "from": [
+      -0.4,
+      -0.15
+     ]
     },
     {
      "do": "measure",
@@ -142,12 +170,21 @@
     {
      "do": "note",
      "text": "UP TO 10 FEET",
-     "x": 610,
-     "y": 1320,
+     "x": 1200,
+     "y": 902,
      "style": "pop",
-     "size": 84,
-     "max_w": 560,
+     "size": 44,
+     "max_w": 1150,
      "say": "feet"
+    },
+    {
+     "do": "move",
+     "id": "dog",
+     "x": 1630,
+     "y": 621,
+     "say": "hits",
+     "hop": 50,
+     "dur": 0.6
     }
    ]
   },
@@ -165,25 +202,26 @@
     {
      "do": "note",
      "text": "SMELL IT 3.5 MILES AWAY",
-     "x": 440,
-     "y": 620,
+     "x": 530,
+     "y": 266,
      "style": "pop",
-     "size": 64,
-     "max_w": 600,
+     "size": 46,
+     "max_w": 470,
      "say": "miles"
     },
     {
      "do": "note",
      "text": "ONE MEAL ISN'T WORTH IT",
-     "x": 610,
-     "y": 1360,
+     "x": 1200,
+     "y": 894,
      "style": "answer",
-     "size": 72,
-     "max_w": 560,
+     "size": 40,
+     "max_w": 1150,
      "say": "worth"
     }
    ]
-  }
+  },
+  "acting": true
  },
  "draw": {
   "theme": "night",
@@ -222,5 +260,6 @@
   "payoff": 4
  },
  "chapter": true,
- "description": "Why do hungry wolves leave the skunk alone?"
+ "description": "Why do hungry predators leave the skunk alone?",
+ "wide": true
 }

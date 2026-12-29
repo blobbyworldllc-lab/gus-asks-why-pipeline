@@ -1,0 +1,168 @@
+{
+ "title": "Which one would you want?",
+ "chapter": true,
+ "wide": true,
+ "lines": [
+  "Blood from the eyes, sticky tubes, a stink spray, a slime net and a boiling bomb.",
+  "A puffed-up balloon, an electric shock, an ink cloud, a water bullet and a super punch.",
+  "Which one would you want? Tell us in the comments."
+ ],
+ "stage": {
+  "theme": "sky",
+  "acting": true,
+  "hook": {
+   "gus_mood": "smile",
+   "gus_arm": "point",
+   "beats": [
+    {
+     "do": "enter",
+     "id": "liz",
+     "emoji": "draw:horned_lizard",
+     "x": 760,
+     "y": 470,
+     "size": 185,
+     "from": "pop",
+     "say": "blood"
+    },
+    {
+     "do": "enter",
+     "id": "cuc",
+     "emoji": "draw:sea_cucumber",
+     "x": 1010,
+     "y": 470,
+     "size": 185,
+     "from": "pop",
+     "say": "sticky"
+    },
+    {
+     "do": "enter",
+     "id": "skunk",
+     "emoji": "draw:skunk",
+     "x": 1260,
+     "y": 470,
+     "size": 185,
+     "from": "pop",
+     "say": "stink"
+    },
+    {
+     "do": "enter",
+     "id": "hag",
+     "emoji": "draw:hagfish",
+     "x": 1510,
+     "y": 470,
+     "size": 185,
+     "from": "pop",
+     "say": "slime"
+    },
+    {
+     "do": "enter",
+     "id": "bug",
+     "emoji": "🪲",
+     "x": 1760,
+     "y": 470,
+     "size": 185,
+     "from": "pop",
+     "say": "boiling"
+    }
+   ]
+  },
+  "middle": {
+   "beats": [
+    {
+     "do": "enter",
+     "id": "puff",
+     "emoji": "🐡",
+     "x": 760,
+     "y": 720,
+     "size": 185,
+     "from": "pop",
+     "say": "balloon"
+    },
+    {
+     "do": "enter",
+     "id": "eel",
+     "emoji": "draw:eel",
+     "x": 1010,
+     "y": 720,
+     "size": 185,
+     "from": "pop",
+     "say": "electric"
+    },
+    {
+     "do": "enter",
+     "id": "octo",
+     "emoji": "🐙",
+     "x": 1260,
+     "y": 720,
+     "size": 185,
+     "from": "pop",
+     "say": "ink"
+    },
+    {
+     "do": "enter",
+     "id": "fish",
+     "emoji": "draw:archerfish",
+     "x": 1510,
+     "y": 720,
+     "size": 185,
+     "from": "pop",
+     "say": "water"
+    },
+    {
+     "do": "enter",
+     "id": "shrimp",
+     "emoji": "draw:mantis_shrimp",
+     "x": 1760,
+     "y": 720,
+     "size": 185,
+     "from": "pop",
+     "say": "punch"
+    }
+   ]
+  },
+  "payoff": {
+   "gus_mood": "smile",
+   "gus_arm": "shrug",
+   "beats": [
+    {
+     "do": "note",
+     "text": "WHICH ONE WOULD YOU WANT?",
+     "x": 1200,
+     "y": 894,
+     "style": "answer",
+     "size": 40,
+     "max_w": 1150,
+     "say": "want"
+    },
+    {
+     "do": "note",
+     "text": "TELL US IN THE COMMENTS",
+     "x": 490,
+     "y": 300,
+     "style": "pop",
+     "size": 50,
+     "max_w": 520,
+     "say": "comments"
+    }
+   ]
+  }
+ },
+ "draw": {
+  "theme": "sky",
+  "hook": {
+   "emoji": "🦎",
+   "question": "WHICH ONE?"
+  },
+  "middle": {
+   "painter": "g_labels",
+   "emoji": "🦐",
+   "labels": [
+    "WHICH ONE"
+   ]
+  },
+  "payoff": {
+   "emoji": "🦐",
+   "answer": "WHICH ONE WOULD YOU WANT?"
+  }
+ }
+}

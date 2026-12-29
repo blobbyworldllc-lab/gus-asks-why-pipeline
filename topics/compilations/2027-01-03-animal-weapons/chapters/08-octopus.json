@@ -13,7 +13,7 @@
   "The seal bites the fake while the real octopus jets away. While it jets, one of its 3 hearts stops beating. That's why it squirts ink: the seal grabs a cloud."
  ],
  "stage": {
-  "theme": "reef",
+  "theme": "kelp",
   "hook": {
    "gus_mood": "smile",
    "gus_arm": "shrug",
@@ -22,9 +22,9 @@
      "do": "enter",
      "id": "octo",
      "emoji": "🐙",
-     "x": 540,
-     "y": 1000,
-     "size": 360,
+     "x": 800,
+     "y": 580,
+     "size": 416,
      "at": 0.0
     },
     {
@@ -32,26 +32,26 @@
      "id": "octo",
      "text": "OCTOPUS",
      "at": 0.0,
-     "dy": -150
+     "dy": -182
     },
     {
      "do": "note",
      "text": "WHY SQUIRT INK?",
-     "x": 330,
-     "y": 460,
+     "x": 490,
+     "y": 300,
      "style": "question",
-     "size": 68,
-     "max_w": 480,
+     "size": 54,
+     "max_w": 520,
      "at": 0.0
     },
     {
      "do": "note",
      "text": "CAN'T EVEN FIND IT",
-     "x": 610,
-     "y": 1320,
+     "x": 1200,
+     "y": 902,
      "style": "pop",
-     "size": 72,
-     "max_w": 560,
+     "size": 44,
+     "max_w": 1150,
      "say": "find"
     }
    ]
@@ -59,12 +59,17 @@
   "middle": {
    "beats": [
     {
+     "do": "untag",
+     "id": "octo",
+     "at": 1.0
+    },
+    {
      "do": "enter",
      "id": "seal",
      "emoji": "🦭",
-     "x": 880,
-     "y": 560,
-     "size": 300,
+     "x": 1700,
+     "y": 450,
+     "size": 338,
      "from": "top",
      "say": "seal"
     },
@@ -73,24 +78,24 @@
      "id": "seal",
      "text": "SEAL",
      "say": "hungry",
-     "dy": -130
+     "dy": -156
     },
     {
      "do": "dart",
      "id": "seal",
      "to": "octo",
      "say": "dives",
-     "reach": 0.4,
+     "reach": 0.6,
      "dur": 1.0
     },
     {
      "do": "note",
      "text": "NO SHELL, NO BONES",
-     "x": 610,
-     "y": 1320,
+     "x": 1200,
+     "y": 902,
      "style": "pop",
-     "size": 72,
-     "max_w": 560,
+     "size": 44,
+     "max_w": 1150,
      "say": "bones"
     }
    ]
@@ -107,19 +112,23 @@
     {
      "do": "spray",
      "id": "octo",
-     "x": 800,
-     "y": 720,
+     "x": 1230,
+     "y": 650,
      "color": "ink",
-     "say": "blasts"
+     "say": "blasts",
+     "from": [
+      0.0,
+      0.25
+     ]
     },
     {
      "do": "note",
      "text": "BLACK INK",
-     "x": 610,
-     "y": 1320,
+     "x": 1200,
+     "y": 902,
      "style": "pop",
-     "size": 80,
-     "max_w": 560,
+     "size": 44,
+     "max_w": 1150,
      "say": "ink"
     }
    ]
@@ -131,10 +140,10 @@
     {
      "do": "enter",
      "id": "fake",
-     "emoji": "🐙",
-     "x": 850,
-     "y": 860,
-     "size": 230,
+     "emoji": "draw:ink_blob",
+     "x": 1290,
+     "y": 614,
+     "size": 351,
      "from": "pop",
      "say": "blob"
     },
@@ -143,16 +152,16 @@
      "id": "fake",
      "text": "FAKE",
      "say": "fake",
-     "dy": -120
+     "dy": -156
     },
     {
      "do": "note",
      "text": "THE SIZE OF THE OCTOPUS",
-     "x": 610,
-     "y": 1320,
+     "x": 1200,
+     "y": 902,
      "style": "pop",
-     "size": 72,
-     "max_w": 600,
+     "size": 44,
+     "max_w": 1150,
      "say": "size"
     }
    ]
@@ -171,35 +180,49 @@
     {
      "do": "exit",
      "id": "octo",
-     "to": "top",
+     "to": "left",
      "say": "jets",
-     "dur": 1.2
+     "dur": 1.4
     },
     {
      "do": "note",
      "text": "ONE OF ITS 3 HEARTS STOPS",
-     "x": 380,
-     "y": 640,
+     "x": 530,
+     "y": 266,
      "style": "pop",
-     "size": 72,
-     "max_w": 480,
+     "size": 46,
+     "max_w": 470,
      "say": "hearts"
     },
     {
      "do": "note",
      "text": "THE SEAL GRABS A CLOUD",
-     "x": 610,
-     "y": 1360,
+     "x": 1200,
+     "y": 894,
      "style": "answer",
-     "size": 72,
-     "max_w": 560,
+     "size": 40,
+     "max_w": 1150,
      "say": "cloud"
+    },
+    {
+     "do": "squeeze",
+     "id": "fake",
+     "say": "squirts",
+     "dur": 1.0
+    },
+    {
+     "do": "dart",
+     "id": "seal",
+     "to": "fake",
+     "reach": 0.3,
+     "say": "grabs"
     }
    ]
-  }
+  },
+  "acting": true
  },
  "draw": {
-  "theme": "ocean",
+  "theme": "kelp",
   "hook": {
    "emoji": "🐙",
    "question": "WHY SQUIRT INK?"
@@ -242,5 +265,6 @@
   "payoff": 4
  },
  "chapter": true,
- "description": "Why does an octopus squirt ink?"
+ "description": "Why does an octopus squirt ink?",
+ "wide": true
 }

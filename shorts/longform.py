@@ -22,6 +22,7 @@ import textwrap
 from pathlib import Path
 
 W, H, FPS = 1920, 1080, 30
+UW, UH = 3840, 2160          # owner rule 2026-12-29: long videos in 4K (16:9 MainVideo), after approval (upscale)
 FADE = 0.4
 
 
@@ -205,6 +206,113 @@ def build(chapters: list[dict], intro: str, outro: str, title: str, out_dir: Pat
     _run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", "-movflags", "+faststart", str(mp4)])
     thumb = thumbnail(out_dir / "thumb.png", style.get("thumb_title", title), Path(chapters[0]["video"]) if chapters else None,
                       style)
+    return {"mp4": str(mp4), "thumb": str(thumb), "chapters": marks, "seconds": round(seconds(mp4), 1)}
+
+
+XFADE = 0.4                  # s: one chapter dissolves into the next (film)
+
+
+def segment(video: Path, out: Path, fade: bool = True) -> float:
+    """A wide (16:9) drawn scene as it is (with a short fade in and out unless fade=False), re-encoded so all
+    segments join cleanly."""
+    dur = seconds(video)
+    fades = f",fade=t=in:st=0:d={FADE},fade=t=out:st={dur - FADE:.3f}:d={FADE}" if fade else ""
+    _run(["ffmpeg", "-y", "-i", str(video), "-filter_complex",
+          f"[0:v]scale={W}:{H},setsar=1{fades},format=yuv420p[v];"
+          f"[0:a]aresample=48000,aformat=channel_layouts=stereo[a]",
+          "-map", "[v]", "-map", "[a]", "-r", str(FPS), "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+          "-c:a", "aac", "-b:a", "160k", str(out)])
+    return dur
+
+
+def upscale(src: Path, out: Path, size: tuple = (UW, UH)) -> Path:
+    """Owner 2026-12-29: render fast, then upscale the approved video to 4K with a free tool (ffmpeg lanczos).
+    Long videos 3840 x 2160; Shorts pass size=(2160, 3840). Sound is copied as is."""
+    w, h = size
+    _run(["ffmpeg", "-y", "-i", str(src), "-vf", f"scale={w}:{h}:flags=lanczos,setsar=1", "-c:v", "libx264",
+          "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", str(out)])
+    return out
+
+
+def collage(path: Path, frames: list[tuple[Path, float]], words: str, style: dict) -> Path:
+    """1280x720 thumbnail: three action frames side by side, a few huge words across the bottom."""
+    from PIL import Image, ImageDraw
+    img = Image.new("RGB", (1280, 720), style.get("bg", (20, 24, 40)))
+    w = 1280 // max(1, len(frames))
+    for i, (video, t, *cx) in enumerate(frames):      # cx: where the action is (0..1); cx[1]: zoom in
+        fr = path.with_name(f"_thumb{i}.png")
+        try:
+            _run(["ffmpeg", "-y", "-ss", f"{t:.2f}", "-i", str(video), "-frames:v", "1", str(fr)])
+            f = Image.open(fr).convert("RGB")
+            if len(cx) == 4:                                               # a box (fractions): one hero shot
+                W0, H0 = f.size
+                f = f.crop((int(cx[0] * W0), int(cx[1] * H0), int(cx[2] * W0), int(cx[3] * H0)))
+                f = f.resize((w, 720))
+                cx = []
+            else:
+                f = f.crop((0, int(f.height * 0.2), f.width, f.height))   # below the burned-in captions
+            if len(cx) > 1 and cx[1] > 1:                                  # a close-up on the action
+                zw, zh = int(f.width / cx[1]), int(f.height / cx[1])
+                x0 = max(0, min(f.width - zw, int(f.width * cx[0] - zw / 2)))
+                f = f.crop((x0, f.height - zh, x0 + zw, f.height))
+            f = f.resize((int(f.width * 720 / f.height), 720))
+            left = max(0, min(f.width - w, int(f.width * (cx[0] if cx else 0.5)) - w // 2))
+            img.paste(f.crop((left, 0, left + w, 720)), (i * w, 0))
+        except (subprocess.CalledProcessError, OSError):
+            pass
+    d = ImageDraw.Draw(img)
+    for i in range(1, len(frames)):
+        d.line([(i * w, 0), (i * w, 720)], fill=(255, 255, 255), width=8)
+    f = _font(style.get("font_bold"), 104)
+    lines = _wrap(d, words.upper(), f, 1220)[:2]               # one hero frame and a short line: keep it short
+    if len(frames) == 1:                                         # hero shot: words over the sky, no black band
+        y = 34
+        for ln in lines:
+            tw = d.textlength(ln, font=f)
+            d.text(((1280 - tw) / 2, y), ln, font=f, fill=style.get("accent", (255, 196, 0)), stroke_width=10,
+                   stroke_fill=(0, 0, 0))
+            y += 118
+        img.save(path)
+        return path
+    y = 720 - 40 - len(lines) * 118
+    d.rectangle([0, y - 20, 1280, 720], fill=(0, 0, 0))
+    for ln in lines:
+        tw = d.textlength(ln, font=f)
+        d.text(((1280 - tw) / 2, y), ln, font=f, fill=style.get("accent", (255, 196, 0)))
+        y += 118
+    img.save(path)
+    return path
+
+
+def film(scenes: list[dict], out_dir: Path, thumb_frames: list[tuple[Path, float]], thumb_words: str,
+         style: dict) -> dict:
+    """One continuous animated film from wide drawn scenes (owner 2026-12-29: "not a copy of the shorts joined
+    together"): no title cards; each scene starts a YouTube chapter. scenes: [{"title", "video"}]."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    segs, durs, marks, t = [], [], [], 0.0
+    for i, sc in enumerate(scenes):
+        segs.append(out_dir / f"s{i:03d}.mp4")
+        marks.append((int(t), sc["title"]))
+        durs.append(segment(Path(sc["video"]), segs[-1], fade=False))
+        t += durs[-1] - XFADE
+    mp4 = out_dir / "long.mp4"
+    # reviewers 2026-12-29: a fade through black between chapters read as a black flash. Each chapter dissolves
+    # straight into the next one instead (a short crossfade of picture and sound).
+    fv, fa, prev_v, prev_a, off = [], [], "[0:v]", "[0:a]", 0.0
+    for i in range(1, len(segs)):
+        off += durs[i - 1] - XFADE
+        fv.append(f"{prev_v}[{i}:v]xfade=transition=fade:duration={XFADE}:offset={off:.3f}[v{i}]")
+        fa.append(f"{prev_a}[{i}:a]acrossfade=d={XFADE}[a{i}]")
+        prev_v, prev_a = f"[v{i}]", f"[a{i}]"
+    cmd = ["ffmpeg", "-y"]
+    for x in segs:
+        cmd += ["-i", str(x)]
+    if len(segs) > 1:
+        cmd += ["-filter_complex", ";".join(fv + fa), "-map", prev_v, "-map", prev_a]
+    cmd += ["-r", str(FPS), "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
+            "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(mp4)]
+    _run(cmd)
+    thumb = collage(out_dir / "thumb.png", thumb_frames, thumb_words, style)
     return {"mp4": str(mp4), "thumb": str(thumb), "chapters": marks, "seconds": round(seconds(mp4), 1)}
 
 

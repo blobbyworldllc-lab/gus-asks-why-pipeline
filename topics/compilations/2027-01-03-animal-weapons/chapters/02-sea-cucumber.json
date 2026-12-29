@@ -13,7 +13,7 @@
   "While the crab fights the sticky mess, the sea cucumber crawls away and grows new tubes in a few weeks. That's why it shoots out its insides: losing some parts beats being eaten."
  ],
  "stage": {
-  "theme": "reef",
+  "theme": "seagrass",
   "hook": {
    "gus_mood": "smile",
    "gus_arm": "shrug",
@@ -22,9 +22,9 @@
      "do": "enter",
      "id": "cuc",
      "emoji": "draw:sea_cucumber",
-     "x": 640,
-     "y": 1000,
-     "size": 420,
+     "x": 1150,
+     "y": 551,
+     "size": 470,
      "at": 0.0
     },
     {
@@ -32,42 +32,47 @@
      "id": "cuc",
      "text": "SEA CUCUMBER",
      "at": 0.0,
-     "dy": -120
+     "dy": -143
     },
     {
      "do": "note",
      "text": "WHY SHOOT OUT THEIR INSIDES?",
-     "x": 330,
-     "y": 460,
+     "x": 490,
+     "y": 300,
      "style": "question",
-     "size": 68,
-     "max_w": 480,
+     "size": 54,
+     "max_w": 520,
      "at": 0.0
     },
     {
      "do": "enter",
      "id": "crab",
      "emoji": "🦀",
-     "x": 860,
+     "x": 720,
      "y": 560,
-     "size": 280,
-     "from": "right",
+     "size": 299,
+     "from": "left",
      "say": "next"
     },
     {
      "do": "note",
      "text": "AND LIVES",
-     "x": 610,
-     "y": 1320,
+     "x": 1200,
+     "y": 902,
      "style": "pop",
-     "size": 72,
-     "max_w": 560,
+     "size": 44,
+     "max_w": 1150,
      "say": "lives"
     }
    ]
   },
   "middle": {
    "beats": [
+    {
+     "do": "untag",
+     "id": "cuc",
+     "at": 1.0
+    },
     {
      "do": "bite",
      "id": "crab",
@@ -78,11 +83,11 @@
     {
      "do": "note",
      "text": "NO TEETH, CAN'T RUN",
-     "x": 610,
-     "y": 1320,
+     "x": 1200,
+     "y": 902,
      "style": "pop",
-     "size": 72,
-     "max_w": 560,
+     "size": 44,
+     "max_w": 1150,
      "say": "teeth"
     },
     {
@@ -90,6 +95,14 @@
      "id": "cuc",
      "say": "squeezes",
      "dur": 1.6
+    },
+    {
+     "do": "move",
+     "id": "cuc",
+     "x": 1195,
+     "y": 551,
+     "say": "run",
+     "dur": 1.1
     }
    ]
   },
@@ -97,32 +110,34 @@
    "gus_arm": "point",
    "beats": [
     {
-     "do": "ooze",
+     "do": "tubes",
      "id": "cuc",
+     "to": "crab",
+     "from_dx": -0.45,
      "say": "shoot",
      "dur": 2.2
     },
     {
      "do": "panel",
      "kind": "cucumber_tubes",
-     "x": 300,
-     "y": 560,
-     "r": 190,
-     "dur": 3.4,
+     "x": 400,
+     "y": 405,
+     "r": 140,
+     "dur": 3.2,
      "say": "pump",
      "point": [
-      400,
-      1000
+      960,
+      700
      ]
     },
     {
      "do": "note",
      "text": "20 TIMES LONGER",
-     "x": 610,
-     "y": 1320,
+     "x": 1200,
+     "y": 902,
      "style": "pop",
-     "size": 80,
-     "max_w": 560,
+     "size": 44,
+     "max_w": 1150,
      "say": "longer"
     }
    ]
@@ -132,17 +147,17 @@
     {
      "do": "goo",
      "id": "crab",
-     "r": 0.9,
+     "r": 0.7,
      "say": "glue"
     },
     {
      "do": "note",
      "text": "STICKY IN UNDER 10 SECONDS",
-     "x": 610,
-     "y": 1320,
+     "x": 1200,
+     "y": 902,
      "style": "pop",
-     "size": 72,
-     "max_w": 600,
+     "size": 44,
+     "max_w": 1150,
      "say": "seconds"
     }
    ]
@@ -154,36 +169,43 @@
     {
      "do": "move",
      "id": "cuc",
-     "x": 580,
-     "y": 1010,
+     "x": 1450,
+     "y": 551,
      "say": "crawls",
-     "dur": 1.8
+     "dur": 2.0
     },
     {
      "do": "note",
      "text": "NEW TUBES IN A FEW WEEKS",
-     "x": 380,
-     "y": 640,
+     "x": 530,
+     "y": 266,
      "style": "pop",
-     "size": 72,
-     "max_w": 480,
+     "size": 46,
+     "max_w": 470,
      "say": "weeks"
     },
     {
      "do": "note",
      "text": "BEATS BEING EATEN",
-     "x": 610,
-     "y": 1360,
+     "x": 1200,
+     "y": 894,
      "style": "answer",
-     "size": 72,
-     "max_w": 560,
+     "size": 40,
+     "max_w": 1150,
      "say": "beats"
+    },
+    {
+     "do": "ooze",
+     "id": "cuc",
+     "say": "shoots",
+     "dur": 1.2
     }
    ]
-  }
+  },
+  "acting": true
  },
  "draw": {
-  "theme": "ocean",
+  "theme": "seagrass",
   "hook": {
    "emoji": "🦀",
    "question": "SHOOTS ITS INSIDES?"
@@ -223,5 +245,6 @@
   "payoff": 4
  },
  "chapter": true,
- "description": "Why do some sea cucumbers shoot out their insides?"
+ "description": "Why do some sea cucumbers shoot out their insides?",
+ "wide": true
 }
