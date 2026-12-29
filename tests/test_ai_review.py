@@ -4,11 +4,13 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from scripts_lookup import find_script  # noqa: E402
 
 
 def _queued(name):
-    """A queued script by its topic name: the daily run renumbers queue files (12-x.json can become 26-x.json)."""
-    return next((ROOT / "topics" / "queue").glob(f"*-{name}.json"))
+    """A real script by topic name: queued first, then posted (see scripts_lookup)."""
+    return find_script(name)
 sys.path.insert(0, str(ROOT / "topics"))
 import ai_review  # noqa: E402
 import gates  # noqa: E402
