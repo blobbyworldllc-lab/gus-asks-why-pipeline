@@ -19,6 +19,7 @@ from __future__ import annotations
 import json
 import subprocess
 import textwrap
+import math
 from pathlib import Path
 
 W, H, FPS = 1920, 1080, 30
@@ -284,17 +285,111 @@ def collage(path: Path, frames: list[tuple[Path, float]], words: str, style: dic
     return path
 
 
+STING = {"intro": 2.9, "transition": 1.7, "outro": 4.2}     # s: music.py's sting lengths
+
+
+def _frame_png(video: Path, out: Path, last: bool = False) -> Path:
+    """One frame of a scene (its first, or its last) as a background for a bumper."""
+    at = ["-sseof", "-0.1"] if last else ["-ss", "0.05"]
+    _run(["ffmpeg", "-y", *at, "-i", str(video), "-frames:v", "1", "-vf", f"scale={W}:{H},gblur=sigma=22", str(out)])   # soft: its words are not readable yet
+    return out
+
+
+def bumper(kind: str, bg: Path, out: Path, n: int = 0) -> float:
+    """A short music bumper (owner 2026-12-29: intro music at the start and end, music-only transitions between
+    chapters, never music under the narration). Drawn like the film: the scene behind it, softly dimmed, and
+    Gus or the chapter's number acting on top. The camera stays still; only the drawings move.
+    kind: "intro" (Gus pops up with a big question mark), "transition" (the next chapter's number), "outro" (Gus
+    waves goodbye). Returns its length in seconds."""
+    import subprocess
+    import sys as _sys
+    import cairo
+    import numpy as np
+    here = Path(__file__).resolve().parent
+    _sys.path[:0] = [str(here), str(here.parent / "codeart")]
+    import music
+    import draw as D
+    audio = {"intro": music.intro, "outro": music.outro}.get(kind, lambda: music.transition(n))()
+    dur = len(audio) / music.SR
+    wav = out.with_suffix(".wav")
+    import soundfile as sf
+    sf.write(wav, audio, music.SR)
+    bgs = cairo.ImageSurface.create_from_png(str(bg))
+    surf = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H)
+    c = cairo.Context(surf)
+    nf = int(round(dur * FPS))
+    p = subprocess.Popen(["ffmpeg", "-y", "-f", "rawvideo", "-pix_fmt", "bgra", "-s", f"{W}x{H}", "-r", str(FPS),
+                          "-i", "-", "-i", str(wav), "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+                          "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-ac", "2",
+                          "-shortest", str(out)], stdin=subprocess.PIPE, stderr=subprocess.DEVNULL)
+    for f in range(nf):
+        t = f / FPS
+        c.set_source_surface(bgs, 0, 0)
+        c.paint()
+        dim = min(1.0, t / 0.25, max(0.0, (dur - t) / 0.3)) if kind == "transition" else min(1.0, t / 0.3)
+        c.set_source_rgba(0.05, 0.07, 0.12, 0.45 * dim)
+        c.paint()
+        if kind == "transition":
+            k = D.back_out(min(1.0, max(0.0, (t - 0.25) / 0.35)))
+            out_k = min(1.0, max(0.0, (t - (dur - 0.35)) / 0.35))
+            y = H / 2 - 40 - D.ease(out_k) * (H / 2 + 260)              # pops in, holds, then rises away
+            r = 175 * k
+            if r > 1:
+                c.save()
+                c.translate(W / 2, y)
+                c.rotate(0.06 * math.sin(t * 5) * (1 - out_k))
+                c.arc(0, 0, r, 0, 2 * math.pi)
+                c.set_source_rgb(*D.YELLOW)
+                c.fill_preserve()
+                c.set_source_rgb(*D.INK)
+                c.set_line_width(14 * k)
+                c.stroke()
+                D.text(c, str(n), 0, 78 * k, 230 * k, fill=D.INK, stroke=D.INK, sw=1)
+                c.restore()
+        else:
+            inn = D.back_out(min(1.0, t / 0.6))
+            leave = D.ease(min(1.0, max(0.0, (t - (dur - 0.5)) / 0.5))) if kind == "intro" else 0.0
+            gx, gy = W / 2, H / 2 - 60 + (1 - inn) * 700 + leave * 900
+            D.gus(c, gx, gy, 1.25, t=t, mood="wow" if kind == "intro" else "smile",
+                  arm="up" if kind == "intro" else "down", wave=(math.sin(t * 9) * 0.5 + 0.5) if kind == "outro" else 0.0)
+            if kind == "intro":                                         # a big question mark bounces above Gus
+                qk = D.back_out(min(1.0, max(0.0, (t - 0.5) / 0.4)))
+                D.text(c, "?", gx + 230, gy - 210 + 10 * math.sin(t * 7), 220 * qk, fill=D.YELLOW, sw=16)
+        p.stdin.write(bytes(surf.get_data()))
+    p.stdin.close()
+    p.wait()
+    return seconds(out)
+
+
 def film(scenes: list[dict], out_dir: Path, thumb_frames: list[tuple[Path, float]], thumb_words: str,
-         style: dict) -> dict:
+         style: dict, stings: bool = False) -> dict:
     """One continuous animated film from wide drawn scenes (owner 2026-12-29: "not a copy of the shorts joined
     together"): no title cards; each scene starts a YouTube chapter. scenes: [{"title", "video"}]."""
     out_dir.mkdir(parents=True, exist_ok=True)
     segs, durs, marks, t = [], [], [], 0.0
+    last = len(scenes) - 1
     for i, sc in enumerate(scenes):
+        # stings (owner 2026-12-29): a music bumper before the intro, a music-only number card before each
+        # chapter, and a music bumper after the outro. The chapter mark starts at its card.
+        if stings and i == 0:
+            segs.append(out_dir / "b_intro.mp4")
+            durs.append(bumper("intro", _frame_png(Path(sc["video"]), out_dir / "b_intro.png"), segs[-1]))
+            marks.append((0, sc["title"]))
+            t += durs[-1] - XFADE
+        elif stings and 0 < i < last:
+            segs.append(out_dir / f"b{i:03d}.mp4")
+            durs.append(bumper("transition", _frame_png(Path(sc["video"]), out_dir / f"b{i:03d}.png"), segs[-1], i))
+            marks.append((int(t), sc["title"]))
+            t += durs[-1] - XFADE
+        else:
+            marks.append((int(t), sc["title"]))
         segs.append(out_dir / f"s{i:03d}.mp4")
-        marks.append((int(t), sc["title"]))
         durs.append(segment(Path(sc["video"]), segs[-1], fade=False))
         t += durs[-1] - XFADE
+        if stings and i == last:
+            segs.append(out_dir / "b_outro.mp4")
+            durs.append(bumper("outro", _frame_png(Path(sc["video"]), out_dir / "b_outro.png", last=True), segs[-1]))
+            t += durs[-1] - XFADE
     mp4 = out_dir / "long.mp4"
     # reviewers 2026-12-29: a fade through black between chapters read as a black flash. Each chapter dissolves
     # straight into the next one instead (a short crossfade of picture and sound).

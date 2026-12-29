@@ -6,8 +6,8 @@
   "why"
  ],
  "lines": [
-  "The octopus fires ink to escape. The archerfish fires water to hunt. How does the archerfish hit a bug 5 feet away... with nothing but water?",
-  "It presses its tongue into a groove in its mouth... and makes a tiny water pipe.",
+  "How does the archerfish hit a bug 5 feet away... with nothing but water? This little fish is a sharpshooter.",
+  "It presses its tongue into a groove in its mouth, and makes a tiny water pipe.",
   "Then it snaps its gill flaps shut. The water comes out slow, then faster... so the back of the jet catches up to the front and they join into one big blob!",
   "Fire! Smack! The heavy blob hits the bug at 9 miles an hour, about as fast as a bike. The bug drops onto the water, and the fish swims over and gulps it down. That's how it hunts with water: its mouth is a water gun."
  ],
@@ -76,34 +76,9 @@
      "at": 0.0
     },
     {
-     "do": "enter",
-     "id": "octo",
-     "emoji": "🐙",
-     "x": 1720,
-     "y": 697,
-     "size": 195,
-     "from": "right",
-     "say": "octopus"
-    },
-    {
-     "do": "spray",
-     "id": "octo",
-     "x": 1990,
-     "y": 640,
-     "color": "ink",
-     "say": "ink"
-    },
-    {
-     "do": "exit",
-     "id": "octo",
-     "to": "right",
-     "say": "escape",
-     "dur": 0.6
-    },
-    {
      "do": "squeeze",
      "id": "fish",
-     "say": "hunt",
+     "say": "sharpshooter",
      "dur": 1.0
     }
    ]

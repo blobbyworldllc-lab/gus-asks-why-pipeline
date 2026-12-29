@@ -6,11 +6,11 @@
   "river"
  ],
  "lines": [
-  "Puffing up is a shield. This next fish carries a weapon you can't even see. How does the electric eel knock out a fish without touching it?",
+  "How does an electric eel knock out a fish without even touching it? Fun fact first: it isn't even an eel. It's a kind of knifefish!",
   "About 80 percent of its body is electric organs, packed with stacks of special cells.",
   "Each cell makes only a tiny charge. But they're lined up like batteries in a flashlight, so the charges add up.",
-  "When a fish swims close, the eel fires them all at once: the strongest kind can hit 860 volts!",
-  "The fish is stunned before the eel ever reaches it, then the eel gulps it down. The twist: the electric eel isn't an eel at all, it's a knifefish. That's how it knocks out a fish without touching it: the shock does the hitting."
+  "When a fish swims close, the eel fires them all at once: the strongest kind hits up to 860 volts! That's way more than a wall socket.",
+  "The fish is stunned before the eel ever reaches it. Then... gulp. That's how it knocks out a fish without touching it: the shock does the hitting."
  ],
  "stage": {
   "theme": "river",
@@ -53,6 +53,16 @@
      "size": 176,
      "from": "right",
      "say": "fish"
+    },
+    {
+     "do": "note",
+     "text": "ISN'T AN EEL: A KNIFEFISH",
+     "x": 1200,
+     "y": 902,
+     "style": "pop",
+     "size": 44,
+     "max_w": 1150,
+     "say": "knifefish"
     }
    ]
   },
@@ -161,7 +171,7 @@
      "id": "eel",
      "to": "fish",
      "reach": 0.2,
-     "say": "hit"
+     "say": "hits"
     }
    ]
   },
@@ -187,18 +197,8 @@
       0.5,
       0.0
      ],
-     "say": "gulps",
+     "say": "gulp",
      "dur": 1.2
-    },
-    {
-     "do": "note",
-     "text": "ISN'T AN EEL: A KNIFEFISH",
-     "x": 530,
-     "y": 266,
-     "style": "pop",
-     "size": 46,
-     "max_w": 470,
-     "say": "knifefish"
     },
     {
      "do": "note",

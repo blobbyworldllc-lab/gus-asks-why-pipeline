@@ -3,9 +3,9 @@
  "chapter": true,
  "wide": true,
  "lines": [
-  "Blood from the eyes, sticky tubes, a stink spray, a slime net and a boiling bomb.",
-  "A puffed-up balloon, an electric shock, an ink cloud, a water bullet and a super punch.",
-  "Which one would you want? Tell us in the comments."
+  "Blood from the eyes, sticky tubes, a stink spray, a slime net, and a boiling bomb.",
+  "A balloon that's too big to bite, an electric shock, an ink cloud, a water bullet, and a super punch.",
+  "So which one would you want? Tell me in the comments, and subscribe for next week's ten!"
  ],
  "stage": {
   "theme": "sky",
@@ -25,6 +25,11 @@
      "say": "blood"
     },
     {
+     "do": "eyes",
+     "say": "eyes",
+     "id": "liz"
+    },
+    {
      "do": "enter",
      "id": "cuc",
      "emoji": "draw:sea_cucumber",
@@ -33,6 +38,12 @@
      "size": 185,
      "from": "pop",
      "say": "sticky"
+    },
+    {
+     "do": "squeeze",
+     "say": "tubes",
+     "dur": 0.9,
+     "id": "cuc"
     },
     {
      "do": "enter",
@@ -45,6 +56,12 @@
      "say": "stink"
     },
     {
+     "do": "act",
+     "pose": "tailup",
+     "say": "spray",
+     "id": "skunk"
+    },
+    {
      "do": "enter",
      "id": "hag",
      "emoji": "draw:hagfish",
@@ -55,6 +72,12 @@
      "say": "slime"
     },
     {
+     "do": "goo",
+     "r": 0.5,
+     "say": "net",
+     "id": "hag"
+    },
+    {
      "do": "enter",
      "id": "bug",
      "emoji": "🪲",
@@ -63,6 +86,11 @@
      "size": 185,
      "from": "pop",
      "say": "boiling"
+    },
+    {
+     "do": "blast",
+     "say": "bomb",
+     "id": "bug"
     }
    ]
   },
@@ -79,6 +107,12 @@
      "say": "balloon"
     },
     {
+     "do": "squeeze",
+     "say": "big",
+     "dur": 1.0,
+     "id": "puff"
+    },
+    {
      "do": "enter",
      "id": "eel",
      "emoji": "draw:eel",
@@ -87,6 +121,11 @@
      "size": 185,
      "from": "pop",
      "say": "electric"
+    },
+    {
+     "do": "eyes",
+     "say": "shock",
+     "id": "eel"
     },
     {
      "do": "enter",
@@ -99,6 +138,12 @@
      "say": "ink"
     },
     {
+     "do": "squeeze",
+     "say": "cloud",
+     "dur": 0.9,
+     "id": "octo"
+    },
+    {
      "do": "enter",
      "id": "fish",
      "emoji": "draw:archerfish",
@@ -109,6 +154,12 @@
      "say": "water"
     },
     {
+     "do": "squeeze",
+     "say": "bullet",
+     "dur": 0.8,
+     "id": "fish"
+    },
+    {
      "do": "enter",
      "id": "shrimp",
      "emoji": "draw:mantis_shrimp",
@@ -116,7 +167,13 @@
      "y": 720,
      "size": 185,
      "from": "pop",
-     "say": "punch"
+     "say": "super"
+    },
+    {
+     "do": "act",
+     "pose": "cock",
+     "say": "punch",
+     "id": "shrimp"
     }
    ]
   },
@@ -136,7 +193,7 @@
     },
     {
      "do": "note",
-     "text": "TELL US IN THE COMMENTS",
+     "text": "TELL ME IN THE COMMENTS",
      "x": 490,
      "y": 300,
      "style": "pop",

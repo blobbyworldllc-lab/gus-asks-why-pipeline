@@ -50,6 +50,27 @@ fix the code. Tests in tests/ pin most of them.
    about upscaling to 4K"): videos render at the drawn size (1080p, `UHD_SCALE` 1) and only an approved video is
    upscaled to 4K with free ffmpeg lanczos (`shorts/longform.py::upscale`); `codeart/layout.py` keeps text out of
    the Shorts UI zones and, on 16:9, 10% in from every edge.
+12. **Music only between the talking, and light** (owner 2026-12-29: "an intro music at the start and end, and in
+   between some transitions ... I don't want music when you're talking"; "enticing, but not too overbearing or
+   overjarring"). Long films get a music bumper before the intro, a music-only number card before each chapter and
+   a bumper after the outro (`shorts/longform.py::bumper`, plan `"stings": true`). Never music under narration.
+   The music is written as code (`shorts/music.py`): an original tune, ours to use in monetized videos with no
+   licence or Content ID claim, soft plucks and a gentle kick, peak -8 dBFS and about 8 LU quieter than the voice.
+13. **Characters act like characters, not shaking pictures** (owner 2026-12-29 on the horned lizard: "the
+   animations are like shaking and trying to show if as if they are moving, but it results in repetition").
+   Main characters are LIVING (`codeart/topics/stage.py::LIVING`): jointed legs that step, a tail that sways, a
+   head that looks round, blinks, displays (push-ups, sniffing, panting), on a schedule that never repeats the
+   same way. They never scoot back and forth or wobble on the spot; their limb motion is what the acting gate
+   counts. New drawn animals are built this way.
+14. **Narration sounds like a person who's excited to tell you** (owner 2026-12-29: "It should look that human
+   feel, that freshness, how cool it is"). Short spoken sentences, a few asides and reactions ("Nope, not scary
+   enough", "Splat!"), one light fun fact where it fits, never a formal or listy tone, never slower.
+15. **One film feeds the long video and the Shorts** (owner 2026-12-29: "if we make one videos like this, then we
+   can split those out into shorts"). The default flow is: build the weekly long film first, with every chapter a
+   standalone story (its own "Why" hook in the first line, its own payoff, no bridge line to the chapter before;
+   the transitions are the music cards). Each chapter can later be cut into a 9:16 Short by re-rendering the
+   same chapter script in the vertical layout (the beats are layout-independent; text stays in both formats'
+   safe zones). Don't plan separate Shorts and long videos for the same story.
 
 ## Owner feedback is baked in (owner 2026-12-28: "how can we make sure this is baked into every video?")
 - `FEEDBACK_CHECKLIST.md` lists every note the owner has given and the check that enforces it (Auto = code

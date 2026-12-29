@@ -6,11 +6,11 @@
   "smell"
  ],
  "lines": [
-  "Sticky tubes only work up close. The skunk says back off from far away, with a smell. Why do even hungry predators leave the skunk alone?",
-  "A curious dog wanders too close. First the skunk warns it: it stamps its feet, hisses and lifts its tail.",
-  "Under its tail are two scent glands, and muscles beside them let it aim, like a pair of water pistols.",
-  "The dog doesn't listen, so the skunk fires: a stinking spray that hits up to 10 feet away!",
-  "The spray stings the eyes, and people can smell it up to 3.5 miles away. So most predators stay away: one meal isn't worth a face full of it."
+  "Why do even hungry predators leave the skunk alone? It's small, it's slow, and it doesn't really fight. But it has a secret weapon under its tail.",
+  "A curious dog sneaks up behind it. First the skunk warns it: it stamps its feet, hisses, and lifts its tail. In skunk, that means: last chance, buddy!",
+  "Under its tail are two scent glands, and muscles let it aim them, like a pair of water pistols.",
+  "The dog doesn't listen. So the skunk fires backwards: a stinking spray that hits up to 10 feet away!",
+  "It stings the eyes, and people can smell it up to 3.5 miles away. So most predators stay away: one meal isn't worth a face full of that."
  ],
  "stage": {
   "theme": "night",
@@ -22,7 +22,7 @@
      "do": "enter",
      "id": "skunk",
      "emoji": "draw:skunk",
-     "x": 900,
+     "x": 1320,
      "y": 566,
      "size": 442,
      "at": 0.0
@@ -46,13 +46,13 @@
     },
     {
      "do": "note",
-     "text": "BACK OFF",
+     "text": "SECRET WEAPON",
      "x": 1200,
      "y": 902,
      "style": "pop",
      "size": 44,
      "max_w": 1150,
-     "say": "back"
+     "say": "weapon"
     }
    ]
   },
@@ -67,10 +67,10 @@
      "do": "enter",
      "id": "dog",
      "emoji": "🐕",
-     "x": 1560,
-     "y": 621,
-     "size": 338,
-     "from": "right",
+     "x": 700,
+     "y": 628,
+     "size": 325,
+     "from": "left",
      "say": "dog"
     },
     {
@@ -82,12 +82,38 @@
     },
     {
      "do": "move",
+     "id": "dog",
+     "x": 780,
+     "y": 628,
+     "say": "sneaks",
+     "dur": 1.0
+    },
+    {
+     "do": "move",
      "id": "skunk",
-     "x": 900,
+     "x": 1320,
      "y": 566,
-     "hop": 70,
+     "hop": 60,
      "say": "stamps",
-     "dur": 0.6
+     "dur": 0.4
+    },
+    {
+     "do": "move",
+     "id": "skunk",
+     "x": 1320,
+     "y": 566,
+     "hop": 60,
+     "say": "feet",
+     "dur": 0.4
+    },
+    {
+     "do": "move",
+     "id": "skunk",
+     "x": 1320,
+     "y": 566,
+     "hop": 40,
+     "say": "hisses",
+     "dur": 0.4
     },
     {
      "do": "act",
@@ -104,6 +130,16 @@
      "size": 44,
      "max_w": 1150,
      "say": "hisses"
+    },
+    {
+     "do": "note",
+     "text": "LAST CHANCE, BUDDY!",
+     "x": 530,
+     "y": 266,
+     "style": "pop",
+     "size": 46,
+     "max_w": 470,
+     "say": "chance"
     }
    ]
   },
@@ -152,13 +188,13 @@
     {
      "do": "spray",
      "id": "skunk",
-     "x": 1500,
-     "y": 660,
+     "x": 790,
+     "y": 610,
      "color": "stink",
      "say": "fires",
      "from": [
-      -0.4,
-      -0.15
+      -0.42,
+      -0.18
      ]
     },
     {
@@ -180,8 +216,8 @@
     {
      "do": "move",
      "id": "dog",
-     "x": 1630,
-     "y": 621,
+     "x": 700,
+     "y": 628,
      "say": "hits",
      "hop": 50,
      "dur": 0.6
@@ -195,7 +231,7 @@
     {
      "do": "exit",
      "id": "dog",
-     "to": "right",
+     "to": "left",
      "say": "stings",
      "dur": 1.2
     },

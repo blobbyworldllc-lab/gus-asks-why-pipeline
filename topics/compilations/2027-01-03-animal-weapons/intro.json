@@ -3,10 +3,10 @@
  "chapter": true,
  "wide": true,
  "lines": [
-  "Ten animals, ten weapons that sound made up, and every one is real.",
-  "This lizard fires blood out of its eyes, straight at a coyote's face.",
-  "And it's only number one.",
-  "By number ten, a shrimp throws a punch faster than you can blink."
+  "Ten animals. Ten weapons that sound totally made up. And every single one is real.",
+  "This little lizard fires blood out of its eyes, right into a coyote's face.",
+  "And that's only number one.",
+  "By number ten, a shrimp throws a punch faster than you can blink. Let's go!"
  ],
  "stage": {
   "theme": "sky",
@@ -63,22 +63,22 @@
      "do": "exit",
      "id": "puff",
      "to": "top",
-     "say": "lizard",
-     "dur": 0.6
+     "say": "little",
+     "dur": 0.5
     },
     {
      "do": "exit",
      "id": "octo",
      "to": "top",
-     "say": "lizard",
-     "dur": 0.6
+     "say": "little",
+     "dur": 0.5
     },
     {
      "do": "exit",
      "id": "bug",
      "to": "top",
-     "say": "lizard",
-     "dur": 0.6
+     "say": "little",
+     "dur": 0.5
     },
     {
      "do": "enter",
@@ -98,15 +98,19 @@
      "y": 640,
      "size": 300,
      "from": "right",
-     "say": "coyote's"
+     "say": "lizard"
     },
     {
      "do": "spray",
      "id": "liz",
-     "x": 1380,
-     "y": 620,
+     "x": 1420,
+     "y": 575,
      "color": "blood",
-     "say": "fires"
+     "say": "fires",
+     "from": [
+      0.47,
+      -0.09
+     ]
     }
    ]
   },
