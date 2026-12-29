@@ -1550,54 +1550,135 @@ def _long_fish(c, x, y, size, a, T, top, belly, wig=1.0):
     return pts
 
 
+def _long_body(c, x, y, size, a, T, top, belly, L=1.05, thick=0.11, wig=1.0, head=0.06):
+    """A long wiggling body (head right) in the fish style: spine points, one outline, a soft top-to-belly gradient
+    and a wet shine along the back. Returns (spine points, half-widths)."""
+    Lp = size * L
+    pts, ws = [], []
+    for i in range(25):
+        u = i / 24
+        pts.append((x - Lp / 2 + Lp * u, y + wig * size * 0.07 * math.sin(u * 7 - T * 5) * (1 - u * 0.6)))
+        ws.append(size * (0.012 + thick * min(1.0, u / 0.7) ** 0.7) * (1.0 if u < 0.9 else 1 - 0.35 * ((u - 0.9) / 0.1) ** 2))
+    c.move_to(pts[0][0], pts[0][1] - ws[0])
+    for (px, py), w in zip(pts[1:], ws[1:]):
+        c.line_to(px, py - w)
+    hx, hy = pts[-1]
+    c.curve_to(hx + size * 0.09, hy - ws[-1], hx + size * 0.09, hy + ws[-1], hx, hy + ws[-1])
+    for (px, py), w in reversed(list(zip(pts, ws))):
+        c.line_to(px, py + w)
+    c.close_path()
+    _fill(c, None, a.alpha, OUT, (0, y - size * 0.14, 0, y + size * 0.14, top, belly))
+    c.set_source_rgba(1, 1, 1, 0.35 * a.alpha)                  # the wet shine along the back
+    c.set_line_width(size * 0.018)
+    c.set_line_cap(cairo.LINE_CAP_ROUND)
+    c.move_to(pts[4][0], pts[4][1] - ws[4] * 0.55)
+    for (px, py), w in list(zip(pts, ws))[5:21]:
+        c.line_to(px, py - w * 0.55)
+    c.stroke()
+    return pts, ws
+
+
 def _eel(c, x, y, size, rot, a, T):
-    """An electric eel (a knifefish): long, dark olive with an orange belly; a row of power cells down its body
-    lights up tail to head on "eyes" (charging) and blazes on "zap"."""
+    """An electric eel (a knifefish, not a true eel), side-on facing right, drawn like the fish he liked: a very
+    long, round, dark grey-brown body, a flat broad head with a big orange-yellow throat and belly up front, tiny
+    eyes, a wide mouth, and one long ribbon fin running under the body to the tail tip that ripples as it swims (it
+    has no tail fin or back fin). A row of power cells down its body lights up tail to head on "eyes" (charging) and
+    blazes on "zap"."""
+    al = a.alpha
     c.save()
-    pts = _long_fish(c, x, y, size, a, T, (0.30, 0.32, 0.22), (0.95, 0.55, 0.20))
+    pts0 = []
+    Lp = size * 1.3
+    for i in range(25):                                         # the ribbon fin under the body, drawn first
+        u = i / 24
+        pts0.append((x - Lp / 2 + Lp * u, y + size * 0.07 * math.sin(u * 7 - T * 5) * (1 - u * 0.6)))
+    c.move_to(pts0[0][0] - size * 0.03, pts0[0][1])
+    for i in range(1, 21):
+        px, py = pts0[i]
+        u = i / 24
+        c.line_to(px, py + size * (0.012 + 0.085 * min(1.0, u / 0.7) ** 0.7)
+                  + size * (0.035 + 0.012 * math.sin(T * 14 - i * 1.1)) * min(1.0, 3 * u + 0.4)
+                  * clamp((0.84 - u) * 6))
+    c.line_to(pts0[20][0], pts0[20][1])
+    c.close_path()
+    _fill(c, (0.55, 0.40, 0.28), al, 5)
+    pts, ws = _long_body(c, x, y, size, a, T, (0.24, 0.24, 0.22), (0.40, 0.33, 0.26), L=1.3, thick=0.085,
+                         head=0.075)
+    hx, hy = pts[-1]
+    c.move_to(pts[14][0], pts[14][1] + ws[14])                  # orange-yellow throat and belly at the front
+    c.curve_to(pts[18][0], pts[18][1] + ws[18] * 0.3, pts[21][0], pts[21][1] + ws[21] * 0.1,
+               hx + size * 0.075, hy + ws[-1] * 0.3)
+    c.line_to(hx, hy + ws[-1])
+    for i in range(23, 13, -1):
+        c.line_to(pts[i][0], pts[i][1] + ws[i])
+    c.close_path()
+    g = cairo.LinearGradient(0, hy, 0, hy + ws[-1])
+    g.add_color_stop_rgba(0, 0.98, 0.62, 0.22, al)
+    g.add_color_stop_rgba(1, 1.0, 0.84, 0.40, al)
+    c.set_source(g)
+    c.fill()
     n = 16
-    for i in range(n):
-        px, py = pts[3 + i]
+    for i in range(n):                                          # the power cells down the body
+        px, py = pts[2 + i]
         lit = 0.15
         if a.glow >= 0:
             lit = clamp(a.glow * 1.6 * n - i)
         if a.zap >= 0:
             lit = 1.0
         c.save()
-        c.translate(px, py + size * 0.01)
-        _rr(c, -size * 0.022, -size * 0.035, size * 0.044, size * 0.07, size * 0.015)
-        c.set_source_rgba(lerp(0.55, 1.0, lit), lerp(0.55, 0.95, lit), lerp(0.40, 0.35, lit), a.alpha)
+        c.translate(px, py + size * 0.012)
+        _rr(c, -size * 0.019, -size * 0.03, size * 0.038, size * 0.06, size * 0.014)
+        c.set_source_rgba(lerp(0.42, 1.0, lit), lerp(0.40, 0.95, lit), lerp(0.34, 0.35, lit), al)
         c.fill()
         c.restore()
         if lit > 0.5:
             glow(c, px, py, size * 0.08, BOLT, 0.35 * lit)
-    hx, hy = pts[-1]
-    circle(c, hx - size * 0.04, hy - size * 0.035, size * 0.025, (1, 1, 1), alpha=a.alpha, stroke=INK, lw=3)
-    circle(c, hx - size * 0.035, hy - size * 0.035, size * 0.012, INK, alpha=a.alpha)
-    c.move_to(hx + size * 0.06, hy + size * 0.02)          # mouth
-    c.line_to(hx, hy + size * 0.03)
-    c.set_source_rgba(*INK, a.alpha)
+    c.move_to(hx + size * 0.075, hy + size * 0.022)             # the wide mouth
+    c.curve_to(hx + size * 0.05, hy + size * 0.04, hx - size * 0.01, hy + size * 0.04, hx - size * 0.03, hy + size * 0.03)
+    c.set_source_rgba(*INK, al)
     c.set_line_width(4)
     c.stroke()
+    _eye(c, hx + size * 0.02, hy - size * 0.032, size * 0.03, al, look=(0.3, 0.0), blink=_blinking(a, T))
     c.restore()
 
 
 def _hagfish(c, x, y, size, rot, a, T):
-    """A hagfish: a long, pinkish-grey, slimy, eel-shaped fish with a row of slime pores and whiskers at the
-    front."""
+    """A hagfish, side-on facing right, drawn like the fish he liked: a long, soft, pinkish-grey, eel-shaped body
+    with a wet shine, no jaws and no side fins, a low fin fold that wraps the tail into a flat paddle, a row of white
+    slime pores along the side, two small pale eye spots under the skin, and four pairs of short feelers round a
+    round mouth that wriggle as it searches."""
+    al = a.alpha
     c.save()
-    pts = _long_fish(c, x, y, size, a, T, (0.80, 0.55, 0.58), (0.95, 0.80, 0.78), wig=1.3)
-    for i in range(3, 22, 2):                               # slime pores
+    Lp = size * 1.1
+    tx = x - Lp / 2
+    ty = y + 1.3 * size * 0.07 * math.sin(-T * 5)
+    c.move_to(tx + size * 0.24, ty - size * 0.02)               # the fin fold round the tail: a flat paddle
+    c.curve_to(tx + size * 0.08, ty - size * 0.07, tx - size * 0.05, ty - size * 0.06, tx - size * 0.06, ty)
+    c.curve_to(tx - size * 0.05, ty + size * 0.06, tx + size * 0.08, ty + size * 0.08, tx + size * 0.24, ty + size * 0.03)
+    c.close_path()
+    _fill(c, (0.86, 0.66, 0.66), al, 5)
+    pts, ws = _long_body(c, x, y, size, a, T, (0.78, 0.52, 0.56), (0.96, 0.84, 0.80), L=1.1, thick=0.09, wig=1.3,
+                         head=0.065)
+    for i in range(4, 22, 2):                                   # the white slime pores
         px, py = pts[i]
-        circle(c, px, py + size * 0.06, size * 0.012, (0.55, 0.30, 0.35), alpha=a.alpha)
+        circle(c, px, py + ws[i] * 0.45, size * 0.012, (1, 1, 1), alpha=al, stroke=(0.62, 0.36, 0.40), lw=2)
     hx, hy = pts[-1]
-    c.set_source_rgba(*INK, a.alpha)
-    c.set_line_width(4)
-    for k in (-1, 0, 1):                                    # whiskers
-        c.move_to(hx + size * 0.06, hy + k * size * 0.02)
-        c.line_to(hx + size * 0.13, hy + k * size * 0.05 + size * 0.01 * math.sin(T * 5 + k))
+    for k_ in range(4):                                         # four pairs of short feelers round the mouth
+        ang = -0.75 + 0.5 * k_ + 0.15 * math.sin(T * 6 + k_ * 1.3)
+        bx, by = hx + size * 0.075, hy + size * (k_ - 1.5) * 0.022
+        ex, ey = bx + math.cos(ang) * size * 0.07, by + math.sin(ang) * size * 0.07
+        c.move_to(bx, by)
+        c.line_to(ex, ey)
+        c.set_source_rgba(*INK, al)
+        c.set_line_width(9)
+        c.set_line_cap(cairo.LINE_CAP_ROUND)
+        c.stroke_preserve()
+        c.set_source_rgba(0.92, 0.70, 0.70, al)
+        c.set_line_width(5)
         c.stroke()
-    circle(c, hx - size * 0.04, hy - size * 0.03, size * 0.018, INK, alpha=a.alpha)
+    circle(c, hx + size * 0.075, hy + size * 0.012, size * 0.016, (0.40, 0.18, 0.22), alpha=al)   # round mouth
+    circle(c, hx + size * 0.015, hy - size * 0.03, size * 0.016, (0.97, 0.90, 0.88), alpha=al,
+           stroke=(0.62, 0.36, 0.40), lw=2)                     # a small pale eye spot under the skin
+    circle(c, hx + size * 0.019, hy - size * 0.031, size * 0.007, (0.35, 0.22, 0.24), alpha=al)
     c.restore()
 
 
@@ -2717,55 +2798,91 @@ def _toad(c, x, y, size, rot, a, T):
 
 
 def _seal(c, x, y, size, rot, a, T):
-    """A grey seal swimming, facing right: a sleek torpedo body with dark spots, flippers that paddle, a rear
-    flipper fan that sweeps, big black eyes, whiskers, and a mouth that opens to bite."""
+    """A harbour seal swimming, facing right, drawn like the fish he liked: a plump, smooth torpedo body in soft
+    grey with dark spots and a pale belly, a ROUND head with a short dog-like snout, big dark eyes with a shine,
+    nostrils and whiskers, small front flippers with claws that paddle, and two rear flippers that sweep together
+    like a fan. Its mouth opens to bite."""
     k = size / 360.0
     al = a.alpha
     t = a.t_now or T
+    top, bel, dark = (0.56, 0.58, 0.62), (0.88, 0.88, 0.86), (0.36, 0.38, 0.42)
     c.save()
     c.translate(x, y)
     c.scale(k, k)
-    sw = math.sin(t * 5) * 0.4
-    c.save()
-    c.translate(-130, 0)
+    sw = math.sin(t * 5) * 0.35
+    c.save()                                                    # two rear flippers sweep together
+    c.translate(-140, 4)
     c.rotate(sw)
     for s_ in (-1, 1):
         c.move_to(0, 0)
-        c.curve_to(-30, s_ * 10, -60, s_ * 40, -70, s_ * 30)
-        c.curve_to(-50, s_ * 10, -30, 0, 0, 0)
-        _fill(c, (0.42, 0.44, 0.48), al, 5)
+        c.curve_to(-26, s_ * 8, -50, s_ * 22, -78, s_ * 34)
+        c.curve_to(-70, s_ * 18, -74, s_ * 4, -82, s_ * 2)
+        c.curve_to(-50, s_ * 2, -24, s_ * 6, 0, s_ * 12)
+        c.close_path()
+        _fill(c, None, al, 5, (0, -30, 0, 30, dark, top))
     c.restore()
-    c.move_to(-140, 0)                                         # body
-    c.curve_to(-100, -64, 80, -70, 150, -16)
-    c.curve_to(170, 0, 170, 20, 150, 26)
-    c.curve_to(80, 70, -100, 60, -140, 0)
+    pf = math.sin(t * 6) * 0.45
+    c.save()                                                    # far front flipper
+    c.translate(44, 24)
+    c.rotate(0.9 + pf)
+    c.move_to(-8, 0)
+    c.curve_to(-18, 30, -20, 56, -6, 62)
+    c.curve_to(10, 58, 14, 30, 10, 0)
+    _fill(c, dark, al, 5)
+    c.restore()
+    c.move_to(-146, 4)                                          # one smooth body that swells into the head
+    c.curve_to(-100, -52, 0, -64, 60, -52)
+    c.curve_to(96, -66, 150, -60, 168, -24)
+    c.curve_to(176, -8, 172, 10, 160, 18)
+    c.curve_to(130, 38, 100, 44, 60, 50)
+    c.curve_to(0, 64, -110, 50, -146, 4)
     c.close_path()
-    _fill(c, None, al, OUT, (0, -70, 0, 60, (0.58, 0.60, 0.64), (0.82, 0.83, 0.85)))
-    for (sx_, sy_, sr) in ((-60, -30, 8), (-20, -40, 6), (20, -30, 7), (-90, -10, 6), (50, -36, 5)):
-        circle(c, sx_, sy_, sr, (0.40, 0.42, 0.46), alpha=al)
-    pf = math.sin(t * 6) * 0.5
-    c.save()
-    c.translate(40, 30)
-    c.rotate(0.6 + pf)
-    c.move_to(0, 0)
-    c.curve_to(-20, 30, -30, 60, -10, 66)
-    c.curve_to(10, 60, 16, 30, 0, 0)
-    _fill(c, (0.44, 0.46, 0.50), al, 5)
+    _fill(c, None, al, OUT, (0, -64, 0, 60, top, bel))
+    c.set_source_rgba(1, 1, 1, 0.30 * al)                       # wet shine along the back
+    c.set_line_width(9)
+    c.set_line_cap(cairo.LINE_CAP_ROUND)
+    c.move_to(-90, -34)
+    c.curve_to(-40, -54, 20, -56, 70, -48)
+    c.stroke()
+    for (sx_, sy_, sr) in ((-70, -18, 7), (-36, -32, 6), (-6, -14, 7), (24, -34, 5), (-100, -4, 5), (44, -18, 5),
+                           (-54, 4, 4), (10, 8, 4)):
+        circle(c, sx_, sy_, sr, dark, alpha=al)
+    pf2 = math.sin(t * 6 + 1.2) * 0.45
+    c.save()                                                    # near front flipper, with little claws
+    c.translate(70, 30)
+    c.rotate(0.55 + pf2)
+    c.move_to(-12, 0)
+    c.curve_to(-24, 34, -24, 62, -6, 70)
+    c.curve_to(14, 66, 18, 34, 14, 0)
+    _fill(c, None, al, 5, (0, 0, 0, 70, top, dark))
+    for j in range(3):
+        c.move_to(-10 + j * 8, 64)
+        c.line_to(-12 + j * 8, 74)
+        c.set_source_rgba(*INK, al)
+        c.set_line_width(3)
+        c.stroke()
     c.restore()
     bite = a.snap
-    c.move_to(150, 8)                                          # mouth
-    c.line_to(120, 12 + 12 * bite)
+    c.move_to(171, 6)                                           # mouth, opens to bite
+    c.curve_to(158, 14 + 12 * bite, 144, 16 + 12 * bite, 134, 10 + 6 * bite)
     c.set_source_rgba(*INK, al)
     c.set_line_width(5)
     c.stroke()
-    circle(c, 160, -4, 8, INK, alpha=al)
-    for j in range(3):
-        c.move_to(140, 4 + j * 6)
-        c.line_to(180, -6 + j * 10)
-        c.set_line_width(2)
+    c.move_to(150, -6)                                          # the muzzle pad
+    c.curve_to(160, -16, 176, -10, 172, 4)
+    c.set_source_rgba(*bel, al)
+    c.set_line_width(14)
+    c.stroke()
+    circle(c, 170, -12, 6, INK, alpha=al)                       # nostril
+    c.set_source_rgba(*INK, al)
+    c.set_line_width(2.5)
+    for j in range(3):                                          # whiskers
+        c.move_to(156, 0 + j * 5)
+        c.line_to(196, -10 + j * 10)
         c.stroke()
-    _eye(c, 112, -28, 16, al, look=(0.35, 0.05), blink=_blinking(a, T))
+    _eye(c, 126, -30, 19, al, look=(0.35, 0.05), blink=_blinking(a, T), iris=(0.25, 0.20, 0.18))
     c.restore()
+
 
 
 def _snail(c, x, y, size, rot, a, T):
@@ -2914,154 +3031,251 @@ LIVING_PTS = {"horned_lizard": lambda a, T: _liz_geom(a, T)["pts"], "coyote": la
 
 
 def _skunk(c, x, y, size, rot, a, T):
-    """A skunk, side view facing right: black body with a white stripe, a big bushy tail that lifts straight up
-    (act pose "tailup") before it sprays."""
+    """A striped skunk, side view facing right, drawn like the fish he liked: a round, glossy black body on short
+    legs, a small head with a pointed snout, a black nose, small round ears, a white blaze down the forehead, a thick
+    white stripe that runs from the head and splits into two down the back, and a huge fluffy black-and-white tail.
+    The tail lies back and lifts straight up (act pose "tailup") before it sprays; the head looks round and it blinks."""
     k = size / 360.0
+    al = a.alpha
     up = a.pose_k if a.pose == "tailup" else 0.0
+    blk, blk2, wht = (0.20, 0.20, 0.24), (0.07, 0.07, 0.09), (0.98, 0.98, 0.97)
     c.save()
     c.translate(x, y)
     c.scale(k, k)
-    c.set_source_rgba(0.10, 0.10, 0.12, a.alpha)
-    c.set_line_width(18)
+    c.save()                                                    # a soft shadow on the ground
+    c.translate(0, 100)
+    c.scale(1.0, 0.13)
+    c.arc(0, 0, 150, 0, 2 * math.pi)
+    c.set_source_rgba(0, 0, 0, 0.16 * al)
+    c.fill()
+    c.restore()
     c.set_line_cap(cairo.LINE_CAP_ROUND)
-    for lx in (-70, -40, 50, 80):
+    for lx, far in ((-62, 1), (54, 1), (-86, 0), (76, 0)):      # short legs, the far ones a shade lighter
+        c.set_line_width(30)
+        c.set_source_rgba(*INK, al)
         c.move_to(lx, 30)
-        c.line_to(lx, 95)
+        c.line_to(lx + 4, 92)
         c.stroke()
-    c.save()                                                # tail: lies back, then swings straight up
-    c.translate(-110, -10)
-    c.rotate(lerp(-0.25, -1.45, ease(up)) + 0.05 * math.sin(T * 3))
-    c.move_to(0, 0)
-    c.curve_to(-60, -40, -160, -30, -200, 20)
-    c.curve_to(-150, 70, -60, 60, 0, 30)
+        c.set_line_width(20)
+        c.set_source_rgba(*(blk if far else blk2), al)
+        c.move_to(lx, 30)
+        c.line_to(lx + 4, 92)
+        c.stroke()
+    tail_a = lerp(0.55, 1.45, ease(up)) + 0.06 * math.sin(T * 3)
+    c.save()                                                    # the huge fluffy tail, behind the body
+    c.translate(-112, -6)
+    c.rotate(tail_a)
+    c.scale(0.82, -0.9)
+    c.move_to(0, 18)
+    for i in range(9):                                          # a fluffy top edge
+        u = (i + 1) / 9
+        c.curve_to(-22 * u * 9 / 9 - 10, -30 - 40 * math.sin(math.pi * u * 0.9),
+                   -26 * (i + 1) + 8, -44 - 46 * math.sin(math.pi * u * 0.9),
+                   -26 * (i + 1), -26 - 38 * math.sin(math.pi * u * 0.9))
+    c.curve_to(-262, 0, -250, 40, -220, 46)
+    c.curve_to(-160, 64, -70, 58, 0, 40)
     c.close_path()
-    c.set_source_rgba(0.12, 0.12, 0.14, a.alpha)
-    c.fill_preserve()
-    c.set_source_rgba(*INK, a.alpha)
-    c.set_line_width(6)
-    c.stroke()
-    c.move_to(-10, 8)
-    c.curve_to(-70, -15, -140, -10, -185, 18)
-    c.set_source_rgba(0.96, 0.96, 0.96, a.alpha)
-    c.set_line_width(14)
-    c.stroke()
+    g = cairo.LinearGradient(0, -80, 0, 60)
+    g.add_color_stop_rgba(0, *blk, al)
+    g.add_color_stop_rgba(1, *blk2, al)
+    _fill(c, None, al, OUT, (0, -80, 0, 60, blk, blk2))
+    c.move_to(-6, 6)                                            # white fur down the middle of the tail
+    c.curve_to(-70, -40, -170, -48, -238, 8)
+    c.curve_to(-180, -16, -80, -10, -6, 26)
+    c.close_path()
+    c.set_source_rgba(*wht, al)
+    c.fill()
     c.restore()
-    c.save()
-    c.scale(1, 0.55)
-    c.arc(0, 0, 125, 0, 2 * math.pi)
-    c.set_source_rgba(0.12, 0.12, 0.14, a.alpha)
-    c.fill_preserve()
-    c.set_source_rgba(*INK, a.alpha)
-    c.set_line_width(10)
-    c.stroke()
+    c.move_to(-128, 10)                                         # the round body
+    c.curve_to(-128, -78, 96, -92, 132, -18)
+    c.curve_to(150, 30, 90, 56, 0, 56)
+    c.curve_to(-90, 56, -128, 44, -128, 10)
+    c.close_path()
+    _fill(c, None, al, OUT, (0, -90, 0, 56, blk, blk2))
+    c.move_to(118, -46)                                         # the white stripe that splits in two down the back
+    c.curve_to(60, -80, -20, -84, -122, -18)
+    c.curve_to(-60, -62, 20, -60, 70, -44)
+    c.curve_to(20, -46, -40, -36, -118, 6)
+    c.curve_to(-40, -52, 60, -68, 118, -46)
+    c.close_path()
+    c.set_source_rgba(*wht, al)
+    c.fill()
+    hd = 0.06 * math.sin(T * 1.4)
+    c.save()                                                    # the head
+    c.translate(132, -24)
+    c.rotate(hd)
+    for ex_ in (-14, 8):                                        # small round ears
+        circle(c, ex_, -44, 15, blk2, alpha=al, stroke=INK, lw=OUT)
+        circle(c, ex_, -44, 7, (0.45, 0.36, 0.40), alpha=al)
+    c.move_to(-40, 6)                                           # head with a pointed snout
+    c.curve_to(-40, -50, 30, -56, 54, -14)
+    c.curve_to(70, 0, 88, 4, 90, 14)
+    c.curve_to(86, 28, 40, 34, 0, 30)
+    c.curve_to(-30, 28, -40, 20, -40, 6)
+    c.close_path()
+    _fill(c, None, al, OUT, (0, -50, 0, 34, blk, blk2))
+    c.move_to(-26, -44)                                         # the white blaze down the forehead
+    c.curve_to(10, -50, 50, -26, 70, 2)
+    c.curve_to(44, -14, 10, -26, -26, -44)
+    c.set_source_rgba(*wht, al)
+    c.fill()
+    circle(c, 90, 12, 9, INK, alpha=al)                         # nose
+    circle(c, 87, 9, 3, (1, 1, 1), alpha=0.6 * al)
+    _eye(c, 26, -10, 15, al, look=(0.35, 0.05), blink=_blinking(a, T))
     c.restore()
-    c.move_to(130, -40)                                     # the white stripe from nose to tail
-    c.curve_to(60, -80, -40, -75, -120, -30)
-    c.set_source_rgba(0.96, 0.96, 0.96, a.alpha)
-    c.set_line_width(22)
-    c.stroke()
-    circle(c, 140, -30, 48, (0.12, 0.12, 0.14), alpha=a.alpha, stroke=INK, lw=6)
-    circle(c, 185, -20, 10, INK, alpha=a.alpha)
-    circle(c, 150, -42, 8, (1, 1, 1), alpha=a.alpha)
     c.restore()
+
 
 
 def _mantis_shrimp(c, x, y, size, rot, a, T):
-    """A peacock mantis shrimp, side view facing right: a long segmented green body that ripples as it swims, legs
-    that paddle, a tail fan that flexes, eyes on stalks that swivel on their own, two flicking antennae, and a
-    jointed striking club. The club folds at rest, cocks back and locks (act "cock", or the crouch before a kick)
-    and is flung straight out on a strike."""
+    """A peacock mantis shrimp, side view facing right, drawn like the fish he liked: ONE smooth, shrimp-shaped
+    body in bright green that tapers back to the tail, with a hard shell plate over the head and thin bands across
+    the tail end, a fan-shaped tail with blue and orange paddles and eye spots, orange walking legs and swimming legs
+    that paddle in a wave, two orange flap-like feelers (antennal scales), two thin antennae that flick, big round
+    eyes on stalks that swivel on their own, and the pink-red striking club folded under its head. The club folds at
+    rest, cocks back and locks (act "cock", or the crouch before a kick) and is flung straight out on a strike."""
     k = size / 360.0
+    al = a.alpha
     strike = clamp(abs(a.dx) / max(1.0, a.size * 0.3)) if a.dx else 0.0
     cock = max(a.pose_k if a.pose == "cock" else 0.0, a.wind[0] if a.wind else 0.0) * (1 - strike)
     swim = 1.0 if a.moving or a.ax or a.ay else 0.0
     ph = a.step if a.step is not None else T * 3
+    green, green2, orange, blue = (0.30, 0.78, 0.45), (0.12, 0.52, 0.36), (0.98, 0.56, 0.20), (0.25, 0.58, 0.86)
     c.save()
     c.translate(x, y)
     c.scale(k, k)
-    cols = [(0.20, 0.70, 0.45), (0.25, 0.62, 0.70), (0.30, 0.75, 0.40), (0.95, 0.55, 0.20)]
-    wave = 6 + 16 * swim
-    ys = [wave * math.sin(T * (2 + 4 * swim) + i * 0.7) for i in range(6)]
-    tail = 0.25 * math.sin(T * (2 + 5 * swim) + 0.6) + 0.35 * cock      # the tail fan flexes (and braces to strike)
-    c.save()
-    c.translate(-190, ys[0])
-    c.rotate(tail)
-    for j_, (dy, w) in enumerate(((-34, 0.95), (0, 1.0), (34, 0.95))):
-        c.move_to(0, 0)
-        c.line_to(-62 * w, dy - 10)
-        c.line_to(-62 * w, dy + 10)
-        c.close_path()
-        c.set_source_rgba(0.95, 0.45 + 0.05 * j_, 0.25, a.alpha)
-        c.fill_preserve()
-        c.set_source_rgba(*INK, a.alpha)
-        c.set_line_width(4)
-        c.stroke()
-    c.restore()
-    c.set_source_rgba(0.95, 0.55, 0.20, a.alpha)            # legs paddle in a wave down the body
-    c.set_line_width(8)
+    wave = 4 + 10 * swim
+    bend = wave * math.sin(T * (2 + 4 * swim))
+    tail = 0.22 * math.sin(T * (2 + 5 * swim) + 0.6) + 0.35 * cock      # the tail fan flexes (and braces to strike)
     c.set_line_cap(cairo.LINE_CAP_ROUND)
-    for i in range(5):
-        lx = -120 + i * 40
-        sw = math.sin(ph * (1.6 if swim else 1.0) - i * 0.9) * (18 if swim else 7)
-        c.move_to(lx, 26 + ys[min(5, i + 1)])
-        c.curve_to(lx + sw * 0.4, 50, lx - 6 + sw, 62, lx - 10 + sw * 1.2, 76)
-        c.stroke()
-    for i in range(6):                                      # body segments, tail end at left
+    c.save()                                                    # the tail fan
+    c.translate(-168, 4 + bend)
+    c.rotate(tail)
+    for j_, (ang, col) in enumerate(((-0.55, blue), (-0.2, orange), (0.2, orange), (0.55, blue))):
         c.save()
-        c.translate(-150 + i * 46, ys[i])
-        c.scale(1, 0.7)
-        c.arc(0, 0, 40 + i * 3, 0, 2 * math.pi)
-        c.set_source_rgba(*cols[i % 3], a.alpha)
-        c.fill_preserve()
-        c.set_source_rgba(*INK, a.alpha)
-        c.set_line_width(6)
-        c.stroke()
+        c.rotate(ang)
+        c.move_to(0, -10)
+        c.curve_to(-30, -20, -66, -16, -72, 0)
+        c.curve_to(-66, 16, -30, 20, 0, 10)
+        c.close_path()
+        _fill(c, col, al, 5)
+        circle(c, -46, 0, 6, (0.10, 0.12, 0.30), alpha=al)      # eye spots on the paddles
         c.restore()
-    hx, hy = 120, ys[5]
-    for j in (-1, 1):                                       # antennae flick
+    c.move_to(0, -12)                                           # the middle plate
+    c.curve_to(-28, -14, -50, -6, -54, 0)
+    c.curve_to(-50, 6, -28, 14, 0, 12)
+    _fill(c, green, al, 5)
+    c.restore()
+    for i in range(6):                                          # orange legs paddle in a wave down the body
+        lx = -110 + i * 34
+        sw = math.sin(ph * (1.6 if swim else 1.0) - i * 0.9) * (16 if swim else 6)
+        for w_, col in ((15, INK), (8, orange)):
+            c.set_source_rgba(*col, al)
+            c.set_line_width(w_)
+            c.move_to(lx, 30 + bend * (1 - i / 6))
+            c.curve_to(lx + sw * 0.4, 50, lx - 6 + sw, 60, lx - 10 + sw * 1.2, 72)
+            c.stroke()
+
+    def body(dy):
+        c.move_to(-170, -14 + bend)                             # one tapered body, tail at left, head at right
+        c.curve_to(-120, -30 + bend * 0.8, -40, -50 + bend * 0.4, 40, -52)
+        c.curve_to(100, -54, 150, -40, 162, -14)
+        c.curve_to(170, 4, 160, 26, 130, 32)
+        c.curve_to(60, 44, -60, 44, -120, 26 + bend * 0.8)
+        c.curve_to(-150, 20 + bend, -170, 16 + bend, -172, 6 + bend)
+        c.close_path()
+    body(0)
+    _fill(c, None, al, OUT, (0, -54, 0, 44, green, green2))
+    c.set_source_rgba(*INK, al)                                 # thin bands across the tail end
+    c.set_line_width(4)
+    for i in range(6):
+        bx = -140 + i * 26
+        f = 1 - i / 6
+        c.move_to(bx, -22 - 22 * (i / 6) + bend * f)
+        c.curve_to(bx + 8, -4 + bend * f, bx + 8, 18 + bend * f, bx, 34 + 6 * (i / 6) + bend * f * 0.8)
+        c.stroke()
+    for i in range(6):                                          # bright spots along the bands
+        circle(c, -128 + i * 26, -6 + bend * (1 - i / 6), 5, (0.98, 0.86, 0.30), alpha=al)
+    c.move_to(30, -50)                                          # the hard shell plate over the head
+    c.curve_to(90, -60, 150, -44, 160, -14)
+    c.curve_to(130, 0, 70, 4, 22, -6)
+    c.curve_to(18, -24, 20, -40, 30, -50)
+    c.close_path()
+    _fill(c, None, al, 5, (0, -60, 0, 4, (0.40, 0.86, 0.52), green))
+    c.set_source_rgba(1, 1, 1, 0.35 * al)                       # the shell's shine
+    c.set_line_width(8)
+    c.move_to(50, -44)
+    c.curve_to(90, -52, 130, -42, 146, -24)
+    c.stroke()
+    hx, hy = 150, -20
+    for j in (-1, 1):                                           # the orange flap feelers at the front
+        f = 0.15 * math.sin(T * 2.3 + j)
+        c.save()
+        c.translate(hx + 10, hy + 6)
+        c.rotate(-0.25 + j * 0.18 + f)
+        c.move_to(0, 0)
+        c.curve_to(20, -14, 54, -12, 62, 0)
+        c.curve_to(54, 12, 20, 14, 0, 0)
+        _fill(c, orange, al, 4)
+        c.restore()
+    for j in (-1, 1):                                           # thin antennae flick
         f = math.sin(T * 3.1 + j * 1.7)
-        c.set_source_rgba(*INK, a.alpha)
+        c.set_source_rgba(*INK, al)
         c.set_line_width(4)
-        c.move_to(hx + 30, hy - 20)
-        c.curve_to(hx + 90, hy - 70 + 20 * f, hx + 150, hy - 60 + 30 * f, hx + 190, hy - 110 + 25 * f + j * 18)
+        c.move_to(hx + 10, hy - 10)
+        c.curve_to(hx + 70, hy - 60 + 20 * f, hx + 130, hy - 50 + 30 * f, hx + 170, hy - 100 + 25 * f + j * 18)
         c.stroke()
-    for j in (-1, 1):                                       # eyes on stalks, each swivelling on its own
-        sa = -1.25 + 0.30 * math.sin(T * 1.3 + j * 2.1) + 0.25 * cock * j
-        ex, ey = hx + 6 + 60 * math.cos(sa) + j * 10, hy - 30 + 60 * math.sin(sa)
-        c.set_source_rgba(*INK, a.alpha)
-        c.set_line_width(6)
-        c.move_to(hx + 6, hy - 30)
+    for j in (-1, 1):                                           # big round eyes on stalks, each swivelling on its own
+        sa = -1.3 + 0.28 * math.sin(T * 1.3 + j * 2.1) + 0.25 * cock * j
+        ex, ey = hx - 6 + 52 * math.cos(sa) + j * 10, hy - 26 + 52 * math.sin(sa)
+        c.set_source_rgba(*INK, al)
+        c.set_line_width(14)
+        c.move_to(hx - 6, hy - 22)
         c.line_to(ex, ey)
+        c.stroke_preserve()
+        c.set_source_rgba(*green, al)
+        c.set_line_width(8)
         c.stroke()
-        circle(c, ex, ey - 8, 15, (0.95, 0.40, 0.60), alpha=a.alpha, stroke=INK, lw=4)
-        circle(c, ex + 4, ey - 9, 5, INK, alpha=a.alpha)
+        c.save()
+        c.translate(ex, ey - 10)
+        c.scale(1.0, 1.2)
+        c.arc(0, 0, 16, 0, 2 * math.pi)
+        c.restore()
+        _fill(c, None, al, 4, (ex, ey - 30, ex, ey + 10, (0.98, 0.55, 0.70), (0.70, 0.30, 0.55)))
+        c.set_source_rgba(*INK, al)                             # the band across the eye
+        c.set_line_width(4)
+        c.move_to(ex - 15, ey - 4)
+        c.line_to(ex + 15, ey - 4)
+        c.stroke()
+        circle(c, ex + 4, ey - 15, 7, INK, alpha=al)
+        circle(c, ex + 6, ey - 18, 2.5, (1, 1, 1), alpha=al)
     # the club: two segments from the shoulder. rest: folded under the head; cock: raised and pulled back;
     # strike: flung straight forward
-    sxh, syh = hx + 10, hy + 12
+    sxh, syh = hx - 4, hy + 30
     a1 = lerp(lerp(0.75, -0.55, cock), 0.05, strike)
     a2 = a1 + lerp(lerp(-2.55, -2.95, cock), 0.0, strike)
-    l1, l2 = 78, 70 + 120 * strike
+    l1, l2 = 70, 64 + 120 * strike
     ex1, ey1 = sxh + l1 * math.cos(a1), syh + l1 * math.sin(a1)
     ex2, ey2 = ex1 + l2 * math.cos(a2), ey1 + l2 * math.sin(a2)
-    if strike > 0.25:                                       # the blur of the strike
+    if strike > 0.25:                                           # the blur of the strike
         for n in range(3):
             c.set_source_rgba(1, 1, 1, 0.35 * strike / (n + 1))
             c.set_line_width(10)
             c.arc(sxh, syh, l1 + l2 - n * 22, a2 - 1.2 * strike, a2 - 0.1)
             c.stroke()
-    c.set_line_width(18)
-    c.set_source_rgba(0.95, 0.30, 0.35, a.alpha)
-    c.move_to(sxh, syh)
-    c.line_to(ex1, ey1)
-    c.line_to(ex2, ey2)
-    c.stroke_preserve()
-    c.set_source_rgba(*INK, a.alpha)
-    c.set_line_width(4)
-    c.stroke()
-    circle(c, ex1, ey1, 24, (0.95, 0.25, 0.30), alpha=a.alpha, stroke=INK, lw=5)     # the hammer heel
-    if cock > 0.5 and strike == 0:                          # locked: a little latch pin shows
-        circle(c, sxh + 4, syh - 4, 9, YELLOW, alpha=a.alpha * (cock - 0.5) * 2, stroke=INK, lw=3)
+    for w_, col in ((26, INK), (16, (0.96, 0.36, 0.42))):
+        c.set_line_width(w_)
+        c.set_source_rgba(*col, al)
+        c.move_to(sxh, syh)
+        c.line_to(ex1, ey1)
+        c.line_to(ex2, ey2)
+        c.stroke()
+    circle(c, ex1, ey1, 22, (0.95, 0.25, 0.30), alpha=al, stroke=INK, lw=5)     # the hammer heel
+    circle(c, ex1 - 6, ey1 - 7, 6, (1, 1, 1), alpha=0.5 * al)
+    if cock > 0.5 and strike == 0:                              # locked: a little latch pin shows
+        circle(c, sxh + 4, syh - 4, 9, YELLOW, alpha=al * (cock - 0.5) * 2, stroke=INK, lw=3)
     c.restore()
+
 
 
 def _ink_blob(c, x, y, size, rot, a, T):
