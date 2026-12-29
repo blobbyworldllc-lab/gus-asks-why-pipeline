@@ -1767,17 +1767,19 @@ def _liz_geom(a, T):
 
 
 def _horned_lizard(c, x, y, size, rot, a, T):
-    """A Texas horned lizard, side-on facing right, true to the real animal in cartoon form: a round, toad-like,
-    flattened body in reddish sandy tan, a pale stripe down the middle of the back with paired dark blotches edged in
-    cream beside it, two rows of fringe spikes along the side above a white side line dotted with black, a SHORT
-    tapering tail, a broad head with a blunt snout, a crown of horns (the two big ones at the back of the head, smaller
-    ones on the brow and the jaw), dark lines running from the eye to the horns, and four stocky clawed legs. It
-    steps in diagonal pairs, sways its tail, looks round, does push-ups, blinks, pumps its throat, puffs up like a
-    spiky balloon ("puff"), strains and reddens under pressure ("squeeze"), and its eyes burst and squirt."""
+    """A Texas horned lizard, side-on facing right, drawn like the fish he liked (owner 2026-12-29: "Look at how
+    beautiful you designed the fishes ... Same thing you can do for the lizard"): one smooth silhouette with one
+    outline (every part drawn outline first, fill second), soft gradient colour, and a big bright eye with a shine.
+    True to the real animal (approved anatomy): a round, flat, toad-like body in sandy reddish tan, a pale stripe
+    down the back with dark blotches edged in cream, a row of fringe spikes along the side above a white side line,
+    a SHORT tapering tail, a broad blunt head crowned with horns (the two big ones at the back), dark lines from the
+    eye to the horns, and four stocky clawed legs. It steps, sways its tail, looks round, does push-ups, blinks,
+    pumps its throat, puffs up ("puff"), strains and reddens under pressure ("squeeze"), and its eyes burst."""
     g = _liz_geom(a, T)
     k = size / 360.0
     al = a.alpha
-    sand, dark, belly = (0.86, 0.63, 0.43), (0.40, 0.24, 0.15), (0.96, 0.88, 0.70)
+    sand, dark, belly = (0.84, 0.58, 0.36), (0.42, 0.25, 0.15), (0.97, 0.88, 0.68)
+    LW = 12
     c.save()
     c.translate(x, y)
     c.scale(k, k)
@@ -1793,154 +1795,208 @@ def _horned_lizard(c, x, y, size, rot, a, T):
     c.translate(60, -68)
     c.set_line_cap(cairo.LINE_CAP_ROUND)
     c.set_line_join(cairo.LINE_JOIN_ROUND)
+    sx, sy = g["sx"], g["sy"]
+    lift = g["lift"]
 
-    def leg(hip, knee, foot, shade):
+    def legs(side, outline, shade):
         col = tuple(v * shade for v in sand)
-        for extra, cc in ((7, INK), (0, col)):                 # one outline round a stocky upper and slim lower leg
-            for (p0, p1, w) in ((hip, knee, 22), (knee, foot, 15)):
-                c.set_line_width(w + extra)
-                c.set_source_rgba(*cc, al)
+        for hip, knee, foot, sd in g["legs"]:
+            if sd != side:
+                continue
+            for (p0, p1, w) in ((hip, knee, 26), (knee, foot, 17)):
+                c.set_line_width(w + (LW if outline else 0))
+                c.set_source_rgba(*(INK if outline else col), al)
                 c.move_to(*p0)
                 c.line_to(*p1)
                 c.stroke()
-        c.set_source_rgba(*INK, al)
-        c.set_line_width(4)
-        for tdx in (-8, 0, 8):                                 # claws
-            c.move_to(foot[0] + tdx * 0.5, foot[1])
-            c.line_to(foot[0] + tdx + 10, foot[1] + 5)
-            c.stroke()
+            if outline:
+                c.set_line_width(4)
+                for tdx in (-8, 0, 8):                         # claws
+                    c.move_to(foot[0] + tdx * 0.5, foot[1] + 4)
+                    c.line_to(foot[0] + tdx + 10, foot[1] + 9)
+                    c.stroke()
 
-    for hip, knee, foot, side in g["legs"]:                    # far legs, behind the body
-        if side < 0:
-            leg(hip, knee, foot, 0.78)
-    sx, sy = g["sx"], g["sy"]
-    pts = g["tail"]                                            # a short, thick tail that tapers fast
-    base = (-112 * sx, 14)
-    c.move_to(base[0] + 10, base[1] - 20)
-    for i, (px, py) in enumerate(pts):
-        c.line_to(px, py - (18 - 4.2 * i))
-    tip = pts[-1]
-    c.line_to(tip[0] - 4, tip[1])
-    for i, (px, py) in reversed(list(enumerate(pts))):
-        c.line_to(px, py + (18 - 4.2 * i))
-    c.line_to(base[0] + 10, base[1] + 22)
-    c.close_path()
-    _fill(c, sand, al, 6)
-    for i, (px, py) in enumerate(pts[:3]):                     # tail bands
-        c.move_to(px, py - (14 - 4 * i))
-        c.line_to(px, py + (14 - 4 * i))
-        c.set_source_rgba(*dark, al)
+    def tail_path():
+        pts = g["tail"]
+        bx0, by0 = -104 * sx, 12
+        c.move_to(bx0, by0 - 22)
+        for i, (px, py) in enumerate(pts):
+            c.line_to(px, py - (17 - 4 * i))
+        tip = pts[-1]
+        c.line_to(tip[0] - 5, tip[1])
+        for i, (px, py) in reversed(list(enumerate(pts))):
+            c.line_to(px, py + (17 - 4 * i))
+        c.line_to(bx0, by0 + 24)
+        c.close_path()
+
+    def body_path():
+        c.save()
+        c.translate(0, -lift * 0.4)
+        c.scale(sx, sy)
+        c.move_to(-118, 10)
+        c.curve_to(-118, -64, 60, -80, 118, -26)
+        c.curve_to(134, -4, 118, 42, 50, 46)
+        c.curve_to(-20, 52, -116, 48, -118, 10)
+        c.close_path()
+        c.restore()
+
+    hx, hy = 122 * sx, -20 - lift * 0.7
+
+    def head_path():
+        c.save()
+        c.translate(hx, hy)
+        c.rotate(g["head"])
+        c.move_to(-22, -26)                                    # a broad, flat, wedge-shaped head, blunt snout
+        c.curve_to(8, -38, 46, -24, 66, -6)
+        c.curve_to(76, 2, 74, 14, 62, 18)
+        c.curve_to(36, 26, 0, 28, -22, 18)
+        c.close_path()
+        c.restore()
+
+    def horns(outline):
+        c.save()
+        c.translate(hx, hy)
+        c.rotate(g["head"])
+        for (bx, by, ang, ln, w) in ((-14, -22, -2.45, 52, 9), (-2, -28, -2.15, 58, 9),
+                                     (16, -30, -1.75, 26, 6), (30, -26, -1.45, 18, 5),
+                                     (-18, 6, -2.95, 30, 6), (-14, 16, 2.9, 24, 5)):
+            tx, ty = bx + math.cos(ang) * ln, by + math.sin(ang) * ln
+            c.move_to(bx - math.sin(ang) * w, by + math.cos(ang) * w)
+            c.line_to(tx, ty)
+            c.line_to(bx + math.sin(ang) * w, by - math.cos(ang) * w)
+            c.close_path()
+            if outline:
+                c.set_source_rgba(*INK, al)
+                c.set_line_width(7)
+                c.stroke()
+            else:
+                hg = cairo.LinearGradient(bx, by, tx, ty)
+                hg.add_color_stop_rgba(0, 0.70, 0.50, 0.30, al)
+                hg.add_color_stop_rgba(1, 0.95, 0.86, 0.66, al)
+                c.set_source(hg)
+                c.fill()
+        c.restore()
+
+    def fringe(outline):
+        c.save()
+        c.translate(0, -lift * 0.4)
+        c.scale(sx, sy)
+        for i in range(11):                                    # a row of fringe spikes along the side
+            u = -0.92 + 1.84 * i / 10
+            bx = u * 112
+            by = 34 + 12 * (1 - u * u)
+            sp = 22 + 10 * g["puff"]
+            c.move_to(bx - 8, by - 8)
+            c.line_to(bx - 10, by + sp)
+            c.line_to(bx + 8, by - 8)
+            c.close_path()
+            if outline:
+                c.set_source_rgba(*INK, al)
+                c.set_line_width(6)
+                c.stroke()
+            else:
+                c.set_source_rgba(0.80, 0.58, 0.38, al)
+                c.fill()
+        c.restore()
+
+    legs(-1, True, 0.78)                                       # far legs behind, outline then fill
+    legs(-1, False, 0.78)
+    horns(True)
+    for f_ in (fringe, ):
+        f_(True)
+    for p_ in (tail_path, body_path, head_path):               # one outline round tail, body and head
+        p_()
+        c.set_source_rgba(*INK, al)
+        c.set_line_width(LW)
+        c.stroke()
+    legs(1, True, 1.0)
+    horns(False)
+    fringe(False)
+    bodyg = cairo.LinearGradient(0, -78, 0, 50)
+    bodyg.add_color_stop_rgba(0, *sand, al)
+    bodyg.add_color_stop_rgba(0.6, 0.91, 0.71, 0.48, al)
+    bodyg.add_color_stop_rgba(1, *belly, al)
+    tail_path()
+    c.set_source(bodyg)
+    c.fill()
+    for i, (px, py) in enumerate(g["tail"][:3]):               # soft tail bands
+        c.move_to(px, py - (12 - 3 * i))
+        c.line_to(px, py + (12 - 3 * i))
+        c.set_source_rgba(*dark, 0.8 * al)
         c.set_line_width(6)
         c.stroke()
-    c.save()                                                   # the body: round, toad-like, puffs up
-    c.translate(0, -g["lift"] * 0.4)
+    body_path()
+    c.set_source(bodyg)
+    c.fill()
+    c.save()                                                   # the back pattern
+    c.translate(0, -lift * 0.4)
     c.scale(sx, sy)
-    for row, (yy, ln, col) in enumerate(((16, 10, (0.78, 0.56, 0.38)), (30, 13, (0.90, 0.72, 0.52)))):
-        for i in range(10):                                    # two rows of fringe scales along the side
-            u = -0.95 + 1.9 * (i + 0.5 * row) / 10
-            bx = u * 112
-            by = yy + 8 * (1 - u * u)
-            sp = ln + 10 * g["puff"]
-            c.move_to(bx - 7, by - 6)
-            c.line_to(bx - 10, by + sp)
-            c.line_to(bx + 7, by - 6)
-            c.close_path()
-            _fill(c, col, al, 3)
-    c.move_to(-118, 10)
-    c.curve_to(-118, -62, 60, -78, 116, -26)
-    c.curve_to(132, -4, 116, 40, 50, 44)
-    c.curve_to(-20, 50, -116, 46, -118, 10)
-    c.close_path()
-    _fill(c, None, al, 7 / max(sx, sy), (0, -72, 0, 46, sand, belly))
-    c.move_to(-110, 20)                                        # the white side line with black dots
-    c.curve_to(-40, 30, 40, 28, 110, 10)
-    c.set_source_rgba(0.98, 0.96, 0.90, al)
+    c.move_to(-100, 24)                                        # the white side line with black dots
+    c.curve_to(-40, 34, 40, 32, 110, 14)
+    c.set_source_rgba(0.99, 0.97, 0.92, al)
     c.set_line_width(8)
     c.stroke()
     for i in range(6):
-        u = -0.8 + i * 0.32
-        circle(c, u * 110, 26 - 6 * u * u, 4, INK, alpha=al)
-    c.move_to(-100, -40)                                       # pale stripe down the middle of the back
-    c.curve_to(-30, -66, 50, -64, 104, -34)
-    c.set_source_rgba(0.98, 0.90, 0.72, al)
+        u = -0.75 + i * 0.3
+        circle(c, u * 110, 30 - 6 * u * u, 4, INK, alpha=al)
+    c.move_to(-96, -28)                                        # pale stripe down the middle of the back
+    c.curve_to(-30, -52, 50, -52, 100, -24)
+    c.set_source_rgba(0.99, 0.92, 0.76, al)
     c.set_line_width(9)
     c.stroke()
-    for (bx, by, r) in ((-78, -30, 11), (-36, -44, 13), (10, -48, 13), (54, -40, 11), (90, -24, 8),
-                        (-58, -12, 9), (-12, -22, 10), (34, -20, 9)):
-        c.save()                                               # paired dark blotches edged in cream
+    for (bx, by, r) in ((-74, -32, 11), (-32, -46, 12), (14, -50, 12), (58, -40, 10),
+                        (-52, -12, 8), (-8, -22, 9), (36, -20, 8)):
+        c.save()                                               # dark blotches edged in cream
         c.translate(bx, by)
         c.scale(1.25, 0.8)
         c.arc(0, 0, r + 4, 0, 2 * math.pi)
-        c.set_source_rgba(0.99, 0.93, 0.78, al)
+        c.set_source_rgba(0.99, 0.94, 0.80, al)
         c.fill()
         c.arc(0, 0, r, 0, 2 * math.pi)
         c.set_source_rgba(*dark, al)
         c.fill()
         c.restore()
-    for i in range(8):                                         # little spiky scales along the back
-        bx = -90 + i * 26
-        by = -54 - 12 * math.sin((i + 1) / 9 * math.pi)
-        c.move_to(bx - 5, by + 8)
-        c.line_to(bx + 1, by - 8 - 4 * g["puff"])
-        c.line_to(bx + 6, by + 8)
-        c.close_path()
-        c.set_source_rgba(*dark, al)
-        c.fill()
     c.restore()
-    for hip, knee, foot, side in g["legs"]:                    # near legs, in front
-        if side > 0:
-            leg(hip, knee, foot, 1.0)
-    hx, hy = 122 * sx, -20 - g["lift"] * 0.7                   # the head turns on the neck
+    legs(1, False, 1.0)
+    c.save()                                                   # the head turns on the neck
+    c.translate(hx, hy)
+    c.rotate(g["head"])
+    red = clamp(g["press"] * 1.2 + (0.6 if a.glow >= 0 else 0.0))   # blood fills the head under pressure
+    hg = cairo.LinearGradient(0, -36, 0, 28)
+    hg.add_color_stop_rgba(0, lerp(0.90, 0.86, red), lerp(0.68, 0.30, red), lerp(0.46, 0.26, red), al)
+    hg.add_color_stop_rgba(1, lerp(0.98, 0.90, red), lerp(0.88, 0.40, red), lerp(0.70, 0.34, red), al)
+    c.restore()
+    head_path()
     c.save()
     c.translate(hx, hy)
     c.rotate(g["head"])
-    th = 6 + 6 * g["throat"]                                   # the throat pumps as it breathes
-    c.move_to(-6, 16)
-    c.curve_to(14, 24 + th, 40, 26 + th, 58, 16)
-    c.line_to(-6, 16)
-    c.set_source_rgba(*belly, al)
+    c.set_source(hg)
     c.fill()
-    red = clamp(g["press"] * 1.2 + (0.6 if a.glow >= 0 else 0.0))   # blood fills the head under pressure
-    hc = (lerp(0.86, 0.82, red), lerp(0.63, 0.32, red), lerp(0.43, 0.26, red))
-    hornc = (0.66, 0.46, 0.28)
-    for (bx, by, ang, ln, w) in ((-14, -22, -2.45, 50, 8), (-4, -28, -2.15, 56, 8),    # the two big crown horns
-                                 (14, -32, -1.75, 26, 6), (28, -30, -1.45, 18, 5),     # brow horns
-                                 (-16, 6, -2.95, 30, 6), (-12, 16, 2.9, 24, 5)):       # temple and jaw horns
-        tx, ty = bx + math.cos(ang) * ln, by + math.sin(ang) * ln
-        c.move_to(bx - math.sin(ang) * w, by + math.cos(ang) * w)
-        c.line_to(tx, ty)
-        c.line_to(bx + math.sin(ang) * w, by - math.cos(ang) * w)
-        c.close_path()
-        _fill(c, hornc, al, 3)
-    c.move_to(-18, -24)                                        # a broad, flat, wedge-shaped head, blunt snout
-    c.curve_to(10, -34, 44, -22, 64, -6)
-    c.curve_to(72, 0, 72, 10, 62, 14)
-    c.curve_to(36, 22, 0, 24, -18, 16)
-    c.close_path()
-    _fill(c, hc, al, 6)
+    th = 5 + 6 * g["throat"]                                   # the throat pumps as it breathes
+    c.move_to(-4, 22)
+    c.curve_to(16, 26 + th, 40, 26 + th, 56, 20)
+    c.set_source_rgba(*belly, al)
+    c.set_line_width(6)
+    c.stroke()
     c.set_source_rgba(*INK, al)
-    c.set_line_width(3.5)                                      # mouth
-    c.move_to(66, 8)
-    c.curve_to(50, 12, 30, 14, 12, 12)
+    c.set_line_width(4)                                        # mouth
+    c.move_to(68, 8)
+    c.curve_to(52, 12, 32, 14, 14, 12)
     c.stroke()
     ex, ey = 26, -10
     c.set_source_rgba(*dark, al)                                # dark lines from the eye to the horns
     c.set_line_width(5)
-    for (dx_, dy_) in ((-30, -16), (-26, 4), (-4, -22)):
+    for (dx_, dy_) in ((-32, -14), (-28, 6), (-6, -22)):
         c.move_to(ex, ey)
         c.line_to(ex + dx_, ey + dy_)
         c.stroke()
     bulge = 1 + 0.25 * g["press"]
-    if g["blink"] and a.glow < 0 and g["press"] == 0:
-        _eye(c, ex, ey, 12, al, blink=True)
-    else:
-        circle(c, ex, ey, 12 * bulge, (0.98, 0.88, 0.40), alpha=al, stroke=INK, lw=4)
-        circle(c, ex + 2, ey, 6 * bulge, INK, alpha=al)
-        circle(c, ex + 4, ey - 3, 2.2, (1, 1, 1), alpha=al)
+    blink = g["blink"] and a.glow < 0 and g["press"] == 0
+    _eye(c, ex, ey, 17 * bulge, al, look=(0.3, 0.0), blink=blink, iris=(0.90, 0.66, 0.24))
     c.set_source_rgba(*INK, al)                                 # brow ridge
     c.set_line_width(5)
-    c.move_to(ex - 14, ey - 13 - 4 * g["press"])
-    c.line_to(ex + 14, ey - 16)
+    c.move_to(ex - 16, ey - 15 - 4 * g["press"])
+    c.line_to(ex + 14, ey - 18)
     c.stroke()
     if a.glow >= 0:                                             # "eyes": the eyelid vessels swell and burst
         gl = a.glow
@@ -1948,15 +2004,16 @@ def _horned_lizard(c, x, y, size, rot, a, T):
             phs = (gl * 3 + ring * 0.33) % 1.0
             c.set_source_rgba(0.88, 0.08, 0.12, 0.9 * (1 - phs))
             c.set_line_width(5)
-            c.arc(ex, ey, 16 + 40 * phs, 0, 2 * math.pi)
+            c.arc(ex, ey, 18 + 40 * phs, 0, 2 * math.pi)
             c.stroke()
         if gl > 0.6:
             for d_ in range(5):
                 ang = -1.9 + d_ * 0.5
-                rr = 18 + 60 * (gl - 0.6) / 0.4
+                rr = 20 + 60 * (gl - 0.6) / 0.4
                 circle(c, ex + math.cos(ang) * rr, ey + math.sin(ang) * rr, 6, (0.86, 0.08, 0.12), alpha=al)
     c.restore()
     c.restore()
+
 
 
 def _coy_geom(a, T):
@@ -2045,24 +2102,26 @@ def _blinking(a, T, salt=9):
 
 
 def _coyote(c, x, y, size, rot, a, T):
-    """A coyote, side view facing left, true to the real animal in cartoon form: one smooth, rounded body with a
-    flowing back line, a deep chest that tapers to a tucked waist and a round rump, a proper neck rising into a
-    rounded head, a moderate fox-like muzzle with a black nose and white lips, long upright ears, an amber eye, a
-    grizzled grey back over tawny sides with a white belly and throat, cinnamon legs that bend at real joints (a
-    muscled thigh and a backward hock behind, a straight foreleg with a wrist in front), and a bushy black-tipped tail
-    carried low. It trots, sniffs, pants, flicks its ears and wags; after a face full of something it shakes its
-    head, screws its eyes shut, sticks its tongue out and tucks its tail."""
+    """A coyote, side view facing left, drawn as one appealing cartoon character (owner 2026-12-29: "A proper
+    animated coyote"): every part is drawn twice, outline first and fill second, so the head, neck, chest, belly,
+    shoulders, thighs, legs and tail read as ONE body with one outline. A big expressive head with a short rounded
+    muzzle, a fluffy cheek ruff, tall ears and a big amber eye with a brow; a thick neck flowing into the shoulders; a
+    deep chest and tucked belly; legs that grow out of the shoulder and the thigh and bend at real joints; a thick
+    fluffy tail with a black tip carried low. Real coyote colours: a grizzled grey back over tawny sides, white
+    throat, belly and lips, cinnamon legs. It trots, sniffs, pants, flicks its ears and wags; after a face full of
+    something it shakes its head, screws its eyes shut, sticks its tongue out and tucks its tail."""
     g = _coy_geom(a, T)
     k = size / 360.0
     al = a.alpha
-    tawny, grey, white, cinna = (0.82, 0.64, 0.44), (0.60, 0.56, 0.52), (0.97, 0.94, 0.88), (0.78, 0.50, 0.30)
+    tawny, grey, white, cinna = (0.84, 0.66, 0.45), (0.62, 0.58, 0.54), (0.98, 0.95, 0.89), (0.80, 0.52, 0.31)
+    LW = 13                                                    # the outline, twice the stroke that shows
     c.save()
     c.translate(x, y)
     c.scale(k, k)
     c.save()                                                   # a soft shadow on the ground
     c.translate(0, 126)
     c.scale(1.0, 0.14)
-    c.arc(0, 0, 170, 0, 2 * math.pi)
+    c.arc(0, 0, 165, 0, 2 * math.pi)
     c.set_source_rgba(0, 0, 0, 0.16 * al)
     c.fill()
     c.restore()
@@ -2070,131 +2129,227 @@ def _coyote(c, x, y, size, rot, a, T):
     c.set_line_cap(cairo.LINE_CAP_ROUND)
     c.set_line_join(cairo.LINE_JOIN_ROUND)
 
-    def lower_leg(knee, hock, foot, shade, hind):
-        col = tuple(v * shade for v in cinna)
-        for extra, cc in ((8, INK), (0, col)):                 # one outline round the whole lower leg
-            for (p0, p1, w) in ((knee, hock, 18 if hind else 17), (hock, foot, 13)):
-                c.set_line_width(w + extra)
-                c.set_source_rgba(*cc, al)
+    def blob(cx, cy, rx, ry, ang=0.0):
+        c.save()
+        c.translate(cx, cy)
+        c.rotate(ang)
+        c.scale(rx, ry)
+        c.arc(0, 0, 1, 0, 2 * math.pi)
+        c.restore()
+
+    def leg_shapes(hip, knee, hock, foot, hind):
+        """The leg as (kind, data): a shoulder or thigh blob that is part of the body, then tapering segments."""
+        out = [("blob", (hip[0] + (6 if hind else 0), hip[1] + 6, 40 if hind else 32, 46 if hind else 40, 0.15 if hind else -0.1))]
+        out += [("seg", (hip, knee, 30 if hind else 24)), ("seg", (knee, hock, 17)), ("seg", (hock, foot, 14)),
+                ("paw", foot)]
+        return out
+
+    def draw_shapes(shapes, fill_col, outline):
+        for kind_, d in shapes:
+            if kind_ == "blob":
+                blob(*d)
+                if outline:
+                    c.set_source_rgba(*INK, al)
+                    c.set_line_width(LW)
+                    c.stroke()
+                else:
+                    c.set_source_rgba(*fill_col, al)
+                    c.fill()
+            elif kind_ == "seg":
+                p0, p1, w = d
+                c.set_line_width(w + (LW if outline else 0))
+                c.set_source_rgba(*(INK if outline else fill_col), al)
                 c.move_to(*p0)
                 c.line_to(*p1)
                 c.stroke()
+            elif kind_ == "paw":
+                fx_, fy_ = d
+                blob(fx_ - 6, fy_ - 2, 15, 9)
+                if outline:
+                    c.set_source_rgba(*INK, al)
+                    c.set_line_width(LW * 0.7)
+                    c.stroke()
+                else:
+                    c.set_source_rgba(0.36, 0.26, 0.20, al)
+                    c.fill()
+
+    far = [s_ for hip, knee, hock, foot, side in g["legs"] if side < 0
+           for s_ in leg_shapes(hip, knee, hock, foot, hip[0] > 0)]
+    near = [s_ for hip, knee, hock, foot, side in g["legs"] if side > 0
+            for s_ in leg_shapes(hip, knee, hock, foot, hip[0] > 0)]
+    farcol = tuple(v * 0.74 for v in cinna)
+    draw_shapes(far, farcol, True)                             # the far legs, a shade darker, behind
+    draw_shapes(far, farcol, False)
+
+    tail_ang = 1.0 + g["tail_base"] * 0.45 + g["wag"] * 0.5
+
+    def tail_path():
         c.save()
-        c.translate(foot[0] - 6, foot[1] - 2)
-        c.scale(1.5, 0.8)
-        c.arc(0, 0, 10, 0, 2 * math.pi)
+        c.translate(112, -30)
+        c.rotate(tail_ang)
+        for i in range(6):                                     # a fluffy tail: overlapping puffs
+            u = i / 5
+            blob(18 + 92 * u, 6 + 4 * math.sin(u * 3), 26 + 8 * math.sin(math.pi * u) - 4 * u, 22 + 6 * math.sin(math.pi * u))
+            c.new_sub_path()
         c.restore()
-        _fill(c, tuple(v * shade for v in (0.34, 0.25, 0.20)), al, 4)
 
-    def upper_leg(hip, knee, shade, hind):
-        """A muscled thigh (behind) or shoulder (in front): a rounded shape from the body down to the knee."""
-        col = tuple(v * shade for v in cinna)
-        hx_, hy_ = hip
-        kx_, ky_ = knee
-        w0 = 30 if hind else 22
-        back = 14 if hind else 0                               # a thigh bulges out behind
-        c.move_to(hx_ - w0, hy_ - 24)
-        c.curve_to(hx_ - w0 - 4, hy_ + 14, kx_ - 14, ky_ - 16, kx_ - 10, ky_)
-        c.curve_to(kx_ - 8, ky_ + 12, kx_ + 8, ky_ + 12, kx_ + 10, ky_)    # a rounded knee
-        c.curve_to(kx_ + 18, ky_ - 20, hx_ + w0 + back + 8, hy_ + 18, hx_ + w0 + back, hy_ - 24)
+    def body_path():
+        c.move_to(-112, -64)                                   # back of the neck, back, rump, belly, chest
+        c.curve_to(-90, -62, -60, -52, -30, -50)
+        c.curve_to(20, -50, 70, -60, 106, -48)
+        c.curve_to(140, -36, 146, 0, 128, 18)
+        c.curve_to(110, 32, 84, 20, 60, 12)
+        c.curve_to(30, 6, 0, 18, -40, 32)
+        c.curve_to(-80, 46, -118, 34, -126, 8)
+        c.curve_to(-132, -16, -142, -40, -150, -58)
         c.close_path()
-        _fill(c, col, al, 6)
 
-    for hip, knee, hock, foot, side in g["legs"]:              # far legs, behind the body
-        if side < 0:
-            lower_leg(knee, hock, foot, 0.74, hip[0] > 0)
-            upper_leg(hip, knee, 0.74, hip[0] > 0)
-    for hip, knee, hock, foot, side in g["legs"]:              # near legs come out from under the body
-        if side > 0:
-            lower_leg(knee, hock, foot, 1.0, hip[0] > 0)
-            upper_leg(hip, knee, 1.0, hip[0] > 0)
-    c.save()                                                   # bushy tail, black tip, carried low
-    c.translate(118, -28)
-    c.rotate(1.05 + g["tail_base"] * 0.45 + g["wag"] * 0.5)
-    c.move_to(0, -14)
-    c.curve_to(40, -26, 86, -16, 108, 6)
-    c.curve_to(122, 22, 110, 40, 92, 38)
-    c.curve_to(58, 36, 24, 22, 0, 16)
-    c.close_path()
-    _fill(c, None, al, 6, (0, -24, 0, 38, grey, tawny))
-    c.move_to(88, -6)
-    c.curve_to(118, 0, 122, 30, 96, 38)
-    c.curve_to(84, 30, 82, 10, 88, -6)
-    c.set_source_rgba(0.10, 0.09, 0.09, al)
+    neck_ang = g["head"] * 0.5
+
+    def neck_path():
+        c.save()
+        c.translate(-122, -52)
+        c.rotate(neck_ang)
+        c.move_to(30, -10)
+        c.curve_to(14, -46, -16, -64, -40, -62)
+        c.curve_to(-58, -40, -50, 0, -24, 26)
+        c.curve_to(0, 34, 26, 20, 30, -10)
+        c.close_path()
+        c.restore()
+
+    HX, HY = -150, -98                                         # the head's pivot (top of the neck)
+    sn = g["snout"]
+    opn = 8 * g["pant"] + (12 if g["yuck"] else 0)
+
+    def head_xf():
+        c.translate(HX, HY)
+        c.rotate(g["head"])
+
+    def ears_path(j):
+        c.save()
+        head_xf()
+        ex_, tilt = ((20, 0.18), (-2, -0.02))[j]
+        c.translate(ex_, -34)
+        c.rotate(tilt + g["ears"] * (0.8 if j else 0.5))
+        c.move_to(-19, 8)
+        c.curve_to(-16, -28, -6, -58, 2, -70)
+        c.curve_to(12, -58, 22, -28, 21, 8)
+        c.close_path()
+        c.restore()
+
+    def head_path():
+        c.save()
+        head_xf()
+        c.move_to(40, -6)                                      # a big round skull
+        c.curve_to(44, -50, 0, -62, -26, -44)
+        c.curve_to(-40, -34, -52, -22, -66 + sn, -14)          # a short, rounded muzzle
+        c.curve_to(-84 + sn, -8, -86 + sn, 12, -70 + sn, 16)
+        c.curve_to(-50, 22, -26, 28, -4, 28)
+        for i in range(4):                                     # fluffy cheek ruff
+            c.line_to(8 + i * 9, 30 - i * 8 + (8 if i % 2 else 0))
+        c.curve_to(48, 12, 44, 4, 40, -6)
+        c.close_path()
+        c.restore()
+
+    # outline pass, then fill pass: one silhouette
+    for f_ in (lambda: ears_path(1), tail_path, neck_path, body_path, lambda: ears_path(0), head_path):
+        f_()
+        c.set_source_rgba(*INK, al)
+        c.set_line_width(LW)
+        c.stroke()
+    draw_shapes(near, cinna, True)
+    ears_path(1)
+    c.set_source_rgba(*tuple(v * 0.8 for v in cinna), al)
+    c.fill()
+    c.save()                                                   # the tail: grey at the base, black at the tip
+    c.translate(112, -30)
+    c.rotate(tail_ang)
+    gr = cairo.LinearGradient(0, 0, 135, 0)
+    gr.add_color_stop_rgba(0, *grey, al)
+    gr.add_color_stop_rgba(0.55, *tawny, al)
+    gr.add_color_stop_rgba(0.78, (0.40, 0.33, 0.27)[0], 0.33, 0.27, al)
+    gr.add_color_stop_rgba(0.86, 0.12, 0.10, 0.10, al)
+    gr.add_color_stop_rgba(1, 0.12, 0.10, 0.10, al)
+    c.restore()
+    tail_path()
+    c.save()
+    c.translate(112, -30)
+    c.rotate(tail_ang)
+    c.set_source(gr)
     c.fill()
     c.restore()
-    c.move_to(-128, -78)                                       # one body: neck, flowing back, round rump,
-    c.curve_to(-110, -84, -84, -66, -58, -56)                  #   tucked waist, deep chest, throat
-    c.curve_to(-10, -46, 60, -58, 104, -46)
-    c.curve_to(136, -38, 146, -10, 136, 8)
-    c.curve_to(128, 24, 106, 28, 86, 18)
-    c.curve_to(56, 6, 24, 12, -20, 26)
-    c.curve_to(-60, 40, -100, 36, -114, 14)
-    c.curve_to(-126, -6, -148, -30, -156, -52)
-    c.close_path()
-    _fill(c, None, al, OUT, (0, -84, 0, 50, (0.64, 0.59, 0.54), tawny))
-    c.move_to(-104, 24)                                        # white belly
-    c.curve_to(-70, 40, -30, 32, 10, 20)
-    c.curve_to(-30, 38, -76, 46, -104, 24)
+    draw_shapes(near, cinna, False)
+    body_g = cairo.LinearGradient(0, -64, 0, 40)
+    body_g.add_color_stop_rgba(0, *grey, al)
+    body_g.add_color_stop_rgba(0.55, *tawny, al)
+    body_g.add_color_stop_rgba(1, *tawny, al)
+    neck_path()
+    c.set_source(body_g)
+    c.fill()
+    body_path()
+    c.set_source(body_g)
+    c.fill()
+    for hip, knee, hock, foot, side in g["legs"]:              # the near shoulder and thigh, in the body colour
+        if side > 0:
+            blob(hip[0] + (6 if hip[0] > 0 else 0), hip[1] + 2, 36 if hip[0] > 0 else 28, 34 if hip[0] > 0 else 30,
+                 0.15 if hip[0] > 0 else -0.1)
+            c.set_source(body_g)
+            c.fill()
+    c.move_to(-118, 24)                                        # white chest and belly
+    c.curve_to(-90, 40, -50, 34, -10, 22)
+    c.curve_to(-50, 44, -96, 46, -118, 24)
     c.set_source_rgba(*white, al)
     c.fill()
-    c.move_to(-150, -48)                                       # white throat down the front of the neck
-    c.curve_to(-134, -18, -120, -2, -110, 12)
-    c.curve_to(-128, -4, -146, -22, -150, -48)
+    c.save()                                                   # white throat and chest tuft
+    c.translate(-122, -52)
+    c.rotate(neck_ang)
+    c.move_to(-38, -40)
+    c.curve_to(-44, -10, -36, 12, -18, 26)
+    for i in range(3):
+        c.line_to(-14 - i * 6, 26 + (6 if i % 2 == 0 else 0))
+    c.curve_to(-30, 12, -36, -10, -38, -40)
     c.set_source_rgba(*white, al)
     c.fill()
-    c.set_source_rgba(0.32, 0.30, 0.29, al)                    # grizzled black-tipped guard hairs on the back
+    c.restore()
+    c.set_source_rgba(0.34, 0.31, 0.30, al)                    # grizzled black-tipped guard hairs on the back
     c.set_line_width(3.5)
-    for i in range(10):
-        bx = -60 + i * 18
-        by = -52 + 6 * math.sin(i * 0.7) - (2 if i > 6 else 0)
+    for i in range(9):
+        bx = -40 + i * 18
+        by = -50 - 3 * math.sin(i * 0.5) - (4 if i > 6 else 0)
         c.move_to(bx, by)
         c.line_to(bx + 5, by + 7)
         c.stroke()
-    c.set_source_rgba(*INK, al)                                # muscle lines: the thigh and the shoulder
-    c.set_line_width(4)
-    c.arc(96, -4, 30, math.pi * 0.95, math.pi * 1.55)
-    c.stroke()
-    c.arc(-84, -2, 24, math.pi * 1.45, math.pi * 2.05)
-    c.stroke()
-    c.save()                                                   # the head turns on the top of the neck
-    c.translate(-138, -78)
-    c.rotate(g["head"])
-    hx, hy = -22, -16
-    for j, (ex_, tilt) in enumerate(((20, 0.10), (0, -0.08))):  # long upright pointed ears (far one darker)
-        c.save()
-        c.translate(hx + ex_, hy - 28)
-        c.rotate(tilt + g["ears"] * (0.8 if j else 0.5))
-        c.move_to(-16, 6)
-        c.curve_to(-13, -26, -4, -50, 2, -60)
-        c.curve_to(9, -50, 18, -26, 17, 6)
-        c.close_path()
-        _fill(c, tuple(v * (0.78 if j else 1.0) for v in cinna), al, 6)
-        c.move_to(-7, 0)
-        c.curve_to(-5, -20, 0, -36, 2, -42)
-        c.curve_to(5, -36, 9, -20, 9, 0)
-        c.close_path()
-        c.set_source_rgba(0.98, 0.90, 0.82, al)
-        c.fill()
-        c.restore()
-    sn = g["snout"]
-    opn = 9 * g["pant"] + (13 if g["yuck"] else 0)
-    c.move_to(hx + 34, hy - 6)                                 # a rounded skull and a moderate muzzle
-    c.curve_to(hx + 34, hy - 40, hx - 10, hy - 46, hx - 32, hy - 28)
-    c.curve_to(hx - 50, hy - 16, hx - 70 + sn, hy - 10, hx - 82 + sn, hy - 2)
-    c.curve_to(hx - 88 + sn, hy + 4, hx - 84 + sn, hy + 12, hx - 72, hy + 12)
-    c.curve_to(hx - 44, hy + 16, hx - 10, hy + 26, hx + 14, hy + 22)
-    c.curve_to(hx + 30, hy + 18, hx + 36, hy + 8, hx + 34, hy - 6)
-    c.close_path()
-    _fill(c, None, al, OUT, (0, hy - 46, 0, hy + 26, tawny, cinna))
-    c.move_to(hx - 38, hy - 22)                                # pale face mask round the eye
-    c.curve_to(hx - 18, hy - 36, hx + 6, hy - 24, hx - 2, hy - 6)
-    c.curve_to(hx - 16, hy + 2, hx - 34, hy - 6, hx - 38, hy - 22)
-    c.set_source_rgba(0.96, 0.88, 0.76, al)
+    ears_path(0)
+    c.set_source_rgba(*cinna, al)
     c.fill()
-    c.move_to(hx - 74, hy + 11)                                # white lips and jaw, edged in black
-    c.curve_to(hx - 44, hy + 15 + opn, hx - 8, hy + 28, hx + 16, hy + 18)
-    c.curve_to(hx - 10, hy + 36 + opn * 0.5, hx - 52, hy + 30 + opn, hx - 74, hy + 11)
+    c.save()                                                   # the inner ears
+    head_xf()
+    for j, (ex_, tilt) in enumerate(((20, 0.18),)):
+        c.translate(ex_, -34)
+        c.rotate(tilt + g["ears"] * 0.5)
+        c.move_to(-8, 2)
+        c.curve_to(-6, -22, -1, -40, 2, -48)
+        c.curve_to(6, -40, 11, -22, 11, 2)
+        c.close_path()
+        c.set_source_rgba(0.99, 0.90, 0.84, al)
+        c.fill()
+    c.restore()
+    head_path()
+    hg = cairo.LinearGradient(0, HY - 60, 0, HY + 30)
+    hg.add_color_stop_rgba(0, *tawny, al)
+    hg.add_color_stop_rgba(1, *cinna, al)
+    c.set_source(hg)
+    c.fill()
+    c.save()                                                   # the face
+    head_xf()
+    c.move_to(-40, -26)                                        # pale mask round the eye
+    c.curve_to(-20, -44, 8, -34, 4, -12)
+    c.curve_to(-10, -2, -34, -8, -40, -26)
+    c.set_source_rgba(0.97, 0.88, 0.74, al)
+    c.fill()
+    c.move_to(-72 + sn, 12)                                    # white muzzle and lips, edged in black
+    c.curve_to(-50, 16 + opn, -14, 30, 10, 22)
+    c.curve_to(-16, 40 + opn * 0.5, -56, 34 + opn, -72 + sn, 12)
     c.set_source_rgba(*white, al)
     c.fill_preserve()
     c.set_source_rgba(*INK, al)
@@ -2202,44 +2357,29 @@ def _coyote(c, x, y, size, rot, a, T):
     c.stroke()
     if opn > 2:                                                # tongue: panting, or out in disgust
         tl = 8 + 1.3 * opn
-        c.move_to(hx - 58, hy + 18)
-        c.curve_to(hx - 64, hy + 20 + tl, hx - 42, hy + 24 + tl, hx - 40, hy + 20)
-        _fill(c, (0.93, 0.47, 0.53), al, 3)
-    c.save()                                                   # black nose
-    c.translate(hx - 82 + sn, hy + 1)
-    c.scale(1.2, 0.9)
-    c.arc(0, 0, 9, 0, 2 * math.pi)
-    c.restore()
+        c.move_to(-58, 18)
+        c.curve_to(-64, 20 + tl, -42, 24 + tl, -40, 20)
+        _fill(c, (0.94, 0.47, 0.54), al, 3)
+    blob(-80 + sn, -2, 11, 9)                                  # big black nose
     c.set_source_rgba(0.08, 0.07, 0.07, al)
     c.fill()
-    ex, ey = hx - 18, hy - 18
+    circle(c, -83 + sn, -5, 3, (1, 1, 1), alpha=0.6 * al)
+    ex, ey = -14, -24
     shut = (g["yuck"] and abs(g["shake"]) > 0.05) or g["blink"]
     if shut:
         c.set_source_rgba(*INK, al)
         c.set_line_width(5)
-        c.move_to(ex - 10, ey - 3)
-        c.line_to(ex, ey + 3)
-        c.line_to(ex + 10, ey - 3)
+        c.move_to(ex - 13, ey - 4)
+        c.line_to(ex, ey + 4)
+        c.line_to(ex + 13, ey - 4)
         c.stroke()
-    else:                                                      # an almond amber eye with a dark rim
-        c.save()
-        c.translate(ex, ey)
-        c.rotate(0.15)
-        c.scale(1.25, 1.0)
-        c.arc(0, 0, 11, 0, 2 * math.pi)
-        c.restore()
-        _fill(c, (0.97, 0.74, 0.24), al, 4)
-        circle(c, ex - 3, ey + 1, 6, INK, alpha=al)
-        circle(c, ex - 1, ey - 2.5, 2.4, (1, 1, 1), alpha=al)
-    brow = -4 if g["yuck"] else (3 * g["sn"])                  # an expressive brow: curious, or scrunched
+    else:                                                      # a big amber eye with a shine
+        _eye(c, ex, ey, 19, al, look=(-0.35, 0.05), iris=(0.97, 0.72, 0.22))   # the fish-style eye he liked
+    brow = -5 if g["yuck"] else (4 * g["sn"])                  # an expressive brow: curious, or scrunched
     c.set_source_rgba(*INK, al)
-    c.set_line_width(5)
-    c.move_to(ex - 14, ey - 13 + brow)
-    c.curve_to(ex - 6, ey - 18, ex + 6, ey - 18, ex + 13, ey - 12 - brow)
-    c.stroke()
-    c.set_line_width(4)                                        # dark line from the eye toward the muzzle
-    c.move_to(ex - 13, ey + 4)
-    c.line_to(ex - 22, ey + 10)
+    c.set_line_width(6)
+    c.move_to(ex - 18, ey - 16 + brow)
+    c.curve_to(ex - 8, ey - 23, ex + 8, ey - 23, ex + 17, ey - 15 - brow)
     c.stroke()
     c.restore()
     c.restore()
