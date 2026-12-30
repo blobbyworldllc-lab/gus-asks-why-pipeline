@@ -1,0 +1,11 @@
+{
+ "date": "2026-12-30",
+ "with_key": [
+  "gemini",
+  "gpt-4.1"
+ ],
+ "failed": {
+  "gpt-4.1": "URLError",
+  "gemini": "ReadTimeout"
+ }
+}

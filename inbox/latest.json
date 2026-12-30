@@ -1,186 +1,104 @@
 {
- "title": "Why does the pufferfish blow up like a balloon?",
- "description": "A slow pufferfish gulps water into a stretchy stomach and swells to 3 or 4 times its size, and its poison is up to 1,200 times deadlier than cyanide.\nWhy a big fish gives up on a pufferfish.\n#Shorts #Why #pufferfish #animalfacts",
+ "title": "How Does an Electric Eel Knock Out Fish Without Touching?",
+ "description": "When a fish swims close, the eel fires them all at once: the strongest kind hits up to 860 volts!\nHow Does an Electric Eel Knock out a Fish Without Touching It?\n#Shorts #Why #electriceel #animalfacts",
  "tags": [
-  "pufferfish",
-  "puffer fish",
-  "animal defense",
+  "electric eel",
+  "river",
+  "animals",
+  "animal facts",
   "why"
  ],
  "lines": [
-  "Why does the pufferfish blow up like a balloon? It's a slow swimmer, so it can't outrun a big fish.",
-  "Instead, its secret trick: it sucks in water, fast. Gulp! Gulp! Gulp! Right into a super stretchy stomach.",
-  "It swells up to 3 or 4 times its size: a spiky ball way too big to bite!",
-  "The big fish opens wide, but that spiky ball won't fit in its mouth.",
-  "So the big fish swims off hungry. Once it's safe, the pufferfish lets the water out and shrinks back."
- ],
- "scenes": [
-  {
-   "file": "scene1.mp4",
-   "seconds": 7,
-   "caption": "Why blow up like a balloon?"
-  },
-  {
-   "file": "scene2.mp4",
-   "seconds": 7,
-   "caption": "Gulp! Gulp! Gulp!"
-  },
-  {
-   "file": "scene3.mp4",
-   "seconds": 7,
-   "caption": "Too big to bite"
-  }
+  "How does an electric eel knock out a fish without touching it? Its body is one giant battery.",
+  "About 80 percent of its body is electric organs, packed with stacks of tiny cells.",
+  "Each cell makes a tiny charge, like one small battery. But stack thousands in a row, and the charges add up.",
+  "A fish swims close. So the eel fires every cell at once: up to 860 volts, way more than a wall socket!",
+  "The fish is stunned before the eel even touches it. Then, gulp! The shock did all the hitting."
  ],
  "subject": "animals",
- "why_views": "Animal weapon, the channel's winning type (horned lizard 1,286, sea cucumber 1,252, hagfish 546); chapter 6 of the posted animal weapons film, cut to 9:16 (AGENTS rule 15)",
+ "why_views": "Animal weapon, the channel's winning type; a chapter of the posted film 2027-01-03-animal-weapons, cut to 9:16 (AGENTS rule 15)",
  "draw": {
-  "theme": "coral",
+  "theme": "river",
   "hook": {
-   "emoji": "🐡",
-   "question": "WHY BLOW UP LIKE A BALLOON?"
+   "emoji": "⚡",
+   "question": "HOW, WITHOUT TOUCHING?"
   },
   "middle": {
    "painter": "g_labels",
-   "emoji": "💧",
+   "emoji": "🔋",
    "labels": [
-    "SUCKS IN WATER"
+    "CHARGES ADD UP"
    ]
   },
   "payoff": {
-   "emoji": "🐡",
-   "answer": "TOO BIG TO BITE"
+   "emoji": "⚡",
+   "answer": "THE SHOCK DOES THE HITTING"
   }
  },
  "stage": {
-  "theme": "coral",
-  "acting": true,
+  "theme": "river",
   "hook": {
    "gus_mood": "smile",
    "gus_arm": "shrug",
    "beats": [
     {
-     "id": "puff",
      "do": "enter",
-     "emoji": "draw:pufferfish",
-     "x": 470,
-     "y": 940,
-     "size": 340,
+     "id": "eel",
+     "emoji": "draw:eel",
+     "x": 450,
+     "y": 900,
+     "size": 480,
      "at": 0.0
     },
     {
-     "id": "big",
-     "do": "enter",
-     "emoji": "draw:shark",
-     "x": 840,
-     "y": 590,
-     "size": 400,
-     "at": 0.0
-    },
-    {
-     "id": "puff",
      "do": "tag",
-     "text": "PUFFERFISH",
+     "id": "eel",
+     "text": "ELECTRIC EEL",
      "at": 0.0,
-     "dy": -300
+     "dy": -200
     },
     {
-     "id": "puff",
-     "do": "move",
-     "x": 390,
-     "y": 940,
-     "say": "slow",
-     "dur": 1.8
+     "do": "enter",
+     "id": "fish",
+     "emoji": "draw:fish_l",
+     "x": 880,
+     "y": 720,
+     "size": 250,
+     "at": 0.0
     },
     {
      "do": "note",
-     "text": "SLOW SWIMMER",
+     "text": "ONE GIANT BATTERY",
      "x": 610,
-     "y": 1360,
+     "y": 1320,
      "style": "pop",
-     "size": 76,
+     "size": 80,
      "max_w": 560,
-     "say": "swimmer"
-    },
-    {
-     "id": "big",
-     "do": "move",
-     "x": 810,
-     "y": 590,
-     "say": "big",
-     "dur": 1.2,
-     "size": 400
+     "say": "battery"
     }
    ]
   },
   "middle": {
    "beats": [
     {
-     "id": "puff",
      "do": "untag",
-     "at": 0.5
-    },
-    {
-     "id": "puff",
-     "do": "spray",
-     "x": 540,
-     "y": 940,
-     "color": "water",
-     "say": "sucks",
-     "from": [
-      0.95,
-      0.0
-     ],
-     "dur": 2.4
+     "id": "eel",
+     "at": 1.0
     },
     {
      "do": "note",
-     "text": "SUCKS IN WATER",
+     "text": "80% ELECTRIC ORGANS",
      "x": 610,
-     "y": 1360,
+     "y": 1320,
      "style": "pop",
-     "size": 76,
+     "size": 80,
      "max_w": 560,
-     "say": "water"
+     "say": "organs"
     },
     {
-     "id": "puff",
-     "do": "move",
-     "x": 390,
-     "y": 940,
-     "size": 300,
-     "say": "gulp#1",
-     "dur": 0.35
-    },
-    {
-     "id": "puff",
-     "do": "move",
-     "x": 390,
-     "y": 940,
-     "size": 360,
-     "say": "gulp#2",
-     "dur": 0.35
-    },
-    {
-     "id": "puff",
-     "do": "move",
-     "x": 390,
-     "y": 940,
-     "size": 420,
-     "say": "gulp#3",
-     "dur": 0.35
-    },
-    {
-     "do": "panel",
-     "kind": "puffer_stomach",
-     "x": 250,
-     "y": 520,
-     "r": 140,
-     "dur": 3.0,
-     "say": "stretchy",
-     "point": [
-      390,
-      900
-     ]
+     "do": "eyes",
+     "id": "eel",
+     "say": "organs"
     }
    ]
   },
@@ -188,105 +106,154 @@
    "gus_arm": "point",
    "beats": [
     {
-     "id": "puff",
-     "do": "move",
-     "x": 390,
-     "y": 940,
-     "size": 470,
-     "say": "swells",
-     "dur": 1.2
+     "do": "panel",
+     "kind": "eel_cells",
+     "x": 300,
+     "y": 520,
+     "r": 152,
+     "dur": 2.6,
+     "say": "charge",
+     "point": [
+      450,
+      860
+     ],
+     "step": "one"
+    },
+    {
+     "do": "panel",
+     "kind": "eel_cells",
+     "x": 300,
+     "y": 520,
+     "r": 152,
+     "dur": 3.4,
+     "say": "stack",
+     "point": [
+      450,
+      860
+     ],
+     "step": "stack"
     },
     {
      "do": "note",
-     "text": "3 OR 4 TIMES ITS SIZE",
+     "text": "CHARGES ADD UP",
      "x": 610,
-     "y": 1360,
+     "y": 1320,
      "style": "pop",
-     "size": 72,
+     "size": 80,
      "max_w": 560,
-     "say": "times"
-    },
-    {
-     "id": "big",
-     "do": "dart",
-     "to": "puff",
-     "say": "bite",
-     "reach": 0.3,
-     "dur": 1.0
+     "say": "add"
     }
-   ],
-   "hold": 0.55
+   ]
   },
   "middle3": {
    "gus_mood": "smile",
    "gus_arm": "up",
    "beats": [
     {
-     "id": "big",
-     "do": "dart",
-     "to": "puff",
-     "say": "opens",
-     "reach": 0.45,
+     "do": "move",
+     "id": "fish",
+     "x": 880,
+     "y": 800,
+     "say": "swims",
      "dur": 1.0
     },
     {
+     "do": "zap",
+     "id": "eel",
+     "say": "fires",
+     "to": "fish",
+     "dur": 1.8
+    },
+    {
      "do": "note",
-     "text": "WON'T FIT!",
-     "x": 330,
-     "y": 470,
+     "text": "860 VOLTS",
+     "x": 610,
+     "y": 1320,
      "style": "pop",
-     "size": 84,
-     "max_w": 480,
-     "say": "fit"
+     "size": 80,
+     "max_w": 560,
+     "say": "volts"
     }
-   ]
+   ],
+   "hold": 0.55
   },
   "payoff": {
    "gus_mood": "smile",
    "gus_arm": "point",
    "beats": [
     {
-     "id": "big",
-     "do": "exit",
-     "to": "right",
-     "say": "swims",
-     "dur": 1.2
+     "do": "move",
+     "id": "fish",
+     "x": 880,
+     "y": 900,
+     "spin": 0.5,
+     "say": "stunned",
+     "dur": 1.2,
+     "hop": 30
+    },
+    {
+     "do": "move",
+     "id": "eel",
+     "x": 520,
+     "y": 900,
+     "say": "touches",
+     "dur": 0.9
+    },
+    {
+     "do": "swallow",
+     "id": "fish",
+     "by": "eel",
+     "mouth": [
+      0.48,
+      0.0
+     ],
+     "say": "gulp",
+     "dur": 1.2,
+     "suck": true,
+     "belly": null
     },
     {
      "do": "note",
-     "text": "TOO BIG TO BITE!",
+     "text": "THE SHOCK DOES THE HITTING",
      "x": 610,
-     "y": 1360,
+     "y": 1320,
      "style": "answer",
      "size": 72,
      "max_w": 560,
-     "say": "swims"
+     "say": "shock"
     },
     {
-     "id": "puff",
-     "do": "move",
-     "x": 470,
-     "y": 940,
-     "size": 340,
-     "say": "shrinks",
-     "dur": 1.2
+     "do": "eyes",
+     "id": "eel",
+     "say": "shock"
+    },
+    {
+     "do": "enter",
+     "id": "fish2",
+     "emoji": "draw:fish_l",
+     "x": 880,
+     "y": 720,
+     "size": 250,
+     "from": "right",
+     "say": "hitting"
     }
    ]
-  }
+  },
+  "acting": true
  },
  "facts": [
   {
-   "claim": "Pufferfish are slow swimmers; they quickly ingest huge amounts of water into highly elastic stomachs and swell to several times their normal size; some have spines; their tetrodotoxin is up to 1,200 times more poisonous than cyanide.",
-   "source": "https://www.nationalgeographic.com/animals/fish/facts/pufferfish"
+   "claim": "Electric eels are eel-shaped knifefish, not true eels; three electric organs make up 80 percent of the body; Electrophorus voltai produced 860 volts, the strongest known.",
+   "source": "https://www.smithsonianmag.com/smithsonian-institution/smithsonian-researchers-triple-number-electric-eel-fish-species-including-one-record-setting-shock-ability-180973079/"
   },
   {
-   "claim": "When threatened, pufferfish can swell to an almost spherical shape, 3 or 4 times their usual size; most quickly return to normal once danger has passed (Natural History Museum, London).",
-   "source": "https://www.nhm.ac.uk/discover/pufferfish-underwater-balloon-of-death.html"
+   "claim": "The organs are stacks of modified muscle cells (electrocytes) with a positive and a negative side; strong shocks stun prey.",
+   "source": "https://www.nhm.ac.uk/discover/how-do-electric-eels-work.html"
   }
  ],
  "sources": [
-  "https://www.nationalgeographic.com/animals/fish/facts/pufferfish",
-  "https://www.nhm.ac.uk/discover/pufferfish-underwater-balloon-of-death.html"
+  "https://www.smithsonianmag.com/smithsonian-institution/smithsonian-researchers-triple-number-electric-eel-fish-species-including-one-record-setting-shock-ability-180973079/",
+  "https://www.nhm.ac.uk/discover/how-do-electric-eels-work.html"
  ],
  "story": {
   "setup": 0,
@@ -295,9 +262,9 @@
    1,
    2
   ],
-  "key_action": 1,
+  "key_action": 3,
   "reveal": 2,
-  "number": 2,
+  "number": 3,
   "payoff": 4,
   "loop": true
  },
@@ -305,10 +272,29 @@
   "tts": "kokoro",
   "voice": "af_heart"
  },
- "slot": "18:30",
- "id": "pufferfish-balloon-2026-12-30-1830",
- "date": "2026-12-30",
- "publish_time_et": "18:30",
- "queue_file": "00b-pufferfish-balloon.json",
+ "film": "2027-01-03-animal-weapons",
+ "film_chapter": "07-electric-eel.json",
+ "film_lines_hash": "c095130809625059",
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "One giant battery"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "Cells add up"
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "Up to 860 volts!"
+  }
+ ],
+ "id": "electric-eel-shock-2026-12-31-1200",
+ "date": "2026-12-31",
+ "publish_time_et": "12:00",
+ "queue_file": "01-electric-eel-shock.json",
  "engine": "code"
 }

@@ -1,14 +1,54 @@
 {
- "checked": "2026-12-29 18:41Z",
+ "checked": "2026-12-30 18:22Z",
  "source": "YouTube Data API + YouTube Analytics API",
  "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
- "subscribers": 30,
+ "subscribers": 31,
  "videos": {
+  "1p1DGZ2DiZU": {
+   "title": "Why do hungry predators leave the skunk alone?",
+   "published": "2026-12-30",
+   "privacy": "public",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  "oa0qKe7ZiRA": {
+   "title": "Why does the pufferfish blow up like a balloon?",
+   "published": "2026-12-30",
+   "privacy": "private",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  "nCEGjeYk4aw": {
+   "title": "Why do hungry predators leave the skunk alone?",
+   "published": "2026-12-30",
+   "privacy": "private",
+   "views": 50,
+   "likes": 2,
+   "comments": 0
+  },
+  "D6ZGgRqw8Ds": {
+   "title": "Why does the pufferfish blow up like a balloon?",
+   "published": "2026-12-30",
+   "privacy": "private",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  "_E6Uf1nRtbo": {
+   "title": "Why Does a Lizard Squirt Blood at Coyotes? 10 Wild Animal Weapons",
+   "published": "2026-12-30",
+   "privacy": "public",
+   "views": 27,
+   "likes": 3,
+   "comments": 0
+  },
   "bjNq-H98HO4": {
    "title": "How Does The Archerfish Hit Bugs 5 Feet Away?",
    "published": "2026-12-28",
    "privacy": "public",
-   "views": 220,
+   "views": 244,
    "likes": 1,
    "comments": 0
   },
@@ -16,7 +56,7 @@
    "title": "Why Do Sharks Give Up On The Hagfish?",
    "published": "2026-12-28",
    "privacy": "public",
-   "views": 546,
+   "views": 609,
    "likes": 4,
    "comments": 0
   },
@@ -24,8 +64,8 @@
    "title": "Why do airplane windows have a tiny hole?",
    "published": "2026-12-27",
    "privacy": "public",
-   "views": 949,
-   "likes": 10,
+   "views": 952,
+   "likes": 11,
    "comments": 0
   },
   "T3sCbR8JEUI": {
@@ -88,7 +128,7 @@
    "title": "Why does the sea cucumber shoot out its own guts?",
    "published": "2026-12-22",
    "privacy": "public",
-   "views": 1253,
+   "views": 1254,
    "likes": 7,
    "comments": 0
   },
@@ -364,22 +404,6 @@
    "likes": 10,
    "comments": 0
   },
-  "Wg6L4_L9MXI": {
-   "title": "Why do we yawn when we see someone else yawn?",
-   "published": "2026-12-05",
-   "privacy": "public",
-   "views": 945,
-   "likes": 7,
-   "comments": 0
-  },
-  "6c5nTxKnHjc": {
-   "title": "Why do airplane wings curl up at the tips?",
-   "published": "2026-12-05",
-   "privacy": "public",
-   "views": 1007,
-   "likes": 13,
-   "comments": 1
-  },
   "rFFnROJUYeY": {
    "title": "Why is Oregon's Crater Lake so blue?",
    "published": "2026-12-05",
@@ -426,6 +450,14 @@
    "privacy": "public",
    "views": 210,
    "likes": 2,
+   "comments": 0
+  },
+  "iSSsoSIFuog": {
+   "title": "Why do your fingers wrinkle in water?",
+   "published": "2026-12-03",
+   "privacy": "public",
+   "views": 1260,
+   "likes": 14,
    "comments": 0
   },
   "g22f5GCd0OU": {

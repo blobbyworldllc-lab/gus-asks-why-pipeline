@@ -1,25 +1,26 @@
 {
- "updated": "2026-12-29T18:41Z",
+ "updated": "2026-12-30T18:29Z",
  "heartbeat": {
-  "updated": "2026-12-29T18:41Z",
+  "updated": "2026-12-30T18:29Z",
   "state": "ok",
-  "last_public": "2026-12-28T23:30Z",
-  "hours_since_last_public": 19.2,
-  "next_scheduled": null,
+  "last_public": "2026-12-30T17:00Z",
+  "hours_since_last_public": 1.5,
+  "next_scheduled": "2026-12-30T23:30Z",
   "rule": "stale = no Short public in 36 h and none scheduled in the next 24 h: dispatch auto_short.yml"
  },
  "health": {
-  "score": 85,
+  "score": 77,
   "parts": {
-   "posting": 25,
+   "posting": 30,
    "key": 15,
-   "queue": 15,
+   "queue": 2,
    "views": 20,
    "data": 0,
    "scripts": 10
   },
   "fixes": [
-   "posting: 5 Shorts in the last 3 days (6 expected). Auto: a failing script is set aside and the next one built (claude_inbox.run_with_retry); a late run moves to the next slot.",
+   "queue: 2 scripts. Auto: topics/refill.py writes more at the next daily run.",
+   "ALERT ready: only 1 Short(s) ready to post (0.5 days); the daily run is writing, drawing and reviewing more, free",
    "data: % watched not pulled. OWNER: one YouTube sign-in with the analytics permission."
   ],
   "key": {
@@ -27,28 +28,32 @@
    "reason": "key works",
    "retention": false
   },
-  "views_change_pct": 2820.0
+  "views_change_pct": 2800.0,
+  "ready_days": 0.5,
+  "ready": [
+   "01-electric-eel-shock.json"
+  ]
  },
  "revenue": {
-  "subscribers": 30,
-  "views_90d": 25088,
-  "views_per_day_14d": 530,
+  "subscribers": 31,
+  "views_90d": 24514,
+  "views_per_day_14d": 537,
   "subs_per_day_14d": null,
   "goals": [
    {
     "goal": "Fan Funding",
-    "subscribers": "30/500",
-    "views_90d": "25,088/3,000,000",
-    "views_pct": 0.84,
-    "days_at_pace": 5609,
+    "subscribers": "31/500",
+    "views_90d": "24,514/3,000,000",
+    "views_pct": 0.82,
+    "days_at_pace": 5537,
     "subs_days_at_pace": null
    },
    {
     "goal": "Shorts ad revenue",
-    "subscribers": "30/1000",
-    "views_90d": "25,088/10,000,000",
+    "subscribers": "31/1000",
+    "views_90d": "24,514/10,000,000",
     "views_pct": 0.25,
-    "days_at_pace": 18805,
+    "days_at_pace": 18564,
     "subs_days_at_pace": null
    }
   ],

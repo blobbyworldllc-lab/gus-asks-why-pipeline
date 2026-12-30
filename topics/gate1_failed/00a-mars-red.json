@@ -172,5 +172,46 @@
     }
    ]
   }
+ },
+ "gate1": {
+  "lines_hash": "a42dd25fd5cf6614",
+  "date": "2026-12-28",
+  "rubric": "v2",
+  "reviewers": {
+   "panel-a": {
+    "overall": 5.4,
+    "items": {
+     "topic_potential": 6.5,
+     "hook": 5,
+     "what": 8.5,
+     "number": 2,
+     "how": 7,
+     "interesting": 5,
+     "clarity": 8.5,
+     "dialogue": 5.5,
+     "payoff_loop": 4.5,
+     "storyboard": 6.5
+    }
+   },
+   "panel-b": {
+    "overall": 5.6,
+    "items": {
+     "topic_potential": 6.5,
+     "hook": 4.5,
+     "what": 8,
+     "number": 2,
+     "how": 7,
+     "interesting": 5,
+     "clarity": 8,
+     "dialogue": 5,
+     "payoff_loop": 4,
+     "storyboard": 6
+    }
+   }
+  },
+  "weaker_than": [
+   "Kurzgesagt 'Something in Your Kitchen Emits Antimatter': theirs pairs a familiar thing with a huge twist; ours has no number, no twist, a 'Boom' blast on Mars and a 'Now you know' outro.",
+   "Something in Your Kitchen Emits Antimatter: theirs ties a planet-size idea to a kitchen twist; ours has no number at all, a 'Do you know' hook, and a Mars 'blast' beat that is not in the story."
+  ]
  }
 }

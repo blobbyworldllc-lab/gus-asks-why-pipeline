@@ -1,31 +1,31 @@
 {
- "checked": "2026-12-29 18:41Z",
+ "checked": "2026-12-30 18:22Z",
  "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
  "method": "views vs Shorts posted within 4 days x avg % watched vs channel median; winner 2+ Shorts and score >= 1.2, loser 3+ and < 0.75",
  "subjects": {
   "weird animal defenses": {
    "n": 7,
-   "score": 1.88,
+   "score": 2.28,
    "status": "winner",
    "weight": 3,
-   "views": 6306,
+   "views": 6307,
    "avg_view_pct": null,
    "best": "Why does this beetle shoot boiling spray from its bottom?"
   },
   "animals": {
-   "n": 8,
+   "n": 10,
    "score": 0.7,
    "status": "loser",
    "weight": 0,
-   "views": 1383,
+   "views": 2236,
    "avg_view_pct": null,
    "best": "How does a starfish with no brain find its way home?"
   },
   "space": {
    "n": 4,
-   "score": 0.73,
-   "status": "loser",
-   "weight": 0,
+   "score": 0.85,
+   "status": "testing",
+   "weight": 1,
    "views": 1019,
    "avg_view_pct": null,
    "best": "Why do solar flares happen on the Sun?"
@@ -41,10 +41,10 @@
   },
   "body": {
    "n": 10,
-   "score": 1.4,
+   "score": 1.38,
    "status": "winner",
    "weight": 3,
-   "views": 2682,
+   "views": 2997,
    "avg_view_pct": null,
    "best": "Why doesn't your stomach acid digest your own stomach?"
   },
@@ -58,13 +58,13 @@
    "best": "Why do we say hello when we answer the phone?"
   },
   "inventions": {
-   "n": 3,
-   "score": 1.19,
+   "n": 2,
+   "score": 0.65,
    "status": "testing",
    "weight": 1,
-   "views": 2227,
+   "views": 1220,
    "avg_view_pct": null,
-   "best": "Why do airplane wings curl up at the tips?"
+   "best": "Why don't roller coasters fall off the track upside down?"
   },
   "places": {
    "n": 5,
@@ -77,16 +77,16 @@
   },
   "everyday things": {
    "n": 6,
-   "score": 1.49,
+   "score": 1.71,
    "status": "winner",
    "weight": 3,
-   "views": 2447,
+   "views": 2450,
    "avg_view_pct": null,
    "best": "Why can't quicksand actually pull you all the way under?"
   },
   "ships": {
    "n": 3,
-   "score": 1.38,
+   "score": 1.35,
    "status": "winner",
    "weight": 3,
    "views": 3948,
@@ -95,7 +95,7 @@
   },
   "what if": {
    "n": 1,
-   "score": 0.07,
+   "score": 0.09,
    "status": "testing",
    "weight": 1,
    "views": 73,
@@ -112,29 +112,29 @@
    "rel_retention": 1.0,
    "score": 8.976
   },
-  "SRxQWBusEqw": {
-   "title": "Why does the sea cucumber shoot out its own guts?",
-   "subject": "weird animal defenses",
-   "views": 1253,
-   "rel_views": 5.389,
-   "rel_retention": 1.0,
-   "score": 5.389
-  },
   "4-Lt4SVq48w": {
    "title": "How does a starfish with no brain find its way home?",
    "subject": "animals",
    "views": 962,
-   "rel_views": 4.984,
+   "rel_views": 5.76,
    "rel_retention": 1.0,
-   "score": 4.984
+   "score": 5.76
   },
   "ZG64bjPmdSA": {
    "title": "Why doesn't your stomach acid digest your own stomach?",
    "subject": "body",
    "views": 943,
-   "rel_views": 4.886,
+   "rel_views": 5.647,
    "rel_retention": 1.0,
-   "score": 4.886
+   "score": 5.647
+  },
+  "SRxQWBusEqw": {
+   "title": "Why does the sea cucumber shoot out its own guts?",
+   "subject": "weird animal defenses",
+   "views": 1254,
+   "rel_views": 5.394,
+   "rel_retention": 1.0,
+   "score": 5.394
   },
   "0Zrx-YI3uWw": {
    "title": "Why can't quicksand actually pull you all the way under?",
@@ -163,18 +163,42 @@
   "3yTIEbtz1Ug": {
    "title": "Why do airplane windows have a tiny hole?",
    "subject": "everyday things",
-   "views": 949,
-   "rel_views": 3.678,
+   "views": 952,
+   "rel_views": 3.69,
    "rel_retention": 1.0,
-   "score": 3.678
+   "score": 3.69
   },
   "6MBE6p7_vtc": {
    "title": "Why do solar flares happen on the Sun?",
    "subject": "space",
    "views": 548,
-   "rel_views": 2.839,
+   "rel_views": 3.281,
    "rel_retention": 1.0,
-   "score": 2.839
+   "score": 3.281
+  },
+  "ZNjbeBJUEtM": {
+   "title": "Why does this lizard squirt blood from its eyes?",
+   "subject": "weird animal defenses",
+   "views": 1286,
+   "rel_views": 2.967,
+   "rel_retention": 1.0,
+   "score": 2.967
+  },
+  "4pxE3iY06iU": {
+   "title": "Why do ships have one red light and one green light?",
+   "subject": "ships",
+   "views": 1198,
+   "rel_views": 2.764,
+   "rel_retention": 1.0,
+   "score": 2.764
+  },
+  "xFPOeJ-kFv4": {
+   "title": "Why is lightning always shaped like a jagged zig-zag?",
+   "subject": "everyday things",
+   "views": 1151,
+   "rel_views": 2.546,
+   "rel_retention": 1.0,
+   "score": 2.546
   },
   "WbiczkweaKs": {
    "title": "Why do people get carsick when reading?",
@@ -184,29 +208,37 @@
    "rel_retention": 1.0,
    "score": 2.52
   },
-  "ZNjbeBJUEtM": {
-   "title": "Why does this lizard squirt blood from its eyes?",
+  "lLj7BxSnIoM": {
+   "title": "Why Do Sharks Give Up On The Hagfish?",
+   "subject": "animals",
+   "views": 609,
+   "rel_views": 2.36,
+   "rel_retention": 1.0,
+   "score": 2.36
+  },
+  "QyPVo5PbCjU": {
+   "title": "Why do toads throw up this beetle?",
    "subject": "weird animal defenses",
-   "views": 1286,
-   "rel_views": 2.131,
+   "views": 1031,
+   "rel_views": 2.281,
    "rel_retention": 1.0,
-   "score": 2.131
+   "score": 2.281
   },
-  "xFPOeJ-kFv4": {
-   "title": "Why is lightning always shaped like a jagged zig-zag?",
-   "subject": "everyday things",
-   "views": 1151,
-   "rel_views": 2.1,
+  "8qkCqbiPXk4": {
+   "title": "Why do rattlesnakes miss this tiny rat?",
+   "subject": "weird animal defenses",
+   "views": 968,
+   "rel_views": 2.142,
    "rel_retention": 1.0,
-   "score": 2.1
+   "score": 2.142
   },
-  "4pxE3iY06iU": {
-   "title": "Why do ships have one red light and one green light?",
-   "subject": "ships",
-   "views": 1198,
-   "rel_views": 1.985,
+  "I5bymdBtnaw": {
+   "title": "How do Death Valley's rocks move by themselves?",
+   "subject": "places",
+   "views": 1089,
+   "rel_views": 1.987,
    "rel_retention": 1.0,
-   "score": 1.985
+   "score": 1.987
   },
   "wLngxGNeaOE": {
    "title": "Why do you suddenly twitch and feel like you're falling asleep?",
@@ -216,21 +248,13 @@
    "rel_retention": 1.0,
    "score": 1.957
   },
-  "QyPVo5PbCjU": {
-   "title": "Why do toads throw up this beetle?",
-   "subject": "weird animal defenses",
-   "views": 1031,
-   "rel_views": 1.881,
+  "xheBrI1Drj0": {
+   "title": "How do microwave ovens heat food without getting hot?",
+   "subject": "food",
+   "views": 1015,
+   "rel_views": 1.852,
    "rel_retention": 1.0,
-   "score": 1.881
-  },
-  "8qkCqbiPXk4": {
-   "title": "Why do rattlesnakes miss this tiny rat?",
-   "subject": "weird animal defenses",
-   "views": 968,
-   "rel_views": 1.766,
-   "rel_retention": 1.0,
-   "score": 1.766
+   "score": 1.852
   },
   "Ov2uuHSsMZM": {
    "title": "Why do you shiver when you have a high fever?",
@@ -240,77 +264,53 @@
    "rel_retention": 1.0,
    "score": 1.531
   },
-  "I5bymdBtnaw": {
-   "title": "How do Death Valley's rocks move by themselves?",
-   "subject": "places",
-   "views": 1089,
-   "rel_views": 1.461,
+  "YOP4DsEJkh4": {
+   "title": "Why do stars twinkle at night, but planets don't?",
+   "subject": "space",
+   "views": 242,
+   "rel_views": 1.449,
    "rel_retention": 1.0,
-   "score": 1.461
+   "score": 1.449
   },
   "tvnnZuHAZN4": {
    "title": "Why do sailors say port and starboard, not left and right?",
    "subject": "ships",
    "views": 1397,
-   "rel_views": 1.382,
+   "rel_views": 1.355,
    "rel_retention": 1.0,
-   "score": 1.382
-  },
-  "xheBrI1Drj0": {
-   "title": "How do microwave ovens heat food without getting hot?",
-   "subject": "food",
-   "views": 1015,
-   "rel_views": 1.362,
-   "rel_retention": 1.0,
-   "score": 1.362
+   "score": 1.355
   },
   "34DJFvviHSw": {
    "title": "Why do wombats poop in cubes?",
    "subject": "weird animal defenses",
    "views": 1372,
-   "rel_views": 1.357,
+   "rel_views": 1.331,
    "rel_retention": 1.0,
-   "score": 1.357
+   "score": 1.331
   },
-  "6c5nTxKnHjc": {
-   "title": "Why do airplane wings curl up at the tips?",
-   "subject": "inventions",
-   "views": 1007,
-   "rel_views": 1.351,
+  "TZFebHWVG20": {
+   "title": "How does the ocean glow neon blue at night?",
+   "subject": "places",
+   "views": 167,
+   "rel_views": 1.325,
    "rel_retention": 1.0,
-   "score": 1.351
+   "score": 1.325
   },
-  "Wg6L4_L9MXI": {
-   "title": "Why do we yawn when we see someone else yawn?",
+  "iSSsoSIFuog": {
+   "title": "Why do your fingers wrinkle in water?",
    "subject": "body",
-   "views": 945,
-   "rel_views": 1.268,
+   "views": 1260,
+   "rel_views": 1.232,
    "rel_retention": 1.0,
-   "score": 1.268
-  },
-  "YOP4DsEJkh4": {
-   "title": "Why do stars twinkle at night, but planets don't?",
-   "subject": "space",
-   "views": 242,
-   "rel_views": 1.254,
-   "rel_retention": 1.0,
-   "score": 1.254
+   "score": 1.232
   },
   "g22f5GCd0OU": {
    "title": "Why don't roller coasters fall off the track upside down?",
    "subject": "inventions",
    "views": 1194,
-   "rel_views": 1.186,
+   "rel_views": 1.167,
    "rel_retention": 1.0,
-   "score": 1.186
-  },
-  "AQsK47D1n6U": {
-   "title": "Why is every North Carolina lighthouse dressed differently?",
-   "subject": "ships",
-   "views": 1353,
-   "rel_views": 1.133,
-   "rel_retention": 1.0,
-   "score": 1.133
+   "score": 1.167
   },
   "x3BPd_2Kous": {
    "title": "Why does the star-nosed mole have a star on its face?",
@@ -320,13 +320,13 @@
    "rel_retention": 1.0,
    "score": 1.109
   },
-  "TZFebHWVG20": {
-   "title": "How does the ocean glow neon blue at night?",
-   "subject": "places",
-   "views": 167,
-   "rel_views": 1.064,
+  "AQsK47D1n6U": {
+   "title": "Why is every North Carolina lighthouse dressed differently?",
+   "subject": "ships",
+   "views": 1353,
+   "rel_views": 1.103,
    "rel_retention": 1.0,
-   "score": 1.064
+   "score": 1.103
   },
   "xwsW6rt5qZ4": {
    "title": "Why do tiny paper cuts hurt so much worse than bigger cuts?",
@@ -348,9 +348,9 @@
    "title": "How do chameleons actually change color?",
    "subject": "animals",
    "views": 157,
-   "rel_views": 0.744,
+   "rel_views": 0.748,
    "rel_retention": 1.0,
-   "score": 0.744
+   "score": 0.748
   },
   "r12whD5wVHw": {
    "title": "How do fire ants weave themselves into floating living rafts?",
@@ -380,9 +380,9 @@
    "title": "Why does Australia's Uluru change colors?",
    "subject": "places",
    "views": 107,
-   "rel_views": 0.552,
+   "rel_views": 0.554,
    "rel_retention": 1.0,
-   "score": 0.552
+   "score": 0.554
   },
   "Zx2-y9X8Bt8": {
    "title": "Why reading in a car makes you sick",
@@ -416,6 +416,14 @@
    "rel_retention": 1.0,
    "score": 0.447
   },
+  "bjNq-H98HO4": {
+   "title": "How Does The Archerfish Hit Bugs 5 Feet Away?",
+   "subject": "animals",
+   "views": 244,
+   "rel_views": 0.401,
+   "rel_retention": 1.0,
+   "score": 0.401
+  },
   "vJWe9-y1rmU": {
    "title": "How does a shrimp punch as fast as a bullet?",
    "subject": "weird animal defenses",
@@ -428,9 +436,9 @@
    "title": "How do rangers predict Old Faithful in Yellowstone?",
    "subject": "places",
    "views": 356,
-   "rel_views": 0.373,
+   "rel_views": 0.37,
    "rel_retention": 1.0,
-   "score": 0.373
+   "score": 0.37
   },
   "EpV-XwlsdRo": {
    "title": "How do water bears survive extreme conditions?",
@@ -444,49 +452,49 @@
    "title": "Why does honey never go bad?",
    "subject": "food",
    "views": 258,
-   "rel_views": 0.263,
+   "rel_views": 0.331,
    "rel_retention": 1.0,
-   "score": 0.263
-  },
-  "RYd40FrWInQ": {
-   "title": "How do ancient trees in Petrified Forest turn into solid rock?",
-   "subject": "places",
-   "views": 210,
-   "rel_views": 0.22,
-   "rel_retention": 1.0,
-   "score": 0.22
+   "score": 0.331
   },
   "vRYgK2LQnng": {
    "title": "Why can't you tickle yourself?",
    "subject": "body",
    "views": 207,
-   "rel_views": 0.211,
+   "rel_views": 0.265,
    "rel_retention": 1.0,
-   "score": 0.211
+   "score": 0.265
   },
   "eD6ajtjBAuw": {
    "title": "Why is space pitch black when the sun is right there?",
    "subject": "space",
    "views": 194,
-   "rel_views": 0.206,
+   "rel_views": 0.26,
    "rel_retention": 1.0,
-   "score": 0.206
+   "score": 0.26
+  },
+  "RYd40FrWInQ": {
+   "title": "How do ancient trees in Petrified Forest turn into solid rock?",
+   "subject": "places",
+   "views": 210,
+   "rel_views": 0.218,
+   "rel_retention": 1.0,
+   "score": 0.218
   },
   "WJBFZuCysoM": {
    "title": "Why do astronauts grow taller in space?",
    "subject": "space",
    "views": 35,
-   "rel_views": 0.18,
+   "rel_views": 0.181,
    "rel_retention": 1.0,
-   "score": 0.18
+   "score": 0.181
   },
   "Ygl1bC7zkww": {
    "title": "Why do golf balls have dimples instead of being smooth?",
    "subject": "inventions",
    "views": 26,
-   "rel_views": 0.134,
+   "rel_views": 0.135,
    "rel_retention": 1.0,
-   "score": 0.134
+   "score": 0.135
   },
   "iw9KMGOmqo0": {
    "title": "Why are flamingos pink? They aren't born that way",
@@ -500,17 +508,17 @@
    "title": "What if all the oxygen on Earth vanished for 5 seconds?",
    "subject": "what if",
    "views": 73,
-   "rel_views": 0.074,
+   "rel_views": 0.094,
    "rel_retention": 1.0,
-   "score": 0.074
+   "score": 0.094
   },
   "1xDDqZ7FX9I": {
    "title": "Why do sloths climb all the way down to poop?",
    "subject": "animals",
    "views": 5,
-   "rel_views": 0.005,
+   "rel_views": 0.006,
    "rel_retention": 1.0,
-   "score": 0.005
+   "score": 0.006
   }
  }
 }
