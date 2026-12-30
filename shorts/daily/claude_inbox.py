@@ -257,6 +257,9 @@ def main() -> int:
         except Exception as e:                   # noqa: BLE001 never costs the day's Short
             print(f"long video thumbnail retry skipped: {str(e)[:160]}")
     spec = json.loads((INBOX / "latest.json").read_text())
+    early = record_path(spec["date"], spec.get("publish_time_et", "18:30"))
+    if early.exists():      # a slot already posted: nothing to check or build (a later inbox push must not fail on it)
+        print(f"{spec['date']} {spec.get('publish_time_et', '18:30')} already done — skipping"); return 0
     if not spec.get("film_cut"):     # a film cut's words passed the film's gates and Vijay's yes already
         excitement_gate(spec)
         answer_gate(spec)
