@@ -225,7 +225,13 @@ def video_packet(meta: dict) -> str:
             "picture is 18 evenly spaced frames of the rendered Short (left to right, top to bottom), the second is "
             "frame 0. Score EVERY Gate 2 line 0-10 and an overall (below 8 if any line is under 7.5), then up to 3 "
             f"exact fixes.\n\nTitle: {meta.get('title')}\nNarration: {json.dumps(meta.get('lines'))}\n"
-            f"Timeline (scene start and length, s): {json.dumps(meta.get('timeline'))}\n\n"
+            f"Timeline (scene start and length, s): {json.dumps(meta.get('timeline'))}\n"
+            f"Frame pass problems found by code (rules/frames.py; each one lowers the line it names): "
+            f"{json.dumps(meta.get('frame_problems') or [])}\n"
+            "Also check, as in the universal frame pass: every line is acted out by the characters, sizes are true "
+            "to life, the lower part of the frame is used, the main character fills about 30% of the height, the "
+            "animal or place looks like the real thing at a glance, and a first-time viewer can follow every line "
+            "in story order (question, why it seems odd, how it works step by step, the aha, the payoff).\n\n"
             'Reply as JSON: {"overall": x, "items": {"hook": x, ...every line...}, "fixes": ["..."]}')
 
 

@@ -80,9 +80,10 @@ def test_review_render_saves_keyframes_for_the_free_video_review(tmp_path, monke
     monkeypatch.setattr(autopilot, "_keyframes", lambda mp4, d: (d.mkdir(parents=True, exist_ok=True),
                                                                  (d / "sheet.jpg").write_text("x")))
     monkeypatch.setattr(autopilot, "_timeline", lambda mp4: {"seconds": 32})
+    monkeypatch.setattr(autopilot, "frame_pass", lambda mp4, d: ["still: x"])
     assert autopilot.review_renders(q, make=lambda spec, name: tmp_path / "x.mp4") == ["01-skunk-spray.json"]
     pk = json.loads((tmp_path / "video_review" / "skunk-spray" / "packet.json").read_text())
-    assert pk["script_hash"] == gates.script_hash(s)
+    assert pk["script_hash"] == gates.script_hash(s) and pk["frame_problems"] == ["still: x"]
     assert autopilot.review_renders(q, make=lambda spec, name: 1 / 0) == []      # same script: not rendered twice
 
 
@@ -101,3 +102,15 @@ def test_status_alerts_under_three_days(tmp_path, monkeypatch):
     q = tmp_path / "queue"; q.mkdir()
     st = autopilot.status(q)
     assert st["ready_days"] == 0 and "alert" in st
+
+
+def test_frame_pass_runs_on_review_renders(tmp_path, monkeypatch):
+    calls = []
+    import types
+    fake = types.SimpleNamespace(check=lambda p: calls.append(p) or ["title_frame0: x"],
+                                 sheets=lambda p, d: [])
+    monkeypatch.setitem(sys.modules, "frames", fake)
+    assert autopilot.frame_pass(tmp_path / "v.mp4", tmp_path) == ["title_frame0: x"] and calls
+    import ai_review
+    assert "title_frame0: x" in ai_review.video_packet({"title": "t", "lines": [], "frame_problems": ["title_frame0: x"]})
+    assert "first-time viewer" in ai_review.video_packet({"title": "t", "lines": []})
