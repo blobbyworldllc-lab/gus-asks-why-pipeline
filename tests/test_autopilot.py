@@ -113,7 +113,7 @@ def test_frame_pass_runs_on_review_renders(tmp_path, monkeypatch):
     import types
     fake = types.SimpleNamespace(check=lambda p: calls.append(p) or ["title_frame0: x"],
                                  sheets=lambda p, d: [])
-    monkeypatch.setitem(sys.modules, "frames", fake)
+    monkeypatch.setattr(autopilot, "_frames", lambda: fake)
     assert autopilot.frame_pass(tmp_path / "v.mp4", tmp_path) == ["title_frame0: x"] and calls
     import ai_review
     assert "title_frame0: x" in ai_review.video_packet({"title": "t", "lines": [], "frame_problems": ["title_frame0: x"]})
@@ -152,3 +152,7 @@ def test_gemini_check_stands_in_when_gpt_fails(tmp_path, monkeypatch):
                          backup={ai_review.SECOND: _rev(8.1)}) == ["01-skunk-spray.json"]
     e = json.loads(gates.SCORES.read_text())["topic"]["skunk-spray.json"]
     assert set(e["reviewers"]) == {"gemini", ai_review.SECOND}
+
+
+def test_frames_module_loads_from_rules():
+    assert hasattr(autopilot._frames(), "check")

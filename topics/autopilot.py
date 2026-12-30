@@ -254,13 +254,22 @@ def review_renders(queue: Path = Q, per_run: int = RENDER_PER_RUN, make=None, t0
     return done
 
 
+def _frames():
+    """rules/frames.py, loaded by path: rules/ never goes on sys.path, so a pack copy of gates.py or flow.py
+    there can't shadow the live topics/ modules."""
+    import importlib.util
+    spec_ = importlib.util.spec_from_file_location("universal_frames", ROOT / "rules" / "frames.py")
+    mod = importlib.util.module_from_spec(spec_)
+    spec_.loader.exec_module(mod)
+    return mod
+
+
 def frame_pass(mp4: Path, d: Path) -> list[str]:
     """The universal frame pass (rules/frames.py, from the channel factory; owner 2026-12-30: "These kind of fixes
     are universal"): the free pixel checks (title on frame 0, no still stretch over 3 s) plus the every-second and
     first-5-seconds sheets the reviewers score for acting, true sizes, a used bottom third, hero size and a
     recognizable animal or place. Its problems go to the video reviewer with the keyframes."""
-    sys.path.insert(0, str(ROOT / "rules"))
-    import frames    # noqa: E402
+    frames = _frames()
     probs = frames.check(str(mp4))
     try:
         frames.sheets(str(mp4), str(d))
