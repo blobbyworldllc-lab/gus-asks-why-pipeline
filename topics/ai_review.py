@@ -93,7 +93,10 @@ def note_available(revs: dict, failed: dict) -> None:
                                  "failed": failed}, indent=1) + "\n")
 
 
-FALLBACK = ("https://models.inference.ai.azure.com/chat/completions", "gpt-4.1")   # GitHub Models' older endpoint
+# models.github.ai is the only GitHub Models endpoint: the old Azure inference host no longer resolves
+# (run 52811998079: "Name or service not known"), so there is no fallback host. When models.github.ai answers
+# 200 with a plain "OK" (no JSON), GPT-4.1 counts as down for the rest of the run and the Gemini check stands in.
+_DOWN: dict = {}
 
 
 def _post(url: str, model: str, tok: str, prompt: str, github: bool) -> dict:
@@ -110,20 +113,27 @@ def _post(url: str, model: str, tok: str, prompt: str, github: bool) -> dict:
     try:
         out = json.loads(raw)
     except json.JSONDecodeError:                       # say what came back (never the key) so it can be fixed
-        raise ValueError(f"HTTP {status} {ctype!r} from {final}, {len(raw)} bytes, not JSON: {raw[:120]!r}")
-    return parse(out["choices"][0]["message"]["content"])
+        raise NotJSON(f"HTTP {status} {ctype!r} from {final}, {len(raw)} bytes, not JSON: {raw[:120]!r}")
+    try:
+        content = out["choices"][0]["message"]["content"]
+    except (KeyError, IndexError, TypeError):
+        raise NotJSON(f"HTTP {status} from {final}: JSON without a chat answer: {str(out)[:120]}")
+    return parse(content)
+
+
+class NotJSON(ValueError):
+    """The endpoint answered, but not with a JSON chat completion (e.g. models.github.ai's plain "OK")."""
 
 
 def ask_openai(cred: tuple[str, str, str], prompt: str) -> dict:
     url, model, tok = cred
-    github = "models.github.ai" in url
+    if url in _DOWN:                       # already answered without JSON this run: don't wait on it again
+        raise NotJSON(f"{url} is down for this run ({_DOWN[url]})")
     try:
-        return _post(url, model, tok, prompt, github)
-    except ValueError as e:
-        if not github:
-            raise
-        print(f"GitHub Models answered without JSON ({e}); trying {FALLBACK[0]}")
-        return _post(FALLBACK[0], FALLBACK[1], tok, prompt, False)
+        return _post(url, model, tok, prompt, "models.github.ai" in url)
+    except NotJSON as e:
+        _DOWN[url] = str(e)[:120]
+        raise
 
 
 def parse(text: str) -> dict:
@@ -156,11 +166,18 @@ def packet(spec: dict) -> str:
             "happening, what question is asked? Then give up to 3 exact fixes (replacement lines or beats).\n\n"
             f"FIRST 5 SECONDS (all a stranger gets): heard: \"{first5}\"; on screen: {on_screen}\n\n"
             f"SCRIPT AND STORYBOARD:\n{json.dumps(script, ensure_ascii=False)}\n\n"
-            'Reply as JSON: {"overall": x, "items": {"topic_potential": x, ...every line...}, "fixes": ["..."]}')
+            "Reply as JSON: {\"overall\": x, \"items\": {" + ", ".join(f'\"{k}\": x' for k in gates.TOPIC_RUBRIC)
+            + "}, \"fixes\": [\"...\"]} with every one of those item keys, cold_open included.")
 
 
 def clean(m: dict) -> dict:
-    items = {k: float(m["items"][k]) for k in gates.TOPIC_RUBRIC if k in (m.get("items") or {})}
+    """A reviewer's marks, only when every Gate 1 line is scored (cold_open included). An answer that skips a line
+    raises, so the reviewer is asked again instead of saving a mark that can never pass (run 52811998079)."""
+    got = m.get("items") or {}
+    missing = [k for k in gates.TOPIC_RUBRIC if k not in got]
+    if missing:
+        raise ValueError(f"the answer skipped rubric line(s) {', '.join(missing)}")
+    items = {k: float(got[k]) for k in gates.TOPIC_RUBRIC}
     return {"overall": float(m["overall"]), "items": items, "fixes": [str(f) for f in m.get("fixes") or []][:3]}
 
 
@@ -197,6 +214,8 @@ def run(queue: Path = ROOT / "topics" / "queue", per_run: int = PER_RUN, revs: d
         entry = gates.find(scores["topic"], p.name, spec)
         if not entry or entry.get("lines_hash") != h:
             entry = {"lines_hash": h, "rubric": "v3", "reviewers": {}}
+        for old in [n for n, m in entry["reviewers"].items() if gates.stale(m)]:
+            del entry["reviewers"][old]                    # an older-rubric mark (no cold_open): score it again
         todo = [n for n in revs if n not in entry["reviewers"]]
         if not todo:
             continue

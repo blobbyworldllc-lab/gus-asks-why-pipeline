@@ -59,8 +59,12 @@ if os.environ.get("GITHUB_ACTIONS") == "true" and os.environ.get("ALL_SECRETS"):
     if token_health.gate("Gus Asks Why"):
         sys.exit(1)
 queue = sorted((ROOT / "topics" / "queue").glob("*.json"))
+# An empty or used-up queue is not a failed run (run 52811998079 failed the 6:30 PM slot this way): the slot is
+# skipped (exit 3, like "already has a Short") and the next run's refill (topics/refill.py) writes new scripts.
+DRY = 3
 if not queue:
-    raise SystemExit("topic queue is empty: add scripts to topics/queue/")
+    print("topic queue is empty: nothing to build for this slot; topics/refill.py writes new scripts")
+    sys.exit(DRY)
 
 
 def _staged(p: Path) -> bool:
@@ -161,7 +165,9 @@ if pick is None and waiting:
     print("\n".join("  waiting: " + w for w in waiting[:30]))
     sys.exit(3)
 if pick is None:
-    raise SystemExit("every queued script copies an idea already made: add new scripts to topics/queue/")
+    print("no queued script can be built for this slot (each was set aside: gate 1 failed, a copy of an idea "
+          "already made, or a failed check); nothing is built, topics/refill.py writes new scripts")
+    sys.exit(DRY)
 spec = json.loads(pick.read_text())
 topic = pick.stem.split("-", 1)[1]
 spec.update({"id": f"{topic}-{a.date}-{a.slot.replace(':', '')}", "date": a.date,

@@ -16,9 +16,12 @@ import requests
 
 ROOT = Path(__file__).resolve().parents[1]
 API = "https://generativelanguage.googleapis.com/v1beta"
-TEXT_MODELS = ["gemini-flash-latest", "gemini-2.5-flash", "gemini-flash-lite-latest", "gemini-2.5-flash-lite",
+TEXT_MODELS = ["gemini-flash-latest", "gemini-flash-lite-latest", "gemini-2.5-flash-lite",
                "gemini-2.0-flash"]   # text only; any other listed flash text model is tried after these
+# Still listed by the models API but 404 on generateContent: never tried (run 52811998079 lost a review call on it).
+RETIRED = {"gemini-2.5-flash"}
 FAMILIES = [  # owner 2026-12-17: "Everything can be there" - rotate all of these
+    "weird animal defenses: a real animal's strange way to attack, escape or defend itself (like an electric eel's shock or a skunk's spray)",
     "animals: a real, surprising animal trick or body part (like a beetle that sprays boiling spray)",
     "space: the Moon, planets, Sun or stars (like why we always see the same side of the Moon)",
     "food: why a food is the way it is (like why honey never goes bad, why bread has holes)",
@@ -71,7 +74,7 @@ def pick_model(k):
     r.raise_for_status()
     have = [m["name"].split("/")[-1] for m in r.json().get("models", [])
             if "generateContent" in m.get("supportedGenerationMethods", [])]
-    text = [m for m in have if re.match(r"gemini-.*flash", m)
+    text = [m for m in have if re.match(r"gemini-.*flash", m) and m not in RETIRED
             and not re.search(r"image|tts|audio|live|embed|vision|exp|thinking", m)]
     ordered = [m for m in TEXT_MODELS if m in text] + sorted((m for m in text if m not in TEXT_MODELS), reverse=True)
     if not ordered:
@@ -132,7 +135,7 @@ def set_aside_losers(weights: dict, floor: int = FLOOR) -> None:
             p.rename(r / f"setaside-{name}"); print(f"set aside (losing subject {sj}): {name}")
 
 
-def run(minimum, make):
+def run(minimum, make, retry=True):
     q = ROOT / "topics" / "queue"
     minimum = max(minimum, FLOOR)
     have = sorted(q.glob("*.json"))
@@ -146,6 +149,8 @@ def run(minimum, make):
     import rank
     want = plan(make + 4, rank.weights(), rank.scores())
     fam = {f.split(":")[0]: f for f in FAMILIES}
+    for s in want:   # a subject rank.py names but FAMILIES lacks never stops the refill (run 52811998079: KeyError)
+        fam.setdefault(s, f"{s}: a surprising, true and checkable fact about {s}")
     try:   # a style the next test needs (topics/experiments.py), so the queue has a script for it
         import experiments
         hint = experiments.writer_hint()
@@ -214,6 +219,9 @@ Return JSON: {{"scripts":[{{"id":"short-kebab-case-id","title":"a direct Why/How
     bank_p.write_text(json.dumps(bank, indent=1) + "\n")
     print(f"refill plan {want}")
     print(f"refill with {model}: {len(got)} written, {len(ok)} passed fact check, added {added}")
+    if not added and retry:   # a batch where every script was a copy or failed a check: one more batch, still free
+        print("refill added nothing: writing one more batch")
+        run(minimum, make, retry=False)
 
 
 if __name__ == "__main__":
