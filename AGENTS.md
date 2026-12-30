@@ -80,6 +80,14 @@ fix the code. Tests in tests/ pin most of them.
 17. **Thumbnails are drawn for the purpose** (owner 2026-12-29: "that icon ... doesn't look enticing"): one big,
    clear hero animal mid-action, high contrast, 2-4 big words, and the picture shows exactly what the words say
    (`shorts/longform.py::hero_thumb`, plan "thumb_hero").
+18. **The fish style is Vijay's preferred style for every animal and character, in every video** (owner
+   2026-12-29: "Look at how beautiful you designed the fishes. I want it to look like that", then "Save this as my
+   preferred style"). One clean ink outline round one smooth silhouette (draw outlines first, fills second, so the
+   body, limbs and tail read as one shape), soft top-to-belly colour gradients, a wet or glossy shine where it fits,
+   big bright eyes with a white shine (`codeart/topics/stage.py::_eye`), rounded appealing cartoon shapes, and true
+   anatomy and markings of the real animal. The approved reference sheets are in `docs/style/` (coyote, horned
+   lizard, skunk, hagfish, electric eel, seal, mantis shrimp). Every new animal is drawn to match them and shown to
+   Vijay as a still character sheet before it is animated.
 
 ## Owner feedback is baked in (owner 2026-12-28: "how can we make sure this is baked into every video?")
 - `FEEDBACK_CHECKLIST.md` lists every note the owner has given and the check that enforces it (Auto = code
