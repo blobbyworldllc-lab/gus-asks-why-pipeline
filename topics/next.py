@@ -73,6 +73,18 @@ def _staged(p: Path) -> bool:
 # Drawn, acted-out Shorts first (owner 2026-12-27: icon-card Shorts "won't even pass for a basic video"). A queue
 # with none left still posts its icon version, so a day's slot is never lost.
 queue = [p for p in queue if _staged(p)] + [p for p in queue if not _staged(p)]
+
+
+def _film(p: Path) -> bool:
+    try:
+        return bool(json.loads(p.read_text()).get("film_cut"))
+    except ValueError:
+        return False
+
+
+# A chapter of a posted film goes first and posts as the film's own footage (owner 2026-12-30: "cut that specific
+# portion and included it as part of shorts"); it is never drawn again.
+queue = [p for p in queue if _film(p)] + [p for p in queue if not _film(p)]
 # skip (and set aside) any script whose idea was already posted, held or deleted, or a near copy
 sys.path.insert(0, str(ROOT / "topics"))
 from ideas import duplicate_of, topic_of
@@ -110,6 +122,16 @@ for p in queue:
     if spec_g.get("slot") and spec_g["slot"] != a.slot:     # a Short promised to another slot waits for it
         waiting.append(f"{p.name} (kept for the {spec_g['slot']} slot)")
         continue
+    if spec_g.get("film_cut"):
+        import flow
+        ok, why_g = flow.film_cut_ok(spec_g)
+        if ok:
+            why_g = duplicate_of(topic_of(p.name), spec_g.get("title", ""))   # a cut posts once, like any Short
+            ok = not why_g
+        if ok:
+            pick = p; break
+        waiting.append(f"{p.name} ({why_g})")
+        continue
     if gates.graded_and_failed(p.name, scores, spec_g):          # gate 1 failed: set aside with its scores, for rework
         (ROOT / "topics" / "gate1_failed").mkdir(exist_ok=True)
         d = json.loads(p.read_text())
@@ -144,7 +166,7 @@ spec = json.loads(pick.read_text())
 topic = pick.stem.split("-", 1)[1]
 spec.update({"id": f"{topic}-{a.date}-{a.slot.replace(':', '')}", "date": a.date,
              "publish_time_et": a.slot, "queue_file": pick.name})
-for sc, line in zip(spec["scenes"], spec["lines"]):
+for sc, line in zip(spec.get("scenes", []), spec["lines"]):
     sc["scene_prompt"] = (f"Gus Asks Why cartoon style, same Gus face every scene, 9:16 vertical, "
                           f"bright pastel, clear motion. Show exactly this: {line} No text in the picture.")
 (ROOT / "topics" / "NEXT.json").write_text(json.dumps(spec, indent=1))

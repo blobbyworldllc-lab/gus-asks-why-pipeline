@@ -43,6 +43,10 @@ them by default. Gus Asks Why and Unseen Ledger already follow them. Change them
 - Animals and characters look like the real thing in cartoon form; no emoji or sticker stand-ins.
 - Art style: the Gus "fish style": one clean outline, soft colour gradients, big bright eyes, rounded shapes.
 - Real animation: bodies and limbs act; never still pictures nudging slightly; 3D-style depth where it helps.
+- No idle hopping, bobbing or shaking in place (Dec 30, 2026): a move goes somewhere or changes size; a hop to the
+  same spot never counts as acting a word, and more than one per Short fails the storyboard check.
+- A Short whose topic is a chapter of a posted long video is cut from that video (9:16, question on top, the
+  film's link below), never drawn again (Dec 30, 2026).
 - Steady camera (`steady.py`): motion comes from characters and objects; never shake, zoom-punch, bounce or
   flash the whole frame. A scene may cut; inside a scene the camera only pushes or pans slowly.
 - Never show the same action or shot twice. No labels overlapping on-screen text.

@@ -76,7 +76,7 @@ def pick(sunday: dt.date, db: dict | None = None) -> list[dict]:
         if not f.is_file() or s["video_id"] in seen:
             continue
         spec = json.loads(f.read_text())
-        if not spec.get("lines"):
+        if not spec.get("lines") or spec.get("film_cut"):   # a film's own chapter is not new footage for a recap
             continue
         seen.add(s["video_id"])
         out.append({"video_id": s["video_id"], "title": spec.get("title") or s.get("title", ""), "spec": spec,
