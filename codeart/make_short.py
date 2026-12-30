@@ -11,6 +11,7 @@ import argparse
 import hashlib
 import json
 import math
+import re
 import os
 import subprocess
 import sys
@@ -67,14 +68,38 @@ def utterances(lines: list[str]) -> list[list[int]]:
     return groups
 
 
-def pause_after(text: str) -> float:
-    """A person's pause: longer after a question or a full stop than after a colon or a cut-off line."""
+REVEAL = re.compile(r"^(so|but|then|that's why|here's|it turns out|and that's|now)\b", re.I)
+
+
+def pause_after(text: str, nxt: str = "") -> float:
+    """A person's pause (owner 2026-12-30: "more natural with pauses, punctuations"): longest after a question,
+    a full breath after a full stop or "!", a held beat after a colon, and a little longer before a reveal
+    ("So ...", "But ...", "That's why ...")."""
     t = text.rstrip().rstrip("\"')")
     if t.endswith("?"):
-        return 0.42
-    if t.endswith(("!", ".", "\u2026")):
-        return 0.30
-    return 0.16
+        p = 0.50
+    elif t.endswith(("!", ".", "\u2026")):
+        p = 0.38
+    elif t.endswith(":"):
+        p = 0.34
+    else:
+        p = 0.18
+    if nxt and REVEAL.match(nxt.strip()):
+        p += 0.12
+    return p
+
+
+PACE_WPM = (135, 170)        # words a minute over the whole narration, pauses included: natural explainer pace
+PACE_HARD = (115, 190)       # outside this the Short fails QC: too slow drags, too fast can't be followed
+
+
+def pace(script: dict, total: float) -> dict:
+    words = sum(len(" ".join(sc.get("lines", [])).split()) for sc in script["scenes"])
+    wpm = round(words / max(total, 1e-6) * 60)
+    verdict = ("ok" if PACE_WPM[0] <= wpm <= PACE_WPM[1] else
+               "too slow" if wpm < PACE_WPM[0] else "too fast")
+    return {"wpm": wpm, "target": list(PACE_WPM), "verdict": verdict,
+            "fails": not PACE_HARD[0] <= wpm <= PACE_HARD[1]}
 
 
 def narrate(script: dict, cache: Path):
@@ -87,8 +112,10 @@ def narrate(script: dict, cache: Path):
         start, cur = t, lead
         starts, durs = [0.0] * len(sc["lines"]), [0.0] * len(sc["lines"])
         last_pause = 0.0
-        for grp in utterances(sc["lines"]):
+        groups = utterances(sc["lines"])
+        for gi, grp in enumerate(groups):
             text = " ".join(sc["lines"][i].strip() for i in grp)
+            nxt = " ".join(sc["lines"][i].strip() for i in groups[gi + 1]) if gi + 1 < len(groups) else ""
             key = hashlib.sha1(f"{n_voice or tts.VOICE}|{n_engine}|{tts.EDGE_VOICE}|{tts.SPEED}|{os.environ.get('SHORTS_TTS', tts.ENGINE)}|{text}".encode()).hexdigest()[:16]
             f = cache / f"{key}.npy"
             if f.exists():
@@ -96,6 +123,7 @@ def narrate(script: dict, cache: Path):
             else:
                 a = tts.say(text, voice=n_voice, engine=n_engine) if n_voice else tts.say(text)
                 np.save(f, a)
+            a = tts.natural_pauses(a, text)
             d = len(a) / SR
             pieces.append((start + cur, a))
             weights = [len(sc["lines"][i]) + 4 for i in grp]          # time inside a sentence, shared by letters
@@ -103,7 +131,7 @@ def narrate(script: dict, cache: Path):
             for i, w in zip(grp, weights):
                 starts[i], durs[i] = off, d * w / sum(weights)
                 off += durs[i]
-            last_pause = pause_after(text)
+            last_pause = pause_after(text, nxt)
             cur += d + last_pause
         spoken = cur - last_pause + tail
         # min_dur holds a card or map on screen, but with no music bed any padding is dead air: allow at most
@@ -496,6 +524,12 @@ def main():
     env = talk_envelope(voice, n_frames)
     chunks = caption_chunks(scenes)
     print(f"narration done: {total:.1f}s, {n_frames} frames ({time.time() - t0:.0f}s)", flush=True)
+    pace_report = pace(script, total)
+    print(f"narration pace: {pace_report['wpm']} words a minute ({pace_report['verdict']}, natural is "
+          f"{PACE_WPM[0]}-{PACE_WPM[1]})", flush=True)
+    if pace_report["fails"]:
+        raise SystemExit(f"PACE: narration runs at {pace_report['wpm']} words a minute; it must be "
+                         f"{PACE_HARD[0]}-{PACE_HARD[1]} (natural {PACE_WPM[0]}-{PACE_WPM[1]})")
     sync_report = sync_pass(scenes, chunks, env, script, n_frames)
     (out / "sync.json").write_text(json.dumps(sync_report, indent=1))
     print(f"rule 23 sync: {'passed' if sync_report['passed'] else 'FAILED'} {sync_report['problems'][:3]}", flush=True)
@@ -553,6 +587,7 @@ def main():
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(vid), "-i", str(audio), "-c:v", "copy", "-c:a", "aac",
                     "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(final)], check=True)
     report = qc(final, out, total)
+    report["pace"] = pace_report
     report["render_seconds"] = round(time.time() - t0)
     (out / "qc.json").write_text(json.dumps(report, indent=1))
     meta = {k: script[k] for k in ("id", "title", "description", "tags", "sources")}

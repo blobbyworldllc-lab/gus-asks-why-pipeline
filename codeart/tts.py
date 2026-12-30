@@ -35,7 +35,9 @@ def _settings() -> dict:
 _ST = _settings()
 ENGINE = os.environ.get("SHORTS_TTS", _ST.get("tts", "kokoro"))
 VOICE = os.environ.get("SHORTS_VOICE", _ST.get("voice", "af_heart"))
-SPEED = float(os.environ.get("SHORTS_SPEED", _ST.get("speed", 1.0)))
+# Owner 2026-12-30: "The voice ... is either too fast or sounding unnatural ... more natural with pauses, punctuations.
+# Not too slow, not too fast, the right balance." 0.92 (shorts/tts.py's validated pace) plus natural_pauses() below.
+SPEED = float(os.environ.get("SHORTS_SPEED", _ST.get("speed", 0.92)))
 EDGE_VOICE = os.environ.get("SHORTS_EDGE_VOICE", _ST.get("edge_voice", "en-US-AndrewNeural"))
 
 _kokoro = None
@@ -77,6 +79,45 @@ def speakable(text: str) -> str:
     t = re.sub(r"(\d),(\d{3})", r"\1\2", t)
     t = t.replace("km", " kilometers") if re.search(r"\d\s?km\b", t) else t
     return re.sub(r"\s+", " ", t).strip()
+
+
+COMMA_PAUSE = 0.20      # a breath at a comma, dash or semicolon inside a sentence (seconds of silence, at least)
+GAP_MIN = 0.06          # a quiet stretch this long inside speech is a pause the voice already made
+
+
+def natural_pauses(a: np.ndarray, text: str) -> np.ndarray:
+    """Stretch the short pauses Kokoro leaves at commas, dashes, semicolons and colons to a real breath
+    (COMMA_PAUSE), the way a person reads. Only quiet stretches between words grow; no word is changed, so the
+    voice keeps its own rise and fall. A sentence with no inner punctuation is left as it is."""
+    marks = len(re.findall(r"[,;:\u2014]|\s-\s", text))
+    if not marks or len(a) < SR // 2:
+        return a
+    hop = int(SR * 0.01)
+    n = len(a) // hop
+    env = np.sqrt(np.mean(a[:n * hop].reshape(n, hop) ** 2, axis=1))
+    quiet = env < max(0.006, 0.06 * float(np.percentile(env, 90)))
+    gaps, i = [], 0
+    while i < n:
+        if quiet[i]:
+            j = i
+            while j < n and quiet[j]:
+                j += 1
+            if i > 5 and j < n - 5 and (j - i) * 0.01 >= GAP_MIN:     # inside the sentence, not its edges
+                gaps.append((i, j))
+            i = j
+        else:
+            i += 1
+    gaps = sorted(gaps, key=lambda g: g[0] - g[1])[:marks]          # the longest gaps are the punctuation ones
+    out, last = [], 0
+    for i, j in sorted(gaps):
+        mid = (i + j) // 2 * hop
+        out.append(a[last:mid])
+        add = COMMA_PAUSE - (j - i) * 0.01
+        if add > 0:
+            out.append(np.zeros(int(add * SR), a.dtype))
+        last = mid
+    out.append(a[last:])
+    return np.concatenate(out)
 
 
 def _trim(a: np.ndarray) -> np.ndarray:
