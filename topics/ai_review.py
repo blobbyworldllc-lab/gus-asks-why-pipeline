@@ -64,6 +64,35 @@ def reviewers() -> dict:
     return out
 
 
+SECOND = "gemini-check"   # stands in for GPT-4.1 when its key is missing or failing (owner 2026-12-30: "Yes, make both")
+
+
+def second_gemini() -> dict:
+    """A second, separate Gemini reviewer (another model when the key lists one, and a stricter first-time-viewer
+    brief), used only when GPT-4.1 cannot score, so Gate 1 still has two reviewers at 8 and posting never stalls."""
+    sec = _secrets()
+    gk = sec.get("GEMINI_API_KEY") or ((sec.get("GEMINI_API_KEYS") or "").replace(",", " ").split() or [""])[0]
+    if not gk:
+        return {}
+
+    def gem2(prompt, k=gk):
+        import refill
+        first = refill.pick_model(k)
+        other = next((m for m in refill._TEXT_CANDIDATES if m != first), first)
+        return refill.ask(k, other, "You are a SECOND, separate reviewer. Judge it as a first-time viewer who has "
+                                    "never seen the script, and be stricter than the first reviewer.\n\n" + prompt)
+    return {SECOND: gem2}
+
+
+AVAIL = ROOT / "topics" / "reviewers.json"   # which free reviewers had a key and which failed, from the last run
+
+
+def note_available(revs: dict, failed: dict) -> None:
+    import datetime as dt
+    AVAIL.write_text(json.dumps({"date": dt.date.today().isoformat(), "with_key": sorted(revs),
+                                 "failed": failed}, indent=1) + "\n")
+
+
 FALLBACK = ("https://models.inference.ai.azure.com/chat/completions", "gpt-4.1")   # GitHub Models' older endpoint
 
 
@@ -135,8 +164,15 @@ def clean(m: dict) -> dict:
     return {"overall": float(m["overall"]), "items": items, "fixes": [str(f) for f in m.get("fixes") or []][:3]}
 
 
-def run(queue: Path = ROOT / "topics" / "queue", per_run: int = PER_RUN, revs: dict | None = None) -> list[str]:
+def run(queue: Path = ROOT / "topics" / "queue", per_run: int = PER_RUN, revs: dict | None = None,
+        backup: dict | None = None) -> list[str]:
+    live = revs is None
     revs = reviewers() if revs is None else revs
+    if backup is None:
+        backup = second_gemini() if live else {}
+    if backup and "gpt-4.1" not in revs:            # no GPT key: the Gemini check is the second reviewer
+        revs = {**revs, **backup}
+    failed: dict = {}
     if not revs:
         print("free reviewers skipped: add the secret GH_MODELS_TOKEN (free GitHub Models GPT-4.1) or "
               "GEMINI_API_KEY to blobbyworldllc-lab/gus-asks-why-pipeline (Settings > Secrets and variables > Actions)")
@@ -172,6 +208,14 @@ def run(queue: Path = ROOT / "topics" / "queue", per_run: int = PER_RUN, revs: d
                     break
                 except Exception as e:                     # one bad answer never stops the daily run
                     print(f"{name} review of {p.name} failed (try {attempt}): {type(e).__name__}: {str(e)[:160]}")
+                    failed[name] = type(e).__name__
+        if ("gpt-4.1" in todo and "gpt-4.1" not in entry["reviewers"] and SECOND not in entry["reviewers"]
+                and SECOND in backup):              # GPT-4.1 has a key but did not answer: the Gemini check stands in
+            try:
+                entry["reviewers"][SECOND] = clean(backup[SECOND](prompt))
+                todo.append(SECOND)
+            except Exception as e:                     # noqa: BLE001
+                print(f"{SECOND} review of {p.name} failed: {type(e).__name__}")
         if any(n in entry["reviewers"] for n in todo):
             if h not in seen:
                 seen.append(h)
@@ -182,6 +226,11 @@ def run(queue: Path = ROOT / "topics" / "queue", per_run: int = PER_RUN, revs: d
                 if m:
                     low = min(m["items"], key=m["items"].get) if m["items"] else "-"
                     print(f"{n} reviewed {p.name}: overall {m['overall']}, lowest {low}")
+    if live:
+        try:
+            note_available(revs, failed)
+        except OSError:
+            pass
     if done:
         gates.SCORES.write_text(json.dumps(scores, indent=1, ensure_ascii=False))
         try:
