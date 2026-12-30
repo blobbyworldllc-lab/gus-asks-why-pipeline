@@ -1,6 +1,6 @@
 {
  "topic": {
-  "00a-popsicle-accident.json": {
+  "popsicle-accident.json": {
    "lines_hash": "c4b4cf122fd319a5",
    "date": "2026-12-28",
    "rubric": "v2",
@@ -41,7 +41,7 @@
     "How Stitches Work: theirs shows a mechanism step by step from frame 0; ours opens with 'Do you know', has no how (freezing is not explained) and ends on a 'Now you know' outro."
    ]
   },
-  "00b-mars-red.json": {
+  "mars-red.json": {
    "lines_hash": "a42dd25fd5cf6614",
    "date": "2026-12-28",
    "rubric": "v2",
@@ -82,53 +82,33 @@
     "Something in Your Kitchen Emits Antimatter: theirs ties a planet-size idea to a kitchen twist; ours has no number at all, a 'Do you know' hook, and a Mars 'blast' beat that is not in the story."
    ]
   },
-  "01-archerfish.json": {
-   "lines_hash": "d777311a36a27f96",
-   "date": "2026-12-28",
-   "rubric": "v2",
-   "round": "storyboard v2",
+  "archerfish.json": {
+   "lines_hash": "4505a7c94b070808",
    "reviewers": {
-    "reviewer-a": {
-     "overall": 6.8,
+    "claude-final": {
+     "overall": 8.2,
      "items": {
       "topic_potential": 8.5,
-      "hook": 7.0,
-      "what": 9.0,
-      "number": 7.0,
-      "how": 7.5,
-      "interesting": 7.5,
-      "clarity": 7.0,
-      "dialogue": 8.5,
-      "payoff_loop": 6.5,
-      "storyboard": 5.5
-     }
-    },
-    "reviewer-b": {
-     "overall": 7.4,
-     "items": {
-      "topic_potential": 8.0,
-      "hook": 7.5,
-      "what": 9.0,
-      "number": 7.0,
-      "how": 8.0,
-      "interesting": 7.5,
-      "clarity": 7.5,
+      "hook": 8.5,
+      "what": 8.5,
+      "number": 8.5,
+      "how": 8.3,
+      "interesting": 8.0,
+      "clarity": 7.8,
       "dialogue": 8.0,
-      "payoff_loop": 8.0,
-      "storyboard": 6.5
-     }
+      "payoff_loop": 8.2,
+      "storyboard": 8.0,
+      "cold_open": 8.0
+     },
+     "fixes": [
+      "Line 4: say the drop right after the hit so every verb is said when it is acted, and fix the end, where the fish 'gulps it down, from 5 feet away' though it gulps at the surface: \"Fire! Smack! The bug drops onto the water... That heavy blob hit it at 9 miles an hour, as fast as a bike. And the fish gulps down the bug it hit from 5 feet away!\" (one key action, once; still ends on '5 feet away' for the loop).",
+      "Line 3: shorten (30 words is the one line a 10-year-old may need to rewind): \"Then it snaps its gill flaps shut. The water comes out slow, then fast... so the back of the jet catches the front, and they join into one big blob!\"",
+      "Storyboard: show the 5 feet, not only label it. Add to stage.hook.beats, after the 5 FEET AWAY note: {\"do\": \"measure\", \"id\": \"fish\", \"to\": \"bug\", \"mouth\": [0.42, -0.13], \"say\": \"feet\"}."
+     ]
     }
-   },
-   "fix": [
-    "Frame 0 (cheapest): drop the pop-in on the hook beats, so the fish (size 400 to about 650) and the bug are fully on screen at t=0, with the jet already halfway to the bug. Retitle keyword-first: 'Archerfish Shoot Bugs From 5 Feet Away. How?' (45 chars).",
-    "Add the sourced speed and show how the jet gets its hit. Replace line 4 with: 'The water leaves its mouth at about 7 feet per second... but the back of the jet is faster than the front, so it catches up and hits as one heavy blob.' (facts: 2 m/s, Vailati 2012). Animate two drops, a slow front and a fast back, merging into one blob, with a speed tag. Do not use the 'BACK IS FASTER' note. Clear each note when its line ends.",
-    "Act out the mechanism and the payoff. Add a drawn mouth cutaway: a tongue presses up into a groove and forms a tube (no tongue emoji). Gill covers snap shut with a squeeze arrow, then water shoots. In the payoff, the bug is knocked off the branch, falls in an arc and splashes, and the fish gulps it. End on a frame that matches the new frame 0, so the replay loops.",
-    "Frame 0 / title (cheap): render the first frame mid-shot: fish big (size 520+) with the jet already touching the bug and a bold '5 FEET!' label; retitle to 'Archerfish Shoots Bugs With Water. How?' (keyword first, 39 chars).",
-    "Script: add the speed and the why in one line, replacing line 4: 'The jet leaves at about 2 meters a second, and the back of it is faster than the front... so the water catches up into one heavy blob that knocks the bug down.' Keep 2 m/s on screen as a note; drop the separate 'BACK IS FASTER' / 'ONE HEAVY BLOB' notes in favour of an acted beat.",
-    "Storyboard/render: act the mechanism instead of notes: a cutaway of the mouth (tongue sliding into groove, a tube forming, no leftover pink blob), gill covers visibly snapping shut, a thick jet whose tail visibly catches the head and grows into a ball that hits the bug and holds 1 s; then the bug drops into the open mouth. Split the 17 s middle into 3 stages so something new appears every 3-4 s."
-   ]
+   }
   },
-  "02-what-if-earth-stopped-spinning.json": {
+  "what-if-earth-stopped-spinning.json": {
    "lines_hash": "5ed672c26e9b1c32",
    "date": "2026-12-28",
    "rubric": "v2",
@@ -169,7 +149,7 @@
     "The Deadly Power of a Coin-Sized Black Hole: theirs drives one consequence hard; ours lists three outcomes, has no sourced facts for 1,000 mph, and no storyboard."
    ]
   },
-  "03-steel-ship-floats.json": {
+  "steel-ship-floats.json": {
    "lines_hash": "a832229434022a2c",
    "date": "2026-12-28",
    "rubric": "v2",
@@ -210,7 +190,7 @@
     "How Stitches Work: theirs shows the mechanism in close-up; ours has no number (e.g. tonnes of water pushed aside), an abstract 'pushes back' line and no storyboard."
    ]
   },
-  "04-brain-freeze.json": {
+  "brain-freeze.json": {
    "lines_hash": "6f0e3341ed94e7cc",
    "date": "2026-12-28",
    "rubric": "v2",
@@ -251,7 +231,7 @@
     "How Splinters Get Unstuck: theirs is an everyday body thing shown inside the body; ours has no concrete number in the lines and no storyboard to show the vessels and the nerve."
    ]
   },
-  "06-electric-eel.json": {
+  "electric-eel.json": {
    "lines_hash": "59e3337e8b70a137",
    "date": "2026-12-28",
    "rubric": "v2",
@@ -292,7 +272,7 @@
     "Could Ancient Armor Stop Bullets?: theirs tests one claim; ours says 'charging' instead of how the cells stack up, adds a knifefish second fact, and the 800 volts has no source in facts."
    ]
   },
-  "07-bananas-curved.json": {
+  "bananas-curved.json": {
    "lines_hash": "65093136eed6fa8b",
    "date": "2026-12-28",
    "rubric": "v2",
@@ -333,7 +313,7 @@
     "The Reason The McFlurry Spoon Looks Weird: theirs answers a food-shape question with a hard reason; ours has no number, a 'Do you know' hook and no storyboard."
    ]
   },
-  "09-what-if-moon-disappeared.json": {
+  "what-if-moon-disappeared.json": {
    "lines_hash": "1d369bfb830246cb",
    "date": "2026-12-28",
    "rubric": "v2",
@@ -374,7 +354,7 @@
     "The Deadly Power of a Coin-Sized Black Hole: theirs keeps one dramatic effect; ours lists three, 'tides shrink to tiny ripples' overstates (Sun tides remain), no number, no storyboard."
    ]
   },
-  "10-ship-bulb-bow.json": {
+  "ship-bulb-bow.json": {
    "lines_hash": "963d70020c95c1a5",
    "date": "2026-12-28",
    "rubric": "v2",
@@ -415,7 +395,7 @@
     "The Reason The McFlurry Spoon Looks Weird: theirs makes an odd shape the hook on frame 0; ours has no fuel-saving number and no storyboard."
    ]
   },
-  "11-goosebumps.json": {
+  "goosebumps.json": {
    "lines_hash": "35873a624850610a",
    "date": "2026-12-28",
    "rubric": "v2",
@@ -456,53 +436,34 @@
     "How Stitches Work: theirs is a body thing shown under the skin; ours has no number, splits into cold/scared/warm/bigger, and no storyboard."
    ]
   },
-  "12-hagfish-slime.json": {
-   "lines_hash": "ee670252c5d1fc03",
-   "date": "2026-12-28",
-   "rubric": "v2",
-   "round": "storyboard v2",
+  "hagfish-slime.json": {
+   "lines_hash": "a2b4a265602b1bb9",
+   "rubric": "v3",
    "reviewers": {
-    "reviewer-a": {
-     "overall": 7.0,
+    "claude-final": {
+     "overall": 8.1,
      "items": {
-      "topic_potential": 8.5,
-      "hook": 7.5,
-      "what": 8.0,
+      "topic_potential": 9.0,
+      "hook": 8.5,
+      "what": 9.0,
       "number": 8.5,
-      "how": 7.0,
+      "how": 8.5,
       "interesting": 8.0,
-      "clarity": 7.0,
-      "dialogue": 7.0,
-      "payoff_loop": 7.5,
-      "storyboard": 5.5
-     }
-    },
-    "reviewer-b": {
-     "overall": 7.3,
-     "items": {
-      "topic_potential": 8.5,
-      "hook": 8.0,
-      "what": 8.0,
-      "number": 8.0,
-      "how": 7.5,
-      "interesting": 8.0,
-      "clarity": 7.0,
-      "dialogue": 7.0,
-      "payoff_loop": 7.0,
-      "storyboard": 6.0
-     }
+      "clarity": 8.0,
+      "dialogue": 8.5,
+      "payoff_loop": 8.5,
+      "storyboard": 7.5,
+      "cold_open": 7.5
+     },
+     "fixes": [
+      "Payoff fog: payoff goo on shark r 1.0 -> 0.4, and fade the hagfish goo cloud to about 50% opacity by 'fills' so the shark, the slime in its mouth and the hagfish stay visible; the shark exit beat must show the shark swimming off right with slime strands trailing, dur 2.0 kept, on top of the goo layer.",
+      "Order and labels: delete the gag beat from middle3 (say 'unroll') so the shark only gags in the payoff at 'mouth'; move the MOUTH + GILLS FULL note next to the shark's head (about x 700, y 420, size 64) and point it at the mouth; make the shark bigger than the hagfish at the bite (size 360 -> 460) so it reads as a real threat.",
+      "Cold open and bite: frame 0 shark x 875 -> 760 so the whole shark is in frame; in hook add a slow approach (dart to 'hag' at 'meal', dur 1.5) so the shark is clearly hunting in the first 5 s; at 'bites' hold the latch 0.8 s with open jaws on the hagfish before the goo; notes UNDER HALF A SECOND and TINY BALLS OF THREAD size -> 90 and held until the next line starts."
+     ]
     }
-   },
-   "fix": [
-    "Frame 0 and description (cheapest): start at the bite. A big shark (at least half the frame, drawn, not the corner emoji) has its jaws on the hagfish, with slime already bursting, all fully drawn at t=0. Rewrite the description with no 'Do you know', no bucket and no 'New why, every day'. Consider the title 'Why Sharks Spit Out the Hagfish' (31 chars).",
-    "Split line 2 and make the how drawable: 'How? Its skin squirts out tiny balls of thread.' / 'In water they unroll like yarn and trap the water... so the slime gets 10,000 times bigger.' Draw coiled balls that unspool into threads. Show 10,000x as a pea-size drop next to a cloud that fills the frame, instead of a small note.",
-    "Source or cut the second fact, and act the ending. Add sources for slime clogging the gills and for the knot (or drop the knot and end on 'so the shark spits it out'). If the knot stays, draw a real overhand knot sliding down the body and scraping the slime off. Make the shark's lunge visible and hold it for about 0.5 s. End on a frame that matches frame 0, so the replay loops.",
-    "Frame 0 / title (cheap): first frame shows the shark's mouth on the hagfish with the slime cloud bursting and 'SLIME IN 0.4 S' label; retitle 'Hagfish Slime Makes Sharks Spit It Out' (keyword first, 39 chars); remove 'Do you know' from the description; add sources for gill clogging and knotting to facts.",
-    "Script: split the dense lines and make the how concrete: 'How? Its skin squirts out tiny balls of thread.' / 'In the water they unroll like yarn, trap the water, and swell 10,000 times bigger.' / 'The slime clogs the shark's gills, so the shark spits it out.' / 'Then the hagfish ties itself in a knot and slides the slime off.' Keep the knot to one short closing line so it reads as the twist, not a second lesson.",
-    "Storyboard/render: shark big (size 400+) actually lunges and closes its jaws on the hagfish; a close-up beat of 3-4 thread balls unspooling into long lines that catch water; slime visibly packing the shark's gill slits before it spits and swims off; draw a real knot shape (hagfish body loops and the knot slides along it pushing goo off) held 1.5 s, then dissolve to the frame-0 bite for the loop."
-   ]
+   }
   },
-  "13-ship-knots.json": {
+  "ship-knots.json": {
    "lines_hash": "1dacbd027685d06c",
    "date": "2026-12-28",
    "rubric": "v2",
@@ -543,7 +504,7 @@
     "How Stitches Work: theirs shows the tool working; ours leaves out the one number (1 knot = 1 nautical mile per hour), opens with 'Do you know', no storyboard."
    ]
   },
-  "14-life-jacket-orange.json": {
+  "life-jacket-orange.json": {
    "lines_hash": "a8fc738bb09b62bf",
    "date": "2026-12-28",
    "rubric": "v2",
@@ -584,7 +545,7 @@
     "The Reason The McFlurry Spoon Looks Weird: theirs gives a concrete design reason; ours has no number and only says orange 'stands out' without showing why (opposite of blue), no storyboard."
    ]
   },
-  "15-what-if-sun-vanished.json": {
+  "what-if-sun-vanished.json": {
    "lines_hash": "c3b6e78dc9c6c8c6",
    "date": "2026-12-28",
    "rubric": "v2",
@@ -625,7 +586,7 @@
     "The Deadly Power of a Coin-Sized Black Hole: theirs states the shocking claim in the first words; ours asks a 'Do you know' question first, adds a second fact (Earth flies off), and has no storyboard or sourced facts."
    ]
   },
-  "16-submarine-dive.json": {
+  "submarine-dive.json": {
    "lines_hash": "0adcada29d112ae7",
    "date": "2026-12-28",
    "rubric": "v2",
@@ -666,7 +627,7 @@
     "How Stitches Work: theirs shows the mechanism on screen; ours has no number (depth or tank size) and no storyboard."
    ]
   },
-  "17-what-if-tunnel-through-earth.json": {
+  "what-if-tunnel-through-earth.json": {
    "lines_hash": "0567ff5d6be92920",
    "date": "2026-12-28",
    "rubric": "v2",
@@ -707,7 +668,7 @@
     "How Long Are Your Blood Vessels?: theirs leads with the big number; ours hides 42 minutes in the last line, doesn't say why you speed up then slow down, and no storyboard."
    ]
   },
-  "18-bread-holes.json": {
+  "bread-holes.json": {
    "lines_hash": "564ac4eba1a0f200",
    "date": "2026-12-28",
    "rubric": "v2",
@@ -748,7 +709,7 @@
     "The Reason The McFlurry Spoon Looks Weird: theirs makes a food detail surprising; ours has no number and a 'Do you know' hook, no storyboard."
    ]
   },
-  "19-moon-same-face.json": {
+  "moon-same-face.json": {
    "lines_hash": "80347d502b8ce271",
    "date": "2026-12-28",
    "rubric": "v2",
@@ -789,7 +750,7 @@
     "How Tiny Can a Black Hole Be?: theirs makes space concrete with one number; our 27-day number stays in facts, tidal locking is named not shown, no storyboard."
    ]
   },
-  "20-slinky-accident.json": {
+  "slinky-accident.json": {
    "lines_hash": "4ef942458c83a1f9",
    "date": "2026-12-28",
    "rubric": "v2",
@@ -830,7 +791,7 @@
     "How Stitches Work: theirs explains how the thing works; ours never says why a spring walks, only a date number, no storyboard."
    ]
   },
-  "21-sixty-minutes.json": {
+  "sixty-minutes.json": {
    "lines_hash": "f6723c8651314218",
    "date": "2026-12-28",
    "rubric": "v2",
@@ -871,7 +832,7 @@
     "The Reason The McFlurry Spoon Looks Weird: theirs shows the reason; ours says 60 'splits evenly' without showing 2,3,4,5,6,10,12..., no storyboard."
    ]
   },
-  "22-school-bus-yellow.json": {
+  "school-bus-yellow.json": {
    "lines_hash": "7989a14e1ff301e9",
    "date": "2026-12-28",
    "rubric": "v2",
@@ -912,7 +873,7 @@
     "The Reason The McFlurry Spoon Looks Weird: theirs reveals a hidden design reason; ours only has a date (1939), a 'Do you know' hook, no storyboard."
    ]
   },
-  "23-what-if-jump-on-moon.json": {
+  "what-if-jump-on-moon.json": {
    "lines_hash": "938f83805e818709",
    "date": "2026-12-28",
    "rubric": "v2",
@@ -953,7 +914,7 @@
     "How Tiny Can a Black Hole Be?: theirs leads with the number; ours buries 6x higher at the end, has no sourced facts and no storyboard."
    ]
   },
-  "24-velcro-burrs.json": {
+  "velcro-burrs.json": {
    "lines_hash": "baffcc0d6ca2584b",
    "date": "2026-12-28",
    "rubric": "v2",
@@ -994,7 +955,7 @@
     "How Stitches Work: theirs is a close-up mechanism; ours has 'hundreds of hooks' unsourced, a 'Do you know' hook and no storyboard."
    ]
   },
-  "25-what-if-no-friction.json": {
+  "what-if-no-friction.json": {
    "lines_hash": "b8b471fadd75c7ef",
    "date": "2026-12-28",
    "rubric": "v2",
@@ -1035,7 +996,7 @@
     "Could Ancient Armor Stop Bullets?: theirs answers one test; ours is a list of four effects, no number, no storyboard."
    ]
   },
-  "26-what-if-earth-had-rings.json": {
+  "what-if-earth-had-rings.json": {
    "lines_hash": "cd7781082be28e30",
    "date": "2026-12-28",
    "rubric": "v2",
@@ -1076,58 +1037,65 @@
     "The Deadly Power of a Coin-Sized Black Hole: theirs is grounded physics with a number; ours is speculation with no number, no how, no storyboard."
    ]
   },
-  "archerfish.json": {
-   "lines_hash": "4505a7c94b070808",
-   "reviewers": {
-    "claude-final": {
-     "overall": 8.2,
-     "items": {
-      "topic_potential": 8.5,
-      "hook": 8.5,
-      "what": 8.5,
-      "number": 8.5,
-      "how": 8.3,
-      "interesting": 8.0,
-      "clarity": 7.8,
-      "dialogue": 8.0,
-      "payoff_loop": 8.2,
-      "storyboard": 8.0,
-      "cold_open": 8.0
-     },
-     "fixes": [
-      "Line 4: say the drop right after the hit so every verb is said when it is acted, and fix the end, where the fish 'gulps it down, from 5 feet away' though it gulps at the surface: \"Fire! Smack! The bug drops onto the water... That heavy blob hit it at 9 miles an hour, as fast as a bike. And the fish gulps down the bug it hit from 5 feet away!\" (one key action, once; still ends on '5 feet away' for the loop).",
-      "Line 3: shorten (30 words is the one line a 10-year-old may need to rewind): \"Then it snaps its gill flaps shut. The water comes out slow, then fast... so the back of the jet catches the front, and they join into one big blob!\"",
-      "Storyboard: show the 5 feet, not only label it. Add to stage.hook.beats, after the 5 FEET AWAY note: {\"do\": \"measure\", \"id\": \"fish\", \"to\": \"bug\", \"mouth\": [0.42, -0.13], \"say\": \"feet\"}."
-     ]
-    }
-   }
-  },
-  "hagfish-slime.json": {
-   "lines_hash": "a2b4a265602b1bb9",
+  "skunk-spray.json": {
+   "lines_hash": "d387151ebd4ff7d2",
+   "date": "2026-12-30",
    "rubric": "v3",
    "reviewers": {
     "claude-final": {
-     "overall": 8.1,
+     "overall": 7.3,
      "items": {
-      "topic_potential": 9.0,
-      "hook": 8.5,
-      "what": 9.0,
-      "number": 8.5,
-      "how": 8.5,
-      "interesting": 8.0,
-      "clarity": 8.0,
-      "dialogue": 8.5,
-      "payoff_loop": 8.5,
-      "storyboard": 7.5,
-      "cold_open": 7.5
+      "topic_potential": 7,
+      "hook": 8,
+      "what": 8,
+      "number": 7.5,
+      "how": 7.5,
+      "interesting": 6.5,
+      "clarity": 8,
+      "dialogue": 8,
+      "payoff_loop": 8,
+      "storyboard": 6.5,
+      "cold_open": 6.0
      },
      "fixes": [
-      "Payoff fog: payoff goo on shark r 1.0 -> 0.4, and fade the hagfish goo cloud to about 50% opacity by 'fills' so the shark, the slime in its mouth and the hagfish stay visible; the shark exit beat must show the shark swimming off right with slime strands trailing, dur 2.0 kept, on top of the goo layer.",
-      "Order and labels: delete the gag beat from middle3 (say 'unroll') so the shark only gags in the payoff at 'mouth'; move the MOUTH + GILLS FULL note next to the shark's head (about x 700, y 420, size 64) and point it at the mouth; make the shark bigger than the hagfish at the bite (size 360 -> 460) so it reads as a real threat.",
-      "Cold open and bite: frame 0 shark x 875 -> 760 so the whole shark is in frame; in hook add a slow approach (dart to 'hag' at 'meal', dur 1.5) so the shark is clearly hunting in the first 5 s; at 'bites' hold the latch 0.8 s with open jaws on the hagfish before the goo; notes UNDER HALF A SECOND and TINY BALLS OF THREAD size -> 90 and held until the next line starts."
+      "Storyboard contradicts line 1 ('It's small'): the skunk is drawn bigger than the dog (skunk size 470, dog 340). Swap: dog \"size\": 480, skunk \"size\": 320, and start the dog at x 120 so there is a visible gap for the 10-foot spray to cross.",
+      "Answer is the obvious one (skunks stink), so add a twist and make the number land. Replace line 4 with: \"The dog doesn't listen. So the skunk spins and fires a stinking spray, up to 10 feet, almost two grown-ups away, right in its face!\"",
+      "Act the result on the words: on \"stings\" add an eyesoff beat on the dog plus a green stink cloud that stays on its head for 2 s, then the dog paws its face on \"can't see\" before the exit on \"runs\".",
+      "Show the danger in frame 1. Have the dog crouch or lunge with its teeth showing, and have the skunk stamp and lift its tail, so the question plays out on screen before it's spoken. Drop the duplicate yellow title so only one line of text repeats the voice. Introduce the sailor (or move him aside) so he doesn't read as a random extra. Move the SKUNK label off the body. Add motion in every second; right now the first 5 s are essentially a still image."
      ]
     }
-   }
+   },
+   "note": "Claude final review, round 2 of 2 (round 1: script 7.1/7.2, video 6.7/6.6). Rework with these fixes before another review."
+  },
+  "pufferfish-balloon.json": {
+   "lines_hash": "f69f6f941f8f7f96",
+   "date": "2026-12-30",
+   "rubric": "v3",
+   "reviewers": {
+    "claude-final": {
+     "overall": 7.2,
+     "items": {
+      "topic_potential": 8,
+      "hook": 7.5,
+      "what": 8,
+      "number": 7.5,
+      "how": 7.5,
+      "interesting": 7,
+      "clarity": 6.5,
+      "dialogue": 8,
+      "payoff_loop": 7.5,
+      "storyboard": 6,
+      "cold_open": 5.5
+     },
+     "fixes": [
+      "Storyboard does not show the number: the puffer goes from size 360 to 470 (about 1.3x), while the line says 3 or 4 times. Start it as a slim, normal fish shape (size about 230, spines flat) and inflate across the three gulps to about 700, spines popping out on 'spiky ball'.",
+      "Two reasons step on each other (too big to bite AND poison). Keep one reason, with poison as a one-line twist. Line 4: \"The big fish opens wide, but that spiky ball won't fit in its mouth.\" Line 5: \"So it swims off. Lucky for it: the pufferfish is poison, too!\"",
+      "The 'big fish' is drawn the same size as the puffer and looks like a sardine, so 'can't outrun a big fish' has no threat. Use a clear predator (shark or grouper), size about 650 vs the slim puffer at 230, closing in during line 1.",
+      "The hook is the inflation, so show it or tease it right away. Open on a big toothy predator charging, then the puffer swelling to a spiky ball in the first 1-2 s (or a quick half-puff) before the question. Make the attacker look like a real threat, bigger and closer with its mouth open. Take the label off the puffer's face so its expression shows. Remove the duplicate yellow title. Add motion every second; the first 5 s are close to a still frame."
+     ]
+    }
+   },
+   "note": "Claude final review, round 2 of 2 (round 1: script 7.1/7.2, video 6.7/6.6). Rework with these fixes before another review."
   }
  },
  "video": {
@@ -1467,6 +1435,64 @@
      ]
     }
    }
+  },
+  "628db7dfa9e98446": {
+   "file": "00a-skunk-spray.json",
+   "date": "2026-12-30",
+   "renders": 2,
+   "reviewers": {
+    "claude-final": {
+     "overall": 7.0,
+     "items": {
+      "hook": 7,
+      "acting_motion": 5.5,
+      "steady_camera": 9,
+      "clarity": 7,
+      "pacing": 7.5,
+      "voice_sound": 7,
+      "payoff_loop": 7.5,
+      "title_frame0": 7.5
+     },
+     "fixes": [
+      "The dog never reacts to being sprayed: at 'badly the dog' it stands normally with no cloud on it. Make the hit the hero moment: dog recoils, eyes squeezed shut, stink cloud on its face held about 2 s before it runs.",
+      "The spray is a small green puff touching an adjacent dog; the '10 feet' dashed line spans almost nothing. Show a long green stream crossing a clear gap, held about 1 s, with the 10 FEET measure arrow spanning that gap.",
+      "Frame 0: the subjects sit in the top third and the bottom half is empty grass with Gus. Scale the skunk and dog up and lower so they fill at least half the frame, and keep the dog's nose out of the skunk's tail (it reads as sniffing its rear)."
+     ]
+    }
+   }
+  },
+  "c5fcdfada9a3feef": {
+   "file": "00b-pufferfish-balloon.json",
+   "date": "2026-12-30",
+   "renders": 2,
+   "reviewers": {
+    "claude-final": {
+     "overall": 6.7,
+     "items": {
+      "hook": 6.5,
+      "acting_motion": 5.5,
+      "steady_camera": 9,
+      "clarity": 6,
+      "pacing": 7.5,
+      "voice_sound": 7,
+      "payoff_loop": 7,
+      "title_frame0": 7
+     },
+     "fixes": [
+      "The key action barely happens: the pufferfish is already a round ball in frame 0 and only grows about 1.3x. Render it slim first, then a big, held inflation to about 3x on the gulps (hold the full ball about 1.5 s) so 'blow up like a balloon' is seen with the sound off.",
+      "At 'bite,' in the payoff the pufferfish shows red crack marks (squeeze beat), which reads as the puffer being hurt. Replace with the big fish's mouth opening wide and failing to fit around the ball, then the fish turning and swimming off.",
+      "Frame 0: the PUFFERFISH tag covers the fish's face and body and the subject is small. Raise the tag above the fish (dy about -260) and make the predator and puffer fill at least half the frame."
+     ]
+    }
+   }
   }
+ },
+ "rounds": {
+  "skunk-spray.json": [
+   "d387151ebd4ff7d2"
+  ],
+  "pufferfish-balloon.json": [
+   "f69f6f941f8f7f96"
+  ]
  }
 }

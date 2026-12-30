@@ -102,7 +102,7 @@ for p in queue:
     if gates.graded_and_failed(p.name, scores, spec_g):          # gate 1 failed: set aside with its scores, for rework
         (ROOT / "topics" / "gate1_failed").mkdir(exist_ok=True)
         d = json.loads(p.read_text())
-        d["gate1"] = scores["topic"].get(p.name) or scores["topic"].get(gates.topic_key(p.name))
+        d["gate1"] = gates.find(scores["topic"], p.name, spec_g)
         (ROOT / "topics" / "gate1_failed" / p.name).write_text(json.dumps(d, indent=1, ensure_ascii=False))
         p.unlink()
         print(f"gate 1 (topic) failed, set aside: {p.name}: {gates.topic(p.name, scores, spec_g)[1]}")

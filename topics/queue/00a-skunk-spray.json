@@ -1,0 +1,351 @@
+{
+ "title": "Why do hungry predators leave the skunk alone?",
+ "description": "A skunk warns first, then fires a stinking spray up to 10 feet, right in a predator's face. People can smell it 3.5 miles away.\nWhy hungry dogs, foxes and coyotes leave a small, slow skunk alone.\n#Shorts #Why #skunk #animalfacts",
+ "tags": [
+  "skunk",
+  "skunk spray",
+  "animal defense",
+  "why"
+ ],
+ "lines": [
+  "Why do hungry predators leave the skunk alone? It's small, it's slow, and it barely fights.",
+  "A curious dog sneaks up. First, the skunk warns it: it stamps, hisses, and lifts its tail.",
+  "Its secret weapon: two stink glands under its tail. Muscles squeeze them, like a water pistol.",
+  "The dog doesn't listen. So the skunk fires a stinking spray, up to 10 feet, right in the face!",
+  "It stings so badly the dog can't see. So the dog runs, and predators learn to leave the skunk alone."
+ ],
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "Why leave the skunk alone?"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "Stamp, hiss, tail up"
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "Spray up to 10 feet!"
+  }
+ ],
+ "subject": "animals",
+ "why_views": "Animal weapon, the channel's winning type (horned lizard 1,286, sea cucumber 1,252, hagfish 546); chapter 3 of the posted animal weapons film, cut to 9:16 (AGENTS rule 15)",
+ "draw": {
+  "theme": "sky",
+  "hook": {
+   "emoji": "🦨",
+   "question": "WHY LEAVE THE SKUNK ALONE?"
+  },
+  "middle": {
+   "painter": "g_labels",
+   "emoji": "💨",
+   "labels": [
+    "TWO SCENT GLANDS"
+   ]
+  },
+  "payoff": {
+   "emoji": "🦨",
+   "answer": "PREDATORS LEAVE IT ALONE"
+  }
+ },
+ "stage": {
+  "theme": "sky",
+  "acting": true,
+  "hook": {
+   "gus_mood": "smile",
+   "gus_arm": "shrug",
+   "beats": [
+    {
+     "do": "enter",
+     "id": "skunk",
+     "emoji": "draw:skunk",
+     "size": 470,
+     "at": 0.0,
+     "x": 650,
+     "y": 810
+    },
+    {
+     "do": "enter",
+     "id": "dog",
+     "emoji": "draw:dog",
+     "size": 340,
+     "x": 165,
+     "y": 880,
+     "at": 0.0
+    },
+    {
+     "do": "tag",
+     "id": "skunk",
+     "text": "SKUNK",
+     "at": 0.0,
+     "dy": -200
+    },
+    {
+     "do": "note",
+     "text": "WHY LEAVE THE SKUNK ALONE?",
+     "x": 540,
+     "y": 480,
+     "style": "question",
+     "size": 80,
+     "max_w": 880,
+     "at": 0.0
+    },
+    {
+     "do": "move",
+     "id": "dog",
+     "x": 185,
+     "y": 880,
+     "say": "hungry",
+     "dur": 1.6
+    },
+    {
+     "do": "note",
+     "text": "SMALL AND SLOW",
+     "x": 610,
+     "y": 1320,
+     "style": "pop",
+     "size": 76,
+     "max_w": 560,
+     "say": "slow"
+    },
+    {
+     "do": "move",
+     "id": "skunk",
+     "x": 660,
+     "y": 810,
+     "say": "barely",
+     "dur": 0.9
+    }
+   ]
+  },
+  "middle": {
+   "beats": [
+    {
+     "do": "untag",
+     "id": "skunk",
+     "at": 0.6
+    },
+    {
+     "do": "tag",
+     "id": "dog",
+     "text": "DOG",
+     "say": "dog",
+     "dy": -170
+    },
+    {
+     "do": "move",
+     "id": "dog",
+     "x": 215,
+     "y": 880,
+     "say": "sneaks",
+     "dur": 1.0
+    },
+    {
+     "do": "move",
+     "id": "skunk",
+     "x": 650,
+     "y": 810,
+     "hop": 60,
+     "say": "stamps",
+     "dur": 0.4
+    },
+    {
+     "do": "move",
+     "id": "skunk",
+     "x": 650,
+     "y": 810,
+     "hop": 40,
+     "say": "hisses",
+     "dur": 0.4
+    },
+    {
+     "do": "act",
+     "id": "skunk",
+     "pose": "tailup",
+     "say": "lifts"
+    },
+    {
+     "do": "note",
+     "text": "STAMP, HISS, TAIL UP",
+     "x": 610,
+     "y": 1320,
+     "style": "pop",
+     "size": 72,
+     "max_w": 560,
+     "say": "hisses"
+    }
+   ]
+  },
+  "middle2": {
+   "gus_arm": "point",
+   "beats": [
+    {
+     "do": "untag",
+     "id": "dog",
+     "at": 0.4
+    },
+    {
+     "do": "panel",
+     "kind": "skunk_glands",
+     "x": 258,
+     "y": 525,
+     "r": 140,
+     "dur": 4.2,
+     "say": "glands",
+     "point": [
+      480,
+      760
+     ]
+    },
+    {
+     "do": "note",
+     "text": "TWO STINK GLANDS",
+     "x": 610,
+     "y": 1320,
+     "style": "pop",
+     "size": 76,
+     "max_w": 560,
+     "say": "glands"
+    },
+    {
+     "do": "squeeze",
+     "id": "skunk",
+     "say": "squeeze",
+     "dur": 1.4
+    }
+   ]
+  },
+  "middle3": {
+   "gus_mood": "smile",
+   "gus_arm": "up",
+   "beats": [
+    {
+     "do": "move",
+     "id": "dog",
+     "x": 230,
+     "y": 880,
+     "say": "listen",
+     "dur": 0.8
+    },
+    {
+     "do": "spray",
+     "id": "skunk",
+     "to": "dog",
+     "x": 290,
+     "y": 840,
+     "color": "stink",
+     "say": "fires",
+     "from": [
+      -0.42,
+      -0.18
+     ]
+    },
+    {
+     "do": "measure",
+     "id": "skunk",
+     "to": "dog",
+     "say": "feet"
+    },
+    {
+     "do": "note",
+     "text": "UP TO 10 FEET",
+     "x": 330,
+     "y": 470,
+     "style": "pop",
+     "size": 84,
+     "max_w": 480,
+     "say": "feet",
+     "keep": true,
+     "off": "runs"
+    },
+    {
+     "do": "move",
+     "id": "dog",
+     "x": 190,
+     "y": 880,
+     "say": "face",
+     "hop": 70,
+     "dur": 0.6
+    }
+   ]
+  },
+  "payoff": {
+   "gus_mood": "smile",
+   "gus_arm": "point",
+   "beats": [
+    {
+     "do": "act",
+     "id": "dog",
+     "pose": "shiver",
+     "say": "stings",
+     "dur": 2.0
+    },
+    {
+     "do": "note",
+     "text": "CAN'T SEE!",
+     "x": 610,
+     "y": 1320,
+     "style": "pop",
+     "size": 84,
+     "max_w": 560,
+     "say": "see"
+    },
+    {
+     "do": "note",
+     "text": "PREDATORS LEAVE IT ALONE",
+     "x": 330,
+     "y": 470,
+     "style": "answer",
+     "size": 62,
+     "max_w": 480,
+     "say": "predators"
+    },
+    {
+     "do": "exit",
+     "id": "dog",
+     "to": "left",
+     "say": "runs",
+     "dur": 1.2
+    },
+    {
+     "do": "move",
+     "id": "skunk",
+     "x": 650,
+     "y": 810,
+     "say": "alone",
+     "dur": 0.8
+    }
+   ]
+  }
+ },
+ "facts": [
+  {
+   "claim": "Skunks spray from their anal glands, with muscles beside the glands for aiming, accurately up to 3 m (10 ft); before spraying they hiss, stamp their feet and raise their tails; people can smell it up to 5.6 km (3.5 miles) downwind; it can cause irritation and temporary blindness; wolves, foxes and badgers seldom attack skunks.",
+   "source": "https://en.wikipedia.org/wiki/Skunk"
+  }
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Skunk"
+ ],
+ "story": {
+  "setup": 0,
+  "problem": 0,
+  "build_up": [
+   1,
+   2
+  ],
+  "key_action": 3,
+  "reveal": 2,
+  "number": 3,
+  "payoff": 4,
+  "loop": true
+ },
+ "narrator": {
+  "tts": "kokoro",
+  "voice": "af_heart"
+ },
+ "slot": "12:00"
+}

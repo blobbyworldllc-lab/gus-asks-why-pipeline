@@ -39,7 +39,7 @@ def test_no_key_does_nothing(monkeypatch, capsys):
 def test_free_reviewers_score_and_log_zero_claude_tokens(tmp_path, monkeypatch):
     q = _q(tmp_path, monkeypatch)
     assert ai_review.run(q, revs={"gpt-4.1": _rev(), "gemini": _rev(8.1)}) == ["12-hagfish-slime.json"]
-    e = json.loads((tmp_path / "scores.json").read_text())["topic"]["12-hagfish-slime.json"]
+    e = json.loads((tmp_path / "scores.json").read_text())["topic"]["hagfish-slime.json"]   # saved under the topic name
     assert set(e["reviewers"]) == {"gpt-4.1", "gemini"} and e["rubric"] == "v3"
     assert len(e["reviewers"]["gpt-4.1"]["fixes"]) == 3
     assert json.loads((tmp_path / "tokens.json").read_text())[-1]["claude_tokens"] == 0

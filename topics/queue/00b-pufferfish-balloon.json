@@ -1,0 +1,340 @@
+{
+ "title": "Why does the pufferfish blow up like a balloon?",
+ "description": "A slow pufferfish gulps water into a stretchy stomach and swells to 3 or 4 times its size, and its poison is up to 1,200 times deadlier than cyanide.\nWhy a big fish gives up on a pufferfish.\n#Shorts #Why #pufferfish #animalfacts",
+ "tags": [
+  "pufferfish",
+  "puffer fish",
+  "animal defense",
+  "why"
+ ],
+ "lines": [
+  "Why does the pufferfish blow up like a balloon? It's a slow swimmer, so it can't outrun a big fish.",
+  "Instead, it sucks in water, fast. Gulp! Gulp! Gulp! Right into a super stretchy stomach.",
+  "It swells up to 3 or 4 times its size: a spiky ball way too big to bite!",
+  "And if a fish bites anyway? Bad idea. Its secret weapon is a deadly poison.",
+  "So the big fish swims off. Too big to bite, and too deadly to eat!"
+ ],
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "Why blow up like a balloon?"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "Gulp! Gulp! Gulp!"
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "Too big to bite"
+  }
+ ],
+ "subject": "animals",
+ "why_views": "Animal weapon, the channel's winning type (horned lizard 1,286, sea cucumber 1,252, hagfish 546); chapter 6 of the posted animal weapons film, cut to 9:16 (AGENTS rule 15)",
+ "draw": {
+  "theme": "coral",
+  "hook": {
+   "emoji": "🐡",
+   "question": "WHY BLOW UP LIKE A BALLOON?"
+  },
+  "middle": {
+   "painter": "g_labels",
+   "emoji": "💧",
+   "labels": [
+    "SUCKS IN WATER"
+   ]
+  },
+  "payoff": {
+   "emoji": "🐡",
+   "answer": "TOO DEADLY TO EAT"
+  }
+ },
+ "stage": {
+  "theme": "coral",
+  "acting": true,
+  "hook": {
+   "gus_mood": "smile",
+   "gus_arm": "shrug",
+   "beats": [
+    {
+     "id": "puff",
+     "do": "enter",
+     "emoji": "draw:pufferfish",
+     "x": 520,
+     "y": 995,
+     "size": 360,
+     "at": 0.0
+    },
+    {
+     "id": "big",
+     "do": "enter",
+     "emoji": "draw:fish_l",
+     "x": 830,
+     "y": 548,
+     "size": 420,
+     "at": 0.0
+    },
+    {
+     "id": "puff",
+     "do": "tag",
+     "text": "PUFFERFISH",
+     "at": 0.0,
+     "dy": -215
+    },
+    {
+     "do": "note",
+     "text": "WHY BLOW UP LIKE A BALLOON?",
+     "x": 330,
+     "y": 470,
+     "style": "question",
+     "size": 76,
+     "max_w": 480,
+     "at": 0.0
+    },
+    {
+     "id": "puff",
+     "do": "move",
+     "x": 500,
+     "y": 995,
+     "say": "slow",
+     "dur": 1.8
+    },
+    {
+     "do": "note",
+     "text": "SLOW SWIMMER",
+     "x": 610,
+     "y": 1360,
+     "style": "pop",
+     "size": 76,
+     "max_w": 560,
+     "say": "swimmer"
+    },
+    {
+     "id": "big",
+     "do": "move",
+     "x": 810,
+     "y": 548,
+     "say": "big",
+     "dur": 1.2
+    }
+   ]
+  },
+  "middle": {
+   "beats": [
+    {
+     "id": "puff",
+     "do": "untag",
+     "at": 0.5
+    },
+    {
+     "id": "puff",
+     "do": "spray",
+     "x": 678,
+     "y": 995,
+     "color": "water",
+     "say": "sucks",
+     "from": [
+      0.95,
+      0.0
+     ],
+     "dur": 2.4
+    },
+    {
+     "do": "note",
+     "text": "SUCKS IN WATER",
+     "x": 610,
+     "y": 1360,
+     "style": "pop",
+     "size": 76,
+     "max_w": 560,
+     "say": "water"
+    },
+    {
+     "id": "puff",
+     "do": "move",
+     "x": 505,
+     "y": 995,
+     "size": 390,
+     "say": "gulp#1",
+     "dur": 0.35
+    },
+    {
+     "id": "puff",
+     "do": "move",
+     "x": 510,
+     "y": 995,
+     "size": 420,
+     "say": "gulp#2",
+     "dur": 0.35
+    },
+    {
+     "id": "puff",
+     "do": "move",
+     "x": 515,
+     "y": 995,
+     "size": 445,
+     "say": "gulp#3",
+     "dur": 0.35
+    },
+    {
+     "do": "panel",
+     "kind": "puffer_stomach",
+     "x": 285,
+     "y": 575,
+     "r": 172,
+     "dur": 3.0,
+     "say": "stretchy",
+     "point": [
+      480,
+      930
+     ]
+    }
+   ]
+  },
+  "middle2": {
+   "gus_arm": "point",
+   "beats": [
+    {
+     "id": "puff",
+     "do": "move",
+     "x": 520,
+     "y": 995,
+     "size": 470,
+     "say": "swells",
+     "dur": 1.2
+    },
+    {
+     "do": "note",
+     "text": "3 OR 4 TIMES ITS SIZE",
+     "x": 610,
+     "y": 1360,
+     "style": "pop",
+     "size": 72,
+     "max_w": 560,
+     "say": "times"
+    },
+    {
+     "id": "big",
+     "do": "dart",
+     "to": "puff",
+     "say": "bite",
+     "reach": 0.3,
+     "dur": 1.0
+    }
+   ],
+   "hold": 0.55
+  },
+  "middle3": {
+   "gus_mood": "smile",
+   "gus_arm": "up",
+   "beats": [
+    {
+     "id": "big",
+     "do": "bite",
+     "to": "puff",
+     "say": "bites",
+     "dur": 1.0
+    },
+    {
+     "do": "note",
+     "text": "BAD IDEA",
+     "x": 330,
+     "y": 470,
+     "style": "pop",
+     "size": 84,
+     "max_w": 480,
+     "say": "idea"
+    },
+    {
+     "id": "big",
+     "do": "act",
+     "pose": "shiver",
+     "say": "poison",
+     "dur": 1.8
+    },
+    {
+     "do": "note",
+     "text": "DEADLY POISON",
+     "x": 610,
+     "y": 1360,
+     "style": "pop",
+     "size": 84,
+     "max_w": 560,
+     "say": "deadly"
+    }
+   ]
+  },
+  "payoff": {
+   "gus_mood": "smile",
+   "gus_arm": "point",
+   "beats": [
+    {
+     "id": "puff",
+     "do": "squeeze",
+     "say": "bite",
+     "dur": 1.2
+    },
+    {
+     "do": "note",
+     "text": "TOO DEADLY TO EAT",
+     "x": 610,
+     "y": 1360,
+     "style": "answer",
+     "size": 70,
+     "max_w": 560,
+     "say": "deadly"
+    },
+    {
+     "id": "big",
+     "do": "exit",
+     "to": "right",
+     "say": "swims",
+     "dur": 1.2
+    },
+    {
+     "id": "puff",
+     "do": "move",
+     "x": 520,
+     "y": 995,
+     "size": 360,
+     "say": "eat",
+     "dur": 1.0
+    }
+   ]
+  }
+ },
+ "facts": [
+  {
+   "claim": "Pufferfish are slow swimmers; they quickly ingest huge amounts of water into highly elastic stomachs and swell to several times their normal size; some have spines; their tetrodotoxin is up to 1,200 times more poisonous than cyanide.",
+   "source": "https://www.nationalgeographic.com/animals/fish/facts/pufferfish"
+  },
+  {
+   "claim": "When threatened, pufferfish can swell to an almost spherical shape, 3 or 4 times their usual size; most quickly return to normal once danger has passed (Natural History Museum, London).",
+   "source": "https://www.nhm.ac.uk/discover/pufferfish-underwater-balloon-of-death.html"
+  }
+ ],
+ "sources": [
+  "https://www.nationalgeographic.com/animals/fish/facts/pufferfish",
+  "https://www.nhm.ac.uk/discover/pufferfish-underwater-balloon-of-death.html"
+ ],
+ "story": {
+  "setup": 0,
+  "problem": 0,
+  "build_up": [
+   1,
+   2
+  ],
+  "key_action": 1,
+  "reveal": 2,
+  "number": 2,
+  "payoff": 4,
+  "loop": true
+ },
+ "narrator": {
+  "tts": "kokoro",
+  "voice": "af_heart"
+ },
+ "slot": "18:30"
+}

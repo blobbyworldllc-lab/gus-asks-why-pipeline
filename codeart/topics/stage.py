@@ -694,11 +694,40 @@ SPRAY_COLORS = {"hot": HOT, "blood": [(0.86, 0.08, 0.12), (0.66, 0.03, 0.08), (0
 
 
 # where each drawn animal's face is, from its centre, in units of its size (facing as drawn; "_l" kinds mirror x)
-FACE = {"coyote": (-0.50, -0.31), "horned_lizard": (0.48, -0.10)}
+FACE = {"coyote": (-0.50, -0.31), "horned_lizard": (0.48, -0.10), "dog": (0.36, -0.20)}
+
+
+def _stink(c, x1, y1, age):
+    """A skunk's spray where it hit: a green stink cloud that hangs on the face, with wavy stink lines rising
+    from it, drawn over the animals so the hit is big enough to see on a phone (the jet alone is small)."""
+    if not 0.45 < age < 4.6:
+        return
+    k = clamp((age - 0.45) / 0.8)
+    fade = 1 - clamp((age - 3.8) / 0.8)
+    for j in range(8):
+        a = j * 0.79
+        circle(c, x1 + math.cos(a) * 62 * k, y1 + math.sin(a) * 40 * k, 30 + 40 * k,
+               SPRAY_COLORS["stink"][j % 3], alpha=0.42 * fade)
+    c.save()
+    c.set_line_cap(cairo.LINE_CAP_ROUND)
+    c.set_line_width(9)
+    c.set_source_rgba(0.42, 0.58, 0.08, 0.9 * fade * k)
+    for j in (-1, 0, 1):
+        x, y = x1 + j * 52, y1 - 60
+        rise = 60 + 40 * k
+        c.move_to(x, y)
+        for s_ in range(1, 9):
+            u = s_ / 8
+            c.line_to(x + 14 * math.sin(u * 2 * math.pi + age * 5 + j), y - rise * u)
+        c.stroke()
+    c.restore()
 
 
 def _stain(c, x0, y0, x1, y1, age, color="hot"):
     """Blood splashed on the face it hit, drawn over the animals: it stays a while after the jet, then fades."""
+    if color == "stink":
+        _stink(c, x1, y1, age)
+        return
     if color != "blood" or not 0.55 < age < 3.4:
         return
     fade = 0.9 * (1 - clamp((age - 2.8) / 0.6))
@@ -709,10 +738,10 @@ def _stain(c, x0, y0, x1, y1, age, color="hot"):
 def _spray(c, x0, y0, x1, y1, age, color="hot"):
     """A jet of droplets arcing from (x0, y0) to (x1, y1): hot droplets with steam puffs where they land, or
     ("color": "blood") a red jet with a splat and no steam (the horned lizard)."""
-    if age <= 0 or age > (4.5 if color == "ink" else 3.4 if color == "blood" else DUR["spray"] + 0.6):
+    if age <= 0 or age > (4.5 if color in ("ink", "stink") else 3.4 if color == "blood" else DUR["spray"] + 0.6):
         return
     rng = random.Random(7)
-    n = 46
+    n = 80 if color == "stink" else 46                # a skunk's stream runs longer, so the hit is held on screen
     for i in range(n):
         born = i * 0.022
         u = (age - born) / 0.55
@@ -722,7 +751,7 @@ def _spray(c, x0, y0, x1, y1, age, color="hot"):
         x = lerp(x0, x1, u) + sx * u
         y = lerp(y0, y1, u) - min(140, 0.22 * math.hypot(x1 - x0, y1 - y0)) * math.sin(math.pi * u) + sy * u
         col = SPRAY_COLORS.get(color, HOT)[i % 3]
-        circle(c, x, y, 12 * (1 - 0.5 * u) + 3, col, alpha=0.95)
+        circle(c, x, y, (17 if color == "stink" else 12) * (1 - 0.5 * u) + 3, col, alpha=0.95)
     k = clamp((age - 0.45) / 1.2)
     if color == "ink":                                # a dark ink cloud spreads where it lands and stays a while
         k2 = clamp((age - 0.4) / 1.6)
@@ -4243,9 +4272,73 @@ def _panel_mantis_spring(c, r, u, ev):
     _lab(c, "ENERGY STORED", 0, -r * 0.55, clamp((u - 0.1) / 0.1), 32)
 
 
+def _panel_skunk_glands(c, r, u, ev):
+    """Under the skunk's tail, up close: two round stink glands sit in black fur; muscle bands round them squeeze
+    in (red arrows), the glands shrink and two jets of yellow-green spray shoot out through their nozzles."""
+    c.set_source_rgb(0.10, 0.10, 0.12)                               # black fur
+    c.paint()
+    c.set_source_rgb(0.96, 0.96, 0.96)                               # the white stripe running down the tail
+    c.rectangle(-r, -r, 2 * r, r * 0.28)
+    c.fill()
+    sq = ease(clamp((u - 0.25) / 0.35))                              # the muscles squeeze
+    for side in (-1, 1):
+        gx, gy = side * r * 0.36, r * 0.12
+        gr = r * 0.24 * (1 - 0.28 * sq)
+        c.set_source_rgb(0.85, 0.28, 0.30)                           # muscle band round the gland
+        c.set_line_width(14 + 10 * sq)
+        c.arc(gx, gy, gr + 16, 0, 2 * math.pi)
+        c.stroke()
+        circle(c, gx, gy, gr, SPRAY_COLORS["stink"][0], alpha=1.0)
+        circle(c, gx - gr * 0.3, gy - gr * 0.3, gr * 0.25, (1, 1, 1), alpha=0.55)
+        if 0 < sq < 1 or u > 0.3:                                    # squeeze arrows pointing in
+            for a in (0.0, math.pi):
+                ax = gx + math.cos(a) * (gr + 52)
+                c.set_source_rgba(1.0, 0.35, 0.30, clamp((u - 0.2) / 0.1))
+                c.set_line_width(8)
+                c.move_to(ax, gy)
+                c.line_to(ax - math.cos(a) * 26, gy)
+                c.stroke()
+        jet = clamp((u - 0.6) / 0.35)                                # the spray shoots out of the nozzle
+        if jet > 0:
+            for k in range(9):
+                t = (k / 9 + u * 3) % 1 * jet
+                circle(c, gx + side * 10 * t, gy - gr - 10 - t * r * 0.9, 11 * (1 - 0.5 * t) + 4,
+                       SPRAY_COLORS["stink"][k % 3], alpha=0.95)
+    _lab(c, "2 GLANDS", 0, r * 0.68, clamp(u / 0.1), 44)
+    if u > 0.3:
+        _lab(c, "SQUEEZE!", 0, -r * 0.58, clamp((u - 0.3) / 0.1), 44)
+
+
+def _panel_puffer_stomach(c, r, u, ev):
+    """Inside the pufferfish: water rushes in through the mouth (arrows) into a folded stomach that stretches
+    into a big round balloon, pushing the body round with it."""
+    c.set_source_rgb(0.20, 0.55, 0.85)                               # sea water
+    c.paint()
+    fill = ease(clamp((u - 0.15) / 0.7))
+    br = r * (0.42 + 0.30 * fill)                                     # the body grows round
+    circle(c, -r * 0.08, r * 0.05, br + 8, (0.20, 0.14, 0.08), alpha=1.0)
+    circle(c, -r * 0.08, r * 0.05, br, (0.96, 0.84, 0.48), alpha=1.0)
+    sr = br * (0.35 + 0.55 * fill)                                    # the stretchy stomach inside fills up
+    circle(c, -r * 0.12, r * 0.08, sr, (0.95, 0.55, 0.62), alpha=1.0)
+    circle(c, -r * 0.12, r * 0.08, sr * 0.82, (0.45, 0.80, 1.0), alpha=0.9 * fill)
+    mx = -r * 0.08 + br                                              # the mouth, at the front
+    for k in range(5):                                               # water rushing in
+        t = (k / 5 + u * 2.5) % 1
+        xx = lerp(r * 0.98, mx + 6, t)
+        c.set_source_rgba(1, 1, 1, 0.9 * (1 - fill * 0.5))
+        c.set_line_width(7)
+        c.move_to(xx, r * 0.05 + (k - 2) * 10)
+        c.line_to(xx - 26, r * 0.05 + (k - 2) * 10)
+        c.stroke()
+    _lab(c, "WATER IN", 0, -r * 0.62, clamp(u / 0.1), 44)
+    if u > 0.35:
+        _lab(c, "STOMACH", 0, r * 0.70, clamp((u - 0.35) / 0.1), 44)
+
+
 PANELS = {"archer_mouth": _panel_archer_mouth, "hag_threads": _panel_hag_threads, "jet_merge": _panel_jet_merge,
           "lizard_eye": _panel_lizard_eye, "cucumber_tubes": _panel_cucumber_tubes, "beetle_tanks": _panel_beetle_tanks,
-          "eel_cells": _panel_eel_cells, "mantis_spring": _panel_mantis_spring}
+          "eel_cells": _panel_eel_cells, "mantis_spring": _panel_mantis_spring,
+          "skunk_glands": _panel_skunk_glands, "puffer_stomach": _panel_puffer_stomach}
 KEY_ACTIONS = ("shoot", "kick", "swallow", "spit", "blast", "zap", "lunge", "bite", "spray")
 
 

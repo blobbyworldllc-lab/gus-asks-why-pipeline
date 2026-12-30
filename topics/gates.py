@@ -87,9 +87,34 @@ def _passes(entry: dict | None, rubric: tuple = TOPIC_RUBRIC) -> tuple[bool, str
     return True, f"lowest reviewer score {low}"
 
 
+def find(topics: dict, queue_file: str, spec: dict | None = None) -> dict | None:
+    """The saved topic score for this queue file, whatever queue number it was saved under (the daily run
+    renumbers the queue, e.g. 14-life-jacket-orange.json -> 00a-life-jacket-orange.json). Scores are stored under
+    the topic name (store() below); older entries saved under a queue number still count. With a spec, an entry
+    for these exact lines wins over one for older lines."""
+    k = topic_key(queue_file)
+    hits = [e for name, e in topics.items() if topic_key(name) == k and isinstance(e, dict)]
+    if not hits:
+        return None
+    if spec is not None:
+        h = lines_hash(spec)
+        same = [e for e in hits if e.get("lines_hash") == h]
+        if same:
+            hits = same
+    return max(hits, key=lambda e: (str(e.get("date") or ""), len(e.get("reviewers") or {})))
+
+
+def store(scores: dict, queue_file: str, entry: dict) -> None:
+    """Save a topic score under its topic name, so renumbering the queue never loses it."""
+    topics = scores.setdefault("topic", {})
+    k = topic_key(queue_file)
+    for name in [n for n in topics if topic_key(n) == k and n != k]:
+        del topics[name]
+    topics[k] = entry
+
+
 def _topic_entry(queue_file: str, scores: dict | None, spec: dict | None):
-    topics = (scores or load()).get("topic", {})
-    entry = topics.get(queue_file) or topics.get(topic_key(queue_file))
+    entry = find((scores or load()).get("topic", {}), queue_file, spec)
     if entry and spec is not None and entry.get("lines_hash") != lines_hash(spec):
         return None                                  # the script changed since it was scored
     return entry

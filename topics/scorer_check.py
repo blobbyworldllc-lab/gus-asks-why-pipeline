@@ -12,6 +12,10 @@ import datetime as dt
 import json
 import re
 from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import gates  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "topics" / "scorer_check.json"
@@ -23,7 +27,7 @@ def pairs(db: dict, stats: dict, scores: dict, today: dt.date) -> list[tuple[str
         vid = s.get("video_id")
         q = re.sub(r"^\d{4}-\d\d-\d\d-\d{4}-", "", Path(s.get("file", "")).name)   # history/<date>-<slot>-<queue file>
         v = stats.get("videos", {}).get(vid or "")
-        e = scores.get("topic", {}).get(q or "")
+        e = gates.find(scores.get("topic", {}), q) if q else None
         if not (v and e and e.get("reviewers")):
             continue
         if (today - dt.date.fromisoformat(v["published"])).days < 7:
