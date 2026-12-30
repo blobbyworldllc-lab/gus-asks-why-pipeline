@@ -209,6 +209,13 @@ def _youtube():
 def main() -> int:
     global PHASE
     PHASE = "check"
+    clip_trig = INBOX / "post_clip.json"      # Shorts cut from a posted film (shorts/daily/post_clip.py)
+    if clip_trig.exists():
+        from shorts.daily import post_clip
+        t = json.loads(clip_trig.read_text())
+        if post_clip.pending(t):
+            post_clip.run(t, _youtube())
+            return 0
     trig = INBOX / "post_long.json"           # an approved long video to post now (shorts/daily/post_long.py)
     if trig.exists():
         from shorts.daily import post_long
