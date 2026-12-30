@@ -88,6 +88,19 @@ fix the code. Tests in tests/ pin most of them.
    anatomy and markings of the real animal. The approved reference sheets are in `docs/style/` (coyote, horned
    lizard, skunk, hagfish, electric eel, seal, mantis shrimp). Every new animal is drawn to match them and shown to
    Vijay as a still character sheet before it is animated.
+19. **Thumbnail, title and description must be very enticing, on every Short and every long video** (owner
+   2026-12-30: "the icon that will be clicked on ... should be very, very, very, very enticing. Don't pick something
+   dumb", "the wording of the description and also the title, everything needs to be perfect", "This should be
+   true for shorts and videos"). Thumbnail (a long video's drawn thumbnail, a Short's first frame): one big animal
+   in the fish style caught mid-action, a strong reaction on the other face (shocked, disgusted, stunned), high
+   contrast with a bright burst behind, 1-4 huge words that add to the title instead of repeating it, nothing
+   important bottom right (the timestamp covers it), readable at phone size. Title: opens Why/How/What, one
+   accurate question the video pays off, 20-70 characters, the animal's searchable name where it fits, no
+   capitals shouting. Description: the first two lines hook with the most surprising facts and name the animals
+   (search reads them), then chapters from 0:00 on long videos, then hashtags. Build 2-3 thumbnail and title
+   options, have a reviewer score them on the picture (8+ to send), and send Vijay the best for his pick before
+   anything posts. Code blocks the cheap mistakes: `topics/packaging.py::problems`, run by
+   `topics/compilation.py::problems` (long) and `topics/winner.py::problems` (Shorts).
 
 ## Owner feedback is baked in (owner 2026-12-28: "how can we make sure this is baked into every video?")
 - `FEEDBACK_CHECKLIST.md` lists every note the owner has given and the check that enforces it (Auto = code
