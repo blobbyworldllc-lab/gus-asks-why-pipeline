@@ -150,11 +150,15 @@ def run(queue: Path = ROOT / "topics" / "queue", per_run: int = PER_RUN, revs: d
         if flow.facts_ok(spec) or flow.storyboard_ok(spec) or flow.story_ok(spec) or flow.title_ok(spec):
             continue                                       # free code checks first: AI never reviews a reject
         h = gates.lines_hash(spec)
-        seen = rounds.setdefault(p.name, [])
+        key = gates.topic_key(p.name)                      # rounds and scores follow the topic, not its number
+        for old in [n for n in rounds if gates.topic_key(n) == key and n != key]:
+            rounds.setdefault(key, [])
+            rounds[key] += [x for x in rounds.pop(old) if x not in rounds[key]]
+        seen = rounds.setdefault(key, [])
         if h not in seen and len(seen) >= MAX_ROUNDS:
             print(f"{p.name}: {MAX_ROUNDS} review rounds used; rewrite it (apply every fix in one pass) first")
             continue
-        entry = scores["topic"].get(p.name)
+        entry = gates.find(scores["topic"], p.name, spec)
         if not entry or entry.get("lines_hash") != h:
             entry = {"lines_hash": h, "rubric": "v3", "reviewers": {}}
         todo = [n for n in revs if n not in entry["reviewers"]]
@@ -171,7 +175,7 @@ def run(queue: Path = ROOT / "topics" / "queue", per_run: int = PER_RUN, revs: d
         if any(n in entry["reviewers"] for n in todo):
             if h not in seen:
                 seen.append(h)
-            scores["topic"][p.name] = entry
+            gates.store(scores, p.name, entry)
             done.append(p.name)
             for n in todo:
                 m = entry["reviewers"].get(n)

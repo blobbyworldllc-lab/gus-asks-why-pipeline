@@ -104,3 +104,35 @@ def test_one_claude_final_review_is_enough_and_scores_follow_the_topic():
 def test_next_sets_aside_a_failed_topic_scored_under_its_topic_name():
     src = (ROOT / "topics" / "next.py").read_text()
     assert 'scores["topic"][p.name]' not in src      # a renumbered queue file must not crash the daily run
+
+
+def test_scores_survive_queue_renumbering():
+    """Dec 29: every saved score was lost when the daily run renumbered the queue (14-life-jacket-orange.json ->
+    00a-life-jacket-orange.json), because scores were saved under the old queue number. They follow the topic."""
+    h = gates.lines_hash(SPEC)
+    s = {"topic": {"14-life-jacket-orange.json": {"lines_hash": h, "reviewers": {gates.FINAL: _rev(8.2)}}}}
+    assert gates.topic("00a-life-jacket-orange.json", s, SPEC)[0]         # old number, new number: same topic
+    gates.store(s, "03-life-jacket-orange.json", {"lines_hash": h, "reviewers": {gates.FINAL: _rev(5.0)}})
+    assert list(s["topic"]) == ["life-jacket-orange.json"]                # saved once, under the topic name
+    assert gates.graded_and_failed("27-life-jacket-orange.json", s, SPEC)
+
+
+def test_free_review_saves_under_the_topic_name(tmp_path, monkeypatch):
+    import ai_review
+    q = tmp_path / "queue"; q.mkdir()
+    (q / "05-x.json").write_text(json.dumps(SPEC))
+    monkeypatch.setattr(gates, "SCORES", tmp_path / "scores.json")
+    import tokens
+    monkeypatch.setattr(tokens, "LOG", tmp_path / "tokens.json")
+    rev = lambda prompt: {"overall": 8.4, "items": {k: 8.4 for k in gates.TOPIC_RUBRIC}, "fixes": []}  # noqa: E731
+    assert ai_review.run(q, revs={"gemini": rev}) == ["05-x.json"]
+    (q / "05-x.json").rename(q / "01-x.json")                              # the daily run renumbers the queue
+    saved = gates.load()
+    assert "x.json" in saved["topic"] and "x.json" in saved["rounds"]
+    assert ai_review.run(q, revs={"gemini": rev}) == []                    # already scored: no second review
+    assert gates.find(saved["topic"], "01-x.json", SPEC)["reviewers"]["gemini"]["overall"] == 8.4
+
+
+def test_saved_scores_are_kept_under_topic_names():
+    for name in gates.load()["topic"]:
+        assert gates.topic_key(name) == name, name
