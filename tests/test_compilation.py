@@ -113,6 +113,7 @@ def test_weekly_job_builds_the_ready_compilation_first(tmp_path, monkeypatch):
     plan, specs = _first()
     monkeypatch.setattr(weekly, "WEEKLY", tmp_path)
     monkeypatch.setattr(compilation, "WEEKLY", tmp_path)
+    monkeypatch.setattr(compilation, "DONE_LONG", tmp_path)     # as if it had not been posted on his yes yet
     seen = {}
 
     def fake_run(yt, rec, ready, publish_at, make_video, say, style, work):
