@@ -230,3 +230,13 @@ marks as Unseen Ledger's `ledger/gates.py`; change a shared rule in both repos t
    payoff) or that a newcomer can't follow fails (`topics/OWNER_RULES.md` 7, read by every reviewer).
 4. **Looks like the real thing**: the animal or place reads at a glance (rule 16 above, OWNER_RULES 8).
 
+## Natural voice (owner 2026-12-30, every Short and long video)
+"The voice in the videos is either too fast or sounding unnatural a little bit. So we have to make it even more natural
+with pauses, punctuations. Not too slow, not too fast, the right balance. Natural."
+- Kokoro at speed 0.92 (`codeart/tts.py` SPEED); each sentence is spoken whole, so its rise and fall stays natural.
+- Real pauses: a breath of at least 0.2 s at every comma, dash, semicolon and colon inside a sentence
+  (`tts.natural_pauses`), 0.38 s after a full stop or "!", 0.5 s after a question, and 0.12 s more before a reveal
+  ("So ...", "But ...", "That's why ...") (`make_short.pause_after`).
+- Pace check (`make_short.pace`): 135-170 words a minute over the whole narration is natural; outside 115-190 the
+  render fails QC. qc.json records the pace of every Short.
+
