@@ -56,3 +56,25 @@ def run(trig: dict, yt) -> dict:
     done_path(slug).write_text(json.dumps(rec, indent=1))
     print(f"long video posted: https://youtube.com/watch?v={up['video_id']}")
     return rec
+
+
+def retry_thumbnail(yt) -> list[str]:
+    """YouTube refuses custom thumbnails until the channel is phone-verified. Every daily run tries again for a
+    posted long video whose thumbnail is not set yet, so it goes on by itself once the channel is verified."""
+    from googleapiclient.http import MediaFileUpload
+    sys.path[:0] = [str(ROOT / "topics")]
+    import compilation
+    out = []
+    for f in sorted(INBOX.glob("done-long-*.json")):
+        rec = json.loads(f.read_text())
+        thumb = compilation.COMP / rec["compilation"] / "thumbnail.png"
+        if rec.get("thumbnail") == "set" or not thumb.exists():
+            continue
+        try:
+            yt.thumbnails().set(videoId=rec["video_id"], media_body=MediaFileUpload(str(thumb), mimetype="image/png")).execute()
+            rec["thumbnail"] = "set"
+            f.write_text(json.dumps(rec, indent=1))
+            out.append(rec["video_id"])
+        except Exception as e:                                   # noqa: BLE001 not verified yet: try tomorrow
+            print(f"thumbnail for {rec['video_id']} still not set: {str(e)[:120]}")
+    return out

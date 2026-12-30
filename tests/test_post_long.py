@@ -62,3 +62,18 @@ def test_post_long_posts_once_and_holds_a_changed_plan(tmp_path, monkeypatch):
     assert json.loads(post_long.done_path(d.name).read_text())["video_id"] == "vid123"
     again = post_long.run({"slug": d.name, "hash": h}, _YT())       # posts once
     assert again["video_id"] == "vid123"
+
+
+def test_thumbnail_retry_marks_set(tmp_path, monkeypatch):
+    import types
+    fake = types.ModuleType("googleapiclient.http")
+    fake.MediaFileUpload = lambda *a, **k: None
+    monkeypatch.setitem(sys.modules, "googleapiclient", types.ModuleType("googleapiclient"))
+    monkeypatch.setitem(sys.modules, "googleapiclient.http", fake)
+    from shorts.daily import post_long
+    monkeypatch.setattr(post_long, "INBOX", tmp_path)
+    (tmp_path / "done-long-2027-01-03-animal-weapons.json").write_text(json.dumps(
+        {"compilation": "2027-01-03-animal-weapons", "video_id": "v1", "thumbnail": "not set: 403"}))
+    assert post_long.retry_thumbnail(_YT()) == ["v1"]
+    rec = json.loads((tmp_path / "done-long-2027-01-03-animal-weapons.json").read_text())
+    assert rec["thumbnail"] == "set" and post_long.retry_thumbnail(_YT()) == []

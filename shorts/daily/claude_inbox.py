@@ -216,6 +216,12 @@ def main() -> int:
         if not post_long.done_path(t["slug"]).exists():
             post_long.run(t, _youtube())
             return 0
+    if any(json.loads(f.read_text()).get("thumbnail") != "set" for f in INBOX.glob("done-long-*.json")):
+        try:
+            from shorts.daily import post_long
+            post_long.retry_thumbnail(_youtube())
+        except Exception as e:                   # noqa: BLE001 never costs the day's Short
+            print(f"long video thumbnail retry skipped: {str(e)[:160]}")
     spec = json.loads((INBOX / "latest.json").read_text())
     excitement_gate(spec)
     answer_gate(spec)
