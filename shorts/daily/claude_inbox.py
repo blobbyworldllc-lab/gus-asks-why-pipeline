@@ -197,9 +197,25 @@ def make_video(spec, work: Path) -> Path:
 PHASE = "check"   # "upload" once the video is built: a failure after that is never the script's fault
 
 
+def _youtube():
+    from upload_short import channel_creds
+    from google.auth.transport.requests import Request
+    from googleapiclient.discovery import build
+    creds = channel_creds("Gus Asks Why")
+    if not creds.valid: creds.refresh(Request())
+    return build("youtube", "v3", credentials=creds, cache_discovery=False)
+
+
 def main() -> int:
     global PHASE
     PHASE = "check"
+    trig = INBOX / "post_long.json"           # an approved long video to post now (shorts/daily/post_long.py)
+    if trig.exists():
+        from shorts.daily import post_long
+        t = json.loads(trig.read_text())
+        if not post_long.done_path(t["slug"]).exists():
+            post_long.run(t, _youtube())
+            return 0
     spec = json.loads((INBOX / "latest.json").read_text())
     excitement_gate(spec)
     answer_gate(spec)

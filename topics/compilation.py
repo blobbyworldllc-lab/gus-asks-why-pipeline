@@ -100,7 +100,7 @@ def posted_topics() -> set[str]:
 
 
 def posted_slugs() -> set[str]:
-    out = set()
+    out = {f.name[len("done-long-"):-5] for f in (ROOT / "inbox").glob("done-long-*.json")}   # posted on Vijay's yes
     for f in WEEKLY.glob("*.json") if WEEKLY.exists() else []:
         r = json.loads(f.read_text())
         if r.get("compilation") and r.get("video_id"):
