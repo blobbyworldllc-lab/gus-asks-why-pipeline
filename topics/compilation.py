@@ -32,6 +32,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 TOPICS = ROOT / "topics"
 COMP = TOPICS / "compilations"
+DONE_LONG = ROOT / "inbox"                 # done-long-<slug>.json: a long video posted on Vijay's yes
 WEEKLY = TOPICS / "weekly"
 MIN_CH = 5
 MIN_S, MAX_S = 360.0, 480.0          # 6 to 8 minutes
@@ -100,7 +101,7 @@ def posted_topics() -> set[str]:
 
 
 def posted_slugs() -> set[str]:
-    out = {f.name[len("done-long-"):-5] for f in (ROOT / "inbox").glob("done-long-*.json")}   # posted on Vijay's yes
+    out = {f.name[len("done-long-"):-5] for f in DONE_LONG.glob("done-long-*.json")}   # posted on Vijay's yes
     for f in WEEKLY.glob("*.json") if WEEKLY.exists() else []:
         r = json.loads(f.read_text())
         if r.get("compilation") and r.get("video_id"):
