@@ -136,7 +136,7 @@ def run(minimum, make):
     q = ROOT / "topics" / "queue"
     minimum = max(minimum, FLOOR)
     have = sorted(q.glob("*.json"))
-    if len(have) >= minimum:
+    if len(have) >= minimum:          # dead scripts were moved out first (autopilot.prune), so these can all still post
         print(f"queue has {len(have)} scripts, no refill"); return
     bank_p = ROOT / "topics" / "topic_bank.json"
     bank = json.loads(bank_p.read_text())
@@ -219,6 +219,8 @@ Return JSON: {{"scripts":[{{"id":"short-kebab-case-id","title":"a direct Why/How
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--min", type=int, default=8); ap.add_argument("--make", type=int, default=6)
     a = ap.parse_args()
+    import time
+    RUN_START = time.time()
     sys.path.insert(0, str(ROOT / "topics"))
     try:  # 1. fresh views and retention for every Short (free YouTube APIs)
         import stats
@@ -230,11 +232,11 @@ if __name__ == "__main__":
         scorer_check.main()
     except (Exception, SystemExit) as e:
         print(f"scorer check skipped: {e}")
-    try:  # flow stages 1-4: free reviewers (GPT-4.1, Gemini) score queued scripts, 0 Claude tokens (topics/ai_review.py)
-        import ai_review
-        ai_review.main()
+    try:  # dead scripts out of the queue, so the writer refills when few can still post (topics/autopilot.py)
+        import autopilot
+        autopilot.prune()
     except (Exception, SystemExit) as e:
-        print(f"free review skipped: {e}")
+        print(f"prune skipped: {e}")
     try:  # 2. rank subjects by views x retention, set aside queued scripts of losing subjects
         import rank
         rank.main()
@@ -250,6 +252,21 @@ if __name__ == "__main__":
         add_draw.main()
     except (Exception, SystemExit) as e:
         print(f"draw plans skipped: {e}")
+    try:  # flow step 4: Gemini writes each new script's drawn, acted-out storyboard; the render's layout check must pass
+        import autopilot
+        autopilot.add_stages()
+    except (Exception, SystemExit) as e:
+        print(f"storyboards skipped: {e}")
+    try:  # flow stages 1-4: free reviewers (GPT-4.1, Gemini) score queued scripts, 0 Claude tokens (topics/ai_review.py)
+        import ai_review
+        ai_review.run()
+    except (Exception, SystemExit) as e:
+        print(f"free review skipped: {e}")
+    try:  # flow step 6: render what passed the script review, free Gemini video review of its keyframes, days ready
+        import autopilot
+        autopilot.after_review(RUN_START)
+    except (Exception, SystemExit) as e:
+        print(f"review renders skipped: {e}")
     try:  # subjects take turns, winners more often (free)
         import rotate
         rotate.main()

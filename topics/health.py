@@ -121,6 +121,14 @@ def score(now: dt.datetime) -> dict:
     parts["queue"] = 15 if q >= FLOOR else round(15 * q / FLOOR)
     if q < FLOOR:
         fixes.append(f"queue: {q} scripts. Auto: topics/refill.py writes more at the next daily run.")
+    try:   # days of Shorts that passed every gate (topics/autopilot.py): under 3 days is an alert, not an email
+        import autopilot
+        ready = autopilot.status()
+    except Exception as e:                                   # noqa: BLE001
+        ready = {"ready_days": None, "error": str(e)[:160]}
+    if ready.get("alert"):
+        parts["queue"] = min(parts["queue"], round(15 * ready["ready_days"] / 3))
+        fixes.append("ALERT ready: " + ready["alert"])
     ch, why = views_trend(stats, today)
     parts["views"] = 20 if ch is None or ch > -10 else 10 if ch > -30 else 0
     if parts["views"] < 20:
@@ -139,7 +147,8 @@ def score(now: dt.datetime) -> dict:
     parts["scripts"] = 10 if rej <= 3 else 5 if rej <= 6 else 0
     if parts["scripts"] < 10:
         fixes.append(f"scripts: {rej} set aside in 7 days. Auto: the writer's rules and prompts follow the gates.")
-    return {"score": sum(parts.values()), "parts": parts, "fixes": fixes, "key": key, "views_change_pct": ch}
+    return {"score": sum(parts.values()), "parts": parts, "fixes": fixes, "key": key, "views_change_pct": ch,
+            "ready_days": ready.get("ready_days"), "ready": ready.get("ready", [])}
 
 
 def main(now: dt.datetime | None = None) -> dict:

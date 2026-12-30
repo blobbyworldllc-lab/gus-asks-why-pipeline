@@ -130,6 +130,11 @@ fix the code. Tests in tests/ pin most of them.
 6. **One pass, two rounds**: apply every fix from a round in one pass; at most 2 reviewed versions per script
    (`ai_review.MAX_ROUNDS`), then rewrite it instead of paying for a third round.
 7. **Run in the daily Actions job**, not in chat sessions.
+   The daily job does every step itself (owner 2026-12-30, `topics/autopilot.py` run from `topics/refill.py`): dead
+   scripts out of the queue (so the writer refills), Gemini storyboards that must pass the render's layout check,
+   the free script review, a review render with keyframes for the free Gemini video review, and a health alert when
+   fewer than 3 days of Shorts are ready. The one Claude final review is still what passes Gate 2 unless the owner
+   turns on `gates.FREE_VIDEO_FINAL` (Gemini alone, at 8.5 overall and 8.0 on every line).
 8. **Log Claude tokens per Short**: `topics/token_log.json`; `python topics/tokens.py` shows per Short and per
    week.
 
