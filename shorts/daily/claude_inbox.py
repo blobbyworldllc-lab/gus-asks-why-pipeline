@@ -11,7 +11,7 @@ Scene files live beside it in inbox/. One Short per date and slot: record file
 inbox/done-<date>.json (18:30 slot) or inbox/done-<date>-<HHMM>.json blocks re-upload.
 """
 from __future__ import annotations
-import datetime as dt, json, re, subprocess, sys
+import datetime as dt, json, re, shutil, subprocess, sys
 from pathlib import Path
 from zoneinfo import ZoneInfo
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -133,9 +133,36 @@ def winner_gate(spec):
         raise SystemExit("WINNER GATE FAILED: " + "; ".join(bad))
     print("winner gate: ok")
 
+FILM_CUT_SECONDS = (15.0, 60.0)
+
+
+def film_clip(spec) -> Path:
+    """The committed 9:16 cut of a posted film's chapter (shorts/film_cut.py). Owner 2026-12-30: "You could have
+    taken that from the 7-minute video we have posted and cut that specific portion". Checked: it exists, is
+    1080x1920, and runs 15-60 s; a film-chapter Short is never drawn again."""
+    import subprocess
+    clip = ROOT / spec["film_cut"]
+    if not clip.exists():
+        raise SystemExit(f"film cut missing: {spec['film_cut']}")
+    info = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                           "stream=width,height:format=duration", "-of", "default=nw=1", str(clip)],
+                          capture_output=True, text=True).stdout
+    kv = dict(line.split("=", 1) for line in info.split() if "=" in line)
+    if (kv.get("width"), kv.get("height")) != ("1080", "1920"):
+        raise SystemExit(f"film cut {spec['film_cut']} is {kv.get('width')}x{kv.get('height')}, not 1080x1920")
+    if not FILM_CUT_SECONDS[0] <= float(kv.get("duration", 0)) <= FILM_CUT_SECONDS[1]:
+        raise SystemExit(f"film cut {spec['film_cut']} runs {kv.get('duration')} s, not 15-60 s")
+    return clip
+
+
 def make_video(spec, work: Path) -> Path:
     """Narrate, render and check one Short; returns the checked MP4 (no upload)."""
     work.mkdir(parents=True, exist_ok=True)
+    if spec.get("film_cut"):    # a chapter of a posted film: its Short is that film's own footage (owner 2026-12-30)
+        clip = film_clip(spec)
+        out = work / "final.mp4"
+        shutil.copyfile(clip, out)
+        return out
     # Every Short is code-drawn now (owner 2026-12-22: zero Gemini picture calls). A script with no
     # "draw" block gets a free plan built in code from its own narration (codeart/autoplan.py).
     sys.path.insert(0, str(ROOT / "codeart"))
@@ -230,11 +257,12 @@ def main() -> int:
         except Exception as e:                   # noqa: BLE001 never costs the day's Short
             print(f"long video thumbnail retry skipped: {str(e)[:160]}")
     spec = json.loads((INBOX / "latest.json").read_text())
-    excitement_gate(spec)
-    answer_gate(spec)
-    clean_gate(spec)
-    topic_gate(spec)
-    winner_gate(spec)
+    if not spec.get("film_cut"):     # a film cut's words passed the film's gates and Vijay's yes already
+        excitement_gate(spec)
+        answer_gate(spec)
+        clean_gate(spec)
+        topic_gate(spec)
+        winner_gate(spec)
     sys.path.insert(0, str(ROOT / "topics"))
     import flow                        # the fixed flow and its gates (owner 2026-12-28): never post below them
     import gates

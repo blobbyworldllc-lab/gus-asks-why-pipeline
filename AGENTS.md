@@ -240,3 +240,18 @@ with pauses, punctuations. Not too slow, not too fast, the right balance. Natura
 - Pace check (`make_short.pace`): 135-170 words a minute over the whole narration is natural; outside 115-190 the
   render fails QC. qc.json records the pace of every Short.
 
+## Film chapters are cut, never redrawn; no idle hopping (owner 2026-12-30)
+"Why did you create a new video? ... You could have taken that from the 7-minute video we have posted and cut that
+specific portion", and "the two characters jumping, like shaking without anything and no additional animation".
+- A Short whose question is a chapter of a posted film (`inbox/done-long-<film>.json`) posts as that film's own
+  footage: cut the chapter from the film with `shorts/film_cut.py::reframe` (9:16, the question on top, "Full film"
+  below), commit it to `media/film_cuts/`, and queue a spec with `film_cut`, `film` and `film_chapter`. `next.py`
+  picks film cuts first; `claude_inbox.make_video` posts the committed clip (`film_clip` checks 1080x1920, 15-60 s).
+- `topics/flow.py::before_build` refuses a drawn Short of a posted chapter (`film_chapter_of`: same animal and the
+  same question). Another question about the same animal is a new topic.
+- Swapping a posted or scheduled Short: `inbox/post_clip.json` (`shorts/daily/post_clip.py`) uploads the new clip
+  and sets the old video private, never deleted.
+- Storyboards: a "move" to about the same spot (under 80 px, no size change) is an idle hop. It never counts as
+  acting a word, and more than one per Short fails `codeart/topics/stage.py::link` before any render. The Dec 30
+  skunk (8 hops) and pufferfish (3) storyboards fail it (`tests/test_film_cut_and_idle.py`).
+

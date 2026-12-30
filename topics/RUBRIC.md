@@ -38,7 +38,7 @@ this line are tagged `"rubric": "v3"` in `topics/gate_scores.json`; older v2 ent
 | Line | 10/10 means |
 |---|---|
 | hook | Frame 0 shows the payoff moment or the subject big; the first second is a promise |
-| acting_motion | Every verb is acted out by the characters; the key moment is big and held long enough to see |
+| acting_motion | Every verb is acted out by the characters; the key moment is big and held long enough to see. Characters that only hop, bob or shake in place with no narrated action score 5 or less (owner 2026-12-30) |
 | steady_camera | No shaking, zoom punches, bounces or flashes of the whole frame (also enforced by `codeart/steady.py`) |
 | clarity | Understood with the sound off; the number and the how are on screen |
 | pacing | Not too fast, not too slow; something new every few seconds |

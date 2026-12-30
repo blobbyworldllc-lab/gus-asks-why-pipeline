@@ -20,3 +20,8 @@ made; a reviewer who disagrees may say so in a note, but must not lower a score 
 8. **The frame pass** (rules/UNIVERSAL_RULES.md section 7): the question is on screen at 0.0 s, the characters
    act out every line, sizes are true to life, the lower part of the frame is used, the main character fills
    about 30% of the height, and the animal or place looks like the real thing at a glance.
+9. **No idle hopping, bobbing or shaking** (owner 2026-12-30: "the two characters jumping, like shaking without
+   anything and no additional animation"). Every line is acted: the character goes somewhere, grows, sprays, bites
+   or does what the words say. A Short where characters only bounce in place scores acting_motion 5 or less.
+10. **A chapter of a posted film is cut from that film, never drawn again** (owner 2026-12-30: "You could have
+   taken that from the 7-minute video we have posted and cut that specific portion").

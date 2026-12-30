@@ -59,7 +59,7 @@ def story_base(spec: dict) -> list[str]:
 
 def dead_reason(name: str, spec: dict, scores: dict) -> str:
     """Why this queued script can never post as it is, or '' when it still can."""
-    if spec.get("pinned"):
+    if spec.get("pinned") or spec.get("film_cut"):
         return ""
     for label, probs in (("facts", flow.facts_ok(spec)), ("story", story_base(spec)), ("title", flow.title_ok(spec))):
         if probs:
@@ -134,6 +134,9 @@ Rules (a code check rejects the storyboard if any fails):
 - Parts: {', '.join(parts)} (one per narration line, in order). Each part has "beats"; a beat fires on "say": one word
   of THAT part's line (lower case, as spoken), or "at": seconds into the part. Every action word in a line (fires,
   bites, swims, squeezes, cracks...) needs a beat on that word or within 3 words of it.
+- No hopping or bobbing in place: a "move" must go somewhere (at least 80 px) or change size; a move to the same spot
+  is idle shaking, it never counts as acting a word, and more than one in a Short fails (owner: "the characters are
+  jumping and not doing anything useful"). Act the line instead: lunge, spray, puff, bite, dart, squeeze, exit.
 - The stage opens (hook, at 0) with the main character entered, big (size 300-420), and tagged with its name.
 - Actors stay between x 150 and 850 and y 650 and 1000. Nothing in y 176-330 (captions), nothing in the right 15% between
   y 1056 and 1632 (Shorts buttons), nothing over Gus (x 100-300, y 1180-1540) or the bottom 20%.

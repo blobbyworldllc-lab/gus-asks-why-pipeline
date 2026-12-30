@@ -21,6 +21,7 @@ gates.ITEM_MIN (7.5). Flowchart: AGENTS.md "The flow".
 """
 from __future__ import annotations
 
+import json
 import re
 
 import gates
@@ -155,10 +156,62 @@ def title_ok(spec: dict) -> list[str]:
     return probs
 
 
+_STOP = {"why", "how", "what", "does", "the", "and", "can", "its", "out", "into", "with", "for", "from", "this", "that",
+         "they", "their", "when", "who", "are", "was", "has", "have"}
+
+
+def posted_film_chapters() -> dict:
+    """{animal: (film, the chapter question's own words)} for every chapter of every posted film."""
+    from pathlib import Path as _P
+    root = _P(__file__).resolve().parents[1]
+    out = {}
+    for rec in sorted((root / "inbox").glob("done-long-*.json")):
+        film = rec.stem[len("done-long-"):]
+        for ch in sorted((root / "topics" / "compilations" / film / "chapters").glob("*.json")):
+            try:
+                tags = json.loads(ch.read_text()).get("tags") or []
+            except ValueError:
+                continue
+            if tags:
+                title = json.loads(ch.read_text()).get("title", "").lower()
+                out[str(tags[0]).lower()] = (film, set(re.findall(r"[a-z]{3,}", title)) - _STOP - set(str(tags[0]).lower().split()))
+    return out
+
+
+def film_chapter_of(spec: dict) -> str:
+    """The posted film whose chapter this Short is (same animal and the same question), or ''. Another question about
+    the same animal (an octopus's three hearts vs its ink) is a new topic."""
+    t = (spec.get("title") or "").lower()
+    words = set(re.findall(r"[a-z]{3,}", t))
+    return next((film for animal, (film, key) in posted_film_chapters().items() if animal in t and key & words), "")
+
+
+def film_cut_ok(spec: dict) -> tuple[bool, str]:
+    """A Short cut from a posted film (owner 2026-12-30: "cut that specific portion and included it as part of
+    shorts"): its film must be posted (inbox/done-long-<film>.json) and the chapter must exist. The chapter passed the
+    film's gates and the owner's yes, so no new review is needed; its packaging (title, sources) is still checked."""
+    from pathlib import Path as _P
+    root = _P(__file__).resolve().parents[1]
+    if not (root / "inbox" / f"done-long-{spec.get('film')}.json").exists():
+        return False, f"film cut: the film {spec.get('film')!r} is not posted"
+    if not (root / "topics" / "compilations" / str(spec.get("film")) / "chapters" / str(spec.get("film_chapter"))).exists():
+        return False, f"film cut: no chapter {spec.get('film_chapter')!r} in {spec.get('film')!r}"
+    probs = facts_ok(spec) + title_ok(spec)
+    if probs:
+        return False, "film cut: " + "; ".join(probs)
+    return True, "cut from the posted film"
+
+
 def before_build(name: str, spec: dict, scores: dict | None = None) -> tuple[bool, str]:
     """Stages 2, 1+3+4 (reviewed together on the script), 4 (code), 7, then 6 (the video review of this exact
     script). Returns (ok, the first stage that blocks)."""
     scores = scores or gates.load()
+    if spec.get("film_cut"):     # cut from a posted film: it passed the long-video gate and Vijay's yes as a chapter
+        return film_cut_ok(spec)
+    film = film_chapter_of(spec)
+    if film:                     # owner 2026-12-30: never draw a posted film's chapter again; cut it from the film
+        return False, (f"film chapter: '{spec.get('title')}' is a chapter of the posted film {film}; queue the "
+                       f"film cut (shorts/film_cut.py, spec film_cut) instead of drawing it again")
     for stage, probs in (("2 facts", facts_ok(spec)), ("4 storyboard", storyboard_ok(spec)),
                          ("3 story", story_ok(spec)),
                          ("7 title", title_ok(spec))):

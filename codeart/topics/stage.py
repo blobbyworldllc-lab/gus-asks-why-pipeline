@@ -4376,7 +4376,7 @@ NOT_ACTION = ("tag", "untag", "note", "stamp", "measure", "sky")
 def unacted(sc) -> list:
     """Action words this scene says with nothing acted out on them (scenes with "acting")."""
     misses = []
-    acts = [b for b in sc.get("beats", []) if b.get("do") not in NOT_ACTION and b.get("say")]
+    acts = [b for b in sc.get("beats", []) if b.get("do") not in NOT_ACTION and b.get("say") and not b.get("_idle")]
     for line in sc.get("lines", []):
         if line.strip().endswith("?"):                # the question poses it; the story acts it out
             continue
@@ -4388,10 +4388,44 @@ def unacted(sc) -> list:
     return misses
 
 
+# Owner 2026-12-30, on the skunk and pufferfish Shorts: "the characters are jumping and not doing anything useful",
+# "especially the two characters jumping, like shaking without anything and no additional animation". A "move" to
+# (about) the same spot is a hop or a bob in place, not an action: it never counts as acting a narrated word, and a
+# Short may bob a character in place at most IDLE_MAX times in all.
+IDLE_PX, IDLE_MAX = 80, 1
+
+
+def _mark_idle(script: dict) -> list:
+    """Flag every in-place "move" (under IDLE_PX from where the actor stands) with _idle; return them."""
+    pos, size, idle = {}, {}, []
+    for idx, sc in enumerate(script["scenes"]):
+        if sc.get("painter") != "g_stage":
+            continue
+        for ev in sc["beats"]:
+            kind, who = ev.get("do"), ev.get("id")
+            if kind == "enter" and "x" in ev:
+                pos[who] = (ev["x"], ev["y"])
+                size[who] = ev.get("size", 300)
+            elif kind in ("move", "wander") and who in pos and "x" in ev:
+                (x0, y0), (x1, y1) = pos[who], (ev["x"], ev["y"])
+                grows = "size" in ev and abs(ev["size"] - size.get(who, ev["size"])) >= 0.15 * size.get(who, ev["size"])
+                if abs(x1 - x0) + abs(y1 - y0) < IDLE_PX and not grows and not ev.get("spin"):
+                    ev["_idle"] = True
+                    idle.append(f"scene {idx}: {who} hops in place on '{ev.get('say') or ev.get('at')}'")
+                pos[who] = (x1, y1)
+                size[who] = ev.get("size", size.get(who, 300))
+    return idle
+
+
 def link(script: dict) -> None:
     """Check every beat and give each g_stage scene the beats of the g_stage scenes before it (the stage so far)."""
     prior = []
     ids = set()
+    idle = _mark_idle(script)
+    if len(idle) > IDLE_MAX:
+        raise ValueError(f"g_stage: characters bob or jump in place instead of acting ({len(idle)} times; at most "
+                         f"{IDLE_MAX}): {'; '.join(idle[:4])}. Give each line a real action (owner: \"the characters "
+                         f"are jumping and not doing anything useful\")")
     for idx, sc in enumerate(script["scenes"]):
         if sc.get("painter") != "g_stage":
             continue

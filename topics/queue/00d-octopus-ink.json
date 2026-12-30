@@ -1,0 +1,35 @@
+{
+ "title": "Why Does an Octopus Squirt Ink?",
+ "description": "No shell, no bones, and a hungry seal diving at it. So the octopus blasts a cloud of ink and a fake octopus made of ink, then jets away.\nOh, and it has 3 hearts.\n#Shorts #Why #octopus #animalfacts\n\nFrom our full film, 10 Wild Animal Weapons: https://www.youtube.com/watch?v=_E6Uf1nRtbo",
+ "tags": [
+  "octopus",
+  "animal facts",
+  "Shorts"
+ ],
+ "lines": [
+  "Why does an octopus squirt ink? It has no shell and no bones. Basically, it's a soft snack with arms.",
+  "And a hungry seal just spotted it. The seal dives straight at the octopus.",
+  "So the octopus squeezes a sac of black ink and blasts it out through its funnel.",
+  "The ink spreads into a dark cloud, and some comes out as a thick blob about the size of the octopus itself: a fake octopus!",
+  "The seal bites the fake, while the real octopus jets away. Oh, and get this: it has 3 hearts, and one of them stops beating, right then. That's why it squirts ink: the seal grabs a cloud."
+ ],
+ "facts": [
+  {
+   "claim": "Octopuses shoot ink through their funnel; mixed with mucus it forms a dark cloud or a thick blob, a smoke-screen or decoy; octopuses have three hearts.",
+   "source": "https://en.wikipedia.org/wiki/Octopus"
+  },
+  {
+   "claim": "Some ink clouds (pseudomorphs, 'false bodies') are roughly the same volume as the octopus and look like it; predators attack them by mistake while the octopus jets away.",
+   "source": "https://en.wikipedia.org/wiki/Cephalopod_ink"
+  },
+  {
+   "claim": "The octopus's systemic heart stops while it swims by jet propulsion.",
+   "source": "https://en.wikipedia.org/wiki/Octopus"
+  }
+ ],
+ "slot": "18:30",
+ "film_cut": "media/film_cuts/octopus-ink.mp4",
+ "film": "2027-01-03-animal-weapons",
+ "film_chapter": "08-octopus.json",
+ "note": "Cut from the posted film, never drawn again (owner 2026-12-30)"
+}

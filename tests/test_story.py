@@ -1,3 +1,4 @@
+import pytest
 import json
 import sys
 from pathlib import Path
@@ -73,3 +74,9 @@ def test_ooze_is_a_reaction_not_a_second_key_action():
 def test_next_keeps_a_short_for_its_promised_slot():
     src = (ROOT / "topics" / "next.py").read_text()
     assert 'spec_g.get("slot") and spec_g["slot"] != a.slot' in src
+
+
+@pytest.fixture(autouse=True)
+def _no_posted_film(monkeypatch):
+    """These test the drawn flow; the sample archerfish is also a posted film chapter (film cuts: test_film_cut_and_idle)."""
+    monkeypatch.setattr(flow, "posted_film_chapters", lambda: {})

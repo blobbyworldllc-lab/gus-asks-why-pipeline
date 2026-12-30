@@ -150,8 +150,9 @@ def test_every_long_video_script_is_free_of_repeats(tmp_path, monkeypatch):
             d = json.loads(f.read_text())
         except Exception:
             continue
-        if isinstance(d, dict) and isinstance(d.get("lines"), list) and len(d["lines"]) >= 3:
-            specs.append(d)
+        if (isinstance(d, dict) and isinstance(d.get("lines"), list) and len(d["lines"]) >= 3
+                and not d.get("film_cut") and d["lines"] not in [x["lines"] for x in specs]):
+            specs.append(d)        # a film cut is its film chapter's own script, and weekly.pick leaves it out
     if len(specs) < 3:
         pytest.skip("no scripts in the repo")
     chs = [{"video_id": f"v{i}", "title": s.get("title", f"q{i}"), "spec": s} for i, s in enumerate(specs[:8])]

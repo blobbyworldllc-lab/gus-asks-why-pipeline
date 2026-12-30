@@ -1,5 +1,6 @@
 """The quality gates and the fixed flow (owner 2026-12-28): pass mark 8/10 from at least two reviewers, every
 rubric line scored and at least 7.5; what, number and how in every script; stages block in order."""
+import pytest
 import json
 import sys
 from pathlib import Path
@@ -136,3 +137,9 @@ def test_free_review_saves_under_the_topic_name(tmp_path, monkeypatch):
 def test_saved_scores_are_kept_under_topic_names():
     for name in gates.load()["topic"]:
         assert gates.topic_key(name) == name, name
+
+
+@pytest.fixture(autouse=True)
+def _no_posted_film(monkeypatch):
+    """These test the drawn flow; the sample archerfish is also a posted film chapter (film cuts: test_film_cut_and_idle)."""
+    monkeypatch.setattr(flow, "posted_film_chapters", lambda: {})
