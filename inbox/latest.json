@@ -345,5 +345,6 @@
  "date": "2026-12-30",
  "publish_time_et": "12:00",
  "queue_file": "00a-skunk-spray.json",
- "engine": "code"
+ "engine": "code",
+ "retry": 1
 }
