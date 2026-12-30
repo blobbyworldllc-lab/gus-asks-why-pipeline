@@ -33,3 +33,11 @@ Short is right the first time instead of costing another review round.
 16. Don't bring a character back at the end if it reads as a new attack; end on the result and let the loop
     dissolve into frame 0.
 17. The title names the character ("Why Do Sharks Give Up On The Hagfish?").
+18. The threat is on screen and moving in frame 0-2 s (the predator stalking or charging), and the hook frame
+    already hints at the payoff (a half-puffed puffer, a raised tail), so a cold viewer sees why to stay.
+19. Sizes match the words: a "small" animal is drawn smaller than its predator, a "big fish" is drawn clearly
+    bigger, and a "3 or 4 times its size" swell visibly grows about 3x on screen (start slim, end a full ball).
+20. The key action and the victim's reaction are big and held: the spray or bite lands on the face and the victim
+    recoils (eyes shut, stink cloud, jumps back) for about 2 s before it leaves. A tiny jet or a still victim fails.
+21. Don't repeat the question three times in frame 0 (spoken line, caption and a same-words note); make the note
+    add something, and keep name tags off the character's face.

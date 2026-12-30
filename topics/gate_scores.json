@@ -1036,6 +1036,66 @@
     "Kurzgesagt 'How Tiny Can a Black Hole Be?': theirs is real science with numbers; ours is pure speculation with no mechanism, no number, no facts, a 'rainbow road' outro and no storyboard.",
     "The Deadly Power of a Coin-Sized Black Hole: theirs is grounded physics with a number; ours is speculation with no number, no how, no storyboard."
    ]
+  },
+  "skunk-spray.json": {
+   "lines_hash": "d387151ebd4ff7d2",
+   "date": "2026-12-30",
+   "rubric": "v3",
+   "reviewers": {
+    "claude-final": {
+     "overall": 7.3,
+     "items": {
+      "topic_potential": 7,
+      "hook": 8,
+      "what": 8,
+      "number": 7.5,
+      "how": 7.5,
+      "interesting": 6.5,
+      "clarity": 8,
+      "dialogue": 8,
+      "payoff_loop": 8,
+      "storyboard": 6.5,
+      "cold_open": 6.0
+     },
+     "fixes": [
+      "Storyboard contradicts line 1 ('It's small'): the skunk is drawn bigger than the dog (skunk size 470, dog 340). Swap: dog \"size\": 480, skunk \"size\": 320, and start the dog at x 120 so there is a visible gap for the 10-foot spray to cross.",
+      "Answer is the obvious one (skunks stink), so add a twist and make the number land. Replace line 4 with: \"The dog doesn't listen. So the skunk spins and fires a stinking spray, up to 10 feet, almost two grown-ups away, right in its face!\"",
+      "Act the result on the words: on \"stings\" add an eyesoff beat on the dog plus a green stink cloud that stays on its head for 2 s, then the dog paws its face on \"can't see\" before the exit on \"runs\".",
+      "Show the danger in frame 1. Have the dog crouch or lunge with its teeth showing, and have the skunk stamp and lift its tail, so the question plays out on screen before it's spoken. Drop the duplicate yellow title so only one line of text repeats the voice. Introduce the sailor (or move him aside) so he doesn't read as a random extra. Move the SKUNK label off the body. Add motion in every second; right now the first 5 s are essentially a still image."
+     ]
+    }
+   },
+   "note": "Claude final review, round 2 of 2 (round 1: script 7.1/7.2, video 6.7/6.6). Rework with these fixes before another review."
+  },
+  "pufferfish-balloon.json": {
+   "lines_hash": "f69f6f941f8f7f96",
+   "date": "2026-12-30",
+   "rubric": "v3",
+   "reviewers": {
+    "claude-final": {
+     "overall": 7.2,
+     "items": {
+      "topic_potential": 8,
+      "hook": 7.5,
+      "what": 8,
+      "number": 7.5,
+      "how": 7.5,
+      "interesting": 7,
+      "clarity": 6.5,
+      "dialogue": 8,
+      "payoff_loop": 7.5,
+      "storyboard": 6,
+      "cold_open": 5.5
+     },
+     "fixes": [
+      "Storyboard does not show the number: the puffer goes from size 360 to 470 (about 1.3x), while the line says 3 or 4 times. Start it as a slim, normal fish shape (size about 230, spines flat) and inflate across the three gulps to about 700, spines popping out on 'spiky ball'.",
+      "Two reasons step on each other (too big to bite AND poison). Keep one reason, with poison as a one-line twist. Line 4: \"The big fish opens wide, but that spiky ball won't fit in its mouth.\" Line 5: \"So it swims off. Lucky for it: the pufferfish is poison, too!\"",
+      "The 'big fish' is drawn the same size as the puffer and looks like a sardine, so 'can't outrun a big fish' has no threat. Use a clear predator (shark or grouper), size about 650 vs the slim puffer at 230, closing in during line 1.",
+      "The hook is the inflation, so show it or tease it right away. Open on a big toothy predator charging, then the puffer swelling to a spiky ball in the first 1-2 s (or a quick half-puff) before the question. Make the attacker look like a real threat, bigger and closer with its mouth open. Take the label off the puffer's face so its expression shows. Remove the duplicate yellow title. Add motion every second; the first 5 s are close to a still frame."
+     ]
+    }
+   },
+   "note": "Claude final review, round 2 of 2 (round 1: script 7.1/7.2, video 6.7/6.6). Rework with these fixes before another review."
   }
  },
  "video": {
@@ -1375,7 +1435,64 @@
      ]
     }
    }
+  },
+  "628db7dfa9e98446": {
+   "file": "00a-skunk-spray.json",
+   "date": "2026-12-30",
+   "renders": 2,
+   "reviewers": {
+    "claude-final": {
+     "overall": 7.0,
+     "items": {
+      "hook": 7,
+      "acting_motion": 5.5,
+      "steady_camera": 9,
+      "clarity": 7,
+      "pacing": 7.5,
+      "voice_sound": 7,
+      "payoff_loop": 7.5,
+      "title_frame0": 7.5
+     },
+     "fixes": [
+      "The dog never reacts to being sprayed: at 'badly the dog' it stands normally with no cloud on it. Make the hit the hero moment: dog recoils, eyes squeezed shut, stink cloud on its face held about 2 s before it runs.",
+      "The spray is a small green puff touching an adjacent dog; the '10 feet' dashed line spans almost nothing. Show a long green stream crossing a clear gap, held about 1 s, with the 10 FEET measure arrow spanning that gap.",
+      "Frame 0: the subjects sit in the top third and the bottom half is empty grass with Gus. Scale the skunk and dog up and lower so they fill at least half the frame, and keep the dog's nose out of the skunk's tail (it reads as sniffing its rear)."
+     ]
+    }
+   }
+  },
+  "c5fcdfada9a3feef": {
+   "file": "00b-pufferfish-balloon.json",
+   "date": "2026-12-30",
+   "renders": 2,
+   "reviewers": {
+    "claude-final": {
+     "overall": 6.7,
+     "items": {
+      "hook": 6.5,
+      "acting_motion": 5.5,
+      "steady_camera": 9,
+      "clarity": 6,
+      "pacing": 7.5,
+      "voice_sound": 7,
+      "payoff_loop": 7,
+      "title_frame0": 7
+     },
+     "fixes": [
+      "The key action barely happens: the pufferfish is already a round ball in frame 0 and only grows about 1.3x. Render it slim first, then a big, held inflation to about 3x on the gulps (hold the full ball about 1.5 s) so 'blow up like a balloon' is seen with the sound off.",
+      "At 'bite,' in the payoff the pufferfish shows red crack marks (squeeze beat), which reads as the puffer being hurt. Replace with the big fish's mouth opening wide and failing to fit around the ball, then the fish turning and swimming off.",
+      "Frame 0: the PUFFERFISH tag covers the fish's face and body and the subject is small. Raise the tag above the fish (dy about -260) and make the predator and puffer fill at least half the frame."
+     ]
+    }
+   }
   }
  },
- "rounds": {}
+ "rounds": {
+  "skunk-spray.json": [
+   "d387151ebd4ff7d2"
+  ],
+  "pufferfish-balloon.json": [
+   "f69f6f941f8f7f96"
+  ]
+ }
 }
