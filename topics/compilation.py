@@ -117,6 +117,9 @@ def problems(plan: dict, specs: list[dict], used: set[str] | None = None) -> lis
         out.append(f"only {len(specs)} chapters (needs {MIN_CH})")
     if not plan.get("title") or len(plan["title"]) > 100:
         out.append("title missing or over 100 characters")
+    import packaging                         # owner 2026-12-30: title, thumbnail and description must be enticing
+    out += packaging.problems(plan.get("title", ""), thumb_words=(plan.get("thumb_hero") or {}).get("words"),
+                              long=True)
     for i, s in enumerate(specs, 1):
         name = f"chapter {i} ({s.get('id')})"
         if not s.get("chapter") or not s.get("stage"):
@@ -197,8 +200,10 @@ def description(plan: dict, specs: list[dict], marks: list[tuple[int, str]]) -> 
             u = f.get("source", "")
             if u.startswith("http") and u not in src:
                 src.append(u)
-    return (f"{scene_text(plan, 'intro')}\n\n{longform.chapter_lines(marks)}\n\nSources:\n" + "\n".join(src) +
-            "\n\nA new why every week on Gus Asks Why.\n#Science #Animals #GusAsksWhy")
+    top = "\n".join(plan["hook_lines"]) if plan.get("hook_lines") else scene_text(plan, "intro")
+    end = plan.get("sign_off", "A new why every week on Gus Asks Why.")
+    return (f"{top}\n\n{longform.chapter_lines(marks)}\n\n{end}\n\nSources:\n" + "\n".join(src) +
+            "\n\n#Science #Animals #GusAsksWhy")
 
 
 def build(d: Path, plan: dict, specs: list[dict], work: Path, make_video, say, style: dict) -> dict:
@@ -248,6 +253,10 @@ def run(yt, rec: dict, ready: tuple[Path, dict, list[dict]], publish_at: str | N
     d, plan, specs = ready
     built = build(d, plan, specs, work, make_video, say, style)
     desc = description(plan, specs, built["chapters"])
+    import packaging
+    bad = packaging.description_problems(desc, long=True)
+    if bad:
+        raise SystemExit("PACKAGING GATE FAILED: " + "; ".join(bad))
     up = longform.upload(yt, built["mp4"], built["thumb"], plan["title"], desc, plan.get("tags", []), publish_at)
     rec.update(status="uploaded", compilation=plan.get("slug", d.name), video_id=up["video_id"], title=up["title"],
                publish_at=up["publish_at"], thumbnail=up["thumbnail"], seconds=built["seconds"],

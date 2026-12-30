@@ -41,4 +41,6 @@ def problems(spec: dict) -> list[str]:
         out.append("no reason written for why it will get views (why_views)")
     if not 3 <= len(spec.get("lines", [])) <= 5:     # 3-5 since 2026-12-28: room for the number and the how
         out.append("needs 3 to 5 narration lines")
+    import packaging                         # owner 2026-12-30: the description must be perfect on Shorts too
+    out += packaging.description_problems(spec.get("description", ""))
     return out

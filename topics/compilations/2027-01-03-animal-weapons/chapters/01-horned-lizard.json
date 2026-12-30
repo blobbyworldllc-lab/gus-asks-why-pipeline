@@ -9,7 +9,7 @@
   "Why does this lizard squirt blood out of its eyes? Meet the horned lizard. It's about the size of your hand, and to a coyote, it looks like a crunchy little snack.",
   "The coyote sniffs closer. First, the lizard puffs up like a spiky balloon. Nope, not scary enough. So it squeezes shut the veins that drain its head, and the blood has nowhere to go.",
   "The pressure builds and builds... until tiny vessels around its eyes burst.",
-  "Splat! A jet of blood shoots out, up to 5 feet, right in the coyote's face!",
+  "A jet of blood shoots out and splat, right in the coyote's face! It can reach up to 5 feet.",
   "And here's the thing: that blood tastes awful to dogs and coyotes. So the coyote backs off and leaves. That's why it squirts blood: a snack this gross just isn't worth it."
  ],
  "stage": {
@@ -204,13 +204,14 @@
     {
      "do": "spray",
      "id": "liz",
+     "to": "coy",
      "x": 1225,
      "y": 480,
      "color": "blood",
      "say": "jet",
      "from": [
-      0.47,
-      -0.09
+      0.41,
+      -0.08
      ]
     },
     {
