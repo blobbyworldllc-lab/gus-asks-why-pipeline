@@ -87,11 +87,15 @@ def test_review_render_saves_keyframes_for_the_free_video_review(tmp_path, monke
     assert autopilot.review_renders(q, make=lambda spec, name: 1 / 0) == []      # same script: not rendered twice
 
 
-def test_free_video_final_is_off_until_the_owner_says(monkeypatch):
+def test_free_video_final_passes_gemini_alone_at_the_higher_bar(monkeypatch):
     gem = {"gemini": {"overall": 9.0, "items": {k: 9.0 for k in gates.VIDEO_RUBRIC}}}
+    assert gates.FREE_VIDEO_FINAL                                                 # owner's yes, Dec 30
+    assert gates._passes({"reviewers": gem}, gates.VIDEO_RUBRIC)[0]
+    item_low = {"gemini": {"overall": 9.0, "items": dict({k: 9.0 for k in gates.VIDEO_RUBRIC}, pacing=7.9)}}
+    assert not gates._passes({"reviewers": item_low}, gates.VIDEO_RUBRIC)[0]
+    monkeypatch.setattr(gates, "FREE_VIDEO_FINAL", False)
     assert not gates._passes({"reviewers": gem}, gates.VIDEO_RUBRIC)[0]
     monkeypatch.setattr(gates, "FREE_VIDEO_FINAL", True)
-    assert gates._passes({"reviewers": gem}, gates.VIDEO_RUBRIC)[0]
     low = {"gemini": {"overall": 8.4, "items": {k: 9.0 for k in gates.VIDEO_RUBRIC}}}
     assert not gates._passes({"reviewers": low}, gates.VIDEO_RUBRIC)[0]
     assert not gates._passes({"reviewers": gem}, gates.TOPIC_RUBRIC)[0]          # Gate 1 still needs two reviewers
@@ -114,3 +118,37 @@ def test_frame_pass_runs_on_review_renders(tmp_path, monkeypatch):
     import ai_review
     assert "title_frame0: x" in ai_review.video_packet({"title": "t", "lines": [], "frame_problems": ["title_frame0: x"]})
     assert "first-time viewer" in ai_review.video_packet({"title": "t", "lines": []})
+
+
+def _ai(tmp_path, monkeypatch):
+    import ai_review
+    q = tmp_path / "queue"; q.mkdir()
+    (q / "01-skunk-spray.json").write_text(json.dumps(_skunk()))
+    _scores(tmp_path, monkeypatch)
+    import tokens
+    monkeypatch.setattr(tokens, "LOG", tmp_path / "tokens.json")
+    return ai_review, q
+
+
+def _rev(score=8.2):
+    return lambda prompt: {"overall": score, "items": {k: score for k in gates.TOPIC_RUBRIC}, "fixes": []}
+
+
+def test_gemini_check_stands_in_when_gpt_key_is_missing(tmp_path, monkeypatch):
+    ai_review, q = _ai(tmp_path, monkeypatch)
+    assert ai_review.run(q, revs={"gemini": _rev()}, backup={ai_review.SECOND: _rev(8.1)}) == ["01-skunk-spray.json"]
+    e = json.loads(gates.SCORES.read_text())["topic"]["skunk-spray.json"]
+    assert set(e["reviewers"]) == {"gemini", ai_review.SECOND}
+    s = _skunk()
+    assert gates.topic("01-skunk-spray.json", json.loads(gates.SCORES.read_text()), s)[0]
+
+
+def test_gemini_check_stands_in_when_gpt_fails(tmp_path, monkeypatch):
+    ai_review, q = _ai(tmp_path, monkeypatch)
+
+    def broken(prompt):
+        raise TimeoutError
+    assert ai_review.run(q, revs={"gpt-4.1": broken, "gemini": _rev()},
+                         backup={ai_review.SECOND: _rev(8.1)}) == ["01-skunk-spray.json"]
+    e = json.loads(gates.SCORES.read_text())["topic"]["skunk-spray.json"]
+    assert set(e["reviewers"]) == {"gemini", ai_review.SECOND}

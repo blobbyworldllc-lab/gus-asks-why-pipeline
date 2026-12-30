@@ -67,9 +67,9 @@ def topic_key(name: str) -> str:
     return re.sub(r"^\d+[a-z]?-", "", name)
 
 
-# Owner's choice, off until he says (asked 2026-12-30): let the free Gemini video review alone pass Gate 2, at a
-# higher bar, so no Short waits for the one Claude final review. Gate 1 already passes on two free reviewers.
-FREE_VIDEO_FINAL = False
+# Owner 2026-12-30 ("Yes, make both"): the free Gemini video review alone passes Gate 2 at a higher bar, so no
+# Short waits for a Claude final review (least Claude credits). Gate 1 still needs two reviewers at 8.
+FREE_VIDEO_FINAL = True
 FREE_VIDEO_PASS, FREE_VIDEO_ITEM_MIN = 8.5, 8.0
 
 
