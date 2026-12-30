@@ -26,20 +26,31 @@ def record(date: str, slot: str) -> Path:
     return ROOT / "inbox" / (f"done-{date}.json" if slot == "18:30" else f"done-{date}-{slot.replace(':', '')}.json")
 
 
-if record(a.date, a.slot).exists():
-    print(f"{a.date} {a.slot} already has a Short"); sys.exit(3)
-# GitHub runs the 6 AM ET schedule late (Dec 17: at 12:09 PM ET) or skips it. A slot whose time
-# has passed (or is under 20 minutes away) would get a publish time in the past, so it moves to
-# the same slot the next day instead; that day's run then builds only its other slot. No post is lost.
+# GitHub runs the 6 AM ET schedule hours late or skips it (Dec 17: 12:09 PM ET; Dec 28: 4:26 PM ET; Dec 29:
+# 1:41 PM ET; Dec 30: not by 9:30 AM ET). So each run fills the slot for today AND, once today's is done or past,
+# the same slot tomorrow: a day's Shorts are scheduled a day ahead, and a late or missing run loses no post
+# (owner 2026-12-30: "Will the daily shots keep posting ... No shots are being posted").
+# A slot under 20 minutes away would get a publish time in the past, so it is never built.
 ET = ZoneInfo("America/New_York")
 hh, mm = map(int, a.slot.split(":"))
-when = dt.datetime.fromisoformat(a.date).replace(hour=hh, minute=mm, tzinfo=ET)
-if when < dt.datetime.now(ET) + dt.timedelta(minutes=20):
-    nxt = (dt.date.fromisoformat(a.date) + dt.timedelta(days=1)).isoformat()
-    if record(nxt, a.slot).exists():
-        print(f"{a.date} {a.slot} is past and {nxt} {a.slot} already has a Short"); sys.exit(3)
-    print(f"{a.date} {a.slot} is already past (late run): building {nxt} {a.slot} instead")
-    a.date = nxt
+# the daily workflow always passes --date with today's date; only another date (a manual re-run) is held to it
+explicit = a.date != dt.datetime.now(ET).date().isoformat()
+
+
+def open_slot(day: str) -> bool:
+    when = dt.datetime.fromisoformat(day).replace(hour=hh, minute=mm, tzinfo=ET)
+    return not record(day, a.slot).exists() and when >= dt.datetime.now(ET) + dt.timedelta(minutes=20)
+
+
+days = [a.date] + [(dt.date.fromisoformat(a.date) + dt.timedelta(days=k)).isoformat() for k in (1,)]
+if explicit and record(a.date, a.slot).exists():
+    print(f"{a.date} {a.slot} already has a Short"); sys.exit(3)
+pick_day = next((d for d in days if open_slot(d)), None)
+if pick_day is None:
+    print(f"{a.slot} is scheduled for {' and '.join(days)} already (or too close to post)"); sys.exit(3)
+if pick_day != a.date:
+    print(f"{a.date} {a.slot} is done or past: building {pick_day} {a.slot} a day ahead")
+a.date = pick_day
 # Before building: is the YouTube upload key still working? A dead key fails the run loudly here, with the
 # reason, instead of after the build (owner 2026-12-23: posting failures must be caught and shown, hands off).
 if os.environ.get("GITHUB_ACTIONS") == "true" and os.environ.get("ALL_SECRETS"):
