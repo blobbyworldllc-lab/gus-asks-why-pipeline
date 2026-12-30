@@ -19,7 +19,8 @@ Every event has "say": the word in this scene's lines that triggers it (it lands
   swallow  {"id": eaten, "by": eater, "mouth": [dx, dy], "belly": [dx, dy, r]}  eaten goes in; an x-ray belly
   blast    {"id"}                                 a burst inside the eater's belly (or round an actor); that actor shudders
   spit     {"id", "x", "y", "hop"}                comes back out of its eater, flies to (x, y)
-  spray    {"id", "x", "y"}                       a jet of hot droplets and steam from an actor toward (x, y)
+  spray    {"id", "x", "y", "to"}                 a jet of hot droplets and steam from an actor toward (x, y), or at the
+                                                  face of actor "to" wherever it is (FACE)
   note     {"text", "x", "y", "size", "max_w", "style": "note"|"question"|"answer"|"pop", "keep": bool}
   stamp    {"text", "on": note text}              a red rubber stamp slams onto a note (the "Nope" beat)
   eyes     {"id"}                                 a drawn animal's eyes light up with pulsing rings (this scene only)
@@ -231,6 +232,9 @@ def _acting(st, t_now, actors, winds, busy_end, next_beat):
             if doer is None:
                 continue
             for o in actors.values():
+                if ev["do"] == "spray" and o.id == ev.get("to"):   # the one it is aimed at flinches as it is hit
+                    o.flinch_t, o.flinch_from = t_ev + 0.55, (doer.x, doer.y)
+                    continue
                 if o.id in (ev.get("id"), ev.get("to"), ev.get("by")) or o.inside or o.held_by:
                     continue
                 o.flinch_t, o.flinch_from = t_ev + 0.1, (doer.x, doer.y)
@@ -480,7 +484,15 @@ def build(st, t_now):
             fx.append(("ooze", a.x, a.y - a.size * 0.1, a.size, (t_now - t_ev), ev.get("dur", DUR["ooze"])))
         elif kind == "spray":
             fdx, fdy = ev.get("from", [0.0, -0.1])           # where on the body it fires from (x its size)
-            fx.append(("spray", a.x + fdx * a.size, a.y + fdy * a.size, ev["x"], ev["y"], (t_now - t_ev), ev.get("color", "hot")))
+            tx_, ty_ = ev["x"], ev["y"]
+            if ev.get("to") in actors:                       # aimed at an actor: hit its face where it is now
+                b = actors[ev["to"]]
+                kind_b = (b.emoji or "").replace("draw:", "")
+                fx_, fy_ = FACE.get(kind_b.removesuffix("_l"), (0.0, -0.3))
+                if kind_b.endswith("_l"):
+                    fx_ = -fx_
+                tx_, ty_ = b.x + b.dx + fx_ * b.size, b.y + b.dy + fy_ * b.size
+            fx.append(("spray", a.x + fdx * a.size, a.y + fdy * a.size, tx_, ty_, (t_now - t_ev), ev.get("color", "hot")))
             if not prior and t_now - t_ev < SPRAY_KICK:
                 d = math.hypot(ev["x"] - a.x, ev["y"] - a.y) or 1.0
                 a.spraying = (t_now - t_ev, (ev["x"] - a.x) / d, (ev["y"] - a.y) / d)
@@ -681,10 +693,23 @@ SPRAY_COLORS = {"hot": HOT, "blood": [(0.86, 0.08, 0.12), (0.66, 0.03, 0.08), (0
                 "water": [(0.55, 0.85, 1.0), (0.35, 0.70, 0.95), (0.85, 0.95, 1.0)]}
 
 
+# where each drawn animal's face is, from its centre, in units of its size (facing as drawn; "_l" kinds mirror x)
+FACE = {"coyote": (-0.50, -0.31), "horned_lizard": (0.48, -0.10)}
+
+
+def _stain(c, x0, y0, x1, y1, age, color="hot"):
+    """Blood splashed on the face it hit, drawn over the animals: it stays a while after the jet, then fades."""
+    if color != "blood" or not 0.55 < age < 3.4:
+        return
+    fade = 0.9 * (1 - clamp((age - 2.8) / 0.6))
+    for (ox, oy, r) in ((0, 0, 17), (-16, 10, 11), (14, 12, 9), (6, -14, 8), (-10, -10, 7)):
+        circle(c, x1 + ox, y1 + oy, r, SPRAY_COLORS["blood"][0], alpha=fade)
+
+
 def _spray(c, x0, y0, x1, y1, age, color="hot"):
     """A jet of droplets arcing from (x0, y0) to (x1, y1): hot droplets with steam puffs where they land, or
     ("color": "blood") a red jet with a splat and no steam (the horned lizard)."""
-    if age <= 0 or age > (4.5 if color == "ink" else DUR["spray"] + 0.6):
+    if age <= 0 or age > (4.5 if color == "ink" else 3.4 if color == "blood" else DUR["spray"] + 0.6):
         return
     rng = random.Random(7)
     n = 46
@@ -695,7 +720,7 @@ def _spray(c, x0, y0, x1, y1, age, color="hot"):
             continue
         sx, sy = rng.uniform(-16, 16), rng.uniform(-16, 16)
         x = lerp(x0, x1, u) + sx * u
-        y = lerp(y0, y1, u) - 140 * math.sin(math.pi * u) + sy * u
+        y = lerp(y0, y1, u) - min(140, 0.22 * math.hypot(x1 - x0, y1 - y0)) * math.sin(math.pi * u) + sy * u
         col = SPRAY_COLORS.get(color, HOT)[i % 3]
         circle(c, x, y, 12 * (1 - 0.5 * u) + 3, col, alpha=0.95)
     k = clamp((age - 0.45) / 1.2)
@@ -3726,6 +3751,8 @@ def g_stage(c, st):
                 _tubewrap(c, *f[1:])
             elif f[0] == "jet":
                 _jet(c, *f[1:])
+            elif f[0] == "spray":
+                _stain(c, *f[1:])
             elif f[0] == "measure":
                 _measure(c, *f[1:])
             elif f[0] == "pressure":
