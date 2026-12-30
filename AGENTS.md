@@ -212,3 +212,19 @@ scored stage: **8/10 from at least two independent reviewers, and every rubric l
   Popsicle, reviewer scores 3 to 4.5 so far).
 - Renderer: `codeart/` (`run.py` builds and checks a Short; `make_short.py` renders frames).
 - Posting: `shorts/daily/claude_inbox.py`; cross-posting via Buffer: `shorts/crosspost.py`.
+
+<!-- universal-rules v2 -->
+## Universal rules (every channel; from the channel factory, kept in step with Unseen Ledger)
+Owner 2026-12-30: "This should also propagate to Gus as well. These kind of fixes are universal." Read
+`rules/UNIVERSAL_RULES.md` before planning, scripting, storyboarding, rendering or reviewing any video. Gus keeps
+its own gate code (`topics/gates.py`, `topics/flow.py`, scores in `topics/gate_scores.json`), with the same pass
+marks as Unseen Ledger's `ledger/gates.py`; change a shared rule in both repos together.
+1. **Storyboard first, then one render**: list what the last review said is missing, fix the storyboard and the
+   stills first (frame 0 and about 30%, 60%, 92% of each part), get them reviewed, then render once (two at most).
+2. **The frame pass before the video gate**: `rules/frames.py` (title on frame 0, no still stretch over 3 s, and
+   the every_second / first_5s sheets). The daily job runs it on every review render (`topics/autopilot.py`) and
+   gives its problems to the video reviewer; a Claude review uses the same sheets.
+3. **A first-time-viewer reviewer**: any line out of story order (question, tension, how step by step, aha,
+   payoff) or that a newcomer can't follow fails (`topics/OWNER_RULES.md` 7, read by every reviewer).
+4. **Looks like the real thing**: the animal or place reads at a glance (rule 16 above, OWNER_RULES 8).
+

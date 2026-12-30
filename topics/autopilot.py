@@ -242,14 +242,33 @@ def review_renders(queue: Path = Q, per_run: int = RENDER_PER_RUN, make=None, t0
         try:
             mp4 = (make or _make)(spec, p.name)
             _keyframes(mp4, d)
+            frame_probs = frame_pass(mp4, d)
         except Exception as e:                      # noqa: BLE001 one failed render never stops the day's Shorts
             print(f"review render of {p.name} failed: {type(e).__name__}: {str(e)[:200]}")
             continue
         (d / "packet.json").write_text(json.dumps({"script_hash": h, "title": spec.get("title"),
-                                                   "lines": spec.get("lines"), "timeline": _timeline(mp4)}, indent=1))
+                                                   "lines": spec.get("lines"), "timeline": _timeline(mp4),
+                                                   "frame_problems": frame_probs}, indent=1))
         done.append(p.name)
         print(f"rendered for the free video review: {p.name}")
     return done
+
+
+def frame_pass(mp4: Path, d: Path) -> list[str]:
+    """The universal frame pass (rules/frames.py, from the channel factory; owner 2026-12-30: "These kind of fixes
+    are universal"): the free pixel checks (title on frame 0, no still stretch over 3 s) plus the every-second and
+    first-5-seconds sheets the reviewers score for acting, true sizes, a used bottom third, hero size and a
+    recognizable animal or place. Its problems go to the video reviewer with the keyframes."""
+    sys.path.insert(0, str(ROOT / "rules"))
+    import frames    # noqa: E402
+    probs = frames.check(str(mp4))
+    try:
+        frames.sheets(str(mp4), str(d))
+    except Exception as e:                          # noqa: BLE001 sheets help the reviewer; the check still counts
+        print(f"frame sheets skipped: {type(e).__name__}")
+    for x in probs:
+        print(f"FRAME PROBLEM ({d.name}): {x}")
+    return probs
 
 
 def _make(spec: dict, name: str) -> Path:

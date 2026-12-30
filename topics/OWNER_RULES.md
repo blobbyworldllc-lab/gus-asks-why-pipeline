@@ -14,3 +14,9 @@ made; a reviewer who disagrees may say so in a note, but must not lower a score 
 4. **Steady camera**: animate the characters, never shake, punch or flash the whole frame.
 5. **Not a kids channel**, but clear to a 10-year-old on first listen.
 6. **No background music.**
+7. **A first-time viewer follows every line in story order** (universal rule, owner 2026-12-30: "These kind of
+   fixes are universal"): question, why it seems odd, how it works step by step, the aha, then the payoff. A
+   line that comes out of order, or that a viewer who knows nothing about the topic can't follow, fails.
+8. **The frame pass** (rules/UNIVERSAL_RULES.md section 7): the question is on screen at 0.0 s, the characters
+   act out every line, sizes are true to life, the lower part of the frame is used, the main character fills
+   about 30% of the height, and the animal or place looks like the real thing at a glance.
