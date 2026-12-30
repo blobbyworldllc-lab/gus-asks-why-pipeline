@@ -90,18 +90,34 @@ def _passes(entry: dict | None, rubric: tuple = TOPIC_RUBRIC) -> tuple[bool, str
         return True, f"free video review {marks['gemini']['overall']} (at least {FREE_VIDEO_PASS})"
     if len(marks) < MIN_REVIEWERS and FINAL not in marks:
         return False, f"only {len(marks)} reviewer(s), needs {MIN_REVIEWERS}"
-    for name, m in marks.items():
+    for name, m in marks.items():            # a real low mark is the reason first, a missing line after it
         items = m.get("items", {}) if isinstance(m, dict) else {}
-        missing = [k for k in rubric if k not in items]
-        if missing:
-            return False, f"{name} did not score {', '.join(missing)} (every rubric line must be scored)"
-        weak = [f"{k} {items[k]}" for k in rubric if items[k] < ITEM_MIN]
+        weak = [f"{k} {items[k]}" for k in rubric if k in items and items[k] < ITEM_MIN]
         if weak:
             return False, f"{name}: under {ITEM_MIN} on {', '.join(weak)}"
-    low = min(m["overall"] for m in marks.values())
+    low = min(m.get("overall", 0) if isinstance(m, dict) else 0 for m in marks.values())
     if low < PASS:
         return False, f"lowest reviewer score {low} is under {PASS}"
+    for name, m in marks.items():
+        missing = missing_lines(m, rubric)
+        if missing:
+            return False, f"{name} did not score {', '.join(missing)} (every rubric line must be scored)"
     return True, f"lowest reviewer score {low}"
+
+
+def missing_lines(mark, rubric: tuple = TOPIC_RUBRIC) -> list:
+    """Rubric lines a reviewer's mark leaves out (marks made before a line was added, e.g. cold_open on Dec 28)."""
+    items = mark.get("items", {}) if isinstance(mark, dict) else {}
+    return [k for k in rubric if k not in items]
+
+
+def stale(mark, rubric: tuple = TOPIC_RUBRIC) -> bool:
+    """A mark that skipped rubric lines but passed every line it did score: it is unfinished, not a fail, so the
+    free reviewers score the script again on the whole rubric (run 52811998079: such marks set scripts aside)."""
+    if not isinstance(mark, dict) or not missing_lines(mark, rubric):
+        return False
+    items = mark.get("items", {})
+    return all(v >= ITEM_MIN for v in items.values()) and mark.get("overall", 0) >= PASS
 
 
 def find(topics: dict, queue_file: str, spec: dict | None = None) -> dict | None:
@@ -147,5 +163,5 @@ def video(spec: dict, scores: dict | None = None) -> tuple[bool, str]:
 
 def graded_and_failed(queue_file: str, scores: dict | None = None, spec: dict | None = None) -> bool:
     entry = _topic_entry(queue_file, scores, spec)
-    marks = (entry or {}).get("reviewers", {})
-    return bool(entry) and (len(marks) >= MIN_REVIEWERS or FINAL in marks) and not _passes(entry)[0]
+    marks = {n: m for n, m in (entry or {}).get("reviewers", {}).items() if not stale(m)}
+    return bool(entry) and (len(marks) >= MIN_REVIEWERS or FINAL in marks) and not _passes(dict(entry, reviewers=marks))[0]

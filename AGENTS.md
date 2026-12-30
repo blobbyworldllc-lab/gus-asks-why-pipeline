@@ -137,6 +137,11 @@ fix the code. Tests in tests/ pin most of them.
    passes Gate 2 at 8.5 overall and 8.0 on every line (`gates.FREE_VIDEO_FINAL`), so no Short needs a Claude review;
    and when the GPT-4.1 key is missing or failing, a second free Gemini check (`ai_review.SECOND`) is Gate 1's
    second reviewer. `topics/reviewers.json` shows which reviewers had a key and which failed on the last run.
+   Never run dry (owner 2026-12-30, after run 52811998079): every free review must score every Gate 1 line,
+   cold_open included, or it is asked again; a mark from an older rubric that skipped a line but passed the rest is
+   scored again, not set aside; models.github.ai is the only GPT-4.1 host (a plain "OK" marks it down for the run
+   and the Gemini check stands in); retired Gemini models (`refill.RETIRED`) are never tried; every `rank.SUBJECTS`
+   subject has a writer family; a slot with nothing buildable exits 3 (skipped, not a failed run) and the refill writes more.
 8. **Log Claude tokens per Short**: `topics/token_log.json`; `python topics/tokens.py` shows per Short and per
    week.
 
