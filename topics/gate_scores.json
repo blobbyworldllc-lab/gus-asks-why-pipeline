@@ -1084,6 +1084,30 @@
      }
     }
    }
+  },
+  "electric-eel-shock.json": {
+   "lines_hash": "6cf43c41741a0e8f",
+   "date": "2026-12-30",
+   "rubric": "v3",
+   "round": 3,
+   "reviewers": {
+    "claude-final": {
+     "overall": 8.4,
+     "items": {
+      "topic_potential": 8.5,
+      "hook": 8.0,
+      "what": 9.0,
+      "number": 9.0,
+      "how": 8.5,
+      "interesting": 8.0,
+      "clarity": 8.5,
+      "dialogue": 8.5,
+      "payoff_loop": 8.0,
+      "storyboard": 8.0,
+      "cold_open": 8.5
+     }
+    }
+   }
   }
  },
  "video": {
@@ -1515,6 +1539,27 @@
      }
     }
    }
+  },
+  "6d92cc3acd49b268": {
+   "file": "00c-electric-eel-shock.json",
+   "date": "2026-12-30",
+   "renders": 4,
+   "round": 3,
+   "reviewers": {
+    "claude-final": {
+     "overall": 8.1,
+     "items": {
+      "hook": 8.0,
+      "acting_motion": 8.0,
+      "steady_camera": 9.0,
+      "clarity": 8.0,
+      "pacing": 8.5,
+      "voice_sound": 8.0,
+      "payoff_loop": 7.6,
+      "title_frame0": 8.0
+     }
+    }
+   }
   }
  },
  "rounds": {
@@ -1525,6 +1570,9 @@
   "pufferfish-balloon.json": [
    "f69f6f941f8f7f96",
    "f92170ec93a0f123"
+  ],
+  "electric-eel-shock.json": [
+   "6cf43c41741a0e8f"
   ]
  }
 }

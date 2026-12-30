@@ -1,0 +1,295 @@
+{
+ "title": "How Does an Electric Eel Knock Out Fish Without Touching?",
+ "description": "When a fish swims close, the eel fires them all at once: the strongest kind hits up to 860 volts!\nHow Does an Electric Eel Knock out a Fish Without Touching It?\n#Shorts #Why #electriceel #animalfacts",
+ "tags": [
+  "electric eel",
+  "river",
+  "animals",
+  "animal facts",
+  "why"
+ ],
+ "lines": [
+  "How does an electric eel knock out a fish without touching it? Its body is one giant battery.",
+  "About 80 percent of its body is electric organs, packed with stacks of tiny cells.",
+  "Each cell makes a tiny charge, like one small battery. But stack thousands in a row, and the charges add up.",
+  "A fish swims close. So the eel fires every cell at once: up to 860 volts, way more than a wall socket!",
+  "The fish is stunned before the eel even touches it. Then, gulp! The shock did all the hitting."
+ ],
+ "subject": "animals",
+ "why_views": "Animal weapon, the channel's winning type; a chapter of the posted film 2027-01-03-animal-weapons, cut to 9:16 (AGENTS rule 15)",
+ "draw": {
+  "theme": "river",
+  "hook": {
+   "emoji": "⚡",
+   "question": "HOW, WITHOUT TOUCHING?"
+  },
+  "middle": {
+   "painter": "g_labels",
+   "emoji": "🔋",
+   "labels": [
+    "CHARGES ADD UP"
+   ]
+  },
+  "payoff": {
+   "emoji": "⚡",
+   "answer": "THE SHOCK DOES THE HITTING"
+  }
+ },
+ "stage": {
+  "theme": "river",
+  "hook": {
+   "gus_mood": "smile",
+   "gus_arm": "shrug",
+   "beats": [
+    {
+     "do": "enter",
+     "id": "eel",
+     "emoji": "draw:eel",
+     "x": 450,
+     "y": 900,
+     "size": 480,
+     "at": 0.0
+    },
+    {
+     "do": "tag",
+     "id": "eel",
+     "text": "ELECTRIC EEL",
+     "at": 0.0,
+     "dy": -200
+    },
+    {
+     "do": "enter",
+     "id": "fish",
+     "emoji": "draw:fish_l",
+     "x": 880,
+     "y": 720,
+     "size": 250,
+     "at": 0.0
+    },
+    {
+     "do": "note",
+     "text": "ONE GIANT BATTERY",
+     "x": 610,
+     "y": 1320,
+     "style": "pop",
+     "size": 80,
+     "max_w": 560,
+     "say": "battery"
+    }
+   ]
+  },
+  "middle": {
+   "beats": [
+    {
+     "do": "untag",
+     "id": "eel",
+     "at": 1.0
+    },
+    {
+     "do": "note",
+     "text": "80% ELECTRIC ORGANS",
+     "x": 610,
+     "y": 1320,
+     "style": "pop",
+     "size": 80,
+     "max_w": 560,
+     "say": "organs"
+    },
+    {
+     "do": "eyes",
+     "id": "eel",
+     "say": "organs"
+    }
+   ]
+  },
+  "middle2": {
+   "gus_arm": "point",
+   "beats": [
+    {
+     "do": "panel",
+     "kind": "eel_cells",
+     "x": 300,
+     "y": 520,
+     "r": 152,
+     "dur": 2.6,
+     "say": "charge",
+     "point": [
+      450,
+      860
+     ],
+     "step": "one"
+    },
+    {
+     "do": "panel",
+     "kind": "eel_cells",
+     "x": 300,
+     "y": 520,
+     "r": 152,
+     "dur": 3.4,
+     "say": "stack",
+     "point": [
+      450,
+      860
+     ],
+     "step": "stack"
+    },
+    {
+     "do": "note",
+     "text": "CHARGES ADD UP",
+     "x": 610,
+     "y": 1320,
+     "style": "pop",
+     "size": 80,
+     "max_w": 560,
+     "say": "add"
+    }
+   ]
+  },
+  "middle3": {
+   "gus_mood": "smile",
+   "gus_arm": "up",
+   "beats": [
+    {
+     "do": "move",
+     "id": "fish",
+     "x": 880,
+     "y": 800,
+     "say": "swims",
+     "dur": 1.0
+    },
+    {
+     "do": "zap",
+     "id": "eel",
+     "say": "fires",
+     "to": "fish",
+     "dur": 1.8
+    },
+    {
+     "do": "note",
+     "text": "860 VOLTS",
+     "x": 610,
+     "y": 1320,
+     "style": "pop",
+     "size": 80,
+     "max_w": 560,
+     "say": "volts"
+    }
+   ],
+   "hold": 0.55
+  },
+  "payoff": {
+   "gus_mood": "smile",
+   "gus_arm": "point",
+   "beats": [
+    {
+     "do": "move",
+     "id": "fish",
+     "x": 880,
+     "y": 900,
+     "spin": 0.5,
+     "say": "stunned",
+     "dur": 1.2,
+     "hop": 30
+    },
+    {
+     "do": "move",
+     "id": "eel",
+     "x": 520,
+     "y": 900,
+     "say": "touches",
+     "dur": 0.9
+    },
+    {
+     "do": "swallow",
+     "id": "fish",
+     "by": "eel",
+     "mouth": [
+      0.48,
+      0.0
+     ],
+     "say": "gulp",
+     "dur": 1.2,
+     "suck": true,
+     "belly": null
+    },
+    {
+     "do": "note",
+     "text": "THE SHOCK DOES THE HITTING",
+     "x": 610,
+     "y": 1320,
+     "style": "answer",
+     "size": 72,
+     "max_w": 560,
+     "say": "shock"
+    },
+    {
+     "do": "eyes",
+     "id": "eel",
+     "say": "shock"
+    },
+    {
+     "do": "enter",
+     "id": "fish2",
+     "emoji": "draw:fish_l",
+     "x": 880,
+     "y": 720,
+     "size": 250,
+     "from": "right",
+     "say": "hitting"
+    }
+   ]
+  },
+  "acting": true
+ },
+ "facts": [
+  {
+   "claim": "Electric eels are eel-shaped knifefish, not true eels; three electric organs make up 80 percent of the body; Electrophorus voltai produced 860 volts, the strongest known.",
+   "source": "https://www.smithsonianmag.com/smithsonian-institution/smithsonian-researchers-triple-number-electric-eel-fish-species-including-one-record-setting-shock-ability-180973079/"
+  },
+  {
+   "claim": "The organs are stacks of modified muscle cells (electrocytes) with a positive and a negative side; strong shocks stun prey.",
+   "source": "https://www.nhm.ac.uk/discover/how-do-electric-eels-work.html"
+  }
+ ],
+ "sources": [
+  "https://www.smithsonianmag.com/smithsonian-institution/smithsonian-researchers-triple-number-electric-eel-fish-species-including-one-record-setting-shock-ability-180973079/",
+  "https://www.nhm.ac.uk/discover/how-do-electric-eels-work.html"
+ ],
+ "story": {
+  "setup": 0,
+  "problem": 0,
+  "build_up": [
+   1,
+   2
+  ],
+  "key_action": 3,
+  "reveal": 2,
+  "number": 3,
+  "payoff": 4,
+  "loop": true
+ },
+ "narrator": {
+  "tts": "kokoro",
+  "voice": "af_heart"
+ },
+ "film": "2027-01-03-animal-weapons",
+ "film_chapter": "07-electric-eel.json",
+ "film_lines_hash": "c095130809625059",
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "One giant battery"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "Cells add up"
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "Up to 860 volts!"
+  }
+ ]
+}
