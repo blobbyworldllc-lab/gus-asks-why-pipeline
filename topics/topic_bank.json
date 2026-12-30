@@ -321,6 +321,30 @@
    "pattern": "inventions",
    "why": "inventions: surprising reason",
    "by": "variety Dec 17"
+  },
+  {
+   "id": "skunk-spray",
+   "title": "Why do hungry predators leave the skunk alone?",
+   "pattern": "animal weapon",
+   "why": "animal weapon, chapter of the posted animal weapons film"
+  },
+  {
+   "id": "pufferfish-balloon",
+   "title": "Why does the pufferfish blow up like a balloon?",
+   "pattern": "animal weapon",
+   "why": "animal weapon, chapter of the posted animal weapons film"
+  },
+  {
+   "id": "electric-eel-shock",
+   "title": "How does an electric eel knock out a fish without touching it?",
+   "pattern": "animal weapon",
+   "why": "animal weapon, chapter of the posted animal weapons film"
+  },
+  {
+   "id": "octopus-ink",
+   "title": "Why does an octopus squirt ink?",
+   "pattern": "animal weapon",
+   "why": "animal weapon, chapter of the posted animal weapons film"
   }
  ],
  "blocked": [

@@ -1038,64 +1038,52 @@
    ]
   },
   "skunk-spray.json": {
-   "lines_hash": "d387151ebd4ff7d2",
+   "lines_hash": "96c8ab9c8573d7c5",
    "date": "2026-12-30",
    "rubric": "v3",
+   "round": 2,
    "reviewers": {
     "claude-final": {
-     "overall": 7.3,
+     "overall": 8.2,
      "items": {
-      "topic_potential": 7,
-      "hook": 8,
-      "what": 8,
-      "number": 7.5,
-      "how": 7.5,
-      "interesting": 6.5,
-      "clarity": 8,
-      "dialogue": 8,
-      "payoff_loop": 8,
-      "storyboard": 6.5,
-      "cold_open": 6.0
-     },
-     "fixes": [
-      "Storyboard contradicts line 1 ('It's small'): the skunk is drawn bigger than the dog (skunk size 470, dog 340). Swap: dog \"size\": 480, skunk \"size\": 320, and start the dog at x 120 so there is a visible gap for the 10-foot spray to cross.",
-      "Answer is the obvious one (skunks stink), so add a twist and make the number land. Replace line 4 with: \"The dog doesn't listen. So the skunk spins and fires a stinking spray, up to 10 feet, almost two grown-ups away, right in its face!\"",
-      "Act the result on the words: on \"stings\" add an eyesoff beat on the dog plus a green stink cloud that stays on its head for 2 s, then the dog paws its face on \"can't see\" before the exit on \"runs\".",
-      "Show the danger in frame 1. Have the dog crouch or lunge with its teeth showing, and have the skunk stamp and lift its tail, so the question plays out on screen before it's spoken. Drop the duplicate yellow title so only one line of text repeats the voice. Introduce the sailor (or move him aside) so he doesn't read as a random extra. Move the SKUNK label off the body. Add motion in every second; right now the first 5 s are essentially a still image."
-     ]
+      "topic_potential": 8.5,
+      "hook": 8.0,
+      "what": 8.5,
+      "number": 8.5,
+      "how": 8.5,
+      "interesting": 8.0,
+      "clarity": 8.0,
+      "dialogue": 7.8,
+      "payoff_loop": 8.5,
+      "storyboard": 8.0,
+      "cold_open": 7.8
+     }
     }
-   },
-   "note": "Claude final review, round 2 of 2 (round 1: script 7.1/7.2, video 6.7/6.6). Rework with these fixes before another review."
+   }
   },
   "pufferfish-balloon.json": {
-   "lines_hash": "f69f6f941f8f7f96",
+   "lines_hash": "f92170ec93a0f123",
    "date": "2026-12-30",
    "rubric": "v3",
+   "round": 2,
    "reviewers": {
     "claude-final": {
-     "overall": 7.2,
+     "overall": 8.1,
      "items": {
-      "topic_potential": 8,
-      "hook": 7.5,
-      "what": 8,
-      "number": 7.5,
-      "how": 7.5,
-      "interesting": 7,
-      "clarity": 6.5,
-      "dialogue": 8,
-      "payoff_loop": 7.5,
-      "storyboard": 6,
-      "cold_open": 5.5
-     },
-     "fixes": [
-      "Storyboard does not show the number: the puffer goes from size 360 to 470 (about 1.3x), while the line says 3 or 4 times. Start it as a slim, normal fish shape (size about 230, spines flat) and inflate across the three gulps to about 700, spines popping out on 'spiky ball'.",
-      "Two reasons step on each other (too big to bite AND poison). Keep one reason, with poison as a one-line twist. Line 4: \"The big fish opens wide, but that spiky ball won't fit in its mouth.\" Line 5: \"So it swims off. Lucky for it: the pufferfish is poison, too!\"",
-      "The 'big fish' is drawn the same size as the puffer and looks like a sardine, so 'can't outrun a big fish' has no threat. Use a clear predator (shark or grouper), size about 650 vs the slim puffer at 230, closing in during line 1.",
-      "The hook is the inflation, so show it or tease it right away. Open on a big toothy predator charging, then the puffer swelling to a spiky ball in the first 1-2 s (or a quick half-puff) before the question. Make the attacker look like a real threat, bigger and closer with its mouth open. Take the label off the puffer's face so its expression shows. Remove the duplicate yellow title. Add motion every second; the first 5 s are close to a still frame."
-     ]
+      "topic_potential": 8.0,
+      "hook": 8.0,
+      "what": 8.5,
+      "number": 8.5,
+      "how": 8.5,
+      "interesting": 7.6,
+      "clarity": 8.5,
+      "dialogue": 8.2,
+      "payoff_loop": 8.0,
+      "storyboard": 7.8,
+      "cold_open": 8.0
+     }
     }
-   },
-   "note": "Claude final review, round 2 of 2 (round 1: script 7.1/7.2, video 6.7/6.6). Rework with these fixes before another review."
+   }
   }
  },
  "video": {
@@ -1485,14 +1473,58 @@
      ]
     }
    }
+  },
+  "5ddaa88f3dffdf2a": {
+   "file": "00a-skunk-spray.json",
+   "date": "2026-12-30",
+   "renders": 2,
+   "round": 2,
+   "reviewers": {
+    "claude-final": {
+     "overall": 8.0,
+     "items": {
+      "hook": 7.8,
+      "acting_motion": 7.8,
+      "steady_camera": 9.0,
+      "clarity": 7.8,
+      "pacing": 8.0,
+      "voice_sound": 7.8,
+      "payoff_loop": 8.5,
+      "title_frame0": 7.6
+     }
+    }
+   }
+  },
+  "a7f75406f1d2ec5c": {
+   "file": "00b-pufferfish-balloon.json",
+   "date": "2026-12-30",
+   "renders": 2,
+   "round": 2,
+   "reviewers": {
+    "claude-final": {
+     "overall": 8.0,
+     "items": {
+      "hook": 8.0,
+      "acting_motion": 7.6,
+      "steady_camera": 9.0,
+      "clarity": 7.8,
+      "pacing": 8.0,
+      "voice_sound": 8.2,
+      "payoff_loop": 8.0,
+      "title_frame0": 7.8
+     }
+    }
+   }
   }
  },
  "rounds": {
   "skunk-spray.json": [
-   "d387151ebd4ff7d2"
+   "d387151ebd4ff7d2",
+   "96c8ab9c8573d7c5"
   ],
   "pufferfish-balloon.json": [
-   "f69f6f941f8f7f96"
+   "f69f6f941f8f7f96",
+   "f92170ec93a0f123"
   ]
  }
 }

@@ -9,10 +9,10 @@
  ],
  "lines": [
   "Why does the pufferfish blow up like a balloon? It's a slow swimmer, so it can't outrun a big fish.",
-  "Instead, it sucks in water, fast. Gulp! Gulp! Gulp! Right into a super stretchy stomach.",
+  "Instead, its secret trick: it sucks in water, fast. Gulp! Gulp! Gulp! Right into a super stretchy stomach.",
   "It swells up to 3 or 4 times its size: a spiky ball way too big to bite!",
-  "And if a fish bites anyway? Bad idea. Its secret weapon is a deadly poison.",
-  "So the big fish swims off. Too big to bite, and too deadly to eat!"
+  "The big fish opens wide, but that spiky ball won't fit in its mouth.",
+  "So the big fish swims off hungry. Once it's safe, the pufferfish lets the water out and shrinks back."
  ],
  "scenes": [
   {
@@ -48,7 +48,7 @@
   },
   "payoff": {
    "emoji": "🐡",
-   "answer": "TOO DEADLY TO EAT"
+   "answer": "TOO BIG TO BITE"
   }
  },
  "stage": {
@@ -62,18 +62,18 @@
      "id": "puff",
      "do": "enter",
      "emoji": "draw:pufferfish",
-     "x": 520,
-     "y": 995,
-     "size": 360,
+     "x": 470,
+     "y": 940,
+     "size": 340,
      "at": 0.0
     },
     {
      "id": "big",
      "do": "enter",
-     "emoji": "draw:fish_l",
-     "x": 830,
-     "y": 548,
-     "size": 420,
+     "emoji": "draw:shark",
+     "x": 840,
+     "y": 590,
+     "size": 400,
      "at": 0.0
     },
     {
@@ -81,23 +81,13 @@
      "do": "tag",
      "text": "PUFFERFISH",
      "at": 0.0,
-     "dy": -215
-    },
-    {
-     "do": "note",
-     "text": "WHY BLOW UP LIKE A BALLOON?",
-     "x": 330,
-     "y": 470,
-     "style": "question",
-     "size": 76,
-     "max_w": 480,
-     "at": 0.0
+     "dy": -300
     },
     {
      "id": "puff",
      "do": "move",
-     "x": 500,
-     "y": 995,
+     "x": 390,
+     "y": 940,
      "say": "slow",
      "dur": 1.8
     },
@@ -115,9 +105,10 @@
      "id": "big",
      "do": "move",
      "x": 810,
-     "y": 548,
+     "y": 590,
      "say": "big",
-     "dur": 1.2
+     "dur": 1.2,
+     "size": 400
     }
    ]
   },
@@ -131,8 +122,8 @@
     {
      "id": "puff",
      "do": "spray",
-     "x": 678,
-     "y": 995,
+     "x": 540,
+     "y": 940,
      "color": "water",
      "say": "sucks",
      "from": [
@@ -154,41 +145,41 @@
     {
      "id": "puff",
      "do": "move",
-     "x": 505,
-     "y": 995,
-     "size": 390,
+     "x": 390,
+     "y": 940,
+     "size": 300,
      "say": "gulp#1",
      "dur": 0.35
     },
     {
      "id": "puff",
      "do": "move",
-     "x": 510,
-     "y": 995,
-     "size": 420,
+     "x": 390,
+     "y": 940,
+     "size": 360,
      "say": "gulp#2",
      "dur": 0.35
     },
     {
      "id": "puff",
      "do": "move",
-     "x": 515,
-     "y": 995,
-     "size": 445,
+     "x": 390,
+     "y": 940,
+     "size": 420,
      "say": "gulp#3",
      "dur": 0.35
     },
     {
      "do": "panel",
      "kind": "puffer_stomach",
-     "x": 285,
-     "y": 575,
-     "r": 172,
+     "x": 250,
+     "y": 520,
+     "r": 140,
      "dur": 3.0,
      "say": "stretchy",
      "point": [
-      480,
-      930
+      390,
+      900
      ]
     }
    ]
@@ -199,8 +190,8 @@
     {
      "id": "puff",
      "do": "move",
-     "x": 520,
-     "y": 995,
+     "x": 390,
+     "y": 940,
      "size": 470,
      "say": "swells",
      "dur": 1.2
@@ -232,37 +223,21 @@
    "beats": [
     {
      "id": "big",
-     "do": "bite",
+     "do": "dart",
      "to": "puff",
-     "say": "bites",
+     "say": "opens",
+     "reach": 0.45,
      "dur": 1.0
     },
     {
      "do": "note",
-     "text": "BAD IDEA",
+     "text": "WON'T FIT!",
      "x": 330,
      "y": 470,
      "style": "pop",
      "size": 84,
      "max_w": 480,
-     "say": "idea"
-    },
-    {
-     "id": "big",
-     "do": "act",
-     "pose": "shiver",
-     "say": "poison",
-     "dur": 1.8
-    },
-    {
-     "do": "note",
-     "text": "DEADLY POISON",
-     "x": 610,
-     "y": 1360,
-     "style": "pop",
-     "size": 84,
-     "max_w": 560,
-     "say": "deadly"
+     "say": "fit"
     }
    ]
   },
@@ -271,22 +246,6 @@
    "gus_arm": "point",
    "beats": [
     {
-     "id": "puff",
-     "do": "squeeze",
-     "say": "bite",
-     "dur": 1.2
-    },
-    {
-     "do": "note",
-     "text": "TOO DEADLY TO EAT",
-     "x": 610,
-     "y": 1360,
-     "style": "answer",
-     "size": 70,
-     "max_w": 560,
-     "say": "deadly"
-    },
-    {
      "id": "big",
      "do": "exit",
      "to": "right",
@@ -294,13 +253,23 @@
      "dur": 1.2
     },
     {
+     "do": "note",
+     "text": "TOO BIG TO BITE!",
+     "x": 610,
+     "y": 1360,
+     "style": "answer",
+     "size": 72,
+     "max_w": 560,
+     "say": "swims"
+    },
+    {
      "id": "puff",
      "do": "move",
-     "x": 520,
-     "y": 995,
-     "size": 360,
-     "say": "eat",
-     "dur": 1.0
+     "x": 470,
+     "y": 940,
+     "size": 340,
+     "say": "shrinks",
+     "dur": 1.2
     }
    ]
   }

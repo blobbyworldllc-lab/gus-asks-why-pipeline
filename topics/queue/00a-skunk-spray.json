@@ -11,7 +11,7 @@
   "Why do hungry predators leave the skunk alone? It's small, it's slow, and it barely fights.",
   "A curious dog sneaks up. First, the skunk warns it: it stamps, hisses, and lifts its tail.",
   "Its secret weapon: two stink glands under its tail. Muscles squeeze them, like a water pistol.",
-  "The dog doesn't listen. So the skunk fires a stinking spray, up to 10 feet, right in the face!",
+  "The dog doesn't listen. So the skunk fires its stink backwards, right in the dog's face, from up to 10 feet away!",
   "It stings so badly the dog can't see. So the dog runs, and predators learn to leave the skunk alone."
  ],
  "scenes": [
@@ -62,18 +62,18 @@
      "do": "enter",
      "id": "skunk",
      "emoji": "draw:skunk",
-     "size": 470,
+     "size": 400,
      "at": 0.0,
-     "x": 650,
-     "y": 810
+     "x": 685,
+     "y": 860
     },
     {
      "do": "enter",
      "id": "dog",
      "emoji": "draw:dog",
      "size": 340,
-     "x": 165,
-     "y": 880,
+     "x": 185,
+     "y": 860,
      "at": 0.0
     },
     {
@@ -81,25 +81,16 @@
      "id": "skunk",
      "text": "SKUNK",
      "at": 0.0,
-     "dy": -200
-    },
-    {
-     "do": "note",
-     "text": "WHY LEAVE THE SKUNK ALONE?",
-     "x": 540,
-     "y": 480,
-     "style": "question",
-     "size": 80,
-     "max_w": 880,
-     "at": 0.0
+     "dy": -320
     },
     {
      "do": "move",
      "id": "dog",
-     "x": 185,
-     "y": 880,
+     "x": 190,
+     "y": 860,
      "say": "hungry",
-     "dur": 1.6
+     "dur": 1.6,
+     "hop": 40
     },
     {
      "do": "note",
@@ -114,10 +105,11 @@
     {
      "do": "move",
      "id": "skunk",
-     "x": 660,
-     "y": 810,
+     "x": 685,
+     "y": 860,
      "say": "barely",
-     "dur": 0.9
+     "dur": 0.9,
+     "hop": 50
     }
    ]
   },
@@ -133,21 +125,21 @@
      "id": "dog",
      "text": "DOG",
      "say": "dog",
-     "dy": -170
+     "dy": -330
     },
     {
      "do": "move",
      "id": "dog",
-     "x": 215,
-     "y": 880,
+     "x": 210,
+     "y": 860,
      "say": "sneaks",
      "dur": 1.0
     },
     {
      "do": "move",
      "id": "skunk",
-     "x": 650,
-     "y": 810,
+     "x": 685,
+     "y": 860,
      "hop": 60,
      "say": "stamps",
      "dur": 0.4
@@ -155,8 +147,8 @@
     {
      "do": "move",
      "id": "skunk",
-     "x": 650,
-     "y": 810,
+     "x": 685,
+     "y": 860,
      "hop": 40,
      "say": "hisses",
      "dur": 0.4
@@ -190,14 +182,14 @@
     {
      "do": "panel",
      "kind": "skunk_glands",
-     "x": 258,
-     "y": 525,
-     "r": 140,
+     "x": 270,
+     "y": 500,
+     "r": 150,
      "dur": 4.2,
      "say": "glands",
      "point": [
-      480,
-      760
+      560,
+      820
      ]
     },
     {
@@ -225,8 +217,8 @@
     {
      "do": "move",
      "id": "dog",
-     "x": 230,
-     "y": 880,
+     "x": 220,
+     "y": 860,
      "say": "listen",
      "dur": 0.8
     },
@@ -234,8 +226,8 @@
      "do": "spray",
      "id": "skunk",
      "to": "dog",
-     "x": 290,
-     "y": 840,
+     "x": 360,
+     "y": 800,
      "color": "stink",
      "say": "fires",
      "from": [
@@ -251,12 +243,12 @@
     },
     {
      "do": "note",
-     "text": "UP TO 10 FEET",
-     "x": 330,
+     "text": "UP TO 10 FEET!",
+     "x": 540,
      "y": 470,
      "style": "pop",
-     "size": 84,
-     "max_w": 480,
+     "size": 96,
+     "max_w": 760,
      "say": "feet",
      "keep": true,
      "off": "runs"
@@ -264,8 +256,8 @@
     {
      "do": "move",
      "id": "dog",
-     "x": 190,
-     "y": 880,
+     "x": 185,
+     "y": 860,
      "say": "face",
      "hop": 70,
      "dur": 0.6
@@ -281,7 +273,7 @@
      "id": "dog",
      "pose": "shiver",
      "say": "stings",
-     "dur": 2.0
+     "dur": 2.4
     },
     {
      "do": "note",
@@ -291,7 +283,8 @@
      "style": "pop",
      "size": 84,
      "max_w": 560,
-     "say": "see"
+     "say": "see",
+     "off": "predators"
     },
     {
      "do": "note",
@@ -313,8 +306,8 @@
     {
      "do": "move",
      "id": "skunk",
-     "x": 650,
-     "y": 810,
+     "x": 685,
+     "y": 860,
      "say": "alone",
      "dur": 0.8
     }
