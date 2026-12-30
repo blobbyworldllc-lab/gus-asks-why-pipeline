@@ -67,10 +67,27 @@ def topic_key(name: str) -> str:
     return re.sub(r"^\d+[a-z]?-", "", name)
 
 
+# Owner's choice, off until he says (asked 2026-12-30): let the free Gemini video review alone pass Gate 2, at a
+# higher bar, so no Short waits for the one Claude final review. Gate 1 already passes on two free reviewers.
+FREE_VIDEO_FINAL = False
+FREE_VIDEO_PASS, FREE_VIDEO_ITEM_MIN = 8.5, 8.0
+
+
+def _free_video_ok(marks: dict) -> bool:
+    m = marks.get("gemini") if isinstance(marks.get("gemini"), dict) else None
+    if not FREE_VIDEO_FINAL or not m or len(marks) != 1:
+        return False
+    items = m.get("items", {})
+    return (all(k in items and items[k] >= FREE_VIDEO_ITEM_MIN for k in VIDEO_RUBRIC)
+            and m.get("overall", 0) >= FREE_VIDEO_PASS)
+
+
 def _passes(entry: dict | None, rubric: tuple = TOPIC_RUBRIC) -> tuple[bool, str]:
     if not entry:
         return False, "not reviewed yet"
     marks = entry.get("reviewers", {})
+    if rubric == VIDEO_RUBRIC and _free_video_ok(marks):
+        return True, f"free video review {marks['gemini']['overall']} (at least {FREE_VIDEO_PASS})"
     if len(marks) < MIN_REVIEWERS and FINAL not in marks:
         return False, f"only {len(marks)} reviewer(s), needs {MIN_REVIEWERS}"
     for name, m in marks.items():

@@ -1,0 +1,103 @@
+import json
+import shutil
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from scripts_lookup import find_script  # noqa: E402
+
+sys.path.insert(0, str(ROOT / "topics"))
+import autopilot  # noqa: E402
+import gates  # noqa: E402
+
+
+def _scores(tmp_path, monkeypatch, data=None):
+    p = tmp_path / "scores.json"
+    p.write_text(json.dumps(data or {"topic": {}, "video": {}, "rounds": {}}))
+    monkeypatch.setattr(gates, "SCORES", p)
+    return p
+
+
+def _skunk():
+    return json.loads(find_script("skunk-spray").read_text())
+
+
+def test_prune_moves_only_scripts_that_can_never_post(tmp_path, monkeypatch):
+    _scores(tmp_path, monkeypatch)
+    q, r = tmp_path / "queue", tmp_path / "reserve"
+    q.mkdir()
+    s = _skunk()
+    (q / "01-skunk-spray.json").write_text(json.dumps(s))
+    nostage = dict(s); nostage.pop("stage")
+    (q / "02-skunk-two.json").write_text(json.dumps(nostage))          # only needs a storyboard: stays
+    (q / "03-old-format.json").write_text(json.dumps({"title": "Why is the sky blue?", "lines": ["a", "b", "c"]}))
+    tried = dict(nostage, stage_tries=2)
+    (q / "04-tried.json").write_text(json.dumps(tried))
+    assert autopilot.prune(q, r) == ["03-old-format.json", "04-tried.json"]
+    assert sorted(p.name for p in q.glob("*.json")) == ["01-skunk-spray.json", "02-skunk-two.json"]
+    assert (r / "dead-old-format.json").exists()
+
+
+def test_storyboard_writer_feeds_the_layout_error_back(tmp_path, monkeypatch):
+    q = tmp_path / "queue"; q.mkdir()
+    s = _skunk(); st = s.pop("stage")
+    (q / "01-skunk-spray.json").write_text(json.dumps(s))
+    answers = [{"stage": {"hook": {"beats": []}}}, {"stage": st}]
+    prompts = []
+
+    def ask(p):
+        prompts.append(p)
+        return answers.pop(0)
+    got = autopilot.add_stages(ask=ask, queue=q, check=lambda spec, name: "")
+    assert got == ["01-skunk-spray.json"]
+    assert "Fix exactly that" in prompts[1] and "acted beats" in prompts[1]
+    saved = json.loads((q / "01-skunk-spray.json").read_text())
+    assert saved["stage"]["hook"]["beats"] and "stage_tries" not in saved
+    for part in ("hook", "middle", "middle2", "middle3", "payoff"):
+        assert f'"{part}"' in prompts[0]
+
+
+def test_storyboard_writer_gives_up_after_two_runs(tmp_path):
+    q = tmp_path / "queue"; q.mkdir()
+    s = _skunk(); s.pop("stage")
+    f = q / "01-skunk-spray.json"; f.write_text(json.dumps(s))
+    for _ in range(3):
+        autopilot.add_stages(ask=lambda p: {"stage": {"hook": {"beats": []}}}, queue=q, check=lambda *a: "")
+    assert json.loads(f.read_text())["stage_tries"] == autopilot.STAGE_TRIES
+
+
+def test_review_render_saves_keyframes_for_the_free_video_review(tmp_path, monkeypatch):
+    s = _skunk()
+    key = "skunk-spray.json"
+    marks = {"overall": 8.2, "items": {k: 8.2 for k in gates.TOPIC_RUBRIC}}
+    _scores(tmp_path, monkeypatch, {"topic": {key: {"lines_hash": gates.lines_hash(s), "reviewers": {
+        "gpt-4.1": marks, "gemini": marks}}}, "video": {}, "rounds": {}})
+    q = tmp_path / "queue"; q.mkdir()
+    (q / "01-skunk-spray.json").write_text(json.dumps(s))
+    import ai_review
+    monkeypatch.setattr(ai_review, "VIDEO_DIR", tmp_path / "video_review")
+    monkeypatch.setattr(autopilot, "_keyframes", lambda mp4, d: (d.mkdir(parents=True, exist_ok=True),
+                                                                 (d / "sheet.jpg").write_text("x")))
+    monkeypatch.setattr(autopilot, "_timeline", lambda mp4: {"seconds": 32})
+    assert autopilot.review_renders(q, make=lambda spec, name: tmp_path / "x.mp4") == ["01-skunk-spray.json"]
+    pk = json.loads((tmp_path / "video_review" / "skunk-spray" / "packet.json").read_text())
+    assert pk["script_hash"] == gates.script_hash(s)
+    assert autopilot.review_renders(q, make=lambda spec, name: 1 / 0) == []      # same script: not rendered twice
+
+
+def test_free_video_final_is_off_until_the_owner_says(monkeypatch):
+    gem = {"gemini": {"overall": 9.0, "items": {k: 9.0 for k in gates.VIDEO_RUBRIC}}}
+    assert not gates._passes({"reviewers": gem}, gates.VIDEO_RUBRIC)[0]
+    monkeypatch.setattr(gates, "FREE_VIDEO_FINAL", True)
+    assert gates._passes({"reviewers": gem}, gates.VIDEO_RUBRIC)[0]
+    low = {"gemini": {"overall": 8.4, "items": {k: 9.0 for k in gates.VIDEO_RUBRIC}}}
+    assert not gates._passes({"reviewers": low}, gates.VIDEO_RUBRIC)[0]
+    assert not gates._passes({"reviewers": gem}, gates.TOPIC_RUBRIC)[0]          # Gate 1 still needs two reviewers
+
+
+def test_status_alerts_under_three_days(tmp_path, monkeypatch):
+    _scores(tmp_path, monkeypatch)
+    q = tmp_path / "queue"; q.mkdir()
+    st = autopilot.status(q)
+    assert st["ready_days"] == 0 and "alert" in st
