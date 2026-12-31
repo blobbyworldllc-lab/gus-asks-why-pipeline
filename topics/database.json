@@ -1,10 +1,9 @@
 {
- "updated": "2026-12-31 10:40 ET",
+ "updated": "2026-12-31 11:11 ET",
  "counts": {
-  "posted": 17,
+  "posted": 18,
   "held": 1,
   "deleted": 1,
-  "queued": 1,
   "reserve": 33
  },
  "ideas": [
@@ -217,6 +216,18 @@
    "views": 0
   },
   {
+   "id": "00a-octopus-ink",
+   "title": "Why Does an Octopus Squirt Ink?",
+   "status": "posted",
+   "date": "2026-12-31",
+   "video_id": "T5_wVW3emI0",
+   "why": "",
+   "proof": "",
+   "scripts": [
+    "used/2026-12-31-1830-00a-octopus-ink.json"
+   ]
+  },
+  {
    "id": "01-electric-eel-shock",
    "title": "How Does an Electric Eel Knock Out Fish Without Touching?",
    "status": "posted",
@@ -252,18 +263,6 @@
    "proof": "wombat cubes 1.3K",
    "scripts": [
     "used/2026-12-16-1830-sloth-poop.json"
-   ]
-  },
-  {
-   "id": "octopus-ink",
-   "title": "Why Does an Octopus Squirt Ink?",
-   "status": "queued",
-   "date": "2027-01-01",
-   "video_id": "",
-   "why": "animal weapon, chapter of the posted animal weapons film",
-   "proof": "",
-   "scripts": [
-    "queue/00a-octopus-ink.json"
    ]
   },
   {
@@ -929,6 +928,16 @@
    "date": "",
    "video_id": "",
    "why": "space: surprising reason",
+   "proof": "",
+   "scripts": []
+  },
+  {
+   "id": "octopus-ink",
+   "title": "Why does an octopus squirt ink?",
+   "status": "new",
+   "date": "",
+   "video_id": "",
+   "why": "animal weapon, chapter of the posted animal weapons film",
    "proof": "",
    "scripts": []
   },
@@ -2417,9 +2426,9 @@
    "views": 0
   },
   {
-   "file": "queue/00a-octopus-ink.json",
+   "file": "used/2026-12-31-1830-00a-octopus-ink.json",
    "title": "Why Does an Octopus Squirt Ink?",
-   "status": "queued",
+   "status": "posted",
    "lines": [
     "Why does an octopus squirt ink? It has no shell and no bones. Basically, it's a soft snack with arms.",
     "And a hungry seal just spotted it. The seal dives straight at the octopus.",
@@ -2447,12 +2456,13 @@
      "source": "https://en.wikipedia.org/wiki/Octopus"
     }
    ],
-   "why_views": "animal weapon, chapter of the posted animal weapons film",
+   "why_views": "",
    "subject": "",
-   "order": 1,
-   "planned_date": "2027-01-01",
-   "slot": "12:00",
-   "topic": "octopus-ink"
+   "date": "2026-12-31",
+   "slot": "18:30",
+   "video_id": "T5_wVW3emI0",
+   "topic": "00a-octopus-ink",
+   "note": "Uploaded with a publish time; goes public at the slot."
   },
   {
    "file": "reserve/dead-brain-freeze.json",
@@ -3608,7 +3618,7 @@
   }
  ],
  "channel": {
-  "checked": "2026-12-31 15:35Z",
+  "checked": "2026-12-31 16:07Z",
   "source": "YouTube Data API + YouTube Analytics API",
   "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
   "subscribers": 31,

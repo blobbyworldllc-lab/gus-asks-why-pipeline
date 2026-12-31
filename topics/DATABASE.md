@@ -1,13 +1,12 @@
 # Gus Asks Why database
 
-Updated 2026-12-31 10:40 ET by `topics/build_db.py` (runs by itself after every Short and refill).
+Updated 2026-12-31 11:11 ET by `topics/build_db.py` (runs by itself after every Short and refill).
 
 | Status | Scripts |
 |---|---|
 | deleted | 1 |
 | held | 1 |
-| posted | 17 |
-| queued | 1 |
+| posted | 18 |
 | reserve | 33 |
 
 ## Next to generate (in order)
@@ -16,11 +15,10 @@ The daily run makes these from the top, two a day (12:00 PM and 6:30 PM ET). Bef
 
 | # | Planned | Slot (ET) | Subject | Title | Why it should get views | File |
 |---|---|---|---|---|---|---|
-| 1 | 2027-01-01 | 12:00 |  | Why Does an Octopus Squirt Ink? | animal weapon, chapter of the posted animal weapons film | `queue/00a-octopus-ink.json` |
 
 ## Channel results
 
-Views read 2026-12-31 15:35Z (YouTube Data API + YouTube Analytics API). Refreshed by itself every day.
+Views read 2026-12-31 16:07Z (YouTube Data API + YouTube Analytics API). Refreshed by itself every day.
 
 | Views | Title | Video |
 |---|---|---|
@@ -115,9 +113,9 @@ Views read 2026-12-31 15:35Z (YouTube Data API + YouTube Analytics API). Refresh
 | 15 | posted | 2026-12-30 | 12:00 | Why do hungry predators leave the skunk alone? | [nCEGjeYk4aw](https://youtube.com/shorts/nCEGjeYk4aw) | `used/2026-12-30-1200-00a-skunk-spray.json` |
 | 16 | posted | 2026-12-30 | 18:30 | Why does the pufferfish blow up like a balloon? | [D6ZGgRqw8Ds](https://youtube.com/shorts/D6ZGgRqw8Ds) | `used/2026-12-30-1830-00b-pufferfish-balloon.json` |
 | 17 | posted | 2026-12-31 | 12:00 | How Does an Electric Eel Knock Out Fish Without Touching? | [TCNaS3OJams](https://youtube.com/shorts/TCNaS3OJams) | `used/2026-12-31-1200-01-electric-eel-shock.json` |
-| 18 | held | 2026-12-16 | 18:30 | Do you know why onions make you cry? | [6q-jBFpk74s](https://youtube.com/shorts/6q-jBFpk74s) | `history/2026-12-16-1830-onion.json` |
-| 19 | deleted | 2026-12-16 | 18:30 | Do you know why sloths climb all the way down just to poop? | [kCSLsvXADSw](https://youtube.com/shorts/kCSLsvXADSw) | `used/2026-12-16-1830-sloth-poop.json` |
-| 20 | queued | planned 2027-01-01 | 12:00 | Why Does an Octopus Squirt Ink? |  | `queue/00a-octopus-ink.json` |
+| 18 | posted | 2026-12-31 | 18:30 | Why Does an Octopus Squirt Ink? | [T5_wVW3emI0](https://youtube.com/shorts/T5_wVW3emI0) | `used/2026-12-31-1830-00a-octopus-ink.json` |
+| 19 | held | 2026-12-16 | 18:30 | Do you know why onions make you cry? | [6q-jBFpk74s](https://youtube.com/shorts/6q-jBFpk74s) | `history/2026-12-16-1830-onion.json` |
+| 20 | deleted | 2026-12-16 | 18:30 | Do you know why sloths climb all the way down just to poop? | [kCSLsvXADSw](https://youtube.com/shorts/kCSLsvXADSw) | `used/2026-12-16-1830-sloth-poop.json` |
 | 21 | reserve |  |  | Why Does Ice Cream Give You Brain Freeze? |  | `reserve/dead-brain-freeze.json` |
 | 22 | reserve |  |  | Why do you get goosebumps? |  | `reserve/dead-goosebumps.json` |
 | 23 | reserve |  |  | Why are life jackets bright orange? |  | `reserve/dead-life-jacket-orange.json` |
@@ -440,35 +438,11 @@ _Uploaded with a publish time; goes public at the slot._
 - {'claim': 'Electric eels are eel-shaped knifefish, not true eels; three electric organs make up 80 percent of the body; Electrophorus voltai produced 860 volts, the strongest known.', 'source': 'https://www.smithsonianmag.com/smithsonian-institution/smithsonian-researchers-triple-number-electric-eel-fish-species-including-one-record-setting-shock-ability-180973079/'}
 - {'claim': 'The organs are stacks of modified muscle cells (electrocytes) with a positive and a negative side; strong shocks stun prey.', 'source': 'https://www.nhm.ac.uk/discover/how-do-electric-eels-work.html'}
 
-### 18. Do you know why onions make you cry?
+### 18. Why Does an Octopus Squirt Ink?
 
-**Status:** held · **Date:** 2026-12-16 · **Slot:** 18:30 ET · **Video:** 6q-jBFpk74s · **File:** `history/2026-12-16-1830-onion.json`
+**Status:** posted · **Date:** 2026-12-31 · **Slot:** 18:30 ET · **Video:** T5_wVW3emI0 · **File:** `used/2026-12-31-1830-00a-octopus-ink.json`
 
-_Owner asked to hold Dec 16 (weak, textbook topic). Kept private, no publish time._
-
-**Views:** 0
-
-| Scene | Narration | Caption |
-|---|---|---|
-| 1 | Do you know why onions make you cry? A sneaky invisible gas is hiding inside! | Do you know why onions make you cry? |
-| 2 | When you cut it, the gas escapes... floats up... and tickles your eyes! Your eyes fight back fast! | The gas tickles your eyes! |
-| 3 | Then BOOM! Tears burst out to wash it away! Now you know the secret - your tears are tiny superheroes! | BOOM! Tears to the rescue! |
-
-### 19. Do you know why sloths climb all the way down just to poop?
-
-**Status:** deleted · **Date:** 2026-12-16 · **Slot:** 18:30 ET · **Video:** kCSLsvXADSw · **File:** `used/2026-12-16-1830-sloth-poop.json`
-
-_Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from the channel. Redo queued as 08b-sloth-poop-answer._
-
-| Scene | Narration | Caption |
-|---|---|---|
-| 1 | Do you know why sloths climb all the way down a tree just to poop? It is a big secret adventure! | Why climb down to poop? |
-| 2 | About once a week, a sloth creeps down... slowly... all the way to the ground. It is the most dangerous trip of its week! | Once a week... sloooowly |
-| 3 | Then boom! One giant poop at the bottom of its tree. Scientists still argue why. Now you know the weirdest bathroom trip in the jungle! | BOOM! Mystery poop! |
-
-### 20. Why Does an Octopus Squirt Ink?
-
-**Status:** queued · **Date:** 2027-01-01 · **Slot:** 12:00 ET · **File:** `queue/00a-octopus-ink.json`
+_Uploaded with a publish time; goes public at the slot._
 
 | Scene | Narration | Caption |
 |---|---|---|
@@ -482,6 +456,32 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 - {'claim': 'Octopuses shoot ink through their funnel; mixed with mucus it forms a dark cloud or a thick blob, a smoke-screen or decoy; octopuses have three hearts.', 'source': 'https://en.wikipedia.org/wiki/Octopus'}
 - {'claim': "Some ink clouds (pseudomorphs, 'false bodies') are roughly the same volume as the octopus and look like it; predators attack them by mistake while the octopus jets away.", 'source': 'https://en.wikipedia.org/wiki/Cephalopod_ink'}
 - {'claim': "The octopus's systemic heart stops while it swims by jet propulsion.", 'source': 'https://en.wikipedia.org/wiki/Octopus'}
+
+### 19. Do you know why onions make you cry?
+
+**Status:** held · **Date:** 2026-12-16 · **Slot:** 18:30 ET · **Video:** 6q-jBFpk74s · **File:** `history/2026-12-16-1830-onion.json`
+
+_Owner asked to hold Dec 16 (weak, textbook topic). Kept private, no publish time._
+
+**Views:** 0
+
+| Scene | Narration | Caption |
+|---|---|---|
+| 1 | Do you know why onions make you cry? A sneaky invisible gas is hiding inside! | Do you know why onions make you cry? |
+| 2 | When you cut it, the gas escapes... floats up... and tickles your eyes! Your eyes fight back fast! | The gas tickles your eyes! |
+| 3 | Then BOOM! Tears burst out to wash it away! Now you know the secret - your tears are tiny superheroes! | BOOM! Tears to the rescue! |
+
+### 20. Do you know why sloths climb all the way down just to poop?
+
+**Status:** deleted · **Date:** 2026-12-16 · **Slot:** 18:30 ET · **Video:** kCSLsvXADSw · **File:** `used/2026-12-16-1830-sloth-poop.json`
+
+_Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from the channel. Redo queued as 08b-sloth-poop-answer._
+
+| Scene | Narration | Caption |
+|---|---|---|
+| 1 | Do you know why sloths climb all the way down a tree just to poop? It is a big secret adventure! | Why climb down to poop? |
+| 2 | About once a week, a sloth creeps down... slowly... all the way to the ground. It is the most dangerous trip of its week! | Once a week... sloooowly |
+| 3 | Then boom! One giant poop at the bottom of its tree. Scientists still argue why. Now you know the weirdest bathroom trip in the jungle! | BOOM! Mystery poop! |
 
 ### 21. Why Does Ice Cream Give You Brain Freeze?
 
@@ -907,10 +907,10 @@ No idea marked posted, held or deleted is ever made again, and neither is a near
 | Why Do Sharks Give Up On The Hagfish? | posted | 2026-12-28 | [lLj7BxSnIoM](https://youtube.com/shorts/lLj7BxSnIoM) |  | `used/2026-12-28-1200-25-hagfish-slime.json` |
 | Why do hungry predators leave the skunk alone? | posted | 2026-12-30 | [nCEGjeYk4aw](https://youtube.com/shorts/nCEGjeYk4aw) |  | `used/2026-12-30-1200-00a-skunk-spray.json` |
 | Why does the pufferfish blow up like a balloon? | posted | 2026-12-30 | [D6ZGgRqw8Ds](https://youtube.com/shorts/D6ZGgRqw8Ds) |  | `used/2026-12-30-1830-00b-pufferfish-balloon.json` |
+| Why Does an Octopus Squirt Ink? | posted | 2026-12-31 | [T5_wVW3emI0](https://youtube.com/shorts/T5_wVW3emI0) |  | `used/2026-12-31-1830-00a-octopus-ink.json` |
 | How Does an Electric Eel Knock Out Fish Without Touching? | posted | 2026-12-31 | [TCNaS3OJams](https://youtube.com/shorts/TCNaS3OJams) |  | `used/2026-12-31-1200-01-electric-eel-shock.json` |
 | Do you know why onions make you cry? | held | 2026-12-16 | [6q-jBFpk74s](https://youtube.com/shorts/6q-jBFpk74s) |  | `history/2026-12-16-1830-onion.json` |
 | Do you know why sloths climb all the way down just to poop? | deleted | 2026-12-16 | [kCSLsvXADSw](https://youtube.com/shorts/kCSLsvXADSw) | weird animal habit | `used/2026-12-16-1830-sloth-poop.json` |
-| Why Does an Octopus Squirt Ink? | queued | 2027-01-01 |  | animal weapon, chapter of the posted animal weapons film | `queue/00a-octopus-ink.json` |
 | Why Does Ice Cream Give You Brain Freeze? | reserve |  |  |  | `reserve/dead-brain-freeze.json` |
 | Why do you get goosebumps? | reserve |  |  |  | `reserve/dead-goosebumps.json` |
 | Why are life jackets bright orange? | reserve |  |  |  | `reserve/dead-life-jacket-orange.json` |
@@ -971,6 +971,7 @@ No idea marked posted, held or deleted is ever made again, and neither is a near
 | mantis-shrimp-punch | new |  |  | weird animal or body fact |  |
 | Do you know why Mars is red? | new |  |  | space: surprising reason |  |
 | Do you know why we always see the same side of the Moon? | new |  |  | space: surprising reason |  |
+| Why does an octopus squirt ink? | new |  |  | animal weapon, chapter of the posted animal weapons film |  |
 | octopus-three-hearts | new |  |  | weird animal or body fact |  |
 | Do you know why we say hello on the phone? | new |  |  | history: surprising reason |  |
 | Do you know why a lake in Australia is bubblegum pink? | new |  |  | strange place mystery, like Death Valley rocks (1K) |  |

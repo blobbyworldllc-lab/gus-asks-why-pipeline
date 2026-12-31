@@ -36,6 +36,34 @@
   "tts": "kokoro",
   "voice": "af_heart"
  },
+ "draw": {
+  "theme": "ocean",
+  "hook": {
+   "emoji": "\ud83d\udc19",
+   "question": "WHY DOES IT SQUIRT INK?"
+  },
+  "middle": {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "\ud83e\uddad",
+     "label": "HUNGRY SEAL ATTACKS"
+    },
+    {
+     "emoji": "\ud83d\udda4",
+     "label": "BLASTS BLACK INK"
+    },
+    {
+     "emoji": "\ud83c\udfad",
+     "label": "MAKES A FAKE DECOY"
+    }
+   ]
+  },
+  "payoff": {
+   "emoji": "\u2601\ufe0f",
+   "answer": "THE SEAL GRABS A CLOUD"
+  }
+ },
  "id": "octopus-ink-2026-12-31-1830",
  "date": "2026-12-31",
  "publish_time_et": "18:30",

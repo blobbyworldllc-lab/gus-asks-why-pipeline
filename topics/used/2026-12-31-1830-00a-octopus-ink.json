@@ -35,5 +35,33 @@
  "narrator": {
   "tts": "kokoro",
   "voice": "af_heart"
+ },
+ "draw": {
+  "theme": "ocean",
+  "hook": {
+   "emoji": "🐙",
+   "question": "WHY DOES IT SQUIRT INK?"
+  },
+  "middle": {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "🦭",
+     "label": "HUNGRY SEAL ATTACKS"
+    },
+    {
+     "emoji": "🖤",
+     "label": "BLASTS BLACK INK"
+    },
+    {
+     "emoji": "🎭",
+     "label": "MAKES A FAKE DECOY"
+    }
+   ]
+  },
+  "payoff": {
+   "emoji": "☁️",
+   "answer": "THE SEAL GRABS A CLOUD"
+  }
  }
 }

@@ -1,17 +1,17 @@
 {
- "updated": "2026-12-31T15:40Z",
+ "updated": "2026-12-31T16:11Z",
  "heartbeat": {
-  "updated": "2026-12-31T15:40Z",
+  "updated": "2026-12-31T16:11Z",
   "state": "ok",
   "last_public": "2026-12-30T23:30Z",
-  "hours_since_last_public": 16.2,
+  "hours_since_last_public": 16.7,
   "next_scheduled": "2026-12-31T17:00Z",
   "rule": "stale = no Short public in 36 h and none scheduled in the next 24 h: dispatch auto_short.yml"
  },
  "health": {
-  "score": 72,
+  "score": 77,
   "parts": {
-   "posting": 25,
+   "posting": 30,
    "key": 15,
    "queue": 2,
    "views": 20,
@@ -19,7 +19,6 @@
    "scripts": 10
   },
   "fixes": [
-   "posting: 5 Shorts in the last 3 days (6 expected). Auto: a failing script is set aside and the next one built (claude_inbox.run_with_retry); a late run moves to the next slot.",
    "queue: 1 scripts. Auto: topics/refill.py writes more at the next daily run.",
    "ALERT ready: only 1 Short(s) ready to post (0.5 days); the daily run is writing, drawing and reviewing more, free",
    "data: % watched not pulled. OWNER: one YouTube sign-in with the analytics permission."
