@@ -30,9 +30,12 @@ def test_another_question_about_the_same_animal_is_a_new_topic():
     assert flow.film_chapter_of({"title": "Why does an octopus have three hearts and blue blood?"}) == ""
 
 
-@pytest.mark.parametrize("q", ["00d-octopus-ink.json"])
-def test_queued_film_cuts_pass_and_their_clip_is_9x16(q):
-    spec = json.loads((ROOT / "topics" / "queue" / q).read_text())
+def test_queued_film_cuts_pass_and_their_clip_is_9x16():
+    queued = [(p.name, json.loads(p.read_text())) for p in (ROOT / "topics" / "queue").glob("*.json")]
+    queued = [(q, s) for q, s in queued if s.get("film_cut")]
+    if not queued:
+        pytest.skip("no film cut queued")
+    q, spec = queued[0]
     assert flow.before_build(q, spec) == (True, "cut from the posted film")
     info = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
                            "stream=width,height", "-of", "csv=p=0", str(ROOT / spec["film_cut"])],
@@ -72,3 +75,18 @@ def test_dec_30_drawn_skunk_and_pufferfish_now_fail(name, least):
     assert len(stage._mark_idle(script)) > max(least, stage.IDLE_MAX)
     with pytest.raises(ValueError, match="bob or jump in place"):
         stage.link(script)
+
+
+def test_film_cut_skips_the_draw_plan(tmp_path, monkeypatch):
+    """Run #59 (2026-12-31): the octopus film cut (5 narration lines) died in gemini_scenes
+    because autoplan demanded the drawn shape's 3 lines. A film cut posts as-is."""
+    sys.path.insert(0, str(ROOT / "shorts"))
+    import gemini_scenes as gs
+    (tmp_path / "topics").mkdir()
+    spec = {"title": "Why Does an Octopus Squirt Ink?", "film_cut": "media/film_cuts/octopus-ink.mp4",
+            "lines": ["one", "two", "three", "four", "five"]}
+    (tmp_path / "topics" / "NEXT.json").write_text(json.dumps(spec))
+    monkeypatch.setattr(gs, "ROOT", tmp_path)
+    assert gs.main([]) == 0
+    out = json.loads((tmp_path / "inbox" / "latest.json").read_text())
+    assert out["film_cut"] == spec["film_cut"] and "draw" not in out

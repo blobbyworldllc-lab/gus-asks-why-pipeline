@@ -32,6 +32,14 @@ def main(argv: list[str]) -> int:
         return 0
     spec = json.loads((ROOT / "topics" / "NEXT.json").read_text())
     had = bool(spec.get("draw"))
+    if spec.get("film_cut"):
+        # A posted film's chapter posts as the film's own cut, never redrawn (owner 2026-12-30):
+        # no draw plan is built, so its narration lines are not forced into the 3-line drawn shape
+        # (run #59, 2026-12-31: octopus film cut failed here with "need 3 narration lines, got 5").
+        (ROOT / "inbox").mkdir(exist_ok=True)
+        (ROOT / "inbox" / "latest.json").write_text(json.dumps(spec, indent=1, ensure_ascii=False))
+        print(f"film cut Short: {spec['film_cut']} posts as-is, no draw plan")
+        return 0
     autoplan.ensure(spec)
     for sc in spec.get("scenes", []):
         sc.pop("scene_prompt", None)
