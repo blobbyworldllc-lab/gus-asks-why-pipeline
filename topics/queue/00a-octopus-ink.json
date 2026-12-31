@@ -31,5 +31,9 @@
  "film_cut": "media/film_cuts/octopus-ink.mp4",
  "film": "2027-01-03-animal-weapons",
  "film_chapter": "08-octopus.json",
- "note": "Cut from the posted film, never drawn again (owner 2026-12-30)"
+ "note": "Cut from the posted film, never drawn again (owner 2026-12-30)",
+ "narrator": {
+  "tts": "kokoro",
+  "voice": "af_heart"
+ }
 }

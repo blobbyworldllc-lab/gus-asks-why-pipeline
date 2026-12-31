@@ -1,34 +1,43 @@
 {
- "title": "How Does an Electric Eel Knock Out Fish Without Touching?",
- "description": "The electric eel isn't even an eel. About 80 percent of its body is electric organs, stacked like batteries, and it fires up to 860 volts at once.\nWhy a fish is stunned before the eel ever touches it.\n#Shorts #Why #electriceel #animalfacts\n\nFrom our full film, 10 Wild Animal Weapons: https://www.youtube.com/watch?v=_E6Uf1nRtbo",
+ "title": "Why Does an Octopus Squirt Ink?",
+ "description": "No shell, no bones, and a hungry seal diving at it. So the octopus blasts a cloud of ink and a fake octopus made of ink, then jets away.\nOh, and it has 3 hearts.\n#Shorts #Why #octopus #animalfacts\n\nFrom our full film, 10 Wild Animal Weapons: https://www.youtube.com/watch?v=_E6Uf1nRtbo",
  "tags": [
-  "electric eel",
+  "octopus",
   "animal facts",
   "Shorts"
  ],
  "lines": [
-  "Fun fact first: the electric eel isn't even an eel. It's a kind of knifefish! So how does it knock out a fish without even touching it?",
-  "About 80 percent of its body is electric organs, packed with stacks of special cells.",
-  "Each cell makes only a tiny charge. But they're lined up like batteries in a flashlight, so the charges add up.",
-  "When a fish swims close, the eel fires them all at once: the strongest kind hits up to 860 volts! That's way more than a wall socket.",
-  "The fish is stunned before the eel ever reaches it. Then... gulp. No touching needed: the shock does all the hitting."
+  "Why does an octopus squirt ink? It has no shell and no bones. Basically, it's a soft snack with arms.",
+  "And a hungry seal just spotted it. The seal dives straight at the octopus.",
+  "So the octopus squeezes a sac of black ink and blasts it out through its funnel.",
+  "The ink spreads into a dark cloud, and some comes out as a thick blob about the size of the octopus itself: a fake octopus!",
+  "The seal bites the fake, while the real octopus jets away. Oh, and get this: it has 3 hearts, and one of them stops beating, right then. That's why it squirts ink: the seal grabs a cloud."
  ],
  "facts": [
   {
-   "claim": "Electric eels are eel-shaped knifefish, not true eels; three electric organs make up 80 percent of the body; Electrophorus voltai produced 860 volts, the strongest known.",
-   "source": "https://www.smithsonianmag.com/smithsonian-institution/smithsonian-researchers-triple-number-electric-eel-fish-species-including-one-record-setting-shock-ability-180973079/"
+   "claim": "Octopuses shoot ink through their funnel; mixed with mucus it forms a dark cloud or a thick blob, a smoke-screen or decoy; octopuses have three hearts.",
+   "source": "https://en.wikipedia.org/wiki/Octopus"
   },
   {
-   "claim": "The organs are stacks of modified muscle cells (electrocytes) with a positive and a negative side; strong shocks stun prey.",
-   "source": "https://www.nhm.ac.uk/discover/how-do-electric-eels-work.html"
+   "claim": "Some ink clouds (pseudomorphs, 'false bodies') are roughly the same volume as the octopus and look like it; predators attack them by mistake while the octopus jets away.",
+   "source": "https://en.wikipedia.org/wiki/Cephalopod_ink"
+  },
+  {
+   "claim": "The octopus's systemic heart stops while it swims by jet propulsion.",
+   "source": "https://en.wikipedia.org/wiki/Octopus"
   }
  ],
- "film_cut": "media/film_cuts/electric-eel-shock.mp4",
+ "slot": "18:30",
+ "film_cut": "media/film_cuts/octopus-ink.mp4",
  "film": "2027-01-03-animal-weapons",
- "film_chapter": "07-electric-eel.json",
- "note": "Posted as the film's own cut for Dec 31 12:00 ET; the drawn version (uNzN7Yy_muU) set private (owner 2026-12-30)",
- "id": "electric-eel-shock-2026-12-31-1200",
+ "film_chapter": "08-octopus.json",
+ "note": "Cut from the posted film, never drawn again (owner 2026-12-30)",
+ "narrator": {
+  "tts": "kokoro",
+  "voice": "af_heart"
+ },
+ "id": "octopus-ink-2026-12-31-1830",
  "date": "2026-12-31",
- "publish_time_et": "12:00",
- "queue_file": "01-electric-eel-shock.json"
+ "publish_time_et": "18:30",
+ "queue_file": "00a-octopus-ink.json"
 }

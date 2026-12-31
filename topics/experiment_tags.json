@@ -167,5 +167,18 @@
   "test_factor": "topic",
   "matched": 5,
   "on": "2026-12-30"
+ },
+ "octopus-ink": {
+  "voice": "af_heart",
+  "want": {
+   "length": "medium",
+   "hook": "do you know question",
+   "title": "why",
+   "topic": "history",
+   "voice": "af_heart"
+  },
+  "test_factor": "topic",
+  "matched": 1,
+  "on": "2026-12-31"
  }
 }

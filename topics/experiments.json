@@ -1,22 +1,22 @@
 {
- "updated": "2026-12-30 18:28Z",
- "scored_shorts": 52,
+ "updated": "2026-12-31 15:40Z",
+ "scored_shorts": 53,
  "alarm": {
   "state": "ok",
-  "median_last7": 609,
-  "median_prior7": 21,
-  "change_pct": 2800.0
+  "median_last7": 434.5,
+  "median_prior7": 377,
+  "change_pct": 15.3
  },
  "factors": {
   "slot": {
    "12:00": {
     "n": 6,
-    "median": 2.663,
+    "median": 2.664,
     "status": "best"
    },
    "18:30": {
     "n": 8,
-    "median": 0.424,
+    "median": 0.431,
     "status": "retired"
    }
   },
@@ -28,24 +28,24 @@
    },
    "medium": {
     "n": 9,
-    "median": 2.967,
+    "median": 2.96,
     "status": "best"
    },
    "long": {
     "n": 4,
-    "median": 1.381,
+    "median": 1.392,
     "status": "retired"
    }
   },
   "hook": {
    "do you know question": {
     "n": 11,
-    "median": 2.764,
+    "median": 2.757,
     "status": "best"
    },
    "direct question": {
     "n": 3,
-    "median": 0.401,
+    "median": 0.416,
     "status": "live"
    },
    "fact first, then question": {
@@ -56,8 +56,8 @@
   },
   "title": {
    "why": {
-    "n": 38,
-    "median": 1.343,
+    "n": 39,
+    "median": 1.344,
     "status": "best"
    },
    "how": {
@@ -72,7 +72,7 @@
    },
    "what if": {
     "n": 1,
-    "median": 0.094,
+    "median": 0.095,
     "status": "testing"
    },
    "other": {
@@ -84,7 +84,7 @@
   "topic": {
    "weird animal defenses": {
     "n": 7,
-    "median": 2.281,
+    "median": 1.881,
     "status": "best"
    },
    "animals": {
@@ -94,7 +94,7 @@
    },
    "space": {
     "n": 4,
-    "median": 0.855,
+    "median": 0.775,
     "status": "retired"
    },
    "food": {
@@ -103,8 +103,8 @@
     "status": "live"
    },
    "body": {
-    "n": 10,
-    "median": 1.381,
+    "n": 11,
+    "median": 1.268,
     "status": "live"
    },
    "history": {
@@ -113,35 +113,35 @@
     "status": "testing"
    },
    "inventions": {
-    "n": 2,
-    "median": 0.651,
+    "n": 3,
+    "median": 1.186,
     "status": "live"
    },
    "places": {
     "n": 5,
-    "median": 0.554,
+    "median": 0.553,
     "status": "retired"
    },
    "everyday things": {
-    "n": 6,
-    "median": 1.71,
-    "status": "live"
+    "n": 5,
+    "median": 0.875,
+    "status": "retired"
    },
    "ships": {
     "n": 3,
-    "median": 1.355,
+    "median": 1.382,
     "status": "live"
    },
    "what if": {
     "n": 1,
-    "median": 0.094,
+    "median": 0.095,
     "status": "testing"
    }
   },
   "voice": {
    "af_heart": {
     "n": 14,
-    "median": 1.403,
+    "median": 1.407,
     "status": "best"
    },
    "af_bella": {
@@ -153,16 +153,6 @@
  },
  "next": [
   {
-   "short": 19,
-   "test_factor": null,
-   "want": {
-    "length": "medium",
-    "hook": "do you know question",
-    "title": "why",
-    "voice": "af_heart"
-   }
-  },
-  {
    "short": 20,
    "test_factor": "topic",
    "want": {
@@ -172,10 +162,19 @@
     "topic": "history",
     "voice": "af_heart"
    }
+  },
+  {
+   "short": 21,
+   "test_factor": null,
+   "want": {
+    "length": "medium",
+    "hook": "do you know question",
+    "title": "why",
+    "voice": "af_heart"
+   }
   }
  ],
  "picked": [
-  "mars-red",
-  "moon-same-face"
+  "octopus-ink"
  ]
 }

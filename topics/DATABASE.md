@@ -1,6 +1,6 @@
 # Gus Asks Why database
 
-Updated 2026-12-30 13:29 ET by `topics/build_db.py` (runs by itself after every Short and refill).
+Updated 2026-12-31 10:40 ET by `topics/build_db.py` (runs by itself after every Short and refill).
 
 | Status | Scripts |
 |---|---|
@@ -16,11 +16,11 @@ The daily run makes these from the top, two a day (12:00 PM and 6:30 PM ET). Bef
 
 | # | Planned | Slot (ET) | Subject | Title | Why it should get views | File |
 |---|---|---|---|---|---|---|
-| 1 | 2026-12-31 | 12:00 | space | Why do we always see the same side of the Moon? | space: surprising reason behind something kids know | `queue/00b-moon-same-face.json` |
+| 1 | 2027-01-01 | 12:00 |  | Why Does an Octopus Squirt Ink? | animal weapon, chapter of the posted animal weapons film | `queue/00a-octopus-ink.json` |
 
 ## Channel results
 
-Views read 2026-12-30 18:22Z (YouTube Data API + YouTube Analytics API). Refreshed by itself every day.
+Views read 2026-12-31 15:35Z (YouTube Data API + YouTube Analytics API). Refreshed by itself every day.
 
 | Views | Title | Video |
 |---|---|---|
@@ -32,21 +32,22 @@ Views read 2026-12-30 18:22Z (YouTube Data API + YouTube Analytics API). Refresh
 | 1,254 | Why does the sea cucumber shoot out its own guts? | [SRxQWBusEqw](https://youtube.com/shorts/SRxQWBusEqw) |
 | 1,198 | Why do ships have one red light and one green light? | [4pxE3iY06iU](https://youtube.com/shorts/4pxE3iY06iU) |
 | 1,194 | Why don't roller coasters fall off the track upside down? | [g22f5GCd0OU](https://youtube.com/shorts/g22f5GCd0OU) |
-| 1,151 | Why is lightning always shaped like a jagged zig-zag? | [xFPOeJ-kFv4](https://youtube.com/shorts/xFPOeJ-kFv4) |
 | 1,089 | How do Death Valley's rocks move by themselves? | [I5bymdBtnaw](https://youtube.com/shorts/I5bymdBtnaw) |
 | 1,031 | Why do toads throw up this beetle? | [QyPVo5PbCjU](https://youtube.com/shorts/QyPVo5PbCjU) |
 | 1,015 | How do microwave ovens heat food without getting hot? | [xheBrI1Drj0](https://youtube.com/shorts/xheBrI1Drj0) |
 | 1,014 | Why do we say hello when we answer the phone? | [T3sCbR8JEUI](https://youtube.com/shorts/T3sCbR8JEUI) |
+| 1,007 | Why do airplane wings curl up at the tips? | [6c5nTxKnHjc](https://youtube.com/shorts/6c5nTxKnHjc) |
 | 968 | Why do rattlesnakes miss this tiny rat? | [8qkCqbiPXk4](https://youtube.com/shorts/8qkCqbiPXk4) |
 | 962 | How does a starfish with no brain find its way home? | [4-Lt4SVq48w](https://youtube.com/shorts/4-Lt4SVq48w) |
 | 952 | Why do airplane windows have a tiny hole? | [3yTIEbtz1Ug](https://youtube.com/shorts/3yTIEbtz1Ug) |
+| 945 | Why do we yawn when we see someone else yawn? | [Wg6L4_L9MXI](https://youtube.com/shorts/Wg6L4_L9MXI) |
 | 943 | Why doesn't your stomach acid digest your own stomach? | [ZG64bjPmdSA](https://youtube.com/shorts/ZG64bjPmdSA) |
-| 609 | Why Do Sharks Give Up On The Hagfish? | [lLj7BxSnIoM](https://youtube.com/shorts/lLj7BxSnIoM) |
+| 611 | Why Do Sharks Give Up On The Hagfish? | [lLj7BxSnIoM](https://youtube.com/shorts/lLj7BxSnIoM) |
 | 548 | Why do solar flares happen on the Sun? | [6MBE6p7_vtc](https://youtube.com/shorts/6MBE6p7_vtc) |
 | 377 | Why does this beetle shoot boiling spray from its bottom? | [YRtxTZx8lV8](https://youtube.com/shorts/YRtxTZx8lV8) |
 | 356 | How do rangers predict Old Faithful in Yellowstone? | [Ltx74vUPK8I](https://youtube.com/shorts/Ltx74vUPK8I) |
 | 258 | Why does honey never go bad? | [vQAb-xd4TDM](https://youtube.com/shorts/vQAb-xd4TDM) |
-| 244 | How Does The Archerfish Hit Bugs 5 Feet Away? | [bjNq-H98HO4](https://youtube.com/shorts/bjNq-H98HO4) |
+| 254 | How Does The Archerfish Hit Bugs 5 Feet Away? | [bjNq-H98HO4](https://youtube.com/shorts/bjNq-H98HO4) |
 | 242 | Why do stars twinkle at night, but planets don't? | [YOP4DsEJkh4](https://youtube.com/shorts/YOP4DsEJkh4) |
 | 212 | Why can't quicksand actually pull you all the way under? | [0Zrx-YI3uWw](https://youtube.com/shorts/0Zrx-YI3uWw) |
 | 210 | How do ancient trees in Petrified Forest turn into solid rock? | [RYd40FrWInQ](https://youtube.com/shorts/RYd40FrWInQ) |
@@ -58,11 +59,13 @@ Views read 2026-12-30 18:22Z (YouTube Data API + YouTube Analytics API). Refresh
 | 126 | Why do people get carsick when reading? | [WbiczkweaKs](https://youtube.com/shorts/WbiczkweaKs) |
 | 107 | Why does Australia's Uluru change colors? | [CIHr7Er-eUk](https://youtube.com/shorts/CIHr7Er-eUk) |
 | 103 | Why are flamingos pink? They aren't born that way | [iw9KMGOmqo0](https://youtube.com/shorts/iw9KMGOmqo0) |
+| 95 | Why do hungry predators leave the skunk alone? | [1p1DGZ2DiZU](https://youtube.com/shorts/1p1DGZ2DiZU) |
 | 92 | Why do you suddenly twitch and feel like you're falling asleep? | [wLngxGNeaOE](https://youtube.com/shorts/wLngxGNeaOE) |
+| 90 | Why does the pufferfish blow up like a balloon? | [oa0qKe7ZiRA](https://youtube.com/shorts/oa0qKe7ZiRA) |
 | 75 | Why do you shiver when you have a high fever? | [Ov2uuHSsMZM](https://youtube.com/shorts/Ov2uuHSsMZM) |
-| 73 | What if all the oxygen on Earth vanished for 5 seconds? | [lip-YrFfSOw](https://youtube.com/shorts/lip-YrFfSOw) |
+| 74 | What if all the oxygen on Earth vanished for 5 seconds? | [lip-YrFfSOw](https://youtube.com/shorts/lip-YrFfSOw) |
+| 61 | Why do hungry predators leave the skunk alone? | [nCEGjeYk4aw](https://youtube.com/shorts/nCEGjeYk4aw) |
 | 51 | Why does the star-nosed mole have a star on its face? | [x3BPd_2Kous](https://youtube.com/shorts/x3BPd_2Kous) |
-| 50 | Why do hungry predators leave the skunk alone? | [nCEGjeYk4aw](https://youtube.com/shorts/nCEGjeYk4aw) |
 | 49 | Why does it hail on hot summer days instead of during winter? | [Go66_xuVxwY](https://youtube.com/shorts/Go66_xuVxwY) |
 | 48 | Why do tiny paper cuts hurt so much worse than bigger cuts? | [xwsW6rt5qZ4](https://youtube.com/shorts/xwsW6rt5qZ4) |
 | 46 | How do fire ants weave themselves into floating living rafts? | [r12whD5wVHw](https://youtube.com/shorts/r12whD5wVHw) |
@@ -70,8 +73,8 @@ Views read 2026-12-30 18:22Z (YouTube Data API + YouTube Analytics API). Refresh
 | 42 | Why is fog glued to the ground instead of floating high? | [dzSRdKjYo3A](https://youtube.com/shorts/dzSRdKjYo3A) |
 | 42 | How do wood frogs freeze solid and survive? | [AzTMcMB3OzQ](https://youtube.com/shorts/AzTMcMB3OzQ) |
 | 35 | Why do astronauts grow taller in space? | [WJBFZuCysoM](https://youtube.com/shorts/WJBFZuCysoM) |
+| 34 | Why Does a Lizard Squirt Blood at Coyotes? 10 Wild Animal Weapons | [_E6Uf1nRtbo](https://youtube.com/shorts/_E6Uf1nRtbo) |
 | 30 | Why do your ears pop on an airplane? | [huvS9lK5cK8](https://youtube.com/shorts/huvS9lK5cK8) |
-| 27 | Why Does a Lizard Squirt Blood at Coyotes? 10 Wild Animal Weapons | [_E6Uf1nRtbo](https://youtube.com/shorts/_E6Uf1nRtbo) |
 | 26 | Why do golf balls have dimples instead of being smooth? | [Ygl1bC7zkww](https://youtube.com/shorts/Ygl1bC7zkww) |
 | 23 | Why reading in a car makes you sick | [Zx2-y9X8Bt8](https://youtube.com/shorts/Zx2-y9X8Bt8) |
 | 21 | Do you know why popcorn pops? | [9LuJ-AjdzHY](https://youtube.com/shorts/9LuJ-AjdzHY) |
@@ -81,8 +84,9 @@ Views read 2026-12-30 18:22Z (YouTube Data API + YouTube Analytics API). Refresh
 | 5 | Why do sloths climb all the way down to poop? | [1xDDqZ7FX9I](https://youtube.com/shorts/1xDDqZ7FX9I) |
 | 4 | PREVIEW Do you know which beetle shoots a boiling explosion from its bottom? | [OorvwlTnkDE](https://youtube.com/shorts/OorvwlTnkDE) |
 | 4 | Why does Paris keep repainting the Eiffel Tower? | [1bo0agQRtzA](https://youtube.com/shorts/1bo0agQRtzA) |
-| 0 | Why do hungry predators leave the skunk alone? | [1p1DGZ2DiZU](https://youtube.com/shorts/1p1DGZ2DiZU) |
-| 0 | Why does the pufferfish blow up like a balloon? | [oa0qKe7ZiRA](https://youtube.com/shorts/oa0qKe7ZiRA) |
+| 0 | How Does an Electric Eel Knock Out Fish Without Touching? | [TCNaS3OJams](https://youtube.com/shorts/TCNaS3OJams) |
+| 0 | How Does an Electric Eel Knock Out Fish Without Touching? | [QP5IQKfpfqM](https://youtube.com/shorts/QP5IQKfpfqM) |
+| 0 | How Does an Electric Eel Knock Out Fish Without Touching? | [uNzN7Yy_muU](https://youtube.com/shorts/uNzN7Yy_muU) |
 | 0 | Why does the pufferfish blow up like a balloon? | [D6ZGgRqw8Ds](https://youtube.com/shorts/D6ZGgRqw8Ds) |
 | 0 | Do you know why onions make you cry? | [6q-jBFpk74s](https://youtube.com/shorts/6q-jBFpk74s) |
 | 0 | Why is Oregon's Crater Lake so blue? | [rFFnROJUYeY](https://youtube.com/shorts/rFFnROJUYeY) |
@@ -110,10 +114,10 @@ Views read 2026-12-30 18:22Z (YouTube Data API + YouTube Analytics API). Refresh
 | 14 | posted | 2026-12-28 | 18:30 | How Does The Archerfish Hit Bugs 5 Feet Away? | [bjNq-H98HO4](https://youtube.com/shorts/bjNq-H98HO4) | `used/2026-12-28-1830-14-archerfish.json` |
 | 15 | posted | 2026-12-30 | 12:00 | Why do hungry predators leave the skunk alone? | [nCEGjeYk4aw](https://youtube.com/shorts/nCEGjeYk4aw) | `used/2026-12-30-1200-00a-skunk-spray.json` |
 | 16 | posted | 2026-12-30 | 18:30 | Why does the pufferfish blow up like a balloon? | [D6ZGgRqw8Ds](https://youtube.com/shorts/D6ZGgRqw8Ds) | `used/2026-12-30-1830-00b-pufferfish-balloon.json` |
-| 17 | posted | 2026-12-31 | 12:00 | How Does an Electric Eel Knock Out Fish Without Touching? | [uNzN7Yy_muU](https://youtube.com/shorts/uNzN7Yy_muU) | `used/2026-12-31-1200-01-electric-eel-shock.json` |
+| 17 | posted | 2026-12-31 | 12:00 | How Does an Electric Eel Knock Out Fish Without Touching? | [TCNaS3OJams](https://youtube.com/shorts/TCNaS3OJams) | `used/2026-12-31-1200-01-electric-eel-shock.json` |
 | 18 | held | 2026-12-16 | 18:30 | Do you know why onions make you cry? | [6q-jBFpk74s](https://youtube.com/shorts/6q-jBFpk74s) | `history/2026-12-16-1830-onion.json` |
 | 19 | deleted | 2026-12-16 | 18:30 | Do you know why sloths climb all the way down just to poop? | [kCSLsvXADSw](https://youtube.com/shorts/kCSLsvXADSw) | `used/2026-12-16-1830-sloth-poop.json` |
-| 20 | queued | planned 2026-12-31 | 12:00 | Why do we always see the same side of the Moon? |  | `queue/00b-moon-same-face.json` |
+| 20 | queued | planned 2027-01-01 | 12:00 | Why Does an Octopus Squirt Ink? |  | `queue/00a-octopus-ink.json` |
 | 21 | reserve |  |  | Why Does Ice Cream Give You Brain Freeze? |  | `reserve/dead-brain-freeze.json` |
 | 22 | reserve |  |  | Why do you get goosebumps? |  | `reserve/dead-goosebumps.json` |
 | 23 | reserve |  |  | Why are life jackets bright orange? |  | `reserve/dead-life-jacket-orange.json` |
@@ -259,7 +263,7 @@ _Uploaded with a publish time; goes public at the slot._
 
 _Uploaded with a publish time; goes public at the slot._
 
-**Views:** 73
+**Views:** 74
 
 | Scene | Narration | Caption |
 |---|---|---|
@@ -339,7 +343,7 @@ _Uploaded with a publish time; goes public at the slot._
 
 _Uploaded with a publish time; goes public at the slot._
 
-**Views:** 609
+**Views:** 611
 
 | Scene | Narration | Caption |
 |---|---|---|
@@ -361,7 +365,7 @@ _Uploaded with a publish time; goes public at the slot._
 
 _Uploaded with a publish time; goes public at the slot._
 
-**Views:** 244
+**Views:** 254
 
 | Scene | Narration | Caption |
 |---|---|---|
@@ -383,7 +387,7 @@ _Uploaded with a publish time; goes public at the slot._
 
 _Uploaded with a publish time; goes public at the slot._
 
-**Views:** 50
+**Views:** 61
 
 | Scene | Narration | Caption |
 |---|---|---|
@@ -418,17 +422,19 @@ _Uploaded with a publish time; goes public at the slot._
 
 ### 17. How Does an Electric Eel Knock Out Fish Without Touching?
 
-**Status:** posted · **Date:** 2026-12-31 · **Slot:** 12:00 ET · **Video:** uNzN7Yy_muU · **File:** `used/2026-12-31-1200-01-electric-eel-shock.json`
+**Status:** posted · **Date:** 2026-12-31 · **Slot:** 12:00 ET · **Video:** TCNaS3OJams · **File:** `used/2026-12-31-1200-01-electric-eel-shock.json`
 
 _Uploaded with a publish time; goes public at the slot._
 
+**Views:** 0
+
 | Scene | Narration | Caption |
 |---|---|---|
-| 1 | How does an electric eel knock out a fish without touching it? Its body is one giant battery. | One giant battery |
-| 2 | About 80 percent of its body is electric organs, packed with stacks of tiny cells. | Cells add up |
-| 3 | Each cell makes a tiny charge, like one small battery. But stack thousands in a row, and the charges add up. | Up to 860 volts! |
-| 4 | A fish swims close. So the eel fires every cell at once: up to 860 volts, way more than a wall socket! |  |
-| 5 | The fish is stunned before the eel even touches it. Then, gulp! The shock did all the hitting. |  |
+| 1 | Fun fact first: the electric eel isn't even an eel. It's a kind of knifefish! So how does it knock out a fish without even touching it? |  |
+| 2 | About 80 percent of its body is electric organs, packed with stacks of special cells. |  |
+| 3 | Each cell makes only a tiny charge. But they're lined up like batteries in a flashlight, so the charges add up. |  |
+| 4 | When a fish swims close, the eel fires them all at once: the strongest kind hits up to 860 volts! That's way more than a wall socket. |  |
+| 5 | The fish is stunned before the eel ever reaches it. Then... gulp. No touching needed: the shock does all the hitting. |  |
 
 **Facts:**
 - {'claim': 'Electric eels are eel-shaped knifefish, not true eels; three electric organs make up 80 percent of the body; Electrophorus voltai produced 860 volts, the strongest known.', 'source': 'https://www.smithsonianmag.com/smithsonian-institution/smithsonian-researchers-triple-number-electric-eel-fish-species-including-one-record-setting-shock-ability-180973079/'}
@@ -460,20 +466,22 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 | 2 | About once a week, a sloth creeps down... slowly... all the way to the ground. It is the most dangerous trip of its week! | Once a week... sloooowly |
 | 3 | Then boom! One giant poop at the bottom of its tree. Scientists still argue why. Now you know the weirdest bathroom trip in the jungle! | BOOM! Mystery poop! |
 
-### 20. Why do we always see the same side of the Moon?
+### 20. Why Does an Octopus Squirt Ink?
 
-**Status:** queued · **Date:** 2026-12-31 · **Slot:** 12:00 ET · **File:** `queue/00b-moon-same-face.json`
+**Status:** queued · **Date:** 2027-01-01 · **Slot:** 12:00 ET · **File:** `queue/00a-octopus-ink.json`
 
 | Scene | Narration | Caption |
 |---|---|---|
-| 1 | Do you know why we always see the same side of the Moon? The other side is always hiding! | Same face every night? |
-| 2 | The Moon is spinning... and it's going around the Earth too... wait for it... | Spinning... and circling... |
-| 3 | Boom! It spins exactly once each time it goes around us, because Earth's pull slowed its spin long ago, so the same face always points at us. Now you know the Moon's secret! | BOOM! One spin per trip! |
+| 1 | Why does an octopus squirt ink? It has no shell and no bones. Basically, it's a soft snack with arms. |  |
+| 2 | And a hungry seal just spotted it. The seal dives straight at the octopus. |  |
+| 3 | So the octopus squeezes a sac of black ink and blasts it out through its funnel. |  |
+| 4 | The ink spreads into a dark cloud, and some comes out as a thick blob about the size of the octopus itself: a fake octopus! |  |
+| 5 | The seal bites the fake, while the real octopus jets away. Oh, and get this: it has 3 hearts, and one of them stops beating, right then. That's why it squirts ink: the seal grabs a cloud. |  |
 
 **Facts:**
-- The Moon turns once on its axis in the same time it takes to orbit Earth (about 27 days).
-- Earth's gravity slowed the Moon's spin long ago until the two matched. This is called tidal locking.
-- So the same side always faces Earth.
+- {'claim': 'Octopuses shoot ink through their funnel; mixed with mucus it forms a dark cloud or a thick blob, a smoke-screen or decoy; octopuses have three hearts.', 'source': 'https://en.wikipedia.org/wiki/Octopus'}
+- {'claim': "Some ink clouds (pseudomorphs, 'false bodies') are roughly the same volume as the octopus and look like it; predators attack them by mistake while the octopus jets away.", 'source': 'https://en.wikipedia.org/wiki/Cephalopod_ink'}
+- {'claim': "The octopus's systemic heart stops while it swims by jet propulsion.", 'source': 'https://en.wikipedia.org/wiki/Octopus'}
 
 ### 21. Why Does Ice Cream Give You Brain Freeze?
 
@@ -899,10 +907,10 @@ No idea marked posted, held or deleted is ever made again, and neither is a near
 | Why Do Sharks Give Up On The Hagfish? | posted | 2026-12-28 | [lLj7BxSnIoM](https://youtube.com/shorts/lLj7BxSnIoM) |  | `used/2026-12-28-1200-25-hagfish-slime.json` |
 | Why do hungry predators leave the skunk alone? | posted | 2026-12-30 | [nCEGjeYk4aw](https://youtube.com/shorts/nCEGjeYk4aw) |  | `used/2026-12-30-1200-00a-skunk-spray.json` |
 | Why does the pufferfish blow up like a balloon? | posted | 2026-12-30 | [D6ZGgRqw8Ds](https://youtube.com/shorts/D6ZGgRqw8Ds) |  | `used/2026-12-30-1830-00b-pufferfish-balloon.json` |
-| How Does an Electric Eel Knock Out Fish Without Touching? | posted | 2026-12-31 | [uNzN7Yy_muU](https://youtube.com/shorts/uNzN7Yy_muU) |  | `used/2026-12-31-1200-01-electric-eel-shock.json` |
+| How Does an Electric Eel Knock Out Fish Without Touching? | posted | 2026-12-31 | [TCNaS3OJams](https://youtube.com/shorts/TCNaS3OJams) |  | `used/2026-12-31-1200-01-electric-eel-shock.json` |
 | Do you know why onions make you cry? | held | 2026-12-16 | [6q-jBFpk74s](https://youtube.com/shorts/6q-jBFpk74s) |  | `history/2026-12-16-1830-onion.json` |
 | Do you know why sloths climb all the way down just to poop? | deleted | 2026-12-16 | [kCSLsvXADSw](https://youtube.com/shorts/kCSLsvXADSw) | weird animal habit | `used/2026-12-16-1830-sloth-poop.json` |
-| Why do we always see the same side of the Moon? | queued | 2026-12-31 |  | space: surprising reason | `queue/00b-moon-same-face.json` |
+| Why Does an Octopus Squirt Ink? | queued | 2027-01-01 |  | animal weapon, chapter of the posted animal weapons film | `queue/00a-octopus-ink.json` |
 | Why Does Ice Cream Give You Brain Freeze? | reserve |  |  |  | `reserve/dead-brain-freeze.json` |
 | Why do you get goosebumps? | reserve |  |  |  | `reserve/dead-goosebumps.json` |
 | Why are life jackets bright orange? | reserve |  |  |  | `reserve/dead-life-jacket-orange.json` |
@@ -962,7 +970,7 @@ No idea marked posted, held or deleted is ever made again, and neither is a near
 | Do you know why life jackets are bright orange? | new |  |  | everyday object reason, like lighthouse colors (1.3K) |  |
 | mantis-shrimp-punch | new |  |  | weird animal or body fact |  |
 | Do you know why Mars is red? | new |  |  | space: surprising reason |  |
-| Why does an octopus squirt ink? | new |  |  | animal weapon, chapter of the posted animal weapons film |  |
+| Do you know why we always see the same side of the Moon? | new |  |  | space: surprising reason |  |
 | octopus-three-hearts | new |  |  | weird animal or body fact |  |
 | Do you know why we say hello on the phone? | new |  |  | history: surprising reason |  |
 | Do you know why a lake in Australia is bubblegum pink? | new |  |  | strange place mystery, like Death Valley rocks (1K) |  |

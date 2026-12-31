@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30 13:29 ET",
+ "updated": "2026-12-31 10:40 ET",
  "counts": {
   "posted": 17,
   "held": 1,
@@ -110,7 +110,7 @@
    "scripts": [
     "used/2026-12-25-1830-00b-what-if-oxygen-vanished.json"
    ],
-   "views": 73
+   "views": 74
   },
   {
    "id": "00a-cant-tickle-yourself",
@@ -175,7 +175,7 @@
    "scripts": [
     "used/2026-12-28-1830-14-archerfish.json"
    ],
-   "views": 244
+   "views": 254
   },
   {
    "id": "25-hagfish-slime",
@@ -188,7 +188,7 @@
    "scripts": [
     "used/2026-12-28-1200-25-hagfish-slime.json"
    ],
-   "views": 609
+   "views": 611
   },
   {
    "id": "00a-skunk-spray",
@@ -201,7 +201,7 @@
    "scripts": [
     "used/2026-12-30-1200-00a-skunk-spray.json"
    ],
-   "views": 50
+   "views": 61
   },
   {
    "id": "00b-pufferfish-balloon",
@@ -221,12 +221,13 @@
    "title": "How Does an Electric Eel Knock Out Fish Without Touching?",
    "status": "posted",
    "date": "2026-12-31",
-   "video_id": "uNzN7Yy_muU",
+   "video_id": "TCNaS3OJams",
    "why": "",
    "proof": "",
    "scripts": [
     "used/2026-12-31-1200-01-electric-eel-shock.json"
-   ]
+   ],
+   "views": 0
   },
   {
    "id": "onion",
@@ -254,15 +255,15 @@
    ]
   },
   {
-   "id": "moon-same-face",
-   "title": "Why do we always see the same side of the Moon?",
+   "id": "octopus-ink",
+   "title": "Why Does an Octopus Squirt Ink?",
    "status": "queued",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "video_id": "",
-   "why": "space: surprising reason",
+   "why": "animal weapon, chapter of the posted animal weapons film",
    "proof": "",
    "scripts": [
-    "queue/00b-moon-same-face.json"
+    "queue/00a-octopus-ink.json"
    ]
   },
   {
@@ -922,12 +923,12 @@
    "scripts": []
   },
   {
-   "id": "octopus-ink",
-   "title": "Why does an octopus squirt ink?",
+   "id": "moon-same-face",
+   "title": "Do you know why we always see the same side of the Moon?",
    "status": "new",
    "date": "",
    "video_id": "",
-   "why": "animal weapon, chapter of the posted animal weapons film",
+   "why": "space: surprising reason",
    "proof": "",
    "scripts": []
   },
@@ -2004,7 +2005,7 @@
    "video_id": "lip-YrFfSOw",
    "topic": "00b-what-if-oxygen-vanished",
    "note": "Uploaded with a publish time; goes public at the slot.",
-   "views": 73
+   "views": 74
   },
   {
    "file": "used/2026-12-26-1200-00a-cant-tickle-yourself.json",
@@ -2221,7 +2222,7 @@
    "video_id": "lLj7BxSnIoM",
    "topic": "25-hagfish-slime",
    "note": "Uploaded with a publish time; goes public at the slot.",
-   "views": 609
+   "views": 611
   },
   {
    "file": "used/2026-12-28-1830-14-archerfish.json",
@@ -2281,7 +2282,7 @@
    "video_id": "bjNq-H98HO4",
    "topic": "14-archerfish",
    "note": "Uploaded with a publish time; goes public at the slot.",
-   "views": 244
+   "views": 254
   },
   {
    "file": "used/2026-12-30-1200-00a-skunk-spray.json",
@@ -2327,7 +2328,7 @@
    "video_id": "nCEGjeYk4aw",
    "topic": "00a-skunk-spray",
    "note": "Uploaded with a publish time; goes public at the slot.",
-   "views": 50
+   "views": 61
   },
   {
    "file": "used/2026-12-30-1830-00b-pufferfish-balloon.json",
@@ -2384,32 +2385,17 @@
    "title": "How Does an Electric Eel Knock Out Fish Without Touching?",
    "status": "posted",
    "lines": [
-    "How does an electric eel knock out a fish without touching it? Its body is one giant battery.",
-    "About 80 percent of its body is electric organs, packed with stacks of tiny cells.",
-    "Each cell makes a tiny charge, like one small battery. But stack thousands in a row, and the charges add up.",
-    "A fish swims close. So the eel fires every cell at once: up to 860 volts, way more than a wall socket!",
-    "The fish is stunned before the eel even touches it. Then, gulp! The shock did all the hitting."
+    "Fun fact first: the electric eel isn't even an eel. It's a kind of knifefish! So how does it knock out a fish without even touching it?",
+    "About 80 percent of its body is electric organs, packed with stacks of special cells.",
+    "Each cell makes only a tiny charge. But they're lined up like batteries in a flashlight, so the charges add up.",
+    "When a fish swims close, the eel fires them all at once: the strongest kind hits up to 860 volts! That's way more than a wall socket.",
+    "The fish is stunned before the eel ever reaches it. Then... gulp. No touching needed: the shock does all the hitting."
    ],
-   "scenes": [
-    {
-     "caption": "One giant battery",
-     "seconds": 7
-    },
-    {
-     "caption": "Cells add up",
-     "seconds": 7
-    },
-    {
-     "caption": "Up to 860 volts!",
-     "seconds": 7
-    }
-   ],
+   "scenes": [],
    "tags": [
     "electric eel",
-    "river",
-    "animals",
     "animal facts",
-    "why"
+    "Shorts"
    ],
    "facts": [
     {
@@ -2421,53 +2407,52 @@
      "source": "https://www.nhm.ac.uk/discover/how-do-electric-eels-work.html"
     }
    ],
-   "why_views": "Animal weapon, the channel's winning type; a chapter of the posted film 2027-01-03-animal-weapons, cut to 9:16 (AGENTS rule 15)",
-   "subject": "animals",
+   "why_views": "",
+   "subject": "",
    "date": "2026-12-31",
    "slot": "12:00",
-   "video_id": "uNzN7Yy_muU",
+   "video_id": "TCNaS3OJams",
    "topic": "01-electric-eel-shock",
-   "note": "Uploaded with a publish time; goes public at the slot."
+   "note": "Uploaded with a publish time; goes public at the slot.",
+   "views": 0
   },
   {
-   "file": "queue/00b-moon-same-face.json",
-   "title": "Why do we always see the same side of the Moon?",
+   "file": "queue/00a-octopus-ink.json",
+   "title": "Why Does an Octopus Squirt Ink?",
    "status": "queued",
    "lines": [
-    "Do you know why we always see the same side of the Moon? The other side is always hiding!",
-    "The Moon is spinning... and it's going around the Earth too... wait for it...",
-    "Boom! It spins exactly once each time it goes around us, because Earth's pull slowed its spin long ago, so the same face always points at us. Now you know the Moon's secret!"
+    "Why does an octopus squirt ink? It has no shell and no bones. Basically, it's a soft snack with arms.",
+    "And a hungry seal just spotted it. The seal dives straight at the octopus.",
+    "So the octopus squeezes a sac of black ink and blasts it out through its funnel.",
+    "The ink spreads into a dark cloud, and some comes out as a thick blob about the size of the octopus itself: a fake octopus!",
+    "The seal bites the fake, while the real octopus jets away. Oh, and get this: it has 3 hearts, and one of them stops beating, right then. That's why it squirts ink: the seal grabs a cloud."
    ],
-   "scenes": [
-    {
-     "caption": "Same face every night?",
-     "seconds": 7
-    },
-    {
-     "caption": "Spinning... and circling...",
-     "seconds": 7
-    },
-    {
-     "caption": "BOOM! One spin per trip!",
-     "seconds": 7
-    }
-   ],
+   "scenes": [],
    "tags": [
-    "why",
-    "science facts",
-    "space"
+    "octopus",
+    "animal facts",
+    "Shorts"
    ],
    "facts": [
-    "The Moon turns once on its axis in the same time it takes to orbit Earth (about 27 days).",
-    "Earth's gravity slowed the Moon's spin long ago until the two matched. This is called tidal locking.",
-    "So the same side always faces Earth."
+    {
+     "claim": "Octopuses shoot ink through their funnel; mixed with mucus it forms a dark cloud or a thick blob, a smoke-screen or decoy; octopuses have three hearts.",
+     "source": "https://en.wikipedia.org/wiki/Octopus"
+    },
+    {
+     "claim": "Some ink clouds (pseudomorphs, 'false bodies') are roughly the same volume as the octopus and look like it; predators attack them by mistake while the octopus jets away.",
+     "source": "https://en.wikipedia.org/wiki/Cephalopod_ink"
+    },
+    {
+     "claim": "The octopus's systemic heart stops while it swims by jet propulsion.",
+     "source": "https://en.wikipedia.org/wiki/Octopus"
+    }
    ],
-   "why_views": "space: surprising reason behind something kids know",
-   "subject": "space",
+   "why_views": "animal weapon, chapter of the posted animal weapons film",
+   "subject": "",
    "order": 1,
-   "planned_date": "2026-12-31",
+   "planned_date": "2027-01-01",
    "slot": "12:00",
-   "topic": "moon-same-face"
+   "topic": "octopus-ink"
   },
   {
    "file": "reserve/dead-brain-freeze.json",
@@ -3623,32 +3608,56 @@
   }
  ],
  "channel": {
-  "checked": "2026-12-30 18:22Z",
+  "checked": "2026-12-31 15:35Z",
   "source": "YouTube Data API + YouTube Analytics API",
   "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
   "subscribers": 31,
   "videos": {
-   "1p1DGZ2DiZU": {
-    "title": "Why do hungry predators leave the skunk alone?",
-    "published": "2026-12-30",
-    "privacy": "public",
-    "views": 0,
-    "likes": 0,
-    "comments": 0
-   },
    "oa0qKe7ZiRA": {
     "title": "Why does the pufferfish blow up like a balloon?",
+    "published": "2026-12-30",
+    "privacy": "public",
+    "views": 90,
+    "likes": 1,
+    "comments": 0
+   },
+   "TCNaS3OJams": {
+    "title": "How Does an Electric Eel Knock Out Fish Without Touching?",
     "published": "2026-12-30",
     "privacy": "private",
     "views": 0,
     "likes": 0,
+    "comments": 0
+   },
+   "QP5IQKfpfqM": {
+    "title": "How Does an Electric Eel Knock Out Fish Without Touching?",
+    "published": "2026-12-30",
+    "privacy": "private",
+    "views": 0,
+    "likes": 0,
+    "comments": 0
+   },
+   "uNzN7Yy_muU": {
+    "title": "How Does an Electric Eel Knock Out Fish Without Touching?",
+    "published": "2026-12-30",
+    "privacy": "private",
+    "views": 0,
+    "likes": 0,
+    "comments": 0
+   },
+   "1p1DGZ2DiZU": {
+    "title": "Why do hungry predators leave the skunk alone?",
+    "published": "2026-12-30",
+    "privacy": "public",
+    "views": 95,
+    "likes": 2,
     "comments": 0
    },
    "nCEGjeYk4aw": {
     "title": "Why do hungry predators leave the skunk alone?",
     "published": "2026-12-30",
     "privacy": "private",
-    "views": 50,
+    "views": 61,
     "likes": 2,
     "comments": 0
    },
@@ -3664,7 +3673,7 @@
     "title": "Why Does a Lizard Squirt Blood at Coyotes? 10 Wild Animal Weapons",
     "published": "2026-12-30",
     "privacy": "public",
-    "views": 27,
+    "views": 34,
     "likes": 3,
     "comments": 0
    },
@@ -3672,15 +3681,15 @@
     "title": "How Does The Archerfish Hit Bugs 5 Feet Away?",
     "published": "2026-12-28",
     "privacy": "public",
-    "views": 244,
-    "likes": 1,
+    "views": 254,
+    "likes": 2,
     "comments": 0
    },
    "lLj7BxSnIoM": {
     "title": "Why Do Sharks Give Up On The Hagfish?",
     "published": "2026-12-28",
     "privacy": "public",
-    "views": 609,
+    "views": 611,
     "likes": 4,
     "comments": 0
    },
@@ -3720,7 +3729,7 @@
     "title": "What if all the oxygen on Earth vanished for 5 seconds?",
     "published": "2026-12-25",
     "privacy": "public",
-    "views": 73,
+    "views": 74,
     "likes": 4,
     "comments": 0
    },
@@ -4012,14 +4021,6 @@
     "likes": 6,
     "comments": 0
    },
-   "xFPOeJ-kFv4": {
-    "title": "Why is lightning always shaped like a jagged zig-zag?",
-    "published": "2026-12-06",
-    "privacy": "public",
-    "views": 1151,
-    "likes": 17,
-    "comments": 0
-   },
    "xheBrI1Drj0": {
     "title": "How do microwave ovens heat food without getting hot?",
     "published": "2026-12-05",
@@ -4027,6 +4028,22 @@
     "views": 1015,
     "likes": 10,
     "comments": 0
+   },
+   "Wg6L4_L9MXI": {
+    "title": "Why do we yawn when we see someone else yawn?",
+    "published": "2026-12-05",
+    "privacy": "public",
+    "views": 945,
+    "likes": 7,
+    "comments": 0
+   },
+   "6c5nTxKnHjc": {
+    "title": "Why do airplane wings curl up at the tips?",
+    "published": "2026-12-05",
+    "privacy": "public",
+    "views": 1007,
+    "likes": 13,
+    "comments": 1
    },
    "rFFnROJUYeY": {
     "title": "Why is Oregon's Crater Lake so blue?",

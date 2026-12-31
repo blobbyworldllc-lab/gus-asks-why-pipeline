@@ -1,30 +1,54 @@
 {
- "checked": "2026-12-30 18:22Z",
+ "checked": "2026-12-31 15:35Z",
  "source": "YouTube Data API + YouTube Analytics API",
  "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
  "subscribers": 31,
  "videos": {
-  "1p1DGZ2DiZU": {
-   "title": "Why do hungry predators leave the skunk alone?",
-   "published": "2026-12-30",
-   "privacy": "public",
-   "views": 0,
-   "likes": 0,
-   "comments": 0
-  },
   "oa0qKe7ZiRA": {
    "title": "Why does the pufferfish blow up like a balloon?",
+   "published": "2026-12-30",
+   "privacy": "public",
+   "views": 90,
+   "likes": 1,
+   "comments": 0
+  },
+  "TCNaS3OJams": {
+   "title": "How Does an Electric Eel Knock Out Fish Without Touching?",
    "published": "2026-12-30",
    "privacy": "private",
    "views": 0,
    "likes": 0,
+   "comments": 0
+  },
+  "QP5IQKfpfqM": {
+   "title": "How Does an Electric Eel Knock Out Fish Without Touching?",
+   "published": "2026-12-30",
+   "privacy": "private",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  "uNzN7Yy_muU": {
+   "title": "How Does an Electric Eel Knock Out Fish Without Touching?",
+   "published": "2026-12-30",
+   "privacy": "private",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  "1p1DGZ2DiZU": {
+   "title": "Why do hungry predators leave the skunk alone?",
+   "published": "2026-12-30",
+   "privacy": "public",
+   "views": 95,
+   "likes": 2,
    "comments": 0
   },
   "nCEGjeYk4aw": {
    "title": "Why do hungry predators leave the skunk alone?",
    "published": "2026-12-30",
    "privacy": "private",
-   "views": 50,
+   "views": 61,
    "likes": 2,
    "comments": 0
   },
@@ -40,7 +64,7 @@
    "title": "Why Does a Lizard Squirt Blood at Coyotes? 10 Wild Animal Weapons",
    "published": "2026-12-30",
    "privacy": "public",
-   "views": 27,
+   "views": 34,
    "likes": 3,
    "comments": 0
   },
@@ -48,15 +72,15 @@
    "title": "How Does The Archerfish Hit Bugs 5 Feet Away?",
    "published": "2026-12-28",
    "privacy": "public",
-   "views": 244,
-   "likes": 1,
+   "views": 254,
+   "likes": 2,
    "comments": 0
   },
   "lLj7BxSnIoM": {
    "title": "Why Do Sharks Give Up On The Hagfish?",
    "published": "2026-12-28",
    "privacy": "public",
-   "views": 609,
+   "views": 611,
    "likes": 4,
    "comments": 0
   },
@@ -96,7 +120,7 @@
    "title": "What if all the oxygen on Earth vanished for 5 seconds?",
    "published": "2026-12-25",
    "privacy": "public",
-   "views": 73,
+   "views": 74,
    "likes": 4,
    "comments": 0
   },
@@ -388,14 +412,6 @@
    "likes": 6,
    "comments": 0
   },
-  "xFPOeJ-kFv4": {
-   "title": "Why is lightning always shaped like a jagged zig-zag?",
-   "published": "2026-12-06",
-   "privacy": "public",
-   "views": 1151,
-   "likes": 17,
-   "comments": 0
-  },
   "xheBrI1Drj0": {
    "title": "How do microwave ovens heat food without getting hot?",
    "published": "2026-12-05",
@@ -403,6 +419,22 @@
    "views": 1015,
    "likes": 10,
    "comments": 0
+  },
+  "Wg6L4_L9MXI": {
+   "title": "Why do we yawn when we see someone else yawn?",
+   "published": "2026-12-05",
+   "privacy": "public",
+   "views": 945,
+   "likes": 7,
+   "comments": 0
+  },
+  "6c5nTxKnHjc": {
+   "title": "Why do airplane wings curl up at the tips?",
+   "published": "2026-12-05",
+   "privacy": "public",
+   "views": 1007,
+   "likes": 13,
+   "comments": 1
   },
   "rFFnROJUYeY": {
    "title": "Why is Oregon's Crater Lake so blue?",
