@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31 11:11 ET",
+ "updated": "2026-12-31 13:34 ET",
  "counts": {
   "posted": 18,
   "held": 1,
@@ -225,7 +225,8 @@
    "proof": "",
    "scripts": [
     "used/2026-12-31-1830-00a-octopus-ink.json"
-   ]
+   ],
+   "views": 0
   },
   {
    "id": "01-electric-eel-shock",
@@ -238,7 +239,7 @@
    "scripts": [
     "used/2026-12-31-1200-01-electric-eel-shock.json"
    ],
-   "views": 0
+   "views": 5
   },
   {
    "id": "onion",
@@ -2423,7 +2424,7 @@
    "video_id": "TCNaS3OJams",
    "topic": "01-electric-eel-shock",
    "note": "Uploaded with a publish time; goes public at the slot.",
-   "views": 0
+   "views": 5
   },
   {
    "file": "used/2026-12-31-1830-00a-octopus-ink.json",
@@ -2462,7 +2463,8 @@
    "slot": "18:30",
    "video_id": "T5_wVW3emI0",
    "topic": "00a-octopus-ink",
-   "note": "Uploaded with a publish time; goes public at the slot."
+   "note": "Uploaded with a publish time; goes public at the slot.",
+   "views": 0
   },
   {
    "file": "reserve/dead-brain-freeze.json",
@@ -3618,33 +3620,41 @@
   }
  ],
  "channel": {
-  "checked": "2026-12-31 16:07Z",
+  "checked": "2026-12-31 18:34Z",
   "source": "YouTube Data API + YouTube Analytics API",
   "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
-  "subscribers": 31,
+  "subscribers": 32,
   "videos": {
+   "QP5IQKfpfqM": {
+    "title": "How Does an Electric Eel Knock Out Fish Without Touching?",
+    "published": "2026-12-31",
+    "privacy": "public",
+    "views": 162,
+    "likes": 4,
+    "comments": 0
+   },
+   "TCNaS3OJams": {
+    "title": "How Does an Electric Eel Knock Out Fish Without Touching?",
+    "published": "2026-12-31",
+    "privacy": "public",
+    "views": 5,
+    "likes": 0,
+    "comments": 0
+   },
+   "T5_wVW3emI0": {
+    "title": "Why Does an Octopus Squirt Ink?",
+    "published": "2026-12-31",
+    "privacy": "private",
+    "views": 0,
+    "likes": 0,
+    "comments": 0
+   },
    "oa0qKe7ZiRA": {
     "title": "Why does the pufferfish blow up like a balloon?",
     "published": "2026-12-30",
     "privacy": "public",
     "views": 90,
     "likes": 1,
-    "comments": 0
-   },
-   "TCNaS3OJams": {
-    "title": "How Does an Electric Eel Knock Out Fish Without Touching?",
-    "published": "2026-12-30",
-    "privacy": "private",
-    "views": 0,
-    "likes": 0,
-    "comments": 0
-   },
-   "QP5IQKfpfqM": {
-    "title": "How Does an Electric Eel Knock Out Fish Without Touching?",
-    "published": "2026-12-30",
-    "privacy": "private",
-    "views": 0,
-    "likes": 0,
     "comments": 0
    },
    "uNzN7Yy_muU": {
@@ -3659,7 +3669,7 @@
     "title": "Why do hungry predators leave the skunk alone?",
     "published": "2026-12-30",
     "privacy": "public",
-    "views": 95,
+    "views": 138,
     "likes": 2,
     "comments": 0
    },
@@ -4011,7 +4021,7 @@
     "title": "Why is space pitch black when the sun is right there?",
     "published": "2026-12-06",
     "privacy": "public",
-    "views": 194,
+    "views": 196,
     "likes": 3,
     "comments": 0
    },
@@ -4029,6 +4039,14 @@
     "privacy": "public",
     "views": 1031,
     "likes": 6,
+    "comments": 0
+   },
+   "xFPOeJ-kFv4": {
+    "title": "Why is lightning always shaped like a jagged zig-zag?",
+    "published": "2026-12-06",
+    "privacy": "public",
+    "views": 1151,
+    "likes": 17,
     "comments": 0
    },
    "xheBrI1Drj0": {

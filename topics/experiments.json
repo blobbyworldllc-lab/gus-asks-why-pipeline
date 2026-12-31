@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-31 16:11Z",
- "scored_shorts": 53,
+ "updated": "2026-12-31 18:34Z",
+ "scored_shorts": 54,
  "alarm": {
   "state": "ok",
   "median_last7": 434.5,
@@ -56,8 +56,8 @@
   },
   "title": {
    "why": {
-    "n": 39,
-    "median": 1.344,
+    "n": 40,
+    "median": 1.25,
     "status": "best"
    },
    "how": {
@@ -84,7 +84,7 @@
   "topic": {
    "weird animal defenses": {
     "n": 7,
-    "median": 1.881,
+    "median": 1.383,
     "status": "best"
    },
    "animals": {
@@ -94,7 +94,7 @@
    },
    "space": {
     "n": 4,
-    "median": 0.775,
+    "median": 0.731,
     "status": "retired"
    },
    "food": {
@@ -104,7 +104,7 @@
    },
    "body": {
     "n": 11,
-    "median": 1.268,
+    "median": 1.246,
     "status": "live"
    },
    "history": {
@@ -114,22 +114,22 @@
    },
    "inventions": {
     "n": 3,
-    "median": 1.186,
+    "median": 1.068,
     "status": "live"
    },
    "places": {
     "n": 5,
-    "median": 0.553,
+    "median": 0.546,
     "status": "retired"
    },
    "everyday things": {
-    "n": 5,
-    "median": 0.875,
-    "status": "retired"
+    "n": 6,
+    "median": 1.21,
+    "status": "live"
    },
    "ships": {
     "n": 3,
-    "median": 1.382,
+    "median": 1.376,
     "status": "live"
    },
    "what if": {
@@ -153,18 +153,17 @@
  },
  "next": [
   {
-   "short": 20,
-   "test_factor": "topic",
+   "short": 21,
+   "test_factor": null,
    "want": {
     "length": "medium",
     "hook": "do you know question",
     "title": "why",
-    "topic": "history",
     "voice": "af_heart"
    }
   },
   {
-   "short": 21,
+   "short": 22,
    "test_factor": null,
    "want": {
     "length": "medium",
@@ -174,7 +173,5 @@
    }
   }
  ],
- "picked": [
-  "octopus-ink"
- ]
+ "picked": []
 }
