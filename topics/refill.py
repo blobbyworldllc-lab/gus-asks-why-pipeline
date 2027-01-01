@@ -310,6 +310,11 @@ if __name__ == "__main__":
         run(a.min, a.make)
     except (Exception, SystemExit) as e:  # never block the day's Shorts
         print(f"refill skipped: {e}")
+    try:  # never-fail reserve bank: >=10 ready, duplicate-checked seeds (run 76)
+        import reserve_bank
+        reserve_bank.ensure()
+    except (Exception, SystemExit) as e:
+        print(f"reserve bank skipped: {e}")
     try:  # an empty queue after refill must not lose the day: reserve scripts fill in
         promote_reserve()
     except (Exception, SystemExit) as e:

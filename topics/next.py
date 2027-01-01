@@ -110,7 +110,8 @@ except Exception as e:                  # noqa: BLE001 the scan below still deci
 if not _ready:
     print("nothing queued has passed every stage yet: storyboarding + reviewing in this run before the slot")
     import time as _time
-    for _label, _fn in (("storyboards", lambda: __import__("autopilot").add_stages()),
+    for _label, _fn in (("reserve bank", lambda: __import__("reserve_bank").ensure()),
+                        ("storyboards", lambda: __import__("autopilot").add_stages()),
                         ("script review", lambda: __import__("ai_review").run()),
                         ("video review", lambda: __import__("autopilot").after_review(_time.time()))):
         try:

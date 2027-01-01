@@ -207,7 +207,11 @@ def repair_stage(spec: dict, st: dict) -> dict:
     for part in parts:  # panels overlap actors (2027-01-01 mantis layout fail): drop, actor tells story
         beats[part] = [b for b in beats[part] if b["do"] != "panel"]
         for b in beats[part]:
-            if isinstance(b.get("x"), (int, float)): b["x"] = min(max(b["x"], 200), 800)
+            if isinstance(b.get("x"), (int, float)): b["x"] = min(max(b["x"], 200), 760)
+            if b["do"] == "note":  # run 76: long note left frame / tag in Shorts buttons
+                b["x"] = min(b.get("x", 460) if isinstance(b.get("x"), (int, float)) else 460, 500)
+                b["y"] = min(b.get("y", 1320) if isinstance(b.get("y"), (int, float)) else 1320, 1400)
+                b["text"] = " ".join(str(b.get("text", "")).split()[:3])[:24]
             if isinstance(b.get("y"), (int, float)): b["y"] = min(max(b["y"], 680), 980)
             if isinstance(b.get("size"), (int, float)): b["size"] = min(max(b["size"], 160), 420)
     actors = [b["id"] for part in parts for b in beats[part] if b["do"] == "enter" and b.get("id")]
@@ -262,9 +266,9 @@ def repair_stage(spec: dict, st: dict) -> dict:
     if pay and not any(b["do"] in ("enter", "exit") for b in pay[-3:]):
         pay.append({"do": "exit", "id": actors[-1], "at": 4.5})
     if pay and not any(b["do"] == "note" and b.get("style") == "answer" for b in pay):
-        ans = " ".join((lines[-1] if lines else "").split()[:5]).strip("?.!,").upper()
+        ans = " ".join((lines[-1] if lines else "").split()[:3]).strip("?.!,").upper()[:24]
         if ans:
-            pay.insert(0, {"do": "note", "text": ans, "x": 610, "y": 1320, "style": "answer", "at": 0.5})
+            pay.insert(0, {"do": "note", "text": ans, "x": 460, "y": 1320, "style": "answer", "at": 0.5})
     for part in parts:
         st[part]["beats"] = beats[part]
     st.setdefault("acting", True)
@@ -280,17 +284,28 @@ def fallback_stage(spec: dict) -> dict:
     parts = ["hook"] + ["middle", "middle2", "middle3"][:max(n - 2, 0)] + (["payoff"] if n > 1 else [])
     emoji = ((spec.get("draw") or {}).get("hook") or {}).get("emoji") or "⭐"
     st = {"theme": (spec.get("draw") or {}).get("theme") or "sky", "acting": True}
+    _verbs = set("punch hit hits smash crack cracks break breaks fire fires shoot shoots spray sprays "
+                 "squirt spit bite bites grab wrap swallow eat gulp blow puff zap sting jump leap swim run "
+                 "flee hide chase attack throw knock flies fly pull lock bend ooze squeeze explode pop rip "
+                 "strike launch choke gag lift aim slam snap spin curl stick blast burst boil swell shrink "
+                 "escape drop fall dive lunge flip shake roll tangle clog sneak".split())
     for i, part in enumerate(parts):
+        # hero/tag stay x<=620: tag under hero never reaches Shorts buttons (x>=918, run 76)
         if part == "hook":
-            beats = [{"do": "enter", "id": "hero", "emoji": emoji, "x": 540, "y": 820, "size": 380, "at": 0},
+            beats = [{"do": "enter", "id": "hero", "emoji": emoji, "x": 460, "y": 820, "size": 380, "at": 0},
                      {"do": "act", "id": "hero", "pose": "wave", "at": 1.2}]
         elif part == "payoff":
             beats = [{"do": "act", "id": "hero", "pose": "cheer", "at": 0.8},
                      {"do": "exit", "id": "hero", "at": 4.0},
-                     {"do": "enter", "id": "hero", "emoji": emoji, "x": 540, "y": 820, "size": 380, "at": 4.6}]
+                     {"do": "enter", "id": "hero", "emoji": emoji, "x": 460, "y": 820, "size": 380, "at": 4.6}]
         else:
-            beats = [{"do": "move", "id": "hero", "x": 340 if i % 2 else 720, "y": 820, "at": 0.6},
+            beats = [{"do": "move", "id": "hero", "x": 340 if i % 2 else 620, "y": 820, "at": 0.6},
                      {"do": "act", "id": "hero", "pose": "think" if i % 2 else "cheer", "at": 2.0}]
+        line = lines[i] if i < len(lines) else ""
+        if not line.strip().endswith("?"):  # act every narrated action word on that word
+            for w in re.findall(r"[a-z']+", line.lower()):
+                if w in _verbs and not any(b.get("say") == w for b in beats):
+                    beats.append({"do": "act", "id": "hero", "pose": "cheer", "say": w})
         st[part] = {"beats": beats}
     return repair_stage(spec, st)
 
