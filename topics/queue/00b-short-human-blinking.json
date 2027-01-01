@@ -1,0 +1,81 @@
+{
+ "title": "Why do humans blink 15 times every minute?",
+ "description": "Why do humans blink 15 times every minute?\nNew why, every day. #Shorts #ScienceFacts",
+ "tags": [
+  "why",
+  "science facts",
+  "body"
+ ],
+ "lines": [
+  "Why do human eyes blink 15 times a minute without us thinking?",
+  "How? Eyelids sweep moisture across the surface to clean dust away.",
+  "Here's the trick. Brains pause visual processing during each quick sweep.",
+  "So we keep clear vision because constant cleaning stops dryness."
+ ],
+ "subject": "body",
+ "why_views": "Everyone notices blinking once it is pointed out.",
+ "facts": [
+  {
+   "claim": "Humans blink about 15 to 20 times per minute, which helps keep the eyes lubricated and clean.",
+   "source": "https://www.aao.org/eye-health/tips-prevention/facts-about-blink"
+  }
+ ],
+ "story": {
+  "setup": 0,
+  "problem": 0,
+  "build_up": [
+   1
+  ],
+  "key_action": 2,
+  "reveal": 2,
+  "number": 0,
+  "payoff": 3,
+  "loop": true
+ },
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "15 times a minute"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "sweeps moisture"
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "stops dryness"
+  }
+ ],
+ "draw": {
+  "theme": "lab",
+  "hook": {
+   "emoji": "👁️",
+   "question": "WHY DO HUMAN EYES BLINK?"
+  },
+  "middle": {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "💧",
+     "label": "SWEEP MOISTURE"
+    },
+    {
+     "emoji": "🧹",
+     "label": "CLEAN AWAY DUST"
+    }
+   ]
+  },
+  "payoff": {
+   "emoji": "🧠",
+   "answer": "BRAIN PAUSES VISUAL PROCESSING"
+  }
+ },
+ "stage_tries": 1,
+ "narrator": {
+  "tts": "kokoro",
+  "voice": "af_heart"
+ }
+}

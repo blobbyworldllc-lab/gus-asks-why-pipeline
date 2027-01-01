@@ -1,0 +1,77 @@
+{
+ "title": "Why do calendar years have 12 distinct months?",
+ "description": "Why do calendar years have 12 distinct months?\nNew why, every day. #Shorts #ScienceFacts",
+ "tags": [
+  "why",
+  "science facts",
+  "history"
+ ],
+ "lines": [
+  "Why do calendar systems divide the Earth year into 12 distinct months?",
+  "How? Ancient stargazers tracked moon cycles completing across seasonal shifts.",
+  "Here's the trick. Twelve lunar cycles nearly match one solar orbit.",
+  "So time tracking works because ancient astronomers followed repeating moon phases."
+ ],
+ "subject": "history",
+ "why_views": "Origin stories of everyday concepts satisfy natural curiosity.",
+ "facts": [
+  {
+   "claim": "The 12-month calendar is based roughly on the 12 lunar cycles that occur during one solar year.",
+   "source": "https://www.loc.gov/everyday-science/why-are-there-12-months-in-a-year"
+  }
+ ],
+ "story": {
+  "setup": 0,
+  "problem": 0,
+  "build_up": [
+   1
+  ],
+  "key_action": 2,
+  "reveal": 2,
+  "number": 0,
+  "payoff": 3,
+  "loop": true
+ },
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "12 distinct months"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "tracked moon cycles"
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "followed moon phases"
+  }
+ ],
+ "draw": {
+  "theme": "night",
+  "hook": {
+   "emoji": "📅",
+   "question": "WHY 12 CALENDAR MONTHS?"
+  },
+  "middle": {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "🔭",
+     "label": "TRACK MOON CYCLES"
+    },
+    {
+     "emoji": "🍂",
+     "label": "MATCH SEASONS"
+    }
+   ]
+  },
+  "payoff": {
+   "emoji": "🌕",
+   "answer": "12 MOON CYCLES MATCH SOLAR YEAR"
+  }
+ },
+ "stage_tries": 1
+}

@@ -1,0 +1,81 @@
+{
+ "title": "Why do cruise ship anchors weigh 15 tons?",
+ "description": "Why do cruise ship anchors weigh 15 tons?\nNew why, every day. #Shorts #ScienceFacts",
+ "tags": [
+  "why",
+  "science facts",
+  "ships"
+ ],
+ "lines": [
+  "Why do massive cruise ship anchors weigh 15 tons to hold position?",
+  "How? Heavy steel claws dig deep into ocean sediment when dropped.",
+  "Here's the trick. The attached chain weighs even more to pull sideways.",
+  "So vessels stay anchored because combined weight resists fierce ocean currents."
+ ],
+ "subject": "ships",
+ "why_views": "Massive scale objects on water hold high visual curiosity.",
+ "facts": [
+  {
+   "claim": "Large cruise ship anchors can weigh 15 tons or more, relying on the weight of the anchor and heavy chain to hold the ship.",
+   "source": "https://www.marineinsight.com/marine-safety/everything-you-wanted-to-know-about-ship-anchors/"
+  }
+ ],
+ "story": {
+  "setup": 0,
+  "problem": 0,
+  "build_up": [
+   1
+  ],
+  "key_action": 2,
+  "reveal": 2,
+  "number": 0,
+  "payoff": 3,
+  "loop": true
+ },
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "weigh 15 tons"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "dig deep into sediment"
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "resists fierce currents"
+  }
+ ],
+ "draw": {
+  "theme": "ocean",
+  "hook": {
+   "emoji": "⚓",
+   "question": "WHY ARE ANCHORS SO HEAVY?"
+  },
+  "middle": {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "⬇️",
+     "label": "DROP TO SEAFLOOR"
+    },
+    {
+     "emoji": "⛏️",
+     "label": "CLAWS DIG DEEP"
+    }
+   ]
+  },
+  "payoff": {
+   "emoji": "⛓️",
+   "answer": "HEAVY CHAIN PULLS SIDEWAYS"
+  }
+ },
+ "stage_tries": 1,
+ "narrator": {
+  "tts": "kokoro",
+  "voice": "af_heart"
+ }
+}

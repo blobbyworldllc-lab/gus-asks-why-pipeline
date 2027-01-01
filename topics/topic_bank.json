@@ -345,6 +345,30 @@
    "title": "Why does an octopus squirt ink?",
    "pattern": "animal weapon",
    "why": "animal weapon, chapter of the posted animal weapons film"
+  },
+  {
+   "id": "short-human-blinking",
+   "pattern": "body",
+   "why": "Everyone notices blinking once it is pointed out.",
+   "by": "refill"
+  },
+  {
+   "id": "short-cruise-ship-anchors",
+   "pattern": "ships",
+   "why": "Massive scale objects on water hold high visual curiosity.",
+   "by": "refill"
+  },
+  {
+   "id": "short-ship-propellers",
+   "pattern": "ships",
+   "why": "Engineering secrets behind marine vessels attract tech fans.",
+   "by": "refill"
+  },
+  {
+   "id": "short-calendar-months",
+   "pattern": "history",
+   "why": "Origin stories of everyday concepts satisfy natural curiosity.",
+   "by": "refill"
   }
  ],
  "blocked": [

@@ -1,0 +1,77 @@
+{
+ "title": "Why do ship propellers have 5 curved blades?",
+ "description": "Why do ship propellers have 5 curved blades?\nNew why, every day. #Shorts #ScienceFacts",
+ "tags": [
+  "why",
+  "science facts",
+  "ships"
+ ],
+ "lines": [
+  "Why do cargo ship propellers spin 5 curved metal blades underwater?",
+  "How? Angled surfaces push water backward to drive the hull forward.",
+  "Here's the trick. Odd numbers prevent intense vibrations against the rudder.",
+  "So engines work efficiently because balanced blades reduce unwanted noise."
+ ],
+ "subject": "ships",
+ "why_views": "Engineering secrets behind marine vessels attract tech fans.",
+ "facts": [
+  {
+   "claim": "Marine propellers typically use an odd number of blades, such as 5, to reduce vibration and acoustic resonance.",
+   "source": "https://www.sciencedirect.com/topics/engineering/marine-propeller"
+  }
+ ],
+ "story": {
+  "setup": 0,
+  "problem": 0,
+  "build_up": [
+   1
+  ],
+  "key_action": 2,
+  "reveal": 2,
+  "number": 0,
+  "payoff": 3,
+  "loop": true
+ },
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "5 curved blades"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "push water backward"
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "reduce unwanted noise"
+  }
+ ],
+ "draw": {
+  "theme": "ocean",
+  "hook": {
+   "emoji": "🚢",
+   "question": "WHY 5 PROPELLER BLADES?"
+  },
+  "middle": {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "🔄",
+     "label": "PUSH WATER BACKWARD"
+    },
+    {
+     "emoji": "⏩",
+     "label": "DRIVE HULL FORWARD"
+    }
+   ]
+  },
+  "payoff": {
+   "emoji": "🔕",
+   "answer": "ODD NUMBERS PREVENT VIBRATION"
+  }
+ },
+ "stage_tries": 1
+}
