@@ -1,0 +1,249 @@
+{
+ "title": "Why Does A 1 Gallon Milk Jug Have A Round Dimple?",
+ "description": "Why Does A 1 Gallon Milk Jug Have A Round Dimple?\nNew why, every day. #Shorts #ScienceFacts",
+ "tags": [
+  "why",
+  "science facts",
+  "everyday things"
+ ],
+ "lines": [
+  "Why does a 1 gallon milk jug have a deep circular dimple molded into its side?",
+  "How? When trapped spoiling milk builds gas pressure or a full jug hits the hard grocery floor, internal forces spike.",
+  "Here's the trick: that indented plastic circle pops outward like an emergency relief valve.",
+  "The dimple exists so the jug absorbs blunt shock without bursting open and flooding your floor."
+ ],
+ "subject": "everyday things",
+ "why_views": "Everyone handles milk jugs weekly without realizing the circular dent is an engineered safety valve.",
+ "facts": [
+  {
+   "claim": "A standard 1 gallon plastic milk jug features a circular dimple designed to pop outward to absorb shock and prevent ruptures.",
+   "source": "https://www.mcgill.ca/oss/article/general-science/why-does-milk-jug-have-dimple"
+  }
+ ],
+ "story": {
+  "setup": 0,
+  "problem": 0,
+  "build_up": [
+   1
+  ],
+  "key_action": 2,
+  "reveal": 2,
+  "number": 0,
+  "payoff": 3,
+  "loop": true
+ },
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "Milk jug side dimple"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "Pressure builds from drops"
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "Circle pops outward safely"
+  }
+ ],
+ "draw": {
+  "theme": "lab",
+  "hook": {
+   "emoji": "🥛",
+   "question": "MILK JUG HAS DIMPLE?"
+  },
+  "middle": {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "🎈",
+     "label": "GAS PRESSURE"
+    },
+    {
+     "emoji": "💥",
+     "label": "POPS OUTWARD"
+    }
+   ]
+  },
+  "payoff": {
+   "emoji": "🛡️",
+   "answer": "ABSORBS SHOCK WITHOUT BURSTING"
+  }
+ },
+ "stage": {
+  "theme": "city",
+  "acting": true,
+  "hook": {
+   "gus_mood": "smile",
+   "gus_arm": "shrug",
+   "beats": [
+    {
+     "do": "enter",
+     "id": "jug",
+     "emoji": "🥛",
+     "size": 380,
+     "at": 0.0,
+     "x": 500,
+     "y": 780
+    },
+    {
+     "do": "tag",
+     "id": "jug",
+     "text": "JUG",
+     "at": 0.0,
+     "dy": -280
+    },
+    {
+     "do": "note",
+     "text": "CIRCULAR DIMPLE",
+     "x": 610,
+     "y": 1320,
+     "style": "pop",
+     "size": 76,
+     "max_w": 560,
+     "say": "dimple"
+    }
+   ]
+  },
+  "middle": {
+   "beats": [
+    {
+     "do": "untag",
+     "id": "jug",
+     "at": 0.2
+    },
+    {
+     "do": "squeeze",
+     "id": "jug",
+     "say": "pressure",
+     "dur": 0.8
+    },
+    {
+     "do": "move",
+     "id": "jug",
+     "x": 500,
+     "y": 900,
+     "say": "hits",
+     "dur": 0.4
+    },
+    {
+     "do": "note",
+     "text": "PRESSURE SPIKES!",
+     "x": 540,
+     "y": 470,
+     "style": "pop",
+     "size": 76,
+     "max_w": 560,
+     "say": "spike"
+    }
+   ]
+  },
+  "middle2": {
+   "gus_arm": "point",
+   "beats": [
+    {
+     "do": "blast",
+     "id": "jug",
+     "say": "pops"
+    },
+    {
+     "do": "puff",
+     "id": "jug",
+     "say": "outward",
+     "dur": 0.6
+    },
+    {
+     "do": "note",
+     "text": "POPS OUTWARD!",
+     "x": 610,
+     "y": 1320,
+     "style": "pop",
+     "size": 80,
+     "max_w": 560,
+     "say": "valve"
+    }
+   ]
+  },
+  "payoff": {
+   "gus_mood": "smile",
+   "gus_arm": "up",
+   "beats": [
+    {
+     "do": "move",
+     "id": "jug",
+     "x": 500,
+     "y": 780,
+     "say": "absorbs",
+     "dur": 0.6
+    },
+    {
+     "do": "note",
+     "text": "PREVENTS BURSTING",
+     "x": 610,
+     "y": 1320,
+     "style": "answer",
+     "size": 72,
+     "max_w": 560,
+     "say": "bursting"
+    },
+    {
+     "do": "exit",
+     "id": "jug",
+     "to": "right",
+     "say": "floor",
+     "dur": 0.8
+    }
+   ]
+  }
+ },
+ "gate1": {
+  "lines_hash": "3ca6454836a7b50f",
+  "rubric": "v3",
+  "reviewers": {
+   "gemini": {
+    "overall": 7.1,
+    "items": {
+     "topic_potential": 8.5,
+     "hook": 8.0,
+     "what": 8.5,
+     "number": 5.0,
+     "how": 7.5,
+     "interesting": 7.5,
+     "clarity": 8.0,
+     "dialogue": 7.0,
+     "payoff_loop": 7.5,
+     "storyboard": 8.0,
+     "cold_open": 8.5
+    },
+    "fixes": [
+     "Add a concrete checked number to the script and facts (e.g., how many inches the dimple expands or percentage of extra volume/pressure it relieves).",
+     "Simplify stiff dialogue in line 0 ('deep circular dimple molded into its side') and line 1 ('internal forces spike') so a 10-year-old catches it effortlessly on first listen.",
+     "Refine the loop in line 3 so the phrase 'flooding your floor' seamlessly connects back into the opening question 'Why does a 1 gallon milk jug...'."
+    ]
+   },
+   "gemini-check": {
+    "overall": 7.3,
+    "items": {
+     "topic_potential": 8.5,
+     "hook": 8.0,
+     "what": 8.0,
+     "number": 4.0,
+     "how": 8.0,
+     "interesting": 8.0,
+     "clarity": 8.0,
+     "dialogue": 8.0,
+     "payoff_loop": 8.0,
+     "storyboard": 8.0,
+     "cold_open": 8.5
+    },
+    "fixes": [
+     "Add a concrete checked number (such as how much pressure the dimple can absorb or how many pounds of force) to satisfy the number rubric requirement.",
+     "Ensure the script explicitly mentions a specific measurement or dimension to make the fact land concretely for a 10-year-old viewer."
+    ]
+   }
+  }
+ }
+}

@@ -1,5 +1,5 @@
 {
- "checked": "2027-01-01 20:49Z",
+ "checked": "2027-01-01 21:20Z",
  "source": "YouTube Data API + YouTube Analytics API",
  "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
  "subscribers": 32,
@@ -16,7 +16,7 @@
    "title": "How Does an Electric Eel Knock Out Fish Without Touching?",
    "published": "2026-12-31",
    "privacy": "public",
-   "views": 471,
+   "views": 472,
    "likes": 4,
    "comments": 0
   },
@@ -24,7 +24,7 @@
    "title": "How Does an Electric Eel Knock Out Fish Without Touching?",
    "published": "2026-12-31",
    "privacy": "private",
-   "views": 70,
+   "views": 71,
    "likes": 0,
    "comments": 0
   },
@@ -48,7 +48,7 @@
    "title": "Why do hungry predators leave the skunk alone?",
    "published": "2026-12-30",
    "privacy": "public",
-   "views": 373,
+   "views": 393,
    "likes": 3,
    "comments": 0
   },
@@ -72,7 +72,7 @@
    "title": "Why Does a Lizard Squirt Blood at Coyotes? 10 Wild Animal Weapons",
    "published": "2026-12-30",
    "privacy": "public",
-   "views": 38,
+   "views": 39,
    "likes": 3,
    "comments": 0
   },
@@ -104,7 +104,7 @@
    "title": "Why do we say hello when we answer the phone?",
    "published": "2026-12-27",
    "privacy": "public",
-   "views": 1015,
+   "views": 1019,
    "likes": 10,
    "comments": 0
   },

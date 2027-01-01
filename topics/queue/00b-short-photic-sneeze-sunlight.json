@@ -1,0 +1,82 @@
+{
+ "title": "Why Does Sunlight Make 25 Percent Of People Sneeze?",
+ "description": "Why Does Sunlight Make 25 Percent Of People Sneeze?\nNew why, every day. #Shorts #ScienceFacts",
+ "tags": [
+  "why",
+  "science facts",
+  "body"
+ ],
+ "lines": [
+  "Why do 25 percent of humans sneeze when stepping into bright sunlight?",
+  "How? Your optic nerve carries a flood of electric signals from your bright retinas into your brainstem.",
+  "Here's the trick: the sneeze nerve runs right beside it, and the strong signal jumps tracks.",
+  "You sneeze because your brainstem accidentally mistakes bright sunlight for an irritated nose."
+ ],
+ "subject": "body",
+ "why_views": "Sun-sneezing affects one quarter of the population and triggers instant personal recognition.",
+ "facts": [
+  {
+   "claim": "About 25 percent of people have the photic sneeze reflex, caused by crossed signals between the optic and trigeminal nerves.",
+   "source": "https://www.scientificamerican.com/article/why-does-bright-light-cau/"
+  }
+ ],
+ "story": {
+  "setup": 0,
+  "problem": 0,
+  "build_up": [
+   1
+  ],
+  "key_action": 2,
+  "reveal": 2,
+  "number": 0,
+  "payoff": 3,
+  "loop": true
+ },
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "Sunlight causes sneezing"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "Signals flood the brain"
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "Nerves cross signals over"
+  }
+ ],
+ "draw": {
+  "theme": "sky",
+  "hook": {
+   "emoji": "☀️",
+   "question": "SUNLIGHT CAUSES SNEEZING?"
+  },
+  "middle": {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "👁️",
+     "label": "BRIGHT RETINA"
+    },
+    {
+     "emoji": "⚡",
+     "label": "SIGNAL JUMPS"
+    }
+   ]
+  },
+  "payoff": {
+   "emoji": "🤧",
+   "answer": "BRAIN MISTAKES LIGHT FOR DUST"
+  }
+ },
+ "stage_error": "ValueError: g_stage: scene 0 beat 3: 'percent' is never said in that scene",
+ "stage_tries": 3,
+ "narrator": {
+  "tts": "kokoro",
+  "voice": "af_heart"
+ }
+}

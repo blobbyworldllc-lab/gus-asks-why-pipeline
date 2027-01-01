@@ -1,0 +1,78 @@
+{
+ "title": "Why Does The Chuckwalla Lizard Inflate By 50 Percent?",
+ "description": "Why Does The Chuckwalla Lizard Inflate By 50 Percent?\nNew why, every day. #Shorts #ScienceFacts",
+ "tags": [
+  "why",
+  "science facts",
+  "weird animal defense"
+ ],
+ "lines": [
+  "Why does the desert chuckwalla inflate its body by 50 percent inside narrow rock cracks?",
+  "How? It scampers into a tight stone crevice and rapidly swallows air to puff up its lungs.",
+  "Here's the trick: its expanding coarse scales wedge hard against the rocks, locking it in place.",
+  "It puffs up because predators cannot generate enough grip to pull it out of the stone."
+ ],
+ "subject": "weird animal defenses",
+ "why_views": "The visual of a lizard puffing up like a balloon to jam itself into rock cracks hooks viewers instantly.",
+ "facts": [
+  {
+   "claim": "When threatened, the chuckwalla inflates its body by up to 50 percent with air to wedge itself into rock crevices.",
+   "source": "https://www.nps.gov/jotr/learn/nature/chuckwalla.htm"
+  }
+ ],
+ "story": {
+  "setup": 0,
+  "problem": 0,
+  "build_up": [
+   1
+  ],
+  "key_action": 2,
+  "reveal": 2,
+  "number": 0,
+  "payoff": 3,
+  "loop": true
+ },
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "Chuckwalla inflates body"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "Swallows air in crack"
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "Scales lock on stone"
+  }
+ ],
+ "draw": {
+  "theme": "desert",
+  "hook": {
+   "emoji": "🦎",
+   "question": "LIZARD INFLATES IN ROCKS?"
+  },
+  "middle": {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "💨",
+     "label": "SWALLOWS AIR"
+    },
+    {
+     "emoji": "🪨",
+     "label": "WEDGES TIGHT"
+    }
+   ]
+  },
+  "payoff": {
+   "emoji": "🚫",
+   "answer": "PREDATORS CANNOT PULL IT OUT"
+  }
+ },
+ "stage_error": "ValueError: g_stage: scene 0 beat 4: 'percent' is never said in that scene",
+ "stage_tries": 3
+}

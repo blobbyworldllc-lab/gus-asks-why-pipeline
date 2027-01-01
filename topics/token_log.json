@@ -94,5 +94,11 @@
   "short": "15-archerfish",
   "what": "Claude script+video review v13 (passed)",
   "claude_tokens": 214000
+ },
+ {
+  "date": "2027-01-01",
+  "short": "daily run",
+  "what": "free review of 1 script(s) by gpt-4.1, gemini",
+  "claude_tokens": 0
  }
 ]

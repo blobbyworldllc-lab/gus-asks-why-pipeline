@@ -1,0 +1,82 @@
+{
+ "title": "Why Does The 3-Banded Armadillo Roll Into A Ball?",
+ "description": "Why Does The 3-Banded Armadillo Roll Into A Ball?\nNew why, every day. #Shorts #ScienceFacts",
+ "tags": [
+  "why",
+  "science facts",
+  "weird animal defense"
+ ],
+ "lines": [
+  "Why does the 3-banded armadillo roll into a seamless armored ball when attacked?",
+  "How? It tucks its head and legs into loose armor pockets that other armadillo species lack.",
+  "Here's the trick: its triangular head shield locks flush against its tail armor like a puzzle.",
+  "It seals tight because hungry predators find zero exposed edges to pry the shell open."
+ ],
+ "subject": "weird animal defenses",
+ "why_views": "Viewers love seeing an armored creature transform into an impenetrable puzzle sphere.",
+ "facts": [
+  {
+   "claim": "The 3-banded armadillo is the only armadillo that rolls into an impenetrable sealed ball to protect its soft belly.",
+   "source": "https://ielc.libguides.com/sdzg/factsheets/three-banded-armadillo"
+  }
+ ],
+ "story": {
+  "setup": 0,
+  "problem": 0,
+  "build_up": [
+   1
+  ],
+  "key_action": 2,
+  "reveal": 2,
+  "number": 0,
+  "payoff": 3,
+  "loop": true
+ },
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "Armadillo rolls tight ball"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "Armor pockets hide limbs"
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "Head locks with tail"
+  }
+ ],
+ "draw": {
+  "theme": "forest",
+  "hook": {
+   "emoji": "🛡️",
+   "question": "ARMADILLO ROLLS INTO BALL?"
+  },
+  "middle": {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "🐾",
+     "label": "TUCKS LEGS"
+    },
+    {
+     "emoji": "🧩",
+     "label": "LOCKS TAIL"
+    }
+   ]
+  },
+  "payoff": {
+   "emoji": "🔒",
+   "answer": "NO EXPOSED EDGES TO PRY OPEN"
+  }
+ },
+ "stage_error": "ValueError: g_stage: characters bob or jump in place instead of acting (3 times; at most 1): scene 0: coyote hops in place on 'attacked'; scene 1: armadillo hops in place on 'head'; scene 3: armadillo hops in place on 'shell'. Give each line a real action (owner: \"the characters are jumping and not ",
+ "stage_tries": 3,
+ "narrator": {
+  "tts": "kokoro",
+  "voice": "af_heart"
+ }
+}

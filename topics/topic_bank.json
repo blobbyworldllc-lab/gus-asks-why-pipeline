@@ -477,6 +477,42 @@
    "pattern": "inventions",
    "why": "Accidental or clever invention histories are viral favorites.",
    "by": "refill"
+  },
+  {
+   "id": "short-three-banded-armadillo-ball",
+   "pattern": "weird animal defenses",
+   "why": "Viewers love seeing an armored creature transform into an impenetrable puzzle sphere.",
+   "by": "refill"
+  },
+  {
+   "id": "short-chuckwalla-inflates-body",
+   "pattern": "weird animal defenses",
+   "why": "The visual of a lizard puffing up like a balloon to jam itself into rock cracks hooks viewers instantly.",
+   "by": "refill"
+  },
+  {
+   "id": "short-photic-sneeze-sunlight",
+   "pattern": "body",
+   "why": "Sun-sneezing affects one quarter of the population and triggers instant personal recognition.",
+   "by": "refill"
+  },
+  {
+   "id": "short-eye-blind-spot",
+   "pattern": "body",
+   "why": "Discovering an invisible hole in your own eyesight provokes immediate curiosity and self-testing.",
+   "by": "refill"
+  },
+  {
+   "id": "short-milk-jug-dimple",
+   "pattern": "everyday things",
+   "why": "Everyone handles milk jugs weekly without realizing the circular dent is an engineered safety valve.",
+   "by": "refill"
+  },
+  {
+   "id": "short-electrical-plug-holes",
+   "pattern": "everyday things",
+   "why": "Viewers see power plugs every single day but rarely know the clever mechanical lock hidden inside the wall.",
+   "by": "refill"
   }
  ],
  "blocked": [

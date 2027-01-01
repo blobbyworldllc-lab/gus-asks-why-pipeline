@@ -1,0 +1,78 @@
+{
+ "title": "Why Do Electrical Plugs Have 2 Holes In The Prongs?",
+ "description": "Why Do Electrical Plugs Have 2 Holes In The Prongs?\nNew why, every day. #Shorts #ScienceFacts",
+ "tags": [
+  "why",
+  "science facts",
+  "everyday things"
+ ],
+ "lines": [
+  "Why do electrical wall plugs have 2 small holes stamped through their metal prongs?",
+  "How? When you slide the plug into the wall, springy metal contact bars press against both prongs.",
+  "Here's the trick: little rounded bumps inside the outlet snap directly into those two holes.",
+  "The prongs have holes because they lock the connection securely so the plug never slips out loose."
+ ],
+ "subject": "everyday things",
+ "why_views": "Viewers see power plugs every single day but rarely know the clever mechanical lock hidden inside the wall.",
+ "facts": [
+  {
+   "claim": "Type A and B electrical plugs have 2 holes in their prongs that engage with spring-loaded nubs inside the socket to prevent slipping.",
+   "source": "https://www.mentalfloss.com/article/503468/why-are-there-holes-plug-prongs"
+  }
+ ],
+ "story": {
+  "setup": 0,
+  "problem": 0,
+  "build_up": [
+   1
+  ],
+  "key_action": 2,
+  "reveal": 2,
+  "number": 0,
+  "payoff": 3,
+  "loop": true
+ },
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "Plugs have two holes"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "Spring contacts press prongs"
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "Bumps snap into holes"
+  }
+ ],
+ "draw": {
+  "theme": "lab",
+  "hook": {
+   "emoji": "🔌",
+   "question": "WHY PLUG PRONGS HAVE HOLES?"
+  },
+  "middle": {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "⚡",
+     "label": "SLIDES IN"
+    },
+    {
+     "emoji": "🔘",
+     "label": "BUMPS SNAP IN"
+    }
+   ]
+  },
+  "payoff": {
+   "emoji": "🔒",
+   "answer": "LOCKS CONNECTION SO IT NEVER SLIPS"
+  }
+ },
+ "stage_error": "ValueError: g_stage: characters bob or jump in place instead of acting (2 times; at most 1): scene 0: plug hops in place on 'electrical'; scene 1: plug hops in place on 'slide'. Give each line a real action (owner: \"the characters are jumping and not doing anything useful\")",
+ "stage_tries": 3
+}

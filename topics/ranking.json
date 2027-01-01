@@ -1,5 +1,5 @@
 {
- "checked": "2027-01-01 20:49Z",
+ "checked": "2027-01-01 21:20Z",
  "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
  "method": "views vs Shorts posted within 4 days x avg % watched vs channel median; winner 2+ Shorts and score >= 1.2, loser 3+ and < 0.75",
  "subjects": {
@@ -8,7 +8,7 @@
    "score": 1.37,
    "status": "winner",
    "weight": 3,
-   "views": 6346,
+   "views": 6347,
    "avg_view_pct": null,
    "best": "Why does this beetle shoot boiling spray from its bottom?"
   },
@@ -32,7 +32,7 @@
   },
   "food": {
    "n": 3,
-   "score": 0.69,
+   "score": 0.66,
    "status": "loser",
    "weight": 0,
    "views": 1294,
@@ -50,10 +50,10 @@
   },
   "history": {
    "n": 1,
-   "score": 3.95,
+   "score": 3.96,
    "status": "testing",
    "weight": 1,
-   "views": 1015,
+   "views": 1019,
    "avg_view_pct": null,
    "best": "Why do we say hello when we answer the phone?"
   },
@@ -104,10 +104,10 @@
   },
   "other": {
    "n": 2,
-   "score": 0.88,
+   "score": 0.91,
    "status": "unplaced",
    "weight": 0,
-   "views": 471,
+   "views": 491,
    "avg_view_pct": null,
    "best": "Why do hungry predators leave the skunk alone?"
   }
@@ -156,10 +156,10 @@
   "T3sCbR8JEUI": {
    "title": "Why do we say hello when we answer the phone?",
    "subject": "history",
-   "views": 1015,
-   "rel_views": 3.949,
+   "views": 1019,
+   "rel_views": 3.965,
    "rel_retention": 1.0,
-   "score": 3.949
+   "score": 3.965
   },
   "UABSTzOLu8c": {
    "title": "Why do your feet get pins and needles when they fall asleep?",
@@ -244,10 +244,10 @@
   "1p1DGZ2DiZU": {
    "title": "Why do hungry predators leave the skunk alone?",
    "subject": "other",
-   "views": 373,
-   "rel_views": 1.451,
+   "views": 393,
+   "rel_views": 1.529,
    "rel_retention": 1.0,
-   "score": 1.451
+   "score": 1.529
   },
   "QyPVo5PbCjU": {
    "title": "Why do toads throw up this beetle?",
@@ -381,9 +381,9 @@
    "title": "How Does The Archerfish Hit Bugs 5 Feet Away?",
    "subject": "animals",
    "views": 256,
-   "rel_views": 0.811,
+   "rel_views": 0.786,
    "rel_retention": 1.0,
-   "score": 0.811
+   "score": 0.786
   },
   "10usT8Nat1Y": {
    "title": "How do chameleons actually change color?",
@@ -409,14 +409,6 @@
    "rel_retention": 1.0,
    "score": 0.698
   },
-  "vQAb-xd4TDM": {
-   "title": "Why does honey never go bad?",
-   "subject": "food",
-   "views": 258,
-   "rel_views": 0.692,
-   "rel_retention": 1.0,
-   "score": 0.692
-  },
   "AzTMcMB3OzQ": {
    "title": "How do wood frogs freeze solid and survive?",
    "subject": "animals",
@@ -425,13 +417,13 @@
    "rel_retention": 1.0,
    "score": 0.667
   },
-  "vRYgK2LQnng": {
-   "title": "Why can't you tickle yourself?",
-   "subject": "body",
-   "views": 207,
-   "rel_views": 0.555,
+  "vQAb-xd4TDM": {
+   "title": "Why does honey never go bad?",
+   "subject": "food",
+   "views": 258,
+   "rel_views": 0.656,
    "rel_retention": 1.0,
-   "score": 0.555
+   "score": 0.656
   },
   "CIHr7Er-eUk": {
    "title": "Why does Australia's Uluru change colors?",
@@ -440,6 +432,14 @@
    "rel_views": 0.546,
    "rel_retention": 1.0,
    "score": 0.546
+  },
+  "vRYgK2LQnng": {
+   "title": "Why can't you tickle yourself?",
+   "subject": "body",
+   "views": 207,
+   "rel_views": 0.527,
+   "rel_retention": 1.0,
+   "score": 0.527
   },
   "Zx2-y9X8Bt8": {
    "title": "Why reading in a car makes you sick",
@@ -501,9 +501,9 @@
    "title": "Why does the pufferfish blow up like a balloon?",
    "subject": "other",
    "views": 98,
-   "rel_views": 0.311,
+   "rel_views": 0.301,
    "rel_retention": 1.0,
-   "score": 0.311
+   "score": 0.301
   },
   "RYd40FrWInQ": {
    "title": "How do ancient trees in Petrified Forest turn into solid rock?",
@@ -540,7 +540,7 @@
   "_E6Uf1nRtbo": {
    "title": "Why Does a Lizard Squirt Blood at Coyotes? 10 Wild Animal Weapons",
    "subject": "weird animal defenses",
-   "views": 38,
+   "views": 39,
    "rel_views": 0.12,
    "rel_retention": 1.0,
    "score": 0.12

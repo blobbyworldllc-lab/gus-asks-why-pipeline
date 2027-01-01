@@ -1108,6 +1108,53 @@
      }
     }
    }
+  },
+  "short-milk-jug-dimple.json": {
+   "lines_hash": "3ca6454836a7b50f",
+   "rubric": "v3",
+   "reviewers": {
+    "gemini": {
+     "overall": 7.1,
+     "items": {
+      "topic_potential": 8.5,
+      "hook": 8.0,
+      "what": 8.5,
+      "number": 5.0,
+      "how": 7.5,
+      "interesting": 7.5,
+      "clarity": 8.0,
+      "dialogue": 7.0,
+      "payoff_loop": 7.5,
+      "storyboard": 8.0,
+      "cold_open": 8.5
+     },
+     "fixes": [
+      "Add a concrete checked number to the script and facts (e.g., how many inches the dimple expands or percentage of extra volume/pressure it relieves).",
+      "Simplify stiff dialogue in line 0 ('deep circular dimple molded into its side') and line 1 ('internal forces spike') so a 10-year-old catches it effortlessly on first listen.",
+      "Refine the loop in line 3 so the phrase 'flooding your floor' seamlessly connects back into the opening question 'Why does a 1 gallon milk jug...'."
+     ]
+    },
+    "gemini-check": {
+     "overall": 7.3,
+     "items": {
+      "topic_potential": 8.5,
+      "hook": 8.0,
+      "what": 8.0,
+      "number": 4.0,
+      "how": 8.0,
+      "interesting": 8.0,
+      "clarity": 8.0,
+      "dialogue": 8.0,
+      "payoff_loop": 8.0,
+      "storyboard": 8.0,
+      "cold_open": 8.5
+     },
+     "fixes": [
+      "Add a concrete checked number (such as how much pressure the dimple can absorb or how many pounds of force) to satisfy the number rubric requirement.",
+      "Ensure the script explicitly mentions a specific measurement or dimension to make the fact land concretely for a 10-year-old viewer."
+     ]
+    }
+   }
   }
  },
  "video": {
@@ -1573,6 +1620,9 @@
   ],
   "electric-eel-shock.json": [
    "6cf43c41741a0e8f"
+  ],
+  "short-milk-jug-dimple.json": [
+   "3ca6454836a7b50f"
   ]
  }
 }

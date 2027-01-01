@@ -1,0 +1,78 @@
+{
+ "title": "Why Does Each Human Eye Have 1 Blind Spot?",
+ "description": "Why Does Each Human Eye Have 1 Blind Spot?\nNew why, every day. #Shorts #ScienceFacts",
+ "tags": [
+  "why",
+  "science facts",
+  "body"
+ ],
+ "lines": [
+  "Why does each human eye have 1 blind spot where you cannot see anything?",
+  "How? Your retina needs light sensors to build pictures, but where the optic nerve exits, zero sensors exist.",
+  "Here's the trick: your brain automatically samples neighboring patterns and paints across the empty gap.",
+  "You never notice it because your brain seamlessly fills the missing view in real time."
+ ],
+ "subject": "body",
+ "why_views": "Discovering an invisible hole in your own eyesight provokes immediate curiosity and self-testing.",
+ "facts": [
+  {
+   "claim": "Each human eye has 1 blind spot located where the optic nerve passes through the retina, lacking photoreceptors.",
+   "source": "https://my.clevelandclinic.org/health/body/blind-spot"
+  }
+ ],
+ "story": {
+  "setup": 0,
+  "problem": 0,
+  "build_up": [
+   1
+  ],
+  "key_action": 2,
+  "reveal": 2,
+  "number": 0,
+  "payoff": 3,
+  "loop": true
+ },
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "Eye has blind spot"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "Zero sensors at nerve"
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "Brain paints the gap"
+  }
+ ],
+ "draw": {
+  "theme": "lab",
+  "hook": {
+   "emoji": "👁️",
+   "question": "WHY EYE HAS BLIND SPOT?"
+  },
+  "middle": {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "🔌",
+     "label": "NERVE EXITS"
+    },
+    {
+     "emoji": "🎨",
+     "label": "BRAIN PAINTS"
+    }
+   ]
+  },
+  "payoff": {
+   "emoji": "✨",
+   "answer": "SEAMLESSLY FILLS MISSING VIEW"
+  }
+ },
+ "stage_error": "ValueError: g_stage: characters bob or jump in place instead of acting (2 times; at most 1): scene 0: kid hops in place on 'spot'; scene 3: kid hops in place on 'seamlessly'. Give each line a real action (owner: \"the characters are jumping and not doing anything useful\")",
+ "stage_tries": 3
+}
