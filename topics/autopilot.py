@@ -186,13 +186,24 @@ def repair_stage(spec: dict, st: dict) -> dict:
         if not isinstance(st.get(part), dict) or not isinstance(st[part].get("beats"), list):
             st[part] = {"beats": []}
     beats = {part: [b for b in st[part]["beats"] if isinstance(b, dict) and b.get("do")] for part in parts}
-    # 0. mechanical layout killers (2027-01-01 runs 70-71): hops in place and invented poses
+    # 0. mechanical layout killers (2027-01-01 runs 70-74): hops/moves in place and invented poses
+    #    (a pose key rides on any beat kind, not only 'act': run 74 'point'/'curl'/'sneeze'/'inflate')
+    _pos = {}
     for part in parts:
+        kept = []
         for b in beats[part]:
             b.pop("hop", None)
-            if b["do"] == "act" and b.get("pose") not in ("sleep", "shiver", "lick", "cheer", "wave",
-                                                         "think", "stir", "yawn", "pull", "tailup", "cock"):
+            if "pose" in b and b.get("pose") not in ("sleep", "shiver", "lick", "cheer", "wave",
+                                                     "think", "stir", "yawn", "pull", "tailup", "cock"):
                 b["pose"] = "cheer"
+            if b["do"] in ("enter", "move") and b.get("id") and isinstance(b.get("x"), (int, float)) \
+                    and isinstance(b.get("y"), (int, float)):
+                old = _pos.get(b["id"])
+                if b["do"] == "move" and old and abs(b["x"] - old[0]) < 80 and abs(b["y"] - old[1]) < 80:
+                    continue   # a move to the same spot is idle bobbing: drop it, keep the story
+                _pos[b["id"]] = (b["x"], b["y"])
+            kept.append(b)
+        beats[part] = kept
     actors = [b["id"] for part in parts for b in beats[part] if b["do"] == "enter" and b.get("id")]
     main = actors[0] if actors else "hero"
     if not actors:   # nothing entered: a big hero emoji in the hook beats an empty stage
