@@ -77,6 +77,6 @@
   "tts": "kokoro",
   "voice": "af_heart"
  },
- "stage_error": "ValueError: g_stage: characters bob or jump in place instead of acting (2 times; at most 1): scene 0: kid hops in place on 'eyes'; scene 1: kid hops in place on 'eyelids'. Give each line a real action (owner: \"the characters are jumping and not doing anything useful\")",
- "stage_tries": 2
+ "stage_error": "ValueError: g_stage: characters bob or jump in place instead of acting (4 times; at most 1): scene 0: kid hops in place on 'eyes'; scene 0: kid hops in place on 'thinking'; scene 1: kid hops in place on 'sweep'; scene 3: kid hops in place on 'vision'. Give each line a real action (owner: \"the charac",
+ "stage_tries": 3
 }

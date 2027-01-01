@@ -73,6 +73,6 @@
    "answer": "INSPECTORS CHECK SO SHIPS DO NOT SINK"
   }
  },
- "stage_error": "ValueError: g_stage: scene 0 beat 2: unknown pose 'tilt'",
- "stage_tries": 2
+ "stage_error": "ValueError: g_stage: characters bob or jump in place instead of acting (2 times; at most 1): scene 0: ship hops in place on 'massive'; scene 1: ship hops in place on 'lower'. Give each line a real action (owner: \"the characters are jumping and not doing anything useful\")",
+ "stage_tries": 3
 }

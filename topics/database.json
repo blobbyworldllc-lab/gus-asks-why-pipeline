@@ -1,11 +1,11 @@
 {
- "updated": "2027-01-01 13:58 ET",
+ "updated": "2027-01-01 14:18 ET",
  "counts": {
   "posted": 18,
   "held": 1,
   "deleted": 1,
-  "queued": 15,
-  "reserve": 34
+  "queued": 14,
+  "reserve": 35
  },
  "ideas": [
   {
@@ -227,7 +227,7 @@
    "scripts": [
     "used/2026-12-31-1830-00a-octopus-ink.json"
    ],
-   "views": 235
+   "views": 236
   },
   {
    "id": "01-electric-eel-shock",
@@ -280,27 +280,15 @@
    ]
   },
   {
-   "id": "short-ship-hull-zinc-blocks",
-   "title": "Why Do Steel Ships Bolt 50 Zinc Blocks Under Water?",
+   "id": "short-boxer-crab-anemones",
+   "title": "Why Does The Boxer Crab Hold 2 Sea Anemones?",
    "status": "queued",
    "date": "2027-01-02",
    "video_id": "",
-   "why": "The clever chemistry trick shipbuilders use to stop multi-million-dollar steel hulls from dissolving in the ocean.",
+   "why": "A tiny crab wielding living venomous boxing gloves to fight off predators is instantly fascinating.",
    "proof": "",
    "scripts": [
-    "queue/00b-short-ship-hull-zinc-blocks.json"
-   ]
-  },
-  {
-   "id": "short-cruise-ship-anchors",
-   "title": "Why do cruise ship anchors weigh 15 tons?",
-   "status": "queued",
-   "date": "2027-01-03",
-   "video_id": "",
-   "why": "Massive scale objects on water hold high visual curiosity.",
-   "proof": "",
-   "scripts": [
-    "queue/02-short-cruise-ship-anchors.json"
+    "queue/00b-short-boxer-crab-anemones.json"
    ]
   },
   {
@@ -319,12 +307,24 @@
    "id": "short-porcupine-quills",
    "title": "Why does the crested porcupine carry 30,000 quills?",
    "status": "queued",
-   "date": "2027-01-04",
+   "date": "2027-01-03",
    "video_id": "",
    "why": "Viewers love learning how animals use natural armor to stop predators.",
    "proof": "",
    "scripts": [
-    "queue/03-short-porcupine-quills.json"
+    "queue/02-short-porcupine-quills.json"
+   ]
+  },
+  {
+   "id": "short-cruise-ship-anchors",
+   "title": "Why do cruise ship anchors weigh 15 tons?",
+   "status": "queued",
+   "date": "2027-01-04",
+   "video_id": "",
+   "why": "Massive scale objects on water hold high visual curiosity.",
+   "proof": "",
+   "scripts": [
+    "queue/03-short-cruise-ship-anchors.json"
    ]
   },
   {
@@ -348,7 +348,7 @@
    "why": "Audiences are fascinated by bizarre survival tricks like playing dead.",
    "proof": "",
    "scripts": [
-    "queue/07-short-hognose-snake-play-dead.json"
+    "queue/06-short-hognose-snake-play-dead.json"
    ]
   },
   {
@@ -360,7 +360,7 @@
    "why": "Engineering secrets behind marine vessels attract tech fans.",
    "proof": "",
    "scripts": [
-    "queue/06-short-ship-propellers.json"
+    "queue/07-short-ship-propellers.json"
    ]
   },
   {
@@ -372,7 +372,7 @@
    "why": "Origin stories of everyday concepts satisfy natural curiosity.",
    "proof": "",
    "scripts": [
-    "queue/08-short-calendar-months.json"
+    "queue/10-short-calendar-months.json"
    ]
   },
   {
@@ -384,19 +384,19 @@
    "why": "People want to know why their own bodies react automatically to cold.",
    "proof": "",
    "scripts": [
-    "queue/09-short-goosebumps-skin.json"
+    "queue/08-short-goosebumps-skin.json"
    ]
   },
   {
-   "id": "short-boxer-crab-anemones",
-   "title": "Why Does The Boxer Crab Hold 2 Sea Anemones?",
+   "id": "short-cargo-ship-plimsoll-line",
+   "title": "Why Do Cargo Ships Paint 6 Mystery Lines On The Hull?",
    "status": "queued",
    "date": "2027-01-07",
    "video_id": "",
-   "why": "A tiny crab wielding living venomous boxing gloves to fight off predators is instantly fascinating.",
+   "why": "The painted gauge on every cargo vessel has a dark origin that saved countless sailors from sinking.",
    "proof": "",
    "scripts": [
-    "queue/11-short-boxer-crab-anemones.json"
+    "queue/11-short-cargo-ship-plimsoll-line.json"
    ]
   },
   {
@@ -412,15 +412,15 @@
    ]
   },
   {
-   "id": "short-cargo-ship-plimsoll-line",
-   "title": "Why Do Cargo Ships Paint 6 Mystery Lines On The Hull?",
+   "id": "short-calendar-leap-year",
+   "title": "Why do leap years add 1 day every 4 years?",
    "status": "queued",
    "date": "2027-01-08",
    "video_id": "",
-   "why": "The painted gauge on every cargo vessel has a dark origin that saved countless sailors from sinking.",
+   "why": "viewers love learning timekeeping secrets",
    "proof": "",
    "scripts": [
-    "queue/13-short-cargo-ship-plimsoll-line.json"
+    "queue/14-short-calendar-leap-year.json"
    ]
   },
   {
@@ -432,19 +432,7 @@
    "why": "A beetle that catapults itself high into the air with a loud snap without using its legs surprises viewers.",
    "proof": "",
    "scripts": [
-    "queue/14-short-click-beetle-jump.json"
-   ]
-  },
-  {
-   "id": "short-calendar-leap-year",
-   "title": "Why do leap years add 1 day every 4 years?",
-   "status": "queued",
-   "date": "2027-01-09",
-   "video_id": "",
-   "why": "viewers love learning timekeeping secrets",
-   "proof": "",
-   "scripts": [
-    "queue/15-short-calendar-leap-year.json"
+    "queue/13-short-click-beetle-jump.json"
    ]
   },
   {
@@ -553,6 +541,18 @@
    "proof": "",
    "scripts": [
     "reserve/dead-short-honey-badger-defend.json"
+   ]
+  },
+  {
+   "id": "dead-short-ship-hull-zinc-blocks",
+   "title": "Why Do Steel Ships Bolt 50 Zinc Blocks Under Water?",
+   "status": "reserve",
+   "date": "",
+   "video_id": "",
+   "why": "",
+   "proof": "",
+   "scripts": [
+    "reserve/dead-short-ship-hull-zinc-blocks.json"
    ]
   },
   {
@@ -1252,6 +1252,16 @@
    "date": "",
    "video_id": "",
    "why": "viewers love to see a small creature take on big predators",
+   "proof": "",
+   "scripts": []
+  },
+  {
+   "id": "short-ship-hull-zinc-blocks",
+   "title": "",
+   "status": "new",
+   "date": "",
+   "video_id": "",
+   "why": "The clever chemistry trick shipbuilders use to stop multi-million-dollar steel hulls from dissolving in the ocean.",
    "proof": "",
    "scripts": []
   },
@@ -2687,7 +2697,7 @@
    "video_id": "T5_wVW3emI0",
    "topic": "00a-octopus-ink",
    "note": "Uploaded with a publish time; goes public at the slot.",
-   "views": 235
+   "views": 236
   },
   {
    "file": "queue/00a-short-bic-pen-cap-hole.json",
@@ -2732,46 +2742,46 @@
    "topic": "short-bic-pen-cap-hole"
   },
   {
-   "file": "queue/00b-short-ship-hull-zinc-blocks.json",
-   "title": "Why Do Steel Ships Bolt 50 Zinc Blocks Under Water?",
+   "file": "queue/00b-short-boxer-crab-anemones.json",
+   "title": "Why Does The Boxer Crab Hold 2 Sea Anemones?",
    "status": "queued",
    "lines": [
-    "Why do shipbuilders bolt 50 blocks of raw zinc metal onto the steel hull of a ship?",
-    "How? Saltwater acts as an electrical conductor, attacking submerged metal through a chemical reaction called galvanic corrosion.",
-    "Here's the trick: zinc gives up its electrons much faster than the steel hull around it.",
-    "The steel never rusts away because the saltwater attacks and dissolves the sacrificial zinc blocks first."
+    "Why does the 1-inch boxer crab carry 2 living sea anemones in its front claws?",
+    "How? It grips the tiny anemones tight and punches them outward whenever a hungry fish swims close.",
+    "Here's the trick: the crab doesn't sting the predator itself, but the anemone's stinging tentacles pack painful venom.",
+    "Predators immediately swim away because the anemones act like electric boxing gloves right in their faces."
    ],
    "scenes": [
     {
-     "caption": "Why zinc on ships?",
+     "caption": "Why hold 2 sea anemones?",
      "seconds": 7
     },
     {
-     "caption": "Saltwater corrodes steel hulls",
+     "caption": "Punches them at predators",
      "seconds": 7
     },
     {
-     "caption": "Zinc gives electrons faster",
+     "caption": "Anemones pack painful venom",
      "seconds": 7
     }
    ],
    "tags": [
     "why",
     "science facts",
-    "ships"
+    "weird animal defense"
    ],
    "facts": [
     {
-     "claim": "Sacrificial zinc anodes (often dozens of blocks) are bolted to ship hulls to protect the steel hull from galvanic corrosion in seawater.",
-     "source": "https://en.wikipedia.org/wiki/Galvanic_anode"
+     "claim": "Boxer crabs (Lybia tessellata) grow to about 1 inch (2.5 cm) and hold two living sea anemones in their claws for defense.",
+     "source": "https://en.wikipedia.org/wiki/Lybia_tessellata"
     }
    ],
-   "why_views": "The clever chemistry trick shipbuilders use to stop multi-million-dollar steel hulls from dissolving in the ocean.",
-   "subject": "ships",
+   "why_views": "A tiny crab wielding living venomous boxing gloves to fight off predators is instantly fascinating.",
+   "subject": "weird animal defenses",
    "order": 2,
    "planned_date": "2027-01-02",
    "slot": "18:30",
-   "topic": "short-ship-hull-zinc-blocks"
+   "topic": "short-boxer-crab-anemones"
   },
   {
    "file": "queue/01-short-human-blinking.json",
@@ -2816,49 +2826,7 @@
    "topic": "short-human-blinking"
   },
   {
-   "file": "queue/02-short-cruise-ship-anchors.json",
-   "title": "Why do cruise ship anchors weigh 15 tons?",
-   "status": "queued",
-   "lines": [
-    "Why do massive cruise ship anchors weigh 15 tons to hold position?",
-    "How? Heavy steel claws dig deep into ocean sediment when dropped.",
-    "Here's the trick. The attached chain weighs even more to pull sideways.",
-    "So vessels stay anchored because combined weight resists fierce ocean currents."
-   ],
-   "scenes": [
-    {
-     "caption": "weigh 15 tons",
-     "seconds": 7
-    },
-    {
-     "caption": "dig deep into sediment",
-     "seconds": 7
-    },
-    {
-     "caption": "resists fierce currents",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "why",
-    "science facts",
-    "ships"
-   ],
-   "facts": [
-    {
-     "claim": "Large cruise ship anchors can weigh 15 tons or more, relying on the weight of the anchor and heavy chain to hold the ship.",
-     "source": "https://www.marineinsight.com/marine-safety/everything-you-wanted-to-know-about-ship-anchors/"
-    }
-   ],
-   "why_views": "Massive scale objects on water hold high visual curiosity.",
-   "subject": "ships",
-   "order": 4,
-   "planned_date": "2027-01-03",
-   "slot": "18:30",
-   "topic": "short-cruise-ship-anchors"
-  },
-  {
-   "file": "queue/03-short-porcupine-quills.json",
+   "file": "queue/02-short-porcupine-quills.json",
    "title": "Why does the crested porcupine carry 30,000 quills?",
    "status": "queued",
    "lines": [
@@ -2894,10 +2862,52 @@
    ],
    "why_views": "Viewers love learning how animals use natural armor to stop predators.",
    "subject": "weird animal defenses",
+   "order": 4,
+   "planned_date": "2027-01-03",
+   "slot": "18:30",
+   "topic": "short-porcupine-quills"
+  },
+  {
+   "file": "queue/03-short-cruise-ship-anchors.json",
+   "title": "Why do cruise ship anchors weigh 15 tons?",
+   "status": "queued",
+   "lines": [
+    "Why do massive cruise ship anchors weigh 15 tons to hold position?",
+    "How? Heavy steel claws dig deep into ocean sediment when dropped.",
+    "Here's the trick. The attached chain weighs even more to pull sideways.",
+    "So vessels stay anchored because combined weight resists fierce ocean currents."
+   ],
+   "scenes": [
+    {
+     "caption": "weigh 15 tons",
+     "seconds": 7
+    },
+    {
+     "caption": "dig deep into sediment",
+     "seconds": 7
+    },
+    {
+     "caption": "resists fierce currents",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science facts",
+    "ships"
+   ],
+   "facts": [
+    {
+     "claim": "Large cruise ship anchors can weigh 15 tons or more, relying on the weight of the anchor and heavy chain to hold the ship.",
+     "source": "https://www.marineinsight.com/marine-safety/everything-you-wanted-to-know-about-ship-anchors/"
+    }
+   ],
+   "why_views": "Massive scale objects on water hold high visual curiosity.",
+   "subject": "ships",
    "order": 5,
    "planned_date": "2027-01-04",
    "slot": "12:00",
-   "topic": "short-porcupine-quills"
+   "topic": "short-cruise-ship-anchors"
   },
   {
    "file": "queue/05-short-stomach-cell-replace.json",
@@ -2942,49 +2952,7 @@
    "topic": "short-stomach-cell-replace"
   },
   {
-   "file": "queue/06-short-ship-propellers.json",
-   "title": "Why do ship propellers have 5 curved blades?",
-   "status": "queued",
-   "lines": [
-    "Why do cargo ship propellers spin 5 curved metal blades underwater?",
-    "How? Angled surfaces push water backward to drive the hull forward.",
-    "Here's the trick. Odd numbers prevent intense vibrations against the rudder.",
-    "So engines work efficiently because balanced blades reduce unwanted noise."
-   ],
-   "scenes": [
-    {
-     "caption": "5 curved blades",
-     "seconds": 7
-    },
-    {
-     "caption": "push water backward",
-     "seconds": 7
-    },
-    {
-     "caption": "reduce unwanted noise",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "why",
-    "science facts",
-    "ships"
-   ],
-   "facts": [
-    {
-     "claim": "Marine propellers typically use an odd number of blades, such as 5, to reduce vibration and acoustic resonance.",
-     "source": "https://www.sciencedirect.com/topics/engineering/marine-propeller"
-    }
-   ],
-   "why_views": "Engineering secrets behind marine vessels attract tech fans.",
-   "subject": "ships",
-   "order": 7,
-   "planned_date": "2027-01-05",
-   "slot": "12:00",
-   "topic": "short-ship-propellers"
-  },
-  {
-   "file": "queue/07-short-hognose-snake-play-dead.json",
+   "file": "queue/06-short-hognose-snake-play-dead.json",
    "title": "Why does the hognose snake roll over and play dead?",
    "status": "queued",
    "lines": [
@@ -3020,55 +2988,55 @@
    ],
    "why_views": "Audiences are fascinated by bizarre survival tricks like playing dead.",
    "subject": "weird animal defenses",
-   "order": 8,
+   "order": 7,
    "planned_date": "2027-01-05",
-   "slot": "18:30",
+   "slot": "12:00",
    "topic": "short-hognose-snake-play-dead"
   },
   {
-   "file": "queue/08-short-calendar-months.json",
-   "title": "Why do calendar years have 12 distinct months?",
+   "file": "queue/07-short-ship-propellers.json",
+   "title": "Why do ship propellers have 5 curved blades?",
    "status": "queued",
    "lines": [
-    "Why do calendar systems divide the Earth year into 12 distinct months?",
-    "How? Ancient stargazers tracked moon cycles completing across seasonal shifts.",
-    "Here's the trick. Twelve lunar cycles nearly match one solar orbit.",
-    "So time tracking works because ancient astronomers followed repeating moon phases."
+    "Why do cargo ship propellers spin 5 curved metal blades underwater?",
+    "How? Angled surfaces push water backward to drive the hull forward.",
+    "Here's the trick. Odd numbers prevent intense vibrations against the rudder.",
+    "So engines work efficiently because balanced blades reduce unwanted noise."
    ],
    "scenes": [
     {
-     "caption": "12 distinct months",
+     "caption": "5 curved blades",
      "seconds": 7
     },
     {
-     "caption": "tracked moon cycles",
+     "caption": "push water backward",
      "seconds": 7
     },
     {
-     "caption": "followed moon phases",
+     "caption": "reduce unwanted noise",
      "seconds": 7
     }
    ],
    "tags": [
     "why",
     "science facts",
-    "history"
+    "ships"
    ],
    "facts": [
     {
-     "claim": "The 12-month calendar is based roughly on the 12 lunar cycles that occur during one solar year.",
-     "source": "https://www.loc.gov/everyday-science/why-are-there-12-months-in-a-year"
+     "claim": "Marine propellers typically use an odd number of blades, such as 5, to reduce vibration and acoustic resonance.",
+     "source": "https://www.sciencedirect.com/topics/engineering/marine-propeller"
     }
    ],
-   "why_views": "Origin stories of everyday concepts satisfy natural curiosity.",
-   "subject": "history",
-   "order": 9,
-   "planned_date": "2027-01-06",
-   "slot": "12:00",
-   "topic": "short-calendar-months"
+   "why_views": "Engineering secrets behind marine vessels attract tech fans.",
+   "subject": "ships",
+   "order": 8,
+   "planned_date": "2027-01-05",
+   "slot": "18:30",
+   "topic": "short-ship-propellers"
   },
   {
-   "file": "queue/09-short-goosebumps-skin.json",
+   "file": "queue/08-short-goosebumps-skin.json",
    "title": "Why does human skin grow 5 million tiny bumps?",
    "status": "queued",
    "lines": [
@@ -3104,52 +3072,94 @@
    ],
    "why_views": "People want to know why their own bodies react automatically to cold.",
    "subject": "body",
-   "order": 10,
+   "order": 9,
    "planned_date": "2027-01-06",
-   "slot": "18:30",
+   "slot": "12:00",
    "topic": "short-goosebumps-skin"
   },
   {
-   "file": "queue/11-short-boxer-crab-anemones.json",
-   "title": "Why Does The Boxer Crab Hold 2 Sea Anemones?",
+   "file": "queue/10-short-calendar-months.json",
+   "title": "Why do calendar years have 12 distinct months?",
    "status": "queued",
    "lines": [
-    "Why does the 1-inch boxer crab carry 2 living sea anemones in its front claws?",
-    "How? It grips the tiny anemones tight and punches them outward whenever a hungry fish swims close.",
-    "Here's the trick: the crab doesn't sting the predator itself, but the anemone's stinging tentacles pack painful venom.",
-    "Predators immediately swim away because the anemones act like electric boxing gloves right in their faces."
+    "Why do calendar systems divide the Earth year into 12 distinct months?",
+    "How? Ancient stargazers tracked moon cycles completing across seasonal shifts.",
+    "Here's the trick. Twelve lunar cycles nearly match one solar orbit.",
+    "So time tracking works because ancient astronomers followed repeating moon phases."
    ],
    "scenes": [
     {
-     "caption": "Why hold 2 sea anemones?",
+     "caption": "12 distinct months",
      "seconds": 7
     },
     {
-     "caption": "Punches them at predators",
+     "caption": "tracked moon cycles",
      "seconds": 7
     },
     {
-     "caption": "Anemones pack painful venom",
+     "caption": "followed moon phases",
      "seconds": 7
     }
    ],
    "tags": [
     "why",
     "science facts",
-    "weird animal defense"
+    "history"
    ],
    "facts": [
     {
-     "claim": "Boxer crabs (Lybia tessellata) grow to about 1 inch (2.5 cm) and hold two living sea anemones in their claws for defense.",
-     "source": "https://en.wikipedia.org/wiki/Lybia_tessellata"
+     "claim": "The 12-month calendar is based roughly on the 12 lunar cycles that occur during one solar year.",
+     "source": "https://www.loc.gov/everyday-science/why-are-there-12-months-in-a-year"
     }
    ],
-   "why_views": "A tiny crab wielding living venomous boxing gloves to fight off predators is instantly fascinating.",
-   "subject": "weird animal defenses",
+   "why_views": "Origin stories of everyday concepts satisfy natural curiosity.",
+   "subject": "history",
+   "order": 10,
+   "planned_date": "2027-01-06",
+   "slot": "18:30",
+   "topic": "short-calendar-months"
+  },
+  {
+   "file": "queue/11-short-cargo-ship-plimsoll-line.json",
+   "title": "Why Do Cargo Ships Paint 6 Mystery Lines On The Hull?",
+   "status": "queued",
+   "lines": [
+    "Why do massive cargo ships paint 6 horizontal reference lines called a Plimsoll mark on their hulls?",
+    "How? A ship floats higher or lower depending on the temperature and salt level of the sea.",
+    "But warm fresh water is much less dense than cold salty ocean water.",
+    "Harbor inspectors check the marks so ships do not sink from carrying too much heavy cargo."
+   ],
+   "scenes": [
+    {
+     "caption": "Why paint 6 lines?",
+     "seconds": 7
+    },
+    {
+     "caption": "Water density changes buoyancy",
+     "seconds": 7
+    },
+    {
+     "caption": "Fresh water floats lower",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science facts",
+    "ships"
+   ],
+   "facts": [
+    {
+     "claim": "A Plimsoll line typically features 6 specific loading marks (Tropical, Summer, Winter, Fresh, Tropical Fresh, Winter North Atlantic) to prevent overloading.",
+     "source": "https://en.wikipedia.org/wiki/Waterline"
+    }
+   ],
+   "why_views": "The painted gauge on every cargo vessel has a dark origin that saved countless sailors from sinking.",
+   "subject": "ships",
    "order": 11,
    "planned_date": "2027-01-07",
    "slot": "12:00",
-   "topic": "short-boxer-crab-anemones"
+   "topic": "short-cargo-ship-plimsoll-line"
   },
   {
    "file": "queue/12-short-eye-floaters-shadows.json",
@@ -3194,49 +3204,7 @@
    "topic": "short-eye-floaters-shadows"
   },
   {
-   "file": "queue/13-short-cargo-ship-plimsoll-line.json",
-   "title": "Why Do Cargo Ships Paint 6 Mystery Lines On The Hull?",
-   "status": "queued",
-   "lines": [
-    "Why do massive cargo ships paint 6 horizontal reference lines called a Plimsoll mark on their hulls?",
-    "How? A ship floats higher or lower depending on the temperature and salt level of the sea.",
-    "But warm fresh water is much less dense than cold salty ocean water.",
-    "Harbor inspectors check the marks so ships do not sink from carrying too much heavy cargo."
-   ],
-   "scenes": [
-    {
-     "caption": "Why paint 6 lines?",
-     "seconds": 7
-    },
-    {
-     "caption": "Water density changes buoyancy",
-     "seconds": 7
-    },
-    {
-     "caption": "Fresh water floats lower",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "why",
-    "science facts",
-    "ships"
-   ],
-   "facts": [
-    {
-     "claim": "A Plimsoll line typically features 6 specific loading marks (Tropical, Summer, Winter, Fresh, Tropical Fresh, Winter North Atlantic) to prevent overloading.",
-     "source": "https://en.wikipedia.org/wiki/Waterline"
-    }
-   ],
-   "why_views": "The painted gauge on every cargo vessel has a dark origin that saved countless sailors from sinking.",
-   "subject": "ships",
-   "order": 13,
-   "planned_date": "2027-01-08",
-   "slot": "12:00",
-   "topic": "short-cargo-ship-plimsoll-line"
-  },
-  {
-   "file": "queue/14-short-click-beetle-jump.json",
+   "file": "queue/13-short-click-beetle-jump.json",
    "title": "How Does The Click Beetle Jump 30 Centimeters?",
    "status": "queued",
    "lines": [
@@ -3272,13 +3240,13 @@
    ],
    "why_views": "A beetle that catapults itself high into the air with a loud snap without using its legs surprises viewers.",
    "subject": "weird animal defenses",
-   "order": 14,
+   "order": 13,
    "planned_date": "2027-01-08",
-   "slot": "18:30",
+   "slot": "12:00",
    "topic": "short-click-beetle-jump"
   },
   {
-   "file": "queue/15-short-calendar-leap-year.json",
+   "file": "queue/14-short-calendar-leap-year.json",
    "title": "Why do leap years add 1 day every 4 years?",
    "status": "queued",
    "lines": [
@@ -3314,9 +3282,9 @@
    ],
    "why_views": "viewers love learning timekeeping secrets",
    "subject": "history",
-   "order": 15,
-   "planned_date": "2027-01-09",
-   "slot": "12:00",
+   "order": 14,
+   "planned_date": "2027-01-08",
+   "slot": "18:30",
    "topic": "short-calendar-leap-year"
   },
   {
@@ -3643,6 +3611,45 @@
    "why_views": "viewers love to see a small creature take on big predators",
    "subject": "weird animal defenses",
    "topic": "dead-short-honey-badger-defend"
+  },
+  {
+   "file": "reserve/dead-short-ship-hull-zinc-blocks.json",
+   "title": "Why Do Steel Ships Bolt 50 Zinc Blocks Under Water?",
+   "status": "reserve",
+   "lines": [
+    "Why do shipbuilders bolt 50 blocks of raw zinc metal onto the steel hull of a ship?",
+    "How? Saltwater acts as an electrical conductor, attacking submerged metal through a chemical reaction called galvanic corrosion.",
+    "Here's the trick: zinc gives up its electrons much faster than the steel hull around it.",
+    "The steel never rusts away because the saltwater attacks and dissolves the sacrificial zinc blocks first."
+   ],
+   "scenes": [
+    {
+     "caption": "Why zinc on ships?",
+     "seconds": 7
+    },
+    {
+     "caption": "Saltwater corrodes steel hulls",
+     "seconds": 7
+    },
+    {
+     "caption": "Zinc gives electrons faster",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science facts",
+    "ships"
+   ],
+   "facts": [
+    {
+     "claim": "Sacrificial zinc anodes (often dozens of blocks) are bolted to ship hulls to protect the steel hull from galvanic corrosion in seawater.",
+     "source": "https://en.wikipedia.org/wiki/Galvanic_anode"
+    }
+   ],
+   "why_views": "The clever chemistry trick shipbuilders use to stop multi-million-dollar steel hulls from dissolving in the ocean.",
+   "subject": "ships",
+   "topic": "dead-short-ship-hull-zinc-blocks"
   },
   {
    "file": "reserve/dead-short-shopping-cart-nest.json",
@@ -4520,7 +4527,7 @@
   }
  ],
  "channel": {
-  "checked": "2027-01-01 18:42Z",
+  "checked": "2027-01-01 19:15Z",
   "source": "YouTube Data API + YouTube Analytics API",
   "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
   "subscribers": 32,
@@ -4529,7 +4536,7 @@
     "title": "Why Does an Octopus Squirt Ink?",
     "published": "2026-12-31",
     "privacy": "public",
-    "views": 235,
+    "views": 236,
     "likes": 1,
     "comments": 0
    },
@@ -4569,8 +4576,8 @@
     "title": "Why do hungry predators leave the skunk alone?",
     "published": "2026-12-30",
     "privacy": "public",
-    "views": 373,
-    "likes": 3,
+    "views": 355,
+    "likes": 4,
     "comments": 0
    },
    "nCEGjeYk4aw": {

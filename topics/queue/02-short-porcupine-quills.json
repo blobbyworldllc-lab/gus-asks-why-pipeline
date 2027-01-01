@@ -73,6 +73,6 @@
    "answer": "ATTACKERS LEAVE IT ALONE"
   }
  },
- "stage_error": "no answer: AttributeError: 'list' object has no attribute 'get'",
- "stage_tries": 1
+ "stage_error": "ValueError: g_stage: scene 1 beat 1: unknown pose 'crouch'",
+ "stage_tries": 3
 }

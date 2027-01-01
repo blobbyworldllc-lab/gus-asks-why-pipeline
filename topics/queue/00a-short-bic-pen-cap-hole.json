@@ -49,10 +49,34 @@
    "caption": "Caps can block windpipes"
   }
  ],
- "stage_error": "ValueError: need 3 narration lines, got 4",
- "stage_tries": 2,
+ "stage_error": "ValueError: g_stage: characters bob or jump in place instead of acting (3 times; at most 1): scene 0: pen hops in place on 'pen'; scene 1: pen hops in place on 'students'; scene 3: pen hops in place on 'air'. Give each line a real action (owner: \"the characters are jumping and not doing anything use",
+ "stage_tries": 3,
  "narrator": {
   "tts": "kokoro",
   "voice": "af_heart"
+ },
+ "draw": {
+  "theme": "lab",
+  "hook": {
+   "emoji": "🖊️",
+   "question": "WHY DO PEN CAPS HAVE HOLES?"
+  },
+  "middle": {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "👄",
+     "label": "CHEWING ON CAPS"
+    },
+    {
+     "emoji": "💨",
+     "label": "AIR FLOWS THROUGH"
+    }
+   ]
+  },
+  "payoff": {
+   "emoji": "🫁",
+   "answer": "HOLES PREVENT SUFFOCATION IF SWALLOWED"
+  }
  }
 }

@@ -68,6 +68,6 @@
    "answer": "TRAPS WARM AIR LAYER"
   }
  },
- "stage_error": "ValueError: g_stage: characters bob or jump in place instead of acting (2 times; at most 1): scene 0: kid hops in place on 'skin'; scene 1: kid hops in place on 'pull'. Give each line a real action (owner: \"the characters are jumping and not doing anything useful\")",
- "stage_tries": 2
+ "stage_error": "ValueError: g_stage: characters bob or jump in place instead of acting (3 times; at most 1): scene 0: kid hops in place on 'skin'; scene 1: kid hops in place on 'muscles'; scene 3: kid hops in place on 'warm'. Give each line a real action (owner: \"the characters are jumping and not doing anything us",
+ "stage_tries": 3
 }

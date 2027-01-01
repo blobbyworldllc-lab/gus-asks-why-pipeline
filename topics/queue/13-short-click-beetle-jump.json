@@ -73,6 +73,6 @@
    "answer": "SNAP RELEASES EXPLOSIVE KINETIC ENERGY"
   }
  },
- "stage_error": "ValueError: g_stage: scene 1 beat 1: unknown pose 'up'",
- "stage_tries": 2
+ "stage_error": "ValueError: g_stage: scene 1 beat 1: unknown pose 'arch'",
+ "stage_tries": 3
 }

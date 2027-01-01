@@ -49,6 +49,34 @@
    "caption": "Anemones pack painful venom"
   }
  ],
- "stage_error": "ValueError: need 3 narration lines, got 4",
- "stage_tries": 2
+ "stage_error": "ValueError: g_stage: scene 1 beat 3: unknown pose 'up'",
+ "stage_tries": 3,
+ "draw": {
+  "theme": "ocean",
+  "hook": {
+   "emoji": "🦀",
+   "question": "WHY DO CRABS HOLD ANEMONES?"
+  },
+  "middle": {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "🥊",
+     "label": "GRIPPING TIGHT"
+    },
+    {
+     "emoji": "🐟",
+     "label": "PUNCHING PREDATORS"
+    }
+   ]
+  },
+  "payoff": {
+   "emoji": "⚡",
+   "answer": "ANEMONES PACK A POWERFUL STING"
+  }
+ },
+ "narrator": {
+  "tts": "kokoro",
+  "voice": "af_heart"
+ }
 }

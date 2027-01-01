@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01 18:58Z",
+ "updated": "2027-01-01 19:18Z",
  "scored_shorts": 57,
  "alarm": {
   "state": "ALARM: views down",
@@ -16,7 +16,7 @@
    },
    "18:30": {
     "n": 8,
-    "median": 0.752,
+    "median": 0.781,
     "status": "retired"
    }
   },
@@ -33,7 +33,7 @@
    },
    "long": {
     "n": 4,
-    "median": 1.594,
+    "median": 1.606,
     "status": "retired"
    }
   },
@@ -45,7 +45,7 @@
    },
    "direct question": {
     "n": 3,
-    "median": 0.811,
+    "median": 0.835,
     "status": "live"
    },
    "fact first, then question": {
@@ -99,7 +99,7 @@
    },
    "food": {
     "n": 3,
-    "median": 0.692,
+    "median": 0.727,
     "status": "live"
    },
    "body": {
@@ -139,14 +139,14 @@
    },
    "other": {
     "n": 2,
-    "median": 0.881,
+    "median": 0.851,
     "status": "live"
    }
   },
   "voice": {
    "af_heart": {
     "n": 14,
-    "median": 1.594,
+    "median": 1.606,
     "status": "best"
    },
    "af_bella": {
@@ -180,6 +180,6 @@
  ],
  "picked": [
   "short-bic-pen-cap-hole",
-  "short-ship-hull-zinc-blocks"
+  "short-boxer-crab-anemones"
  ]
 }

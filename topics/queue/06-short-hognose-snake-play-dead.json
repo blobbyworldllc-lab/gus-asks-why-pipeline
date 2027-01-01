@@ -73,6 +73,6 @@
    "answer": "BIRDS LOSE INTEREST"
   }
  },
- "stage_error": "ValueError: g_stage: scene 1 beat 2: unknown pose 'flip'",
- "stage_tries": 2
+ "stage_error": "ValueError: g_stage: characters bob or jump in place instead of acting (2 times; at most 1): scene 0: snake hops in place on 'eastern'; scene 1: snake hops in place on 'musk'. Give each line a real action (owner: \"the characters are jumping and not doing anything useful\")",
+ "stage_tries": 3
 }

@@ -73,6 +73,6 @@
    "answer": "ODD NUMBERS PREVENT VIBRATION"
   }
  },
- "stage_error": "ValueError: g_stage: characters bob or jump in place instead of acting (4 times; at most 1): scene 0: prop hops in place on 'cargo'; scene 0: prop hops in place on 'underwater'; scene 1: prop hops in place on 'surfaces'; scene 2: prop hops in place on 'vibrations'. Give each line a real action (owne",
- "stage_tries": 2
+ "stage_error": "ValueError: g_stage: scene 0 beat 2: unknown pose 'spin'",
+ "stage_tries": 3
 }
