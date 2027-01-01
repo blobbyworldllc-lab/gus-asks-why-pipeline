@@ -1,0 +1,77 @@
+{
+ "title": "Why do shopping carts nest inside 20 others?",
+ "description": "Why do shopping carts nest inside 20 others?\nNew why, every day. #Shorts #ScienceFacts",
+ "tags": [
+  "why",
+  "science facts",
+  "everyday things"
+ ],
+ "lines": [
+  "Why do shopping carts nest inside 20 others at the store?",
+  "How? The back wall swings up when another cart pushes in.",
+  "Here's the trick: tapered sides let metal frames slide closely together.",
+  "It nests so stores save floor space in crowded parking lots."
+ ],
+ "subject": "everyday things",
+ "why_views": "viewers like engineering secrets behind normal tools",
+ "facts": [
+  {
+   "claim": "nesting shopping carts were invented to save floor space by letting carts slide into each other",
+   "source": "https://www.smithsonianmag.com/innovation/history-shopping-cart-invention-sylvia-golawn-orla-watson-180962453/"
+  }
+ ],
+ "story": {
+  "setup": 0,
+  "problem": 0,
+  "build_up": [
+   1
+  ],
+  "key_action": 2,
+  "reveal": 2,
+  "number": 0,
+  "payoff": 3,
+  "loop": true
+ },
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "20 carts fit"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "Swinging back wall"
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "Saves floor space"
+  }
+ ],
+ "draw": {
+  "theme": "city",
+  "hook": {
+   "emoji": "🛒",
+   "question": "WHY DO CARTS NEST TOGETHER?"
+  },
+  "middle": {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "➡️",
+     "label": "PUSH CART INSIDE"
+    },
+    {
+     "emoji": "🚪",
+     "label": "BACK WALL SWINGS UP"
+    }
+   ]
+  },
+  "payoff": {
+   "emoji": "📐",
+   "answer": "TAPERED SIDES SLIDE TOGETHER"
+  }
+ },
+ "stage_tries": 1
+}

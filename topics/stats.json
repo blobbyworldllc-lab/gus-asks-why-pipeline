@@ -1,5 +1,5 @@
 {
- "checked": "2027-01-01 17:52Z",
+ "checked": "2027-01-01 18:25Z",
  "source": "YouTube Data API + YouTube Analytics API",
  "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
  "subscribers": 32,
@@ -8,7 +8,7 @@
    "title": "Why Does an Octopus Squirt Ink?",
    "published": "2026-12-31",
    "privacy": "public",
-   "views": 235,
+   "views": 230,
    "likes": 1,
    "comments": 0
   },
@@ -24,7 +24,7 @@
    "title": "How Does an Electric Eel Knock Out Fish Without Touching?",
    "published": "2026-12-31",
    "privacy": "public",
-   "views": 69,
+   "views": 70,
    "likes": 0,
    "comments": 0
   },
@@ -48,7 +48,7 @@
    "title": "Why do hungry predators leave the skunk alone?",
    "published": "2026-12-30",
    "privacy": "public",
-   "views": 373,
+   "views": 382,
    "likes": 3,
    "comments": 0
   },
@@ -72,7 +72,7 @@
    "title": "Why Does a Lizard Squirt Blood at Coyotes? 10 Wild Animal Weapons",
    "published": "2026-12-30",
    "privacy": "public",
-   "views": 37,
+   "views": 38,
    "likes": 3,
    "comments": 0
   },

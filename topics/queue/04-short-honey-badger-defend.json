@@ -1,0 +1,77 @@
+{
+ "title": "Why do honey badgers fight 6 lions at once?",
+ "description": "Why do honey badgers fight 6 lions at once?\nNew why, every day. #Shorts #ScienceFacts",
+ "tags": [
+  "why",
+  "science facts",
+  "weird animal defense"
+ ],
+ "lines": [
+  "Why do honey badgers fight 6 lions at once and survive?",
+  "How? It has loose skin that lets it twist around and bite back.",
+  "Here's the trick: its thick hide stops teeth from reaching bone.",
+  "It wins because predators get tired of the fight and leave."
+ ],
+ "subject": "weird animal defenses",
+ "why_views": "viewers love to see a small creature take on big predators",
+ "facts": [
+  {
+   "claim": "honey badgers have loose, thick skin that allows them to turn around and bite attackers",
+   "source": "https://www.nationalgeographic.com/animals/mammals/facts/honey-badger"
+  }
+ ],
+ "story": {
+  "setup": 0,
+  "problem": 0,
+  "build_up": [
+   1
+  ],
+  "key_action": 2,
+  "reveal": 2,
+  "number": 0,
+  "payoff": 3,
+  "loop": true
+ },
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "6 lions attack"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "Loose thick skin"
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "Predators leave"
+  }
+ ],
+ "draw": {
+  "theme": "desert",
+  "hook": {
+   "emoji": "🦡",
+   "question": "WHY FIGHT 6 LIONS AT ONCE?"
+  },
+  "middle": {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "🔄",
+     "label": "TWIST IN LOOSE SKIN"
+    },
+    {
+     "emoji": "🦷",
+     "label": "BITE ATTACKER BACK"
+    }
+   ]
+  },
+  "payoff": {
+   "emoji": "🛡️",
+   "answer": "THICK HIDE STOPS TEETH FROM BONE"
+  }
+ },
+ "stage_tries": 1
+}

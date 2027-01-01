@@ -1,0 +1,77 @@
+{
+ "title": "Why do leap years add 1 day every 4 years?",
+ "description": "Why do leap years add 1 day every 4 years?\nNew why, every day. #Shorts #ScienceFacts",
+ "tags": [
+  "why",
+  "science facts",
+  "history"
+ ],
+ "lines": [
+  "Why do leap years add 1 day every 4 years to our calendar?",
+  "How? Earth takes extra hours to circle the sun each trip.",
+  "Here's the trick: those extra hours add up over time.",
+  "It fixes the calendar so seasons stay matched with months."
+ ],
+ "subject": "history",
+ "why_views": "viewers love learning timekeeping secrets",
+ "facts": [
+  {
+   "claim": "leap years add an extra day every 4 years to account for Earth's 365.24 day solar orbit",
+   "source": "https://www.history.com/news/all-about-leap-year"
+  }
+ ],
+ "story": {
+  "setup": 0,
+  "problem": 0,
+  "build_up": [
+   1
+  ],
+  "key_action": 2,
+  "reveal": 2,
+  "number": 0,
+  "payoff": 3,
+  "loop": true
+ },
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "1 extra day"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "4 years cycle"
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "Seasons stay matched"
+  }
+ ],
+ "draw": {
+  "theme": "sky",
+  "hook": {
+   "emoji": "📅",
+   "question": "WHY ADD A DAY EVERY 4 YEARS?"
+  },
+  "middle": {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "☀️",
+     "label": "EARTH ORBITS THE SUN"
+    },
+    {
+     "emoji": "⏳",
+     "label": "EXTRA HOURS ACCUMULATE"
+    }
+   ]
+  },
+  "payoff": {
+   "emoji": "⏰",
+   "answer": "EXTRA HOURS ADD UP OVER TIME"
+  }
+ },
+ "stage_tries": 1
+}

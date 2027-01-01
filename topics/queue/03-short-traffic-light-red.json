@@ -1,0 +1,77 @@
+{
+ "title": "Why do traffic lights use 3 colors for drivers?",
+ "description": "Why do traffic lights use 3 colors for drivers?\nNew why, every day. #Shorts #ScienceFacts",
+ "tags": [
+  "why",
+  "science facts",
+  "everyday things"
+ ],
+ "lines": [
+  "Why do traffic lights use 3 colors to control city streets?",
+  "How? Red was picked for stop because it grabs attention fast.",
+  "Here's the trick: yellow came next because people needed warning time.",
+  "It uses green for go so drivers know the path is clear."
+ ],
+ "subject": "everyday things",
+ "why_views": "viewers enjoy finding out the history of daily objects",
+ "facts": [
+  {
+   "claim": "traffic lights use red, yellow, and green, with red chosen for stop due to high visibility",
+   "source": "https://www.history.com/news/why-are-traffic-lights-red-yellow-and-green"
+  }
+ ],
+ "story": {
+  "setup": 0,
+  "problem": 0,
+  "build_up": [
+   1
+  ],
+  "key_action": 2,
+  "reveal": 2,
+  "number": 0,
+  "payoff": 3,
+  "loop": true
+ },
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "3 colors used"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "Red means stop"
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "Green means go"
+  }
+ ],
+ "draw": {
+  "theme": "city",
+  "hook": {
+   "emoji": "🚦",
+   "question": "WHY USE THREE COLORS?"
+  },
+  "middle": {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "🔴",
+     "label": "RED MARKS FULL STOP"
+    },
+    {
+     "emoji": "👁️",
+     "label": "GRABS ATTENTION FAST"
+    }
+   ]
+  },
+  "payoff": {
+   "emoji": "🟡",
+   "answer": "YELLOW GIVES DRIVERS WARNING TIME"
+  }
+ },
+ "stage_tries": 1
+}

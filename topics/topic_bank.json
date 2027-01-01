@@ -369,6 +369,36 @@
    "pattern": "history",
    "why": "Origin stories of everyday concepts satisfy natural curiosity.",
    "by": "refill"
+  },
+  {
+   "id": "short-honey-badger-defend",
+   "pattern": "weird animal defenses",
+   "why": "viewers love to see a small creature take on big predators",
+   "by": "refill"
+  },
+  {
+   "id": "short-stomach-cell-replace",
+   "pattern": "body",
+   "why": "viewers are fascinated by hidden body processes",
+   "by": "refill"
+  },
+  {
+   "id": "short-traffic-light-red",
+   "pattern": "everyday things",
+   "why": "viewers enjoy finding out the history of daily objects",
+   "by": "refill"
+  },
+  {
+   "id": "short-shopping-cart-nest",
+   "pattern": "everyday things",
+   "why": "viewers like engineering secrets behind normal tools",
+   "by": "refill"
+  },
+  {
+   "id": "short-calendar-leap-year",
+   "pattern": "history",
+   "why": "viewers love learning timekeeping secrets",
+   "by": "refill"
   }
  ],
  "blocked": [

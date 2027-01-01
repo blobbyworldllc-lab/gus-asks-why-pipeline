@@ -1,0 +1,77 @@
+{
+ "title": "Why do stomach cells replace themselves every 4 days?",
+ "description": "Why do stomach cells replace themselves every 4 days?\nNew why, every day. #Shorts #ScienceFacts",
+ "tags": [
+  "why",
+  "science facts",
+  "body"
+ ],
+ "lines": [
+  "Why do stomach cells replace themselves every 4 days to stay healthy?",
+  "How? The lining grows new tissue constantly to heal tiny cuts.",
+  "Here's the trick: strong acid would digest the organ otherwise.",
+  "It renews so fast because harsh juices break down old cells."
+ ],
+ "subject": "body",
+ "why_views": "viewers are fascinated by hidden body processes",
+ "facts": [
+  {
+   "claim": "stomach lining cells are replaced every 3 to 4 days due to harsh acid exposure",
+   "source": "https://www.loc.gov/everyday-science/why-does-the-stomach-not-digest-itself"
+  }
+ ],
+ "story": {
+  "setup": 0,
+  "problem": 0,
+  "build_up": [
+   1
+  ],
+  "key_action": 2,
+  "reveal": 2,
+  "number": 0,
+  "payoff": 3,
+  "loop": true
+ },
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "4 days renew"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "Acid harshness"
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "Fresh cells grow"
+  }
+ ],
+ "draw": {
+  "theme": "lab",
+  "hook": {
+   "emoji": "🔬",
+   "question": "WHY RENEW STOMACH CELLS?"
+  },
+  "middle": {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "🧬",
+     "label": "GROW NEW TISSUE FAST"
+    },
+    {
+     "emoji": "🩹",
+     "label": "HEAL TINY CUTS QUICKLY"
+    }
+   ]
+  },
+  "payoff": {
+   "emoji": "🧪",
+   "answer": "STRONG ACID WOULD DIGEST ORGAN"
+  }
+ },
+ "stage_tries": 1
+}
