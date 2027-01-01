@@ -1,4 +1,4 @@
-# Gus Asks Why health (2027-01-01T15:39Z, written by topics/health.py)
+# Gus Asks Why health (2027-01-01T15:45Z, written by topics/health.py)
 
 Heartbeat: **ok** (last public 2026-12-31T23:30Z, next None)
 Health score: **45/100** posting 20, key 15, queue 0, views 0, data 0, scripts 10
@@ -11,8 +11,8 @@ Health score: **45/100** posting 20, key 15, queue 0, views 0, data 0, scripts 1
 - data: % watched not pulled. OWNER: one YouTube sign-in with the analytics permission.
 
 ## Revenue
-Subscribers 32, Shorts views in 90 days 27,689, 596 views a day lately.
+Subscribers 32, Shorts views in 90 days 27,695, 597 views a day lately.
 | goal | subscribers | 90-day views | % of views | days at this pace |
 |---|---|---|---|---|
-| Fan Funding | 32/500 | 27,689/3,000,000 | 0.92% | 4985 |
-| Shorts ad revenue | 32/1000 | 27,689/10,000,000 | 0.28% | 16724 |
+| Fan Funding | 32/500 | 27,695/3,000,000 | 0.92% | 4981 |
+| Shorts ad revenue | 32/1000 | 27,695/10,000,000 | 0.28% | 16712 |

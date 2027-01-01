@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01 15:39Z",
+ "updated": "2027-01-01 15:45Z",
  "scored_shorts": 57,
  "alarm": {
   "state": "ALARM: views down",
@@ -16,7 +16,7 @@
    },
    "18:30": {
     "n": 8,
-    "median": 0.806,
+    "median": 0.795,
     "status": "retired"
    }
   },
@@ -33,7 +33,7 @@
    },
    "long": {
     "n": 4,
-    "median": 1.616,
+    "median": 1.611,
     "status": "retired"
    }
   },
@@ -45,7 +45,7 @@
    },
    "direct question": {
     "n": 3,
-    "median": 0.855,
+    "median": 0.846,
     "status": "live"
    },
    "fact first, then question": {
@@ -99,7 +99,7 @@
    },
    "food": {
     "n": 3,
-    "median": 0.757,
+    "median": 0.744,
     "status": "live"
    },
    "body": {
@@ -139,14 +139,14 @@
    },
    "other": {
     "n": 2,
-    "median": 0.827,
+    "median": 0.837,
     "status": "live"
    }
   },
   "voice": {
    "af_heart": {
     "n": 14,
-    "median": 1.616,
+    "median": 1.611,
     "status": "best"
    },
    "af_bella": {

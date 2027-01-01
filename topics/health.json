@@ -1,10 +1,10 @@
 {
- "updated": "2027-01-01T15:39Z",
+ "updated": "2027-01-01T15:45Z",
  "heartbeat": {
-  "updated": "2027-01-01T15:39Z",
+  "updated": "2027-01-01T15:45Z",
   "state": "ok",
   "last_public": "2026-12-31T23:30Z",
-  "hours_since_last_public": 16.2,
+  "hours_since_last_public": 16.3,
   "next_scheduled": null,
   "rule": "stale = no Short public in 36 h and none scheduled in the next 24 h: dispatch auto_short.yml"
  },
@@ -36,24 +36,24 @@
  },
  "revenue": {
   "subscribers": 32,
-  "views_90d": 27689,
-  "views_per_day_14d": 596,
+  "views_90d": 27695,
+  "views_per_day_14d": 597,
   "subs_per_day_14d": 0.35714285714285715,
   "goals": [
    {
     "goal": "Fan Funding",
     "subscribers": "32/500",
-    "views_90d": "27,689/3,000,000",
+    "views_90d": "27,695/3,000,000",
     "views_pct": 0.92,
-    "days_at_pace": 4985,
+    "days_at_pace": 4981,
     "subs_days_at_pace": 1310
    },
    {
     "goal": "Shorts ad revenue",
     "subscribers": "32/1000",
-    "views_90d": "27,689/10,000,000",
+    "views_90d": "27,695/10,000,000",
     "views_pct": 0.28,
-    "days_at_pace": 16724,
+    "days_at_pace": 16712,
     "subs_days_at_pace": 2710
    }
   ],

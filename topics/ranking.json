@@ -1,5 +1,5 @@
 {
- "checked": "2027-01-01 15:38Z",
+ "checked": "2027-01-01 15:45Z",
  "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
  "method": "views vs Shorts posted within 4 days x avg % watched vs channel median; winner 2+ Shorts and score >= 1.2, loser 3+ and < 0.75",
  "subjects": {
@@ -32,9 +32,9 @@
   },
   "food": {
    "n": 3,
-   "score": 0.76,
-   "status": "testing",
-   "weight": 1,
+   "score": 0.74,
+   "status": "loser",
+   "weight": 0,
    "views": 1294,
    "avg_view_pct": null,
    "best": "How do microwave ovens heat food without getting hot?"
@@ -104,10 +104,10 @@
   },
   "other": {
    "n": 2,
-   "score": 0.83,
+   "score": 0.84,
    "status": "unplaced",
    "weight": 0,
-   "views": 439,
+   "views": 445,
    "avg_view_pct": null,
    "best": "Why do hungry predators leave the skunk alone?"
   }
@@ -268,10 +268,10 @@
   "1p1DGZ2DiZU": {
    "title": "Why do hungry predators leave the skunk alone?",
    "subject": "other",
-   "views": 341,
-   "rel_views": 1.327,
+   "views": 347,
+   "rel_views": 1.35,
    "rel_retention": 1.0,
-   "score": 1.327
+   "score": 1.35
   },
   "8qkCqbiPXk4": {
    "title": "Why do rattlesnakes miss this tiny rat?",
@@ -381,17 +381,17 @@
    "title": "How Does The Archerfish Hit Bugs 5 Feet Away?",
    "subject": "animals",
    "views": 256,
-   "rel_views": 0.855,
+   "rel_views": 0.846,
    "rel_retention": 1.0,
-   "score": 0.855
+   "score": 0.846
   },
   "vQAb-xd4TDM": {
    "title": "Why does honey never go bad?",
    "subject": "food",
    "views": 258,
-   "rel_views": 0.757,
+   "rel_views": 0.744,
    "rel_retention": 1.0,
-   "score": 0.757
+   "score": 0.744
   },
   "10usT8Nat1Y": {
    "title": "How do chameleons actually change color?",
@@ -429,9 +429,9 @@
    "title": "Why can't you tickle yourself?",
    "subject": "body",
    "views": 207,
-   "rel_views": 0.607,
+   "rel_views": 0.597,
    "rel_retention": 1.0,
-   "score": 0.607
+   "score": 0.597
   },
   "CIHr7Er-eUk": {
    "title": "Why does Australia's Uluru change colors?",
@@ -501,9 +501,9 @@
    "title": "Why does the pufferfish blow up like a balloon?",
    "subject": "other",
    "views": 98,
-   "rel_views": 0.327,
+   "rel_views": 0.324,
    "rel_retention": 1.0,
-   "score": 0.327
+   "score": 0.324
   },
   "RYd40FrWInQ": {
    "title": "How do ancient trees in Petrified Forest turn into solid rock?",
@@ -541,9 +541,9 @@
    "title": "Why Does a Lizard Squirt Blood at Coyotes? 10 Wild Animal Weapons",
    "subject": "weird animal defenses",
    "views": 38,
-   "rel_views": 0.127,
+   "rel_views": 0.126,
    "rel_retention": 1.0,
-   "score": 0.127
+   "score": 0.126
   },
   "iw9KMGOmqo0": {
    "title": "Why are flamingos pink? They aren't born that way",
