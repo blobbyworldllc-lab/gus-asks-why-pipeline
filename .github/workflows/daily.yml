@@ -5,11 +5,14 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: daily, crosspost or hold
+        description: daily, crosspost, hold, buffer-audit or buffer-backfill
         default: daily
       video_id:
         description: video id for hold mode
         default: ""
+      limit:
+        description: backfill batch size (buffer-backfill mode)
+        default: "5"
 permissions:
   contents: write
 jobs:
@@ -27,13 +30,15 @@ jobs:
         env:
           ALL_SECRETS: ${{ toJSON(secrets) }}
         run: |
-          if [ "${{ inputs.mode }}" = "crosspost" ]; then python shorts/crosspost_now.py
+          if [ "${{ inputs.mode }}" = "buffer-audit" ]; then python shorts/buffer_backfill.py --audit
+          elif [ "${{ inputs.mode }}" = "buffer-backfill" ]; then python shorts/buffer_backfill.py --limit "${{ inputs.limit }}"
+          elif [ "${{ inputs.mode }}" = "crosspost" ]; then python shorts/crosspost_now.py
           elif [ "${{ inputs.mode }}" = "hold" ]; then python shorts/hold.py "${{ inputs.video_id }}"
           else python -m shorts.daily.claude_inbox; fi
       - name: Commit one-per-day record
         run: |
           git config user.name "gus-pipeline"
           git config user.email "actions@github.com"
-          git add inbox/done-*.json || true
+          git add inbox/done-*.json inbox/buffer_posted.json inbox/instagram_posted.json || true
           git diff --cached --quiet || git commit -m "record today's Short"
           git push || true
