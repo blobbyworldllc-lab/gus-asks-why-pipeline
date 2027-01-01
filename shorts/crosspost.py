@@ -22,8 +22,8 @@ from pathlib import Path
 import requests
 
 GRAPH = "https://graph.facebook.com/v21.0"
-STATE_FILE = Path(__file__).resolve().parent / "instagram_posted.json"
-MAX_REELS_PER_DAY = 1  # rule 22: one a day everywhere, no burst dilution
+STATE_FILE = Path(__file__).resolve().parents[1] / "inbox" / "instagram_posted.json"  # inbox/ is committed by workflows; shorts/ state was lost every run
+MAX_REELS_PER_DAY = 2  # owner 2027-01-01: two Shorts/day crosspost too (was 1, second slot always skipped)
 
 
 def load_state() -> dict:
@@ -146,7 +146,7 @@ def instagram_reel(sec: dict, video: Path, text: str, ig_user_id: str | None = N
 # Legacy REST OAuth access tokens are rejected here as "Access token is not valid".
 BUFFER_GQL = "https://api.buffer.com"
 # One Buffer login can hold several brands; never post this channel's Short on another brand's account.
-BRAND_EXCLUDE = ("ledger", "blobby")
+BRAND_EXCLUDE = ("ledger",)  # owner 2027-01-01: Blobby World Official channels ARE a target, never exclude "blobby"
 BUFFER_KEYS = ("BUFFER_GUS_TOKEN", "BUFFER_LEDGER_TOKEN", "BUFFER_ACCOUNT_1_TOKEN", "BUFFER_ACCOUNT_2_TOKEN")
 # Every connected Buffer channel gets the Short (owner 2026-12-27: Buffer posts the same video to Instagram,
 # Facebook, TikTok and the rest). YouTube is skipped: the pipeline uploads there itself.
@@ -254,6 +254,11 @@ def buffer_post(sec: dict, rec: dict, text: str) -> dict[str, str]:
     thumb = f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg" if vid else ""
     video_url = rec.get("video_url", "")
     posted: dict[str, str] = {}
+    _bs = Path(__file__).resolve().parents[1] / "inbox" / "buffer_posted.json"
+    _done = {}
+    if _bs.exists():
+        try: _done = json.loads(_bs.read_text(encoding="utf-8"))
+        except Exception: _done = {}
     q_org = "{ account { organizations { id } } }"
     q_ch = "query($orgId: OrganizationId!){ channels(input:{organizationId:$orgId}){ id service name } }"
     mut = (
@@ -284,6 +289,9 @@ def buffer_post(sec: dict, rec: dict, text: str) -> dict[str, str]:
                 key = f"buffer_{svc}" if f"buffer_{svc}" not in posted else f"buffer_{svc}_{ch['id'][-4:]}"
                 if svc in BUFFER_SKIP:
                     continue
+                if vid and f"{vid}:{ch['id']}" in _done:
+                    print(f"buffer skip {svc} '{ch.get('name')}': already crossposted {vid} (dedup)")
+                    continue
                 if any(w in (ch.get("name") or "").lower() for w in BRAND_EXCLUDE):
                     print(f"buffer skip {svc} '{ch.get('name')}': another brand's account")
                     continue
@@ -312,6 +320,10 @@ def buffer_post(sec: dict, rec: dict, text: str) -> dict[str, str]:
                         pid = (cp.get("post") or {}).get("id")
                     if pid:
                         posted[key] = pid
+                        if vid:
+                            _done[f"{vid}:{ch['id']}"] = {"post_id": pid, "service": svc,
+                                "channel": ch.get("name"), "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+                            _bs.write_text(json.dumps(_done, indent=1), encoding="utf-8")
                         if svc == "instagram":
                             record_instagram_post(vid)
                     else:
