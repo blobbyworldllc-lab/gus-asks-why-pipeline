@@ -111,6 +111,8 @@ def _vocab() -> str:
     import stage    # noqa: E402
     keys = "; ".join(f"{k}({', '.join(v)})" for k, v in stage.EVENT_KEYS.items())
     return (f"Beat kinds and their required keys: {keys}.\n"
+            f"An 'act' beat's pose must be exactly one of: {', '.join(stage.POSES)} — any other pose "
+            f"word is rejected (2027-01-01: 'point', 'spin', 'arch', 'crouch', 'happy' all failed).\n"
             f"Drawn actors (emoji 'draw:NAME'; add '_l' to face left): {', '.join(sorted(n for n in stage.DRAWN if not n.endswith('_l')))}. "
             "Anything else enters as one plain emoji. "
             f"Close-up panels (do 'panel', kind): {', '.join(sorted(stage.PANELS))}; use one only for its own animal.")
@@ -141,6 +143,9 @@ Rules (a code check rejects the storyboard if any fails):
 - No hopping or bobbing in place: a "move" must go somewhere (at least 80 px) or change size; a move to the same spot
   is idle shaking, it never counts as acting a word, and more than one in a Short fails (owner: "the characters are
   jumping and not doing anything useful"). Act the line instead: lunge, spray, puff, bite, dart, squeeze, exit.
+  NEVER put a "hop" key on any beat, and never move an actor to (nearly) the x,y it already has — that is the
+  single most common rejection (2027-01-01: nearly every storyboard died on hops in place). To show excitement
+  use an 'act' pose like cheer or wave, or move the actor at least 150 px sideways.
 - The stage opens (hook, at 0) with the main character entered, big (size 300-420), and tagged with its name.
 - Actors stay between x 150 and 850 and y 650 and 1000. Nothing in y 176-330 (captions), nothing in the right 15% between
   y 1056 and 1632 (Shorts buttons), nothing over Gus (x 100-300, y 1180-1540) or the bottom 20%.
@@ -181,6 +186,13 @@ def repair_stage(spec: dict, st: dict) -> dict:
         if not isinstance(st.get(part), dict) or not isinstance(st[part].get("beats"), list):
             st[part] = {"beats": []}
     beats = {part: [b for b in st[part]["beats"] if isinstance(b, dict) and b.get("do")] for part in parts}
+    # 0. mechanical layout killers (2027-01-01 runs 70-71): hops in place and invented poses
+    for part in parts:
+        for b in beats[part]:
+            b.pop("hop", None)
+            if b["do"] == "act" and b.get("pose") not in ("sleep", "shiver", "lick", "cheer", "wave",
+                                                         "think", "stir", "yawn", "pull", "tailup", "cock"):
+                b["pose"] = "cheer"
     actors = [b["id"] for part in parts for b in beats[part] if b["do"] == "enter" and b.get("id")]
     main = actors[0] if actors else "hero"
     if not actors:   # nothing entered: a big hero emoji in the hook beats an empty stage
