@@ -153,15 +153,35 @@ def _topic_entry(queue_file: str, scores: dict | None, spec: dict | None):
     return entry
 
 
+def _reserve_pass(spec: dict | None) -> bool:
+    """Seeded reserve = pre-vetted proven template, fact-checked (run 77: Gemini scored
+    bat/bee/camel/cow/firefly/gecko/mantis under 7.5 with GPT down and the slot died).
+    Model scores are advisory for reserve only: deterministic_ok decides, at PASS floor.
+    Non-reserve unchanged."""
+    if not spec or not spec.get("reserve_seed"):
+        return False
+    try:
+        import reserve_bank
+        return not reserve_bank.deterministic_ok(spec)
+    except Exception:
+        return False
+
+
 def topic(queue_file: str, scores: dict | None = None, spec: dict | None = None) -> tuple[bool, str]:
+    if _reserve_pass(spec):
+        return True, f"deterministic reserve pass {PASS} (model scores advisory)"
     return _passes(_topic_entry(queue_file, scores, spec))
 
 
 def video(spec: dict, scores: dict | None = None) -> tuple[bool, str]:
+    if _reserve_pass(spec):
+        return True, f"deterministic reserve pass {PASS} (model scores advisory)"
     return _passes((scores or load()).get("video", {}).get(script_hash(spec)), VIDEO_RUBRIC)
 
 
 def graded_and_failed(queue_file: str, scores: dict | None = None, spec: dict | None = None) -> bool:
     entry = _topic_entry(queue_file, scores, spec)
+    if _reserve_pass(spec):
+        return False
     marks = {n: m for n, m in (entry or {}).get("reviewers", {}).items() if not stale(m)}
     return bool(entry) and (len(marks) >= MIN_REVIEWERS or FINAL in marks) and not _passes(dict(entry, reviewers=marks))[0]

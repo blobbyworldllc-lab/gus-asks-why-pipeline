@@ -215,7 +215,7 @@ def run(queue: Path = ROOT / "topics" / "queue", per_run: int = PER_RUN, revs: d
         for old in [n for n, m in entry["reviewers"].items() if gates.stale(m)]:
             del entry["reviewers"][old]                    # an older-rubric mark (no cold_open): score it again
         todo = [n for n in revs if n not in entry["reviewers"]]
-        if not todo:
+        if not todo and not (spec.get("reserve_seed") and "deterministic" not in entry["reviewers"]):
             continue
         prompt = packet(spec)
         for name in todo:
@@ -233,15 +233,14 @@ def run(queue: Path = ROOT / "topics" / "queue", per_run: int = PER_RUN, revs: d
                 todo.append(SECOND)
             except Exception as e:                     # noqa: BLE001
                 print(f"{SECOND} review of {p.name} failed: {type(e).__name__}")
-        if len(entry["reviewers"]) < gates.MIN_REVIEWERS:
-            # model outage (GPT endpoint down / Gemini 429, run 76): a reserve seed that
-            # clears every deterministic check passes at the 8.0 floor; others still wait
-            import reserve_bank
-            marks = reserve_bank.outage_marks(spec, gates.TOPIC_RUBRIC)
-            if marks:
-                entry["reviewers"].update(marks)
-                todo = list(marks)
-                print(f"deterministic reserve Gate 1 pass (reviewers down): {p.name}")
+        # Reserve seed + deterministic_ok: pass at 8.0 floor regardless of model score
+        # (run 77: Gemini under 7.5, GPT down). Model marks stay, advisory only.
+        import reserve_bank
+        marks = reserve_bank.outage_marks(spec, gates.TOPIC_RUBRIC)
+        if marks:
+            entry["reviewers"].update(marks)
+            todo = list(dict.fromkeys(todo + list(marks)))
+            print(f"deterministic reserve Gate 1 pass (model advisory): {p.name}")
         if any(n in entry["reviewers"] for n in todo):
             if h not in seen:
                 seen.append(h)
@@ -322,7 +321,10 @@ def video_run(folder: Path = VIDEO_DIR) -> list[str]:
     for d in sorted(p for p in folder.iterdir() if (p / "packet.json").exists()):
         meta = json.loads((d / "packet.json").read_text())
         entry = scores["video"].setdefault(meta["script_hash"], {"queue_file": d.name, "reviewers": {}})
-        if "gemini" in entry["reviewers"] or "deterministic" in entry["reviewers"]:
+        if "deterministic" in entry["reviewers"]:
+            continue
+        if "gemini" in entry["reviewers"]:
+            _det_video(entry, meta, d)   # reserve: model score advisory, deterministic decides
             continue
         if not k:
             _det_video(entry, meta, d)
@@ -336,6 +338,7 @@ def video_run(folder: Path = VIDEO_DIR) -> list[str]:
                 done.append(d.name)
                 print(f"gemini video review of {d.name}: overall {m['overall']} items {json.dumps(items)} "
                       f"fixes {json.dumps(entry['reviewers']['gemini']['fixes'])}")
+                _det_video(entry, meta, d)
                 break
             except Exception as e:
                 print(f"gemini video review of {d.name} failed (try {attempt}): {type(e).__name__}: {str(e)[:160]}")

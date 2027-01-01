@@ -268,7 +268,7 @@ def repair_stage(spec: dict, st: dict) -> dict:
     if pay and not any(b["do"] == "note" and b.get("style") == "answer" for b in pay):
         ans = " ".join((lines[-1] if lines else "").split()[:3]).strip("?.!,").upper()[:24]
         if ans:
-            pay.insert(0, {"do": "note", "text": ans, "x": 460, "y": 1320, "style": "answer", "at": 0.5})
+            pay.insert(0, {"do": "note", "text": ans, "x": 460, "y": 1080, "style": "answer", "at": 0.5})  # above/right of Gus (nail/pager overlap)
     for part in parts:
         st[part]["beats"] = beats[part]
     st.setdefault("acting", True)
@@ -346,7 +346,10 @@ def add_stages(ask=None, queue: Path = Q, per_run: int = STAGE_PER_RUN, check=la
         ask = lambda prompt: refill.ask(k, model, prompt)   # noqa: E731
     t0 = t0 or time.time()
     done = []
-    for p in sorted(queue.glob("*.json")):
+    # reserve first: a layout-failing non-reserve script never starves a ready seed
+    _paths = sorted(queue.glob("*.json"),
+                    key=lambda p: (0 if _load(p).get("reserve_seed") else 1, p.name))
+    for p in _paths:
         if len(done) >= per_run or time.time() - t0 > BUDGET_S:
             break
         spec = _load(p)
@@ -359,7 +362,14 @@ def add_stages(ask=None, queue: Path = Q, per_run: int = STAGE_PER_RUN, check=la
         if not 3 <= len(spec.get("lines", [])) <= 5:
             continue
         err = ""
-        for _ in range(0 if spec.get("stage_tries", 0) >= STAGE_TRIES else 3):
+        if spec.get("stage_error"):   # rescue first (nail/cone/pager): proven template, no model gamble
+            st = fallback_stage(spec)
+            ferr = "; ".join(flow.storyboard_ok(dict(spec, stage=st)) + flow.story_ok(dict(spec, stage=st)))
+            ferr = ferr or check(dict(spec, stage=st), p.name)
+            if not ferr:
+                spec["stage"] = st; spec.pop("stage_tries", None)
+                print(f"fallback storyboard rescued layout failure: {p.name}")
+        for _ in range(0 if spec.get("stage") or spec.get("stage_tries", 0) >= STAGE_TRIES else 3):
             prompt = stage_prompt(spec, err)   # a code/import error here is ours: raise, never log as "no answer"
             try:
                 st = (ask(prompt) or {}).get("stage")

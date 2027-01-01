@@ -80,8 +80,18 @@ def _staged(p: Path) -> bool:
 
 # Drawn, acted-out Shorts first (owner 2026-12-27: icon-card Shorts "won't even pass for a basic video"). A queue
 # with none left still posts its icon version, so a day's slot is never lost.
+def _reserve(p: Path) -> bool:
+    try:
+        return bool(json.loads(p.read_text()).get("reserve_seed"))
+    except ValueError:
+        return False
+
+
 def order_queue(q):
+    # reserve seeds first when slot empty: ready proven template beats layout-failing queue
+    q = [p for p in q if _reserve(p)] + [p for p in q if not _reserve(p)]
     q = [p for p in q if _staged(p)] + [p for p in q if not _staged(p)]
+    q = [p for p in q if _reserve(p)] + [p for p in q if not _reserve(p)]
     return [p for p in q if _film(p)] + [p for p in q if not _film(p)]
 
 
