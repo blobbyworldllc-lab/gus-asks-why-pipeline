@@ -57,4 +57,4 @@ Scored Shorts: 57. Retention: needs re-sign-in: channel key lacks yt-analytics.r
 ## Next Shorts
 - Short 21: best arms -> length=medium, hook=do you know question, title=why, voice=af_heart
 - Short 22: best arms -> length=medium, hook=do you know question, title=why, voice=af_heart
-- Queued first: short-cruise-ship-anchors, short-human-blinking
+- Queued first: short-human-blinking, short-cruise-ship-anchors

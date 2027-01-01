@@ -399,6 +399,24 @@
    "pattern": "history",
    "why": "viewers love learning timekeeping secrets",
    "by": "refill"
+  },
+  {
+   "id": "short-porcupine-quills",
+   "pattern": "weird animal defenses",
+   "why": "Viewers love learning how animals use natural armor to stop predators.",
+   "by": "refill"
+  },
+  {
+   "id": "short-hognose-snake-play-dead",
+   "pattern": "weird animal defenses",
+   "why": "Audiences are fascinated by bizarre survival tricks like playing dead.",
+   "by": "refill"
+  },
+  {
+   "id": "short-goosebumps-skin",
+   "pattern": "body",
+   "why": "People want to know why their own bodies react automatically to cold.",
+   "by": "refill"
   }
  ],
  "blocked": [

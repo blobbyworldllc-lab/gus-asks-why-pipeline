@@ -1,0 +1,72 @@
+{
+ "title": "Why does human skin grow 5 million tiny bumps?",
+ "description": "Why does human skin grow 5 million tiny bumps?\nNew why, every day. #Shorts #ScienceFacts",
+ "tags": [
+  "why",
+  "science facts",
+  "body"
+ ],
+ "lines": [
+  "Why does human skin form 5 million goosebumps in the cold?",
+  "How? Tiny muscles pull hair follicles upright.",
+  "Here's the trick: it traps a warm air layer.",
+  "So skin stays warm because trapped heat escapes slowly."
+ ],
+ "subject": "body",
+ "why_views": "People want to know why their own bodies react automatically to cold.",
+ "facts": [
+  {
+   "claim": "Humans have about 5 million hair follicles that can trigger goosebumps.",
+   "source": "https://www.loc.gov/everyday-mysteries/item/why-do-we-get-goosebumps/"
+  }
+ ],
+ "story": {
+  "setup": 0,
+  "problem": 0,
+  "build_up": [
+   1
+  ],
+  "key_action": 2,
+  "reveal": 2,
+  "number": 0,
+  "payoff": 3,
+  "loop": true
+ },
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "5 million bumps"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "Tiny muscles pull"
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "Traps warm air"
+  }
+ ],
+ "draw": {
+  "theme": "snow",
+  "hook": {
+   "emoji": "🥶",
+   "question": "WHY GOOSEBUMPS?"
+  },
+  "middle": {
+   "painter": "g_labels",
+   "emoji": "💪",
+   "labels": [
+    "TINY MUSCLES",
+    "PULL FOLLICLES"
+   ]
+  },
+  "payoff": {
+   "emoji": "💨",
+   "answer": "TRAPS WARM AIR LAYER"
+  }
+ },
+ "stage_error": "no answer: AttributeError: module 'numpy' has no attribute 'array'"
+}

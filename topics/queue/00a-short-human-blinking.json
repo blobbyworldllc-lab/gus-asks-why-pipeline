@@ -76,5 +76,6 @@
  "narrator": {
   "tts": "kokoro",
   "voice": "af_heart"
- }
+ },
+ "stage_error": "no answer: AttributeError: module 'numpy' has no attribute 'array'"
 }

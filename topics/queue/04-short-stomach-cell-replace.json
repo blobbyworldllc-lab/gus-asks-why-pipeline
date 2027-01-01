@@ -72,5 +72,6 @@
    "emoji": "🧪",
    "answer": "STRONG ACID WOULD DIGEST ORGAN"
   }
- }
+ },
+ "stage_error": "no answer: AttributeError: module 'numpy' has no attribute 'array'"
 }

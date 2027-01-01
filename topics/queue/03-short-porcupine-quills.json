@@ -1,0 +1,77 @@
+{
+ "title": "Why does the crested porcupine carry 30,000 quills?",
+ "description": "Why does the crested porcupine carry 30,000 quills?\nNew why, every day. #Shorts #ScienceFacts",
+ "tags": [
+  "why",
+  "science facts",
+  "weird animal defense"
+ ],
+ "lines": [
+  "Why does the crested porcupine carry 30,000 sharp quills on its back?",
+  "How? It charges backward into predators.",
+  "Here's the trick: tiny barbs lock inside skin.",
+  "So attackers learn to leave it alone."
+ ],
+ "subject": "weird animal defenses",
+ "why_views": "Viewers love learning how animals use natural armor to stop predators.",
+ "facts": [
+  {
+   "claim": "A crested porcupine can have around 30,000 quills.",
+   "source": "https://www.nationalgeographic.com/animals/mammals/facts/crested-porcupine"
+  }
+ ],
+ "story": {
+  "setup": 0,
+  "problem": 0,
+  "build_up": [
+   1
+  ],
+  "key_action": 2,
+  "reveal": 2,
+  "number": 0,
+  "payoff": 3,
+  "loop": true
+ },
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "30,000 quills"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "Charges backward"
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "Barbs lock inside"
+  }
+ ],
+ "draw": {
+  "theme": "forest",
+  "hook": {
+   "emoji": "🦔",
+   "question": "WHY 30,000 QUILLS?"
+  },
+  "middle": {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "🏃",
+     "label": "CHARGES BACKWARD"
+    },
+    {
+     "emoji": "📌",
+     "label": "BARBS LOCK TIGHT"
+    }
+   ]
+  },
+  "payoff": {
+   "emoji": "🚫",
+   "answer": "ATTACKERS LEAVE IT ALONE"
+  }
+ },
+ "stage_error": "no answer: AttributeError: module 'numpy' has no attribute 'array'"
+}

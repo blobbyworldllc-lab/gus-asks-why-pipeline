@@ -1,0 +1,77 @@
+{
+ "title": "Why does the hognose snake roll over and play dead?",
+ "description": "Why does the hognose snake roll over and play dead?\nNew why, every day. #Shorts #ScienceFacts",
+ "tags": [
+  "why",
+  "science facts",
+  "weird animal defense"
+ ],
+ "lines": [
+  "Why does the eastern hognose snake flip on its back for 15 minutes?",
+  "How? It rolls over and leaks foul musk.",
+  "Here's the trick: it plays dead so birds lose interest.",
+  "So predators walk away because rotting meals are ignored."
+ ],
+ "subject": "weird animal defenses",
+ "why_views": "Audiences are fascinated by bizarre survival tricks like playing dead.",
+ "facts": [
+  {
+   "claim": "The hognose snake plays dead for up to 15 or 20 minutes when threatened.",
+   "source": "https://www.nps.gov/articles/eastern-hognose-snake.htm"
+  }
+ ],
+ "story": {
+  "setup": 0,
+  "problem": 0,
+  "build_up": [
+   1
+  ],
+  "key_action": 2,
+  "reveal": 2,
+  "number": 0,
+  "payoff": 3,
+  "loop": true
+ },
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "Flips on back"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "Leaks foul musk"
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "Plays dead"
+  }
+ ],
+ "draw": {
+  "theme": "forest",
+  "hook": {
+   "emoji": "🐍",
+   "question": "WHY PLAY DEAD?"
+  },
+  "middle": {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "🔄",
+     "label": "ROLLS ON BACK"
+    },
+    {
+     "emoji": "💨",
+     "label": "LEAKS FOUL MUSK"
+    }
+   ]
+  },
+  "payoff": {
+   "emoji": "🦅",
+   "answer": "BIRDS LOSE INTEREST"
+  }
+ },
+ "stage_error": "no answer: AttributeError: module 'numpy' has no attribute 'array'"
+}

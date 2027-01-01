@@ -1,6 +1,6 @@
 # Gus Asks Why database
 
-Updated 2027-01-01 13:29 ET by `topics/build_db.py` (runs by itself after every Short and refill).
+Updated 2027-01-01 13:35 ET by `topics/build_db.py` (runs by itself after every Short and refill).
 
 | Status | Scripts |
 |---|---|
@@ -8,7 +8,7 @@ Updated 2027-01-01 13:29 ET by `topics/build_db.py` (runs by itself after every 
 | held | 1 |
 | posted | 18 |
 | queued | 9 |
-| reserve | 31 |
+| reserve | 34 |
 
 ## Next to generate (in order)
 
@@ -16,19 +16,19 @@ The daily run makes these from the top, two a day (12:00 PM and 6:30 PM ET). Bef
 
 | # | Planned | Slot (ET) | Subject | Title | Why it should get views | File |
 |---|---|---|---|---|---|---|
-| 1 | 2027-01-02 | 12:00 | ships | Why do cruise ship anchors weigh 15 tons? | Massive scale objects on water hold high visual curiosity. | `queue/00a-short-cruise-ship-anchors.json` |
-| 2 | 2027-01-02 | 18:30 | body | Why do humans blink 15 times every minute? | Everyone notices blinking once it is pointed out. | `queue/00b-short-human-blinking.json` |
-| 3 | 2027-01-03 | 12:00 | everyday things | Why do traffic lights use 3 colors for drivers? | viewers enjoy finding out the history of daily objects | `queue/03-short-traffic-light-red.json` |
-| 4 | 2027-01-03 | 18:30 | weird animal defenses | Why do honey badgers fight 6 lions at once? | viewers love to see a small creature take on big predators | `queue/04-short-honey-badger-defend.json` |
+| 1 | 2027-01-02 | 12:00 | body | Why do humans blink 15 times every minute? | Everyone notices blinking once it is pointed out. | `queue/00a-short-human-blinking.json` |
+| 2 | 2027-01-02 | 18:30 | ships | Why do cruise ship anchors weigh 15 tons? | Massive scale objects on water hold high visual curiosity. | `queue/00b-short-cruise-ship-anchors.json` |
+| 3 | 2027-01-03 | 12:00 | weird animal defenses | Why does the crested porcupine carry 30,000 quills? | Viewers love learning how animals use natural armor to stop predators. | `queue/03-short-porcupine-quills.json` |
+| 4 | 2027-01-03 | 18:30 | body | Why do stomach cells replace themselves every 4 days? | viewers are fascinated by hidden body processes | `queue/04-short-stomach-cell-replace.json` |
 | 5 | 2027-01-04 | 12:00 | history | Why do calendar years have 12 distinct months? | Origin stories of everyday concepts satisfy natural curiosity. | `queue/05-short-calendar-months.json` |
 | 6 | 2027-01-04 | 18:30 | ships | Why do ship propellers have 5 curved blades? | Engineering secrets behind marine vessels attract tech fans. | `queue/06-short-ship-propellers.json` |
-| 7 | 2027-01-05 | 12:00 | body | Why do stomach cells replace themselves every 4 days? | viewers are fascinated by hidden body processes | `queue/07-short-stomach-cell-replace.json` |
-| 8 | 2027-01-05 | 18:30 | everyday things | Why do shopping carts nest inside 20 others? | viewers like engineering secrets behind normal tools | `queue/08-short-shopping-cart-nest.json` |
+| 7 | 2027-01-05 | 12:00 | weird animal defenses | Why does the hognose snake roll over and play dead? | Audiences are fascinated by bizarre survival tricks like playing dead. | `queue/07-short-hognose-snake-play-dead.json` |
+| 8 | 2027-01-05 | 18:30 | body | Why does human skin grow 5 million tiny bumps? | People want to know why their own bodies react automatically to cold. | `queue/08-short-goosebumps-skin.json` |
 | 9 | 2027-01-06 | 12:00 | history | Why do leap years add 1 day every 4 years? | viewers love learning timekeeping secrets | `queue/09-short-calendar-leap-year.json` |
 
 ## Channel results
 
-Views read 2027-01-01 18:25Z (YouTube Data API + YouTube Analytics API). Refreshed by itself every day.
+Views read 2027-01-01 18:34Z (YouTube Data API + YouTube Analytics API). Refreshed by itself every day.
 
 | Views | Title | Video |
 |---|---|---|
@@ -128,14 +128,14 @@ Views read 2027-01-01 18:25Z (YouTube Data API + YouTube Analytics API). Refresh
 | 18 | posted | 2026-12-31 | 18:30 | Why Does an Octopus Squirt Ink? | [T5_wVW3emI0](https://youtube.com/shorts/T5_wVW3emI0) | `used/2026-12-31-1830-00a-octopus-ink.json` |
 | 19 | held | 2026-12-16 | 18:30 | Do you know why onions make you cry? | [6q-jBFpk74s](https://youtube.com/shorts/6q-jBFpk74s) | `history/2026-12-16-1830-onion.json` |
 | 20 | deleted | 2026-12-16 | 18:30 | Do you know why sloths climb all the way down just to poop? | [kCSLsvXADSw](https://youtube.com/shorts/kCSLsvXADSw) | `used/2026-12-16-1830-sloth-poop.json` |
-| 21 | queued | planned 2027-01-02 | 12:00 | Why do cruise ship anchors weigh 15 tons? |  | `queue/00a-short-cruise-ship-anchors.json` |
-| 22 | queued | planned 2027-01-02 | 18:30 | Why do humans blink 15 times every minute? |  | `queue/00b-short-human-blinking.json` |
-| 23 | queued | planned 2027-01-03 | 12:00 | Why do traffic lights use 3 colors for drivers? |  | `queue/03-short-traffic-light-red.json` |
-| 24 | queued | planned 2027-01-03 | 18:30 | Why do honey badgers fight 6 lions at once? |  | `queue/04-short-honey-badger-defend.json` |
+| 21 | queued | planned 2027-01-02 | 12:00 | Why do humans blink 15 times every minute? |  | `queue/00a-short-human-blinking.json` |
+| 22 | queued | planned 2027-01-02 | 18:30 | Why do cruise ship anchors weigh 15 tons? |  | `queue/00b-short-cruise-ship-anchors.json` |
+| 23 | queued | planned 2027-01-03 | 12:00 | Why does the crested porcupine carry 30,000 quills? |  | `queue/03-short-porcupine-quills.json` |
+| 24 | queued | planned 2027-01-03 | 18:30 | Why do stomach cells replace themselves every 4 days? |  | `queue/04-short-stomach-cell-replace.json` |
 | 25 | queued | planned 2027-01-04 | 12:00 | Why do calendar years have 12 distinct months? |  | `queue/05-short-calendar-months.json` |
 | 26 | queued | planned 2027-01-04 | 18:30 | Why do ship propellers have 5 curved blades? |  | `queue/06-short-ship-propellers.json` |
-| 27 | queued | planned 2027-01-05 | 12:00 | Why do stomach cells replace themselves every 4 days? |  | `queue/07-short-stomach-cell-replace.json` |
-| 28 | queued | planned 2027-01-05 | 18:30 | Why do shopping carts nest inside 20 others? |  | `queue/08-short-shopping-cart-nest.json` |
+| 27 | queued | planned 2027-01-05 | 12:00 | Why does the hognose snake roll over and play dead? |  | `queue/07-short-hognose-snake-play-dead.json` |
+| 28 | queued | planned 2027-01-05 | 18:30 | Why does human skin grow 5 million tiny bumps? |  | `queue/08-short-goosebumps-skin.json` |
 | 29 | queued | planned 2027-01-06 | 12:00 | Why do leap years add 1 day every 4 years? |  | `queue/09-short-calendar-leap-year.json` |
 | 30 | reserve |  |  | How does the axolotl grow back a lost leg? |  | `reserve/dead-axolotl-regrow.json` |
 | 31 | reserve |  |  | Why Does Ice Cream Give You Brain Freeze? |  | `reserve/dead-brain-freeze.json` |
@@ -145,29 +145,32 @@ Views read 2027-01-01 18:25Z (YouTube Data API + YouTube Analytics API). Refresh
 | 35 | reserve |  |  | How did a kid invent the Popsicle by accident? |  | `reserve/dead-popsicle-accident.json` |
 | 36 | reserve |  |  | Why are school buses yellow? |  | `reserve/dead-school-bus-yellow.json` |
 | 37 | reserve |  |  | Why is ship speed measured in knots? |  | `reserve/dead-ship-knots.json` |
-| 38 | reserve |  |  | Why does an hour have 60 minutes? |  | `reserve/dead-sixty-minutes.json` |
-| 39 | reserve |  |  | How was the Slinky invented by accident? |  | `reserve/dead-slinky-accident.json` |
-| 40 | reserve |  |  | Why does a steel nail sink but a giant steel ship float? |  | `reserve/dead-steel-ship-floats.json` |
-| 41 | reserve |  |  | How does a submarine sink and float back up? |  | `reserve/dead-submarine-dive.json` |
-| 42 | reserve |  |  | How did a dog walk lead to Velcro? |  | `reserve/dead-velcro-burrs.json` |
-| 43 | reserve |  |  | What if Earth had rings like Saturn? |  | `reserve/dead-what-if-earth-had-rings.json` |
-| 44 | reserve |  |  | What if Earth suddenly stopped spinning? |  | `reserve/dead-what-if-earth-stopped-spinning.json` |
-| 45 | reserve |  |  | What if you jumped on the Moon? |  | `reserve/dead-what-if-jump-on-moon.json` |
-| 46 | reserve |  |  | What if the Moon disappeared? |  | `reserve/dead-what-if-moon-disappeared.json` |
-| 47 | reserve |  |  | What if friction disappeared? |  | `reserve/dead-what-if-no-friction.json` |
-| 48 | reserve |  |  | What if the Sun disappeared? |  | `reserve/dead-what-if-sun-vanished.json` |
-| 49 | reserve |  |  | What if you jumped into a tunnel through the Earth? |  | `reserve/dead-what-if-tunnel-through-earth.json` |
-| 50 | reserve |  |  | Do you know why jeans have a tiny pocket? |  | `reserve/jeans-tiny-pocket.json` |
-| 51 | reserve |  |  | Do you know why manhole covers are round? |  | `reserve/manhole-round.json` |
-| 52 | reserve |  |  | How did crystals as long as a bus grow in this cave? |  | `reserve/setaside-crystal-cave.json` |
-| 53 | reserve |  |  | Why do you float so easily in the Dead Sea? |  | `reserve/setaside-dead-sea-float.json` |
-| 54 | reserve |  |  | How do dolphins sleep with one eye open? |  | `reserve/setaside-dolphins-half-brain.json` |
-| 55 | reserve |  |  | Why do hippos look like they sweat blood? |  | `reserve/setaside-hippo-red-sweat.json` |
-| 56 | reserve |  |  | How does this jellyfish turn itself back into a baby? |  | `reserve/setaside-immortal-jellyfish.json` |
-| 57 | reserve |  |  | Why do koalas have fingerprints just like yours? |  | `reserve/setaside-koala-fingerprints.json` |
-| 58 | reserve |  |  | Why does an octopus have three hearts and blue blood? |  | `reserve/setaside-octopus-three-hearts.json` |
-| 59 | reserve |  |  | Why is this lake in Australia bubblegum pink? |  | `reserve/setaside-pink-lake.json` |
-| 60 | reserve |  |  | How does a tiny shrimp snap so hard the water flashes? |  | `reserve/setaside-pistol-shrimp.json` |
+| 38 | reserve |  |  | Why do honey badgers fight 6 lions at once? |  | `reserve/dead-short-honey-badger-defend.json` |
+| 39 | reserve |  |  | Why do shopping carts nest inside 20 others? |  | `reserve/dead-short-shopping-cart-nest.json` |
+| 40 | reserve |  |  | Why do traffic lights use 3 colors for drivers? |  | `reserve/dead-short-traffic-light-red.json` |
+| 41 | reserve |  |  | Why does an hour have 60 minutes? |  | `reserve/dead-sixty-minutes.json` |
+| 42 | reserve |  |  | How was the Slinky invented by accident? |  | `reserve/dead-slinky-accident.json` |
+| 43 | reserve |  |  | Why does a steel nail sink but a giant steel ship float? |  | `reserve/dead-steel-ship-floats.json` |
+| 44 | reserve |  |  | How does a submarine sink and float back up? |  | `reserve/dead-submarine-dive.json` |
+| 45 | reserve |  |  | How did a dog walk lead to Velcro? |  | `reserve/dead-velcro-burrs.json` |
+| 46 | reserve |  |  | What if Earth had rings like Saturn? |  | `reserve/dead-what-if-earth-had-rings.json` |
+| 47 | reserve |  |  | What if Earth suddenly stopped spinning? |  | `reserve/dead-what-if-earth-stopped-spinning.json` |
+| 48 | reserve |  |  | What if you jumped on the Moon? |  | `reserve/dead-what-if-jump-on-moon.json` |
+| 49 | reserve |  |  | What if the Moon disappeared? |  | `reserve/dead-what-if-moon-disappeared.json` |
+| 50 | reserve |  |  | What if friction disappeared? |  | `reserve/dead-what-if-no-friction.json` |
+| 51 | reserve |  |  | What if the Sun disappeared? |  | `reserve/dead-what-if-sun-vanished.json` |
+| 52 | reserve |  |  | What if you jumped into a tunnel through the Earth? |  | `reserve/dead-what-if-tunnel-through-earth.json` |
+| 53 | reserve |  |  | Do you know why jeans have a tiny pocket? |  | `reserve/jeans-tiny-pocket.json` |
+| 54 | reserve |  |  | Do you know why manhole covers are round? |  | `reserve/manhole-round.json` |
+| 55 | reserve |  |  | How did crystals as long as a bus grow in this cave? |  | `reserve/setaside-crystal-cave.json` |
+| 56 | reserve |  |  | Why do you float so easily in the Dead Sea? |  | `reserve/setaside-dead-sea-float.json` |
+| 57 | reserve |  |  | How do dolphins sleep with one eye open? |  | `reserve/setaside-dolphins-half-brain.json` |
+| 58 | reserve |  |  | Why do hippos look like they sweat blood? |  | `reserve/setaside-hippo-red-sweat.json` |
+| 59 | reserve |  |  | How does this jellyfish turn itself back into a baby? |  | `reserve/setaside-immortal-jellyfish.json` |
+| 60 | reserve |  |  | Why do koalas have fingerprints just like yours? |  | `reserve/setaside-koala-fingerprints.json` |
+| 61 | reserve |  |  | Why does an octopus have three hearts and blue blood? |  | `reserve/setaside-octopus-three-hearts.json` |
+| 62 | reserve |  |  | Why is this lake in Australia bubblegum pink? |  | `reserve/setaside-pink-lake.json` |
+| 63 | reserve |  |  | How does a tiny shrimp snap so hard the water flashes? |  | `reserve/setaside-pistol-shrimp.json` |
 
 ## Screenplays
 
@@ -504,23 +507,9 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 | 2 | About once a week, a sloth creeps down... slowly... all the way to the ground. It is the most dangerous trip of its week! | Once a week... sloooowly |
 | 3 | Then boom! One giant poop at the bottom of its tree. Scientists still argue why. Now you know the weirdest bathroom trip in the jungle! | BOOM! Mystery poop! |
 
-### 21. Why do cruise ship anchors weigh 15 tons?
+### 21. Why do humans blink 15 times every minute?
 
-**Status:** queued · **Date:** 2027-01-02 · **Slot:** 12:00 ET · **File:** `queue/00a-short-cruise-ship-anchors.json`
-
-| Scene | Narration | Caption |
-|---|---|---|
-| 1 | Why do massive cruise ship anchors weigh 15 tons to hold position? | weigh 15 tons |
-| 2 | How? Heavy steel claws dig deep into ocean sediment when dropped. | dig deep into sediment |
-| 3 | Here's the trick. The attached chain weighs even more to pull sideways. | resists fierce currents |
-| 4 | So vessels stay anchored because combined weight resists fierce ocean currents. |  |
-
-**Facts:**
-- {'claim': 'Large cruise ship anchors can weigh 15 tons or more, relying on the weight of the anchor and heavy chain to hold the ship.', 'source': 'https://www.marineinsight.com/marine-safety/everything-you-wanted-to-know-about-ship-anchors/'}
-
-### 22. Why do humans blink 15 times every minute?
-
-**Status:** queued · **Date:** 2027-01-02 · **Slot:** 18:30 ET · **File:** `queue/00b-short-human-blinking.json`
+**Status:** queued · **Date:** 2027-01-02 · **Slot:** 12:00 ET · **File:** `queue/00a-short-human-blinking.json`
 
 | Scene | Narration | Caption |
 |---|---|---|
@@ -532,33 +521,47 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 **Facts:**
 - {'claim': 'Humans blink about 15 to 20 times per minute, which helps keep the eyes lubricated and clean.', 'source': 'https://www.aao.org/eye-health/tips-prevention/facts-about-blink'}
 
-### 23. Why do traffic lights use 3 colors for drivers?
+### 22. Why do cruise ship anchors weigh 15 tons?
 
-**Status:** queued · **Date:** 2027-01-03 · **Slot:** 12:00 ET · **File:** `queue/03-short-traffic-light-red.json`
-
-| Scene | Narration | Caption |
-|---|---|---|
-| 1 | Why do traffic lights use 3 colors to control city streets? | 3 colors used |
-| 2 | How? Red was picked for stop because it grabs attention fast. | Red means stop |
-| 3 | Here's the trick: yellow came next because people needed warning time. | Green means go |
-| 4 | It uses green for go so drivers know the path is clear. |  |
-
-**Facts:**
-- {'claim': 'traffic lights use red, yellow, and green, with red chosen for stop due to high visibility', 'source': 'https://www.history.com/news/why-are-traffic-lights-red-yellow-and-green'}
-
-### 24. Why do honey badgers fight 6 lions at once?
-
-**Status:** queued · **Date:** 2027-01-03 · **Slot:** 18:30 ET · **File:** `queue/04-short-honey-badger-defend.json`
+**Status:** queued · **Date:** 2027-01-02 · **Slot:** 18:30 ET · **File:** `queue/00b-short-cruise-ship-anchors.json`
 
 | Scene | Narration | Caption |
 |---|---|---|
-| 1 | Why do honey badgers fight 6 lions at once and survive? | 6 lions attack |
-| 2 | How? It has loose skin that lets it twist around and bite back. | Loose thick skin |
-| 3 | Here's the trick: its thick hide stops teeth from reaching bone. | Predators leave |
-| 4 | It wins because predators get tired of the fight and leave. |  |
+| 1 | Why do massive cruise ship anchors weigh 15 tons to hold position? | weigh 15 tons |
+| 2 | How? Heavy steel claws dig deep into ocean sediment when dropped. | dig deep into sediment |
+| 3 | Here's the trick. The attached chain weighs even more to pull sideways. | resists fierce currents |
+| 4 | So vessels stay anchored because combined weight resists fierce ocean currents. |  |
 
 **Facts:**
-- {'claim': 'honey badgers have loose, thick skin that allows them to turn around and bite attackers', 'source': 'https://www.nationalgeographic.com/animals/mammals/facts/honey-badger'}
+- {'claim': 'Large cruise ship anchors can weigh 15 tons or more, relying on the weight of the anchor and heavy chain to hold the ship.', 'source': 'https://www.marineinsight.com/marine-safety/everything-you-wanted-to-know-about-ship-anchors/'}
+
+### 23. Why does the crested porcupine carry 30,000 quills?
+
+**Status:** queued · **Date:** 2027-01-03 · **Slot:** 12:00 ET · **File:** `queue/03-short-porcupine-quills.json`
+
+| Scene | Narration | Caption |
+|---|---|---|
+| 1 | Why does the crested porcupine carry 30,000 sharp quills on its back? | 30,000 quills |
+| 2 | How? It charges backward into predators. | Charges backward |
+| 3 | Here's the trick: tiny barbs lock inside skin. | Barbs lock inside |
+| 4 | So attackers learn to leave it alone. |  |
+
+**Facts:**
+- {'claim': 'A crested porcupine can have around 30,000 quills.', 'source': 'https://www.nationalgeographic.com/animals/mammals/facts/crested-porcupine'}
+
+### 24. Why do stomach cells replace themselves every 4 days?
+
+**Status:** queued · **Date:** 2027-01-03 · **Slot:** 18:30 ET · **File:** `queue/04-short-stomach-cell-replace.json`
+
+| Scene | Narration | Caption |
+|---|---|---|
+| 1 | Why do stomach cells replace themselves every 4 days to stay healthy? | 4 days renew |
+| 2 | How? The lining grows new tissue constantly to heal tiny cuts. | Acid harshness |
+| 3 | Here's the trick: strong acid would digest the organ otherwise. | Fresh cells grow |
+| 4 | It renews so fast because harsh juices break down old cells. |  |
+
+**Facts:**
+- {'claim': 'stomach lining cells are replaced every 3 to 4 days due to harsh acid exposure', 'source': 'https://www.loc.gov/everyday-science/why-does-the-stomach-not-digest-itself'}
 
 ### 25. Why do calendar years have 12 distinct months?
 
@@ -588,33 +591,33 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 **Facts:**
 - {'claim': 'Marine propellers typically use an odd number of blades, such as 5, to reduce vibration and acoustic resonance.', 'source': 'https://www.sciencedirect.com/topics/engineering/marine-propeller'}
 
-### 27. Why do stomach cells replace themselves every 4 days?
+### 27. Why does the hognose snake roll over and play dead?
 
-**Status:** queued · **Date:** 2027-01-05 · **Slot:** 12:00 ET · **File:** `queue/07-short-stomach-cell-replace.json`
-
-| Scene | Narration | Caption |
-|---|---|---|
-| 1 | Why do stomach cells replace themselves every 4 days to stay healthy? | 4 days renew |
-| 2 | How? The lining grows new tissue constantly to heal tiny cuts. | Acid harshness |
-| 3 | Here's the trick: strong acid would digest the organ otherwise. | Fresh cells grow |
-| 4 | It renews so fast because harsh juices break down old cells. |  |
-
-**Facts:**
-- {'claim': 'stomach lining cells are replaced every 3 to 4 days due to harsh acid exposure', 'source': 'https://www.loc.gov/everyday-science/why-does-the-stomach-not-digest-itself'}
-
-### 28. Why do shopping carts nest inside 20 others?
-
-**Status:** queued · **Date:** 2027-01-05 · **Slot:** 18:30 ET · **File:** `queue/08-short-shopping-cart-nest.json`
+**Status:** queued · **Date:** 2027-01-05 · **Slot:** 12:00 ET · **File:** `queue/07-short-hognose-snake-play-dead.json`
 
 | Scene | Narration | Caption |
 |---|---|---|
-| 1 | Why do shopping carts nest inside 20 others at the store? | 20 carts fit |
-| 2 | How? The back wall swings up when another cart pushes in. | Swinging back wall |
-| 3 | Here's the trick: tapered sides let metal frames slide closely together. | Saves floor space |
-| 4 | It nests so stores save floor space in crowded parking lots. |  |
+| 1 | Why does the eastern hognose snake flip on its back for 15 minutes? | Flips on back |
+| 2 | How? It rolls over and leaks foul musk. | Leaks foul musk |
+| 3 | Here's the trick: it plays dead so birds lose interest. | Plays dead |
+| 4 | So predators walk away because rotting meals are ignored. |  |
 
 **Facts:**
-- {'claim': 'nesting shopping carts were invented to save floor space by letting carts slide into each other', 'source': 'https://www.smithsonianmag.com/innovation/history-shopping-cart-invention-sylvia-golawn-orla-watson-180962453/'}
+- {'claim': 'The hognose snake plays dead for up to 15 or 20 minutes when threatened.', 'source': 'https://www.nps.gov/articles/eastern-hognose-snake.htm'}
+
+### 28. Why does human skin grow 5 million tiny bumps?
+
+**Status:** queued · **Date:** 2027-01-05 · **Slot:** 18:30 ET · **File:** `queue/08-short-goosebumps-skin.json`
+
+| Scene | Narration | Caption |
+|---|---|---|
+| 1 | Why does human skin form 5 million goosebumps in the cold? | 5 million bumps |
+| 2 | How? Tiny muscles pull hair follicles upright. | Tiny muscles pull |
+| 3 | Here's the trick: it traps a warm air layer. | Traps warm air |
+| 4 | So skin stays warm because trapped heat escapes slowly. |  |
+
+**Facts:**
+- {'claim': 'Humans have about 5 million hair follicles that can trigger goosebumps.', 'source': 'https://www.loc.gov/everyday-mysteries/item/why-do-we-get-goosebumps/'}
 
 ### 29. Why do leap years add 1 day every 4 years?
 
@@ -734,7 +737,49 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 - They counted the knots that ran out while a small sandglass timed a set number of seconds.
 - The count gave the speed, and one knot today means one nautical mile per hour.
 
-### 38. Why does an hour have 60 minutes?
+### 38. Why do honey badgers fight 6 lions at once?
+
+**Status:** reserve · **File:** `reserve/dead-short-honey-badger-defend.json`
+
+| Scene | Narration | Caption |
+|---|---|---|
+| 1 | Why do honey badgers fight 6 lions at once and survive? | 6 lions attack |
+| 2 | How? It has loose skin that lets it twist around and bite back. | Loose thick skin |
+| 3 | Here's the trick: its thick hide stops teeth from reaching bone. | Predators leave |
+| 4 | It wins because predators get tired of the fight and leave. |  |
+
+**Facts:**
+- {'claim': 'honey badgers have loose, thick skin that allows them to turn around and bite attackers', 'source': 'https://www.nationalgeographic.com/animals/mammals/facts/honey-badger'}
+
+### 39. Why do shopping carts nest inside 20 others?
+
+**Status:** reserve · **File:** `reserve/dead-short-shopping-cart-nest.json`
+
+| Scene | Narration | Caption |
+|---|---|---|
+| 1 | Why do shopping carts nest inside 20 others at the store? | 20 carts fit |
+| 2 | How? The back wall swings up when another cart pushes in. | Swinging back wall |
+| 3 | Here's the trick: tapered sides let metal frames slide closely together. | Saves floor space |
+| 4 | It nests so stores save floor space in crowded parking lots. |  |
+
+**Facts:**
+- {'claim': 'nesting shopping carts were invented to save floor space by letting carts slide into each other', 'source': 'https://www.smithsonianmag.com/innovation/history-shopping-cart-invention-sylvia-golawn-orla-watson-180962453/'}
+
+### 40. Why do traffic lights use 3 colors for drivers?
+
+**Status:** reserve · **File:** `reserve/dead-short-traffic-light-red.json`
+
+| Scene | Narration | Caption |
+|---|---|---|
+| 1 | Why do traffic lights use 3 colors to control city streets? | 3 colors used |
+| 2 | How? Red was picked for stop because it grabs attention fast. | Red means stop |
+| 3 | Here's the trick: yellow came next because people needed warning time. | Green means go |
+| 4 | It uses green for go so drivers know the path is clear. |  |
+
+**Facts:**
+- {'claim': 'traffic lights use red, yellow, and green, with red chosen for stop due to high visibility', 'source': 'https://www.history.com/news/why-are-traffic-lights-red-yellow-and-green'}
+
+### 41. Why does an hour have 60 minutes?
 
 **Status:** reserve · **File:** `reserve/dead-sixty-minutes.json`
 
@@ -749,7 +794,7 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 - 60 can be divided evenly by 2, 3, 4, 5, 6, 10, 12, 15, 20 and 30.
 - That base-60 system still survives in 60 minutes per hour and 60 seconds per minute.
 
-### 39. How was the Slinky invented by accident?
+### 42. How was the Slinky invented by accident?
 
 **Status:** reserve · **File:** `reserve/dead-slinky-accident.json`
 
@@ -764,7 +809,7 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 - It stepped down end over end instead of just dropping.
 - He and his wife Betty turned it into the Slinky toy, first sold in 1945.
 
-### 40. Why does a steel nail sink but a giant steel ship float?
+### 43. Why does a steel nail sink but a giant steel ship float?
 
 **Status:** reserve · **File:** `reserve/dead-steel-ship-floats.json`
 
@@ -779,7 +824,7 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 - A solid nail moves aside very little water, so it sinks.
 - A ship's hollow hull moves aside water that weighs as much as the whole ship, so it floats.
 
-### 41. How does a submarine sink and float back up?
+### 44. How does a submarine sink and float back up?
 
 **Status:** reserve · **File:** `reserve/dead-submarine-dive.json`
 
@@ -794,7 +839,7 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 - To dive, the tanks are flooded with seawater, making the submarine heavier.
 - To rise, compressed air blows the water out, making it lighter so it floats up.
 
-### 42. How did a dog walk lead to Velcro?
+### 45. How did a dog walk lead to Velcro?
 
 **Status:** reserve · **File:** `reserve/dead-velcro-burrs.json`
 
@@ -809,7 +854,7 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 - Under a microscope he saw tiny hooks catching on loops in fur and cloth.
 - He copied that idea to invent the hook-and-loop fastener he named Velcro.
 
-### 43. What if Earth had rings like Saturn?
+### 46. What if Earth had rings like Saturn?
 
 **Status:** reserve · **File:** `reserve/dead-what-if-earth-had-rings.json`
 
@@ -819,7 +864,7 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 | 2 | Rings are made of ice and rock... circling the middle of the planet... and wait, Earth gets its own... | Ice and rock circling the middle... |
 | 3 | Boom! A giant glowing bridge would stretch across your sky, bright even at night. Now you know rings would be Earth's secret rainbow road! | BOOM! A giant bridge in the sky! |
 
-### 44. What if Earth suddenly stopped spinning?
+### 47. What if Earth suddenly stopped spinning?
 
 **Status:** reserve · **File:** `reserve/dead-what-if-earth-stopped-spinning.json`
 
@@ -832,7 +877,7 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 **Facts:**
 - {'claim': "A point on Earth's equator travels about 1,000 miles per hour as Earth spins once in 24 hours; points closer to the poles travel more slowly.", 'source': 'https://sealevel.jpl.nasa.gov/ocean-observation/understanding-climate/the-earth/'}
 
-### 45. What if you jumped on the Moon?
+### 48. What if you jumped on the Moon?
 
 **Status:** reserve · **File:** `reserve/dead-what-if-jump-on-moon.json`
 
@@ -842,7 +887,7 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 | 2 | The Moon pulls on you much less than Earth... only about one sixth as much... so you bend your knees... and wait... | One sixth of Earth's pull... |
 | 3 | Boom! You'd sail about six times higher and float down slowly, like a superhero in slow motion. Now you know the Moon's secret bounce! | BOOM! Six times higher! |
 
-### 46. What if the Moon disappeared?
+### 49. What if the Moon disappeared?
 
 **Status:** reserve · **File:** `reserve/dead-what-if-moon-disappeared.json`
 
@@ -852,7 +897,7 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 | 2 | The Moon's gravity tugs on the oceans... pulling the water up... and wait, the tug is gone... | The Moon tugs the oceans... |
 | 3 | Boom! Tides would shrink to tiny ripples, nights would be much darker, and Earth's tilt could slowly wobble over thousands of years. Now you know the Moon's secret job! | BOOM! Tiny tides, dark nights! |
 
-### 47. What if friction disappeared?
+### 50. What if friction disappeared?
 
 **Status:** reserve · **File:** `reserve/dead-what-if-no-friction.json`
 
@@ -862,7 +907,7 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 | 2 | Friction is the secret grip between your shoes and the floor... and between every knot and every nail... wait, it's gone... | The secret grip is gone... |
 | 3 | Boom! Your feet slide out, shoelaces untie, nails slip out of walls, and anything moving could slide on forever. Now you know friction holds everything in place! | BOOM! Everything slides! |
 
-### 48. What if the Sun disappeared?
+### 51. What if the Sun disappeared?
 
 **Status:** reserve · **File:** `reserve/dead-what-if-sun-vanished.json`
 
@@ -872,7 +917,7 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 | 2 | Sunlight takes time to travel to us... about eight minutes... so the Sun would still be shining in your sky... wait for it... | Light takes 8 minutes to reach us... |
 | 3 | Boom! Eight minutes later it goes dark, and Earth zooms off in a straight line through space. Now you know sunlight is a secret message from the past! | BOOM! Dark, 8 minutes later! |
 
-### 49. What if you jumped into a tunnel through the Earth?
+### 52. What if you jumped into a tunnel through the Earth?
 
 **Status:** reserve · **File:** `reserve/dead-what-if-tunnel-through-earth.json`
 
@@ -882,7 +927,7 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 | 2 | You fall faster... and faster... and at the very center you would float with no weight at all... wait... | Faster... then floating at the center |
 | 3 | Boom! You'd pop out the other side about 42 minutes later, then fall back again, like a giant bouncing yo-yo. Now you know the secret of the Earth tunnel! | BOOM! 42 minutes to the other side! |
 
-### 50. Do you know why jeans have a tiny pocket?
+### 53. Do you know why jeans have a tiny pocket?
 
 **Status:** reserve · **File:** `reserve/jeans-tiny-pocket.json`
 
@@ -892,7 +937,7 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 | 2 | Over a hundred years ago, cowboys carried pocket watches... and needed a safe little spot for them. | Cowboys and pocket watches |
 | 3 | Boom! The watch pocket was born, and it never left. Now you know what that tiny pocket is really for! | BOOM! The watch pocket! |
 
-### 51. Do you know why manhole covers are round?
+### 54. Do you know why manhole covers are round?
 
 **Status:** reserve · **File:** `reserve/manhole-round.json`
 
@@ -902,7 +947,7 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 | 2 | A square lid can tip sideways... and drop right into the hole! A round lid can never fall through. | A square lid can fall in! |
 | 3 | Boom! It rolls easily and fits any way you drop it. Now you know the secret shape keeping streets safe! | BOOM! Round never falls! |
 
-### 52. How did crystals as long as a bus grow in this cave?
+### 55. How did crystals as long as a bus grow in this cave?
 
 **Status:** reserve · **File:** `reserve/setaside-crystal-cave.json`
 
@@ -917,7 +962,7 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 - Its gypsum crystals reach about 11 meters long.
 - They grew very slowly in hot, mineral-rich water over hundreds of thousands of years.
 
-### 53. Why do you float so easily in the Dead Sea?
+### 56. Why do you float so easily in the Dead Sea?
 
 **Status:** reserve · **File:** `reserve/setaside-dead-sea-float.json`
 
@@ -932,7 +977,7 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 - Salty water is denser (heavier for its size) than fresh water.
 - Denser water pushes up harder, so people float easily.
 
-### 54. How do dolphins sleep with one eye open?
+### 57. How do dolphins sleep with one eye open?
 
 **Status:** reserve · **File:** `reserve/setaside-dolphins-half-brain.json`
 
@@ -942,7 +987,7 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 | 2 | One half of the dolphin's brain goes to sleep... while the other half stays awake... watching... breathing... | Half asleep, half awake |
 | 3 | Boom! Then they switch sides, so they never forget to swim up for air. Now you know the dolphin's magic nap! | BOOM! Then they switch! |
 
-### 55. Why do hippos look like they sweat blood?
+### 58. Why do hippos look like they sweat blood?
 
 **Status:** reserve · **File:** `reserve/setaside-hippo-red-sweat.json`
 
@@ -952,7 +997,7 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 | 2 | A hippo's skin pushes out a red goo... it is not blood and it is not sweat! | Not paint. Not sweat. |
 | 3 | Boom! That goo blocks the sun and fights germs, like magic lotion. Now you know hippos make their own sunscreen! | BOOM! Built-in sunscreen! |
 
-### 56. How does this jellyfish turn itself back into a baby?
+### 59. How does this jellyfish turn itself back into a baby?
 
 **Status:** reserve · **File:** `reserve/setaside-immortal-jellyfish.json`
 
@@ -962,7 +1007,7 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 | 2 | When the immortal jellyfish gets old or hurt... it sinks down... and shrinks... and changes... | It sinks... and shrinks... |
 | 3 | Pop! It becomes a baby jellyfish again and starts its life over. Now you know the jellyfish that never has to grow old! | POP! A baby again! |
 
-### 57. Why do koalas have fingerprints just like yours?
+### 60. Why do koalas have fingerprints just like yours?
 
 **Status:** reserve · **File:** `reserve/setaside-koala-fingerprints.json`
 
@@ -972,7 +1017,7 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 | 2 | Under a microscope... koala fingerprints have the same swirls and loops as people's... so close that experts get mixed up... | Same swirls and loops |
 | 3 | Boom! They help koalas grip slippery gum leaves. Now you know the secret of the koala's hands! | BOOM! Koala prints! |
 
-### 58. Why does an octopus have three hearts and blue blood?
+### 61. Why does an octopus have three hearts and blue blood?
 
 **Status:** reserve · **File:** `reserve/setaside-octopus-three-hearts.json`
 
@@ -982,7 +1027,7 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 | 2 | Two hearts pump blood to its gills... and the third pushes blood to the rest of its body... | Two for the gills, one for the body |
 | 3 | Boom! Its blood is blue because it carries copper instead of iron. Now you know the octopus is a real-life alien of the sea! | BOOM! Blue copper power! |
 
-### 59. Why is this lake in Australia bubblegum pink?
+### 62. Why is this lake in Australia bubblegum pink?
 
 **Status:** reserve · **File:** `reserve/setaside-pink-lake.json`
 
@@ -997,7 +1042,7 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 - It is very salty, and salt-loving algae (Dunaliella salina) and microbes live in it.
 - They make red-pink pigments, which give the lake its pink color.
 
-### 60. How does a tiny shrimp snap so hard the water flashes?
+### 63. How does a tiny shrimp snap so hard the water flashes?
 
 **Status:** reserve · **File:** `reserve/setaside-pistol-shrimp.json`
 
@@ -1033,14 +1078,14 @@ No idea marked posted, held or deleted is ever made again, and neither is a near
 | How Does an Electric Eel Knock Out Fish Without Touching? | posted | 2026-12-31 | [TCNaS3OJams](https://youtube.com/shorts/TCNaS3OJams) |  | `used/2026-12-31-1200-01-electric-eel-shock.json` |
 | Do you know why onions make you cry? | held | 2026-12-16 | [6q-jBFpk74s](https://youtube.com/shorts/6q-jBFpk74s) |  | `history/2026-12-16-1830-onion.json` |
 | Do you know why sloths climb all the way down just to poop? | deleted | 2026-12-16 | [kCSLsvXADSw](https://youtube.com/shorts/kCSLsvXADSw) | weird animal habit | `used/2026-12-16-1830-sloth-poop.json` |
-| Why do cruise ship anchors weigh 15 tons? | queued | 2027-01-02 |  | Massive scale objects on water hold high visual curiosity. | `queue/00a-short-cruise-ship-anchors.json` |
-| Why do humans blink 15 times every minute? | queued | 2027-01-02 |  | Everyone notices blinking once it is pointed out. | `queue/00b-short-human-blinking.json` |
-| Why do honey badgers fight 6 lions at once? | queued | 2027-01-03 |  | viewers love to see a small creature take on big predators | `queue/04-short-honey-badger-defend.json` |
-| Why do traffic lights use 3 colors for drivers? | queued | 2027-01-03 |  | viewers enjoy finding out the history of daily objects | `queue/03-short-traffic-light-red.json` |
+| Why do cruise ship anchors weigh 15 tons? | queued | 2027-01-02 |  | Massive scale objects on water hold high visual curiosity. | `queue/00b-short-cruise-ship-anchors.json` |
+| Why do humans blink 15 times every minute? | queued | 2027-01-02 |  | Everyone notices blinking once it is pointed out. | `queue/00a-short-human-blinking.json` |
+| Why does the crested porcupine carry 30,000 quills? | queued | 2027-01-03 |  | Viewers love learning how animals use natural armor to stop predators. | `queue/03-short-porcupine-quills.json` |
+| Why do stomach cells replace themselves every 4 days? | queued | 2027-01-03 |  | viewers are fascinated by hidden body processes | `queue/04-short-stomach-cell-replace.json` |
 | Why do calendar years have 12 distinct months? | queued | 2027-01-04 |  | Origin stories of everyday concepts satisfy natural curiosity. | `queue/05-short-calendar-months.json` |
 | Why do ship propellers have 5 curved blades? | queued | 2027-01-04 |  | Engineering secrets behind marine vessels attract tech fans. | `queue/06-short-ship-propellers.json` |
-| Why do shopping carts nest inside 20 others? | queued | 2027-01-05 |  | viewers like engineering secrets behind normal tools | `queue/08-short-shopping-cart-nest.json` |
-| Why do stomach cells replace themselves every 4 days? | queued | 2027-01-05 |  | viewers are fascinated by hidden body processes | `queue/07-short-stomach-cell-replace.json` |
+| Why does human skin grow 5 million tiny bumps? | queued | 2027-01-05 |  | People want to know why their own bodies react automatically to cold. | `queue/08-short-goosebumps-skin.json` |
+| Why does the hognose snake roll over and play dead? | queued | 2027-01-05 |  | Audiences are fascinated by bizarre survival tricks like playing dead. | `queue/07-short-hognose-snake-play-dead.json` |
 | Why do leap years add 1 day every 4 years? | queued | 2027-01-06 |  | viewers love learning timekeeping secrets | `queue/09-short-calendar-leap-year.json` |
 | How does the axolotl grow back a lost leg? | reserve |  |  |  | `reserve/dead-axolotl-regrow.json` |
 | Why Does Ice Cream Give You Brain Freeze? | reserve |  |  |  | `reserve/dead-brain-freeze.json` |
@@ -1050,6 +1095,9 @@ No idea marked posted, held or deleted is ever made again, and neither is a near
 | How did a kid invent the Popsicle by accident? | reserve |  |  |  | `reserve/dead-popsicle-accident.json` |
 | Why are school buses yellow? | reserve |  |  |  | `reserve/dead-school-bus-yellow.json` |
 | Why is ship speed measured in knots? | reserve |  |  |  | `reserve/dead-ship-knots.json` |
+| Why do honey badgers fight 6 lions at once? | reserve |  |  |  | `reserve/dead-short-honey-badger-defend.json` |
+| Why do shopping carts nest inside 20 others? | reserve |  |  |  | `reserve/dead-short-shopping-cart-nest.json` |
+| Why do traffic lights use 3 colors for drivers? | reserve |  |  |  | `reserve/dead-short-traffic-light-red.json` |
 | Why does an hour have 60 minutes? | reserve |  |  |  | `reserve/dead-sixty-minutes.json` |
 | How was the Slinky invented by accident? | reserve |  |  |  | `reserve/dead-slinky-accident.json` |
 | Why does a steel nail sink but a giant steel ship float? | reserve |  |  |  | `reserve/dead-steel-ship-floats.json` |
@@ -1112,6 +1160,9 @@ No idea marked posted, held or deleted is ever made again, and neither is a near
 | Do you know why giant ships have a secret bulb under the front? | new |  |  | hidden reason behind a machine, like airplane wing tips (1K) |  |
 | Do you know why ship speed is measured in knots? | new |  |  | nautical word origin, like port and starboard (1.3K) |  |
 | Do you know why ships have a red light and a green light? | new |  |  | nautical sequel to port and starboard (1.3K) |  |
+| short-honey-badger-defend | new |  |  | viewers love to see a small creature take on big predators |  |
+| short-shopping-cart-nest | new |  |  | viewers like engineering secrets behind normal tools |  |
+| short-traffic-light-red | new |  |  | viewers enjoy finding out the history of daily objects |  |
 | Do you know why an hour has 60 minutes? | new |  |  | history: surprising reason |  |
 | Why do hungry predators leave the skunk alone? | new |  |  | animal weapon, chapter of the posted animal weapons film |  |
 | Do you know how the Slinky was invented by accident? | new |  |  | inventions: surprising reason |  |

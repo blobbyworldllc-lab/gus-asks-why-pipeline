@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01 18:29Z",
+ "updated": "2027-01-01 18:35Z",
  "scored_shorts": 57,
  "alarm": {
   "state": "ALARM: views down",
@@ -179,7 +179,7 @@
   }
  ],
  "picked": [
-  "short-cruise-ship-anchors",
-  "short-human-blinking"
+  "short-human-blinking",
+  "short-cruise-ship-anchors"
  ]
 }

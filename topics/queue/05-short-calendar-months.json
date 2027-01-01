@@ -72,5 +72,6 @@
    "emoji": "🌕",
    "answer": "12 MOON CYCLES MATCH SOLAR YEAR"
   }
- }
+ },
+ "stage_error": "no answer: AttributeError: module 'numpy' has no attribute 'array'"
 }

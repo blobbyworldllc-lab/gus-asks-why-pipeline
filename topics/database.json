@@ -1,11 +1,11 @@
 {
- "updated": "2027-01-01 13:29 ET",
+ "updated": "2027-01-01 13:35 ET",
  "counts": {
   "posted": 18,
   "held": 1,
   "deleted": 1,
   "queued": 9,
-  "reserve": 31
+  "reserve": 34
  },
  "ideas": [
   {
@@ -276,7 +276,7 @@
    "why": "Massive scale objects on water hold high visual curiosity.",
    "proof": "",
    "scripts": [
-    "queue/00a-short-cruise-ship-anchors.json"
+    "queue/00b-short-cruise-ship-anchors.json"
    ]
   },
   {
@@ -288,31 +288,31 @@
    "why": "Everyone notices blinking once it is pointed out.",
    "proof": "",
    "scripts": [
-    "queue/00b-short-human-blinking.json"
+    "queue/00a-short-human-blinking.json"
    ]
   },
   {
-   "id": "short-honey-badger-defend",
-   "title": "Why do honey badgers fight 6 lions at once?",
+   "id": "short-porcupine-quills",
+   "title": "Why does the crested porcupine carry 30,000 quills?",
    "status": "queued",
    "date": "2027-01-03",
    "video_id": "",
-   "why": "viewers love to see a small creature take on big predators",
+   "why": "Viewers love learning how animals use natural armor to stop predators.",
    "proof": "",
    "scripts": [
-    "queue/04-short-honey-badger-defend.json"
+    "queue/03-short-porcupine-quills.json"
    ]
   },
   {
-   "id": "short-traffic-light-red",
-   "title": "Why do traffic lights use 3 colors for drivers?",
+   "id": "short-stomach-cell-replace",
+   "title": "Why do stomach cells replace themselves every 4 days?",
    "status": "queued",
    "date": "2027-01-03",
    "video_id": "",
-   "why": "viewers enjoy finding out the history of daily objects",
+   "why": "viewers are fascinated by hidden body processes",
    "proof": "",
    "scripts": [
-    "queue/03-short-traffic-light-red.json"
+    "queue/04-short-stomach-cell-replace.json"
    ]
   },
   {
@@ -340,27 +340,27 @@
    ]
   },
   {
-   "id": "short-shopping-cart-nest",
-   "title": "Why do shopping carts nest inside 20 others?",
+   "id": "short-goosebumps-skin",
+   "title": "Why does human skin grow 5 million tiny bumps?",
    "status": "queued",
    "date": "2027-01-05",
    "video_id": "",
-   "why": "viewers like engineering secrets behind normal tools",
+   "why": "People want to know why their own bodies react automatically to cold.",
    "proof": "",
    "scripts": [
-    "queue/08-short-shopping-cart-nest.json"
+    "queue/08-short-goosebumps-skin.json"
    ]
   },
   {
-   "id": "short-stomach-cell-replace",
-   "title": "Why do stomach cells replace themselves every 4 days?",
+   "id": "short-hognose-snake-play-dead",
+   "title": "Why does the hognose snake roll over and play dead?",
    "status": "queued",
    "date": "2027-01-05",
    "video_id": "",
-   "why": "viewers are fascinated by hidden body processes",
+   "why": "Audiences are fascinated by bizarre survival tricks like playing dead.",
    "proof": "",
    "scripts": [
-    "queue/07-short-stomach-cell-replace.json"
+    "queue/07-short-hognose-snake-play-dead.json"
    ]
   },
   {
@@ -469,6 +469,42 @@
    "proof": "",
    "scripts": [
     "reserve/dead-ship-knots.json"
+   ]
+  },
+  {
+   "id": "dead-short-honey-badger-defend",
+   "title": "Why do honey badgers fight 6 lions at once?",
+   "status": "reserve",
+   "date": "",
+   "video_id": "",
+   "why": "",
+   "proof": "",
+   "scripts": [
+    "reserve/dead-short-honey-badger-defend.json"
+   ]
+  },
+  {
+   "id": "dead-short-shopping-cart-nest",
+   "title": "Why do shopping carts nest inside 20 others?",
+   "status": "reserve",
+   "date": "",
+   "video_id": "",
+   "why": "",
+   "proof": "",
+   "scripts": [
+    "reserve/dead-short-shopping-cart-nest.json"
+   ]
+  },
+  {
+   "id": "dead-short-traffic-light-red",
+   "title": "Why do traffic lights use 3 colors for drivers?",
+   "status": "reserve",
+   "date": "",
+   "video_id": "",
+   "why": "",
+   "proof": "",
+   "scripts": [
+    "reserve/dead-short-traffic-light-red.json"
    ]
   },
   {
@@ -1134,6 +1170,36 @@
    "date": "",
    "video_id": "",
    "why": "nautical sequel to port and starboard (1.3K)",
+   "proof": "",
+   "scripts": []
+  },
+  {
+   "id": "short-honey-badger-defend",
+   "title": "",
+   "status": "new",
+   "date": "",
+   "video_id": "",
+   "why": "viewers love to see a small creature take on big predators",
+   "proof": "",
+   "scripts": []
+  },
+  {
+   "id": "short-shopping-cart-nest",
+   "title": "",
+   "status": "new",
+   "date": "",
+   "video_id": "",
+   "why": "viewers like engineering secrets behind normal tools",
+   "proof": "",
+   "scripts": []
+  },
+  {
+   "id": "short-traffic-light-red",
+   "title": "",
+   "status": "new",
+   "date": "",
+   "video_id": "",
+   "why": "viewers enjoy finding out the history of daily objects",
    "proof": "",
    "scripts": []
   },
@@ -2552,49 +2618,7 @@
    "views": 230
   },
   {
-   "file": "queue/00a-short-cruise-ship-anchors.json",
-   "title": "Why do cruise ship anchors weigh 15 tons?",
-   "status": "queued",
-   "lines": [
-    "Why do massive cruise ship anchors weigh 15 tons to hold position?",
-    "How? Heavy steel claws dig deep into ocean sediment when dropped.",
-    "Here's the trick. The attached chain weighs even more to pull sideways.",
-    "So vessels stay anchored because combined weight resists fierce ocean currents."
-   ],
-   "scenes": [
-    {
-     "caption": "weigh 15 tons",
-     "seconds": 7
-    },
-    {
-     "caption": "dig deep into sediment",
-     "seconds": 7
-    },
-    {
-     "caption": "resists fierce currents",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "why",
-    "science facts",
-    "ships"
-   ],
-   "facts": [
-    {
-     "claim": "Large cruise ship anchors can weigh 15 tons or more, relying on the weight of the anchor and heavy chain to hold the ship.",
-     "source": "https://www.marineinsight.com/marine-safety/everything-you-wanted-to-know-about-ship-anchors/"
-    }
-   ],
-   "why_views": "Massive scale objects on water hold high visual curiosity.",
-   "subject": "ships",
-   "order": 1,
-   "planned_date": "2027-01-02",
-   "slot": "12:00",
-   "topic": "short-cruise-ship-anchors"
-  },
-  {
-   "file": "queue/00b-short-human-blinking.json",
+   "file": "queue/00a-short-human-blinking.json",
    "title": "Why do humans blink 15 times every minute?",
    "status": "queued",
    "lines": [
@@ -2630,74 +2654,74 @@
    ],
    "why_views": "Everyone notices blinking once it is pointed out.",
    "subject": "body",
-   "order": 2,
+   "order": 1,
    "planned_date": "2027-01-02",
-   "slot": "18:30",
+   "slot": "12:00",
    "topic": "short-human-blinking"
   },
   {
-   "file": "queue/03-short-traffic-light-red.json",
-   "title": "Why do traffic lights use 3 colors for drivers?",
+   "file": "queue/00b-short-cruise-ship-anchors.json",
+   "title": "Why do cruise ship anchors weigh 15 tons?",
    "status": "queued",
    "lines": [
-    "Why do traffic lights use 3 colors to control city streets?",
-    "How? Red was picked for stop because it grabs attention fast.",
-    "Here's the trick: yellow came next because people needed warning time.",
-    "It uses green for go so drivers know the path is clear."
+    "Why do massive cruise ship anchors weigh 15 tons to hold position?",
+    "How? Heavy steel claws dig deep into ocean sediment when dropped.",
+    "Here's the trick. The attached chain weighs even more to pull sideways.",
+    "So vessels stay anchored because combined weight resists fierce ocean currents."
    ],
    "scenes": [
     {
-     "caption": "3 colors used",
+     "caption": "weigh 15 tons",
      "seconds": 7
     },
     {
-     "caption": "Red means stop",
+     "caption": "dig deep into sediment",
      "seconds": 7
     },
     {
-     "caption": "Green means go",
+     "caption": "resists fierce currents",
      "seconds": 7
     }
    ],
    "tags": [
     "why",
     "science facts",
-    "everyday things"
+    "ships"
    ],
    "facts": [
     {
-     "claim": "traffic lights use red, yellow, and green, with red chosen for stop due to high visibility",
-     "source": "https://www.history.com/news/why-are-traffic-lights-red-yellow-and-green"
+     "claim": "Large cruise ship anchors can weigh 15 tons or more, relying on the weight of the anchor and heavy chain to hold the ship.",
+     "source": "https://www.marineinsight.com/marine-safety/everything-you-wanted-to-know-about-ship-anchors/"
     }
    ],
-   "why_views": "viewers enjoy finding out the history of daily objects",
-   "subject": "everyday things",
-   "order": 3,
-   "planned_date": "2027-01-03",
-   "slot": "12:00",
-   "topic": "short-traffic-light-red"
+   "why_views": "Massive scale objects on water hold high visual curiosity.",
+   "subject": "ships",
+   "order": 2,
+   "planned_date": "2027-01-02",
+   "slot": "18:30",
+   "topic": "short-cruise-ship-anchors"
   },
   {
-   "file": "queue/04-short-honey-badger-defend.json",
-   "title": "Why do honey badgers fight 6 lions at once?",
+   "file": "queue/03-short-porcupine-quills.json",
+   "title": "Why does the crested porcupine carry 30,000 quills?",
    "status": "queued",
    "lines": [
-    "Why do honey badgers fight 6 lions at once and survive?",
-    "How? It has loose skin that lets it twist around and bite back.",
-    "Here's the trick: its thick hide stops teeth from reaching bone.",
-    "It wins because predators get tired of the fight and leave."
+    "Why does the crested porcupine carry 30,000 sharp quills on its back?",
+    "How? It charges backward into predators.",
+    "Here's the trick: tiny barbs lock inside skin.",
+    "So attackers learn to leave it alone."
    ],
    "scenes": [
     {
-     "caption": "6 lions attack",
+     "caption": "30,000 quills",
      "seconds": 7
     },
     {
-     "caption": "Loose thick skin",
+     "caption": "Charges backward",
      "seconds": 7
     },
     {
-     "caption": "Predators leave",
+     "caption": "Barbs lock inside",
      "seconds": 7
     }
    ],
@@ -2708,16 +2732,58 @@
    ],
    "facts": [
     {
-     "claim": "honey badgers have loose, thick skin that allows them to turn around and bite attackers",
-     "source": "https://www.nationalgeographic.com/animals/mammals/facts/honey-badger"
+     "claim": "A crested porcupine can have around 30,000 quills.",
+     "source": "https://www.nationalgeographic.com/animals/mammals/facts/crested-porcupine"
     }
    ],
-   "why_views": "viewers love to see a small creature take on big predators",
+   "why_views": "Viewers love learning how animals use natural armor to stop predators.",
    "subject": "weird animal defenses",
+   "order": 3,
+   "planned_date": "2027-01-03",
+   "slot": "12:00",
+   "topic": "short-porcupine-quills"
+  },
+  {
+   "file": "queue/04-short-stomach-cell-replace.json",
+   "title": "Why do stomach cells replace themselves every 4 days?",
+   "status": "queued",
+   "lines": [
+    "Why do stomach cells replace themselves every 4 days to stay healthy?",
+    "How? The lining grows new tissue constantly to heal tiny cuts.",
+    "Here's the trick: strong acid would digest the organ otherwise.",
+    "It renews so fast because harsh juices break down old cells."
+   ],
+   "scenes": [
+    {
+     "caption": "4 days renew",
+     "seconds": 7
+    },
+    {
+     "caption": "Acid harshness",
+     "seconds": 7
+    },
+    {
+     "caption": "Fresh cells grow",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science facts",
+    "body"
+   ],
+   "facts": [
+    {
+     "claim": "stomach lining cells are replaced every 3 to 4 days due to harsh acid exposure",
+     "source": "https://www.loc.gov/everyday-science/why-does-the-stomach-not-digest-itself"
+    }
+   ],
+   "why_views": "viewers are fascinated by hidden body processes",
+   "subject": "body",
    "order": 4,
    "planned_date": "2027-01-03",
    "slot": "18:30",
-   "topic": "short-honey-badger-defend"
+   "topic": "short-stomach-cell-replace"
   },
   {
    "file": "queue/05-short-calendar-months.json",
@@ -2804,26 +2870,68 @@
    "topic": "short-ship-propellers"
   },
   {
-   "file": "queue/07-short-stomach-cell-replace.json",
-   "title": "Why do stomach cells replace themselves every 4 days?",
+   "file": "queue/07-short-hognose-snake-play-dead.json",
+   "title": "Why does the hognose snake roll over and play dead?",
    "status": "queued",
    "lines": [
-    "Why do stomach cells replace themselves every 4 days to stay healthy?",
-    "How? The lining grows new tissue constantly to heal tiny cuts.",
-    "Here's the trick: strong acid would digest the organ otherwise.",
-    "It renews so fast because harsh juices break down old cells."
+    "Why does the eastern hognose snake flip on its back for 15 minutes?",
+    "How? It rolls over and leaks foul musk.",
+    "Here's the trick: it plays dead so birds lose interest.",
+    "So predators walk away because rotting meals are ignored."
    ],
    "scenes": [
     {
-     "caption": "4 days renew",
+     "caption": "Flips on back",
      "seconds": 7
     },
     {
-     "caption": "Acid harshness",
+     "caption": "Leaks foul musk",
      "seconds": 7
     },
     {
-     "caption": "Fresh cells grow",
+     "caption": "Plays dead",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science facts",
+    "weird animal defense"
+   ],
+   "facts": [
+    {
+     "claim": "The hognose snake plays dead for up to 15 or 20 minutes when threatened.",
+     "source": "https://www.nps.gov/articles/eastern-hognose-snake.htm"
+    }
+   ],
+   "why_views": "Audiences are fascinated by bizarre survival tricks like playing dead.",
+   "subject": "weird animal defenses",
+   "order": 7,
+   "planned_date": "2027-01-05",
+   "slot": "12:00",
+   "topic": "short-hognose-snake-play-dead"
+  },
+  {
+   "file": "queue/08-short-goosebumps-skin.json",
+   "title": "Why does human skin grow 5 million tiny bumps?",
+   "status": "queued",
+   "lines": [
+    "Why does human skin form 5 million goosebumps in the cold?",
+    "How? Tiny muscles pull hair follicles upright.",
+    "Here's the trick: it traps a warm air layer.",
+    "So skin stays warm because trapped heat escapes slowly."
+   ],
+   "scenes": [
+    {
+     "caption": "5 million bumps",
+     "seconds": 7
+    },
+    {
+     "caption": "Tiny muscles pull",
+     "seconds": 7
+    },
+    {
+     "caption": "Traps warm air",
      "seconds": 7
     }
    ],
@@ -2834,58 +2942,16 @@
    ],
    "facts": [
     {
-     "claim": "stomach lining cells are replaced every 3 to 4 days due to harsh acid exposure",
-     "source": "https://www.loc.gov/everyday-science/why-does-the-stomach-not-digest-itself"
+     "claim": "Humans have about 5 million hair follicles that can trigger goosebumps.",
+     "source": "https://www.loc.gov/everyday-mysteries/item/why-do-we-get-goosebumps/"
     }
    ],
-   "why_views": "viewers are fascinated by hidden body processes",
+   "why_views": "People want to know why their own bodies react automatically to cold.",
    "subject": "body",
-   "order": 7,
-   "planned_date": "2027-01-05",
-   "slot": "12:00",
-   "topic": "short-stomach-cell-replace"
-  },
-  {
-   "file": "queue/08-short-shopping-cart-nest.json",
-   "title": "Why do shopping carts nest inside 20 others?",
-   "status": "queued",
-   "lines": [
-    "Why do shopping carts nest inside 20 others at the store?",
-    "How? The back wall swings up when another cart pushes in.",
-    "Here's the trick: tapered sides let metal frames slide closely together.",
-    "It nests so stores save floor space in crowded parking lots."
-   ],
-   "scenes": [
-    {
-     "caption": "20 carts fit",
-     "seconds": 7
-    },
-    {
-     "caption": "Swinging back wall",
-     "seconds": 7
-    },
-    {
-     "caption": "Saves floor space",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "why",
-    "science facts",
-    "everyday things"
-   ],
-   "facts": [
-    {
-     "claim": "nesting shopping carts were invented to save floor space by letting carts slide into each other",
-     "source": "https://www.smithsonianmag.com/innovation/history-shopping-cart-invention-sylvia-golawn-orla-watson-180962453/"
-    }
-   ],
-   "why_views": "viewers like engineering secrets behind normal tools",
-   "subject": "everyday things",
    "order": 8,
    "planned_date": "2027-01-05",
    "slot": "18:30",
-   "topic": "short-shopping-cart-nest"
+   "topic": "short-goosebumps-skin"
   },
   {
    "file": "queue/09-short-calendar-leap-year.json",
@@ -3214,6 +3280,123 @@
    "why_views": "nautical word origin, like port and starboard (1.3K)",
    "subject": "history",
    "topic": "dead-ship-knots"
+  },
+  {
+   "file": "reserve/dead-short-honey-badger-defend.json",
+   "title": "Why do honey badgers fight 6 lions at once?",
+   "status": "reserve",
+   "lines": [
+    "Why do honey badgers fight 6 lions at once and survive?",
+    "How? It has loose skin that lets it twist around and bite back.",
+    "Here's the trick: its thick hide stops teeth from reaching bone.",
+    "It wins because predators get tired of the fight and leave."
+   ],
+   "scenes": [
+    {
+     "caption": "6 lions attack",
+     "seconds": 7
+    },
+    {
+     "caption": "Loose thick skin",
+     "seconds": 7
+    },
+    {
+     "caption": "Predators leave",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science facts",
+    "weird animal defense"
+   ],
+   "facts": [
+    {
+     "claim": "honey badgers have loose, thick skin that allows them to turn around and bite attackers",
+     "source": "https://www.nationalgeographic.com/animals/mammals/facts/honey-badger"
+    }
+   ],
+   "why_views": "viewers love to see a small creature take on big predators",
+   "subject": "weird animal defenses",
+   "topic": "dead-short-honey-badger-defend"
+  },
+  {
+   "file": "reserve/dead-short-shopping-cart-nest.json",
+   "title": "Why do shopping carts nest inside 20 others?",
+   "status": "reserve",
+   "lines": [
+    "Why do shopping carts nest inside 20 others at the store?",
+    "How? The back wall swings up when another cart pushes in.",
+    "Here's the trick: tapered sides let metal frames slide closely together.",
+    "It nests so stores save floor space in crowded parking lots."
+   ],
+   "scenes": [
+    {
+     "caption": "20 carts fit",
+     "seconds": 7
+    },
+    {
+     "caption": "Swinging back wall",
+     "seconds": 7
+    },
+    {
+     "caption": "Saves floor space",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science facts",
+    "everyday things"
+   ],
+   "facts": [
+    {
+     "claim": "nesting shopping carts were invented to save floor space by letting carts slide into each other",
+     "source": "https://www.smithsonianmag.com/innovation/history-shopping-cart-invention-sylvia-golawn-orla-watson-180962453/"
+    }
+   ],
+   "why_views": "viewers like engineering secrets behind normal tools",
+   "subject": "everyday things",
+   "topic": "dead-short-shopping-cart-nest"
+  },
+  {
+   "file": "reserve/dead-short-traffic-light-red.json",
+   "title": "Why do traffic lights use 3 colors for drivers?",
+   "status": "reserve",
+   "lines": [
+    "Why do traffic lights use 3 colors to control city streets?",
+    "How? Red was picked for stop because it grabs attention fast.",
+    "Here's the trick: yellow came next because people needed warning time.",
+    "It uses green for go so drivers know the path is clear."
+   ],
+   "scenes": [
+    {
+     "caption": "3 colors used",
+     "seconds": 7
+    },
+    {
+     "caption": "Red means stop",
+     "seconds": 7
+    },
+    {
+     "caption": "Green means go",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science facts",
+    "everyday things"
+   ],
+   "facts": [
+    {
+     "claim": "traffic lights use red, yellow, and green, with red chosen for stop due to high visibility",
+     "source": "https://www.history.com/news/why-are-traffic-lights-red-yellow-and-green"
+    }
+   ],
+   "why_views": "viewers enjoy finding out the history of daily objects",
+   "subject": "everyday things",
+   "topic": "dead-short-traffic-light-red"
   },
   {
    "file": "reserve/dead-sixty-minutes.json",
@@ -4013,7 +4196,7 @@
   }
  ],
  "channel": {
-  "checked": "2027-01-01 18:25Z",
+  "checked": "2027-01-01 18:34Z",
   "source": "YouTube Data API + YouTube Analytics API",
   "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
   "subscribers": 32,
@@ -4037,7 +4220,7 @@
    "TCNaS3OJams": {
     "title": "How Does an Electric Eel Knock Out Fish Without Touching?",
     "published": "2026-12-31",
-    "privacy": "public",
+    "privacy": "private",
     "views": 70,
     "likes": 0,
     "comments": 0
