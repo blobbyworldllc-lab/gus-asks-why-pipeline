@@ -1,0 +1,86 @@
+{
+ "title": "How do peacock mantis shrimp see 12 colors?",
+ "description": "How do peacock mantis shrimp see 12 colors?\nNew why, every day. #Shorts #ScienceFacts",
+ "tags": [
+  "why",
+  "science facts",
+  "weird animal defense"
+ ],
+ "lines": [
+  "How do peacock mantis shrimp see 12 color channels to spot hidden prey?",
+  "How? Their complex eyes use specialized photoreceptors to process unique wavelengths.",
+  "Here's the trick, most animals only use 3 or 4 color channels to see the world.",
+  "They do this because seeing ultra-violet light helps them detect camouflaged enemies underwater."
+ ],
+ "subject": "weird animal defenses",
+ "why_views": "People are fascinated by superhuman biological senses in unusual animals.",
+ "facts": [
+  {
+   "claim": "Peacock mantis shrimp have eyes that can see 12 color channels, compared to just 3 in humans.",
+   "source": "https://www.nationalgeographic.com/animals/invertebrates/facts/peacock-mantis-shrimp"
+  }
+ ],
+ "story": {
+  "setup": 0,
+  "problem": 0,
+  "build_up": [
+   1
+  ],
+  "key_action": 2,
+  "reveal": 2,
+  "number": 0,
+  "payoff": 3,
+  "loop": true
+ },
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "mantis shrimp see 12 colors"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "complex eyes process wavelengths"
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "detect camouflaged enemies"
+  }
+ ],
+ "draw": {
+  "theme": "reef",
+  "hook": {
+   "emoji": "🦐",
+   "question": "HOW DO MANTIS SHRIMPS SEE?"
+  },
+  "middle": {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "👀",
+     "label": "COMPLEX EYES"
+    },
+    {
+     "emoji": "🔬",
+     "label": "PHOTORECEPTORS"
+    },
+    {
+     "emoji": "🌈",
+     "label": "PROCESS WAVELENGTHS"
+    }
+   ]
+  },
+  "payoff": {
+   "emoji": "🎨",
+   "answer": "MOST ANIMALS ONLY USE 3 OR 4 COLORS"
+  }
+ },
+ "stage_error": "LAYOUT PROBLEM: layout check failed in scene 1:g_stage at t=3.62s (video 8.70s): shrimp draw:mantis_shrimp [334,632-664,962] overlaps panel mantis_spring [347,339-652,645]",
+ "stage_tries": 3,
+ "narrator": {
+  "tts": "kokoro",
+  "voice": "af_heart"
+ }
+}

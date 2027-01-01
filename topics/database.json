@@ -1,11 +1,11 @@
 {
- "updated": "2027-01-01 16:28 ET",
+ "updated": "2027-01-01 16:43 ET",
  "counts": {
   "posted": 18,
   "held": 1,
   "deleted": 1,
-  "queued": 6,
-  "reserve": 53
+  "queued": 2,
+  "reserve": 58
  },
  "ideas": [
   {
@@ -268,75 +268,27 @@
    ]
   },
   {
-   "id": "short-photic-sneeze-sunlight",
-   "title": "Why Does Sunlight Make 25 Percent Of People Sneeze?",
+   "id": "short-human-nail-growth",
+   "title": "Why do human fingernails grow at 3 millimeters?",
    "status": "queued",
    "date": "2027-01-02",
    "video_id": "",
-   "why": "Sun-sneezing affects one quarter of the population and triggers instant personal recognition.",
+   "why": "Everyday bodily quirks give viewers an instant \"aha!\" moment.",
    "proof": "",
    "scripts": [
-    "queue/00b-short-photic-sneeze-sunlight.json"
+    "queue/00a-short-human-nail-growth.json"
    ]
   },
   {
-   "id": "short-three-banded-armadillo-ball",
-   "title": "Why Does The 3-Banded Armadillo Roll Into A Ball?",
+   "id": "short-peacock-mantis-vision",
+   "title": "How do peacock mantis shrimp see 12 colors?",
    "status": "queued",
    "date": "2027-01-02",
    "video_id": "",
-   "why": "Viewers love seeing an armored creature transform into an impenetrable puzzle sphere.",
+   "why": "People are fascinated by superhuman biological senses in unusual animals.",
    "proof": "",
    "scripts": [
-    "queue/00a-short-three-banded-armadillo-ball.json"
-   ]
-  },
-  {
-   "id": "short-chuckwalla-inflates-body",
-   "title": "Why Does The Chuckwalla Lizard Inflate By 50 Percent?",
-   "status": "queued",
-   "date": "2027-01-03",
-   "video_id": "",
-   "why": "The visual of a lizard puffing up like a balloon to jam itself into rock cracks hooks viewers instantly.",
-   "proof": "",
-   "scripts": [
-    "queue/04-short-chuckwalla-inflates-body.json"
-   ]
-  },
-  {
-   "id": "short-milk-jug-dimple",
-   "title": "Why Does A 1 Gallon Milk Jug Have A Round Dimple?",
-   "status": "queued",
-   "date": "2027-01-03",
-   "video_id": "",
-   "why": "Everyone handles milk jugs weekly without realizing the circular dent is an engineered safety valve.",
-   "proof": "",
-   "scripts": [
-    "queue/03-short-milk-jug-dimple.json"
-   ]
-  },
-  {
-   "id": "short-electrical-plug-holes",
-   "title": "Why Do Electrical Plugs Have 2 Holes In The Prongs?",
-   "status": "queued",
-   "date": "2027-01-04",
-   "video_id": "",
-   "why": "Viewers see power plugs every single day but rarely know the clever mechanical lock hidden inside the wall.",
-   "proof": "",
-   "scripts": [
-    "queue/06-short-electrical-plug-holes.json"
-   ]
-  },
-  {
-   "id": "short-eye-blind-spot",
-   "title": "Why Does Each Human Eye Have 1 Blind Spot?",
-   "status": "queued",
-   "date": "2027-01-04",
-   "video_id": "",
-   "why": "Discovering an invisible hole in your own eyesight provokes immediate curiosity and self-testing.",
-   "proof": "",
-   "scripts": [
-    "queue/05-short-eye-blind-spot.json"
+    "queue/00b-short-peacock-mantis-vision.json"
    ]
   },
   {
@@ -568,6 +520,18 @@
    ]
   },
   {
+   "id": "dead-short-chuckwalla-inflates-body",
+   "title": "Why Does The Chuckwalla Lizard Inflate By 50 Percent?",
+   "status": "reserve",
+   "date": "",
+   "video_id": "",
+   "why": "",
+   "proof": "",
+   "scripts": [
+    "reserve/dead-short-chuckwalla-inflates-body.json"
+   ]
+  },
+  {
    "id": "dead-short-click-beetle-jump",
    "title": "How Does The Click Beetle Jump 30 Centimeters?",
    "status": "reserve",
@@ -589,6 +553,30 @@
    "proof": "",
    "scripts": [
     "reserve/dead-short-cruise-ship-anchors.json"
+   ]
+  },
+  {
+   "id": "dead-short-electrical-plug-holes",
+   "title": "Why Do Electrical Plugs Have 2 Holes In The Prongs?",
+   "status": "reserve",
+   "date": "",
+   "video_id": "",
+   "why": "",
+   "proof": "",
+   "scripts": [
+    "reserve/dead-short-electrical-plug-holes.json"
+   ]
+  },
+  {
+   "id": "dead-short-eye-blind-spot",
+   "title": "Why Does Each Human Eye Have 1 Blind Spot?",
+   "status": "reserve",
+   "date": "",
+   "video_id": "",
+   "why": "",
+   "proof": "",
+   "scripts": [
+    "reserve/dead-short-eye-blind-spot.json"
    ]
   },
   {
@@ -661,6 +649,18 @@
    "proof": "",
    "scripts": [
     "reserve/dead-short-paper-match-tip.json"
+   ]
+  },
+  {
+   "id": "dead-short-photic-sneeze-sunlight",
+   "title": "Why Does Sunlight Make 25 Percent Of People Sneeze?",
+   "status": "reserve",
+   "date": "",
+   "video_id": "",
+   "why": "",
+   "proof": "",
+   "scripts": [
+    "reserve/dead-short-photic-sneeze-sunlight.json"
    ]
   },
   {
@@ -757,6 +757,18 @@
    "proof": "",
    "scripts": [
     "reserve/dead-short-submarine-ballast.json"
+   ]
+  },
+  {
+   "id": "dead-short-three-banded-armadillo-ball",
+   "title": "Why Does The 3-Banded Armadillo Roll Into A Ball?",
+   "status": "reserve",
+   "date": "",
+   "video_id": "",
+   "why": "",
+   "proof": "",
+   "scripts": [
+    "reserve/dead-short-three-banded-armadillo-ball.json"
    ]
   },
   {
@@ -1416,6 +1428,16 @@
    "scripts": []
   },
   {
+   "id": "short-chuckwalla-inflates-body",
+   "title": "",
+   "status": "new",
+   "date": "",
+   "video_id": "",
+   "why": "The visual of a lizard puffing up like a balloon to jam itself into rock cracks hooks viewers instantly.",
+   "proof": "",
+   "scripts": []
+  },
+  {
    "id": "short-click-beetle-jump",
    "title": "",
    "status": "new",
@@ -1432,6 +1454,26 @@
    "date": "",
    "video_id": "",
    "why": "Massive scale objects on water hold high visual curiosity.",
+   "proof": "",
+   "scripts": []
+  },
+  {
+   "id": "short-electrical-plug-holes",
+   "title": "",
+   "status": "new",
+   "date": "",
+   "video_id": "",
+   "why": "Viewers see power plugs every single day but rarely know the clever mechanical lock hidden inside the wall.",
+   "proof": "",
+   "scripts": []
+  },
+  {
+   "id": "short-eye-blind-spot",
+   "title": "",
+   "status": "new",
+   "date": "",
+   "video_id": "",
+   "why": "Discovering an invisible hole in your own eyesight provokes immediate curiosity and self-testing.",
    "proof": "",
    "scripts": []
   },
@@ -1486,12 +1528,32 @@
    "scripts": []
   },
   {
+   "id": "short-milk-jug-dimple",
+   "title": "",
+   "status": "new",
+   "date": "",
+   "video_id": "",
+   "why": "Everyone handles milk jugs weekly without realizing the circular dent is an engineered safety valve.",
+   "proof": "",
+   "scripts": []
+  },
+  {
    "id": "short-paper-match-tip",
    "title": "",
    "status": "new",
    "date": "",
    "video_id": "",
    "why": "Accidental or clever invention histories are viral favorites.",
+   "proof": "",
+   "scripts": []
+  },
+  {
+   "id": "short-photic-sneeze-sunlight",
+   "title": "",
+   "status": "new",
+   "date": "",
+   "video_id": "",
+   "why": "Sun-sneezing affects one quarter of the population and triggers instant personal recognition.",
    "proof": "",
    "scripts": []
   },
@@ -1572,6 +1634,16 @@
    "date": "",
    "video_id": "",
    "why": "How massive vessels control buoyancy is universally fascinating.",
+   "proof": "",
+   "scripts": []
+  },
+  {
+   "id": "short-three-banded-armadillo-ball",
+   "title": "",
+   "status": "new",
+   "date": "",
+   "video_id": "",
+   "why": "Viewers love seeing an armored creature transform into an impenetrable puzzle sphere.",
    "proof": "",
    "scripts": []
   },
@@ -3000,152 +3072,68 @@
    "views": 236
   },
   {
-   "file": "queue/00a-short-three-banded-armadillo-ball.json",
-   "title": "Why Does The 3-Banded Armadillo Roll Into A Ball?",
+   "file": "queue/00a-short-human-nail-growth.json",
+   "title": "Why do human fingernails grow at 3 millimeters?",
    "status": "queued",
    "lines": [
-    "Why does the 3-banded armadillo roll into a seamless armored ball when attacked?",
-    "How? It tucks its head and legs into loose armor pockets that other armadillo species lack.",
-    "Here's the trick: its triangular head shield locks flush against its tail armor like a puzzle.",
-    "It seals tight because hungry predators find zero exposed edges to pry the shell open."
+    "Why do human fingernails grow at 3 millimeters every month without stopping?",
+    "How? New keratin cells push older hardened cells outward from the nail matrix.",
+    "Here's the trick, blood vessels supply constant nutrients to keep the growth cycle active.",
+    "It works because fingernails evolved to protect sensitive fingertips from constant daily impacts."
    ],
    "scenes": [
     {
-     "caption": "Armadillo rolls tight ball",
+     "caption": "fingernails grow 3 millimeters monthly",
      "seconds": 7
     },
     {
-     "caption": "Armor pockets hide limbs",
+     "caption": "keratin cells push outward",
      "seconds": 7
     },
     {
-     "caption": "Head locks with tail",
+     "caption": "protects sensitive fingertips",
      "seconds": 7
     }
    ],
    "tags": [
     "why",
     "science facts",
-    "weird animal defense"
+    "body"
    ],
    "facts": [
     {
-     "claim": "The 3-banded armadillo is the only armadillo that rolls into an impenetrable sealed ball to protect its soft belly.",
-     "source": "https://ielc.libguides.com/sdzg/factsheets/three-banded-armadillo"
+     "claim": "Human fingernails grow at an average rate of about 3 millimeters per month.",
+     "source": "https://www.healthline.com/health/how-fast-do-nails-grow"
     }
    ],
-   "why_views": "Viewers love seeing an armored creature transform into an impenetrable puzzle sphere.",
-   "subject": "weird animal defenses",
+   "why_views": "Everyday bodily quirks give viewers an instant \"aha!\" moment.",
+   "subject": "body",
    "order": 1,
    "planned_date": "2027-01-02",
    "slot": "12:00",
-   "topic": "short-three-banded-armadillo-ball"
+   "topic": "short-human-nail-growth"
   },
   {
-   "file": "queue/00b-short-photic-sneeze-sunlight.json",
-   "title": "Why Does Sunlight Make 25 Percent Of People Sneeze?",
+   "file": "queue/00b-short-peacock-mantis-vision.json",
+   "title": "How do peacock mantis shrimp see 12 colors?",
    "status": "queued",
    "lines": [
-    "Why do 25 percent of humans sneeze when stepping into bright sunlight?",
-    "How? Your optic nerve carries a flood of electric signals from your bright retinas into your brainstem.",
-    "Here's the trick: the sneeze nerve runs right beside it, and the strong signal jumps tracks.",
-    "You sneeze because your brainstem accidentally mistakes bright sunlight for an irritated nose."
+    "How do peacock mantis shrimp see 12 color channels to spot hidden prey?",
+    "How? Their complex eyes use specialized photoreceptors to process unique wavelengths.",
+    "Here's the trick, most animals only use 3 or 4 color channels to see the world.",
+    "They do this because seeing ultra-violet light helps them detect camouflaged enemies underwater."
    ],
    "scenes": [
     {
-     "caption": "Sunlight causes sneezing",
+     "caption": "mantis shrimp see 12 colors",
      "seconds": 7
     },
     {
-     "caption": "Signals flood the brain",
+     "caption": "complex eyes process wavelengths",
      "seconds": 7
     },
     {
-     "caption": "Nerves cross signals over",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "why",
-    "science facts",
-    "body"
-   ],
-   "facts": [
-    {
-     "claim": "About 25 percent of people have the photic sneeze reflex, caused by crossed signals between the optic and trigeminal nerves.",
-     "source": "https://www.scientificamerican.com/article/why-does-bright-light-cau/"
-    }
-   ],
-   "why_views": "Sun-sneezing affects one quarter of the population and triggers instant personal recognition.",
-   "subject": "body",
-   "order": 2,
-   "planned_date": "2027-01-02",
-   "slot": "18:30",
-   "topic": "short-photic-sneeze-sunlight"
-  },
-  {
-   "file": "queue/03-short-milk-jug-dimple.json",
-   "title": "Why Does A 1 Gallon Milk Jug Have A Round Dimple?",
-   "status": "queued",
-   "lines": [
-    "Why does a 1 gallon milk jug have a deep circular dimple molded into its side?",
-    "How? When trapped spoiling milk builds gas pressure or a full jug hits the hard grocery floor, internal forces spike.",
-    "Here's the trick: that indented plastic circle pops outward like an emergency relief valve.",
-    "The dimple exists so the jug absorbs blunt shock without bursting open and flooding your floor."
-   ],
-   "scenes": [
-    {
-     "caption": "Milk jug side dimple",
-     "seconds": 7
-    },
-    {
-     "caption": "Pressure builds from drops",
-     "seconds": 7
-    },
-    {
-     "caption": "Circle pops outward safely",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "why",
-    "science facts",
-    "everyday things"
-   ],
-   "facts": [
-    {
-     "claim": "A standard 1 gallon plastic milk jug features a circular dimple designed to pop outward to absorb shock and prevent ruptures.",
-     "source": "https://www.mcgill.ca/oss/article/general-science/why-does-milk-jug-have-dimple"
-    }
-   ],
-   "why_views": "Everyone handles milk jugs weekly without realizing the circular dent is an engineered safety valve.",
-   "subject": "everyday things",
-   "order": 3,
-   "planned_date": "2027-01-03",
-   "slot": "12:00",
-   "topic": "short-milk-jug-dimple"
-  },
-  {
-   "file": "queue/04-short-chuckwalla-inflates-body.json",
-   "title": "Why Does The Chuckwalla Lizard Inflate By 50 Percent?",
-   "status": "queued",
-   "lines": [
-    "Why does the desert chuckwalla inflate its body by 50 percent inside narrow rock cracks?",
-    "How? It scampers into a tight stone crevice and rapidly swallows air to puff up its lungs.",
-    "Here's the trick: its expanding coarse scales wedge hard against the rocks, locking it in place.",
-    "It puffs up because predators cannot generate enough grip to pull it out of the stone."
-   ],
-   "scenes": [
-    {
-     "caption": "Chuckwalla inflates body",
-     "seconds": 7
-    },
-    {
-     "caption": "Swallows air in crack",
-     "seconds": 7
-    },
-    {
-     "caption": "Scales lock on stone",
+     "caption": "detect camouflaged enemies",
      "seconds": 7
     }
    ],
@@ -3156,100 +3144,16 @@
    ],
    "facts": [
     {
-     "claim": "When threatened, the chuckwalla inflates its body by up to 50 percent with air to wedge itself into rock crevices.",
-     "source": "https://www.nps.gov/jotr/learn/nature/chuckwalla.htm"
+     "claim": "Peacock mantis shrimp have eyes that can see 12 color channels, compared to just 3 in humans.",
+     "source": "https://www.nationalgeographic.com/animals/invertebrates/facts/peacock-mantis-shrimp"
     }
    ],
-   "why_views": "The visual of a lizard puffing up like a balloon to jam itself into rock cracks hooks viewers instantly.",
+   "why_views": "People are fascinated by superhuman biological senses in unusual animals.",
    "subject": "weird animal defenses",
-   "order": 4,
-   "planned_date": "2027-01-03",
+   "order": 2,
+   "planned_date": "2027-01-02",
    "slot": "18:30",
-   "topic": "short-chuckwalla-inflates-body"
-  },
-  {
-   "file": "queue/05-short-eye-blind-spot.json",
-   "title": "Why Does Each Human Eye Have 1 Blind Spot?",
-   "status": "queued",
-   "lines": [
-    "Why does each human eye have 1 blind spot where you cannot see anything?",
-    "How? Your retina needs light sensors to build pictures, but where the optic nerve exits, zero sensors exist.",
-    "Here's the trick: your brain automatically samples neighboring patterns and paints across the empty gap.",
-    "You never notice it because your brain seamlessly fills the missing view in real time."
-   ],
-   "scenes": [
-    {
-     "caption": "Eye has blind spot",
-     "seconds": 7
-    },
-    {
-     "caption": "Zero sensors at nerve",
-     "seconds": 7
-    },
-    {
-     "caption": "Brain paints the gap",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "why",
-    "science facts",
-    "body"
-   ],
-   "facts": [
-    {
-     "claim": "Each human eye has 1 blind spot located where the optic nerve passes through the retina, lacking photoreceptors.",
-     "source": "https://my.clevelandclinic.org/health/body/blind-spot"
-    }
-   ],
-   "why_views": "Discovering an invisible hole in your own eyesight provokes immediate curiosity and self-testing.",
-   "subject": "body",
-   "order": 5,
-   "planned_date": "2027-01-04",
-   "slot": "12:00",
-   "topic": "short-eye-blind-spot"
-  },
-  {
-   "file": "queue/06-short-electrical-plug-holes.json",
-   "title": "Why Do Electrical Plugs Have 2 Holes In The Prongs?",
-   "status": "queued",
-   "lines": [
-    "Why do electrical wall plugs have 2 small holes stamped through their metal prongs?",
-    "How? When you slide the plug into the wall, springy metal contact bars press against both prongs.",
-    "Here's the trick: little rounded bumps inside the outlet snap directly into those two holes.",
-    "The prongs have holes because they lock the connection securely so the plug never slips out loose."
-   ],
-   "scenes": [
-    {
-     "caption": "Plugs have two holes",
-     "seconds": 7
-    },
-    {
-     "caption": "Spring contacts press prongs",
-     "seconds": 7
-    },
-    {
-     "caption": "Bumps snap into holes",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "why",
-    "science facts",
-    "everyday things"
-   ],
-   "facts": [
-    {
-     "claim": "Type A and B electrical plugs have 2 holes in their prongs that engage with spring-loaded nubs inside the socket to prevent slipping.",
-     "source": "https://www.mentalfloss.com/article/503468/why-are-there-holes-plug-prongs"
-    }
-   ],
-   "why_views": "Viewers see power plugs every single day but rarely know the clever mechanical lock hidden inside the wall.",
-   "subject": "everyday things",
-   "order": 6,
-   "planned_date": "2027-01-04",
-   "slot": "18:30",
-   "topic": "short-electrical-plug-holes"
+   "topic": "short-peacock-mantis-vision"
   },
   {
    "file": "reserve/dead-axolotl-regrow.json",
@@ -3939,6 +3843,45 @@
    "topic": "dead-short-cargo-ship-plimsoll-line"
   },
   {
+   "file": "reserve/dead-short-chuckwalla-inflates-body.json",
+   "title": "Why Does The Chuckwalla Lizard Inflate By 50 Percent?",
+   "status": "reserve",
+   "lines": [
+    "Why does the desert chuckwalla inflate its body by 50 percent inside narrow rock cracks?",
+    "How? It scampers into a tight stone crevice and rapidly swallows air to puff up its lungs.",
+    "Here's the trick: its expanding coarse scales wedge hard against the rocks, locking it in place.",
+    "It puffs up because predators cannot generate enough grip to pull it out of the stone."
+   ],
+   "scenes": [
+    {
+     "caption": "Chuckwalla inflates body",
+     "seconds": 7
+    },
+    {
+     "caption": "Swallows air in crack",
+     "seconds": 7
+    },
+    {
+     "caption": "Scales lock on stone",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science facts",
+    "weird animal defense"
+   ],
+   "facts": [
+    {
+     "claim": "When threatened, the chuckwalla inflates its body by up to 50 percent with air to wedge itself into rock crevices.",
+     "source": "https://www.nps.gov/jotr/learn/nature/chuckwalla.htm"
+    }
+   ],
+   "why_views": "The visual of a lizard puffing up like a balloon to jam itself into rock cracks hooks viewers instantly.",
+   "subject": "weird animal defenses",
+   "topic": "dead-short-chuckwalla-inflates-body"
+  },
+  {
    "file": "reserve/dead-short-click-beetle-jump.json",
    "title": "How Does The Click Beetle Jump 30 Centimeters?",
    "status": "reserve",
@@ -4015,6 +3958,84 @@
    "why_views": "Massive scale objects on water hold high visual curiosity.",
    "subject": "ships",
    "topic": "dead-short-cruise-ship-anchors"
+  },
+  {
+   "file": "reserve/dead-short-electrical-plug-holes.json",
+   "title": "Why Do Electrical Plugs Have 2 Holes In The Prongs?",
+   "status": "reserve",
+   "lines": [
+    "Why do electrical wall plugs have 2 small holes stamped through their metal prongs?",
+    "How? When you slide the plug into the wall, springy metal contact bars press against both prongs.",
+    "Here's the trick: little rounded bumps inside the outlet snap directly into those two holes.",
+    "The prongs have holes because they lock the connection securely so the plug never slips out loose."
+   ],
+   "scenes": [
+    {
+     "caption": "Plugs have two holes",
+     "seconds": 7
+    },
+    {
+     "caption": "Spring contacts press prongs",
+     "seconds": 7
+    },
+    {
+     "caption": "Bumps snap into holes",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science facts",
+    "everyday things"
+   ],
+   "facts": [
+    {
+     "claim": "Type A and B electrical plugs have 2 holes in their prongs that engage with spring-loaded nubs inside the socket to prevent slipping.",
+     "source": "https://www.mentalfloss.com/article/503468/why-are-there-holes-plug-prongs"
+    }
+   ],
+   "why_views": "Viewers see power plugs every single day but rarely know the clever mechanical lock hidden inside the wall.",
+   "subject": "everyday things",
+   "topic": "dead-short-electrical-plug-holes"
+  },
+  {
+   "file": "reserve/dead-short-eye-blind-spot.json",
+   "title": "Why Does Each Human Eye Have 1 Blind Spot?",
+   "status": "reserve",
+   "lines": [
+    "Why does each human eye have 1 blind spot where you cannot see anything?",
+    "How? Your retina needs light sensors to build pictures, but where the optic nerve exits, zero sensors exist.",
+    "Here's the trick: your brain automatically samples neighboring patterns and paints across the empty gap.",
+    "You never notice it because your brain seamlessly fills the missing view in real time."
+   ],
+   "scenes": [
+    {
+     "caption": "Eye has blind spot",
+     "seconds": 7
+    },
+    {
+     "caption": "Zero sensors at nerve",
+     "seconds": 7
+    },
+    {
+     "caption": "Brain paints the gap",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science facts",
+    "body"
+   ],
+   "facts": [
+    {
+     "claim": "Each human eye has 1 blind spot located where the optic nerve passes through the retina, lacking photoreceptors.",
+     "source": "https://my.clevelandclinic.org/health/body/blind-spot"
+    }
+   ],
+   "why_views": "Discovering an invisible hole in your own eyesight provokes immediate curiosity and self-testing.",
+   "subject": "body",
+   "topic": "dead-short-eye-blind-spot"
   },
   {
    "file": "reserve/dead-short-eye-floaters-shadows.json",
@@ -4249,6 +4270,45 @@
    "why_views": "Accidental or clever invention histories are viral favorites.",
    "subject": "inventions",
    "topic": "dead-short-paper-match-tip"
+  },
+  {
+   "file": "reserve/dead-short-photic-sneeze-sunlight.json",
+   "title": "Why Does Sunlight Make 25 Percent Of People Sneeze?",
+   "status": "reserve",
+   "lines": [
+    "Why do 25 percent of humans sneeze when stepping into bright sunlight?",
+    "How? Your optic nerve carries a flood of electric signals from your bright retinas into your brainstem.",
+    "Here's the trick: the sneeze nerve runs right beside it, and the strong signal jumps tracks.",
+    "You sneeze because your brainstem accidentally mistakes bright sunlight for an irritated nose."
+   ],
+   "scenes": [
+    {
+     "caption": "Sunlight causes sneezing",
+     "seconds": 7
+    },
+    {
+     "caption": "Signals flood the brain",
+     "seconds": 7
+    },
+    {
+     "caption": "Nerves cross signals over",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science facts",
+    "body"
+   ],
+   "facts": [
+    {
+     "claim": "About 25 percent of people have the photic sneeze reflex, caused by crossed signals between the optic and trigeminal nerves.",
+     "source": "https://www.scientificamerican.com/article/why-does-bright-light-cau/"
+    }
+   ],
+   "why_views": "Sun-sneezing affects one quarter of the population and triggers instant personal recognition.",
+   "subject": "body",
+   "topic": "dead-short-photic-sneeze-sunlight"
   },
   {
    "file": "reserve/dead-short-porcupine-quills.json",
@@ -4561,6 +4621,45 @@
    "why_views": "How massive vessels control buoyancy is universally fascinating.",
    "subject": "ships",
    "topic": "dead-short-submarine-ballast"
+  },
+  {
+   "file": "reserve/dead-short-three-banded-armadillo-ball.json",
+   "title": "Why Does The 3-Banded Armadillo Roll Into A Ball?",
+   "status": "reserve",
+   "lines": [
+    "Why does the 3-banded armadillo roll into a seamless armored ball when attacked?",
+    "How? It tucks its head and legs into loose armor pockets that other armadillo species lack.",
+    "Here's the trick: its triangular head shield locks flush against its tail armor like a puzzle.",
+    "It seals tight because hungry predators find zero exposed edges to pry the shell open."
+   ],
+   "scenes": [
+    {
+     "caption": "Armadillo rolls tight ball",
+     "seconds": 7
+    },
+    {
+     "caption": "Armor pockets hide limbs",
+     "seconds": 7
+    },
+    {
+     "caption": "Head locks with tail",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science facts",
+    "weird animal defense"
+   ],
+   "facts": [
+    {
+     "claim": "The 3-banded armadillo is the only armadillo that rolls into an impenetrable sealed ball to protect its soft belly.",
+     "source": "https://ielc.libguides.com/sdzg/factsheets/three-banded-armadillo"
+    }
+   ],
+   "why_views": "Viewers love seeing an armored creature transform into an impenetrable puzzle sphere.",
+   "subject": "weird animal defenses",
+   "topic": "dead-short-three-banded-armadillo-ball"
   },
   {
    "file": "reserve/dead-short-traffic-light-red.json",
@@ -5193,7 +5292,7 @@
   }
  ],
  "channel": {
-  "checked": "2027-01-01 21:20Z",
+  "checked": "2027-01-01 21:38Z",
   "source": "YouTube Data API + YouTube Analytics API",
   "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
   "subscribers": 32,

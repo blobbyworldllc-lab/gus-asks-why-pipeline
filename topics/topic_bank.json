@@ -513,6 +513,18 @@
    "pattern": "everyday things",
    "why": "Viewers see power plugs every single day but rarely know the clever mechanical lock hidden inside the wall.",
    "by": "refill"
+  },
+  {
+   "id": "short-peacock-mantis-vision",
+   "pattern": "weird animal defenses",
+   "why": "People are fascinated by superhuman biological senses in unusual animals.",
+   "by": "refill"
+  },
+  {
+   "id": "short-human-nail-growth",
+   "pattern": "body",
+   "why": "Everyday bodily quirks give viewers an instant \"aha!\" moment.",
+   "by": "refill"
   }
  ],
  "blocked": [

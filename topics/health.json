@@ -1,10 +1,10 @@
 {
- "updated": "2027-01-01T21:28Z",
+ "updated": "2027-01-01T21:43Z",
  "heartbeat": {
-  "updated": "2027-01-01T21:28Z",
+  "updated": "2027-01-01T21:43Z",
   "state": "ok",
   "last_public": "2026-12-31T23:30Z",
-  "hours_since_last_public": 22.0,
+  "hours_since_last_public": 22.2,
   "next_scheduled": null,
   "rule": "stale = no Short public in 36 h and none scheduled in the next 24 h: dispatch auto_short.yml"
  },
@@ -20,7 +20,7 @@
   },
   "fixes": [
    "posting: 4 Shorts in the last 3 days (6 expected). Auto: a failing script is set aside and the next one built (claude_inbox.run_with_retry); a late run moves to the next slot.",
-   "queue: 6 scripts. Auto: topics/refill.py writes more at the next daily run.",
+   "queue: 2 scripts. Auto: topics/refill.py writes more at the next daily run.",
    "ALERT ready: only 0 Short(s) ready to post (0 days); the daily run is writing, drawing and reviewing more, free",
    "views: -31.6% (258 vs 377 median views). Auto: ranking drops losing topics, experiments test one factor in 5.",
    "data: % watched not pulled. OWNER: one YouTube sign-in with the analytics permission."

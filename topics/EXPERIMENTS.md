@@ -57,4 +57,4 @@ Scored Shorts: 57. Retention: needs re-sign-in: channel key lacks yt-analytics.r
 ## Next Shorts
 - Short 21: best arms -> length=medium, hook=do you know question, title=why, voice=af_heart
 - Short 22: best arms -> length=medium, hook=do you know question, title=why, voice=af_heart
-- Queued first: short-three-banded-armadillo-ball, short-photic-sneeze-sunlight
+- Queued first: short-human-nail-growth, short-peacock-mantis-vision
