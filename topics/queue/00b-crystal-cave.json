@@ -53,5 +53,9 @@
    "answer": "CAVE OF THE CRYSTALS"
   }
  },
- "draw_source": "autoplan"
+ "draw_source": "autoplan",
+ "narrator": {
+  "tts": "kokoro",
+  "voice": "af_heart"
+ }
 }
