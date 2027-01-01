@@ -1,0 +1,78 @@
+{
+ "title": "How Does The Click Beetle Jump 30 Centimeters?",
+ "description": "How Does The Click Beetle Jump 30 Centimeters?\nNew why, every day. #Shorts #ScienceFacts",
+ "tags": [
+  "why",
+  "science facts",
+  "weird animal defense"
+ ],
+ "lines": [
+  "How does a 2-centimeter click beetle escape hungry predators by launching 30 centimeters into the air?",
+  "How? It arches its body backward to lock a chest spine into a small groove underneath.",
+  "Here's the trick: the lock suddenly slips, snapping the spine forward like a released catapult.",
+  "The beetle flips into the sky because the sudden snap releases explosive kinetic energy instantly."
+ ],
+ "subject": "weird animal defenses",
+ "why_views": "A beetle that catapults itself high into the air with a loud snap without using its legs surprises viewers.",
+ "facts": [
+  {
+   "claim": "Click beetles measure around 2 cm and can launch themselves around 30 cm into the air using a thoracic latching mechanism.",
+   "source": "https://en.wikipedia.org/wiki/Click_beetle"
+  }
+ ],
+ "story": {
+  "setup": 0,
+  "problem": 0,
+  "build_up": [
+   1
+  ],
+  "key_action": 2,
+  "reveal": 2,
+  "number": 0,
+  "payoff": 3,
+  "loop": true
+ },
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "How jump 30 centimeters?"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "Locks spine into groove"
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "Spine snaps like catapult"
+  }
+ ],
+ "draw": {
+  "theme": "forest",
+  "hook": {
+   "emoji": "🪲",
+   "question": "HOW DOES BEETLE LAUNCH UP?"
+  },
+  "middle": {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "🔄",
+     "label": "ARCHES BACK"
+    },
+    {
+     "emoji": "🔓",
+     "label": "LOCK SLIPS"
+    }
+   ]
+  },
+  "payoff": {
+   "emoji": "🚀",
+   "answer": "SNAP RELEASES EXPLOSIVE KINETIC ENERGY"
+  }
+ },
+ "stage_error": "ValueError: g_stage: scene 1 beat 1: unknown pose 'up'",
+ "stage_tries": 2
+}

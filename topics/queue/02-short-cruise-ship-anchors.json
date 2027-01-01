@@ -77,5 +77,6 @@
   "tts": "kokoro",
   "voice": "af_heart"
  },
- "stage_error": "no answer: AttributeError: module 'numpy' has no attribute 'array'"
+ "stage_error": "ValueError: g_stage: scene 1 beat 2 (drop): no actor 'sand' to carry",
+ "stage_tries": 2
 }

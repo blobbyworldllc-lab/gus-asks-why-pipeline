@@ -68,5 +68,6 @@
    "answer": "TRAPS WARM AIR LAYER"
   }
  },
- "stage_error": "no answer: AttributeError: module 'numpy' has no attribute 'array'"
+ "stage_error": "ValueError: g_stage: characters bob or jump in place instead of acting (2 times; at most 1): scene 0: kid hops in place on 'skin'; scene 1: kid hops in place on 'pull'. Give each line a real action (owner: \"the characters are jumping and not doing anything useful\")",
+ "stage_tries": 2
 }

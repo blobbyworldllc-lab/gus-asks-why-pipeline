@@ -73,5 +73,6 @@
    "answer": "ATTACKERS LEAVE IT ALONE"
   }
  },
- "stage_error": "no answer: AttributeError: module 'numpy' has no attribute 'array'"
+ "stage_error": "no answer: AttributeError: 'list' object has no attribute 'get'",
+ "stage_tries": 1
 }

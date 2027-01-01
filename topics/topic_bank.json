@@ -417,6 +417,42 @@
    "pattern": "body",
    "why": "People want to know why their own bodies react automatically to cold.",
    "by": "refill"
+  },
+  {
+   "id": "short-boxer-crab-anemones",
+   "pattern": "weird animal defenses",
+   "why": "A tiny crab wielding living venomous boxing gloves to fight off predators is instantly fascinating.",
+   "by": "refill"
+  },
+  {
+   "id": "short-click-beetle-jump",
+   "pattern": "weird animal defenses",
+   "why": "A beetle that catapults itself high into the air with a loud snap without using its legs surprises viewers.",
+   "by": "refill"
+  },
+  {
+   "id": "short-eye-floaters-shadows",
+   "pattern": "body",
+   "why": "Almost everyone has noticed transparent floating squiggles drifting across their vision when looking at a blue sky.",
+   "by": "refill"
+  },
+  {
+   "id": "short-bic-pen-cap-hole",
+   "pattern": "everyday things",
+   "why": "Reveals a life-saving safety feature hidden in plain sight on the world's most chewed office item.",
+   "by": "refill"
+  },
+  {
+   "id": "short-ship-hull-zinc-blocks",
+   "pattern": "ships",
+   "why": "The clever chemistry trick shipbuilders use to stop multi-million-dollar steel hulls from dissolving in the ocean.",
+   "by": "refill"
+  },
+  {
+   "id": "short-cargo-ship-plimsoll-line",
+   "pattern": "ships",
+   "why": "The painted gauge on every cargo vessel has a dark origin that saved countless sailors from sinking.",
+   "by": "refill"
   }
  ],
  "blocked": [

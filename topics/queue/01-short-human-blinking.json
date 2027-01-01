@@ -77,5 +77,6 @@
   "tts": "kokoro",
   "voice": "af_heart"
  },
- "stage_error": "no answer: AttributeError: module 'numpy' has no attribute 'array'"
+ "stage_error": "ValueError: g_stage: characters bob or jump in place instead of acting (2 times; at most 1): scene 0: kid hops in place on 'eyes'; scene 1: kid hops in place on 'eyelids'. Give each line a real action (owner: \"the characters are jumping and not doing anything useful\")",
+ "stage_tries": 2
 }

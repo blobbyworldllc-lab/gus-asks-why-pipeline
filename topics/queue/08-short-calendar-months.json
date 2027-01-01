@@ -73,5 +73,6 @@
    "answer": "12 MOON CYCLES MATCH SOLAR YEAR"
   }
  },
- "stage_error": "no answer: AttributeError: module 'numpy' has no attribute 'array'"
+ "stage_error": "ValueError: g_stage: characters bob or jump in place instead of acting (2 times; at most 1): scene 0: calendar hops in place on 'calendar'; scene 1: moon hops in place on 'tracked'. Give each line a real action (owner: \"the characters are jumping and not doing anything useful\")",
+ "stage_tries": 2
 }

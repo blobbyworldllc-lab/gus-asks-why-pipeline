@@ -1,5 +1,5 @@
 {
- "checked": "2027-01-01 18:34Z",
+ "checked": "2027-01-01 18:42Z",
  "source": "YouTube Data API + YouTube Analytics API",
  "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
  "subscribers": 32,
@@ -8,7 +8,7 @@
    "title": "Why Does an Octopus Squirt Ink?",
    "published": "2026-12-31",
    "privacy": "public",
-   "views": 230,
+   "views": 235,
    "likes": 1,
    "comments": 0
   },
@@ -48,7 +48,7 @@
    "title": "Why do hungry predators leave the skunk alone?",
    "published": "2026-12-30",
    "privacy": "public",
-   "views": 382,
+   "views": 373,
    "likes": 3,
    "comments": 0
   },

@@ -1,0 +1,78 @@
+{
+ "title": "Why Do Cargo Ships Paint 6 Mystery Lines On The Hull?",
+ "description": "Why Do Cargo Ships Paint 6 Mystery Lines On The Hull?\nNew why, every day. #Shorts #ScienceFacts",
+ "tags": [
+  "why",
+  "science facts",
+  "ships"
+ ],
+ "lines": [
+  "Why do massive cargo ships paint 6 horizontal reference lines called a Plimsoll mark on their hulls?",
+  "How? A ship floats higher or lower depending on the temperature and salt level of the sea.",
+  "But warm fresh water is much less dense than cold salty ocean water.",
+  "Harbor inspectors check the marks so ships do not sink from carrying too much heavy cargo."
+ ],
+ "subject": "ships",
+ "why_views": "The painted gauge on every cargo vessel has a dark origin that saved countless sailors from sinking.",
+ "facts": [
+  {
+   "claim": "A Plimsoll line typically features 6 specific loading marks (Tropical, Summer, Winter, Fresh, Tropical Fresh, Winter North Atlantic) to prevent overloading.",
+   "source": "https://en.wikipedia.org/wiki/Waterline"
+  }
+ ],
+ "story": {
+  "setup": 0,
+  "problem": 0,
+  "build_up": [
+   1
+  ],
+  "key_action": 2,
+  "reveal": 2,
+  "number": 0,
+  "payoff": 3,
+  "loop": true
+ },
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "Why paint 6 lines?"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "Water density changes buoyancy"
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "Fresh water floats lower"
+  }
+ ],
+ "draw": {
+  "theme": "ocean",
+  "hook": {
+   "emoji": "🚢",
+   "question": "WHY PAINT 6 LINES ON HULL?"
+  },
+  "middle": {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "🌡️",
+     "label": "TEMPERATURE"
+    },
+    {
+     "emoji": "💧",
+     "label": "WATER DENSITY"
+    }
+   ]
+  },
+  "payoff": {
+   "emoji": "⚓",
+   "answer": "INSPECTORS CHECK SO SHIPS DO NOT SINK"
+  }
+ },
+ "stage_error": "ValueError: g_stage: scene 0 beat 2: unknown pose 'tilt'",
+ "stage_tries": 2
+}

@@ -1,0 +1,58 @@
+{
+ "title": "Why Does Every BIC Pen Cap Have A 4-Millimeter Hole?",
+ "description": "Why Does Every BIC Pen Cap Have A 4-Millimeter Hole?\nNew why, every day. #Shorts #ScienceFacts",
+ "tags": [
+  "why",
+  "science facts",
+  "everyday things"
+ ],
+ "lines": [
+  "Why does every classic BIC pen cap have a 4-millimeter hole drilled through the very top?",
+  "How? Millions of students and office workers chew on pen caps every single day.",
+  "Here's the trick: if someone accidentally swallows the cap, it can lodge tightly in their windpipe.",
+  "Pen makers put the hole there so air can still pass through the swallowed cap until doctors arrive."
+ ],
+ "subject": "everyday things",
+ "why_views": "Reveals a life-saving safety feature hidden in plain sight on the world's most chewed office item.",
+ "facts": [
+  {
+   "claim": "BIC and safety standards require a hole roughly 4 mm wide in pen caps to maintain an airway if inhaled.",
+   "source": "https://www.bicworld.com/en/our-products/stationery"
+  }
+ ],
+ "story": {
+  "setup": 0,
+  "problem": 0,
+  "build_up": [
+   1
+  ],
+  "key_action": 2,
+  "reveal": 2,
+  "number": 0,
+  "payoff": 3,
+  "loop": true
+ },
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "Why pen cap hole?"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "People chew pen caps"
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "Caps can block windpipes"
+  }
+ ],
+ "stage_error": "ValueError: need 3 narration lines, got 4",
+ "stage_tries": 2,
+ "narrator": {
+  "tts": "kokoro",
+  "voice": "af_heart"
+ }
+}

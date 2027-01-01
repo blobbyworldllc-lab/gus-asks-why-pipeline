@@ -1,0 +1,54 @@
+{
+ "title": "Why Does The Boxer Crab Hold 2 Sea Anemones?",
+ "description": "Why Does The Boxer Crab Hold 2 Sea Anemones?\nNew why, every day. #Shorts #ScienceFacts",
+ "tags": [
+  "why",
+  "science facts",
+  "weird animal defense"
+ ],
+ "lines": [
+  "Why does the 1-inch boxer crab carry 2 living sea anemones in its front claws?",
+  "How? It grips the tiny anemones tight and punches them outward whenever a hungry fish swims close.",
+  "Here's the trick: the crab doesn't sting the predator itself, but the anemone's stinging tentacles pack painful venom.",
+  "Predators immediately swim away because the anemones act like electric boxing gloves right in their faces."
+ ],
+ "subject": "weird animal defenses",
+ "why_views": "A tiny crab wielding living venomous boxing gloves to fight off predators is instantly fascinating.",
+ "facts": [
+  {
+   "claim": "Boxer crabs (Lybia tessellata) grow to about 1 inch (2.5 cm) and hold two living sea anemones in their claws for defense.",
+   "source": "https://en.wikipedia.org/wiki/Lybia_tessellata"
+  }
+ ],
+ "story": {
+  "setup": 0,
+  "problem": 0,
+  "build_up": [
+   1
+  ],
+  "key_action": 2,
+  "reveal": 2,
+  "number": 0,
+  "payoff": 3,
+  "loop": true
+ },
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "Why hold 2 sea anemones?"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "Punches them at predators"
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "Anemones pack painful venom"
+  }
+ ],
+ "stage_error": "ValueError: need 3 narration lines, got 4",
+ "stage_tries": 2
+}

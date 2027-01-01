@@ -1,0 +1,80 @@
+{
+ "title": "Why Do Steel Ships Bolt 50 Zinc Blocks Under Water?",
+ "description": "Why Do Steel Ships Bolt 50 Zinc Blocks Under Water?\nNew why, every day. #Shorts #ScienceFacts",
+ "tags": [
+  "why",
+  "science facts",
+  "ships"
+ ],
+ "lines": [
+  "Why do shipbuilders bolt 50 blocks of raw zinc metal onto the steel hull of a ship?",
+  "How? Saltwater acts as an electrical conductor, attacking submerged metal through a chemical reaction called galvanic corrosion.",
+  "Here's the trick: zinc gives up its electrons much faster than the steel hull around it.",
+  "The steel never rusts away because the saltwater attacks and dissolves the sacrificial zinc blocks first."
+ ],
+ "subject": "ships",
+ "why_views": "The clever chemistry trick shipbuilders use to stop multi-million-dollar steel hulls from dissolving in the ocean.",
+ "facts": [
+  {
+   "claim": "Sacrificial zinc anodes (often dozens of blocks) are bolted to ship hulls to protect the steel hull from galvanic corrosion in seawater.",
+   "source": "https://en.wikipedia.org/wiki/Galvanic_anode"
+  }
+ ],
+ "story": {
+  "setup": 0,
+  "problem": 0,
+  "build_up": [
+   1
+  ],
+  "key_action": 2,
+  "reveal": 2,
+  "number": 0,
+  "payoff": 3,
+  "loop": true
+ },
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "Why zinc on ships?"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "Saltwater corrodes steel hulls"
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "Zinc gives electrons faster"
+  }
+ ],
+ "draw": {
+  "theme": "ocean",
+  "hook": {
+   "emoji": "🚢",
+   "question": "WHY BOLT ZINC ON SHIPS?"
+  },
+  "middle": {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "🌊",
+     "label": "SALTWATER"
+    },
+    {
+     "emoji": "⚡",
+     "label": "CORROSION"
+    }
+   ]
+  },
+  "payoff": {
+   "emoji": "🛡️",
+   "answer": "SALTWATER DISSOLVES ZINC FIRST"
+  }
+ },
+ "narrator": {
+  "tts": "kokoro",
+  "voice": "af_heart"
+ }
+}

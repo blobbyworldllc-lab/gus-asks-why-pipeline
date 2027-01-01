@@ -73,5 +73,6 @@
    "answer": "STRONG ACID WOULD DIGEST ORGAN"
   }
  },
- "stage_error": "no answer: AttributeError: module 'numpy' has no attribute 'array'"
+ "stage_error": "ValueError: g_stage: characters bob or jump in place instead of acting (4 times; at most 1): scene 0: stomach hops in place on 'cells'; scene 0: stomach hops in place on 'healthy'; scene 1: stomach hops in place on 'grows'; scene 3: stomach hops in place on 'renews'. Give each line a real action (ow",
+ "stage_tries": 1
 }

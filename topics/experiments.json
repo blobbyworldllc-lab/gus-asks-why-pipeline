@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01 18:35Z",
+ "updated": "2027-01-01 18:58Z",
  "scored_shorts": 57,
  "alarm": {
   "state": "ALARM: views down",
@@ -16,7 +16,7 @@
    },
    "18:30": {
     "n": 8,
-    "median": 0.738,
+    "median": 0.752,
     "status": "retired"
    }
   },
@@ -33,7 +33,7 @@
    },
    "long": {
     "n": 4,
-    "median": 1.588,
+    "median": 1.594,
     "status": "retired"
    }
   },
@@ -45,7 +45,7 @@
    },
    "direct question": {
     "n": 3,
-    "median": 0.8,
+    "median": 0.811,
     "status": "live"
    },
    "fact first, then question": {
@@ -99,7 +99,7 @@
    },
    "food": {
     "n": 3,
-    "median": 0.675,
+    "median": 0.692,
     "status": "live"
    },
    "body": {
@@ -139,14 +139,14 @@
    },
    "other": {
     "n": 2,
-    "median": 0.896,
+    "median": 0.881,
     "status": "live"
    }
   },
   "voice": {
    "af_heart": {
     "n": 14,
-    "median": 1.588,
+    "median": 1.594,
     "status": "best"
    },
    "af_bella": {
@@ -179,7 +179,7 @@
   }
  ],
  "picked": [
-  "short-human-blinking",
-  "short-cruise-ship-anchors"
+  "short-bic-pen-cap-hole",
+  "short-ship-hull-zinc-blocks"
  ]
 }

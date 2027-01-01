@@ -73,5 +73,6 @@
    "answer": "EXTRA HOURS ADD UP OVER TIME"
   }
  },
- "stage_error": "no answer: AttributeError: module 'numpy' has no attribute 'array'"
+ "stage_error": "ValueError: g_stage: characters bob or jump in place instead of acting (2 times; at most 1): scene 0: earth hops in place on 'leap'; scene 1: earth hops in place on 'takes'. Give each line a real action (owner: \"the characters are jumping and not doing anything useful\")",
+ "stage_tries": 2
 }
