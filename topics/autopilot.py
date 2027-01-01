@@ -32,7 +32,7 @@ sys.path.insert(0, str(ROOT / "topics"))
 import flow    # noqa: E402
 import gates   # noqa: E402
 
-STAGE_PER_RUN, RENDER_PER_RUN, STAGE_TRIES = 6, 1, 3
+STAGE_PER_RUN, RENDER_PER_RUN, STAGE_TRIES = 10, 3, 3  # never-fail: stage+render enough for 2/day + spares
 BUDGET_S = 15 * 60            # per step: the day's two Shorts still need their share of the job's 70 minutes
 RENDER_START_BY_S = 25 * 60   # no review render starts after this much of the run has gone
 ALERT_DAYS, PER_DAY = 3, 2
@@ -66,8 +66,8 @@ def dead_reason(name: str, spec: dict, scores: dict) -> str:
     for label, probs in (("facts", flow.facts_ok(spec)), ("story", story_base(spec)), ("title", flow.title_ok(spec))):
         if probs:
             return f"{label}: {'; '.join(probs)}"
-    if flow.storyboard_ok(spec) and spec.get("stage_tries", 0) >= STAGE_TRIES:
-        return f"storyboard writer failed {STAGE_TRIES} times"
+    # storyboard failures are NOT dead: add_stages() deterministic fallback_stage() rescues them
+    # (2027-01-01 both slots lost: tries exhausted -> prune -> queue empty, no fallback existed)
     seen = scores.get("rounds", {}).get(gates.topic_key(name), [])
     if gates.graded_and_failed(name, scores, spec) and len(seen) >= 2:
         return "both review rounds used and it still scores under 8"
@@ -204,7 +204,18 @@ def repair_stage(spec: dict, st: dict) -> dict:
                 _pos[b["id"]] = (b["x"], b["y"])
             kept.append(b)
         beats[part] = kept
+    for part in parts:  # panels overlap actors (2027-01-01 mantis layout fail): drop, actor tells story
+        beats[part] = [b for b in beats[part] if b["do"] != "panel"]
+        for b in beats[part]:
+            if isinstance(b.get("x"), (int, float)): b["x"] = min(max(b["x"], 200), 800)
+            if isinstance(b.get("y"), (int, float)): b["y"] = min(max(b["y"], 680), 980)
+            if isinstance(b.get("size"), (int, float)): b["size"] = min(max(b["size"], 160), 420)
     actors = [b["id"] for part in parts for b in beats[part] if b["do"] == "enter" and b.get("id")]
+    for part in parts:  # lunge/bite at a non-actor ('right', 2027-01-01 nail) -> blast reveal
+        for b in beats[part]:
+            if b["do"] in ("lunge", "bite", "kick") and b.get("to") not in actors:
+                keep = {k: b[k] for k in ("say", "at") if k in b}
+                b.clear(); b.update({"do": "blast", "id": actors[0] if actors else "hero", **keep})
     main = actors[0] if actors else "hero"
     if not actors:   # nothing entered: a big hero emoji in the hook beats an empty stage
         beats["hook"].insert(0, {"do": "enter", "id": main, "emoji": "⭐", "x": 540, "y": 820, "size": 360, "at": 0})
@@ -260,6 +271,30 @@ def repair_stage(spec: dict, st: dict) -> dict:
     st.setdefault("theme", "sky")
     return st
 
+def fallback_stage(spec: dict) -> dict:
+    """Deterministic layout-safe storyboard (Unseen Ledger never-fail pattern: proven template,
+    not a fresh model gamble). One hero, no panels/second actor, safe-zone positions only.
+    Still must pass layout_check + Gate1/Gate2 8.0 before posting."""
+    lines = spec.get("lines") or []
+    n = len(lines)
+    parts = ["hook"] + ["middle", "middle2", "middle3"][:max(n - 2, 0)] + (["payoff"] if n > 1 else [])
+    emoji = ((spec.get("draw") or {}).get("hook") or {}).get("emoji") or "⭐"
+    st = {"theme": (spec.get("draw") or {}).get("theme") or "sky", "acting": True}
+    for i, part in enumerate(parts):
+        if part == "hook":
+            beats = [{"do": "enter", "id": "hero", "emoji": emoji, "x": 540, "y": 820, "size": 380, "at": 0},
+                     {"do": "act", "id": "hero", "pose": "wave", "at": 1.2}]
+        elif part == "payoff":
+            beats = [{"do": "act", "id": "hero", "pose": "cheer", "at": 0.8},
+                     {"do": "exit", "id": "hero", "at": 4.0},
+                     {"do": "enter", "id": "hero", "emoji": emoji, "x": 540, "y": 820, "size": 380, "at": 4.6}]
+        else:
+            beats = [{"do": "move", "id": "hero", "x": 340 if i % 2 else 720, "y": 820, "at": 0.6},
+                     {"do": "act", "id": "hero", "pose": "think" if i % 2 else "cheer", "at": 2.0}]
+        st[part] = {"beats": beats}
+    return repair_stage(spec, st)
+
+
 def layout_check(spec: dict, name: str) -> str:
     """'' when the storyboard passes the render's own layout check, else the error."""
     sys.path.insert(0, str(ROOT / "codeart"))
@@ -306,10 +341,10 @@ def add_stages(ask=None, queue: Path = Q, per_run: int = STAGE_PER_RUN, check=la
         if skip:   # never silent (2027-01-01 run 72: 4 scripts skipped, no reason in the log)
             print(f"storyboard skipped for {p.name}: {'; '.join(skip)[:200]}")
             continue
-        if not 3 <= len(spec.get("lines", [])) <= 5 or spec.get("stage_tries", 0) >= STAGE_TRIES:
+        if not 3 <= len(spec.get("lines", [])) <= 5:
             continue
         err = ""
-        for _ in range(3):
+        for _ in range(0 if spec.get("stage_tries", 0) >= STAGE_TRIES else 3):
             prompt = stage_prompt(spec, err)   # a code/import error here is ours: raise, never log as "no answer"
             try:
                 st = (ask(prompt) or {}).get("stage")
@@ -326,6 +361,15 @@ def add_stages(ask=None, queue: Path = Q, per_run: int = STAGE_PER_RUN, check=la
                 spec["stage"] = st
                 spec.pop("stage_tries", None)
                 break
+        if not spec.get("stage"):  # never-fail fallback before giving up / pruning
+            st = fallback_stage(spec)
+            ferr = "; ".join(flow.storyboard_ok(dict(spec, stage=st)) + flow.story_ok(dict(spec, stage=st)))
+            ferr = ferr or check(dict(spec, stage=st), p.name)
+            if not ferr:
+                spec["stage"] = st; spec.pop("stage_tries", None); err = ""
+                print(f"fallback storyboard layout-checked: {p.name}")
+            else:
+                err = ferr
         if spec.get("stage"):
             spec.pop("stage_error", None)
             done.append(p.name)
