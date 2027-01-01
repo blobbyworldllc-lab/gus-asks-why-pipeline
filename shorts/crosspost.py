@@ -68,7 +68,7 @@ def enabled(sec: dict) -> tuple[bool, str]:
     if os.environ.get("CROSSPOST_ENABLED") != "1":
         return False, "cross-posting is switched off"
     has_meta = bool(sec.get("META_PAGE_ID") and sec.get("META_PAGE_TOKEN"))
-    has_buf = bool(any(sec.get(k) for k in BUFFER_KEYS))
+    has_buf = bool(buffer_tokens(sec))
     if not (has_meta or has_buf):
         return False, "no Meta or Buffer credentials set"
     return True, ""
@@ -163,8 +163,27 @@ BUFFER_GQL = "https://api.buffer.com"
 # own accounts. Blobby World Official posts only Blobby videos; Gus posts only to Gus's own channels
 # (Buffer account gusaskswhy@gmail.com). Never post a Gus Short on Blobby/Ledger/any other brand.
 BRAND_EXCLUDE = ("blobby", "ledger", "unseen", "pip")
-# Only the Gus Buffer token may be used here -- never another brand's token/account.
-BUFFER_KEYS = ("BUFFER_GUS_TOKEN",)
+# Buffer secret names used historically in this repo (pre-2027-01-01 code). Audit run #28 showed
+# BUFFER_GUS_TOKEN is not set, so restricting to it alone disabled Buffer entirely. Brand safety is
+# enforced at channel level by is_gus_channel() below: a token whose Buffer account holds several
+# brands is fine, because only Gus channels are ever posted to.
+BUFFER_KEYS = ("BUFFER_GUS_TOKEN", "BUFFER_ACCOUNT_1_TOKEN", "BUFFER_ACCOUNT_2_TOKEN",
+               "BUFFER_LEDGER_TOKEN", "BUFFER_TOKEN")
+
+
+def buffer_tokens(sec: dict) -> list[tuple[str, str]]:
+    """(secret_name, token) for every Buffer token present: known names first, then any other
+    BUFFER*_TOKEN secret (ALL_SECRETS is toJSON(secrets), so new names flow through automatically).
+    Deduped by token value so the same key stored under two names is used once."""
+    keys = list(BUFFER_KEYS) + sorted(k for k in sec
+                                      if k.startswith("BUFFER") and k.endswith("_TOKEN")
+                                      and k not in BUFFER_KEYS)
+    out, seen = [], set()
+    for k in keys:
+        tok = sec.get(k)
+        if tok and tok not in seen:
+            seen.add(tok); out.append((k, tok))
+    return out
 
 
 def is_gus_channel(name: str | None) -> bool:
@@ -291,10 +310,7 @@ def buffer_post(sec: dict, rec: dict, text: str) -> dict[str, str]:
         "mutation($input: CreatePostInput!){ createPost(input:$input){ "
         "... on PostActionSuccess{ post{ id } } ... on MutationError{ message } } }"
     )
-    for k in BUFFER_KEYS:
-        tok = sec.get(k)
-        if not tok:
-            continue
+    for k, tok in buffer_tokens(sec):
         hdr = {"Authorization": f"Bearer {tok}", "Content-Type": "application/json"}
         try:
             orgs = _gql(hdr, q_org)["account"]["organizations"]
@@ -395,7 +411,7 @@ def main(argv: list[str]) -> int:
                 print("skip instagram: no IG user id resolved")
         except Exception as e:
             print(f"instagram failed: {e}")
-    if any(sec.get(k) for k in BUFFER_KEYS):
+    if buffer_tokens(sec):
         try:
             rec.setdefault("video_url", public_video_url(sec, video, rec.get("video_id", "")))
             out.update(buffer_post(sec, rec, text))

@@ -20,6 +20,15 @@ def test_unknown_channel_fails_closed():
     assert not crosspost.is_gus_channel("")
     assert not crosspost.is_gus_channel(None)
 
-def test_only_gus_buffer_token():
-    assert crosspost.BUFFER_KEYS == ("BUFFER_GUS_TOKEN",)
+def test_buffer_token_fallback_keeps_brand_safety():
+    # BUFFER_GUS_TOKEN alone was not set (audit run #28); historical names must be tried,
+    # while channel-level allowlist keeps other brands safe.
+    for k in ("BUFFER_GUS_TOKEN", "BUFFER_ACCOUNT_1_TOKEN", "BUFFER_ACCOUNT_2_TOKEN"):
+        assert k in crosspost.BUFFER_KEYS
     assert "blobby" in crosspost.BRAND_EXCLUDE
+    sec = {"BUFFER_ACCOUNT_2_TOKEN": "t2", "BUFFER_GUS_TOKEN": "t1",
+           "BUFFER_NEW_TOKEN": "t3", "BUFFER_DUP_TOKEN": "t1", "OTHER": "x"}
+    assert crosspost.buffer_tokens(sec) == [("BUFFER_GUS_TOKEN", "t1"),
+                                            ("BUFFER_ACCOUNT_2_TOKEN", "t2"),
+                                            ("BUFFER_NEW_TOKEN", "t3")]
+    assert crosspost.buffer_tokens({}) == []

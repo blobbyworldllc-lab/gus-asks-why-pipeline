@@ -18,10 +18,11 @@ import crosspost
 ROOT = Path(__file__).resolve().parents[1]
 
 def audit(sec):
-    for k in crosspost.BUFFER_KEYS:
-        tok = sec.get(k)
-        if not tok:
-            print(f"{k}: not set"); continue
+    toks = crosspost.buffer_tokens(sec)
+    if not toks:
+        print("no Buffer token secret set (checked " + ", ".join(crosspost.BUFFER_KEYS)
+              + " and any BUFFER*_TOKEN); create a Buffer API key and add it as a repo secret")
+    for k, tok in toks:
         hdr = {"Authorization": f"Bearer {tok}", "Content-Type": "application/json"}
         try:
             orgs = crosspost._gql(hdr, "{ account { organizations { id } } }")["account"]["organizations"]
