@@ -1,10 +1,10 @@
 {
- "updated": "2027-01-01T15:45Z",
+ "updated": "2027-01-01T17:24Z",
  "heartbeat": {
-  "updated": "2027-01-01T15:45Z",
+  "updated": "2027-01-01T17:24Z",
   "state": "ok",
   "last_public": "2026-12-31T23:30Z",
-  "hours_since_last_public": 16.3,
+  "hours_since_last_public": 17.9,
   "next_scheduled": null,
   "rule": "stale = no Short public in 36 h and none scheduled in the next 24 h: dispatch auto_short.yml"
  },
@@ -20,7 +20,7 @@
   },
   "fixes": [
    "posting: 4 Shorts in the last 3 days (6 expected). Auto: a failing script is set aside and the next one built (claude_inbox.run_with_retry); a late run moves to the next slot.",
-   "queue: 0 scripts. Auto: topics/refill.py writes more at the next daily run.",
+   "queue: 4 scripts. Auto: topics/refill.py writes more at the next daily run.",
    "ALERT ready: only 0 Short(s) ready to post (0 days); the daily run is writing, drawing and reviewing more, free",
    "views: -31.6% (258 vs 377 median views). Auto: ranking drops losing topics, experiments test one factor in 5.",
    "data: % watched not pulled. OWNER: one YouTube sign-in with the analytics permission."
@@ -36,24 +36,24 @@
  },
  "revenue": {
   "subscribers": 32,
-  "views_90d": 27695,
-  "views_per_day_14d": 597,
+  "views_90d": 27737,
+  "views_per_day_14d": 600,
   "subs_per_day_14d": 0.35714285714285715,
   "goals": [
    {
     "goal": "Fan Funding",
     "subscribers": "32/500",
-    "views_90d": "27,695/3,000,000",
+    "views_90d": "27,737/3,000,000",
     "views_pct": 0.92,
-    "days_at_pace": 4981,
+    "days_at_pace": 4956,
     "subs_days_at_pace": 1310
    },
    {
     "goal": "Shorts ad revenue",
     "subscribers": "32/1000",
-    "views_90d": "27,695/10,000,000",
+    "views_90d": "27,737/10,000,000",
     "views_pct": 0.28,
-    "days_at_pace": 16712,
+    "days_at_pace": 16628,
     "subs_days_at_pace": 2710
    }
   ],

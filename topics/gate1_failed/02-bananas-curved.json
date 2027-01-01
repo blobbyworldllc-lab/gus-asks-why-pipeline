@@ -58,5 +58,46 @@
    "answer": "BANANAS GROW TOWARD THE SUN"
   }
  },
- "draw_source": "autoplan"
+ "draw_source": "autoplan",
+ "gate1": {
+  "lines_hash": "65093136eed6fa8b",
+  "date": "2026-12-28",
+  "rubric": "v2",
+  "reviewers": {
+   "panel-a": {
+    "overall": 5.2,
+    "items": {
+     "topic_potential": 7.5,
+     "hook": 5,
+     "what": 8,
+     "number": 2,
+     "how": 6.5,
+     "interesting": 5.5,
+     "clarity": 8,
+     "dialogue": 5.5,
+     "payoff_loop": 4.5,
+     "storyboard": 2
+    }
+   },
+   "panel-b": {
+    "overall": 5.1,
+    "items": {
+     "topic_potential": 7.5,
+     "hook": 5,
+     "what": 7.5,
+     "number": 1.5,
+     "how": 6.5,
+     "interesting": 6,
+     "clarity": 7.5,
+     "dialogue": 5,
+     "payoff_loop": 4.5,
+     "storyboard": 0
+    }
+   }
+  },
+  "weaker_than": [
+   "Zack D. Films 'The Reason The McFlurry Spoon Looks Weird': theirs reveals a real design reason; ours has no number, no source, skips what makes the stem bend, and has no storyboard.",
+   "The Reason The McFlurry Spoon Looks Weird: theirs answers a food-shape question with a hard reason; ours has no number, a 'Do you know' hook and no storyboard."
+  ]
+ }
 }

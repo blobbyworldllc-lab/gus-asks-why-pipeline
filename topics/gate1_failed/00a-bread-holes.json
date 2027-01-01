@@ -59,5 +59,50 @@
    "answer": "FLUFFY BREAD"
   }
  },
- "draw_source": "autoplan"
+ "draw_source": "autoplan",
+ "narrator": {
+  "tts": "kokoro",
+  "voice": "af_heart"
+ },
+ "gate1": {
+  "lines_hash": "564ac4eba1a0f200",
+  "date": "2026-12-28",
+  "rubric": "v2",
+  "reviewers": {
+   "panel-a": {
+    "overall": 5.7,
+    "items": {
+     "topic_potential": 7.5,
+     "hook": 5,
+     "what": 8.5,
+     "number": 2,
+     "how": 8.5,
+     "interesting": 6,
+     "clarity": 8,
+     "dialogue": 6,
+     "payoff_loop": 4.5,
+     "storyboard": 2
+    }
+   },
+   "panel-b": {
+    "overall": 5.25,
+    "items": {
+     "topic_potential": 6.5,
+     "hook": 5,
+     "what": 8,
+     "number": 1.5,
+     "how": 8,
+     "interesting": 5.5,
+     "clarity": 8,
+     "dialogue": 5.5,
+     "payoff_loop": 4.5,
+     "storyboard": 0
+    }
+   }
+  },
+  "weaker_than": [
+   "Kurzgesagt 'Something in Your Kitchen Emits Antimatter': theirs adds a twist to a kitchen thing; ours has a solid mechanism but no number, no twist, a 'Do you know' opener and no storyboard.",
+   "The Reason The McFlurry Spoon Looks Weird: theirs makes a food detail surprising; ours has no number and a 'Do you know' hook, no storyboard."
+  ]
+ }
 }

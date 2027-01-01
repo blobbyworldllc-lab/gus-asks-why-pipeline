@@ -1,5 +1,5 @@
 {
- "checked": "2027-01-01 15:45Z",
+ "checked": "2027-01-01 17:21Z",
  "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
  "method": "views vs Shorts posted within 4 days x avg % watched vs channel median; winner 2+ Shorts and score >= 1.2, loser 3+ and < 0.75",
  "subjects": {
@@ -8,7 +8,7 @@
    "score": 1.37,
    "status": "winner",
    "weight": 3,
-   "views": 6346,
+   "views": 6345,
    "avg_view_pct": null,
    "best": "Why does this beetle shoot boiling spray from its bottom?"
   },
@@ -32,7 +32,7 @@
   },
   "food": {
    "n": 3,
-   "score": 0.74,
+   "score": 0.69,
    "status": "loser",
    "weight": 0,
    "views": 1294,
@@ -104,10 +104,10 @@
   },
   "other": {
    "n": 2,
-   "score": 0.84,
+   "score": 0.88,
    "status": "unplaced",
    "weight": 0,
-   "views": 445,
+   "views": 471,
    "avg_view_pct": null,
    "best": "Why do hungry predators leave the skunk alone?"
   }
@@ -241,6 +241,14 @@
    "rel_retention": 1.0,
    "score": 1.531
   },
+  "1p1DGZ2DiZU": {
+   "title": "Why do hungry predators leave the skunk alone?",
+   "subject": "other",
+   "views": 373,
+   "rel_views": 1.451,
+   "rel_retention": 1.0,
+   "score": 1.451
+  },
   "QyPVo5PbCjU": {
    "title": "Why do toads throw up this beetle?",
    "subject": "weird animal defenses",
@@ -264,14 +272,6 @@
    "rel_views": 1.352,
    "rel_retention": 1.0,
    "score": 1.352
-  },
-  "1p1DGZ2DiZU": {
-   "title": "Why do hungry predators leave the skunk alone?",
-   "subject": "other",
-   "views": 347,
-   "rel_views": 1.35,
-   "rel_retention": 1.0,
-   "score": 1.35
   },
   "8qkCqbiPXk4": {
    "title": "Why do rattlesnakes miss this tiny rat?",
@@ -381,17 +381,9 @@
    "title": "How Does The Archerfish Hit Bugs 5 Feet Away?",
    "subject": "animals",
    "views": 256,
-   "rel_views": 0.846,
+   "rel_views": 0.811,
    "rel_retention": 1.0,
-   "score": 0.846
-  },
-  "vQAb-xd4TDM": {
-   "title": "Why does honey never go bad?",
-   "subject": "food",
-   "views": 258,
-   "rel_views": 0.744,
-   "rel_retention": 1.0,
-   "score": 0.744
+   "score": 0.811
   },
   "10usT8Nat1Y": {
    "title": "How do chameleons actually change color?",
@@ -417,6 +409,14 @@
    "rel_retention": 1.0,
    "score": 0.698
   },
+  "vQAb-xd4TDM": {
+   "title": "Why does honey never go bad?",
+   "subject": "food",
+   "views": 258,
+   "rel_views": 0.692,
+   "rel_retention": 1.0,
+   "score": 0.692
+  },
   "AzTMcMB3OzQ": {
    "title": "How do wood frogs freeze solid and survive?",
    "subject": "animals",
@@ -429,9 +429,9 @@
    "title": "Why can't you tickle yourself?",
    "subject": "body",
    "views": 207,
-   "rel_views": 0.597,
+   "rel_views": 0.555,
    "rel_retention": 1.0,
-   "score": 0.597
+   "score": 0.555
   },
   "CIHr7Er-eUk": {
    "title": "Why does Australia's Uluru change colors?",
@@ -501,9 +501,9 @@
    "title": "Why does the pufferfish blow up like a balloon?",
    "subject": "other",
    "views": 98,
-   "rel_views": 0.324,
+   "rel_views": 0.311,
    "rel_retention": 1.0,
-   "score": 0.324
+   "score": 0.311
   },
   "RYd40FrWInQ": {
    "title": "How do ancient trees in Petrified Forest turn into solid rock?",
@@ -540,10 +540,10 @@
   "_E6Uf1nRtbo": {
    "title": "Why Does a Lizard Squirt Blood at Coyotes? 10 Wild Animal Weapons",
    "subject": "weird animal defenses",
-   "views": 38,
-   "rel_views": 0.126,
+   "views": 37,
+   "rel_views": 0.117,
    "rel_retention": 1.0,
-   "score": 0.126
+   "score": 0.117
   },
   "iw9KMGOmqo0": {
    "title": "Why are flamingos pink? They aren't born that way",

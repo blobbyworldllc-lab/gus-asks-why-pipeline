@@ -1,10 +1,11 @@
 {
- "updated": "2027-01-01 10:45 ET",
+ "updated": "2027-01-01 12:24 ET",
  "counts": {
   "posted": 18,
   "held": 1,
   "deleted": 1,
-  "reserve": 33
+  "queued": 4,
+  "reserve": 29
  },
  "ideas": [
   {
@@ -226,7 +227,7 @@
    "scripts": [
     "used/2026-12-31-1830-00a-octopus-ink.json"
    ],
-   "views": 230
+   "views": 235
   },
   {
    "id": "01-electric-eel-shock",
@@ -239,7 +240,7 @@
    "scripts": [
     "used/2026-12-31-1200-01-electric-eel-shock.json"
    ],
-   "views": 60
+   "views": 69
   },
   {
    "id": "onion",
@@ -264,6 +265,54 @@
    "proof": "wombat cubes 1.3K",
    "scripts": [
     "used/2026-12-16-1830-sloth-poop.json"
+   ]
+  },
+  {
+   "id": "axolotl-regrow",
+   "title": "How does the axolotl grow back a lost leg?",
+   "status": "queued",
+   "date": "2027-01-02",
+   "video_id": "",
+   "why": "weird animal or body fact",
+   "proof": "starfish 962",
+   "scripts": [
+    "queue/00b-axolotl-regrow.json"
+   ]
+  },
+  {
+   "id": "bread-holes",
+   "title": "Why is bread full of tiny holes?",
+   "status": "queued",
+   "date": "2027-01-02",
+   "video_id": "",
+   "why": "food: surprising reason",
+   "proof": "",
+   "scripts": [
+    "queue/00a-bread-holes.json"
+   ]
+  },
+  {
+   "id": "bananas-curved",
+   "title": "Why are bananas curved?",
+   "status": "queued",
+   "date": "2027-01-03",
+   "video_id": "",
+   "why": "weird animal or body fact",
+   "proof": "microwave 1K",
+   "scripts": [
+    "queue/02-bananas-curved.json"
+   ]
+  },
+  {
+   "id": "cats-land-feet",
+   "title": "How do cats always land on their feet?",
+   "status": "queued",
+   "date": "2027-01-03",
+   "video_id": "",
+   "why": "weird animal or body fact",
+   "proof": "roller coaster 1.1K",
+   "scripts": [
+    "queue/03-cats-land-feet.json"
    ]
   },
   {
@@ -507,54 +556,6 @@
    ]
   },
   {
-   "id": "setaside-axolotl-regrow",
-   "title": "How does the axolotl grow back a lost leg?",
-   "status": "reserve",
-   "date": "",
-   "video_id": "",
-   "why": "",
-   "proof": "",
-   "scripts": [
-    "reserve/setaside-axolotl-regrow.json"
-   ]
-  },
-  {
-   "id": "setaside-bananas-curved",
-   "title": "Why are bananas curved?",
-   "status": "reserve",
-   "date": "",
-   "video_id": "",
-   "why": "",
-   "proof": "",
-   "scripts": [
-    "reserve/setaside-bananas-curved.json"
-   ]
-  },
-  {
-   "id": "setaside-bread-holes",
-   "title": "Why is bread full of tiny holes?",
-   "status": "reserve",
-   "date": "",
-   "video_id": "",
-   "why": "",
-   "proof": "",
-   "scripts": [
-    "reserve/setaside-bread-holes.json"
-   ]
-  },
-  {
-   "id": "setaside-cats-land-feet",
-   "title": "How do cats always land on their feet?",
-   "status": "reserve",
-   "date": "",
-   "video_id": "",
-   "why": "",
-   "proof": "",
-   "scripts": [
-    "reserve/setaside-cats-land-feet.json"
-   ]
-  },
-  {
    "id": "setaside-crystal-cave",
    "title": "How did crystals as long as a bus grow in this cave?",
    "status": "reserve",
@@ -683,26 +684,6 @@
    "scripts": []
   },
   {
-   "id": "axolotl-regrow",
-   "title": "",
-   "status": "new",
-   "date": "",
-   "video_id": "",
-   "why": "weird animal or body fact",
-   "proof": "starfish 962",
-   "scripts": []
-  },
-  {
-   "id": "bananas-curved",
-   "title": "",
-   "status": "new",
-   "date": "",
-   "video_id": "",
-   "why": "weird animal or body fact",
-   "proof": "microwave 1K",
-   "scripts": []
-  },
-  {
    "id": "bombardier-beetle",
    "title": "",
    "status": "new",
@@ -723,16 +704,6 @@
    "scripts": []
   },
   {
-   "id": "bread-holes",
-   "title": "Do you know why bread is full of tiny holes?",
-   "status": "new",
-   "date": "",
-   "video_id": "",
-   "why": "food: surprising reason",
-   "proof": "",
-   "scripts": []
-  },
-  {
    "id": "cant-tickle-yourself",
    "title": "",
    "status": "new",
@@ -740,16 +711,6 @@
    "video_id": "",
    "why": "weird animal or body fact",
    "proof": "wrinkly fingers 1.2K",
-   "scripts": []
-  },
-  {
-   "id": "cats-land-feet",
-   "title": "",
-   "status": "new",
-   "date": "",
-   "video_id": "",
-   "why": "weird animal or body fact",
-   "proof": "roller coaster 1.1K",
    "scripts": []
   },
   {
@@ -2424,7 +2385,7 @@
    "video_id": "TCNaS3OJams",
    "topic": "01-electric-eel-shock",
    "note": "Uploaded with a publish time; goes public at the slot.",
-   "views": 60
+   "views": 69
   },
   {
    "file": "used/2026-12-31-1830-00a-octopus-ink.json",
@@ -2464,7 +2425,155 @@
    "video_id": "T5_wVW3emI0",
    "topic": "00a-octopus-ink",
    "note": "Uploaded with a publish time; goes public at the slot.",
-   "views": 230
+   "views": 235
+  },
+  {
+   "file": "queue/00a-bread-holes.json",
+   "title": "Why is bread full of tiny holes?",
+   "status": "queued",
+   "lines": [
+    "Do you know why bread is full of tiny holes? Tiny living helpers are hiding in it!",
+    "Bakers mix in yeast, which is alive... and it eats the sugar in the dough... wait for it...",
+    "Pop! The yeast makes bubbles of gas that puff up the dough, and baking locks the bubbles in place, so bread is full of holes. Now you know the secret of fluffy bread!"
+   ],
+   "scenes": [
+    {
+     "caption": "Why all the holes?",
+     "seconds": 7
+    },
+    {
+     "caption": "Yeast eats sugar...",
+     "seconds": 7
+    },
+    {
+     "caption": "POP! Gas bubbles!",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science facts",
+    "food"
+   ],
+   "facts": [
+    "Yeast is a tiny living fungus that eats sugar in dough.",
+    "It gives off carbon dioxide gas, which makes bubbles that the stretchy dough traps.",
+    "Baking sets the bread around the bubbles, leaving the holes."
+   ],
+   "why_views": "food: surprising reason behind something kids know",
+   "subject": "food",
+   "order": 1,
+   "planned_date": "2027-01-02",
+   "slot": "12:00",
+   "topic": "bread-holes"
+  },
+  {
+   "file": "queue/00b-axolotl-regrow.json",
+   "title": "How does the axolotl grow back a lost leg?",
+   "status": "queued",
+   "lines": [
+    "Do you know which animal can grow back a lost leg? The axolotl has a secret healing power!",
+    "If it loses a leg... special cells rush in... build bone... muscle... and skin...",
+    "Pop! A brand new leg grows back, and it can even fix parts of its heart and brain. Now you know the little salamander with magic healing!"
+   ],
+   "scenes": [
+    {
+     "caption": "It grows back a leg?",
+     "seconds": 7
+    },
+    {
+     "caption": "Special cells rush in...",
+     "seconds": 7
+    },
+    {
+     "caption": "POP! A brand new leg!",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "axolotl",
+    "animals",
+    "why"
+   ],
+   "facts": [],
+   "why_views": "Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake)",
+   "subject": "animals",
+   "order": 2,
+   "planned_date": "2027-01-02",
+   "slot": "18:30",
+   "topic": "axolotl-regrow"
+  },
+  {
+   "file": "queue/02-bananas-curved.json",
+   "title": "Why are bananas curved?",
+   "status": "queued",
+   "lines": [
+    "Do you know why bananas are curved? They are hiding a secret race to the sun!",
+    "Baby bananas first grow pointing down... then they start to turn... and reach up... toward the sunlight...",
+    "Boom! That turn toward the light is why every banana bends into a curve. Now you know bananas grow toward the sun!"
+   ],
+   "scenes": [
+    {
+     "caption": "Why are bananas curved?",
+     "seconds": 7
+    },
+    {
+     "caption": "They turn toward the light",
+     "seconds": 7
+    },
+    {
+     "caption": "BOOM! Sun-seeking curve!",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "banana",
+    "plants",
+    "why"
+   ],
+   "facts": [],
+   "why_views": "Odd shape of an everyday food, the hidden-reason type that got 1K+ views",
+   "subject": "food",
+   "order": 3,
+   "planned_date": "2027-01-03",
+   "slot": "12:00",
+   "topic": "bananas-curved"
+  },
+  {
+   "file": "queue/03-cats-land-feet.json",
+   "title": "How do cats always land on their feet?",
+   "status": "queued",
+   "lines": [
+    "Do you know how cats always land on their feet? They have a secret twisting trick!",
+    "When a cat falls... it spins its front half first... then whips its back half around... super fast.",
+    "Boom! Feet down, back bent like a spring to soften the landing. Now you know the cat's magic flip!"
+   ],
+   "scenes": [
+    {
+     "caption": "How do cats land on their feet?",
+     "seconds": 7
+    },
+    {
+     "caption": "Front half twists, then the back",
+     "seconds": 7
+    },
+    {
+     "caption": "BOOM! Feet first!",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "cat",
+    "animals",
+    "why"
+   ],
+   "facts": [],
+   "why_views": "Pet superpower people see at home, odd-animal type that got 1K+ views",
+   "subject": "animals",
+   "order": 4,
+   "planned_date": "2027-01-03",
+   "slot": "18:30",
+   "topic": "cats-land-feet"
   },
   {
    "file": "reserve/dead-brain-freeze.json",
@@ -3174,142 +3283,6 @@
    "topic": "manhole-round"
   },
   {
-   "file": "reserve/setaside-axolotl-regrow.json",
-   "title": "How does the axolotl grow back a lost leg?",
-   "status": "reserve",
-   "lines": [
-    "Do you know which animal can grow back a lost leg? The axolotl has a secret healing power!",
-    "If it loses a leg... special cells rush in... build bone... muscle... and skin...",
-    "Pop! A brand new leg grows back, and it can even fix parts of its heart and brain. Now you know the little salamander with magic healing!"
-   ],
-   "scenes": [
-    {
-     "caption": "It grows back a leg?",
-     "seconds": 7
-    },
-    {
-     "caption": "Special cells rush in...",
-     "seconds": 7
-    },
-    {
-     "caption": "POP! A brand new leg!",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "axolotl",
-    "animals",
-    "why"
-   ],
-   "facts": [],
-   "why_views": "Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake)",
-   "subject": "animals",
-   "topic": "setaside-axolotl-regrow"
-  },
-  {
-   "file": "reserve/setaside-bananas-curved.json",
-   "title": "Why are bananas curved?",
-   "status": "reserve",
-   "lines": [
-    "Do you know why bananas are curved? They are hiding a secret race to the sun!",
-    "Baby bananas first grow pointing down... then they start to turn... and reach up... toward the sunlight...",
-    "Boom! That turn toward the light is why every banana bends into a curve. Now you know bananas grow toward the sun!"
-   ],
-   "scenes": [
-    {
-     "caption": "Why are bananas curved?",
-     "seconds": 7
-    },
-    {
-     "caption": "They turn toward the light",
-     "seconds": 7
-    },
-    {
-     "caption": "BOOM! Sun-seeking curve!",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "banana",
-    "plants",
-    "why"
-   ],
-   "facts": [],
-   "why_views": "Odd shape of an everyday food, the hidden-reason type that got 1K+ views",
-   "subject": "food",
-   "topic": "setaside-bananas-curved"
-  },
-  {
-   "file": "reserve/setaside-bread-holes.json",
-   "title": "Why is bread full of tiny holes?",
-   "status": "reserve",
-   "lines": [
-    "Do you know why bread is full of tiny holes? Tiny living helpers are hiding in it!",
-    "Bakers mix in yeast, which is alive... and it eats the sugar in the dough... wait for it...",
-    "Pop! The yeast makes bubbles of gas that puff up the dough, and baking locks the bubbles in place, so bread is full of holes. Now you know the secret of fluffy bread!"
-   ],
-   "scenes": [
-    {
-     "caption": "Why all the holes?",
-     "seconds": 7
-    },
-    {
-     "caption": "Yeast eats sugar...",
-     "seconds": 7
-    },
-    {
-     "caption": "POP! Gas bubbles!",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "why",
-    "science facts",
-    "food"
-   ],
-   "facts": [
-    "Yeast is a tiny living fungus that eats sugar in dough.",
-    "It gives off carbon dioxide gas, which makes bubbles that the stretchy dough traps.",
-    "Baking sets the bread around the bubbles, leaving the holes."
-   ],
-   "why_views": "food: surprising reason behind something kids know",
-   "subject": "food",
-   "topic": "setaside-bread-holes"
-  },
-  {
-   "file": "reserve/setaside-cats-land-feet.json",
-   "title": "How do cats always land on their feet?",
-   "status": "reserve",
-   "lines": [
-    "Do you know how cats always land on their feet? They have a secret twisting trick!",
-    "When a cat falls... it spins its front half first... then whips its back half around... super fast.",
-    "Boom! Feet down, back bent like a spring to soften the landing. Now you know the cat's magic flip!"
-   ],
-   "scenes": [
-    {
-     "caption": "How do cats land on their feet?",
-     "seconds": 7
-    },
-    {
-     "caption": "Front half twists, then the back",
-     "seconds": 7
-    },
-    {
-     "caption": "BOOM! Feet first!",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "cat",
-    "animals",
-    "why"
-   ],
-   "facts": [],
-   "why_views": "Pet superpower people see at home, odd-animal type that got 1K+ views",
-   "subject": "animals",
-   "topic": "setaside-cats-land-feet"
-  },
-  {
    "file": "reserve/setaside-crystal-cave.json",
    "title": "How did crystals as long as a bus grow in this cave?",
    "status": "reserve",
@@ -3620,7 +3593,7 @@
   }
  ],
  "channel": {
-  "checked": "2027-01-01 15:45Z",
+  "checked": "2027-01-01 17:21Z",
   "source": "YouTube Data API + YouTube Analytics API",
   "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
   "subscribers": 32,
@@ -3629,7 +3602,7 @@
     "title": "Why Does an Octopus Squirt Ink?",
     "published": "2026-12-31",
     "privacy": "public",
-    "views": 230,
+    "views": 235,
     "likes": 1,
     "comments": 0
    },
@@ -3637,7 +3610,7 @@
     "title": "How Does an Electric Eel Knock Out Fish Without Touching?",
     "published": "2026-12-31",
     "privacy": "public",
-    "views": 464,
+    "views": 467,
     "likes": 4,
     "comments": 0
    },
@@ -3645,7 +3618,7 @@
     "title": "How Does an Electric Eel Knock Out Fish Without Touching?",
     "published": "2026-12-31",
     "privacy": "public",
-    "views": 60,
+    "views": 69,
     "likes": 0,
     "comments": 0
    },
@@ -3669,8 +3642,8 @@
     "title": "Why do hungry predators leave the skunk alone?",
     "published": "2026-12-30",
     "privacy": "public",
-    "views": 347,
-    "likes": 4,
+    "views": 373,
+    "likes": 3,
     "comments": 0
    },
    "nCEGjeYk4aw": {
@@ -3693,7 +3666,7 @@
     "title": "Why Does a Lizard Squirt Blood at Coyotes? 10 Wild Animal Weapons",
     "published": "2026-12-30",
     "privacy": "public",
-    "views": 38,
+    "views": 37,
     "likes": 3,
     "comments": 0
    },
