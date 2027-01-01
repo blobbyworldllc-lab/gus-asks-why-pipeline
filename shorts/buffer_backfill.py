@@ -35,6 +35,24 @@ def audit(sec):
         except Exception as e:
             print(f"{k}: FAILED {e}  (token dead or channel needs re-authorize in Buffer)")
 
+def release_video_url(sec, vid):
+    """Find this Short's mp4 on the public crosspost-media release (asset named <video_id>-...)."""
+    import requests
+    repo = os.environ.get("GITHUB_REPOSITORY", "")
+    tok = sec.get("github_token") or sec.get("GITHUB_TOKEN") or os.environ.get("GITHUB_TOKEN", "")
+    if not (repo and tok):
+        return ""
+    try:
+        r = requests.get(f"https://api.github.com/repos/{repo}/releases/tags/crosspost-media",
+                         headers={"Authorization": f"Bearer {tok}"}, timeout=30)
+        for a in (r.json().get("assets") or []):
+            if a.get("name", "").startswith(vid + "-"):
+                return a.get("browser_download_url", "")
+    except Exception as e:
+        print(f"release lookup {vid} failed: {e}")
+    print(f"backfill {vid}: no mp4 on release; Instagram/TikTok will skip (text channels still post)")
+    return ""
+
 def main(argv):
     sec = crosspost.secrets()
     if "--audit" in argv:
@@ -47,7 +65,8 @@ def main(argv):
     done = 0
     for _, vid, v in vids:
         if done >= limit: break
-        rec = {"video_id": vid, "title": v.get("title", ""), "privacy": "public"}
+        rec = {"video_id": vid, "title": v.get("title", ""), "privacy": "public",
+               "buffer_mode": "addToQueue", "video_url": release_video_url(sec, vid)}
         out = crosspost.buffer_post(sec, rec, crosspost.caption(rec))
         print(f"backfill {vid} '{v.get('title')}': {sorted(out) or 'nothing new (dedup/skip)'}")
         if out: done += 1
