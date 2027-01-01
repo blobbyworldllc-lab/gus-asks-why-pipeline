@@ -145,11 +145,23 @@ def instagram_reel(sec: dict, video: Path, text: str, ig_user_id: str | None = N
 # takes a personal API key from publish.buffer.com/settings/api as Bearer auth.
 # Legacy REST OAuth access tokens are rejected here as "Access token is not valid".
 BUFFER_GQL = "https://api.buffer.com"
-# One Buffer login can hold several brands; never post this channel's Short on another brand's account.
-BRAND_EXCLUDE = ("ledger",)  # owner 2027-01-01: Blobby World Official channels ARE a target, never exclude "blobby"
-BUFFER_KEYS = ("BUFFER_GUS_TOKEN", "BUFFER_LEDGER_TOKEN", "BUFFER_ACCOUNT_1_TOKEN", "BUFFER_ACCOUNT_2_TOKEN")
-# Every connected Buffer channel gets the Short (owner 2026-12-27: Buffer posts the same video to Instagram,
-# Facebook, TikTok and the rest). YouTube is skipped: the pipeline uploads there itself.
+# Brand separation (owner 2027-01-01, same style as Unseen Ledger HQ): each brand posts ONLY to its
+# own accounts. Blobby World Official posts only Blobby videos; Gus posts only to Gus's own channels
+# (Buffer account gusaskswhy@gmail.com). Never post a Gus Short on Blobby/Ledger/any other brand.
+BRAND_EXCLUDE = ("blobby", "ledger", "unseen", "pip")
+# Only the Gus Buffer token may be used here -- never another brand's token/account.
+BUFFER_KEYS = ("BUFFER_GUS_TOKEN",)
+
+
+def is_gus_channel(name: str | None) -> bool:
+    """True only for Gus's own channel. Fail closed: excluded brands and any channel that does
+    not identify as Gus (name/handle containing 'gus', e.g. 'Gus Asks Why', '@gusaskswhy') are skipped."""
+    n = (name or "").lower()
+    if any(w in n for w in BRAND_EXCLUDE):
+        return False
+    return "gus" in n
+# Every connected GUS Buffer channel gets the Short (Instagram, Facebook, TikTok, X, Threads ...).
+# YouTube is skipped: the pipeline uploads there itself.
 BUFFER_SKIP = {"youtube"}
 # These only take a video post; without a public video link they are skipped (and the log says so).
 BUFFER_VIDEO_ONLY = {"tiktok", "instagram", "youtube"}
@@ -292,8 +304,8 @@ def buffer_post(sec: dict, rec: dict, text: str) -> dict[str, str]:
                 if vid and f"{vid}:{ch['id']}" in _done:
                     print(f"buffer skip {svc} '{ch.get('name')}': already crossposted {vid} (dedup)")
                     continue
-                if any(w in (ch.get("name") or "").lower() for w in BRAND_EXCLUDE):
-                    print(f"buffer skip {svc} '{ch.get('name')}': another brand's account")
+                if not is_gus_channel(ch.get("name")):
+                    print(f"buffer skip {svc} '{ch.get('name')}': not a Gus channel (brand separation)")
                     continue
                 if svc in BUFFER_VIDEO_ONLY and not video_url:
                     print(f"buffer skip {svc}: needs the video and no public video link was made")

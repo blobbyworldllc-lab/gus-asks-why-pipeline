@@ -29,7 +29,8 @@ def audit(sec):
                 chs = crosspost._gql(hdr, "query($orgId: OrganizationId!){ channels(input:{organizationId:$orgId}){ id service name } }",
                                      {"orgId": org["id"]})["channels"]
                 for c in chs:
-                    print(f"{k}: {c.get('service')} '{c.get('name')}'")
+                    tag = "GUS - will post" if crosspost.is_gus_channel(c.get("name")) else "SKIP - not Gus (brand separation)"
+                    print(f"{k}: {c.get('service')} '{c.get('name')}' [{tag}]")
                 if not chs: print(f"{k}: no channels connected")
         except Exception as e:
             print(f"{k}: FAILED {e}  (token dead or channel needs re-authorize in Buffer)")
