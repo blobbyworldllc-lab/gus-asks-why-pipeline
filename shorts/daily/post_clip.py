@@ -23,10 +23,28 @@ def pending(trig: dict) -> list[dict]:
     return [c for c in trig.get("clips", []) if not done_path(c["key"]).exists()]
 
 
+def duplicate_reason(c: dict) -> str:
+    """Owner 2027-01-01: a swap replaces ONE video; if any other copy of the same idea is
+    already on the channel (the second public electric eel, QP5IQKfpfqM), posting again is a
+    duplicate, not a swap. Checked against the channel itself via topics/ideas.py."""
+    import sys
+    sys.path.insert(0, str(ROOT / "topics"))
+    from ideas import duplicate_of
+    exclude = {c["replaces"]} if c.get("replaces") else set()
+    return duplicate_of(c["key"].removesuffix("-film-cut"), c.get("title", ""),
+                        exclude_video_ids=exclude)
+
+
 def run(trig: dict, yt) -> list[dict]:
     from googleapiclient.http import MediaFileUpload
     out = []
     for c in pending(trig):
+        why = duplicate_reason(c)
+        if why:
+            raise SystemExit(f"DUPLICATE GATE FAILED: clip {c['key']} {why}; not posting. "
+                             "Set the extra copy private by hand (owner approval) or drop the clip.")
+        if not (20 <= len(c.get("title", "")) <= 70):
+            raise SystemExit(f"PACKAGING GATE FAILED: clip {c['key']} title must be 20-70 chars")
         status = {"privacyStatus": "private" if c.get("publish_at") else "public", "selfDeclaredMadeForKids": False,
                   "containsSyntheticMedia": True}
         if c.get("publish_at"):
@@ -38,7 +56,8 @@ def run(trig: dict, yt) -> list[dict]:
         resp = None
         while resp is None:
             _, resp = req.next_chunk()
-        rec = {"key": c["key"], "video_id": resp["id"], "publish_at": c.get("publish_at"), "replaced": None}
+        rec = {"key": c["key"], "title": c["title"], "video_id": resp["id"],
+               "publish_at": c.get("publish_at"), "replaced": None}
         old = c.get("replaces")
         if old:                                    # take the old version down: private, not deleted
             yt.videos().update(part="status", body={"id": old, "status": {
