@@ -162,6 +162,14 @@ def promote_reserve(need=6):
         return
     pool = sorted(r.glob("setaside-*.json")) + [p for p in sorted(r.glob("*.json"))
                                                 if not p.name.startswith(("dead-", "setaside-"))]
+    def _viable(p):   # old reserve scripts without facts/story can never pass (2027-01-01 run 73)
+        try:
+            d = json.loads(p.read_text())
+        except Exception:
+            return False
+        return bool(isinstance(d.get("story"), dict) and any(
+            isinstance(f, dict) and str(f.get("source", "")).startswith("http") for f in d.get("facts") or []))
+    pool = [p for p in pool if _viable(p)]
     for p in pool:
         if len(list(q.glob("*.json"))) >= need:
             break
@@ -213,12 +221,14 @@ Return JSON: {{"scripts":[{{"id":"short-kebab-case-id","title":"a direct Why/How
 "facts":[{{"claim":"the number or mechanism, as the source says it","source":"https URL of a reliable page that says it"}}],
 "story":{{"setup":0,"problem":0,"build_up":[1],"key_action":2,"reveal":2,"number":0,"payoff":2,"loop":true}} (line numbers from 0 that carry each beat of the story template, topics/flow.py story_ok; payoff is the last line; number is a line with the number in digits),
 "captions":["max 5 words","max 5 words","max 5 words"]}}]}}"""
-    got = ask(k, model, prompt).get("scripts", [])
+    _got = ask(k, model, prompt)   # a model sometimes returns a bare list (2027-01-01 run 73 refill died on it)
+    got = _got if isinstance(_got, list) else _got.get("scripts", []) if isinstance(_got, dict) else []
     check = ask(k, model, "You are a strict science fact-checker for a general-audience science channel. For each script, "
                 "say ok=false if ANY claim is false, exaggerated, or not well established, or if the script does not "
                 "clearly answer its own question. Return JSON "
                 '{"results":[{"id":"...","ok":true,"problem":""}]}\n' + json.dumps(got))
-    ok = {r["id"] for r in check.get("results", []) if r.get("ok")}
+    _res = check if isinstance(check, list) else check.get("results", []) if isinstance(check, dict) else []
+    ok = {r["id"] for r in _res if isinstance(r, dict) and r.get("ok") and r.get("id")}
     egate, tgate, agate = gates()
     sys.path.insert(0, str(ROOT / "topics"))
     from ideas import duplicate_of, made, topic_of
