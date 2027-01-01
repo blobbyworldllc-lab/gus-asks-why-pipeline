@@ -56,16 +56,28 @@ def _ask_one(k, model, prompt):
 
 def ask(k, model, prompt):
     """One TEXT call (never a picture model). If a listed model is retired (404 on generateContent, as
-    gemini-2.5-flash was on 2026-12-22), move on to the next text model this key lists."""
+    gemini-2.5-flash was on 2026-12-22), move on to the next text model this key lists. A transient
+    overload (429/5xx, e.g. gemini-flash-latest 503 on 2027-01-01, which emptied the queue and lost
+    both slots) also moves to the next model, with one slower second pass over all of them."""
+    import time
     tried, last = [], None
-    for m in [model] + [x for x in _TEXT_CANDIDATES if x != model]:
-        try:
-            return _ask_one(k, m, prompt)
-        except requests.HTTPError as e:
-            last = e; tried.append(m)
-            if e.response is None or e.response.status_code not in (400, 403, 404):
-                raise
-            print(f"text model {m} not usable ({e.response.status_code}), trying the next one")
+    models = [model] + [x for x in _TEXT_CANDIDATES if x != model]
+    for pause in (0, 20):
+        if pause:
+            print(f"every text model busy, waiting {pause}s and trying again")
+            time.sleep(pause)
+        for m in models:
+            try:
+                return _ask_one(k, m, prompt)
+            except requests.HTTPError as e:
+                last = e; tried.append(m)
+                code = e.response.status_code if e.response is not None else None
+                if code not in (400, 403, 404, 429, 500, 502, 503, 504):
+                    raise
+                print(f"text model {m} not usable ({code}), trying the next one")
+            except requests.RequestException as e:   # timeout / connection reset: same treatment
+                last = e; tried.append(m)
+                print(f"text model {m} unreachable ({e}), trying the next one")
     raise RuntimeError(f"no usable text model (tried {tried}): {last}")
 
 
@@ -113,6 +125,7 @@ def set_aside_losers(weights: dict, floor: int = FLOOR) -> None:
     """Move queued scripts of losing subjects to topics/reserve/setaside-*.json while 10+ others stay
     queued; bring them back if the subject stops losing. Nothing is deleted."""
     q, r = ROOT / "topics" / "queue", ROOT / "topics" / "reserve"
+    q.mkdir(parents=True, exist_ok=True)   # git drops the empty queue dir once the last script posts
     r.mkdir(exist_ok=True)
     sys.path.insert(0, str(ROOT / "topics"))
     import rank
@@ -135,8 +148,28 @@ def set_aside_losers(weights: dict, floor: int = FLOOR) -> None:
             p.rename(r / f"setaside-{name}"); print(f"set aside (losing subject {sj}): {name}")
 
 
+def promote_reserve(need=4):
+    """Last resort so a slot is never lost to an empty queue (2027-01-01: Gemini 503 in refill,
+    queue 0, both slots skipped). When fewer than 2 scripts are queued after refill, bring back
+    set-aside scripts first (they passed every gate when queued; only their subject was losing),
+    then plain reserve scripts. Dead scripts stay dead. Nothing is deleted."""
+    q, r = ROOT / "topics" / "queue", ROOT / "topics" / "reserve"
+    q.mkdir(parents=True, exist_ok=True)
+    if len(list(q.glob("*.json"))) >= 2 or not r.exists():
+        return
+    pool = sorted(r.glob("setaside-*.json")) + [p for p in sorted(r.glob("*.json"))
+                                                if not p.name.startswith(("dead-", "setaside-"))]
+    for p in pool:
+        if len(list(q.glob("*.json"))) >= need:
+            break
+        name = p.name[len("setaside-"):] if p.name.startswith("setaside-") else p.name
+        p.rename(q / f"98-{name}")
+        print(f"reserve promoted to queue (refill left it empty): {name}")
+
+
 def run(minimum, make, retry=True):
     q = ROOT / "topics" / "queue"
+    q.mkdir(parents=True, exist_ok=True)
     minimum = max(minimum, FLOOR)
     have = sorted(q.glob("*.json"))
     if len(have) >= minimum:          # dead scripts were moved out first (autopilot.prune), so these can all still post
@@ -255,6 +288,10 @@ if __name__ == "__main__":
         run(a.min, a.make)
     except (Exception, SystemExit) as e:  # never block the day's Shorts
         print(f"refill skipped: {e}")
+    try:  # an empty queue after refill must not lose the day: reserve scripts fill in
+        promote_reserve()
+    except (Exception, SystemExit) as e:
+        print(f"reserve promotion skipped: {e}")
     try:  # free code-drawn style: every queued script gets a checked draw plan (one Gemini text call)
         import add_draw
         add_draw.main()
