@@ -32,7 +32,7 @@ sys.path.insert(0, str(ROOT / "topics"))
 import flow    # noqa: E402
 import gates   # noqa: E402
 
-STAGE_PER_RUN, RENDER_PER_RUN, STAGE_TRIES = 3, 1, 2
+STAGE_PER_RUN, RENDER_PER_RUN, STAGE_TRIES = 6, 1, 3
 BUDGET_S = 15 * 60            # per step: the day's two Shorts still need their share of the job's 70 minutes
 RENDER_START_BY_S = 25 * 60   # no review render starts after this much of the run has gone
 ALERT_DAYS, PER_DAY = 3, 2
@@ -53,7 +53,9 @@ def story_base(spec: dict) -> list[str]:
     probs = flow.story_ok(spec)
     if flow.storyboard_ok(spec):
         probs = [x for x in probs if "story template" in x or "story beat" in x or "must be the first line" in x
-                 or "problem:" in x or "build_up cannot" in x]
+                 or "problem:" in x or "build_up cannot" in x or "number:" in x or "payoff must" in x]
+        # number: a digit no checked fact backs (2027-01-01 traffic-light 3, honey-badger 6, cart 20) can never
+        # pass story_ok, so prune must see it or the script poisons every storyboard round forever
     return probs
 
 
@@ -126,6 +128,8 @@ def _example(name: str) -> dict | None:
 def stage_prompt(spec: dict, error: str = "") -> str:
     n = len(spec["lines"])
     parts = ["hook"] + ["middle", "middle2", "middle3"][:n - 2] + ["payoff"]
+    key_line = (spec.get("story") or {}).get("key_action", 1)
+    key_part = flow._part_of(key_line if isinstance(key_line, int) else 1, n)
     ex = [e for e in (_example(x) for x in EXAMPLES) if e]
     return f"""You storyboard a vertical (1080x1920) cartoon YouTube Short for "Gus Asks Why". The characters act out
 the narration on ONE steady stage like a cartoon movie: every action the narrator says happens on screen right then.
@@ -144,12 +148,94 @@ Rules (a code check rejects the storyboard if any fails):
   style "answer" that states the answer. No two actors or a panel and an actor overlap.
 - True relative sizes: a predator bigger than its prey when that is true. Never repeat the same action twice.
 - theme is one of sky, ocean, desert, forest, night, lab, city, snow, reef; set "acting": true.
+- HARD story checks (flow.story_ok, 2027-01-01: every queued script died here because these were unstated):
+  * hook has a "tag" beat whose text is a name word actually spoken in line 1 (e.g. tag "Anchor" when line 1
+    says anchors; singular/plural of a spoken word is fine, an unspoken name fails).
+  * EXACTLY ONE key-action beat in the whole Short, chosen from shoot/kick/swallow/spit/blast/zap/lunge/bite/spray,
+    and it must be in the "{key_part}" part (the story's key_action line), never in the hook. For a thing, not an
+    animal (anchor, calendar, propeller), act its reveal with "blast" (burst) or "lunge" toward its target there.
+    No second key-action beat anywhere; use act/move/dart/puff/squeeze for every other action.
+  * payoff ends by resetting the stage: an "enter" or "exit" beat among its last 3 beats, so it loops to frame 0.
 Two storyboards that passed review:
 {json.dumps(ex, ensure_ascii=False)}
 {('Your last storyboard failed the code check with: ' + error + chr(10) + 'Fix exactly that.') if error else ''}
 Narration lines: {json.dumps(spec['lines'], ensure_ascii=False)}
 Reply with only JSON: {{"stage": {{"theme": "...", "acting": true, {', '.join(f'"{p}": {{"beats": [...]}}' for p in parts)}}}}}"""
 
+
+
+_STOP = {"why","how","what","does","do","the","and","can","its","into","with","for","from","this","that","they",
+         "their","when","who","are","was","has","have","weigh","every","times","each","inside","without"}
+
+def repair_stage(spec: dict, st: dict) -> dict:
+    """Deterministic fixes for the story checks Gemini keeps missing (2027-01-01: all 9 queued scripts stuck at
+    stage 4). The writer is told the rules in stage_prompt; this repairs the mechanical ones in code instead of
+    burning another model round: a spoken-name tag in the hook, exactly one key-action beat in the story's
+    key_action part, and a payoff enter/exit reset. Quality gates (layout, reviewers) still judge the result."""
+    import copy
+    st = copy.deepcopy(st) if isinstance(st, dict) else {}
+    lines = spec.get("lines") or []
+    n = len(lines)
+    parts = ["hook"] + ["middle", "middle2", "middle3"][:max(n - 2, 0)] + (["payoff"] if n > 1 else [])
+    for part in parts:
+        if not isinstance(st.get(part), dict) or not isinstance(st[part].get("beats"), list):
+            st[part] = {"beats": []}
+    beats = {part: [b for b in st[part]["beats"] if isinstance(b, dict) and b.get("do")] for part in parts}
+    actors = [b["id"] for part in parts for b in beats[part] if b["do"] == "enter" and b.get("id")]
+    main = actors[0] if actors else "hero"
+    if not actors:   # nothing entered: a big hero emoji in the hook beats an empty stage
+        beats["hook"].insert(0, {"do": "enter", "id": main, "emoji": "⭐", "x": 540, "y": 820, "size": 360, "at": 0})
+        actors = [main]
+    # 1. hook tag: text must be a word spoken in line 1 (flow.story_ok)
+    line0 = lines[0].lower() if lines else ""
+    tags = [b for b in beats["hook"] if b["do"] == "tag"]
+    if not any(str(b.get("text", "")).lower() in line0 for b in tags):
+        words = [w.strip("?.!,") for w in line0.split()]
+        cand = [w for w in words if len(w) >= 4 and w not in _STOP and w.isalpha()]
+        name = (max(cand, key=len) if cand else "hero").rstrip("s").title() or "Hero"
+        if tags:
+            tags[0]["text"] = name
+        else:
+            beats["hook"].insert(1, {"do": "tag", "id": main, "text": name, "at": 0.4})
+    # 2. exactly one key action, in the story's key_action part, never the hook
+    key_line = (spec.get("story") or {}).get("key_action", 1)
+    key_part = flow._part_of(key_line if isinstance(key_line, int) and 0 < key_line < n else 1, n)
+    kept = False
+    for part in parts:
+        for b in beats[part]:
+            if b["do"] in flow.KEY_ACTIONS:
+                if part == key_part and not kept:
+                    kept = True
+                else:   # a second key action, or one in the wrong part: act it, don't repeat the key beat
+                    b.clear(); b.update({"do": "act", "id": main, "pose": "cheer", "at": 1.0})
+    if not kept:
+        line = (lines[key_line] if isinstance(key_line, int) and 0 <= key_line < n else "").lower()
+        if any(w in line for w in ("electric", "shock", "zap", "sting")):
+            beat = {"do": "zap", "id": main}
+        elif any(w in line for w in ("spray", "squirt", "water", "ink")):
+            beat = {"do": "spray", "id": main, "x": 760, "y": 820}
+        elif len(actors) > 1:
+            beat = {"do": "lunge", "id": main, "to": actors[1]}
+        else:
+            beat = {"do": "blast", "id": main}   # the reveal burst for a thing (anchor, calendar, propeller)
+        verb = next((w.strip("?.!,") for w in line.split()
+                     if w.strip("?.!,") in ("dig", "drop", "pull", "push", "spin", "fight", "blink", "nest",
+                                            "replace", "add", "hold", "resist", "trick", "because")), "")
+        beat["say" if verb else "at"] = verb or 1.0
+        beats[key_part].append(beat)
+    # 3. payoff reset + answer note, so the last frame loops into frame 0
+    pay = beats.get("payoff") or []
+    if pay and not any(b["do"] in ("enter", "exit") for b in pay[-3:]):
+        pay.append({"do": "exit", "id": actors[-1], "at": 4.5})
+    if pay and not any(b["do"] == "note" and b.get("style") == "answer" for b in pay):
+        ans = " ".join((lines[-1] if lines else "").split()[:5]).strip("?.!,").upper()
+        if ans:
+            pay.insert(0, {"do": "note", "text": ans, "x": 610, "y": 1320, "style": "answer", "at": 0.5})
+    for part in parts:
+        st[part]["beats"] = beats[part]
+    st.setdefault("acting", True)
+    st.setdefault("theme", "sky")
+    return st
 
 def layout_check(spec: dict, name: str) -> str:
     """'' when the storyboard passes the render's own layout check, else the error."""
@@ -196,7 +282,7 @@ def add_stages(ask=None, queue: Path = Q, per_run: int = STAGE_PER_RUN, check=la
         if not 3 <= len(spec.get("lines", [])) <= 5 or spec.get("stage_tries", 0) >= STAGE_TRIES:
             continue
         err = ""
-        for _ in range(2):
+        for _ in range(3):
             try:
                 st = (ask(stage_prompt(spec, err)) or {}).get("stage")
             except Exception as e:                  # noqa: BLE001
@@ -205,7 +291,7 @@ def add_stages(ask=None, queue: Path = Q, per_run: int = STAGE_PER_RUN, check=la
             if not isinstance(st, dict):
                 err = err or "the reply had no stage object"
                 continue
-            st.setdefault("acting", True)
+            st = repair_stage(spec, st)
             err = "; ".join(flow.storyboard_ok(dict(spec, stage=st)) + flow.story_ok(dict(spec, stage=st)))
             err = err or check(dict(spec, stage=st), p.name)
             if not err:
@@ -213,10 +299,13 @@ def add_stages(ask=None, queue: Path = Q, per_run: int = STAGE_PER_RUN, check=la
                 spec.pop("stage_tries", None)
                 break
         if spec.get("stage"):
+            spec.pop("stage_error", None)
             done.append(p.name)
             print(f"storyboard written and layout-checked: {p.name}")
         else:
-            spec["stage_tries"] = spec.get("stage_tries", 0) + 1
+            spec["stage_error"] = err[:300]   # kept in the file: run logs vanish, the next fixer needs the reason
+            if not err.startswith("no answer"):   # a model/API outage is not the script's fault
+                spec["stage_tries"] = spec.get("stage_tries", 0) + 1
             print(f"storyboard for {p.name} failed the check ({err[:160]})")
         _save(p, spec)
     return done

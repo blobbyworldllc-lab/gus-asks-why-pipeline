@@ -156,3 +156,44 @@ def test_gemini_check_stands_in_when_gpt_fails(tmp_path, monkeypatch):
 
 def test_frames_module_loads_from_rules():
     assert hasattr(autopilot._frames(), "check")
+
+
+def test_repair_stage_fixes_unstated_story_checks():
+    # 2027-01-01: all 9 queued scripts stuck at stage 4; Gemini was never told the tag/key-action/loop rules
+    s = {"title": "Why do cruise ship anchors weigh 15 tons?",
+         "lines": ["Why do massive cruise ship anchors weigh 15 tons to hold position?",
+                   "How? Heavy steel claws dig deep into ocean sediment when dropped.",
+                   "Here's the trick. The attached chain weighs even more to pull sideways.",
+                   "So vessels stay anchored because combined weight resists fierce ocean currents."],
+         "facts": [{"claim": "cruise ship anchors weigh 15 tons", "source": "https://example.com/a"}],
+         "story": {"setup": 0, "problem": 0, "build_up": [1], "key_action": 2, "reveal": 2,
+                   "number": 0, "payoff": 3, "loop": True}}
+    fake = {"theme": "ocean", "acting": True,
+            "hook": {"beats": [{"do": "enter", "id": "anchor", "emoji": "⚓", "x": 540, "y": 820, "at": 0},
+                               {"do": "zap", "id": "anchor", "at": 1}]},          # key action in hook: wrong
+            "middle": {"beats": [{"do": "move", "id": "anchor", "x": 700, "y": 820, "at": 1}]},
+            "middle2": {"beats": [{"do": "act", "id": "anchor", "pose": "cheer", "at": 1}]},
+            "payoff": {"beats": [{"do": "act", "id": "anchor", "pose": "cheer", "at": 1}]}}
+    import flow
+    st = autopilot.repair_stage(s, fake)
+    assert flow.storyboard_ok(dict(s, stage=st)) == []
+    assert flow.story_ok(dict(s, stage=st)) == []
+    keys = [b["do"] for part in st.values() if isinstance(part, dict)
+            for b in part.get("beats", []) if b["do"] in flow.KEY_ACTIONS]
+    assert len(keys) == 1
+    autopilot._vocab = lambda: "beats"   # stage.py needs cairo, absent outside Actions
+    assert "EXACTLY ONE key-action" in autopilot.stage_prompt(s)
+
+
+def test_unbacked_number_is_dead_not_poison(tmp_path, monkeypatch):
+    _scores(tmp_path, monkeypatch)
+    q, r = tmp_path / "queue", tmp_path / "reserve"
+    q.mkdir()
+    s = _skunk(); s.pop("stage")
+    s["lines"] = ["Why do traffic lights use 3 colors?", "How? Red grabs attention.",
+                  "Here's the trick: yellow warns.", "Green means go, so drivers move."]
+    s["facts"] = [{"claim": "red was chosen for stop", "source": "https://example.com/t"}]
+    s["story"] = {"setup": 0, "problem": 0, "build_up": [1], "key_action": 2, "reveal": 2,
+                  "number": 0, "payoff": 3, "loop": True}
+    (q / "01-traffic.json").write_text(json.dumps(s))
+    assert autopilot.prune(q, r) == ["01-traffic.json"]
