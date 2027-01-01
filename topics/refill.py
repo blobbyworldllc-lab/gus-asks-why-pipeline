@@ -196,9 +196,9 @@ Write {sum(want.values())} NEW scripts, exactly this many per subject (subjects 
 {hint}Every fact must be true and widely accepted science. No made-up numbers. Family-friendly: no graphic death or gore.
 Do NOT use any of these topics or anything close to them: {', '.join(used)}.
 Each script has 3 to 5 short spoken lines (each under 25 words), plain spoken words, no puns or filler (owner 2026-12-28 rubric, topics/RUBRIC.md):
- line 1: the set-up and hook: NAME the character (the animal or thing) with one checked trait, and ask the question the Short answers (a "?"), ideally WITH a concrete number; never start with "Do you know"; never "this fish", say its name
+ line 1: the set-up and hook: NAME the character (the animal or thing) with one checked trait, and ask the question the Short answers (a "?"); it MUST contain a concrete number in digits (like 3, 40, 1,000) that a listed fact source backs up — a script with no number is rejected unread; never start with "Do you know"; never "this fish", say its name
  then: HOW it works, the actual mechanism, in plain words a 10-year-old follows ("How? It ...")
- then: a twist or "here's the trick" line that makes it land
+ then: a twist line that starts with "But" or "Here's the trick" so the reveal lands
  last: the payoff that states the answer plainly (for a "why" question say the reason with "because" or "so"); no "Now you know", no outro
  Every number must be true and come from a source you list in "facts".
  Never dodge: never say scientists don't know or still argue. Pick topics with a clear answer.
@@ -238,13 +238,15 @@ Return JSON: {{"scripts":[{{"id":"short-kebab-case-id","title":"a direct Why/How
                 "scenes": [{"file": f"scene{j+1}.mp4", "seconds": 7, "caption": c[:40]}
                            for j, c in enumerate((s.get("captions") or ["", "", ""])[:3])]}
         bank["approved"].append({"id": sid, "pattern": s.get("subject", ""), "why": s.get("why_views", ""), "by": "refill"})
+        bank_p.write_text(json.dumps(bank, indent=1) + "\n")   # topic gate reads the file: 2027-01-01 every 10/10 script died here
         try:
             egate(spec); agate(spec); tgate(dict(spec, id=sid + "-x"))
             from winner import problems
             if problems(spec):
                 raise SystemExit("WINNER GATE: " + "; ".join(problems(spec)))
         except SystemExit as e:
-            bank["approved"].pop(); print(f"dropped {sid}: {e}"); continue
+            bank["approved"].pop(); bank_p.write_text(json.dumps(bank, indent=1) + "\n")
+            print(f"dropped {sid}: {e}"); continue
         n += 1
         (q / f"{n:02d}-{sid}.json").write_text(json.dumps(spec, indent=1))
         added.append(sid); used.append(sid)
