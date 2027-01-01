@@ -283,8 +283,9 @@ def add_stages(ask=None, queue: Path = Q, per_run: int = STAGE_PER_RUN, check=la
             continue
         err = ""
         for _ in range(3):
+            prompt = stage_prompt(spec, err)   # a code/import error here is ours: raise, never log as "no answer"
             try:
-                st = (ask(stage_prompt(spec, err)) or {}).get("stage")
+                st = (ask(prompt) or {}).get("stage")
             except Exception as e:                  # noqa: BLE001
                 err = f"no answer: {type(e).__name__}: {str(e)[:160]}"
                 st = None

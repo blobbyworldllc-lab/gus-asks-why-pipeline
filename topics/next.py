@@ -58,7 +58,11 @@ if os.environ.get("GITHUB_ACTIONS") == "true" and os.environ.get("ALL_SECRETS"):
     import token_health
     if token_health.gate("Gus Asks Why"):
         sys.exit(1)
-queue = sorted((ROOT / "topics" / "queue").glob("*.json"))
+def load_queue():
+    return sorted((ROOT / "topics" / "queue").glob("*.json"))
+
+
+queue = load_queue()
 # An empty or used-up queue is not a failed run (run 52811998079 failed the 6:30 PM slot this way): the slot is
 # skipped (exit 3, like "already has a Short") and the next run's refill (topics/refill.py) writes new scripts.
 DRY = 3
@@ -76,7 +80,9 @@ def _staged(p: Path) -> bool:
 
 # Drawn, acted-out Shorts first (owner 2026-12-27: icon-card Shorts "won't even pass for a basic video"). A queue
 # with none left still posts its icon version, so a day's slot is never lost.
-queue = [p for p in queue if _staged(p)] + [p for p in queue if not _staged(p)]
+def order_queue(q):
+    q = [p for p in q if _staged(p)] + [p for p in q if not _staged(p)]
+    return [p for p in q if _film(p)] + [p for p in q if not _film(p)]
 
 
 def _film(p: Path) -> bool:
@@ -88,7 +94,31 @@ def _film(p: Path) -> bool:
 
 # A chapter of a posted film goes first and posts as the film's own footage (owner 2026-12-30: "cut that specific
 # portion and included it as part of shorts"); it is never drawn again.
-queue = [p for p in queue if _film(p)] + [p for p in queue if not _film(p)]
+# Self-heal (owner 2027-01-01: "if a video has failed in GitHub Actions you fix it and then make sure it
+# gets posted"): make mode must not just report every script waiting at stage 4. When nothing queued can
+# build yet, run the storyboard writer + free reviews here, in this same run, then re-scan. Gates are
+# unchanged: a script still needs storyboard + story + title + Gate 1 + Gate 2 at PASS before it builds.
+sys.path.insert(0, str(ROOT / "topics"))
+try:
+    import flow as _flow
+    import gates as _gates
+    _scores = _gates.load()
+    _ready = any(_flow.before_build(p.name, json.loads(p.read_text()), _scores)[0] for p in queue)
+except Exception as e:                  # noqa: BLE001 the scan below still decides
+    print(f"self-heal readiness check skipped: {type(e).__name__}: {str(e)[:200]}")
+    _ready = True
+if not _ready:
+    print("nothing queued has passed every stage yet: storyboarding + reviewing in this run before the slot")
+    import time as _time
+    for _label, _fn in (("storyboards", lambda: __import__("autopilot").add_stages()),
+                        ("script review", lambda: __import__("ai_review").run()),
+                        ("video review", lambda: __import__("autopilot").after_review(_time.time()))):
+        try:
+            _fn()
+        except (Exception, SystemExit) as e:   # noqa: BLE001 one broken step never costs the slot scan
+            print(f"self-heal {_label} skipped: {type(e).__name__}: {str(e)[:300]}")
+    queue = load_queue()
+queue = order_queue(queue)
 # skip (and set aside) any script whose idea was already posted, held or deleted, or a near copy
 sys.path.insert(0, str(ROOT / "topics"))
 from ideas import duplicate_of, topic_of

@@ -96,8 +96,19 @@ def pick_model(k):
 
 
 def gates():
+    # Only stub numpy/soundfile when they are truly missing (a bare checkout importing the gates).
+    # Stubbing them unconditionally poisoned sys.modules for the whole refill process: the storyboard
+    # writer (autopilot.add_stages -> codeart stage) then died on every script with
+    # "module 'numpy' has no attribute 'array'", logged as a model outage, so no stage was ever
+    # written and both 2027-01-01 slots built nothing (run 68, all 9 queued stage_error=numpy).
     for m in ("numpy", "soundfile"):
-        sys.modules.setdefault(m, types.ModuleType(m))
+        cur = sys.modules.get(m)
+        if cur is not None and not getattr(cur, "__file__", None):
+            del sys.modules[m]          # an earlier empty stub: replace it with the real module
+        try:
+            __import__(m)
+        except ImportError:
+            sys.modules[m] = types.ModuleType(m)
     sys.path.insert(0, str(ROOT))
     from shorts.daily import claude_inbox as ci
     return ci.excitement_gate, ci.topic_gate, ci.answer_gate
