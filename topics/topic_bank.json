@@ -537,6 +537,84 @@
    "pattern": "history",
    "why": "Retro tech history triggers instant nostalgia and engagement.",
    "by": "refill"
+  },
+  {
+   "id": "short-cow-four-stomachs",
+   "pattern": "reserve",
+   "why": "proven why/how shape, reserve bank",
+   "by": "reserve_bank"
+  },
+  {
+   "id": "short-bat-echolocation",
+   "pattern": "reserve",
+   "why": "proven why/how shape, reserve bank",
+   "by": "reserve_bank"
+  },
+  {
+   "id": "short-zebra-stripes-flies",
+   "pattern": "reserve",
+   "why": "proven why/how shape, reserve bank",
+   "by": "reserve_bank"
+  },
+  {
+   "id": "short-owl-head-turn",
+   "pattern": "reserve",
+   "why": "proven why/how shape, reserve bank",
+   "by": "reserve_bank"
+  },
+  {
+   "id": "short-mantis-shrimp-eyes",
+   "pattern": "reserve",
+   "why": "proven why/how shape, reserve bank",
+   "by": "reserve_bank"
+  },
+  {
+   "id": "short-bee-waggle-dance",
+   "pattern": "reserve",
+   "why": "proven why/how shape, reserve bank",
+   "by": "reserve_bank"
+  },
+  {
+   "id": "short-gecko-sticky-feet",
+   "pattern": "reserve",
+   "why": "proven why/how shape, reserve bank",
+   "by": "reserve_bank"
+  },
+  {
+   "id": "short-venus-flytrap-snap",
+   "pattern": "reserve",
+   "why": "proven why/how shape, reserve bank",
+   "by": "reserve_bank"
+  },
+  {
+   "id": "short-camel-hump-fat",
+   "pattern": "reserve",
+   "why": "proven why/how shape, reserve bank",
+   "by": "reserve_bank"
+  },
+  {
+   "id": "short-penguin-huddle",
+   "pattern": "reserve",
+   "why": "proven why/how shape, reserve bank",
+   "by": "reserve_bank"
+  },
+  {
+   "id": "short-metal-feels-cold",
+   "pattern": "reserve",
+   "why": "proven why/how shape, reserve bank",
+   "by": "reserve_bank"
+  },
+  {
+   "id": "short-spider-ceiling-walk",
+   "pattern": "reserve",
+   "why": "proven why/how shape, reserve bank",
+   "by": "reserve_bank"
+  },
+  {
+   "id": "short-firefly-flash-code",
+   "pattern": "reserve",
+   "why": "proven why/how shape, reserve bank",
+   "by": "reserve_bank"
   }
  ],
  "blocked": [

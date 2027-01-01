@@ -1203,6 +1203,342 @@
      ]
     }
    }
+  },
+  "short-bat-echolocation.json": {
+   "lines_hash": "dac341f3be1708be",
+   "rubric": "v3",
+   "reviewers": {
+    "gemini": {
+     "overall": 6.5,
+     "items": {
+      "topic_potential": 9.0,
+      "hook": 8.0,
+      "what": 8.0,
+      "number": 8.0,
+      "how": 7.0,
+      "interesting": 7.0,
+      "clarity": 7.5,
+      "dialogue": 7.5,
+      "payoff_loop": 7.0,
+      "storyboard": 6.5,
+      "cold_open": 6.0
+     },
+     "fixes": [
+      "Fix cold open and title: On-screen tag 'Darkne' is cut off; change it to the full subject name 'Bat' and ensure the question is fully readable at 0.0s.",
+      "Fix storyboard and middle action: The bat just hovers/bounces in place instead of actively hunting or swooping; replace the idle beats with a visual display of emitting sound waves toward a moth.",
+      "Fix payoff loop: Ensure the last line ('dinner never escapes') transitions smoothly back into the opening question without a full exit/enter reset."
+     ]
+    },
+    "gemini-check": {
+     "overall": 6.5,
+     "items": {
+      "topic_potential": 9.0,
+      "hook": 8.0,
+      "what": 8.0,
+      "number": 8.5,
+      "how": 7.0,
+      "interesting": 7.0,
+      "clarity": 7.5,
+      "dialogue": 8.0,
+      "payoff_loop": 7.0,
+      "storyboard": 6.5,
+      "cold_open": 5.0
+     },
+     "fixes": [
+      "Fix cold open and title length to fit standard rules: Title must be a plain question under 60 characters, and the first 5 seconds must clearly show the bat hunting or interacting with an insect instead of just saying 'Darkne' cut off on screen.",
+      "Improve the 'how' step-by-step description: Instead of a vague line about echoes bouncing back, explicitly show how the bat times the echo return to pinpoint distance.",
+      "Fix storyboard stage actions so that the prey (moth) is actually drawn on screen during the key action instead of just having the bat lunge at nothing."
+     ]
+    }
+   }
+  },
+  "short-bee-waggle-dance.json": {
+   "lines_hash": "915ebe79532eaf58",
+   "rubric": "v3",
+   "reviewers": {
+    "gemini": {
+     "overall": 6.8,
+     "items": {
+      "topic_potential": 8.5,
+      "hook": 7.5,
+      "what": 7.0,
+      "number": 4.0,
+      "how": 7.0,
+      "interesting": 7.5,
+      "clarity": 7.5,
+      "dialogue": 8.0,
+      "payoff_loop": 7.5,
+      "storyboard": 6.5,
+      "cold_open": 6.0
+     },
+     "fixes": [
+      "Add a concrete number line specifying distance or speed, such as how far the bee flies or how fast it wiggles, with a source in facts.",
+      "Fix the cold open tag: do not label the bee as 'Flower' on screen at 0.4s; the tag should name the character or show the question.",
+      "Improve the storyboard beats so the bee clearly acts out the figure-eight dance motion and waggle angle on the stage instead of generic wave/cheer poses."
+     ]
+    },
+    "gemini-check": {
+     "overall": 6.8,
+     "items": {
+      "topic_potential": 8.5,
+      "hook": 7.0,
+      "what": 8.0,
+      "number": 5.0,
+      "how": 7.5,
+      "interesting": 7.5,
+      "clarity": 7.0,
+      "dialogue": 7.5,
+      "payoff_loop": 7.0,
+      "storyboard": 6.5,
+      "cold_open": 6.5
+     },
+     "fixes": [
+      "Add a concrete number to line 3 (e.g., 'The waggle angle matches the sun's angle down to the exact degree') and add a corresponding facts entry.",
+      "Fix the title to be a plain Why / How / What if question under 60 characters: 'How do bees dance to show flowers?'",
+      "Ensure the tag at frame 0 names the character instead of just saying 'Flower' ('enter hero bee' and tag 'Honeybee')."
+     ]
+    }
+   }
+  },
+  "short-camel-hump-fat.json": {
+   "lines_hash": "135df7becb1ed129",
+   "rubric": "v3",
+   "reviewers": {
+    "gemini": {
+     "overall": 6.8,
+     "items": {
+      "topic_potential": 8.0,
+      "hook": 6.5,
+      "what": 8.0,
+      "number": 8.5,
+      "how": 7.0,
+      "interesting": 7.0,
+      "clarity": 7.5,
+      "dialogue": 7.0,
+      "payoff_loop": 7.5,
+      "storyboard": 6.5,
+      "cold_open": 5.0
+     },
+     "fixes": [
+      "Line 1 (Title and Hook): Change title and first spoken line from 'How do camels survive 7 days in the hotter desert without water? How?' to 'Why can camels go 7 days in the hot desert without water?' to remove stuttering/repetition and follow plain Why/How format.",
+      "First 5 seconds (Cold Open): Ensure the name tag says 'Camel' instead of 'Survive' from frame 0, and make the camel perform an immediate establishing move (like a short plod or dart) while asking the exact question.",
+      "Line 2 (Fact & Number): Rewrite line 2 and 3 to clearly explain the mechanism in simpler 10-year-old terms: 'How? The hump holds 80 pounds of fat. Burning it creates energy and water, keeping the camel alive!'"
+     ]
+    },
+    "gemini-check": {
+     "overall": 6.8,
+     "items": {
+      "topic_potential": 8.0,
+      "hook": 6.5,
+      "what": 8.0,
+      "number": 8.5,
+      "how": 7.0,
+      "interesting": 7.0,
+      "clarity": 7.0,
+      "dialogue": 7.0,
+      "payoff_loop": 7.0,
+      "storyboard": 6.5,
+      "cold_open": 5.5
+     },
+     "fixes": [
+      "Fix line 1 to avoid stuttering and repetition: remove the trailing 'How?' and replace with a direct setup question: 'How do camels survive 7 days in the scorching desert without water?'",
+      "Fix the cold open and hook visuals: ensure the first 5 seconds show a clear environmental threat or establishing action (like walking against heat shimmer) rather than just a simple wave, and remove redundant spoken filler.",
+      "Fix line 2 and 3 mechanism clarity: explain explicitly how burning fat creates metabolic water in chemical terms simple for a 10-year-old ('burning fat turns into energy and creates water inside')."
+     ]
+    }
+   }
+  },
+  "short-cow-four-stomachs.json": {
+   "lines_hash": "4b9d12454c0e5079",
+   "rubric": "v3",
+   "reviewers": {
+    "gemini": {
+     "overall": 7.0,
+     "items": {
+      "topic_potential": 9.0,
+      "hook": 8.0,
+      "what": 8.0,
+      "number": 4.0,
+      "how": 7.5,
+      "interesting": 7.5,
+      "clarity": 7.5,
+      "dialogue": 7.5,
+      "payoff_loop": 8.0,
+      "storyboard": 7.5,
+      "cold_open": 8.0
+     },
+     "fixes": [
+      "Add a concrete checked number in the script for the stomach capacity, length, or fermentation time, with its source added to facts.",
+      "Change the title to exactly match the plain Why/How question rule: 'Why Do Cows Have Four Stomachs?'.",
+      "Ensure the opening hook features a predator or challenge moving in the first 2 seconds, or an establishing motion of the cow chewing."
+     ]
+    },
+    "gemini-check": {
+     "overall": 6.8,
+     "items": {
+      "topic_potential": 8.5,
+      "hook": 7.0,
+      "what": 8.0,
+      "number": 4.0,
+      "how": 7.5,
+      "interesting": 7.0,
+      "clarity": 7.5,
+      "dialogue": 7.5,
+      "payoff_loop": 7.0,
+      "storyboard": 7.0,
+      "cold_open": 6.5
+     },
+     "fixes": [
+      "Add a concrete, checked number to the facts and script (e.g., 'up to 50 gallons of saliva a day' or 'eating 40 pounds of grass daily') to satisfy the number requirement.",
+      "Fix the cold open visual and script alignment so that frame 0 clearly asks the question on screen and shows an active threat or motion (e.g. grass or a predator approaching), rather than a static tag 'Stomach'.",
+      "Streamline the dialogue to avoid packing too many mechanisms into line 2 and 3 without visual close-ups of the chambers."
+     ]
+    }
+   }
+  },
+  "short-firefly-flash-code.json": {
+   "lines_hash": "e4b610afa9a8e2f1",
+   "rubric": "v3",
+   "reviewers": {
+    "gemini": {
+     "overall": 5.7,
+     "items": {
+      "topic_potential": 8.0,
+      "hook": 5.2,
+      "what": 7.0,
+      "number": 5.5,
+      "how": 6.5,
+      "interesting": 6.0,
+      "clarity": 6.2,
+      "dialogue": 5.8,
+      "payoff_loop": 6.6,
+      "storyboard": 4.5,
+      "cold_open": 5.0
+     },
+     "fixes": [
+      "Fix frame 0 and cold open: add a question note at at:0.0 ('Why do fireflies flash?'), fix the misspelled tag 'Fireflie' to 'Firefly', and avoid using a generic sparkle emoji ✨ as the full hero character.",
+      "Rewrite line 1 and dialogue to sound natural instead of shoehorning '1': 'Why do fireflies flash in the dark?' and move the checked number to a concrete fact like 'Over 2,000 species, and each flashes its own exact rhythm to find a mate.'",
+      "Fix storyboard logic: remove the nonsensical self-lunge ('to: hero') in middle2 and add a second firefly signaling back to visually act out the mate-matching payoff."
+     ]
+    },
+    "gemini-check": {
+     "overall": 6.8,
+     "items": {
+      "topic_potential": 9.0,
+      "hook": 8.0,
+      "what": 8.5,
+      "number": 5.0,
+      "how": 8.0,
+      "interesting": 7.5,
+      "clarity": 8.0,
+      "dialogue": 7.5,
+      "payoff_loop": 8.0,
+      "storyboard": 7.5,
+      "cold_open": 6.0
+     },
+     "fixes": [
+      "Fix line 1 / title typo: correct 'Fireflie' on screen tag to 'Firefly', and make sure the title matches the spoken hook exactly.",
+      "Add a concrete checked number to the script to satisfy the number rubric requirement (e.g., specifying flash duration or blink frequency per second, backed by a source).",
+      "Improve cold open clarity by ensuring the character tag is fully spelled and visible alongside the initial action within the first 2 seconds."
+     ]
+    }
+   }
+  },
+  "short-gecko-sticky-feet.json": {
+   "lines_hash": "48894b7497560c9b",
+   "rubric": "v3",
+   "reviewers": {
+    "gemini": {
+     "overall": 7.4,
+     "items": {
+      "topic_potential": 9.0,
+      "hook": 8.5,
+      "what": 8.0,
+      "number": 8.0,
+      "how": 7.0,
+      "interesting": 7.5,
+      "clarity": 7.5,
+      "dialogue": 8.0,
+      "payoff_loop": 8.0,
+      "storyboard": 7.0,
+      "cold_open": 7.0
+     },
+     "fixes": [
+      "Fix line 1 to ask the question cleanly in plain words and ensure the title matches the spoken hook: 'Why can geckos walk upside down on smooth glass?'",
+      "Fix the cold open and stage beats so that the gecko is actively running up a vertical wall or hanging upside down in the first 2 seconds rather than just waving on a flat stage, satisfying the true-to-life visual rule.",
+      "Fix the how/mechanism explanation to make the microscopic van der Waals forces visual on screen with a close-up panel showing the hairs splitting into tiny tips, satisfying the storyboard requirement for showing the mechanism."
+     ]
+    },
+    "gemini-check": {
+     "overall": 6.8,
+     "items": {
+      "topic_potential": 9.0,
+      "hook": 8.0,
+      "what": 8.5,
+      "number": 8.0,
+      "how": 7.0,
+      "interesting": 7.0,
+      "clarity": 7.0,
+      "dialogue": 7.5,
+      "payoff_loop": 7.5,
+      "storyboard": 6.5,
+      "cold_open": 6.0
+     },
+     "fixes": [
+      "Fix cold open and title to match the owner's rule precisely: 'Why can geckos walk upside down on smooth glass?' with the gecko shown scaling a vertical surface in the first 2 seconds.",
+      "Improve line 3 storyboard/acting to explicitly visualize the molecular attraction (e.g., zoom in on microscopic hairs bonding to the wall) rather than just having the gecko wave or cheer.",
+      "Ensure line 2 explains the mechanism clearly for a 10-year-old by showing the hairs splitting into millions of microscopic tips on screen."
+     ]
+    }
+   }
+  },
+  "short-mantis-shrimp-eyes.json": {
+   "lines_hash": "1d97288306e52118",
+   "rubric": "v3",
+   "reviewers": {
+    "gemini": {
+     "overall": 7.0,
+     "items": {
+      "topic_potential": 9.0,
+      "hook": 8.5,
+      "what": 8.0,
+      "number": 8.5,
+      "how": 7.0,
+      "interesting": 7.5,
+      "clarity": 7.0,
+      "dialogue": 7.5,
+      "payoff_loop": 8.0,
+      "storyboard": 7.0,
+      "cold_open": 7.0
+     },
+     "fixes": [
+      "Line 3 replacement: 'It works because its brain processes color channels instantly without mixing wavelengths.'",
+      "Line 2 replacement: 'How? Humans use only 3 color receptors, but this tiny shrimp packs 16.'",
+      "First 5 seconds adjustment: Ensure the question text is visible on screen from 0.0s alongside the character tag 'Mantis Shrimp'."
+     ]
+    },
+    "gemini-check": {
+     "overall": 6.8,
+     "items": {
+      "topic_potential": 9.0,
+      "hook": 8.0,
+      "what": 8.5,
+      "number": 4.0,
+      "how": 6.0,
+      "interesting": 7.0,
+      "clarity": 7.0,
+      "dialogue": 7.5,
+      "payoff_loop": 7.0,
+      "storyboard": 6.5,
+      "cold_open": 6.0
+     },
+     "fixes": [
+      "Add a concrete checked number in the script to meet the fact checker rule, such as comparing the 16 receptors to human receptors or visible light spectrum limits with its source in facts.",
+      "Improve line 3 ('It works because its brain reads color faster, without mixing shades.') to clearly explain the actual biological mechanism in 10-year-old terms instead of vague phrasing.",
+      "Ensure the storyboard visually shows how 16 receptors process color differently compared to 3, rather than just waving and cheering."
+     ]
+    }
+   }
   }
  },
  "video": {
@@ -1674,6 +2010,27 @@
   ],
   "short-peacock-mantis-vision.json": [
    "e0e40b5b829d352c"
+  ],
+  "short-bat-echolocation.json": [
+   "dac341f3be1708be"
+  ],
+  "short-bee-waggle-dance.json": [
+   "915ebe79532eaf58"
+  ],
+  "short-camel-hump-fat.json": [
+   "135df7becb1ed129"
+  ],
+  "short-cow-four-stomachs.json": [
+   "4b9d12454c0e5079"
+  ],
+  "short-firefly-flash-code.json": [
+   "e4b610afa9a8e2f1"
+  ],
+  "short-gecko-sticky-feet.json": [
+   "48894b7497560c9b"
+  ],
+  "short-mantis-shrimp-eyes.json": [
+   "1d97288306e52118"
   ]
  }
 }

@@ -77,8 +77,8 @@
    "answer": "BLOOD VESSELS SUPPLY NUTRIENTS"
   }
  },
- "stage_error": "LAYOUT PROBLEM: layout check failed in scene 2:g_stage at t=2.74s (video 13.40s): tag 'Fingernail' is in the Shorts buttons (right 15%, 55-85% height) [600,1018-922,1093]",
- "stage_tries": 4,
+ "stage_error": "LAYOUT PROBLEM: layout check failed in scene 3:g_stage at t=0.82s (video 17.30s): note 'IT WORKS BECAUSE' [234,1188-686,1432] overlaps Gus [116,1195-295,1536]",
+ "stage_tries": 6,
  "narrator": {
   "tts": "kokoro",
   "voice": "af_heart"

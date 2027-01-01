@@ -1,0 +1,159 @@
+{
+ "title": "Why does metal feel colder than wood?",
+ "description": "At the same 20 degrees, metal feels colder because it conducts heat away from skin faster than wood. Why does metal feel colder than wood?\nNew why, every day. #Shorts #ScienceFacts",
+ "tags": [
+  "why",
+  "science facts"
+ ],
+ "lines": [
+  "Why does metal feel colder than wood, always, at the same 20 degrees?",
+  "How? Metal conducts heat away from your hand much faster than wood.",
+  "It works because your skin senses heat leaving, not the object's temperature.",
+  "So both are equally warm, but metal steals heat faster."
+ ],
+ "subject": "animals",
+ "why_views": "proven why/how shape, reserve bank",
+ "facts": [
+  {
+   "claim": "At the same 20 degrees, metal feels colder because it conducts heat away from skin faster than wood.",
+   "source": "https://www.britannica.com/science/thermal-conduction"
+  }
+ ],
+ "story": {
+  "setup": 0,
+  "problem": 0,
+  "build_up": [
+   1
+  ],
+  "key_action": 2,
+  "reveal": 2,
+  "number": 0,
+  "payoff": 3,
+  "loop": true
+ },
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": ""
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": ""
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": ""
+  }
+ ],
+ "draw": {
+  "theme": "lab",
+  "hook": {
+   "emoji": "🔩"
+  }
+ },
+ "reserve_seed": "short-metal-feels-cold",
+ "stage": {
+  "theme": "lab",
+  "acting": true,
+  "hook": {
+   "beats": [
+    {
+     "do": "enter",
+     "id": "hero",
+     "emoji": "🔩",
+     "x": 460,
+     "y": 820,
+     "size": 380,
+     "at": 0
+    },
+    {
+     "do": "tag",
+     "id": "hero",
+     "text": "Degree",
+     "at": 0.4
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "wave",
+     "at": 1.2
+    }
+   ]
+  },
+  "middle": {
+   "beats": [
+    {
+     "do": "move",
+     "id": "hero",
+     "x": 340,
+     "y": 820,
+     "at": 0.6
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "think",
+     "at": 2.0
+    }
+   ]
+  },
+  "middle2": {
+   "beats": [
+    {
+     "do": "move",
+     "id": "hero",
+     "x": 620,
+     "y": 820,
+     "at": 0.6
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "cheer",
+     "at": 2.0
+    },
+    {
+     "do": "lunge",
+     "id": "hero",
+     "to": "hero",
+     "say": "because"
+    }
+   ]
+  },
+  "payoff": {
+   "beats": [
+    {
+     "do": "note",
+     "text": "SO BOTH ARE",
+     "x": 460,
+     "y": 1320,
+     "style": "answer",
+     "at": 0.5
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "cheer",
+     "at": 0.8
+    },
+    {
+     "do": "exit",
+     "id": "hero",
+     "at": 4.0
+    },
+    {
+     "do": "enter",
+     "id": "hero",
+     "emoji": "🔩",
+     "x": 460,
+     "y": 820,
+     "size": 380,
+     "at": 4.6
+    }
+   ]
+  }
+ }
+}

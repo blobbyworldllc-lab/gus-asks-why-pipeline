@@ -1,0 +1,207 @@
+{
+ "title": "Why do fireflies flash in 1 secret code?",
+ "description": "Each firefly species has 1 distinct flash pattern used to find mates. Why do fireflies flash in 1 secret code?\nNew why, every day. #Shorts #ScienceFacts",
+ "tags": [
+  "why",
+  "science facts"
+ ],
+ "lines": [
+  "Why do fireflies flash a code of 1 pattern per species?",
+  "How? A chemical reaction in the abdomen makes cold light with almost no heat.",
+  "It works because each species flashes its own timing pattern to find a mate.",
+  "So the light is a name tag in the dark."
+ ],
+ "subject": "animals",
+ "why_views": "proven why/how shape, reserve bank",
+ "facts": [
+  {
+   "claim": "Each firefly species has 1 distinct flash pattern used to find mates.",
+   "source": "https://www.britannica.com/animal/firefly"
+  }
+ ],
+ "story": {
+  "setup": 0,
+  "problem": 0,
+  "build_up": [
+   1
+  ],
+  "key_action": 2,
+  "reveal": 2,
+  "number": 0,
+  "payoff": 3,
+  "loop": true
+ },
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": ""
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": ""
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": ""
+  }
+ ],
+ "draw": {
+  "theme": "night",
+  "hook": {
+   "emoji": "✨"
+  }
+ },
+ "reserve_seed": "short-firefly-flash-code",
+ "stage": {
+  "theme": "night",
+  "acting": true,
+  "hook": {
+   "beats": [
+    {
+     "do": "enter",
+     "id": "hero",
+     "emoji": "✨",
+     "x": 460,
+     "y": 820,
+     "size": 380,
+     "at": 0
+    },
+    {
+     "do": "tag",
+     "id": "hero",
+     "text": "Fireflie",
+     "at": 0.4
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "wave",
+     "at": 1.2
+    }
+   ]
+  },
+  "middle": {
+   "beats": [
+    {
+     "do": "move",
+     "id": "hero",
+     "x": 340,
+     "y": 820,
+     "at": 0.6
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "think",
+     "at": 2.0
+    }
+   ]
+  },
+  "middle2": {
+   "beats": [
+    {
+     "do": "move",
+     "id": "hero",
+     "x": 620,
+     "y": 820,
+     "at": 0.6
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "cheer",
+     "at": 2.0
+    },
+    {
+     "do": "lunge",
+     "id": "hero",
+     "to": "hero",
+     "say": "because"
+    }
+   ]
+  },
+  "payoff": {
+   "beats": [
+    {
+     "do": "note",
+     "text": "SO THE LIGHT",
+     "x": 460,
+     "y": 1320,
+     "style": "answer",
+     "at": 0.5
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "cheer",
+     "at": 0.8
+    },
+    {
+     "do": "exit",
+     "id": "hero",
+     "at": 4.0
+    },
+    {
+     "do": "enter",
+     "id": "hero",
+     "emoji": "✨",
+     "x": 460,
+     "y": 820,
+     "size": 380,
+     "at": 4.6
+    }
+   ]
+  }
+ },
+ "gate1": {
+  "lines_hash": "e4b610afa9a8e2f1",
+  "rubric": "v3",
+  "reviewers": {
+   "gemini": {
+    "overall": 5.7,
+    "items": {
+     "topic_potential": 8.0,
+     "hook": 5.2,
+     "what": 7.0,
+     "number": 5.5,
+     "how": 6.5,
+     "interesting": 6.0,
+     "clarity": 6.2,
+     "dialogue": 5.8,
+     "payoff_loop": 6.6,
+     "storyboard": 4.5,
+     "cold_open": 5.0
+    },
+    "fixes": [
+     "Fix frame 0 and cold open: add a question note at at:0.0 ('Why do fireflies flash?'), fix the misspelled tag 'Fireflie' to 'Firefly', and avoid using a generic sparkle emoji ✨ as the full hero character.",
+     "Rewrite line 1 and dialogue to sound natural instead of shoehorning '1': 'Why do fireflies flash in the dark?' and move the checked number to a concrete fact like 'Over 2,000 species, and each flashes its own exact rhythm to find a mate.'",
+     "Fix storyboard logic: remove the nonsensical self-lunge ('to: hero') in middle2 and add a second firefly signaling back to visually act out the mate-matching payoff."
+    ]
+   },
+   "gemini-check": {
+    "overall": 6.8,
+    "items": {
+     "topic_potential": 9.0,
+     "hook": 8.0,
+     "what": 8.5,
+     "number": 5.0,
+     "how": 8.0,
+     "interesting": 7.5,
+     "clarity": 8.0,
+     "dialogue": 7.5,
+     "payoff_loop": 8.0,
+     "storyboard": 7.5,
+     "cold_open": 6.0
+    },
+    "fixes": [
+     "Fix line 1 / title typo: correct 'Fireflie' on screen tag to 'Firefly', and make sure the title matches the spoken hook exactly.",
+     "Add a concrete checked number to the script to satisfy the number rubric requirement (e.g., specifying flash duration or blink frequency per second, backed by a source).",
+     "Improve cold open clarity by ensuring the character tag is fully spelled and visible alongside the initial action within the first 2 seconds."
+    ]
+   }
+  }
+ }
+}

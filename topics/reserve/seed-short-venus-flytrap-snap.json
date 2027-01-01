@@ -1,0 +1,165 @@
+{
+ "title": "How does a Venus flytrap snap shut so fast?",
+ "description": "A Venus flytrap closes in about 100 milliseconds after 2 trigger hairs are touched. How does a Venus flytrap snap shut so fast?\nNew why, every day. #Shorts #ScienceFacts",
+ "tags": [
+  "why",
+  "science facts"
+ ],
+ "lines": [
+  "How does a Venus flytrap snap shut faster than a blink, in 100 milliseconds?",
+  "How? Touching 2 trigger hairs flips the leaf from curved one way to the other.",
+  "It works because stored elastic energy releases all at once, like a mousetrap.",
+  "So the plant catches insects faster than they can escape."
+ ],
+ "subject": "animals",
+ "why_views": "proven why/how shape, reserve bank",
+ "facts": [
+  {
+   "claim": "A Venus flytrap closes in about 100 milliseconds after 2 trigger hairs are touched.",
+   "source": "https://www.britannica.com/plant/Venus-flytrap"
+  }
+ ],
+ "story": {
+  "setup": 0,
+  "problem": 0,
+  "build_up": [
+   1
+  ],
+  "key_action": 2,
+  "reveal": 2,
+  "number": 0,
+  "payoff": 3,
+  "loop": true
+ },
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": ""
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": ""
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": ""
+  }
+ ],
+ "draw": {
+  "theme": "forest",
+  "hook": {
+   "emoji": "🌱"
+  }
+ },
+ "reserve_seed": "short-venus-flytrap-snap",
+ "stage": {
+  "theme": "forest",
+  "acting": true,
+  "hook": {
+   "beats": [
+    {
+     "do": "enter",
+     "id": "hero",
+     "emoji": "🌱",
+     "x": 460,
+     "y": 820,
+     "size": 380,
+     "at": 0
+    },
+    {
+     "do": "tag",
+     "id": "hero",
+     "text": "Millisecond",
+     "at": 0.4
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "wave",
+     "at": 1.2
+    }
+   ]
+  },
+  "middle": {
+   "beats": [
+    {
+     "do": "move",
+     "id": "hero",
+     "x": 340,
+     "y": 820,
+     "at": 0.6
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "think",
+     "at": 2.0
+    }
+   ]
+  },
+  "middle2": {
+   "beats": [
+    {
+     "do": "move",
+     "id": "hero",
+     "x": 620,
+     "y": 820,
+     "at": 0.6
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "cheer",
+     "at": 2.0
+    },
+    {
+     "do": "lunge",
+     "id": "hero",
+     "to": "hero",
+     "say": "because"
+    }
+   ]
+  },
+  "payoff": {
+   "beats": [
+    {
+     "do": "note",
+     "text": "SO THE PLANT",
+     "x": 460,
+     "y": 1320,
+     "style": "answer",
+     "at": 0.5
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "cheer",
+     "at": 0.8
+    },
+    {
+     "do": "exit",
+     "id": "hero",
+     "at": 4.0
+    },
+    {
+     "do": "enter",
+     "id": "hero",
+     "emoji": "🌱",
+     "x": 460,
+     "y": 820,
+     "size": 380,
+     "at": 4.6
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "cheer",
+     "say": "escape"
+    }
+   ]
+  }
+ }
+}

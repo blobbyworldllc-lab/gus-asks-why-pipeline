@@ -1,0 +1,159 @@
+{
+ "title": "How do owls turn their heads 270 degrees?",
+ "description": "Owls can rotate their heads up to 270 degrees and have 14 cervical vertebrae. How do owls turn their heads 270 degrees?\nNew why, every day. #Shorts #ScienceFacts",
+ "tags": [
+  "why",
+  "science facts"
+ ],
+ "lines": [
+  "How do owls turn their heads 270 degrees, always without hurting themselves?",
+  "How? An owl has 14 neck bones, double the number in your neck.",
+  "It works because extra bones and blood vessels keep blood flowing while it turns.",
+  "So the owl watches behind itself without moving its body."
+ ],
+ "subject": "animals",
+ "why_views": "proven why/how shape, reserve bank",
+ "facts": [
+  {
+   "claim": "Owls can rotate their heads up to 270 degrees and have 14 cervical vertebrae.",
+   "source": "https://www.britannica.com/animal/owl"
+  }
+ ],
+ "story": {
+  "setup": 0,
+  "problem": 0,
+  "build_up": [
+   1
+  ],
+  "key_action": 2,
+  "reveal": 2,
+  "number": 0,
+  "payoff": 3,
+  "loop": true
+ },
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": ""
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": ""
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": ""
+  }
+ ],
+ "draw": {
+  "theme": "night",
+  "hook": {
+   "emoji": "🦉"
+  }
+ },
+ "reserve_seed": "short-owl-head-turn",
+ "stage": {
+  "theme": "night",
+  "acting": true,
+  "hook": {
+   "beats": [
+    {
+     "do": "enter",
+     "id": "hero",
+     "emoji": "🦉",
+     "x": 460,
+     "y": 820,
+     "size": 380,
+     "at": 0
+    },
+    {
+     "do": "tag",
+     "id": "hero",
+     "text": "Themselve",
+     "at": 0.4
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "wave",
+     "at": 1.2
+    }
+   ]
+  },
+  "middle": {
+   "beats": [
+    {
+     "do": "move",
+     "id": "hero",
+     "x": 340,
+     "y": 820,
+     "at": 0.6
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "think",
+     "at": 2.0
+    }
+   ]
+  },
+  "middle2": {
+   "beats": [
+    {
+     "do": "move",
+     "id": "hero",
+     "x": 620,
+     "y": 820,
+     "at": 0.6
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "cheer",
+     "at": 2.0
+    },
+    {
+     "do": "lunge",
+     "id": "hero",
+     "to": "hero",
+     "say": "because"
+    }
+   ]
+  },
+  "payoff": {
+   "beats": [
+    {
+     "do": "note",
+     "text": "SO THE OWL",
+     "x": 460,
+     "y": 1320,
+     "style": "answer",
+     "at": 0.5
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "cheer",
+     "at": 0.8
+    },
+    {
+     "do": "exit",
+     "id": "hero",
+     "at": 4.0
+    },
+    {
+     "do": "enter",
+     "id": "hero",
+     "emoji": "🦉",
+     "x": 460,
+     "y": 820,
+     "size": 380,
+     "at": 4.6
+    }
+   ]
+  }
+ }
+}

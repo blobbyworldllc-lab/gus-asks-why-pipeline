@@ -1,0 +1,207 @@
+{
+ "title": "How do bees tell others where flowers are?",
+ "description": "The waggle dance of 1 honeybee encodes direction and distance to flowers. How do bees tell others where flowers are?\nNew why, every day. #Shorts #ScienceFacts",
+ "tags": [
+  "why",
+  "science facts"
+ ],
+ "lines": [
+  "How do bees tell 1 hive the secret of where the flowers are?",
+  "How? A returning bee dances in a figure eight, waggling in the middle.",
+  "It works because the waggle angle points toward the flowers from the sun.",
+  "So one dance is a map every bee can read."
+ ],
+ "subject": "animals",
+ "why_views": "proven why/how shape, reserve bank",
+ "facts": [
+  {
+   "claim": "The waggle dance of 1 honeybee encodes direction and distance to flowers.",
+   "source": "https://www.britannica.com/animal/honeybee"
+  }
+ ],
+ "story": {
+  "setup": 0,
+  "problem": 0,
+  "build_up": [
+   1
+  ],
+  "key_action": 2,
+  "reveal": 2,
+  "number": 0,
+  "payoff": 3,
+  "loop": true
+ },
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": ""
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": ""
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": ""
+  }
+ ],
+ "draw": {
+  "theme": "forest",
+  "hook": {
+   "emoji": "🐝"
+  }
+ },
+ "reserve_seed": "short-bee-waggle-dance",
+ "stage": {
+  "theme": "forest",
+  "acting": true,
+  "hook": {
+   "beats": [
+    {
+     "do": "enter",
+     "id": "hero",
+     "emoji": "🐝",
+     "x": 460,
+     "y": 820,
+     "size": 380,
+     "at": 0
+    },
+    {
+     "do": "tag",
+     "id": "hero",
+     "text": "Flower",
+     "at": 0.4
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "wave",
+     "at": 1.2
+    }
+   ]
+  },
+  "middle": {
+   "beats": [
+    {
+     "do": "move",
+     "id": "hero",
+     "x": 340,
+     "y": 820,
+     "at": 0.6
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "think",
+     "at": 2.0
+    }
+   ]
+  },
+  "middle2": {
+   "beats": [
+    {
+     "do": "move",
+     "id": "hero",
+     "x": 620,
+     "y": 820,
+     "at": 0.6
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "cheer",
+     "at": 2.0
+    },
+    {
+     "do": "lunge",
+     "id": "hero",
+     "to": "hero",
+     "say": "because"
+    }
+   ]
+  },
+  "payoff": {
+   "beats": [
+    {
+     "do": "note",
+     "text": "SO ONE DANCE",
+     "x": 460,
+     "y": 1320,
+     "style": "answer",
+     "at": 0.5
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "cheer",
+     "at": 0.8
+    },
+    {
+     "do": "exit",
+     "id": "hero",
+     "at": 4.0
+    },
+    {
+     "do": "enter",
+     "id": "hero",
+     "emoji": "🐝",
+     "x": 460,
+     "y": 820,
+     "size": 380,
+     "at": 4.6
+    }
+   ]
+  }
+ },
+ "gate1": {
+  "lines_hash": "915ebe79532eaf58",
+  "rubric": "v3",
+  "reviewers": {
+   "gemini": {
+    "overall": 6.8,
+    "items": {
+     "topic_potential": 8.5,
+     "hook": 7.5,
+     "what": 7.0,
+     "number": 4.0,
+     "how": 7.0,
+     "interesting": 7.5,
+     "clarity": 7.5,
+     "dialogue": 8.0,
+     "payoff_loop": 7.5,
+     "storyboard": 6.5,
+     "cold_open": 6.0
+    },
+    "fixes": [
+     "Add a concrete number line specifying distance or speed, such as how far the bee flies or how fast it wiggles, with a source in facts.",
+     "Fix the cold open tag: do not label the bee as 'Flower' on screen at 0.4s; the tag should name the character or show the question.",
+     "Improve the storyboard beats so the bee clearly acts out the figure-eight dance motion and waggle angle on the stage instead of generic wave/cheer poses."
+    ]
+   },
+   "gemini-check": {
+    "overall": 6.8,
+    "items": {
+     "topic_potential": 8.5,
+     "hook": 7.0,
+     "what": 8.0,
+     "number": 5.0,
+     "how": 7.5,
+     "interesting": 7.5,
+     "clarity": 7.0,
+     "dialogue": 7.5,
+     "payoff_loop": 7.0,
+     "storyboard": 6.5,
+     "cold_open": 6.5
+    },
+    "fixes": [
+     "Add a concrete number to line 3 (e.g., 'The waggle angle matches the sun's angle down to the exact degree') and add a corresponding facts entry.",
+     "Fix the title to be a plain Why / How / What if question under 60 characters: 'How do bees dance to show flowers?'",
+     "Ensure the tag at frame 0 names the character instead of just saying 'Flower' ('enter hero bee' and tag 'Honeybee')."
+    ]
+   }
+  }
+ }
+}

@@ -1,5 +1,5 @@
 {
- "checked": "2027-01-01 22:06Z",
+ "checked": "2027-01-01 22:28Z",
  "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
  "method": "views vs Shorts posted within 4 days x avg % watched vs channel median; winner 2+ Shorts and score >= 1.2, loser 3+ and < 0.75",
  "subjects": {
@@ -32,7 +32,7 @@
   },
   "food": {
    "n": 3,
-   "score": 0.67,
+   "score": 0.66,
    "status": "loser",
    "weight": 0,
    "views": 1294,
@@ -107,7 +107,7 @@
    "score": 0.91,
    "status": "unplaced",
    "weight": 0,
-   "views": 485,
+   "views": 491,
    "avg_view_pct": null,
    "best": "Why do hungry predators leave the skunk alone?"
   }
@@ -244,10 +244,10 @@
   "1p1DGZ2DiZU": {
    "title": "Why do hungry predators leave the skunk alone?",
    "subject": "other",
-   "views": 387,
-   "rel_views": 1.506,
+   "views": 393,
+   "rel_views": 1.529,
    "rel_retention": 1.0,
-   "score": 1.506
+   "score": 1.529
   },
   "QyPVo5PbCjU": {
    "title": "Why do toads throw up this beetle?",
@@ -381,9 +381,9 @@
    "title": "How Does The Archerfish Hit Bugs 5 Feet Away?",
    "subject": "animals",
    "views": 256,
-   "rel_views": 0.794,
+   "rel_views": 0.786,
    "rel_retention": 1.0,
-   "score": 0.794
+   "score": 0.786
   },
   "10usT8Nat1Y": {
    "title": "How do chameleons actually change color?",
@@ -409,14 +409,6 @@
    "rel_retention": 1.0,
    "score": 0.698
   },
-  "vQAb-xd4TDM": {
-   "title": "Why does honey never go bad?",
-   "subject": "food",
-   "views": 258,
-   "rel_views": 0.667,
-   "rel_retention": 1.0,
-   "score": 0.667
-  },
   "AzTMcMB3OzQ": {
    "title": "How do wood frogs freeze solid and survive?",
    "subject": "animals",
@@ -424,6 +416,14 @@
    "rel_views": 0.667,
    "rel_retention": 1.0,
    "score": 0.667
+  },
+  "vQAb-xd4TDM": {
+   "title": "Why does honey never go bad?",
+   "subject": "food",
+   "views": 258,
+   "rel_views": 0.656,
+   "rel_retention": 1.0,
+   "score": 0.656
   },
   "CIHr7Er-eUk": {
    "title": "Why does Australia's Uluru change colors?",
@@ -437,9 +437,9 @@
    "title": "Why can't you tickle yourself?",
    "subject": "body",
    "views": 207,
-   "rel_views": 0.535,
+   "rel_views": 0.527,
    "rel_retention": 1.0,
-   "score": 0.535
+   "score": 0.527
   },
   "Zx2-y9X8Bt8": {
    "title": "Why reading in a car makes you sick",
@@ -501,9 +501,9 @@
    "title": "Why does the pufferfish blow up like a balloon?",
    "subject": "other",
    "views": 98,
-   "rel_views": 0.304,
+   "rel_views": 0.301,
    "rel_retention": 1.0,
-   "score": 0.304
+   "score": 0.301
   },
   "RYd40FrWInQ": {
    "title": "How do ancient trees in Petrified Forest turn into solid rock?",
@@ -541,9 +541,9 @@
    "title": "Why Does a Lizard Squirt Blood at Coyotes? 10 Wild Animal Weapons",
    "subject": "weird animal defenses",
    "views": 39,
-   "rel_views": 0.121,
+   "rel_views": 0.12,
    "rel_retention": 1.0,
-   "score": 0.121
+   "score": 0.12
   },
   "iw9KMGOmqo0": {
    "title": "Why are flamingos pink? They aren't born that way",

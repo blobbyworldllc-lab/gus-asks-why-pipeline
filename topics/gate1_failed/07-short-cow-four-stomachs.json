@@ -1,0 +1,213 @@
+{
+ "title": "Why do cows have 4 stomachs?",
+ "description": "Cattle have a 4-chambered stomach: rumen, reticulum, omasum and abomasum. Why do cows have 4 stomachs?\nNew why, every day. #Shorts #ScienceFacts",
+ "tags": [
+  "why",
+  "science facts"
+ ],
+ "lines": [
+  "Why do cows have 4 stomachs to digest grass with a secret trick?",
+  "How? The first chamber stores grass, then the cow chews it again as cud.",
+  "It works because microbes in the rumen break tough grass fibers down.",
+  "So one stomach became 4 chambers, and grass turns into milk."
+ ],
+ "subject": "animals",
+ "why_views": "proven why/how shape, reserve bank",
+ "facts": [
+  {
+   "claim": "Cattle have a 4-chambered stomach: rumen, reticulum, omasum and abomasum.",
+   "source": "https://www.britannica.com/animal/cow"
+  }
+ ],
+ "story": {
+  "setup": 0,
+  "problem": 0,
+  "build_up": [
+   1
+  ],
+  "key_action": 2,
+  "reveal": 2,
+  "number": 0,
+  "payoff": 3,
+  "loop": true
+ },
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": ""
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": ""
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": ""
+  }
+ ],
+ "draw": {
+  "theme": "forest",
+  "hook": {
+   "emoji": "🐄"
+  }
+ },
+ "reserve_seed": "short-cow-four-stomachs",
+ "stage": {
+  "theme": "forest",
+  "acting": true,
+  "hook": {
+   "beats": [
+    {
+     "do": "enter",
+     "id": "hero",
+     "emoji": "🐄",
+     "x": 460,
+     "y": 820,
+     "size": 380,
+     "at": 0
+    },
+    {
+     "do": "tag",
+     "id": "hero",
+     "text": "Stomach",
+     "at": 0.4
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "wave",
+     "at": 1.2
+    }
+   ]
+  },
+  "middle": {
+   "beats": [
+    {
+     "do": "move",
+     "id": "hero",
+     "x": 340,
+     "y": 820,
+     "at": 0.6
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "think",
+     "at": 2.0
+    }
+   ]
+  },
+  "middle2": {
+   "beats": [
+    {
+     "do": "move",
+     "id": "hero",
+     "x": 620,
+     "y": 820,
+     "at": 0.6
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "cheer",
+     "at": 2.0
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "cheer",
+     "say": "break"
+    },
+    {
+     "do": "lunge",
+     "id": "hero",
+     "to": "hero",
+     "say": "because"
+    }
+   ]
+  },
+  "payoff": {
+   "beats": [
+    {
+     "do": "note",
+     "text": "SO ONE STOMACH",
+     "x": 460,
+     "y": 1320,
+     "style": "answer",
+     "at": 0.5
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "cheer",
+     "at": 0.8
+    },
+    {
+     "do": "exit",
+     "id": "hero",
+     "at": 4.0
+    },
+    {
+     "do": "enter",
+     "id": "hero",
+     "emoji": "🐄",
+     "x": 460,
+     "y": 820,
+     "size": 380,
+     "at": 4.6
+    }
+   ]
+  }
+ },
+ "gate1": {
+  "lines_hash": "4b9d12454c0e5079",
+  "rubric": "v3",
+  "reviewers": {
+   "gemini": {
+    "overall": 7.0,
+    "items": {
+     "topic_potential": 9.0,
+     "hook": 8.0,
+     "what": 8.0,
+     "number": 4.0,
+     "how": 7.5,
+     "interesting": 7.5,
+     "clarity": 7.5,
+     "dialogue": 7.5,
+     "payoff_loop": 8.0,
+     "storyboard": 7.5,
+     "cold_open": 8.0
+    },
+    "fixes": [
+     "Add a concrete checked number in the script for the stomach capacity, length, or fermentation time, with its source added to facts.",
+     "Change the title to exactly match the plain Why/How question rule: 'Why Do Cows Have Four Stomachs?'.",
+     "Ensure the opening hook features a predator or challenge moving in the first 2 seconds, or an establishing motion of the cow chewing."
+    ]
+   },
+   "gemini-check": {
+    "overall": 6.8,
+    "items": {
+     "topic_potential": 8.5,
+     "hook": 7.0,
+     "what": 8.0,
+     "number": 4.0,
+     "how": 7.5,
+     "interesting": 7.0,
+     "clarity": 7.5,
+     "dialogue": 7.5,
+     "payoff_loop": 7.0,
+     "storyboard": 7.0,
+     "cold_open": 6.5
+    },
+    "fixes": [
+     "Add a concrete, checked number to the facts and script (e.g., 'up to 50 gallons of saliva a day' or 'eating 40 pounds of grass daily') to satisfy the number requirement.",
+     "Fix the cold open visual and script alignment so that frame 0 clearly asks the question on screen and shows an active threat or motion (e.g. grass or a predator approaching), rather than a static tag 'Stomach'.",
+     "Streamline the dialogue to avoid packing too many mechanisms into line 2 and 3 without visual close-ups of the chambers."
+    ]
+   }
+  }
+ }
+}

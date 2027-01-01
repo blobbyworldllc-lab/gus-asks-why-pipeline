@@ -1,11 +1,11 @@
 {
- "updated": "2027-01-01 17:08 ET",
+ "updated": "2027-01-01 17:30 ET",
  "counts": {
   "posted": 18,
   "held": 1,
   "deleted": 1,
-  "queued": 4,
-  "reserve": 58
+  "queued": 10,
+  "reserve": 64
  },
  "ideas": [
   {
@@ -227,7 +227,7 @@
    "scripts": [
     "used/2026-12-31-1830-00a-octopus-ink.json"
    ],
-   "views": 236
+   "views": 237
   },
   {
    "id": "01-electric-eel-shock",
@@ -292,6 +292,18 @@
    ]
   },
   {
+   "id": "short-bat-echolocation",
+   "title": "How do bats fly in total darkness?",
+   "status": "queued",
+   "date": "2027-01-03",
+   "video_id": "",
+   "why": "proven why/how shape, reserve bank",
+   "proof": "",
+   "scripts": [
+    "queue/01-short-bat-echolocation.json"
+   ]
+  },
+  {
    "id": "short-pager-beeper-code",
    "title": "Why did old pagers use a 911 emergency code?",
    "status": "queued",
@@ -304,15 +316,75 @@
    ]
   },
   {
-   "id": "short-peacock-mantis-vision",
-   "title": "How do peacock mantis shrimp see 12 colors?",
+   "id": "short-bee-waggle-dance",
+   "title": "How do bees tell others where flowers are?",
    "status": "queued",
-   "date": "2027-01-03",
+   "date": "2027-01-04",
    "video_id": "",
-   "why": "People are fascinated by superhuman biological senses in unusual animals.",
+   "why": "proven why/how shape, reserve bank",
    "proof": "",
    "scripts": [
-    "queue/02-short-peacock-mantis-vision.json"
+    "queue/05-short-bee-waggle-dance.json"
+   ]
+  },
+  {
+   "id": "short-camel-hump-fat",
+   "title": "How do camels survive 7 days without water?",
+   "status": "queued",
+   "date": "2027-01-04",
+   "video_id": "",
+   "why": "proven why/how shape, reserve bank",
+   "proof": "",
+   "scripts": [
+    "queue/06-short-camel-hump-fat.json"
+   ]
+  },
+  {
+   "id": "short-cow-four-stomachs",
+   "title": "Why do cows have 4 stomachs?",
+   "status": "queued",
+   "date": "2027-01-05",
+   "video_id": "",
+   "why": "proven why/how shape, reserve bank",
+   "proof": "",
+   "scripts": [
+    "queue/07-short-cow-four-stomachs.json"
+   ]
+  },
+  {
+   "id": "short-firefly-flash-code",
+   "title": "Why do fireflies flash in 1 secret code?",
+   "status": "queued",
+   "date": "2027-01-05",
+   "video_id": "",
+   "why": "proven why/how shape, reserve bank",
+   "proof": "",
+   "scripts": [
+    "queue/08-short-firefly-flash-code.json"
+   ]
+  },
+  {
+   "id": "short-gecko-sticky-feet",
+   "title": "How do geckos stick to smooth walls?",
+   "status": "queued",
+   "date": "2027-01-06",
+   "video_id": "",
+   "why": "proven why/how shape, reserve bank",
+   "proof": "",
+   "scripts": [
+    "queue/09-short-gecko-sticky-feet.json"
+   ]
+  },
+  {
+   "id": "short-mantis-shrimp-eyes",
+   "title": "Why does a mantis shrimp have 16 color receptors?",
+   "status": "queued",
+   "date": "2027-01-06",
+   "video_id": "",
+   "why": "proven why/how shape, reserve bank",
+   "proof": "",
+   "scripts": [
+    "queue/10-short-mantis-shrimp-eyes.json"
    ]
   },
   {
@@ -976,6 +1048,78 @@
    ]
   },
   {
+   "id": "seed-short-metal-feels-cold",
+   "title": "Why does metal feel colder than wood?",
+   "status": "reserve",
+   "date": "",
+   "video_id": "",
+   "why": "",
+   "proof": "",
+   "scripts": [
+    "reserve/seed-short-metal-feels-cold.json"
+   ]
+  },
+  {
+   "id": "seed-short-owl-head-turn",
+   "title": "How do owls turn their heads 270 degrees?",
+   "status": "reserve",
+   "date": "",
+   "video_id": "",
+   "why": "",
+   "proof": "",
+   "scripts": [
+    "reserve/seed-short-owl-head-turn.json"
+   ]
+  },
+  {
+   "id": "seed-short-penguin-huddle",
+   "title": "Why do penguins huddle in 1 big group?",
+   "status": "reserve",
+   "date": "",
+   "video_id": "",
+   "why": "",
+   "proof": "",
+   "scripts": [
+    "reserve/seed-short-penguin-huddle.json"
+   ]
+  },
+  {
+   "id": "seed-short-spider-ceiling-walk",
+   "title": "How do spiders walk across ceilings?",
+   "status": "reserve",
+   "date": "",
+   "video_id": "",
+   "why": "",
+   "proof": "",
+   "scripts": [
+    "reserve/seed-short-spider-ceiling-walk.json"
+   ]
+  },
+  {
+   "id": "seed-short-venus-flytrap-snap",
+   "title": "How does a Venus flytrap snap shut so fast?",
+   "status": "reserve",
+   "date": "",
+   "video_id": "",
+   "why": "",
+   "proof": "",
+   "scripts": [
+    "reserve/seed-short-venus-flytrap-snap.json"
+   ]
+  },
+  {
+   "id": "seed-short-zebra-stripes-flies",
+   "title": "Why do zebras have black and white stripes?",
+   "status": "reserve",
+   "date": "",
+   "video_id": "",
+   "why": "",
+   "proof": "",
+   "scripts": [
+    "reserve/seed-short-zebra-stripes-flies.json"
+   ]
+  },
+  {
    "id": "setaside-octopus-three-hearts",
    "title": "Why does an octopus have three hearts and blue blood?",
    "status": "reserve",
@@ -1552,6 +1696,16 @@
    "scripts": []
   },
   {
+   "id": "short-metal-feels-cold",
+   "title": "",
+   "status": "new",
+   "date": "",
+   "video_id": "",
+   "why": "proven why/how shape, reserve bank",
+   "proof": "",
+   "scripts": []
+  },
+  {
    "id": "short-milk-jug-dimple",
    "title": "",
    "status": "new",
@@ -1562,12 +1716,42 @@
    "scripts": []
   },
   {
+   "id": "short-owl-head-turn",
+   "title": "",
+   "status": "new",
+   "date": "",
+   "video_id": "",
+   "why": "proven why/how shape, reserve bank",
+   "proof": "",
+   "scripts": []
+  },
+  {
    "id": "short-paper-match-tip",
    "title": "",
    "status": "new",
    "date": "",
    "video_id": "",
    "why": "Accidental or clever invention histories are viral favorites.",
+   "proof": "",
+   "scripts": []
+  },
+  {
+   "id": "short-peacock-mantis-vision",
+   "title": "",
+   "status": "new",
+   "date": "",
+   "video_id": "",
+   "why": "People are fascinated by superhuman biological senses in unusual animals.",
+   "proof": "",
+   "scripts": []
+  },
+  {
+   "id": "short-penguin-huddle",
+   "title": "",
+   "status": "new",
+   "date": "",
+   "video_id": "",
+   "why": "proven why/how shape, reserve bank",
    "proof": "",
    "scripts": []
   },
@@ -1642,6 +1826,16 @@
    "scripts": []
   },
   {
+   "id": "short-spider-ceiling-walk",
+   "title": "",
+   "status": "new",
+   "date": "",
+   "video_id": "",
+   "why": "proven why/how shape, reserve bank",
+   "proof": "",
+   "scripts": []
+  },
+  {
    "id": "short-stomach-cell-replace",
    "title": "",
    "status": "new",
@@ -1678,6 +1872,26 @@
    "date": "",
    "video_id": "",
    "why": "viewers enjoy finding out the history of daily objects",
+   "proof": "",
+   "scripts": []
+  },
+  {
+   "id": "short-venus-flytrap-snap",
+   "title": "",
+   "status": "new",
+   "date": "",
+   "video_id": "",
+   "why": "proven why/how shape, reserve bank",
+   "proof": "",
+   "scripts": []
+  },
+  {
+   "id": "short-zebra-stripes-flies",
+   "title": "",
+   "status": "new",
+   "date": "",
+   "video_id": "",
+   "why": "proven why/how shape, reserve bank",
    "proof": "",
    "scripts": []
   },
@@ -3093,7 +3307,7 @@
    "video_id": "T5_wVW3emI0",
    "topic": "00a-octopus-ink",
    "note": "Uploaded with a publish time; goes public at the slot.",
-   "views": 236
+   "views": 237
   },
   {
    "file": "queue/00a-short-human-nail-growth.json",
@@ -3180,46 +3394,45 @@
    "topic": "short-traffic-cone-orange"
   },
   {
-   "file": "queue/02-short-peacock-mantis-vision.json",
-   "title": "How do peacock mantis shrimp see 12 colors?",
+   "file": "queue/01-short-bat-echolocation.json",
+   "title": "How do bats fly in total darkness?",
    "status": "queued",
    "lines": [
-    "How do peacock mantis shrimp see 12 color channels to spot hidden prey?",
-    "How? Their complex eyes use specialized photoreceptors to process unique wavelengths.",
-    "Here's the trick, most animals only use 3 or 4 color channels to see the world.",
-    "They do this because seeing ultra-violet light helps them detect camouflaged enemies underwater."
+    "How do bats fly in total darkness and still catch 1,000 tiny insects?",
+    "How? A bat sends out high squeaks and listens for echoes bouncing back.",
+    "It works because each echo tells the bat exactly where a moth is.",
+    "So the bat sees with sound, and dinner never escapes."
    ],
    "scenes": [
     {
-     "caption": "mantis shrimp see 12 colors",
+     "caption": "",
      "seconds": 7
     },
     {
-     "caption": "complex eyes process wavelengths",
+     "caption": "",
      "seconds": 7
     },
     {
-     "caption": "detect camouflaged enemies",
+     "caption": "",
      "seconds": 7
     }
    ],
    "tags": [
     "why",
-    "science facts",
-    "weird animal defense"
+    "science facts"
    ],
    "facts": [
     {
-     "claim": "Peacock mantis shrimp have eyes that can see 12 color channels, compared to just 3 in humans.",
-     "source": "https://www.nationalgeographic.com/animals/invertebrates/facts/peacock-mantis-shrimp"
+     "claim": "A single bat can catch up to 1,000 insects in an hour using echolocation.",
+     "source": "https://www.bats.org.uk/about-bats/why-bats-matter"
     }
    ],
-   "why_views": "People are fascinated by superhuman biological senses in unusual animals.",
-   "subject": "weird animal defenses",
+   "why_views": "proven why/how shape, reserve bank",
+   "subject": "animals",
    "order": 3,
    "planned_date": "2027-01-03",
    "slot": "12:00",
-   "topic": "short-peacock-mantis-vision"
+   "topic": "short-bat-echolocation"
   },
   {
    "file": "queue/04-short-pager-beeper-code.json",
@@ -3262,6 +3475,252 @@
    "planned_date": "2027-01-03",
    "slot": "18:30",
    "topic": "short-pager-beeper-code"
+  },
+  {
+   "file": "queue/05-short-bee-waggle-dance.json",
+   "title": "How do bees tell others where flowers are?",
+   "status": "queued",
+   "lines": [
+    "How do bees tell 1 hive the secret of where the flowers are?",
+    "How? A returning bee dances in a figure eight, waggling in the middle.",
+    "It works because the waggle angle points toward the flowers from the sun.",
+    "So one dance is a map every bee can read."
+   ],
+   "scenes": [
+    {
+     "caption": "",
+     "seconds": 7
+    },
+    {
+     "caption": "",
+     "seconds": 7
+    },
+    {
+     "caption": "",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science facts"
+   ],
+   "facts": [
+    {
+     "claim": "The waggle dance of 1 honeybee encodes direction and distance to flowers.",
+     "source": "https://www.britannica.com/animal/honeybee"
+    }
+   ],
+   "why_views": "proven why/how shape, reserve bank",
+   "subject": "animals",
+   "order": 5,
+   "planned_date": "2027-01-04",
+   "slot": "12:00",
+   "topic": "short-bee-waggle-dance"
+  },
+  {
+   "file": "queue/06-short-camel-hump-fat.json",
+   "title": "How do camels survive 7 days without water?",
+   "status": "queued",
+   "lines": [
+    "How do camels survive 7 days in the hotter desert without water?",
+    "How? The hump stores fat, not water, and the body burns it slowly.",
+    "It works because burning fat releases energy and a little water too.",
+    "So the camel carries its own lunch across the desert."
+   ],
+   "scenes": [
+    {
+     "caption": "",
+     "seconds": 7
+    },
+    {
+     "caption": "",
+     "seconds": 7
+    },
+    {
+     "caption": "",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science facts"
+   ],
+   "facts": [
+    {
+     "claim": "Camels can go 7 days or more without water; the hump stores fat.",
+     "source": "https://www.britannica.com/animal/camel"
+    }
+   ],
+   "why_views": "proven why/how shape, reserve bank",
+   "subject": "animals",
+   "order": 6,
+   "planned_date": "2027-01-04",
+   "slot": "18:30",
+   "topic": "short-camel-hump-fat"
+  },
+  {
+   "file": "queue/07-short-cow-four-stomachs.json",
+   "title": "Why do cows have 4 stomachs?",
+   "status": "queued",
+   "lines": [
+    "Why do cows have 4 stomachs to digest grass with a secret trick?",
+    "How? The first chamber stores grass, then the cow chews it again as cud.",
+    "It works because microbes in the rumen break tough grass fibers down.",
+    "So one stomach became 4 chambers, and grass turns into milk."
+   ],
+   "scenes": [
+    {
+     "caption": "",
+     "seconds": 7
+    },
+    {
+     "caption": "",
+     "seconds": 7
+    },
+    {
+     "caption": "",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science facts"
+   ],
+   "facts": [
+    {
+     "claim": "Cattle have a 4-chambered stomach: rumen, reticulum, omasum and abomasum.",
+     "source": "https://www.britannica.com/animal/cow"
+    }
+   ],
+   "why_views": "proven why/how shape, reserve bank",
+   "subject": "animals",
+   "order": 7,
+   "planned_date": "2027-01-05",
+   "slot": "12:00",
+   "topic": "short-cow-four-stomachs"
+  },
+  {
+   "file": "queue/08-short-firefly-flash-code.json",
+   "title": "Why do fireflies flash in 1 secret code?",
+   "status": "queued",
+   "lines": [
+    "Why do fireflies flash a code of 1 pattern per species?",
+    "How? A chemical reaction in the abdomen makes cold light with almost no heat.",
+    "It works because each species flashes its own timing pattern to find a mate.",
+    "So the light is a name tag in the dark."
+   ],
+   "scenes": [
+    {
+     "caption": "",
+     "seconds": 7
+    },
+    {
+     "caption": "",
+     "seconds": 7
+    },
+    {
+     "caption": "",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science facts"
+   ],
+   "facts": [
+    {
+     "claim": "Each firefly species has 1 distinct flash pattern used to find mates.",
+     "source": "https://www.britannica.com/animal/firefly"
+    }
+   ],
+   "why_views": "proven why/how shape, reserve bank",
+   "subject": "animals",
+   "order": 8,
+   "planned_date": "2027-01-05",
+   "slot": "18:30",
+   "topic": "short-firefly-flash-code"
+  },
+  {
+   "file": "queue/09-short-gecko-sticky-feet.json",
+   "title": "How do geckos stick to smooth walls?",
+   "status": "queued",
+   "lines": [
+    "How do geckos stick to walls with 1,000,000 tiny hairs, upside down?",
+    "How? Each toe has tiny hairs that split into 1,000 smaller tips.",
+    "It works because weak molecular forces add up across every tip.",
+    "So the gecko holds on with physics, not glue."
+   ],
+   "scenes": [
+    {
+     "caption": "",
+     "seconds": 7
+    },
+    {
+     "caption": "",
+     "seconds": 7
+    },
+    {
+     "caption": "",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science facts"
+   ],
+   "facts": [
+    {
+     "claim": "A gecko foot has about 1,000,000 toe hairs that split into about 1,000 spatula tips each, creating van der Waals adhesion.",
+     "source": "https://www.britannica.com/animal/gecko"
+    }
+   ],
+   "why_views": "proven why/how shape, reserve bank",
+   "subject": "animals",
+   "order": 9,
+   "planned_date": "2027-01-06",
+   "slot": "12:00",
+   "topic": "short-gecko-sticky-feet"
+  },
+  {
+   "file": "queue/10-short-mantis-shrimp-eyes.json",
+   "title": "Why does a mantis shrimp have 16 color receptors?",
+   "status": "queued",
+   "lines": [
+    "Why does a mantis shrimp see colors with 16 receptors in its eyes?",
+    "How? Humans use 3 receptors, but this shrimp samples light with 16.",
+    "It works because its brain reads color faster, without mixing shades.",
+    "So the shrimp sees a secret rainbow we never will."
+   ],
+   "scenes": [
+    {
+     "caption": "",
+     "seconds": 7
+    },
+    {
+     "caption": "",
+     "seconds": 7
+    },
+    {
+     "caption": "",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science facts"
+   ],
+   "facts": [
+    {
+     "claim": "Mantis shrimps have 16 types of color receptors, compared with 3 in humans.",
+     "source": "https://www.britannica.com/animal/mantis-shrimp"
+    }
+   ],
+   "why_views": "proven why/how shape, reserve bank",
+   "subject": "animals",
+   "order": 10,
+   "planned_date": "2027-01-06",
+   "slot": "18:30",
+   "topic": "short-mantis-shrimp-eyes"
   },
   {
    "file": "reserve/dead-axolotl-regrow.json",
@@ -5296,6 +5755,234 @@
    "topic": "manhole-round"
   },
   {
+   "file": "reserve/seed-short-metal-feels-cold.json",
+   "title": "Why does metal feel colder than wood?",
+   "status": "reserve",
+   "lines": [
+    "Why does metal feel colder than wood, always, at the same 20 degrees?",
+    "How? Metal conducts heat away from your hand much faster than wood.",
+    "It works because your skin senses heat leaving, not the object's temperature.",
+    "So both are equally warm, but metal steals heat faster."
+   ],
+   "scenes": [
+    {
+     "caption": "",
+     "seconds": 7
+    },
+    {
+     "caption": "",
+     "seconds": 7
+    },
+    {
+     "caption": "",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science facts"
+   ],
+   "facts": [
+    {
+     "claim": "At the same 20 degrees, metal feels colder because it conducts heat away from skin faster than wood.",
+     "source": "https://www.britannica.com/science/thermal-conduction"
+    }
+   ],
+   "why_views": "proven why/how shape, reserve bank",
+   "subject": "animals",
+   "topic": "seed-short-metal-feels-cold"
+  },
+  {
+   "file": "reserve/seed-short-owl-head-turn.json",
+   "title": "How do owls turn their heads 270 degrees?",
+   "status": "reserve",
+   "lines": [
+    "How do owls turn their heads 270 degrees, always without hurting themselves?",
+    "How? An owl has 14 neck bones, double the number in your neck.",
+    "It works because extra bones and blood vessels keep blood flowing while it turns.",
+    "So the owl watches behind itself without moving its body."
+   ],
+   "scenes": [
+    {
+     "caption": "",
+     "seconds": 7
+    },
+    {
+     "caption": "",
+     "seconds": 7
+    },
+    {
+     "caption": "",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science facts"
+   ],
+   "facts": [
+    {
+     "claim": "Owls can rotate their heads up to 270 degrees and have 14 cervical vertebrae.",
+     "source": "https://www.britannica.com/animal/owl"
+    }
+   ],
+   "why_views": "proven why/how shape, reserve bank",
+   "subject": "animals",
+   "topic": "seed-short-owl-head-turn"
+  },
+  {
+   "file": "reserve/seed-short-penguin-huddle.json",
+   "title": "Why do penguins huddle in 1 big group?",
+   "status": "reserve",
+   "lines": [
+    "Why do penguins huddle together in 1 giant group all winter?",
+    "How? Birds on the cold edge slowly rotate into the warm middle.",
+    "It works because shared body heat keeps the center far warmer than the wind.",
+    "So taking turns keeps every penguin alive through the long dark winter."
+   ],
+   "scenes": [
+    {
+     "caption": "",
+     "seconds": 7
+    },
+    {
+     "caption": "",
+     "seconds": 7
+    },
+    {
+     "caption": "",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science facts"
+   ],
+   "facts": [
+    {
+     "claim": "Emperor penguins huddle in 1 rotating group so each bird takes a turn in the warm center.",
+     "source": "https://www.britannica.com/animal/emperor-penguin"
+    }
+   ],
+   "why_views": "proven why/how shape, reserve bank",
+   "subject": "animals",
+   "topic": "seed-short-penguin-huddle"
+  },
+  {
+   "file": "reserve/seed-short-spider-ceiling-walk.json",
+   "title": "How do spiders walk across ceilings?",
+   "status": "reserve",
+   "lines": [
+    "How do spiders walk upside down on ceilings with 8 legs and no glue?",
+    "How? Tiny hairs on each foot grip with weak molecular forces.",
+    "It works because 8 feet spread the spider's weight over millions of hairs.",
+    "So the spider hangs on by physics alone."
+   ],
+   "scenes": [
+    {
+     "caption": "",
+     "seconds": 7
+    },
+    {
+     "caption": "",
+     "seconds": 7
+    },
+    {
+     "caption": "",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science facts"
+   ],
+   "facts": [
+    {
+     "claim": "Spiders walk on ceilings using adhesive hairs on their 8 legs.",
+     "source": "https://www.britannica.com/animal/spider"
+    }
+   ],
+   "why_views": "proven why/how shape, reserve bank",
+   "subject": "animals",
+   "topic": "seed-short-spider-ceiling-walk"
+  },
+  {
+   "file": "reserve/seed-short-venus-flytrap-snap.json",
+   "title": "How does a Venus flytrap snap shut so fast?",
+   "status": "reserve",
+   "lines": [
+    "How does a Venus flytrap snap shut faster than a blink, in 100 milliseconds?",
+    "How? Touching 2 trigger hairs flips the leaf from curved one way to the other.",
+    "It works because stored elastic energy releases all at once, like a mousetrap.",
+    "So the plant catches insects faster than they can escape."
+   ],
+   "scenes": [
+    {
+     "caption": "",
+     "seconds": 7
+    },
+    {
+     "caption": "",
+     "seconds": 7
+    },
+    {
+     "caption": "",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science facts"
+   ],
+   "facts": [
+    {
+     "claim": "A Venus flytrap closes in about 100 milliseconds after 2 trigger hairs are touched.",
+     "source": "https://www.britannica.com/plant/Venus-flytrap"
+    }
+   ],
+   "why_views": "proven why/how shape, reserve bank",
+   "subject": "animals",
+   "topic": "seed-short-venus-flytrap-snap"
+  },
+  {
+   "file": "reserve/seed-short-zebra-stripes-flies.json",
+   "title": "Why do zebras have black and white stripes?",
+   "status": "reserve",
+   "lines": [
+    "Why do zebras have secret stripes when 1 pattern would hide them better?",
+    "How? Biting flies struggle to land on a surface broken into stripes.",
+    "It works because the stripes confuse a fly's eyes at the last second.",
+    "So the zebra's coat is armor against biting flies."
+   ],
+   "scenes": [
+    {
+     "caption": "",
+     "seconds": 7
+    },
+    {
+     "caption": "",
+     "seconds": 7
+    },
+    {
+     "caption": "",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science facts"
+   ],
+   "facts": [
+    {
+     "claim": "Experiments show biting flies land far less often on striped surfaces; 1 striped pattern disrupts landing.",
+     "source": "https://www.nature.com/articles/s41598-019-45308-9"
+    }
+   ],
+   "why_views": "proven why/how shape, reserve bank",
+   "subject": "animals",
+   "topic": "seed-short-zebra-stripes-flies"
+  },
+  {
    "file": "reserve/setaside-octopus-three-hearts.json",
    "title": "Why does an octopus have three hearts and blue blood?",
    "status": "reserve",
@@ -5400,7 +6087,7 @@
   }
  ],
  "channel": {
-  "checked": "2027-01-01 22:06Z",
+  "checked": "2027-01-01 22:28Z",
   "source": "YouTube Data API + YouTube Analytics API",
   "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
   "subscribers": 32,
@@ -5409,7 +6096,7 @@
     "title": "Why Does an Octopus Squirt Ink?",
     "published": "2026-12-31",
     "privacy": "public",
-    "views": 236,
+    "views": 237,
     "likes": 1,
     "comments": 0
    },
@@ -5417,7 +6104,7 @@
     "title": "How Does an Electric Eel Knock Out Fish Without Touching?",
     "published": "2026-12-31",
     "privacy": "public",
-    "views": 471,
+    "views": 472,
     "likes": 4,
     "comments": 0
    },
@@ -5449,7 +6136,7 @@
     "title": "Why do hungry predators leave the skunk alone?",
     "published": "2026-12-30",
     "privacy": "public",
-    "views": 387,
+    "views": 393,
     "likes": 3,
     "comments": 0
    },

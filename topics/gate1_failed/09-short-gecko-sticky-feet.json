@@ -1,0 +1,207 @@
+{
+ "title": "How do geckos stick to smooth walls?",
+ "description": "A gecko foot has about 1,000,000 toe hairs that split into about 1,000 spatula tips each, creating van der Waals adhesion. How do geckos stick to smooth walls?\nNew why, every day. #Shorts #ScienceFacts",
+ "tags": [
+  "why",
+  "science facts"
+ ],
+ "lines": [
+  "How do geckos stick to walls with 1,000,000 tiny hairs, upside down?",
+  "How? Each toe has tiny hairs that split into 1,000 smaller tips.",
+  "It works because weak molecular forces add up across every tip.",
+  "So the gecko holds on with physics, not glue."
+ ],
+ "subject": "animals",
+ "why_views": "proven why/how shape, reserve bank",
+ "facts": [
+  {
+   "claim": "A gecko foot has about 1,000,000 toe hairs that split into about 1,000 spatula tips each, creating van der Waals adhesion.",
+   "source": "https://www.britannica.com/animal/gecko"
+  }
+ ],
+ "story": {
+  "setup": 0,
+  "problem": 0,
+  "build_up": [
+   1
+  ],
+  "key_action": 2,
+  "reveal": 2,
+  "number": 0,
+  "payoff": 3,
+  "loop": true
+ },
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": ""
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": ""
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": ""
+  }
+ ],
+ "draw": {
+  "theme": "forest",
+  "hook": {
+   "emoji": "🦎"
+  }
+ },
+ "reserve_seed": "short-gecko-sticky-feet",
+ "stage": {
+  "theme": "forest",
+  "acting": true,
+  "hook": {
+   "beats": [
+    {
+     "do": "enter",
+     "id": "hero",
+     "emoji": "🦎",
+     "x": 460,
+     "y": 820,
+     "size": 380,
+     "at": 0
+    },
+    {
+     "do": "tag",
+     "id": "hero",
+     "text": "Gecko",
+     "at": 0.4
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "wave",
+     "at": 1.2
+    }
+   ]
+  },
+  "middle": {
+   "beats": [
+    {
+     "do": "move",
+     "id": "hero",
+     "x": 340,
+     "y": 820,
+     "at": 0.6
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "think",
+     "at": 2.0
+    }
+   ]
+  },
+  "middle2": {
+   "beats": [
+    {
+     "do": "move",
+     "id": "hero",
+     "x": 620,
+     "y": 820,
+     "at": 0.6
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "cheer",
+     "at": 2.0
+    },
+    {
+     "do": "lunge",
+     "id": "hero",
+     "to": "hero",
+     "say": "because"
+    }
+   ]
+  },
+  "payoff": {
+   "beats": [
+    {
+     "do": "note",
+     "text": "SO THE GECKO",
+     "x": 460,
+     "y": 1320,
+     "style": "answer",
+     "at": 0.5
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "cheer",
+     "at": 0.8
+    },
+    {
+     "do": "exit",
+     "id": "hero",
+     "at": 4.0
+    },
+    {
+     "do": "enter",
+     "id": "hero",
+     "emoji": "🦎",
+     "x": 460,
+     "y": 820,
+     "size": 380,
+     "at": 4.6
+    }
+   ]
+  }
+ },
+ "gate1": {
+  "lines_hash": "48894b7497560c9b",
+  "rubric": "v3",
+  "reviewers": {
+   "gemini": {
+    "overall": 7.4,
+    "items": {
+     "topic_potential": 9.0,
+     "hook": 8.5,
+     "what": 8.0,
+     "number": 8.0,
+     "how": 7.0,
+     "interesting": 7.5,
+     "clarity": 7.5,
+     "dialogue": 8.0,
+     "payoff_loop": 8.0,
+     "storyboard": 7.0,
+     "cold_open": 7.0
+    },
+    "fixes": [
+     "Fix line 1 to ask the question cleanly in plain words and ensure the title matches the spoken hook: 'Why can geckos walk upside down on smooth glass?'",
+     "Fix the cold open and stage beats so that the gecko is actively running up a vertical wall or hanging upside down in the first 2 seconds rather than just waving on a flat stage, satisfying the true-to-life visual rule.",
+     "Fix the how/mechanism explanation to make the microscopic van der Waals forces visual on screen with a close-up panel showing the hairs splitting into tiny tips, satisfying the storyboard requirement for showing the mechanism."
+    ]
+   },
+   "gemini-check": {
+    "overall": 6.8,
+    "items": {
+     "topic_potential": 9.0,
+     "hook": 8.0,
+     "what": 8.5,
+     "number": 8.0,
+     "how": 7.0,
+     "interesting": 7.0,
+     "clarity": 7.0,
+     "dialogue": 7.5,
+     "payoff_loop": 7.5,
+     "storyboard": 6.5,
+     "cold_open": 6.0
+    },
+    "fixes": [
+     "Fix cold open and title to match the owner's rule precisely: 'Why can geckos walk upside down on smooth glass?' with the gecko shown scaling a vertical surface in the first 2 seconds.",
+     "Improve line 3 storyboard/acting to explicitly visualize the molecular attraction (e.g., zoom in on microscopic hairs bonding to the wall) rather than just having the gecko wave or cheer.",
+     "Ensure line 2 explains the mechanism clearly for a 10-year-old by showing the hairs splitting into millions of microscopic tips on screen."
+    ]
+   }
+  }
+ }
+}

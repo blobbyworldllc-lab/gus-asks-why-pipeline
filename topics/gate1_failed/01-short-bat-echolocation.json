@@ -1,0 +1,207 @@
+{
+ "title": "How do bats fly in total darkness?",
+ "description": "A single bat can catch up to 1,000 insects in an hour using echolocation. How do bats fly in total darkness?\nNew why, every day. #Shorts #ScienceFacts",
+ "tags": [
+  "why",
+  "science facts"
+ ],
+ "lines": [
+  "How do bats fly in total darkness and still catch 1,000 tiny insects?",
+  "How? A bat sends out high squeaks and listens for echoes bouncing back.",
+  "It works because each echo tells the bat exactly where a moth is.",
+  "So the bat sees with sound, and dinner never escapes."
+ ],
+ "subject": "animals",
+ "why_views": "proven why/how shape, reserve bank",
+ "facts": [
+  {
+   "claim": "A single bat can catch up to 1,000 insects in an hour using echolocation.",
+   "source": "https://www.bats.org.uk/about-bats/why-bats-matter"
+  }
+ ],
+ "story": {
+  "setup": 0,
+  "problem": 0,
+  "build_up": [
+   1
+  ],
+  "key_action": 2,
+  "reveal": 2,
+  "number": 0,
+  "payoff": 3,
+  "loop": true
+ },
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": ""
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": ""
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": ""
+  }
+ ],
+ "draw": {
+  "theme": "night",
+  "hook": {
+   "emoji": "🦇"
+  }
+ },
+ "reserve_seed": "short-bat-echolocation",
+ "stage": {
+  "theme": "night",
+  "acting": true,
+  "hook": {
+   "beats": [
+    {
+     "do": "enter",
+     "id": "hero",
+     "emoji": "🦇",
+     "x": 460,
+     "y": 820,
+     "size": 380,
+     "at": 0
+    },
+    {
+     "do": "tag",
+     "id": "hero",
+     "text": "Darkne",
+     "at": 0.4
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "wave",
+     "at": 1.2
+    }
+   ]
+  },
+  "middle": {
+   "beats": [
+    {
+     "do": "move",
+     "id": "hero",
+     "x": 340,
+     "y": 820,
+     "at": 0.6
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "think",
+     "at": 2.0
+    }
+   ]
+  },
+  "middle2": {
+   "beats": [
+    {
+     "do": "move",
+     "id": "hero",
+     "x": 620,
+     "y": 820,
+     "at": 0.6
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "cheer",
+     "at": 2.0
+    },
+    {
+     "do": "lunge",
+     "id": "hero",
+     "to": "hero",
+     "say": "because"
+    }
+   ]
+  },
+  "payoff": {
+   "beats": [
+    {
+     "do": "note",
+     "text": "SO THE BAT",
+     "x": 460,
+     "y": 1320,
+     "style": "answer",
+     "at": 0.5
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "cheer",
+     "at": 0.8
+    },
+    {
+     "do": "exit",
+     "id": "hero",
+     "at": 4.0
+    },
+    {
+     "do": "enter",
+     "id": "hero",
+     "emoji": "🦇",
+     "x": 460,
+     "y": 820,
+     "size": 380,
+     "at": 4.6
+    }
+   ]
+  }
+ },
+ "gate1": {
+  "lines_hash": "dac341f3be1708be",
+  "rubric": "v3",
+  "reviewers": {
+   "gemini": {
+    "overall": 6.5,
+    "items": {
+     "topic_potential": 9.0,
+     "hook": 8.0,
+     "what": 8.0,
+     "number": 8.0,
+     "how": 7.0,
+     "interesting": 7.0,
+     "clarity": 7.5,
+     "dialogue": 7.5,
+     "payoff_loop": 7.0,
+     "storyboard": 6.5,
+     "cold_open": 6.0
+    },
+    "fixes": [
+     "Fix cold open and title: On-screen tag 'Darkne' is cut off; change it to the full subject name 'Bat' and ensure the question is fully readable at 0.0s.",
+     "Fix storyboard and middle action: The bat just hovers/bounces in place instead of actively hunting or swooping; replace the idle beats with a visual display of emitting sound waves toward a moth.",
+     "Fix payoff loop: Ensure the last line ('dinner never escapes') transitions smoothly back into the opening question without a full exit/enter reset."
+    ]
+   },
+   "gemini-check": {
+    "overall": 6.5,
+    "items": {
+     "topic_potential": 9.0,
+     "hook": 8.0,
+     "what": 8.0,
+     "number": 8.5,
+     "how": 7.0,
+     "interesting": 7.0,
+     "clarity": 7.5,
+     "dialogue": 8.0,
+     "payoff_loop": 7.0,
+     "storyboard": 6.5,
+     "cold_open": 5.0
+    },
+    "fixes": [
+     "Fix cold open and title length to fit standard rules: Title must be a plain question under 60 characters, and the first 5 seconds must clearly show the bat hunting or interacting with an insect instead of just saying 'Darkne' cut off on screen.",
+     "Improve the 'how' step-by-step description: Instead of a vague line about echoes bouncing back, explicitly show how the bat times the echo return to pinpoint distance.",
+     "Fix storyboard stage actions so that the prey (moth) is actually drawn on screen during the key action instead of just having the bat lunge at nothing."
+    ]
+   }
+  }
+ }
+}
