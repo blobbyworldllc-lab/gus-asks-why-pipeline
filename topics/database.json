@@ -1,11 +1,11 @@
 {
- "updated": "2027-01-01 14:18 ET",
+ "updated": "2027-01-01 14:58 ET",
  "counts": {
   "posted": 18,
   "held": 1,
   "deleted": 1,
-  "queued": 14,
-  "reserve": 35
+  "queued": 4,
+  "reserve": 49
  },
  "ideas": [
   {
@@ -268,171 +268,51 @@
    ]
   },
   {
-   "id": "short-bic-pen-cap-hole",
-   "title": "Why Does Every BIC Pen Cap Have A 4-Millimeter Hole?",
+   "id": "short-sea-otter-pouch",
+   "title": "Why do sea otters keep a rock in a loose pocket under their arm?",
    "status": "queued",
    "date": "2027-01-02",
    "video_id": "",
-   "why": "Reveals a life-saving safety feature hidden in plain sight on the world's most chewed office item.",
+   "why": "Viewers love learning clever animal survival habits.",
    "proof": "",
    "scripts": [
-    "queue/00a-short-bic-pen-cap-hole.json"
+    "queue/00a-short-sea-otter-pouch.json"
    ]
   },
   {
-   "id": "short-boxer-crab-anemones",
-   "title": "Why Does The Boxer Crab Hold 2 Sea Anemones?",
+   "id": "short-submarine-ballast",
+   "title": "Why do submarines fill 2 large tanks with water to dive down?",
    "status": "queued",
    "date": "2027-01-02",
    "video_id": "",
-   "why": "A tiny crab wielding living venomous boxing gloves to fight off predators is instantly fascinating.",
+   "why": "How massive vessels control buoyancy is universally fascinating.",
    "proof": "",
    "scripts": [
-    "queue/00b-short-boxer-crab-anemones.json"
+    "queue/00b-short-submarine-ballast.json"
    ]
   },
   {
-   "id": "short-human-blinking",
-   "title": "Why do humans blink 15 times every minute?",
+   "id": "short-paper-match-tip",
+   "title": "Why do safety matches have 1 chemical tip that lights on fire?",
    "status": "queued",
    "date": "2027-01-03",
    "video_id": "",
-   "why": "Everyone notices blinking once it is pointed out.",
+   "why": "Accidental or clever invention histories are viral favorites.",
    "proof": "",
    "scripts": [
-    "queue/01-short-human-blinking.json"
+    "queue/04-short-paper-match-tip.json"
    ]
   },
   {
-   "id": "short-porcupine-quills",
-   "title": "Why does the crested porcupine carry 30,000 quills?",
+   "id": "short-skua-pirate-bird",
+   "title": "Why do brown skuas chase other birds until they drop food?",
    "status": "queued",
    "date": "2027-01-03",
    "video_id": "",
-   "why": "Viewers love learning how animals use natural armor to stop predators.",
+   "why": "Animal behavior and hunting tactics pull high engagement.",
    "proof": "",
    "scripts": [
-    "queue/02-short-porcupine-quills.json"
-   ]
-  },
-  {
-   "id": "short-cruise-ship-anchors",
-   "title": "Why do cruise ship anchors weigh 15 tons?",
-   "status": "queued",
-   "date": "2027-01-04",
-   "video_id": "",
-   "why": "Massive scale objects on water hold high visual curiosity.",
-   "proof": "",
-   "scripts": [
-    "queue/03-short-cruise-ship-anchors.json"
-   ]
-  },
-  {
-   "id": "short-stomach-cell-replace",
-   "title": "Why do stomach cells replace themselves every 4 days?",
-   "status": "queued",
-   "date": "2027-01-04",
-   "video_id": "",
-   "why": "viewers are fascinated by hidden body processes",
-   "proof": "",
-   "scripts": [
-    "queue/05-short-stomach-cell-replace.json"
-   ]
-  },
-  {
-   "id": "short-hognose-snake-play-dead",
-   "title": "Why does the hognose snake roll over and play dead?",
-   "status": "queued",
-   "date": "2027-01-05",
-   "video_id": "",
-   "why": "Audiences are fascinated by bizarre survival tricks like playing dead.",
-   "proof": "",
-   "scripts": [
-    "queue/06-short-hognose-snake-play-dead.json"
-   ]
-  },
-  {
-   "id": "short-ship-propellers",
-   "title": "Why do ship propellers have 5 curved blades?",
-   "status": "queued",
-   "date": "2027-01-05",
-   "video_id": "",
-   "why": "Engineering secrets behind marine vessels attract tech fans.",
-   "proof": "",
-   "scripts": [
-    "queue/07-short-ship-propellers.json"
-   ]
-  },
-  {
-   "id": "short-calendar-months",
-   "title": "Why do calendar years have 12 distinct months?",
-   "status": "queued",
-   "date": "2027-01-06",
-   "video_id": "",
-   "why": "Origin stories of everyday concepts satisfy natural curiosity.",
-   "proof": "",
-   "scripts": [
-    "queue/10-short-calendar-months.json"
-   ]
-  },
-  {
-   "id": "short-goosebumps-skin",
-   "title": "Why does human skin grow 5 million tiny bumps?",
-   "status": "queued",
-   "date": "2027-01-06",
-   "video_id": "",
-   "why": "People want to know why their own bodies react automatically to cold.",
-   "proof": "",
-   "scripts": [
-    "queue/08-short-goosebumps-skin.json"
-   ]
-  },
-  {
-   "id": "short-cargo-ship-plimsoll-line",
-   "title": "Why Do Cargo Ships Paint 6 Mystery Lines On The Hull?",
-   "status": "queued",
-   "date": "2027-01-07",
-   "video_id": "",
-   "why": "The painted gauge on every cargo vessel has a dark origin that saved countless sailors from sinking.",
-   "proof": "",
-   "scripts": [
-    "queue/11-short-cargo-ship-plimsoll-line.json"
-   ]
-  },
-  {
-   "id": "short-eye-floaters-shadows",
-   "title": "Why Do 70 Percent Of People See Eye Floaters?",
-   "status": "queued",
-   "date": "2027-01-07",
-   "video_id": "",
-   "why": "Almost everyone has noticed transparent floating squiggles drifting across their vision when looking at a blue sky.",
-   "proof": "",
-   "scripts": [
-    "queue/12-short-eye-floaters-shadows.json"
-   ]
-  },
-  {
-   "id": "short-calendar-leap-year",
-   "title": "Why do leap years add 1 day every 4 years?",
-   "status": "queued",
-   "date": "2027-01-08",
-   "video_id": "",
-   "why": "viewers love learning timekeeping secrets",
-   "proof": "",
-   "scripts": [
-    "queue/14-short-calendar-leap-year.json"
-   ]
-  },
-  {
-   "id": "short-click-beetle-jump",
-   "title": "How Does The Click Beetle Jump 30 Centimeters?",
-   "status": "queued",
-   "date": "2027-01-08",
-   "video_id": "",
-   "why": "A beetle that catapults itself high into the air with a loud snap without using its legs surprises viewers.",
-   "proof": "",
-   "scripts": [
-    "queue/13-short-click-beetle-jump.json"
+    "queue/03-short-skua-pirate-bird.json"
    ]
   },
   {
@@ -532,6 +412,126 @@
    ]
   },
   {
+   "id": "dead-short-bic-pen-cap-hole",
+   "title": "Why Does Every BIC Pen Cap Have A 4-Millimeter Hole?",
+   "status": "reserve",
+   "date": "",
+   "video_id": "",
+   "why": "",
+   "proof": "",
+   "scripts": [
+    "reserve/dead-short-bic-pen-cap-hole.json"
+   ]
+  },
+  {
+   "id": "dead-short-boxer-crab-anemones",
+   "title": "Why Does The Boxer Crab Hold 2 Sea Anemones?",
+   "status": "reserve",
+   "date": "",
+   "video_id": "",
+   "why": "",
+   "proof": "",
+   "scripts": [
+    "reserve/dead-short-boxer-crab-anemones.json"
+   ]
+  },
+  {
+   "id": "dead-short-calendar-leap-year",
+   "title": "Why do leap years add 1 day every 4 years?",
+   "status": "reserve",
+   "date": "",
+   "video_id": "",
+   "why": "",
+   "proof": "",
+   "scripts": [
+    "reserve/dead-short-calendar-leap-year.json"
+   ]
+  },
+  {
+   "id": "dead-short-calendar-months",
+   "title": "Why do calendar years have 12 distinct months?",
+   "status": "reserve",
+   "date": "",
+   "video_id": "",
+   "why": "",
+   "proof": "",
+   "scripts": [
+    "reserve/dead-short-calendar-months.json"
+   ]
+  },
+  {
+   "id": "dead-short-cargo-ship-plimsoll-line",
+   "title": "Why Do Cargo Ships Paint 6 Mystery Lines On The Hull?",
+   "status": "reserve",
+   "date": "",
+   "video_id": "",
+   "why": "",
+   "proof": "",
+   "scripts": [
+    "reserve/dead-short-cargo-ship-plimsoll-line.json"
+   ]
+  },
+  {
+   "id": "dead-short-click-beetle-jump",
+   "title": "How Does The Click Beetle Jump 30 Centimeters?",
+   "status": "reserve",
+   "date": "",
+   "video_id": "",
+   "why": "",
+   "proof": "",
+   "scripts": [
+    "reserve/dead-short-click-beetle-jump.json"
+   ]
+  },
+  {
+   "id": "dead-short-cruise-ship-anchors",
+   "title": "Why do cruise ship anchors weigh 15 tons?",
+   "status": "reserve",
+   "date": "",
+   "video_id": "",
+   "why": "",
+   "proof": "",
+   "scripts": [
+    "reserve/dead-short-cruise-ship-anchors.json"
+   ]
+  },
+  {
+   "id": "dead-short-eye-floaters-shadows",
+   "title": "Why Do 70 Percent Of People See Eye Floaters?",
+   "status": "reserve",
+   "date": "",
+   "video_id": "",
+   "why": "",
+   "proof": "",
+   "scripts": [
+    "reserve/dead-short-eye-floaters-shadows.json"
+   ]
+  },
+  {
+   "id": "dead-short-goosebumps-skin",
+   "title": "Why does human skin grow 5 million tiny bumps?",
+   "status": "reserve",
+   "date": "",
+   "video_id": "",
+   "why": "",
+   "proof": "",
+   "scripts": [
+    "reserve/dead-short-goosebumps-skin.json"
+   ]
+  },
+  {
+   "id": "dead-short-hognose-snake-play-dead",
+   "title": "Why does the hognose snake roll over and play dead?",
+   "status": "reserve",
+   "date": "",
+   "video_id": "",
+   "why": "",
+   "proof": "",
+   "scripts": [
+    "reserve/dead-short-hognose-snake-play-dead.json"
+   ]
+  },
+  {
    "id": "dead-short-honey-badger-defend",
    "title": "Why do honey badgers fight 6 lions at once?",
    "status": "reserve",
@@ -541,6 +541,30 @@
    "proof": "",
    "scripts": [
     "reserve/dead-short-honey-badger-defend.json"
+   ]
+  },
+  {
+   "id": "dead-short-human-blinking",
+   "title": "Why do humans blink 15 times every minute?",
+   "status": "reserve",
+   "date": "",
+   "video_id": "",
+   "why": "",
+   "proof": "",
+   "scripts": [
+    "reserve/dead-short-human-blinking.json"
+   ]
+  },
+  {
+   "id": "dead-short-porcupine-quills",
+   "title": "Why does the crested porcupine carry 30,000 quills?",
+   "status": "reserve",
+   "date": "",
+   "video_id": "",
+   "why": "",
+   "proof": "",
+   "scripts": [
+    "reserve/dead-short-porcupine-quills.json"
    ]
   },
   {
@@ -556,6 +580,18 @@
    ]
   },
   {
+   "id": "dead-short-ship-propellers",
+   "title": "Why do ship propellers have 5 curved blades?",
+   "status": "reserve",
+   "date": "",
+   "video_id": "",
+   "why": "",
+   "proof": "",
+   "scripts": [
+    "reserve/dead-short-ship-propellers.json"
+   ]
+  },
+  {
    "id": "dead-short-shopping-cart-nest",
    "title": "Why do shopping carts nest inside 20 others?",
    "status": "reserve",
@@ -565,6 +601,18 @@
    "proof": "",
    "scripts": [
     "reserve/dead-short-shopping-cart-nest.json"
+   ]
+  },
+  {
+   "id": "dead-short-stomach-cell-replace",
+   "title": "Why do stomach cells replace themselves every 4 days?",
+   "status": "reserve",
+   "date": "",
+   "video_id": "",
+   "why": "",
+   "proof": "",
+   "scripts": [
+    "reserve/dead-short-stomach-cell-replace.json"
    ]
   },
   {
@@ -1246,12 +1294,132 @@
    "scripts": []
   },
   {
+   "id": "short-bic-pen-cap-hole",
+   "title": "",
+   "status": "new",
+   "date": "",
+   "video_id": "",
+   "why": "Reveals a life-saving safety feature hidden in plain sight on the world's most chewed office item.",
+   "proof": "",
+   "scripts": []
+  },
+  {
+   "id": "short-boxer-crab-anemones",
+   "title": "",
+   "status": "new",
+   "date": "",
+   "video_id": "",
+   "why": "A tiny crab wielding living venomous boxing gloves to fight off predators is instantly fascinating.",
+   "proof": "",
+   "scripts": []
+  },
+  {
+   "id": "short-calendar-leap-year",
+   "title": "",
+   "status": "new",
+   "date": "",
+   "video_id": "",
+   "why": "viewers love learning timekeeping secrets",
+   "proof": "",
+   "scripts": []
+  },
+  {
+   "id": "short-calendar-months",
+   "title": "",
+   "status": "new",
+   "date": "",
+   "video_id": "",
+   "why": "Origin stories of everyday concepts satisfy natural curiosity.",
+   "proof": "",
+   "scripts": []
+  },
+  {
+   "id": "short-cargo-ship-plimsoll-line",
+   "title": "",
+   "status": "new",
+   "date": "",
+   "video_id": "",
+   "why": "The painted gauge on every cargo vessel has a dark origin that saved countless sailors from sinking.",
+   "proof": "",
+   "scripts": []
+  },
+  {
+   "id": "short-click-beetle-jump",
+   "title": "",
+   "status": "new",
+   "date": "",
+   "video_id": "",
+   "why": "A beetle that catapults itself high into the air with a loud snap without using its legs surprises viewers.",
+   "proof": "",
+   "scripts": []
+  },
+  {
+   "id": "short-cruise-ship-anchors",
+   "title": "",
+   "status": "new",
+   "date": "",
+   "video_id": "",
+   "why": "Massive scale objects on water hold high visual curiosity.",
+   "proof": "",
+   "scripts": []
+  },
+  {
+   "id": "short-eye-floaters-shadows",
+   "title": "",
+   "status": "new",
+   "date": "",
+   "video_id": "",
+   "why": "Almost everyone has noticed transparent floating squiggles drifting across their vision when looking at a blue sky.",
+   "proof": "",
+   "scripts": []
+  },
+  {
+   "id": "short-goosebumps-skin",
+   "title": "",
+   "status": "new",
+   "date": "",
+   "video_id": "",
+   "why": "People want to know why their own bodies react automatically to cold.",
+   "proof": "",
+   "scripts": []
+  },
+  {
+   "id": "short-hognose-snake-play-dead",
+   "title": "",
+   "status": "new",
+   "date": "",
+   "video_id": "",
+   "why": "Audiences are fascinated by bizarre survival tricks like playing dead.",
+   "proof": "",
+   "scripts": []
+  },
+  {
    "id": "short-honey-badger-defend",
    "title": "",
    "status": "new",
    "date": "",
    "video_id": "",
    "why": "viewers love to see a small creature take on big predators",
+   "proof": "",
+   "scripts": []
+  },
+  {
+   "id": "short-human-blinking",
+   "title": "",
+   "status": "new",
+   "date": "",
+   "video_id": "",
+   "why": "Everyone notices blinking once it is pointed out.",
+   "proof": "",
+   "scripts": []
+  },
+  {
+   "id": "short-porcupine-quills",
+   "title": "",
+   "status": "new",
+   "date": "",
+   "video_id": "",
+   "why": "Viewers love learning how animals use natural armor to stop predators.",
    "proof": "",
    "scripts": []
   },
@@ -1266,12 +1434,32 @@
    "scripts": []
   },
   {
+   "id": "short-ship-propellers",
+   "title": "",
+   "status": "new",
+   "date": "",
+   "video_id": "",
+   "why": "Engineering secrets behind marine vessels attract tech fans.",
+   "proof": "",
+   "scripts": []
+  },
+  {
    "id": "short-shopping-cart-nest",
    "title": "",
    "status": "new",
    "date": "",
    "video_id": "",
    "why": "viewers like engineering secrets behind normal tools",
+   "proof": "",
+   "scripts": []
+  },
+  {
+   "id": "short-stomach-cell-replace",
+   "title": "",
+   "status": "new",
+   "date": "",
+   "video_id": "",
+   "why": "viewers are fascinated by hidden body processes",
    "proof": "",
    "scripts": []
   },
@@ -2700,592 +2888,172 @@
    "views": 236
   },
   {
-   "file": "queue/00a-short-bic-pen-cap-hole.json",
-   "title": "Why Does Every BIC Pen Cap Have A 4-Millimeter Hole?",
+   "file": "queue/00a-short-sea-otter-pouch.json",
+   "title": "Why do sea otters keep a rock in a loose pocket under their arm?",
    "status": "queued",
    "lines": [
-    "Why does every classic BIC pen cap have a 4-millimeter hole drilled through the very top?",
-    "How? Millions of students and office workers chew on pen caps every single day.",
-    "Here's the trick: if someone accidentally swallows the cap, it can lodge tightly in their windpipe.",
-    "Pen makers put the hole there so air can still pass through the swallowed cap until doctors arrive."
+    "Why do sea otters tuck a favorite rock into 1 loose arm pouch while swimming?",
+    "How? It uses that pouch to stash a stone.",
+    "Here's the trick. The otter dives down to find shells.",
+    "It smashes hard clams open on that rock so it can eat because it lacks sharp teeth."
    ],
    "scenes": [
     {
-     "caption": "Why pen cap hole?",
+     "caption": "otter rock pouch",
      "seconds": 7
     },
     {
-     "caption": "People chew pen caps",
+     "caption": "stores a stone",
      "seconds": 7
     },
     {
-     "caption": "Caps can block windpipes",
+     "caption": "smashes hard clams",
      "seconds": 7
     }
    ],
    "tags": [
     "why",
     "science facts",
-    "everyday things"
+    "weird animal defense"
    ],
    "facts": [
     {
-     "claim": "BIC and safety standards require a hole roughly 4 mm wide in pen caps to maintain an airway if inhaled.",
-     "source": "https://www.bicworld.com/en/our-products/stationery"
+     "claim": "Sea otters have a loose pouch of skin under their forearm where they store a favorite rock.",
+     "source": "https://www.smithsonianmag.com/smart-news/sea-otters-have-loose-skin-under-their-arms-that-acts-like-a-pocket-180964724/"
     }
    ],
-   "why_views": "Reveals a life-saving safety feature hidden in plain sight on the world's most chewed office item.",
-   "subject": "everyday things",
+   "why_views": "Viewers love learning clever animal survival habits.",
+   "subject": "weird animal defenses",
    "order": 1,
    "planned_date": "2027-01-02",
    "slot": "12:00",
-   "topic": "short-bic-pen-cap-hole"
+   "topic": "short-sea-otter-pouch"
   },
   {
-   "file": "queue/00b-short-boxer-crab-anemones.json",
-   "title": "Why Does The Boxer Crab Hold 2 Sea Anemones?",
+   "file": "queue/00b-short-submarine-ballast.json",
+   "title": "Why do submarines fill 2 large tanks with water to dive down?",
    "status": "queued",
    "lines": [
-    "Why does the 1-inch boxer crab carry 2 living sea anemones in its front claws?",
-    "How? It grips the tiny anemones tight and punches them outward whenever a hungry fish swims close.",
-    "Here's the trick: the crab doesn't sting the predator itself, but the anemone's stinging tentacles pack painful venom.",
-    "Predators immediately swim away because the anemones act like electric boxing gloves right in their faces."
+    "Why do submarines fill 2 large tanks with water to dive down?",
+    "How? Sea valves open to let heavy ocean water rush in.",
+    "Here's the trick. That increases overall weight.",
+    "The vessel sinks because it becomes heavier than the surrounding water."
    ],
    "scenes": [
     {
-     "caption": "Why hold 2 sea anemones?",
+     "caption": "sub fills tanks",
      "seconds": 7
     },
     {
-     "caption": "Punches them at predators",
+     "caption": "ocean water rushes",
      "seconds": 7
     },
     {
-     "caption": "Anemones pack painful venom",
+     "caption": "increases total weight",
      "seconds": 7
     }
    ],
    "tags": [
     "why",
     "science facts",
-    "weird animal defense"
+    "ships"
    ],
    "facts": [
     {
-     "claim": "Boxer crabs (Lybia tessellata) grow to about 1 inch (2.5 cm) and hold two living sea anemones in their claws for defense.",
-     "source": "https://en.wikipedia.org/wiki/Lybia_tessellata"
+     "claim": "Submarines submerge by flooding ballast tanks with water to increase their density.",
+     "source": "https://www.ucsusa.org/resources/how-submarines-work"
     }
    ],
-   "why_views": "A tiny crab wielding living venomous boxing gloves to fight off predators is instantly fascinating.",
-   "subject": "weird animal defenses",
+   "why_views": "How massive vessels control buoyancy is universally fascinating.",
+   "subject": "ships",
    "order": 2,
    "planned_date": "2027-01-02",
    "slot": "18:30",
-   "topic": "short-boxer-crab-anemones"
+   "topic": "short-submarine-ballast"
   },
   {
-   "file": "queue/01-short-human-blinking.json",
-   "title": "Why do humans blink 15 times every minute?",
+   "file": "queue/03-short-skua-pirate-bird.json",
+   "title": "Why do brown skuas chase other birds until they drop food?",
    "status": "queued",
    "lines": [
-    "Why do human eyes blink 15 times a minute without us thinking?",
-    "How? Eyelids sweep moisture across the surface to clean dust away.",
-    "Here's the trick. Brains pause visual processing during each quick sweep.",
-    "So we keep clear vision because constant cleaning stops dryness."
+    "Why do brown skuas chase 1 slower seabird across the ocean to steal meals?",
+    "How? It flies fast and cuts off the target.",
+    "Here's the trick. It forces the bird to drop fish.",
+    "It catches the falling meal mid-air so it avoids hunting."
    ],
    "scenes": [
     {
-     "caption": "15 times a minute",
+     "caption": "skua chases bird",
      "seconds": 7
     },
     {
-     "caption": "sweeps moisture",
+     "caption": "cuts off target",
      "seconds": 7
     },
     {
-     "caption": "stops dryness",
+     "caption": "forces dropped fish",
      "seconds": 7
     }
    ],
    "tags": [
     "why",
     "science facts",
-    "body"
+    "weird animal defense"
    ],
    "facts": [
     {
-     "claim": "Humans blink about 15 to 20 times per minute, which helps keep the eyes lubricated and clean.",
-     "source": "https://www.aao.org/eye-health/tips-prevention/facts-about-blink"
+     "claim": "Brown skuas aggressively chase other seabirds to steal their food in mid-air.",
+     "source": "https://www.audubon.org/magazine/summer-2019/the-pirate-birds-southern-ocean"
     }
    ],
-   "why_views": "Everyone notices blinking once it is pointed out.",
-   "subject": "body",
+   "why_views": "Animal behavior and hunting tactics pull high engagement.",
+   "subject": "weird animal defenses",
    "order": 3,
    "planned_date": "2027-01-03",
    "slot": "12:00",
-   "topic": "short-human-blinking"
+   "topic": "short-skua-pirate-bird"
   },
   {
-   "file": "queue/02-short-porcupine-quills.json",
-   "title": "Why does the crested porcupine carry 30,000 quills?",
+   "file": "queue/04-short-paper-match-tip.json",
+   "title": "Why do safety matches have 1 chemical tip that lights on fire?",
    "status": "queued",
    "lines": [
-    "Why does the crested porcupine carry 30,000 sharp quills on its back?",
-    "How? It charges backward into predators.",
-    "Here's the trick: tiny barbs lock inside skin.",
-    "So attackers learn to leave it alone."
+    "Why do safety matches have 1 chemical tip that lights on fire?",
+    "How? Friction rubs red phosphorus and potassium chlorate together.",
+    "Here's the trick. The rough strip on the box is required.",
+    "It ignites because separated chemicals combine only when scratched."
    ],
    "scenes": [
     {
-     "caption": "30,000 quills",
+     "caption": "match chemical tip",
      "seconds": 7
     },
     {
-     "caption": "Charges backward",
+     "caption": "friction rubs mix",
      "seconds": 7
     },
     {
-     "caption": "Barbs lock inside",
+     "caption": "rough strip required",
      "seconds": 7
     }
    ],
    "tags": [
     "why",
     "science facts",
-    "weird animal defense"
+    "inventions"
    ],
    "facts": [
     {
-     "claim": "A crested porcupine can have around 30,000 quills.",
-     "source": "https://www.nationalgeographic.com/animals/mammals/facts/crested-porcupine"
+     "claim": "Safety matches separate reactive chemicals between the matchhead and striking strip to prevent accidental ignition.",
+     "source": "https://www.compoundchem.com/2014/11/06/matches/"
     }
    ],
-   "why_views": "Viewers love learning how animals use natural armor to stop predators.",
-   "subject": "weird animal defenses",
+   "why_views": "Accidental or clever invention histories are viral favorites.",
+   "subject": "inventions",
    "order": 4,
    "planned_date": "2027-01-03",
    "slot": "18:30",
-   "topic": "short-porcupine-quills"
-  },
-  {
-   "file": "queue/03-short-cruise-ship-anchors.json",
-   "title": "Why do cruise ship anchors weigh 15 tons?",
-   "status": "queued",
-   "lines": [
-    "Why do massive cruise ship anchors weigh 15 tons to hold position?",
-    "How? Heavy steel claws dig deep into ocean sediment when dropped.",
-    "Here's the trick. The attached chain weighs even more to pull sideways.",
-    "So vessels stay anchored because combined weight resists fierce ocean currents."
-   ],
-   "scenes": [
-    {
-     "caption": "weigh 15 tons",
-     "seconds": 7
-    },
-    {
-     "caption": "dig deep into sediment",
-     "seconds": 7
-    },
-    {
-     "caption": "resists fierce currents",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "why",
-    "science facts",
-    "ships"
-   ],
-   "facts": [
-    {
-     "claim": "Large cruise ship anchors can weigh 15 tons or more, relying on the weight of the anchor and heavy chain to hold the ship.",
-     "source": "https://www.marineinsight.com/marine-safety/everything-you-wanted-to-know-about-ship-anchors/"
-    }
-   ],
-   "why_views": "Massive scale objects on water hold high visual curiosity.",
-   "subject": "ships",
-   "order": 5,
-   "planned_date": "2027-01-04",
-   "slot": "12:00",
-   "topic": "short-cruise-ship-anchors"
-  },
-  {
-   "file": "queue/05-short-stomach-cell-replace.json",
-   "title": "Why do stomach cells replace themselves every 4 days?",
-   "status": "queued",
-   "lines": [
-    "Why do stomach cells replace themselves every 4 days to stay healthy?",
-    "How? The lining grows new tissue constantly to heal tiny cuts.",
-    "Here's the trick: strong acid would digest the organ otherwise.",
-    "It renews so fast because harsh juices break down old cells."
-   ],
-   "scenes": [
-    {
-     "caption": "4 days renew",
-     "seconds": 7
-    },
-    {
-     "caption": "Acid harshness",
-     "seconds": 7
-    },
-    {
-     "caption": "Fresh cells grow",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "why",
-    "science facts",
-    "body"
-   ],
-   "facts": [
-    {
-     "claim": "stomach lining cells are replaced every 3 to 4 days due to harsh acid exposure",
-     "source": "https://www.loc.gov/everyday-science/why-does-the-stomach-not-digest-itself"
-    }
-   ],
-   "why_views": "viewers are fascinated by hidden body processes",
-   "subject": "body",
-   "order": 6,
-   "planned_date": "2027-01-04",
-   "slot": "18:30",
-   "topic": "short-stomach-cell-replace"
-  },
-  {
-   "file": "queue/06-short-hognose-snake-play-dead.json",
-   "title": "Why does the hognose snake roll over and play dead?",
-   "status": "queued",
-   "lines": [
-    "Why does the eastern hognose snake flip on its back for 15 minutes?",
-    "How? It rolls over and leaks foul musk.",
-    "Here's the trick: it plays dead so birds lose interest.",
-    "So predators walk away because rotting meals are ignored."
-   ],
-   "scenes": [
-    {
-     "caption": "Flips on back",
-     "seconds": 7
-    },
-    {
-     "caption": "Leaks foul musk",
-     "seconds": 7
-    },
-    {
-     "caption": "Plays dead",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "why",
-    "science facts",
-    "weird animal defense"
-   ],
-   "facts": [
-    {
-     "claim": "The hognose snake plays dead for up to 15 or 20 minutes when threatened.",
-     "source": "https://www.nps.gov/articles/eastern-hognose-snake.htm"
-    }
-   ],
-   "why_views": "Audiences are fascinated by bizarre survival tricks like playing dead.",
-   "subject": "weird animal defenses",
-   "order": 7,
-   "planned_date": "2027-01-05",
-   "slot": "12:00",
-   "topic": "short-hognose-snake-play-dead"
-  },
-  {
-   "file": "queue/07-short-ship-propellers.json",
-   "title": "Why do ship propellers have 5 curved blades?",
-   "status": "queued",
-   "lines": [
-    "Why do cargo ship propellers spin 5 curved metal blades underwater?",
-    "How? Angled surfaces push water backward to drive the hull forward.",
-    "Here's the trick. Odd numbers prevent intense vibrations against the rudder.",
-    "So engines work efficiently because balanced blades reduce unwanted noise."
-   ],
-   "scenes": [
-    {
-     "caption": "5 curved blades",
-     "seconds": 7
-    },
-    {
-     "caption": "push water backward",
-     "seconds": 7
-    },
-    {
-     "caption": "reduce unwanted noise",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "why",
-    "science facts",
-    "ships"
-   ],
-   "facts": [
-    {
-     "claim": "Marine propellers typically use an odd number of blades, such as 5, to reduce vibration and acoustic resonance.",
-     "source": "https://www.sciencedirect.com/topics/engineering/marine-propeller"
-    }
-   ],
-   "why_views": "Engineering secrets behind marine vessels attract tech fans.",
-   "subject": "ships",
-   "order": 8,
-   "planned_date": "2027-01-05",
-   "slot": "18:30",
-   "topic": "short-ship-propellers"
-  },
-  {
-   "file": "queue/08-short-goosebumps-skin.json",
-   "title": "Why does human skin grow 5 million tiny bumps?",
-   "status": "queued",
-   "lines": [
-    "Why does human skin form 5 million goosebumps in the cold?",
-    "How? Tiny muscles pull hair follicles upright.",
-    "Here's the trick: it traps a warm air layer.",
-    "So skin stays warm because trapped heat escapes slowly."
-   ],
-   "scenes": [
-    {
-     "caption": "5 million bumps",
-     "seconds": 7
-    },
-    {
-     "caption": "Tiny muscles pull",
-     "seconds": 7
-    },
-    {
-     "caption": "Traps warm air",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "why",
-    "science facts",
-    "body"
-   ],
-   "facts": [
-    {
-     "claim": "Humans have about 5 million hair follicles that can trigger goosebumps.",
-     "source": "https://www.loc.gov/everyday-mysteries/item/why-do-we-get-goosebumps/"
-    }
-   ],
-   "why_views": "People want to know why their own bodies react automatically to cold.",
-   "subject": "body",
-   "order": 9,
-   "planned_date": "2027-01-06",
-   "slot": "12:00",
-   "topic": "short-goosebumps-skin"
-  },
-  {
-   "file": "queue/10-short-calendar-months.json",
-   "title": "Why do calendar years have 12 distinct months?",
-   "status": "queued",
-   "lines": [
-    "Why do calendar systems divide the Earth year into 12 distinct months?",
-    "How? Ancient stargazers tracked moon cycles completing across seasonal shifts.",
-    "Here's the trick. Twelve lunar cycles nearly match one solar orbit.",
-    "So time tracking works because ancient astronomers followed repeating moon phases."
-   ],
-   "scenes": [
-    {
-     "caption": "12 distinct months",
-     "seconds": 7
-    },
-    {
-     "caption": "tracked moon cycles",
-     "seconds": 7
-    },
-    {
-     "caption": "followed moon phases",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "why",
-    "science facts",
-    "history"
-   ],
-   "facts": [
-    {
-     "claim": "The 12-month calendar is based roughly on the 12 lunar cycles that occur during one solar year.",
-     "source": "https://www.loc.gov/everyday-science/why-are-there-12-months-in-a-year"
-    }
-   ],
-   "why_views": "Origin stories of everyday concepts satisfy natural curiosity.",
-   "subject": "history",
-   "order": 10,
-   "planned_date": "2027-01-06",
-   "slot": "18:30",
-   "topic": "short-calendar-months"
-  },
-  {
-   "file": "queue/11-short-cargo-ship-plimsoll-line.json",
-   "title": "Why Do Cargo Ships Paint 6 Mystery Lines On The Hull?",
-   "status": "queued",
-   "lines": [
-    "Why do massive cargo ships paint 6 horizontal reference lines called a Plimsoll mark on their hulls?",
-    "How? A ship floats higher or lower depending on the temperature and salt level of the sea.",
-    "But warm fresh water is much less dense than cold salty ocean water.",
-    "Harbor inspectors check the marks so ships do not sink from carrying too much heavy cargo."
-   ],
-   "scenes": [
-    {
-     "caption": "Why paint 6 lines?",
-     "seconds": 7
-    },
-    {
-     "caption": "Water density changes buoyancy",
-     "seconds": 7
-    },
-    {
-     "caption": "Fresh water floats lower",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "why",
-    "science facts",
-    "ships"
-   ],
-   "facts": [
-    {
-     "claim": "A Plimsoll line typically features 6 specific loading marks (Tropical, Summer, Winter, Fresh, Tropical Fresh, Winter North Atlantic) to prevent overloading.",
-     "source": "https://en.wikipedia.org/wiki/Waterline"
-    }
-   ],
-   "why_views": "The painted gauge on every cargo vessel has a dark origin that saved countless sailors from sinking.",
-   "subject": "ships",
-   "order": 11,
-   "planned_date": "2027-01-07",
-   "slot": "12:00",
-   "topic": "short-cargo-ship-plimsoll-line"
-  },
-  {
-   "file": "queue/12-short-eye-floaters-shadows.json",
-   "title": "Why Do 70 Percent Of People See Eye Floaters?",
-   "status": "queued",
-   "lines": [
-    "Why do 70 percent of adults see transparent worm-like shapes drifting across their eyes?",
-    "How? The inside of your eyeball is filled with a clear gel made of 99 percent water.",
-    "Here's the trick: as you age, microscopic collagen fibers inside the gel break loose and clump together.",
-    "You see floaters because those loose protein clumps cast direct shadows onto your light-sensitive retina."
-   ],
-   "scenes": [
-    {
-     "caption": "Why see eye floaters?",
-     "seconds": 7
-    },
-    {
-     "caption": "Eyeball filled with gel",
-     "seconds": 7
-    },
-    {
-     "caption": "Protein fibers clump together",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "why",
-    "science facts",
-    "body"
-   ],
-   "facts": [
-    {
-     "claim": "Approximately 70 percent of people experience vitreous floaters, which are shadows cast on the retina by clumped collagen fibers.",
-     "source": "https://www.aao.org/eye-health/diseases/what-are-floaters-flashes"
-    }
-   ],
-   "why_views": "Almost everyone has noticed transparent floating squiggles drifting across their vision when looking at a blue sky.",
-   "subject": "body",
-   "order": 12,
-   "planned_date": "2027-01-07",
-   "slot": "18:30",
-   "topic": "short-eye-floaters-shadows"
-  },
-  {
-   "file": "queue/13-short-click-beetle-jump.json",
-   "title": "How Does The Click Beetle Jump 30 Centimeters?",
-   "status": "queued",
-   "lines": [
-    "How does a 2-centimeter click beetle escape hungry predators by launching 30 centimeters into the air?",
-    "How? It arches its body backward to lock a chest spine into a small groove underneath.",
-    "Here's the trick: the lock suddenly slips, snapping the spine forward like a released catapult.",
-    "The beetle flips into the sky because the sudden snap releases explosive kinetic energy instantly."
-   ],
-   "scenes": [
-    {
-     "caption": "How jump 30 centimeters?",
-     "seconds": 7
-    },
-    {
-     "caption": "Locks spine into groove",
-     "seconds": 7
-    },
-    {
-     "caption": "Spine snaps like catapult",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "why",
-    "science facts",
-    "weird animal defense"
-   ],
-   "facts": [
-    {
-     "claim": "Click beetles measure around 2 cm and can launch themselves around 30 cm into the air using a thoracic latching mechanism.",
-     "source": "https://en.wikipedia.org/wiki/Click_beetle"
-    }
-   ],
-   "why_views": "A beetle that catapults itself high into the air with a loud snap without using its legs surprises viewers.",
-   "subject": "weird animal defenses",
-   "order": 13,
-   "planned_date": "2027-01-08",
-   "slot": "12:00",
-   "topic": "short-click-beetle-jump"
-  },
-  {
-   "file": "queue/14-short-calendar-leap-year.json",
-   "title": "Why do leap years add 1 day every 4 years?",
-   "status": "queued",
-   "lines": [
-    "Why do leap years add 1 day every 4 years to our calendar?",
-    "How? Earth takes extra hours to circle the sun each trip.",
-    "Here's the trick: those extra hours add up over time.",
-    "It fixes the calendar so seasons stay matched with months."
-   ],
-   "scenes": [
-    {
-     "caption": "1 extra day",
-     "seconds": 7
-    },
-    {
-     "caption": "4 years cycle",
-     "seconds": 7
-    },
-    {
-     "caption": "Seasons stay matched",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "why",
-    "science facts",
-    "history"
-   ],
-   "facts": [
-    {
-     "claim": "leap years add an extra day every 4 years to account for Earth's 365.24 day solar orbit",
-     "source": "https://www.history.com/news/all-about-leap-year"
-    }
-   ],
-   "why_views": "viewers love learning timekeeping secrets",
-   "subject": "history",
-   "order": 14,
-   "planned_date": "2027-01-08",
-   "slot": "18:30",
-   "topic": "short-calendar-leap-year"
+   "topic": "short-paper-match-tip"
   },
   {
    "file": "reserve/dead-axolotl-regrow.json",
@@ -3574,6 +3342,396 @@
    "topic": "dead-ship-knots"
   },
   {
+   "file": "reserve/dead-short-bic-pen-cap-hole.json",
+   "title": "Why Does Every BIC Pen Cap Have A 4-Millimeter Hole?",
+   "status": "reserve",
+   "lines": [
+    "Why does every classic BIC pen cap have a 4-millimeter hole drilled through the very top?",
+    "How? Millions of students and office workers chew on pen caps every single day.",
+    "Here's the trick: if someone accidentally swallows the cap, it can lodge tightly in their windpipe.",
+    "Pen makers put the hole there so air can still pass through the swallowed cap until doctors arrive."
+   ],
+   "scenes": [
+    {
+     "caption": "Why pen cap hole?",
+     "seconds": 7
+    },
+    {
+     "caption": "People chew pen caps",
+     "seconds": 7
+    },
+    {
+     "caption": "Caps can block windpipes",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science facts",
+    "everyday things"
+   ],
+   "facts": [
+    {
+     "claim": "BIC and safety standards require a hole roughly 4 mm wide in pen caps to maintain an airway if inhaled.",
+     "source": "https://www.bicworld.com/en/our-products/stationery"
+    }
+   ],
+   "why_views": "Reveals a life-saving safety feature hidden in plain sight on the world's most chewed office item.",
+   "subject": "everyday things",
+   "topic": "dead-short-bic-pen-cap-hole"
+  },
+  {
+   "file": "reserve/dead-short-boxer-crab-anemones.json",
+   "title": "Why Does The Boxer Crab Hold 2 Sea Anemones?",
+   "status": "reserve",
+   "lines": [
+    "Why does the 1-inch boxer crab carry 2 living sea anemones in its front claws?",
+    "How? It grips the tiny anemones tight and punches them outward whenever a hungry fish swims close.",
+    "Here's the trick: the crab doesn't sting the predator itself, but the anemone's stinging tentacles pack painful venom.",
+    "Predators immediately swim away because the anemones act like electric boxing gloves right in their faces."
+   ],
+   "scenes": [
+    {
+     "caption": "Why hold 2 sea anemones?",
+     "seconds": 7
+    },
+    {
+     "caption": "Punches them at predators",
+     "seconds": 7
+    },
+    {
+     "caption": "Anemones pack painful venom",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science facts",
+    "weird animal defense"
+   ],
+   "facts": [
+    {
+     "claim": "Boxer crabs (Lybia tessellata) grow to about 1 inch (2.5 cm) and hold two living sea anemones in their claws for defense.",
+     "source": "https://en.wikipedia.org/wiki/Lybia_tessellata"
+    }
+   ],
+   "why_views": "A tiny crab wielding living venomous boxing gloves to fight off predators is instantly fascinating.",
+   "subject": "weird animal defenses",
+   "topic": "dead-short-boxer-crab-anemones"
+  },
+  {
+   "file": "reserve/dead-short-calendar-leap-year.json",
+   "title": "Why do leap years add 1 day every 4 years?",
+   "status": "reserve",
+   "lines": [
+    "Why do leap years add 1 day every 4 years to our calendar?",
+    "How? Earth takes extra hours to circle the sun each trip.",
+    "Here's the trick: those extra hours add up over time.",
+    "It fixes the calendar so seasons stay matched with months."
+   ],
+   "scenes": [
+    {
+     "caption": "1 extra day",
+     "seconds": 7
+    },
+    {
+     "caption": "4 years cycle",
+     "seconds": 7
+    },
+    {
+     "caption": "Seasons stay matched",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science facts",
+    "history"
+   ],
+   "facts": [
+    {
+     "claim": "leap years add an extra day every 4 years to account for Earth's 365.24 day solar orbit",
+     "source": "https://www.history.com/news/all-about-leap-year"
+    }
+   ],
+   "why_views": "viewers love learning timekeeping secrets",
+   "subject": "history",
+   "topic": "dead-short-calendar-leap-year"
+  },
+  {
+   "file": "reserve/dead-short-calendar-months.json",
+   "title": "Why do calendar years have 12 distinct months?",
+   "status": "reserve",
+   "lines": [
+    "Why do calendar systems divide the Earth year into 12 distinct months?",
+    "How? Ancient stargazers tracked moon cycles completing across seasonal shifts.",
+    "Here's the trick. Twelve lunar cycles nearly match one solar orbit.",
+    "So time tracking works because ancient astronomers followed repeating moon phases."
+   ],
+   "scenes": [
+    {
+     "caption": "12 distinct months",
+     "seconds": 7
+    },
+    {
+     "caption": "tracked moon cycles",
+     "seconds": 7
+    },
+    {
+     "caption": "followed moon phases",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science facts",
+    "history"
+   ],
+   "facts": [
+    {
+     "claim": "The 12-month calendar is based roughly on the 12 lunar cycles that occur during one solar year.",
+     "source": "https://www.loc.gov/everyday-science/why-are-there-12-months-in-a-year"
+    }
+   ],
+   "why_views": "Origin stories of everyday concepts satisfy natural curiosity.",
+   "subject": "history",
+   "topic": "dead-short-calendar-months"
+  },
+  {
+   "file": "reserve/dead-short-cargo-ship-plimsoll-line.json",
+   "title": "Why Do Cargo Ships Paint 6 Mystery Lines On The Hull?",
+   "status": "reserve",
+   "lines": [
+    "Why do massive cargo ships paint 6 horizontal reference lines called a Plimsoll mark on their hulls?",
+    "How? A ship floats higher or lower depending on the temperature and salt level of the sea.",
+    "But warm fresh water is much less dense than cold salty ocean water.",
+    "Harbor inspectors check the marks so ships do not sink from carrying too much heavy cargo."
+   ],
+   "scenes": [
+    {
+     "caption": "Why paint 6 lines?",
+     "seconds": 7
+    },
+    {
+     "caption": "Water density changes buoyancy",
+     "seconds": 7
+    },
+    {
+     "caption": "Fresh water floats lower",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science facts",
+    "ships"
+   ],
+   "facts": [
+    {
+     "claim": "A Plimsoll line typically features 6 specific loading marks (Tropical, Summer, Winter, Fresh, Tropical Fresh, Winter North Atlantic) to prevent overloading.",
+     "source": "https://en.wikipedia.org/wiki/Waterline"
+    }
+   ],
+   "why_views": "The painted gauge on every cargo vessel has a dark origin that saved countless sailors from sinking.",
+   "subject": "ships",
+   "topic": "dead-short-cargo-ship-plimsoll-line"
+  },
+  {
+   "file": "reserve/dead-short-click-beetle-jump.json",
+   "title": "How Does The Click Beetle Jump 30 Centimeters?",
+   "status": "reserve",
+   "lines": [
+    "How does a 2-centimeter click beetle escape hungry predators by launching 30 centimeters into the air?",
+    "How? It arches its body backward to lock a chest spine into a small groove underneath.",
+    "Here's the trick: the lock suddenly slips, snapping the spine forward like a released catapult.",
+    "The beetle flips into the sky because the sudden snap releases explosive kinetic energy instantly."
+   ],
+   "scenes": [
+    {
+     "caption": "How jump 30 centimeters?",
+     "seconds": 7
+    },
+    {
+     "caption": "Locks spine into groove",
+     "seconds": 7
+    },
+    {
+     "caption": "Spine snaps like catapult",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science facts",
+    "weird animal defense"
+   ],
+   "facts": [
+    {
+     "claim": "Click beetles measure around 2 cm and can launch themselves around 30 cm into the air using a thoracic latching mechanism.",
+     "source": "https://en.wikipedia.org/wiki/Click_beetle"
+    }
+   ],
+   "why_views": "A beetle that catapults itself high into the air with a loud snap without using its legs surprises viewers.",
+   "subject": "weird animal defenses",
+   "topic": "dead-short-click-beetle-jump"
+  },
+  {
+   "file": "reserve/dead-short-cruise-ship-anchors.json",
+   "title": "Why do cruise ship anchors weigh 15 tons?",
+   "status": "reserve",
+   "lines": [
+    "Why do massive cruise ship anchors weigh 15 tons to hold position?",
+    "How? Heavy steel claws dig deep into ocean sediment when dropped.",
+    "Here's the trick. The attached chain weighs even more to pull sideways.",
+    "So vessels stay anchored because combined weight resists fierce ocean currents."
+   ],
+   "scenes": [
+    {
+     "caption": "weigh 15 tons",
+     "seconds": 7
+    },
+    {
+     "caption": "dig deep into sediment",
+     "seconds": 7
+    },
+    {
+     "caption": "resists fierce currents",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science facts",
+    "ships"
+   ],
+   "facts": [
+    {
+     "claim": "Large cruise ship anchors can weigh 15 tons or more, relying on the weight of the anchor and heavy chain to hold the ship.",
+     "source": "https://www.marineinsight.com/marine-safety/everything-you-wanted-to-know-about-ship-anchors/"
+    }
+   ],
+   "why_views": "Massive scale objects on water hold high visual curiosity.",
+   "subject": "ships",
+   "topic": "dead-short-cruise-ship-anchors"
+  },
+  {
+   "file": "reserve/dead-short-eye-floaters-shadows.json",
+   "title": "Why Do 70 Percent Of People See Eye Floaters?",
+   "status": "reserve",
+   "lines": [
+    "Why do 70 percent of adults see transparent worm-like shapes drifting across their eyes?",
+    "How? The inside of your eyeball is filled with a clear gel made of 99 percent water.",
+    "Here's the trick: as you age, microscopic collagen fibers inside the gel break loose and clump together.",
+    "You see floaters because those loose protein clumps cast direct shadows onto your light-sensitive retina."
+   ],
+   "scenes": [
+    {
+     "caption": "Why see eye floaters?",
+     "seconds": 7
+    },
+    {
+     "caption": "Eyeball filled with gel",
+     "seconds": 7
+    },
+    {
+     "caption": "Protein fibers clump together",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science facts",
+    "body"
+   ],
+   "facts": [
+    {
+     "claim": "Approximately 70 percent of people experience vitreous floaters, which are shadows cast on the retina by clumped collagen fibers.",
+     "source": "https://www.aao.org/eye-health/diseases/what-are-floaters-flashes"
+    }
+   ],
+   "why_views": "Almost everyone has noticed transparent floating squiggles drifting across their vision when looking at a blue sky.",
+   "subject": "body",
+   "topic": "dead-short-eye-floaters-shadows"
+  },
+  {
+   "file": "reserve/dead-short-goosebumps-skin.json",
+   "title": "Why does human skin grow 5 million tiny bumps?",
+   "status": "reserve",
+   "lines": [
+    "Why does human skin form 5 million goosebumps in the cold?",
+    "How? Tiny muscles pull hair follicles upright.",
+    "Here's the trick: it traps a warm air layer.",
+    "So skin stays warm because trapped heat escapes slowly."
+   ],
+   "scenes": [
+    {
+     "caption": "5 million bumps",
+     "seconds": 7
+    },
+    {
+     "caption": "Tiny muscles pull",
+     "seconds": 7
+    },
+    {
+     "caption": "Traps warm air",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science facts",
+    "body"
+   ],
+   "facts": [
+    {
+     "claim": "Humans have about 5 million hair follicles that can trigger goosebumps.",
+     "source": "https://www.loc.gov/everyday-mysteries/item/why-do-we-get-goosebumps/"
+    }
+   ],
+   "why_views": "People want to know why their own bodies react automatically to cold.",
+   "subject": "body",
+   "topic": "dead-short-goosebumps-skin"
+  },
+  {
+   "file": "reserve/dead-short-hognose-snake-play-dead.json",
+   "title": "Why does the hognose snake roll over and play dead?",
+   "status": "reserve",
+   "lines": [
+    "Why does the eastern hognose snake flip on its back for 15 minutes?",
+    "How? It rolls over and leaks foul musk.",
+    "Here's the trick: it plays dead so birds lose interest.",
+    "So predators walk away because rotting meals are ignored."
+   ],
+   "scenes": [
+    {
+     "caption": "Flips on back",
+     "seconds": 7
+    },
+    {
+     "caption": "Leaks foul musk",
+     "seconds": 7
+    },
+    {
+     "caption": "Plays dead",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science facts",
+    "weird animal defense"
+   ],
+   "facts": [
+    {
+     "claim": "The hognose snake plays dead for up to 15 or 20 minutes when threatened.",
+     "source": "https://www.nps.gov/articles/eastern-hognose-snake.htm"
+    }
+   ],
+   "why_views": "Audiences are fascinated by bizarre survival tricks like playing dead.",
+   "subject": "weird animal defenses",
+   "topic": "dead-short-hognose-snake-play-dead"
+  },
+  {
    "file": "reserve/dead-short-honey-badger-defend.json",
    "title": "Why do honey badgers fight 6 lions at once?",
    "status": "reserve",
@@ -3611,6 +3769,84 @@
    "why_views": "viewers love to see a small creature take on big predators",
    "subject": "weird animal defenses",
    "topic": "dead-short-honey-badger-defend"
+  },
+  {
+   "file": "reserve/dead-short-human-blinking.json",
+   "title": "Why do humans blink 15 times every minute?",
+   "status": "reserve",
+   "lines": [
+    "Why do human eyes blink 15 times a minute without us thinking?",
+    "How? Eyelids sweep moisture across the surface to clean dust away.",
+    "Here's the trick. Brains pause visual processing during each quick sweep.",
+    "So we keep clear vision because constant cleaning stops dryness."
+   ],
+   "scenes": [
+    {
+     "caption": "15 times a minute",
+     "seconds": 7
+    },
+    {
+     "caption": "sweeps moisture",
+     "seconds": 7
+    },
+    {
+     "caption": "stops dryness",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science facts",
+    "body"
+   ],
+   "facts": [
+    {
+     "claim": "Humans blink about 15 to 20 times per minute, which helps keep the eyes lubricated and clean.",
+     "source": "https://www.aao.org/eye-health/tips-prevention/facts-about-blink"
+    }
+   ],
+   "why_views": "Everyone notices blinking once it is pointed out.",
+   "subject": "body",
+   "topic": "dead-short-human-blinking"
+  },
+  {
+   "file": "reserve/dead-short-porcupine-quills.json",
+   "title": "Why does the crested porcupine carry 30,000 quills?",
+   "status": "reserve",
+   "lines": [
+    "Why does the crested porcupine carry 30,000 sharp quills on its back?",
+    "How? It charges backward into predators.",
+    "Here's the trick: tiny barbs lock inside skin.",
+    "So attackers learn to leave it alone."
+   ],
+   "scenes": [
+    {
+     "caption": "30,000 quills",
+     "seconds": 7
+    },
+    {
+     "caption": "Charges backward",
+     "seconds": 7
+    },
+    {
+     "caption": "Barbs lock inside",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science facts",
+    "weird animal defense"
+   ],
+   "facts": [
+    {
+     "claim": "A crested porcupine can have around 30,000 quills.",
+     "source": "https://www.nationalgeographic.com/animals/mammals/facts/crested-porcupine"
+    }
+   ],
+   "why_views": "Viewers love learning how animals use natural armor to stop predators.",
+   "subject": "weird animal defenses",
+   "topic": "dead-short-porcupine-quills"
   },
   {
    "file": "reserve/dead-short-ship-hull-zinc-blocks.json",
@@ -3652,6 +3888,45 @@
    "topic": "dead-short-ship-hull-zinc-blocks"
   },
   {
+   "file": "reserve/dead-short-ship-propellers.json",
+   "title": "Why do ship propellers have 5 curved blades?",
+   "status": "reserve",
+   "lines": [
+    "Why do cargo ship propellers spin 5 curved metal blades underwater?",
+    "How? Angled surfaces push water backward to drive the hull forward.",
+    "Here's the trick. Odd numbers prevent intense vibrations against the rudder.",
+    "So engines work efficiently because balanced blades reduce unwanted noise."
+   ],
+   "scenes": [
+    {
+     "caption": "5 curved blades",
+     "seconds": 7
+    },
+    {
+     "caption": "push water backward",
+     "seconds": 7
+    },
+    {
+     "caption": "reduce unwanted noise",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science facts",
+    "ships"
+   ],
+   "facts": [
+    {
+     "claim": "Marine propellers typically use an odd number of blades, such as 5, to reduce vibration and acoustic resonance.",
+     "source": "https://www.sciencedirect.com/topics/engineering/marine-propeller"
+    }
+   ],
+   "why_views": "Engineering secrets behind marine vessels attract tech fans.",
+   "subject": "ships",
+   "topic": "dead-short-ship-propellers"
+  },
+  {
    "file": "reserve/dead-short-shopping-cart-nest.json",
    "title": "Why do shopping carts nest inside 20 others?",
    "status": "reserve",
@@ -3689,6 +3964,45 @@
    "why_views": "viewers like engineering secrets behind normal tools",
    "subject": "everyday things",
    "topic": "dead-short-shopping-cart-nest"
+  },
+  {
+   "file": "reserve/dead-short-stomach-cell-replace.json",
+   "title": "Why do stomach cells replace themselves every 4 days?",
+   "status": "reserve",
+   "lines": [
+    "Why do stomach cells replace themselves every 4 days to stay healthy?",
+    "How? The lining grows new tissue constantly to heal tiny cuts.",
+    "Here's the trick: strong acid would digest the organ otherwise.",
+    "It renews so fast because harsh juices break down old cells."
+   ],
+   "scenes": [
+    {
+     "caption": "4 days renew",
+     "seconds": 7
+    },
+    {
+     "caption": "Acid harshness",
+     "seconds": 7
+    },
+    {
+     "caption": "Fresh cells grow",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science facts",
+    "body"
+   ],
+   "facts": [
+    {
+     "claim": "stomach lining cells are replaced every 3 to 4 days due to harsh acid exposure",
+     "source": "https://www.loc.gov/everyday-science/why-does-the-stomach-not-digest-itself"
+    }
+   ],
+   "why_views": "viewers are fascinated by hidden body processes",
+   "subject": "body",
+   "topic": "dead-short-stomach-cell-replace"
   },
   {
    "file": "reserve/dead-short-traffic-light-red.json",
@@ -4527,7 +4841,7 @@
   }
  ],
  "channel": {
-  "checked": "2027-01-01 19:15Z",
+  "checked": "2027-01-01 19:58Z",
   "source": "YouTube Data API + YouTube Analytics API",
   "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
   "subscribers": 32,
@@ -4576,8 +4890,8 @@
     "title": "Why do hungry predators leave the skunk alone?",
     "published": "2026-12-30",
     "privacy": "public",
-    "views": 355,
-    "likes": 4,
+    "views": 382,
+    "likes": 3,
     "comments": 0
    },
    "nCEGjeYk4aw": {

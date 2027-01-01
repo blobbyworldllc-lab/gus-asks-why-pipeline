@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01 19:18Z",
+ "updated": "2027-01-01 19:58Z",
  "scored_shorts": 57,
  "alarm": {
   "state": "ALARM: views down",
@@ -16,7 +16,7 @@
    },
    "18:30": {
     "n": 8,
-    "median": 0.781,
+    "median": 0.738,
     "status": "retired"
    }
   },
@@ -33,7 +33,7 @@
    },
    "long": {
     "n": 4,
-    "median": 1.606,
+    "median": 1.588,
     "status": "retired"
    }
   },
@@ -45,7 +45,7 @@
    },
    "direct question": {
     "n": 3,
-    "median": 0.835,
+    "median": 0.8,
     "status": "live"
    },
    "fact first, then question": {
@@ -99,7 +99,7 @@
    },
    "food": {
     "n": 3,
-    "median": 0.727,
+    "median": 0.675,
     "status": "live"
    },
    "body": {
@@ -139,14 +139,14 @@
    },
    "other": {
     "n": 2,
-    "median": 0.851,
+    "median": 0.896,
     "status": "live"
    }
   },
   "voice": {
    "af_heart": {
     "n": 14,
-    "median": 1.606,
+    "median": 1.588,
     "status": "best"
    },
    "af_bella": {
@@ -179,7 +179,7 @@
   }
  ],
  "picked": [
-  "short-bic-pen-cap-hole",
-  "short-boxer-crab-anemones"
+  "short-sea-otter-pouch",
+  "short-submarine-ballast"
  ]
 }

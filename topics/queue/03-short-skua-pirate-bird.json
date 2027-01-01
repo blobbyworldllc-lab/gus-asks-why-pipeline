@@ -1,0 +1,52 @@
+{
+ "title": "Why do brown skuas chase other birds until they drop food?",
+ "description": "Why do brown skuas chase other birds until they drop food?\nNew why, every day. #Shorts #ScienceFacts",
+ "tags": [
+  "why",
+  "science facts",
+  "weird animal defense"
+ ],
+ "lines": [
+  "Why do brown skuas chase 1 slower seabird across the ocean to steal meals?",
+  "How? It flies fast and cuts off the target.",
+  "Here's the trick. It forces the bird to drop fish.",
+  "It catches the falling meal mid-air so it avoids hunting."
+ ],
+ "subject": "weird animal defenses",
+ "why_views": "Animal behavior and hunting tactics pull high engagement.",
+ "facts": [
+  {
+   "claim": "Brown skuas aggressively chase other seabirds to steal their food in mid-air.",
+   "source": "https://www.audubon.org/magazine/summer-2019/the-pirate-birds-southern-ocean"
+  }
+ ],
+ "story": {
+  "setup": 0,
+  "problem": 0,
+  "build_up": [
+   1
+  ],
+  "key_action": 2,
+  "reveal": 2,
+  "number": 0,
+  "payoff": 3,
+  "loop": true
+ },
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "skua chases bird"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "cuts off target"
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "forces dropped fish"
+  }
+ ]
+}

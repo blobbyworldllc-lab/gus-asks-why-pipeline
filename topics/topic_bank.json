@@ -453,6 +453,30 @@
    "pattern": "ships",
    "why": "The painted gauge on every cargo vessel has a dark origin that saved countless sailors from sinking.",
    "by": "refill"
+  },
+  {
+   "id": "short-sea-otter-pouch",
+   "pattern": "weird animal defenses",
+   "why": "Viewers love learning clever animal survival habits.",
+   "by": "refill"
+  },
+  {
+   "id": "short-skua-pirate-bird",
+   "pattern": "weird animal defenses",
+   "why": "Animal behavior and hunting tactics pull high engagement.",
+   "by": "refill"
+  },
+  {
+   "id": "short-submarine-ballast",
+   "pattern": "ships",
+   "why": "How massive vessels control buoyancy is universally fascinating.",
+   "by": "refill"
+  },
+  {
+   "id": "short-paper-match-tip",
+   "pattern": "inventions",
+   "why": "Accidental or clever invention histories are viral favorites.",
+   "by": "refill"
   }
  ],
  "blocked": [

@@ -1,0 +1,80 @@
+{
+ "title": "Why do submarines fill 2 large tanks with water to dive down?",
+ "description": "Why do submarines fill 2 large tanks with water to dive down?\nNew why, every day. #Shorts #ScienceFacts",
+ "tags": [
+  "why",
+  "science facts",
+  "ships"
+ ],
+ "lines": [
+  "Why do submarines fill 2 large tanks with water to dive down?",
+  "How? Sea valves open to let heavy ocean water rush in.",
+  "Here's the trick. That increases overall weight.",
+  "The vessel sinks because it becomes heavier than the surrounding water."
+ ],
+ "subject": "ships",
+ "why_views": "How massive vessels control buoyancy is universally fascinating.",
+ "facts": [
+  {
+   "claim": "Submarines submerge by flooding ballast tanks with water to increase their density.",
+   "source": "https://www.ucsusa.org/resources/how-submarines-work"
+  }
+ ],
+ "story": {
+  "setup": 0,
+  "problem": 0,
+  "build_up": [
+   1
+  ],
+  "key_action": 2,
+  "reveal": 2,
+  "number": 0,
+  "payoff": 3,
+  "loop": true
+ },
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "sub fills tanks"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "ocean water rushes"
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "increases total weight"
+  }
+ ],
+ "draw": {
+  "theme": "ocean",
+  "hook": {
+   "emoji": "🚢",
+   "question": "WHY DO SUBS FILL TANKS?"
+  },
+  "middle": {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "🌊",
+     "label": "VALVES OPEN"
+    },
+    {
+     "emoji": "⚖️",
+     "label": "HEAVY WATER"
+    }
+   ]
+  },
+  "payoff": {
+   "emoji": "⚓",
+   "answer": "SINKS BECAUSE IT BECOMES HEAVIER"
+  }
+ },
+ "narrator": {
+  "tts": "kokoro",
+  "voice": "af_heart"
+ }
+}

@@ -1,5 +1,5 @@
 {
- "checked": "2027-01-01 19:15Z",
+ "checked": "2027-01-01 19:58Z",
  "source": "YouTube Data API + YouTube Analytics API",
  "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
  "subscribers": 32,
@@ -48,8 +48,8 @@
    "title": "Why do hungry predators leave the skunk alone?",
    "published": "2026-12-30",
    "privacy": "public",
-   "views": 355,
-   "likes": 4,
+   "views": 382,
+   "likes": 3,
    "comments": 0
   },
   "nCEGjeYk4aw": {

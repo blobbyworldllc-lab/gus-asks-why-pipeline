@@ -1,14 +1,14 @@
 # Gus Asks Why database
 
-Updated 2027-01-01 14:18 ET by `topics/build_db.py` (runs by itself after every Short and refill).
+Updated 2027-01-01 14:58 ET by `topics/build_db.py` (runs by itself after every Short and refill).
 
 | Status | Scripts |
 |---|---|
 | deleted | 1 |
 | held | 1 |
 | posted | 18 |
-| queued | 14 |
-| reserve | 35 |
+| queued | 4 |
+| reserve | 49 |
 
 ## Next to generate (in order)
 
@@ -16,24 +16,14 @@ The daily run makes these from the top, two a day (12:00 PM and 6:30 PM ET). Bef
 
 | # | Planned | Slot (ET) | Subject | Title | Why it should get views | File |
 |---|---|---|---|---|---|---|
-| 1 | 2027-01-02 | 12:00 | everyday things | Why Does Every BIC Pen Cap Have A 4-Millimeter Hole? | Reveals a life-saving safety feature hidden in plain sight on the world's most chewed office item. | `queue/00a-short-bic-pen-cap-hole.json` |
-| 2 | 2027-01-02 | 18:30 | weird animal defenses | Why Does The Boxer Crab Hold 2 Sea Anemones? | A tiny crab wielding living venomous boxing gloves to fight off predators is instantly fascinating. | `queue/00b-short-boxer-crab-anemones.json` |
-| 3 | 2027-01-03 | 12:00 | body | Why do humans blink 15 times every minute? | Everyone notices blinking once it is pointed out. | `queue/01-short-human-blinking.json` |
-| 4 | 2027-01-03 | 18:30 | weird animal defenses | Why does the crested porcupine carry 30,000 quills? | Viewers love learning how animals use natural armor to stop predators. | `queue/02-short-porcupine-quills.json` |
-| 5 | 2027-01-04 | 12:00 | ships | Why do cruise ship anchors weigh 15 tons? | Massive scale objects on water hold high visual curiosity. | `queue/03-short-cruise-ship-anchors.json` |
-| 6 | 2027-01-04 | 18:30 | body | Why do stomach cells replace themselves every 4 days? | viewers are fascinated by hidden body processes | `queue/05-short-stomach-cell-replace.json` |
-| 7 | 2027-01-05 | 12:00 | weird animal defenses | Why does the hognose snake roll over and play dead? | Audiences are fascinated by bizarre survival tricks like playing dead. | `queue/06-short-hognose-snake-play-dead.json` |
-| 8 | 2027-01-05 | 18:30 | ships | Why do ship propellers have 5 curved blades? | Engineering secrets behind marine vessels attract tech fans. | `queue/07-short-ship-propellers.json` |
-| 9 | 2027-01-06 | 12:00 | body | Why does human skin grow 5 million tiny bumps? | People want to know why their own bodies react automatically to cold. | `queue/08-short-goosebumps-skin.json` |
-| 10 | 2027-01-06 | 18:30 | history | Why do calendar years have 12 distinct months? | Origin stories of everyday concepts satisfy natural curiosity. | `queue/10-short-calendar-months.json` |
-| 11 | 2027-01-07 | 12:00 | ships | Why Do Cargo Ships Paint 6 Mystery Lines On The Hull? | The painted gauge on every cargo vessel has a dark origin that saved countless sailors from sinking. | `queue/11-short-cargo-ship-plimsoll-line.json` |
-| 12 | 2027-01-07 | 18:30 | body | Why Do 70 Percent Of People See Eye Floaters? | Almost everyone has noticed transparent floating squiggles drifting across their vision when looking at a blue sky. | `queue/12-short-eye-floaters-shadows.json` |
-| 13 | 2027-01-08 | 12:00 | weird animal defenses | How Does The Click Beetle Jump 30 Centimeters? | A beetle that catapults itself high into the air with a loud snap without using its legs surprises viewers. | `queue/13-short-click-beetle-jump.json` |
-| 14 | 2027-01-08 | 18:30 | history | Why do leap years add 1 day every 4 years? | viewers love learning timekeeping secrets | `queue/14-short-calendar-leap-year.json` |
+| 1 | 2027-01-02 | 12:00 | weird animal defenses | Why do sea otters keep a rock in a loose pocket under their arm? | Viewers love learning clever animal survival habits. | `queue/00a-short-sea-otter-pouch.json` |
+| 2 | 2027-01-02 | 18:30 | ships | Why do submarines fill 2 large tanks with water to dive down? | How massive vessels control buoyancy is universally fascinating. | `queue/00b-short-submarine-ballast.json` |
+| 3 | 2027-01-03 | 12:00 | weird animal defenses | Why do brown skuas chase other birds until they drop food? | Animal behavior and hunting tactics pull high engagement. | `queue/03-short-skua-pirate-bird.json` |
+| 4 | 2027-01-03 | 18:30 | inventions | Why do safety matches have 1 chemical tip that lights on fire? | Accidental or clever invention histories are viral favorites. | `queue/04-short-paper-match-tip.json` |
 
 ## Channel results
 
-Views read 2027-01-01 19:15Z (YouTube Data API + YouTube Analytics API). Refreshed by itself every day.
+Views read 2027-01-01 19:58Z (YouTube Data API + YouTube Analytics API). Refreshed by itself every day.
 
 | Views | Title | Video |
 |---|---|---|
@@ -59,9 +49,9 @@ Views read 2027-01-01 19:15Z (YouTube Data API + YouTube Analytics API). Refresh
 | 611 | Why Do Sharks Give Up On The Hagfish? | [lLj7BxSnIoM](https://youtube.com/shorts/lLj7BxSnIoM) |
 | 548 | Why do solar flares happen on the Sun? | [6MBE6p7_vtc](https://youtube.com/shorts/6MBE6p7_vtc) |
 | 467 | How Does an Electric Eel Knock Out Fish Without Touching? | [QP5IQKfpfqM](https://youtube.com/shorts/QP5IQKfpfqM) |
+| 382 | Why do hungry predators leave the skunk alone? | [1p1DGZ2DiZU](https://youtube.com/shorts/1p1DGZ2DiZU) |
 | 377 | Why does this beetle shoot boiling spray from its bottom? | [YRtxTZx8lV8](https://youtube.com/shorts/YRtxTZx8lV8) |
 | 356 | How do rangers predict Old Faithful in Yellowstone? | [Ltx74vUPK8I](https://youtube.com/shorts/Ltx74vUPK8I) |
-| 355 | Why do hungry predators leave the skunk alone? | [1p1DGZ2DiZU](https://youtube.com/shorts/1p1DGZ2DiZU) |
 | 258 | Why does honey never go bad? | [vQAb-xd4TDM](https://youtube.com/shorts/vQAb-xd4TDM) |
 | 256 | How Does The Archerfish Hit Bugs 5 Feet Away? | [bjNq-H98HO4](https://youtube.com/shorts/bjNq-H98HO4) |
 | 242 | Why do stars twinkle at night, but planets don't? | [YOP4DsEJkh4](https://youtube.com/shorts/YOP4DsEJkh4) |
@@ -133,55 +123,59 @@ Views read 2027-01-01 19:15Z (YouTube Data API + YouTube Analytics API). Refresh
 | 18 | posted | 2026-12-31 | 18:30 | Why Does an Octopus Squirt Ink? | [T5_wVW3emI0](https://youtube.com/shorts/T5_wVW3emI0) | `used/2026-12-31-1830-00a-octopus-ink.json` |
 | 19 | held | 2026-12-16 | 18:30 | Do you know why onions make you cry? | [6q-jBFpk74s](https://youtube.com/shorts/6q-jBFpk74s) | `history/2026-12-16-1830-onion.json` |
 | 20 | deleted | 2026-12-16 | 18:30 | Do you know why sloths climb all the way down just to poop? | [kCSLsvXADSw](https://youtube.com/shorts/kCSLsvXADSw) | `used/2026-12-16-1830-sloth-poop.json` |
-| 21 | queued | planned 2027-01-02 | 12:00 | Why Does Every BIC Pen Cap Have A 4-Millimeter Hole? |  | `queue/00a-short-bic-pen-cap-hole.json` |
-| 22 | queued | planned 2027-01-02 | 18:30 | Why Does The Boxer Crab Hold 2 Sea Anemones? |  | `queue/00b-short-boxer-crab-anemones.json` |
-| 23 | queued | planned 2027-01-03 | 12:00 | Why do humans blink 15 times every minute? |  | `queue/01-short-human-blinking.json` |
-| 24 | queued | planned 2027-01-03 | 18:30 | Why does the crested porcupine carry 30,000 quills? |  | `queue/02-short-porcupine-quills.json` |
-| 25 | queued | planned 2027-01-04 | 12:00 | Why do cruise ship anchors weigh 15 tons? |  | `queue/03-short-cruise-ship-anchors.json` |
-| 26 | queued | planned 2027-01-04 | 18:30 | Why do stomach cells replace themselves every 4 days? |  | `queue/05-short-stomach-cell-replace.json` |
-| 27 | queued | planned 2027-01-05 | 12:00 | Why does the hognose snake roll over and play dead? |  | `queue/06-short-hognose-snake-play-dead.json` |
-| 28 | queued | planned 2027-01-05 | 18:30 | Why do ship propellers have 5 curved blades? |  | `queue/07-short-ship-propellers.json` |
-| 29 | queued | planned 2027-01-06 | 12:00 | Why does human skin grow 5 million tiny bumps? |  | `queue/08-short-goosebumps-skin.json` |
-| 30 | queued | planned 2027-01-06 | 18:30 | Why do calendar years have 12 distinct months? |  | `queue/10-short-calendar-months.json` |
-| 31 | queued | planned 2027-01-07 | 12:00 | Why Do Cargo Ships Paint 6 Mystery Lines On The Hull? |  | `queue/11-short-cargo-ship-plimsoll-line.json` |
-| 32 | queued | planned 2027-01-07 | 18:30 | Why Do 70 Percent Of People See Eye Floaters? |  | `queue/12-short-eye-floaters-shadows.json` |
-| 33 | queued | planned 2027-01-08 | 12:00 | How Does The Click Beetle Jump 30 Centimeters? |  | `queue/13-short-click-beetle-jump.json` |
-| 34 | queued | planned 2027-01-08 | 18:30 | Why do leap years add 1 day every 4 years? |  | `queue/14-short-calendar-leap-year.json` |
-| 35 | reserve |  |  | How does the axolotl grow back a lost leg? |  | `reserve/dead-axolotl-regrow.json` |
-| 36 | reserve |  |  | Why Does Ice Cream Give You Brain Freeze? |  | `reserve/dead-brain-freeze.json` |
-| 37 | reserve |  |  | How do cats always land on their feet? |  | `reserve/dead-cats-land-feet.json` |
-| 38 | reserve |  |  | Why do you get goosebumps? |  | `reserve/dead-goosebumps.json` |
-| 39 | reserve |  |  | Why are life jackets bright orange? |  | `reserve/dead-life-jacket-orange.json` |
-| 40 | reserve |  |  | How did a kid invent the Popsicle by accident? |  | `reserve/dead-popsicle-accident.json` |
-| 41 | reserve |  |  | Why are school buses yellow? |  | `reserve/dead-school-bus-yellow.json` |
-| 42 | reserve |  |  | Why is ship speed measured in knots? |  | `reserve/dead-ship-knots.json` |
+| 21 | queued | planned 2027-01-02 | 12:00 | Why do sea otters keep a rock in a loose pocket under their arm? |  | `queue/00a-short-sea-otter-pouch.json` |
+| 22 | queued | planned 2027-01-02 | 18:30 | Why do submarines fill 2 large tanks with water to dive down? |  | `queue/00b-short-submarine-ballast.json` |
+| 23 | queued | planned 2027-01-03 | 12:00 | Why do brown skuas chase other birds until they drop food? |  | `queue/03-short-skua-pirate-bird.json` |
+| 24 | queued | planned 2027-01-03 | 18:30 | Why do safety matches have 1 chemical tip that lights on fire? |  | `queue/04-short-paper-match-tip.json` |
+| 25 | reserve |  |  | How does the axolotl grow back a lost leg? |  | `reserve/dead-axolotl-regrow.json` |
+| 26 | reserve |  |  | Why Does Ice Cream Give You Brain Freeze? |  | `reserve/dead-brain-freeze.json` |
+| 27 | reserve |  |  | How do cats always land on their feet? |  | `reserve/dead-cats-land-feet.json` |
+| 28 | reserve |  |  | Why do you get goosebumps? |  | `reserve/dead-goosebumps.json` |
+| 29 | reserve |  |  | Why are life jackets bright orange? |  | `reserve/dead-life-jacket-orange.json` |
+| 30 | reserve |  |  | How did a kid invent the Popsicle by accident? |  | `reserve/dead-popsicle-accident.json` |
+| 31 | reserve |  |  | Why are school buses yellow? |  | `reserve/dead-school-bus-yellow.json` |
+| 32 | reserve |  |  | Why is ship speed measured in knots? |  | `reserve/dead-ship-knots.json` |
+| 33 | reserve |  |  | Why Does Every BIC Pen Cap Have A 4-Millimeter Hole? |  | `reserve/dead-short-bic-pen-cap-hole.json` |
+| 34 | reserve |  |  | Why Does The Boxer Crab Hold 2 Sea Anemones? |  | `reserve/dead-short-boxer-crab-anemones.json` |
+| 35 | reserve |  |  | Why do leap years add 1 day every 4 years? |  | `reserve/dead-short-calendar-leap-year.json` |
+| 36 | reserve |  |  | Why do calendar years have 12 distinct months? |  | `reserve/dead-short-calendar-months.json` |
+| 37 | reserve |  |  | Why Do Cargo Ships Paint 6 Mystery Lines On The Hull? |  | `reserve/dead-short-cargo-ship-plimsoll-line.json` |
+| 38 | reserve |  |  | How Does The Click Beetle Jump 30 Centimeters? |  | `reserve/dead-short-click-beetle-jump.json` |
+| 39 | reserve |  |  | Why do cruise ship anchors weigh 15 tons? |  | `reserve/dead-short-cruise-ship-anchors.json` |
+| 40 | reserve |  |  | Why Do 70 Percent Of People See Eye Floaters? |  | `reserve/dead-short-eye-floaters-shadows.json` |
+| 41 | reserve |  |  | Why does human skin grow 5 million tiny bumps? |  | `reserve/dead-short-goosebumps-skin.json` |
+| 42 | reserve |  |  | Why does the hognose snake roll over and play dead? |  | `reserve/dead-short-hognose-snake-play-dead.json` |
 | 43 | reserve |  |  | Why do honey badgers fight 6 lions at once? |  | `reserve/dead-short-honey-badger-defend.json` |
-| 44 | reserve |  |  | Why Do Steel Ships Bolt 50 Zinc Blocks Under Water? |  | `reserve/dead-short-ship-hull-zinc-blocks.json` |
-| 45 | reserve |  |  | Why do shopping carts nest inside 20 others? |  | `reserve/dead-short-shopping-cart-nest.json` |
-| 46 | reserve |  |  | Why do traffic lights use 3 colors for drivers? |  | `reserve/dead-short-traffic-light-red.json` |
-| 47 | reserve |  |  | Why does an hour have 60 minutes? |  | `reserve/dead-sixty-minutes.json` |
-| 48 | reserve |  |  | How was the Slinky invented by accident? |  | `reserve/dead-slinky-accident.json` |
-| 49 | reserve |  |  | Why does a steel nail sink but a giant steel ship float? |  | `reserve/dead-steel-ship-floats.json` |
-| 50 | reserve |  |  | How does a submarine sink and float back up? |  | `reserve/dead-submarine-dive.json` |
-| 51 | reserve |  |  | How did a dog walk lead to Velcro? |  | `reserve/dead-velcro-burrs.json` |
-| 52 | reserve |  |  | What if Earth had rings like Saturn? |  | `reserve/dead-what-if-earth-had-rings.json` |
-| 53 | reserve |  |  | What if Earth suddenly stopped spinning? |  | `reserve/dead-what-if-earth-stopped-spinning.json` |
-| 54 | reserve |  |  | What if you jumped on the Moon? |  | `reserve/dead-what-if-jump-on-moon.json` |
-| 55 | reserve |  |  | What if the Moon disappeared? |  | `reserve/dead-what-if-moon-disappeared.json` |
-| 56 | reserve |  |  | What if friction disappeared? |  | `reserve/dead-what-if-no-friction.json` |
-| 57 | reserve |  |  | What if the Sun disappeared? |  | `reserve/dead-what-if-sun-vanished.json` |
-| 58 | reserve |  |  | What if you jumped into a tunnel through the Earth? |  | `reserve/dead-what-if-tunnel-through-earth.json` |
-| 59 | reserve |  |  | Do you know why jeans have a tiny pocket? |  | `reserve/jeans-tiny-pocket.json` |
-| 60 | reserve |  |  | Do you know why manhole covers are round? |  | `reserve/manhole-round.json` |
-| 61 | reserve |  |  | How did crystals as long as a bus grow in this cave? |  | `reserve/setaside-crystal-cave.json` |
-| 62 | reserve |  |  | Why do you float so easily in the Dead Sea? |  | `reserve/setaside-dead-sea-float.json` |
-| 63 | reserve |  |  | How do dolphins sleep with one eye open? |  | `reserve/setaside-dolphins-half-brain.json` |
-| 64 | reserve |  |  | Why do hippos look like they sweat blood? |  | `reserve/setaside-hippo-red-sweat.json` |
-| 65 | reserve |  |  | How does this jellyfish turn itself back into a baby? |  | `reserve/setaside-immortal-jellyfish.json` |
-| 66 | reserve |  |  | Why do koalas have fingerprints just like yours? |  | `reserve/setaside-koala-fingerprints.json` |
-| 67 | reserve |  |  | Why does an octopus have three hearts and blue blood? |  | `reserve/setaside-octopus-three-hearts.json` |
-| 68 | reserve |  |  | Why is this lake in Australia bubblegum pink? |  | `reserve/setaside-pink-lake.json` |
-| 69 | reserve |  |  | How does a tiny shrimp snap so hard the water flashes? |  | `reserve/setaside-pistol-shrimp.json` |
+| 44 | reserve |  |  | Why do humans blink 15 times every minute? |  | `reserve/dead-short-human-blinking.json` |
+| 45 | reserve |  |  | Why does the crested porcupine carry 30,000 quills? |  | `reserve/dead-short-porcupine-quills.json` |
+| 46 | reserve |  |  | Why Do Steel Ships Bolt 50 Zinc Blocks Under Water? |  | `reserve/dead-short-ship-hull-zinc-blocks.json` |
+| 47 | reserve |  |  | Why do ship propellers have 5 curved blades? |  | `reserve/dead-short-ship-propellers.json` |
+| 48 | reserve |  |  | Why do shopping carts nest inside 20 others? |  | `reserve/dead-short-shopping-cart-nest.json` |
+| 49 | reserve |  |  | Why do stomach cells replace themselves every 4 days? |  | `reserve/dead-short-stomach-cell-replace.json` |
+| 50 | reserve |  |  | Why do traffic lights use 3 colors for drivers? |  | `reserve/dead-short-traffic-light-red.json` |
+| 51 | reserve |  |  | Why does an hour have 60 minutes? |  | `reserve/dead-sixty-minutes.json` |
+| 52 | reserve |  |  | How was the Slinky invented by accident? |  | `reserve/dead-slinky-accident.json` |
+| 53 | reserve |  |  | Why does a steel nail sink but a giant steel ship float? |  | `reserve/dead-steel-ship-floats.json` |
+| 54 | reserve |  |  | How does a submarine sink and float back up? |  | `reserve/dead-submarine-dive.json` |
+| 55 | reserve |  |  | How did a dog walk lead to Velcro? |  | `reserve/dead-velcro-burrs.json` |
+| 56 | reserve |  |  | What if Earth had rings like Saturn? |  | `reserve/dead-what-if-earth-had-rings.json` |
+| 57 | reserve |  |  | What if Earth suddenly stopped spinning? |  | `reserve/dead-what-if-earth-stopped-spinning.json` |
+| 58 | reserve |  |  | What if you jumped on the Moon? |  | `reserve/dead-what-if-jump-on-moon.json` |
+| 59 | reserve |  |  | What if the Moon disappeared? |  | `reserve/dead-what-if-moon-disappeared.json` |
+| 60 | reserve |  |  | What if friction disappeared? |  | `reserve/dead-what-if-no-friction.json` |
+| 61 | reserve |  |  | What if the Sun disappeared? |  | `reserve/dead-what-if-sun-vanished.json` |
+| 62 | reserve |  |  | What if you jumped into a tunnel through the Earth? |  | `reserve/dead-what-if-tunnel-through-earth.json` |
+| 63 | reserve |  |  | Do you know why jeans have a tiny pocket? |  | `reserve/jeans-tiny-pocket.json` |
+| 64 | reserve |  |  | Do you know why manhole covers are round? |  | `reserve/manhole-round.json` |
+| 65 | reserve |  |  | How did crystals as long as a bus grow in this cave? |  | `reserve/setaside-crystal-cave.json` |
+| 66 | reserve |  |  | Why do you float so easily in the Dead Sea? |  | `reserve/setaside-dead-sea-float.json` |
+| 67 | reserve |  |  | How do dolphins sleep with one eye open? |  | `reserve/setaside-dolphins-half-brain.json` |
+| 68 | reserve |  |  | Why do hippos look like they sweat blood? |  | `reserve/setaside-hippo-red-sweat.json` |
+| 69 | reserve |  |  | How does this jellyfish turn itself back into a baby? |  | `reserve/setaside-immortal-jellyfish.json` |
+| 70 | reserve |  |  | Why do koalas have fingerprints just like yours? |  | `reserve/setaside-koala-fingerprints.json` |
+| 71 | reserve |  |  | Why does an octopus have three hearts and blue blood? |  | `reserve/setaside-octopus-three-hearts.json` |
+| 72 | reserve |  |  | Why is this lake in Australia bubblegum pink? |  | `reserve/setaside-pink-lake.json` |
+| 73 | reserve |  |  | How does a tiny shrimp snap so hard the water flashes? |  | `reserve/setaside-pistol-shrimp.json` |
 
 ## Screenplays
 
@@ -518,203 +512,63 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 | 2 | About once a week, a sloth creeps down... slowly... all the way to the ground. It is the most dangerous trip of its week! | Once a week... sloooowly |
 | 3 | Then boom! One giant poop at the bottom of its tree. Scientists still argue why. Now you know the weirdest bathroom trip in the jungle! | BOOM! Mystery poop! |
 
-### 21. Why Does Every BIC Pen Cap Have A 4-Millimeter Hole?
+### 21. Why do sea otters keep a rock in a loose pocket under their arm?
 
-**Status:** queued · **Date:** 2027-01-02 · **Slot:** 12:00 ET · **File:** `queue/00a-short-bic-pen-cap-hole.json`
-
-| Scene | Narration | Caption |
-|---|---|---|
-| 1 | Why does every classic BIC pen cap have a 4-millimeter hole drilled through the very top? | Why pen cap hole? |
-| 2 | How? Millions of students and office workers chew on pen caps every single day. | People chew pen caps |
-| 3 | Here's the trick: if someone accidentally swallows the cap, it can lodge tightly in their windpipe. | Caps can block windpipes |
-| 4 | Pen makers put the hole there so air can still pass through the swallowed cap until doctors arrive. |  |
-
-**Facts:**
-- {'claim': 'BIC and safety standards require a hole roughly 4 mm wide in pen caps to maintain an airway if inhaled.', 'source': 'https://www.bicworld.com/en/our-products/stationery'}
-
-### 22. Why Does The Boxer Crab Hold 2 Sea Anemones?
-
-**Status:** queued · **Date:** 2027-01-02 · **Slot:** 18:30 ET · **File:** `queue/00b-short-boxer-crab-anemones.json`
+**Status:** queued · **Date:** 2027-01-02 · **Slot:** 12:00 ET · **File:** `queue/00a-short-sea-otter-pouch.json`
 
 | Scene | Narration | Caption |
 |---|---|---|
-| 1 | Why does the 1-inch boxer crab carry 2 living sea anemones in its front claws? | Why hold 2 sea anemones? |
-| 2 | How? It grips the tiny anemones tight and punches them outward whenever a hungry fish swims close. | Punches them at predators |
-| 3 | Here's the trick: the crab doesn't sting the predator itself, but the anemone's stinging tentacles pack painful venom. | Anemones pack painful venom |
-| 4 | Predators immediately swim away because the anemones act like electric boxing gloves right in their faces. |  |
+| 1 | Why do sea otters tuck a favorite rock into 1 loose arm pouch while swimming? | otter rock pouch |
+| 2 | How? It uses that pouch to stash a stone. | stores a stone |
+| 3 | Here's the trick. The otter dives down to find shells. | smashes hard clams |
+| 4 | It smashes hard clams open on that rock so it can eat because it lacks sharp teeth. |  |
 
 **Facts:**
-- {'claim': 'Boxer crabs (Lybia tessellata) grow to about 1 inch (2.5 cm) and hold two living sea anemones in their claws for defense.', 'source': 'https://en.wikipedia.org/wiki/Lybia_tessellata'}
+- {'claim': 'Sea otters have a loose pouch of skin under their forearm where they store a favorite rock.', 'source': 'https://www.smithsonianmag.com/smart-news/sea-otters-have-loose-skin-under-their-arms-that-acts-like-a-pocket-180964724/'}
 
-### 23. Why do humans blink 15 times every minute?
+### 22. Why do submarines fill 2 large tanks with water to dive down?
 
-**Status:** queued · **Date:** 2027-01-03 · **Slot:** 12:00 ET · **File:** `queue/01-short-human-blinking.json`
+**Status:** queued · **Date:** 2027-01-02 · **Slot:** 18:30 ET · **File:** `queue/00b-short-submarine-ballast.json`
 
 | Scene | Narration | Caption |
 |---|---|---|
-| 1 | Why do human eyes blink 15 times a minute without us thinking? | 15 times a minute |
-| 2 | How? Eyelids sweep moisture across the surface to clean dust away. | sweeps moisture |
-| 3 | Here's the trick. Brains pause visual processing during each quick sweep. | stops dryness |
-| 4 | So we keep clear vision because constant cleaning stops dryness. |  |
+| 1 | Why do submarines fill 2 large tanks with water to dive down? | sub fills tanks |
+| 2 | How? Sea valves open to let heavy ocean water rush in. | ocean water rushes |
+| 3 | Here's the trick. That increases overall weight. | increases total weight |
+| 4 | The vessel sinks because it becomes heavier than the surrounding water. |  |
 
 **Facts:**
-- {'claim': 'Humans blink about 15 to 20 times per minute, which helps keep the eyes lubricated and clean.', 'source': 'https://www.aao.org/eye-health/tips-prevention/facts-about-blink'}
+- {'claim': 'Submarines submerge by flooding ballast tanks with water to increase their density.', 'source': 'https://www.ucsusa.org/resources/how-submarines-work'}
 
-### 24. Why does the crested porcupine carry 30,000 quills?
+### 23. Why do brown skuas chase other birds until they drop food?
 
-**Status:** queued · **Date:** 2027-01-03 · **Slot:** 18:30 ET · **File:** `queue/02-short-porcupine-quills.json`
+**Status:** queued · **Date:** 2027-01-03 · **Slot:** 12:00 ET · **File:** `queue/03-short-skua-pirate-bird.json`
 
 | Scene | Narration | Caption |
 |---|---|---|
-| 1 | Why does the crested porcupine carry 30,000 sharp quills on its back? | 30,000 quills |
-| 2 | How? It charges backward into predators. | Charges backward |
-| 3 | Here's the trick: tiny barbs lock inside skin. | Barbs lock inside |
-| 4 | So attackers learn to leave it alone. |  |
+| 1 | Why do brown skuas chase 1 slower seabird across the ocean to steal meals? | skua chases bird |
+| 2 | How? It flies fast and cuts off the target. | cuts off target |
+| 3 | Here's the trick. It forces the bird to drop fish. | forces dropped fish |
+| 4 | It catches the falling meal mid-air so it avoids hunting. |  |
 
 **Facts:**
-- {'claim': 'A crested porcupine can have around 30,000 quills.', 'source': 'https://www.nationalgeographic.com/animals/mammals/facts/crested-porcupine'}
+- {'claim': 'Brown skuas aggressively chase other seabirds to steal their food in mid-air.', 'source': 'https://www.audubon.org/magazine/summer-2019/the-pirate-birds-southern-ocean'}
 
-### 25. Why do cruise ship anchors weigh 15 tons?
+### 24. Why do safety matches have 1 chemical tip that lights on fire?
 
-**Status:** queued · **Date:** 2027-01-04 · **Slot:** 12:00 ET · **File:** `queue/03-short-cruise-ship-anchors.json`
+**Status:** queued · **Date:** 2027-01-03 · **Slot:** 18:30 ET · **File:** `queue/04-short-paper-match-tip.json`
 
 | Scene | Narration | Caption |
 |---|---|---|
-| 1 | Why do massive cruise ship anchors weigh 15 tons to hold position? | weigh 15 tons |
-| 2 | How? Heavy steel claws dig deep into ocean sediment when dropped. | dig deep into sediment |
-| 3 | Here's the trick. The attached chain weighs even more to pull sideways. | resists fierce currents |
-| 4 | So vessels stay anchored because combined weight resists fierce ocean currents. |  |
+| 1 | Why do safety matches have 1 chemical tip that lights on fire? | match chemical tip |
+| 2 | How? Friction rubs red phosphorus and potassium chlorate together. | friction rubs mix |
+| 3 | Here's the trick. The rough strip on the box is required. | rough strip required |
+| 4 | It ignites because separated chemicals combine only when scratched. |  |
 
 **Facts:**
-- {'claim': 'Large cruise ship anchors can weigh 15 tons or more, relying on the weight of the anchor and heavy chain to hold the ship.', 'source': 'https://www.marineinsight.com/marine-safety/everything-you-wanted-to-know-about-ship-anchors/'}
+- {'claim': 'Safety matches separate reactive chemicals between the matchhead and striking strip to prevent accidental ignition.', 'source': 'https://www.compoundchem.com/2014/11/06/matches/'}
 
-### 26. Why do stomach cells replace themselves every 4 days?
-
-**Status:** queued · **Date:** 2027-01-04 · **Slot:** 18:30 ET · **File:** `queue/05-short-stomach-cell-replace.json`
-
-| Scene | Narration | Caption |
-|---|---|---|
-| 1 | Why do stomach cells replace themselves every 4 days to stay healthy? | 4 days renew |
-| 2 | How? The lining grows new tissue constantly to heal tiny cuts. | Acid harshness |
-| 3 | Here's the trick: strong acid would digest the organ otherwise. | Fresh cells grow |
-| 4 | It renews so fast because harsh juices break down old cells. |  |
-
-**Facts:**
-- {'claim': 'stomach lining cells are replaced every 3 to 4 days due to harsh acid exposure', 'source': 'https://www.loc.gov/everyday-science/why-does-the-stomach-not-digest-itself'}
-
-### 27. Why does the hognose snake roll over and play dead?
-
-**Status:** queued · **Date:** 2027-01-05 · **Slot:** 12:00 ET · **File:** `queue/06-short-hognose-snake-play-dead.json`
-
-| Scene | Narration | Caption |
-|---|---|---|
-| 1 | Why does the eastern hognose snake flip on its back for 15 minutes? | Flips on back |
-| 2 | How? It rolls over and leaks foul musk. | Leaks foul musk |
-| 3 | Here's the trick: it plays dead so birds lose interest. | Plays dead |
-| 4 | So predators walk away because rotting meals are ignored. |  |
-
-**Facts:**
-- {'claim': 'The hognose snake plays dead for up to 15 or 20 minutes when threatened.', 'source': 'https://www.nps.gov/articles/eastern-hognose-snake.htm'}
-
-### 28. Why do ship propellers have 5 curved blades?
-
-**Status:** queued · **Date:** 2027-01-05 · **Slot:** 18:30 ET · **File:** `queue/07-short-ship-propellers.json`
-
-| Scene | Narration | Caption |
-|---|---|---|
-| 1 | Why do cargo ship propellers spin 5 curved metal blades underwater? | 5 curved blades |
-| 2 | How? Angled surfaces push water backward to drive the hull forward. | push water backward |
-| 3 | Here's the trick. Odd numbers prevent intense vibrations against the rudder. | reduce unwanted noise |
-| 4 | So engines work efficiently because balanced blades reduce unwanted noise. |  |
-
-**Facts:**
-- {'claim': 'Marine propellers typically use an odd number of blades, such as 5, to reduce vibration and acoustic resonance.', 'source': 'https://www.sciencedirect.com/topics/engineering/marine-propeller'}
-
-### 29. Why does human skin grow 5 million tiny bumps?
-
-**Status:** queued · **Date:** 2027-01-06 · **Slot:** 12:00 ET · **File:** `queue/08-short-goosebumps-skin.json`
-
-| Scene | Narration | Caption |
-|---|---|---|
-| 1 | Why does human skin form 5 million goosebumps in the cold? | 5 million bumps |
-| 2 | How? Tiny muscles pull hair follicles upright. | Tiny muscles pull |
-| 3 | Here's the trick: it traps a warm air layer. | Traps warm air |
-| 4 | So skin stays warm because trapped heat escapes slowly. |  |
-
-**Facts:**
-- {'claim': 'Humans have about 5 million hair follicles that can trigger goosebumps.', 'source': 'https://www.loc.gov/everyday-mysteries/item/why-do-we-get-goosebumps/'}
-
-### 30. Why do calendar years have 12 distinct months?
-
-**Status:** queued · **Date:** 2027-01-06 · **Slot:** 18:30 ET · **File:** `queue/10-short-calendar-months.json`
-
-| Scene | Narration | Caption |
-|---|---|---|
-| 1 | Why do calendar systems divide the Earth year into 12 distinct months? | 12 distinct months |
-| 2 | How? Ancient stargazers tracked moon cycles completing across seasonal shifts. | tracked moon cycles |
-| 3 | Here's the trick. Twelve lunar cycles nearly match one solar orbit. | followed moon phases |
-| 4 | So time tracking works because ancient astronomers followed repeating moon phases. |  |
-
-**Facts:**
-- {'claim': 'The 12-month calendar is based roughly on the 12 lunar cycles that occur during one solar year.', 'source': 'https://www.loc.gov/everyday-science/why-are-there-12-months-in-a-year'}
-
-### 31. Why Do Cargo Ships Paint 6 Mystery Lines On The Hull?
-
-**Status:** queued · **Date:** 2027-01-07 · **Slot:** 12:00 ET · **File:** `queue/11-short-cargo-ship-plimsoll-line.json`
-
-| Scene | Narration | Caption |
-|---|---|---|
-| 1 | Why do massive cargo ships paint 6 horizontal reference lines called a Plimsoll mark on their hulls? | Why paint 6 lines? |
-| 2 | How? A ship floats higher or lower depending on the temperature and salt level of the sea. | Water density changes buoyancy |
-| 3 | But warm fresh water is much less dense than cold salty ocean water. | Fresh water floats lower |
-| 4 | Harbor inspectors check the marks so ships do not sink from carrying too much heavy cargo. |  |
-
-**Facts:**
-- {'claim': 'A Plimsoll line typically features 6 specific loading marks (Tropical, Summer, Winter, Fresh, Tropical Fresh, Winter North Atlantic) to prevent overloading.', 'source': 'https://en.wikipedia.org/wiki/Waterline'}
-
-### 32. Why Do 70 Percent Of People See Eye Floaters?
-
-**Status:** queued · **Date:** 2027-01-07 · **Slot:** 18:30 ET · **File:** `queue/12-short-eye-floaters-shadows.json`
-
-| Scene | Narration | Caption |
-|---|---|---|
-| 1 | Why do 70 percent of adults see transparent worm-like shapes drifting across their eyes? | Why see eye floaters? |
-| 2 | How? The inside of your eyeball is filled with a clear gel made of 99 percent water. | Eyeball filled with gel |
-| 3 | Here's the trick: as you age, microscopic collagen fibers inside the gel break loose and clump together. | Protein fibers clump together |
-| 4 | You see floaters because those loose protein clumps cast direct shadows onto your light-sensitive retina. |  |
-
-**Facts:**
-- {'claim': 'Approximately 70 percent of people experience vitreous floaters, which are shadows cast on the retina by clumped collagen fibers.', 'source': 'https://www.aao.org/eye-health/diseases/what-are-floaters-flashes'}
-
-### 33. How Does The Click Beetle Jump 30 Centimeters?
-
-**Status:** queued · **Date:** 2027-01-08 · **Slot:** 12:00 ET · **File:** `queue/13-short-click-beetle-jump.json`
-
-| Scene | Narration | Caption |
-|---|---|---|
-| 1 | How does a 2-centimeter click beetle escape hungry predators by launching 30 centimeters into the air? | How jump 30 centimeters? |
-| 2 | How? It arches its body backward to lock a chest spine into a small groove underneath. | Locks spine into groove |
-| 3 | Here's the trick: the lock suddenly slips, snapping the spine forward like a released catapult. | Spine snaps like catapult |
-| 4 | The beetle flips into the sky because the sudden snap releases explosive kinetic energy instantly. |  |
-
-**Facts:**
-- {'claim': 'Click beetles measure around 2 cm and can launch themselves around 30 cm into the air using a thoracic latching mechanism.', 'source': 'https://en.wikipedia.org/wiki/Click_beetle'}
-
-### 34. Why do leap years add 1 day every 4 years?
-
-**Status:** queued · **Date:** 2027-01-08 · **Slot:** 18:30 ET · **File:** `queue/14-short-calendar-leap-year.json`
-
-| Scene | Narration | Caption |
-|---|---|---|
-| 1 | Why do leap years add 1 day every 4 years to our calendar? | 1 extra day |
-| 2 | How? Earth takes extra hours to circle the sun each trip. | 4 years cycle |
-| 3 | Here's the trick: those extra hours add up over time. | Seasons stay matched |
-| 4 | It fixes the calendar so seasons stay matched with months. |  |
-
-**Facts:**
-- {'claim': "leap years add an extra day every 4 years to account for Earth's 365.24 day solar orbit", 'source': 'https://www.history.com/news/all-about-leap-year'}
-
-### 35. How does the axolotl grow back a lost leg?
+### 25. How does the axolotl grow back a lost leg?
 
 **Status:** reserve · **File:** `reserve/dead-axolotl-regrow.json`
 
@@ -724,7 +578,7 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 | 2 | If it loses a leg... special cells rush in... build bone... muscle... and skin... | Special cells rush in... |
 | 3 | Pop! A brand new leg grows back, and it can even fix parts of its heart and brain. Now you know the little salamander with magic healing! | POP! A brand new leg! |
 
-### 36. Why Does Ice Cream Give You Brain Freeze?
+### 26. Why Does Ice Cream Give You Brain Freeze?
 
 **Status:** reserve · **File:** `reserve/dead-brain-freeze.json`
 
@@ -738,7 +592,7 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 **Facts:**
 - {'claim': 'Brain freeze usually lasts a few seconds to two minutes; vessels in the head expand to warm the area; press the tongue or thumb to the roof of the mouth.', 'source': 'https://my.clevelandclinic.org/health/symptoms/21478-brain-freeze'}
 
-### 37. How do cats always land on their feet?
+### 27. How do cats always land on their feet?
 
 **Status:** reserve · **File:** `reserve/dead-cats-land-feet.json`
 
@@ -748,7 +602,7 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 | 2 | When a cat falls... it spins its front half first... then whips its back half around... super fast. | Front half twists, then the back |
 | 3 | Boom! Feet down, back bent like a spring to soften the landing. Now you know the cat's magic flip! | BOOM! Feet first! |
 
-### 38. Why do you get goosebumps?
+### 28. Why do you get goosebumps?
 
 **Status:** reserve · **File:** `reserve/dead-goosebumps.json`
 
@@ -758,7 +612,7 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 | 2 | When you are cold or scared... tiny muscles in your skin pull every hair up straight... | Tiny muscles pull hairs up |
 | 3 | Pop! Furry animals do this to puff up, stay warm and look bigger. We lost the fur, but kept the bumps! Now you know your skin's old trick! | POP! An old fur trick! |
 
-### 39. Why are life jackets bright orange?
+### 29. Why are life jackets bright orange?
 
 **Status:** reserve · **File:** `reserve/dead-life-jacket-orange.json`
 
@@ -773,7 +627,7 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 - Orange is nearly the opposite of blue, so it stands out strongly against the sea and sky.
 - That makes a person in the water easier to find from boats and aircraft.
 
-### 40. How did a kid invent the Popsicle by accident?
+### 30. How did a kid invent the Popsicle by accident?
 
 **Status:** reserve · **File:** `reserve/dead-popsicle-accident.json`
 
@@ -788,7 +642,7 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 - It froze, and he ate it off the stick.
 - He later patented frozen ice pops on a stick in 1923.
 
-### 41. Why are school buses yellow?
+### 31. Why are school buses yellow?
 
 **Status:** reserve · **File:** `reserve/dead-school-bus-yellow.json`
 
@@ -803,7 +657,7 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 - It was chosen because it is very easy to see, including at the edge of your vision.
 - Black lettering on it is also easy to read.
 
-### 42. Why is ship speed measured in knots?
+### 32. Why is ship speed measured in knots?
 
 **Status:** reserve · **File:** `reserve/dead-ship-knots.json`
 
@@ -817,6 +671,146 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 - Sailors once measured speed with a chip log: a wooden board tied to a line with knots at equal spacing.
 - They counted the knots that ran out while a small sandglass timed a set number of seconds.
 - The count gave the speed, and one knot today means one nautical mile per hour.
+
+### 33. Why Does Every BIC Pen Cap Have A 4-Millimeter Hole?
+
+**Status:** reserve · **File:** `reserve/dead-short-bic-pen-cap-hole.json`
+
+| Scene | Narration | Caption |
+|---|---|---|
+| 1 | Why does every classic BIC pen cap have a 4-millimeter hole drilled through the very top? | Why pen cap hole? |
+| 2 | How? Millions of students and office workers chew on pen caps every single day. | People chew pen caps |
+| 3 | Here's the trick: if someone accidentally swallows the cap, it can lodge tightly in their windpipe. | Caps can block windpipes |
+| 4 | Pen makers put the hole there so air can still pass through the swallowed cap until doctors arrive. |  |
+
+**Facts:**
+- {'claim': 'BIC and safety standards require a hole roughly 4 mm wide in pen caps to maintain an airway if inhaled.', 'source': 'https://www.bicworld.com/en/our-products/stationery'}
+
+### 34. Why Does The Boxer Crab Hold 2 Sea Anemones?
+
+**Status:** reserve · **File:** `reserve/dead-short-boxer-crab-anemones.json`
+
+| Scene | Narration | Caption |
+|---|---|---|
+| 1 | Why does the 1-inch boxer crab carry 2 living sea anemones in its front claws? | Why hold 2 sea anemones? |
+| 2 | How? It grips the tiny anemones tight and punches them outward whenever a hungry fish swims close. | Punches them at predators |
+| 3 | Here's the trick: the crab doesn't sting the predator itself, but the anemone's stinging tentacles pack painful venom. | Anemones pack painful venom |
+| 4 | Predators immediately swim away because the anemones act like electric boxing gloves right in their faces. |  |
+
+**Facts:**
+- {'claim': 'Boxer crabs (Lybia tessellata) grow to about 1 inch (2.5 cm) and hold two living sea anemones in their claws for defense.', 'source': 'https://en.wikipedia.org/wiki/Lybia_tessellata'}
+
+### 35. Why do leap years add 1 day every 4 years?
+
+**Status:** reserve · **File:** `reserve/dead-short-calendar-leap-year.json`
+
+| Scene | Narration | Caption |
+|---|---|---|
+| 1 | Why do leap years add 1 day every 4 years to our calendar? | 1 extra day |
+| 2 | How? Earth takes extra hours to circle the sun each trip. | 4 years cycle |
+| 3 | Here's the trick: those extra hours add up over time. | Seasons stay matched |
+| 4 | It fixes the calendar so seasons stay matched with months. |  |
+
+**Facts:**
+- {'claim': "leap years add an extra day every 4 years to account for Earth's 365.24 day solar orbit", 'source': 'https://www.history.com/news/all-about-leap-year'}
+
+### 36. Why do calendar years have 12 distinct months?
+
+**Status:** reserve · **File:** `reserve/dead-short-calendar-months.json`
+
+| Scene | Narration | Caption |
+|---|---|---|
+| 1 | Why do calendar systems divide the Earth year into 12 distinct months? | 12 distinct months |
+| 2 | How? Ancient stargazers tracked moon cycles completing across seasonal shifts. | tracked moon cycles |
+| 3 | Here's the trick. Twelve lunar cycles nearly match one solar orbit. | followed moon phases |
+| 4 | So time tracking works because ancient astronomers followed repeating moon phases. |  |
+
+**Facts:**
+- {'claim': 'The 12-month calendar is based roughly on the 12 lunar cycles that occur during one solar year.', 'source': 'https://www.loc.gov/everyday-science/why-are-there-12-months-in-a-year'}
+
+### 37. Why Do Cargo Ships Paint 6 Mystery Lines On The Hull?
+
+**Status:** reserve · **File:** `reserve/dead-short-cargo-ship-plimsoll-line.json`
+
+| Scene | Narration | Caption |
+|---|---|---|
+| 1 | Why do massive cargo ships paint 6 horizontal reference lines called a Plimsoll mark on their hulls? | Why paint 6 lines? |
+| 2 | How? A ship floats higher or lower depending on the temperature and salt level of the sea. | Water density changes buoyancy |
+| 3 | But warm fresh water is much less dense than cold salty ocean water. | Fresh water floats lower |
+| 4 | Harbor inspectors check the marks so ships do not sink from carrying too much heavy cargo. |  |
+
+**Facts:**
+- {'claim': 'A Plimsoll line typically features 6 specific loading marks (Tropical, Summer, Winter, Fresh, Tropical Fresh, Winter North Atlantic) to prevent overloading.', 'source': 'https://en.wikipedia.org/wiki/Waterline'}
+
+### 38. How Does The Click Beetle Jump 30 Centimeters?
+
+**Status:** reserve · **File:** `reserve/dead-short-click-beetle-jump.json`
+
+| Scene | Narration | Caption |
+|---|---|---|
+| 1 | How does a 2-centimeter click beetle escape hungry predators by launching 30 centimeters into the air? | How jump 30 centimeters? |
+| 2 | How? It arches its body backward to lock a chest spine into a small groove underneath. | Locks spine into groove |
+| 3 | Here's the trick: the lock suddenly slips, snapping the spine forward like a released catapult. | Spine snaps like catapult |
+| 4 | The beetle flips into the sky because the sudden snap releases explosive kinetic energy instantly. |  |
+
+**Facts:**
+- {'claim': 'Click beetles measure around 2 cm and can launch themselves around 30 cm into the air using a thoracic latching mechanism.', 'source': 'https://en.wikipedia.org/wiki/Click_beetle'}
+
+### 39. Why do cruise ship anchors weigh 15 tons?
+
+**Status:** reserve · **File:** `reserve/dead-short-cruise-ship-anchors.json`
+
+| Scene | Narration | Caption |
+|---|---|---|
+| 1 | Why do massive cruise ship anchors weigh 15 tons to hold position? | weigh 15 tons |
+| 2 | How? Heavy steel claws dig deep into ocean sediment when dropped. | dig deep into sediment |
+| 3 | Here's the trick. The attached chain weighs even more to pull sideways. | resists fierce currents |
+| 4 | So vessels stay anchored because combined weight resists fierce ocean currents. |  |
+
+**Facts:**
+- {'claim': 'Large cruise ship anchors can weigh 15 tons or more, relying on the weight of the anchor and heavy chain to hold the ship.', 'source': 'https://www.marineinsight.com/marine-safety/everything-you-wanted-to-know-about-ship-anchors/'}
+
+### 40. Why Do 70 Percent Of People See Eye Floaters?
+
+**Status:** reserve · **File:** `reserve/dead-short-eye-floaters-shadows.json`
+
+| Scene | Narration | Caption |
+|---|---|---|
+| 1 | Why do 70 percent of adults see transparent worm-like shapes drifting across their eyes? | Why see eye floaters? |
+| 2 | How? The inside of your eyeball is filled with a clear gel made of 99 percent water. | Eyeball filled with gel |
+| 3 | Here's the trick: as you age, microscopic collagen fibers inside the gel break loose and clump together. | Protein fibers clump together |
+| 4 | You see floaters because those loose protein clumps cast direct shadows onto your light-sensitive retina. |  |
+
+**Facts:**
+- {'claim': 'Approximately 70 percent of people experience vitreous floaters, which are shadows cast on the retina by clumped collagen fibers.', 'source': 'https://www.aao.org/eye-health/diseases/what-are-floaters-flashes'}
+
+### 41. Why does human skin grow 5 million tiny bumps?
+
+**Status:** reserve · **File:** `reserve/dead-short-goosebumps-skin.json`
+
+| Scene | Narration | Caption |
+|---|---|---|
+| 1 | Why does human skin form 5 million goosebumps in the cold? | 5 million bumps |
+| 2 | How? Tiny muscles pull hair follicles upright. | Tiny muscles pull |
+| 3 | Here's the trick: it traps a warm air layer. | Traps warm air |
+| 4 | So skin stays warm because trapped heat escapes slowly. |  |
+
+**Facts:**
+- {'claim': 'Humans have about 5 million hair follicles that can trigger goosebumps.', 'source': 'https://www.loc.gov/everyday-mysteries/item/why-do-we-get-goosebumps/'}
+
+### 42. Why does the hognose snake roll over and play dead?
+
+**Status:** reserve · **File:** `reserve/dead-short-hognose-snake-play-dead.json`
+
+| Scene | Narration | Caption |
+|---|---|---|
+| 1 | Why does the eastern hognose snake flip on its back for 15 minutes? | Flips on back |
+| 2 | How? It rolls over and leaks foul musk. | Leaks foul musk |
+| 3 | Here's the trick: it plays dead so birds lose interest. | Plays dead |
+| 4 | So predators walk away because rotting meals are ignored. |  |
+
+**Facts:**
+- {'claim': 'The hognose snake plays dead for up to 15 or 20 minutes when threatened.', 'source': 'https://www.nps.gov/articles/eastern-hognose-snake.htm'}
 
 ### 43. Why do honey badgers fight 6 lions at once?
 
@@ -832,7 +826,35 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 **Facts:**
 - {'claim': 'honey badgers have loose, thick skin that allows them to turn around and bite attackers', 'source': 'https://www.nationalgeographic.com/animals/mammals/facts/honey-badger'}
 
-### 44. Why Do Steel Ships Bolt 50 Zinc Blocks Under Water?
+### 44. Why do humans blink 15 times every minute?
+
+**Status:** reserve · **File:** `reserve/dead-short-human-blinking.json`
+
+| Scene | Narration | Caption |
+|---|---|---|
+| 1 | Why do human eyes blink 15 times a minute without us thinking? | 15 times a minute |
+| 2 | How? Eyelids sweep moisture across the surface to clean dust away. | sweeps moisture |
+| 3 | Here's the trick. Brains pause visual processing during each quick sweep. | stops dryness |
+| 4 | So we keep clear vision because constant cleaning stops dryness. |  |
+
+**Facts:**
+- {'claim': 'Humans blink about 15 to 20 times per minute, which helps keep the eyes lubricated and clean.', 'source': 'https://www.aao.org/eye-health/tips-prevention/facts-about-blink'}
+
+### 45. Why does the crested porcupine carry 30,000 quills?
+
+**Status:** reserve · **File:** `reserve/dead-short-porcupine-quills.json`
+
+| Scene | Narration | Caption |
+|---|---|---|
+| 1 | Why does the crested porcupine carry 30,000 sharp quills on its back? | 30,000 quills |
+| 2 | How? It charges backward into predators. | Charges backward |
+| 3 | Here's the trick: tiny barbs lock inside skin. | Barbs lock inside |
+| 4 | So attackers learn to leave it alone. |  |
+
+**Facts:**
+- {'claim': 'A crested porcupine can have around 30,000 quills.', 'source': 'https://www.nationalgeographic.com/animals/mammals/facts/crested-porcupine'}
+
+### 46. Why Do Steel Ships Bolt 50 Zinc Blocks Under Water?
 
 **Status:** reserve · **File:** `reserve/dead-short-ship-hull-zinc-blocks.json`
 
@@ -846,7 +868,21 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 **Facts:**
 - {'claim': 'Sacrificial zinc anodes (often dozens of blocks) are bolted to ship hulls to protect the steel hull from galvanic corrosion in seawater.', 'source': 'https://en.wikipedia.org/wiki/Galvanic_anode'}
 
-### 45. Why do shopping carts nest inside 20 others?
+### 47. Why do ship propellers have 5 curved blades?
+
+**Status:** reserve · **File:** `reserve/dead-short-ship-propellers.json`
+
+| Scene | Narration | Caption |
+|---|---|---|
+| 1 | Why do cargo ship propellers spin 5 curved metal blades underwater? | 5 curved blades |
+| 2 | How? Angled surfaces push water backward to drive the hull forward. | push water backward |
+| 3 | Here's the trick. Odd numbers prevent intense vibrations against the rudder. | reduce unwanted noise |
+| 4 | So engines work efficiently because balanced blades reduce unwanted noise. |  |
+
+**Facts:**
+- {'claim': 'Marine propellers typically use an odd number of blades, such as 5, to reduce vibration and acoustic resonance.', 'source': 'https://www.sciencedirect.com/topics/engineering/marine-propeller'}
+
+### 48. Why do shopping carts nest inside 20 others?
 
 **Status:** reserve · **File:** `reserve/dead-short-shopping-cart-nest.json`
 
@@ -860,7 +896,21 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 **Facts:**
 - {'claim': 'nesting shopping carts were invented to save floor space by letting carts slide into each other', 'source': 'https://www.smithsonianmag.com/innovation/history-shopping-cart-invention-sylvia-golawn-orla-watson-180962453/'}
 
-### 46. Why do traffic lights use 3 colors for drivers?
+### 49. Why do stomach cells replace themselves every 4 days?
+
+**Status:** reserve · **File:** `reserve/dead-short-stomach-cell-replace.json`
+
+| Scene | Narration | Caption |
+|---|---|---|
+| 1 | Why do stomach cells replace themselves every 4 days to stay healthy? | 4 days renew |
+| 2 | How? The lining grows new tissue constantly to heal tiny cuts. | Acid harshness |
+| 3 | Here's the trick: strong acid would digest the organ otherwise. | Fresh cells grow |
+| 4 | It renews so fast because harsh juices break down old cells. |  |
+
+**Facts:**
+- {'claim': 'stomach lining cells are replaced every 3 to 4 days due to harsh acid exposure', 'source': 'https://www.loc.gov/everyday-science/why-does-the-stomach-not-digest-itself'}
+
+### 50. Why do traffic lights use 3 colors for drivers?
 
 **Status:** reserve · **File:** `reserve/dead-short-traffic-light-red.json`
 
@@ -874,7 +924,7 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 **Facts:**
 - {'claim': 'traffic lights use red, yellow, and green, with red chosen for stop due to high visibility', 'source': 'https://www.history.com/news/why-are-traffic-lights-red-yellow-and-green'}
 
-### 47. Why does an hour have 60 minutes?
+### 51. Why does an hour have 60 minutes?
 
 **Status:** reserve · **File:** `reserve/dead-sixty-minutes.json`
 
@@ -889,7 +939,7 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 - 60 can be divided evenly by 2, 3, 4, 5, 6, 10, 12, 15, 20 and 30.
 - That base-60 system still survives in 60 minutes per hour and 60 seconds per minute.
 
-### 48. How was the Slinky invented by accident?
+### 52. How was the Slinky invented by accident?
 
 **Status:** reserve · **File:** `reserve/dead-slinky-accident.json`
 
@@ -904,7 +954,7 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 - It stepped down end over end instead of just dropping.
 - He and his wife Betty turned it into the Slinky toy, first sold in 1945.
 
-### 49. Why does a steel nail sink but a giant steel ship float?
+### 53. Why does a steel nail sink but a giant steel ship float?
 
 **Status:** reserve · **File:** `reserve/dead-steel-ship-floats.json`
 
@@ -919,7 +969,7 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 - A solid nail moves aside very little water, so it sinks.
 - A ship's hollow hull moves aside water that weighs as much as the whole ship, so it floats.
 
-### 50. How does a submarine sink and float back up?
+### 54. How does a submarine sink and float back up?
 
 **Status:** reserve · **File:** `reserve/dead-submarine-dive.json`
 
@@ -934,7 +984,7 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 - To dive, the tanks are flooded with seawater, making the submarine heavier.
 - To rise, compressed air blows the water out, making it lighter so it floats up.
 
-### 51. How did a dog walk lead to Velcro?
+### 55. How did a dog walk lead to Velcro?
 
 **Status:** reserve · **File:** `reserve/dead-velcro-burrs.json`
 
@@ -949,7 +999,7 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 - Under a microscope he saw tiny hooks catching on loops in fur and cloth.
 - He copied that idea to invent the hook-and-loop fastener he named Velcro.
 
-### 52. What if Earth had rings like Saturn?
+### 56. What if Earth had rings like Saturn?
 
 **Status:** reserve · **File:** `reserve/dead-what-if-earth-had-rings.json`
 
@@ -959,7 +1009,7 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 | 2 | Rings are made of ice and rock... circling the middle of the planet... and wait, Earth gets its own... | Ice and rock circling the middle... |
 | 3 | Boom! A giant glowing bridge would stretch across your sky, bright even at night. Now you know rings would be Earth's secret rainbow road! | BOOM! A giant bridge in the sky! |
 
-### 53. What if Earth suddenly stopped spinning?
+### 57. What if Earth suddenly stopped spinning?
 
 **Status:** reserve · **File:** `reserve/dead-what-if-earth-stopped-spinning.json`
 
@@ -972,7 +1022,7 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 **Facts:**
 - {'claim': "A point on Earth's equator travels about 1,000 miles per hour as Earth spins once in 24 hours; points closer to the poles travel more slowly.", 'source': 'https://sealevel.jpl.nasa.gov/ocean-observation/understanding-climate/the-earth/'}
 
-### 54. What if you jumped on the Moon?
+### 58. What if you jumped on the Moon?
 
 **Status:** reserve · **File:** `reserve/dead-what-if-jump-on-moon.json`
 
@@ -982,7 +1032,7 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 | 2 | The Moon pulls on you much less than Earth... only about one sixth as much... so you bend your knees... and wait... | One sixth of Earth's pull... |
 | 3 | Boom! You'd sail about six times higher and float down slowly, like a superhero in slow motion. Now you know the Moon's secret bounce! | BOOM! Six times higher! |
 
-### 55. What if the Moon disappeared?
+### 59. What if the Moon disappeared?
 
 **Status:** reserve · **File:** `reserve/dead-what-if-moon-disappeared.json`
 
@@ -992,7 +1042,7 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 | 2 | The Moon's gravity tugs on the oceans... pulling the water up... and wait, the tug is gone... | The Moon tugs the oceans... |
 | 3 | Boom! Tides would shrink to tiny ripples, nights would be much darker, and Earth's tilt could slowly wobble over thousands of years. Now you know the Moon's secret job! | BOOM! Tiny tides, dark nights! |
 
-### 56. What if friction disappeared?
+### 60. What if friction disappeared?
 
 **Status:** reserve · **File:** `reserve/dead-what-if-no-friction.json`
 
@@ -1002,7 +1052,7 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 | 2 | Friction is the secret grip between your shoes and the floor... and between every knot and every nail... wait, it's gone... | The secret grip is gone... |
 | 3 | Boom! Your feet slide out, shoelaces untie, nails slip out of walls, and anything moving could slide on forever. Now you know friction holds everything in place! | BOOM! Everything slides! |
 
-### 57. What if the Sun disappeared?
+### 61. What if the Sun disappeared?
 
 **Status:** reserve · **File:** `reserve/dead-what-if-sun-vanished.json`
 
@@ -1012,7 +1062,7 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 | 2 | Sunlight takes time to travel to us... about eight minutes... so the Sun would still be shining in your sky... wait for it... | Light takes 8 minutes to reach us... |
 | 3 | Boom! Eight minutes later it goes dark, and Earth zooms off in a straight line through space. Now you know sunlight is a secret message from the past! | BOOM! Dark, 8 minutes later! |
 
-### 58. What if you jumped into a tunnel through the Earth?
+### 62. What if you jumped into a tunnel through the Earth?
 
 **Status:** reserve · **File:** `reserve/dead-what-if-tunnel-through-earth.json`
 
@@ -1022,7 +1072,7 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 | 2 | You fall faster... and faster... and at the very center you would float with no weight at all... wait... | Faster... then floating at the center |
 | 3 | Boom! You'd pop out the other side about 42 minutes later, then fall back again, like a giant bouncing yo-yo. Now you know the secret of the Earth tunnel! | BOOM! 42 minutes to the other side! |
 
-### 59. Do you know why jeans have a tiny pocket?
+### 63. Do you know why jeans have a tiny pocket?
 
 **Status:** reserve · **File:** `reserve/jeans-tiny-pocket.json`
 
@@ -1032,7 +1082,7 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 | 2 | Over a hundred years ago, cowboys carried pocket watches... and needed a safe little spot for them. | Cowboys and pocket watches |
 | 3 | Boom! The watch pocket was born, and it never left. Now you know what that tiny pocket is really for! | BOOM! The watch pocket! |
 
-### 60. Do you know why manhole covers are round?
+### 64. Do you know why manhole covers are round?
 
 **Status:** reserve · **File:** `reserve/manhole-round.json`
 
@@ -1042,7 +1092,7 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 | 2 | A square lid can tip sideways... and drop right into the hole! A round lid can never fall through. | A square lid can fall in! |
 | 3 | Boom! It rolls easily and fits any way you drop it. Now you know the secret shape keeping streets safe! | BOOM! Round never falls! |
 
-### 61. How did crystals as long as a bus grow in this cave?
+### 65. How did crystals as long as a bus grow in this cave?
 
 **Status:** reserve · **File:** `reserve/setaside-crystal-cave.json`
 
@@ -1057,7 +1107,7 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 - Its gypsum crystals reach about 11 meters long.
 - They grew very slowly in hot, mineral-rich water over hundreds of thousands of years.
 
-### 62. Why do you float so easily in the Dead Sea?
+### 66. Why do you float so easily in the Dead Sea?
 
 **Status:** reserve · **File:** `reserve/setaside-dead-sea-float.json`
 
@@ -1072,7 +1122,7 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 - Salty water is denser (heavier for its size) than fresh water.
 - Denser water pushes up harder, so people float easily.
 
-### 63. How do dolphins sleep with one eye open?
+### 67. How do dolphins sleep with one eye open?
 
 **Status:** reserve · **File:** `reserve/setaside-dolphins-half-brain.json`
 
@@ -1082,7 +1132,7 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 | 2 | One half of the dolphin's brain goes to sleep... while the other half stays awake... watching... breathing... | Half asleep, half awake |
 | 3 | Boom! Then they switch sides, so they never forget to swim up for air. Now you know the dolphin's magic nap! | BOOM! Then they switch! |
 
-### 64. Why do hippos look like they sweat blood?
+### 68. Why do hippos look like they sweat blood?
 
 **Status:** reserve · **File:** `reserve/setaside-hippo-red-sweat.json`
 
@@ -1092,7 +1142,7 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 | 2 | A hippo's skin pushes out a red goo... it is not blood and it is not sweat! | Not paint. Not sweat. |
 | 3 | Boom! That goo blocks the sun and fights germs, like magic lotion. Now you know hippos make their own sunscreen! | BOOM! Built-in sunscreen! |
 
-### 65. How does this jellyfish turn itself back into a baby?
+### 69. How does this jellyfish turn itself back into a baby?
 
 **Status:** reserve · **File:** `reserve/setaside-immortal-jellyfish.json`
 
@@ -1102,7 +1152,7 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 | 2 | When the immortal jellyfish gets old or hurt... it sinks down... and shrinks... and changes... | It sinks... and shrinks... |
 | 3 | Pop! It becomes a baby jellyfish again and starts its life over. Now you know the jellyfish that never has to grow old! | POP! A baby again! |
 
-### 66. Why do koalas have fingerprints just like yours?
+### 70. Why do koalas have fingerprints just like yours?
 
 **Status:** reserve · **File:** `reserve/setaside-koala-fingerprints.json`
 
@@ -1112,7 +1162,7 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 | 2 | Under a microscope... koala fingerprints have the same swirls and loops as people's... so close that experts get mixed up... | Same swirls and loops |
 | 3 | Boom! They help koalas grip slippery gum leaves. Now you know the secret of the koala's hands! | BOOM! Koala prints! |
 
-### 67. Why does an octopus have three hearts and blue blood?
+### 71. Why does an octopus have three hearts and blue blood?
 
 **Status:** reserve · **File:** `reserve/setaside-octopus-three-hearts.json`
 
@@ -1122,7 +1172,7 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 | 2 | Two hearts pump blood to its gills... and the third pushes blood to the rest of its body... | Two for the gills, one for the body |
 | 3 | Boom! Its blood is blue because it carries copper instead of iron. Now you know the octopus is a real-life alien of the sea! | BOOM! Blue copper power! |
 
-### 68. Why is this lake in Australia bubblegum pink?
+### 72. Why is this lake in Australia bubblegum pink?
 
 **Status:** reserve · **File:** `reserve/setaside-pink-lake.json`
 
@@ -1137,7 +1187,7 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 - It is very salty, and salt-loving algae (Dunaliella salina) and microbes live in it.
 - They make red-pink pigments, which give the lake its pink color.
 
-### 69. How does a tiny shrimp snap so hard the water flashes?
+### 73. How does a tiny shrimp snap so hard the water flashes?
 
 **Status:** reserve · **File:** `reserve/setaside-pistol-shrimp.json`
 
@@ -1173,20 +1223,10 @@ No idea marked posted, held or deleted is ever made again, and neither is a near
 | How Does an Electric Eel Knock Out Fish Without Touching? | posted | 2026-12-31 | [TCNaS3OJams](https://youtube.com/shorts/TCNaS3OJams) |  | `used/2026-12-31-1200-01-electric-eel-shock.json` |
 | Do you know why onions make you cry? | held | 2026-12-16 | [6q-jBFpk74s](https://youtube.com/shorts/6q-jBFpk74s) |  | `history/2026-12-16-1830-onion.json` |
 | Do you know why sloths climb all the way down just to poop? | deleted | 2026-12-16 | [kCSLsvXADSw](https://youtube.com/shorts/kCSLsvXADSw) | weird animal habit | `used/2026-12-16-1830-sloth-poop.json` |
-| Why Does Every BIC Pen Cap Have A 4-Millimeter Hole? | queued | 2027-01-02 |  | Reveals a life-saving safety feature hidden in plain sight on the world's most chewed office item. | `queue/00a-short-bic-pen-cap-hole.json` |
-| Why Does The Boxer Crab Hold 2 Sea Anemones? | queued | 2027-01-02 |  | A tiny crab wielding living venomous boxing gloves to fight off predators is instantly fascinating. | `queue/00b-short-boxer-crab-anemones.json` |
-| Why do humans blink 15 times every minute? | queued | 2027-01-03 |  | Everyone notices blinking once it is pointed out. | `queue/01-short-human-blinking.json` |
-| Why does the crested porcupine carry 30,000 quills? | queued | 2027-01-03 |  | Viewers love learning how animals use natural armor to stop predators. | `queue/02-short-porcupine-quills.json` |
-| Why do cruise ship anchors weigh 15 tons? | queued | 2027-01-04 |  | Massive scale objects on water hold high visual curiosity. | `queue/03-short-cruise-ship-anchors.json` |
-| Why do stomach cells replace themselves every 4 days? | queued | 2027-01-04 |  | viewers are fascinated by hidden body processes | `queue/05-short-stomach-cell-replace.json` |
-| Why does the hognose snake roll over and play dead? | queued | 2027-01-05 |  | Audiences are fascinated by bizarre survival tricks like playing dead. | `queue/06-short-hognose-snake-play-dead.json` |
-| Why do ship propellers have 5 curved blades? | queued | 2027-01-05 |  | Engineering secrets behind marine vessels attract tech fans. | `queue/07-short-ship-propellers.json` |
-| Why do calendar years have 12 distinct months? | queued | 2027-01-06 |  | Origin stories of everyday concepts satisfy natural curiosity. | `queue/10-short-calendar-months.json` |
-| Why does human skin grow 5 million tiny bumps? | queued | 2027-01-06 |  | People want to know why their own bodies react automatically to cold. | `queue/08-short-goosebumps-skin.json` |
-| Why Do Cargo Ships Paint 6 Mystery Lines On The Hull? | queued | 2027-01-07 |  | The painted gauge on every cargo vessel has a dark origin that saved countless sailors from sinking. | `queue/11-short-cargo-ship-plimsoll-line.json` |
-| Why Do 70 Percent Of People See Eye Floaters? | queued | 2027-01-07 |  | Almost everyone has noticed transparent floating squiggles drifting across their vision when looking at a blue sky. | `queue/12-short-eye-floaters-shadows.json` |
-| Why do leap years add 1 day every 4 years? | queued | 2027-01-08 |  | viewers love learning timekeeping secrets | `queue/14-short-calendar-leap-year.json` |
-| How Does The Click Beetle Jump 30 Centimeters? | queued | 2027-01-08 |  | A beetle that catapults itself high into the air with a loud snap without using its legs surprises viewers. | `queue/13-short-click-beetle-jump.json` |
+| Why do sea otters keep a rock in a loose pocket under their arm? | queued | 2027-01-02 |  | Viewers love learning clever animal survival habits. | `queue/00a-short-sea-otter-pouch.json` |
+| Why do submarines fill 2 large tanks with water to dive down? | queued | 2027-01-02 |  | How massive vessels control buoyancy is universally fascinating. | `queue/00b-short-submarine-ballast.json` |
+| Why do safety matches have 1 chemical tip that lights on fire? | queued | 2027-01-03 |  | Accidental or clever invention histories are viral favorites. | `queue/04-short-paper-match-tip.json` |
+| Why do brown skuas chase other birds until they drop food? | queued | 2027-01-03 |  | Animal behavior and hunting tactics pull high engagement. | `queue/03-short-skua-pirate-bird.json` |
 | How does the axolotl grow back a lost leg? | reserve |  |  |  | `reserve/dead-axolotl-regrow.json` |
 | Why Does Ice Cream Give You Brain Freeze? | reserve |  |  |  | `reserve/dead-brain-freeze.json` |
 | How do cats always land on their feet? | reserve |  |  |  | `reserve/dead-cats-land-feet.json` |
@@ -1195,9 +1235,23 @@ No idea marked posted, held or deleted is ever made again, and neither is a near
 | How did a kid invent the Popsicle by accident? | reserve |  |  |  | `reserve/dead-popsicle-accident.json` |
 | Why are school buses yellow? | reserve |  |  |  | `reserve/dead-school-bus-yellow.json` |
 | Why is ship speed measured in knots? | reserve |  |  |  | `reserve/dead-ship-knots.json` |
+| Why Does Every BIC Pen Cap Have A 4-Millimeter Hole? | reserve |  |  |  | `reserve/dead-short-bic-pen-cap-hole.json` |
+| Why Does The Boxer Crab Hold 2 Sea Anemones? | reserve |  |  |  | `reserve/dead-short-boxer-crab-anemones.json` |
+| Why do leap years add 1 day every 4 years? | reserve |  |  |  | `reserve/dead-short-calendar-leap-year.json` |
+| Why do calendar years have 12 distinct months? | reserve |  |  |  | `reserve/dead-short-calendar-months.json` |
+| Why Do Cargo Ships Paint 6 Mystery Lines On The Hull? | reserve |  |  |  | `reserve/dead-short-cargo-ship-plimsoll-line.json` |
+| How Does The Click Beetle Jump 30 Centimeters? | reserve |  |  |  | `reserve/dead-short-click-beetle-jump.json` |
+| Why do cruise ship anchors weigh 15 tons? | reserve |  |  |  | `reserve/dead-short-cruise-ship-anchors.json` |
+| Why Do 70 Percent Of People See Eye Floaters? | reserve |  |  |  | `reserve/dead-short-eye-floaters-shadows.json` |
+| Why does human skin grow 5 million tiny bumps? | reserve |  |  |  | `reserve/dead-short-goosebumps-skin.json` |
+| Why does the hognose snake roll over and play dead? | reserve |  |  |  | `reserve/dead-short-hognose-snake-play-dead.json` |
 | Why do honey badgers fight 6 lions at once? | reserve |  |  |  | `reserve/dead-short-honey-badger-defend.json` |
+| Why do humans blink 15 times every minute? | reserve |  |  |  | `reserve/dead-short-human-blinking.json` |
+| Why does the crested porcupine carry 30,000 quills? | reserve |  |  |  | `reserve/dead-short-porcupine-quills.json` |
 | Why Do Steel Ships Bolt 50 Zinc Blocks Under Water? | reserve |  |  |  | `reserve/dead-short-ship-hull-zinc-blocks.json` |
+| Why do ship propellers have 5 curved blades? | reserve |  |  |  | `reserve/dead-short-ship-propellers.json` |
 | Why do shopping carts nest inside 20 others? | reserve |  |  |  | `reserve/dead-short-shopping-cart-nest.json` |
+| Why do stomach cells replace themselves every 4 days? | reserve |  |  |  | `reserve/dead-short-stomach-cell-replace.json` |
 | Why do traffic lights use 3 colors for drivers? | reserve |  |  |  | `reserve/dead-short-traffic-light-red.json` |
 | Why does an hour have 60 minutes? | reserve |  |  |  | `reserve/dead-sixty-minutes.json` |
 | How was the Slinky invented by accident? | reserve |  |  |  | `reserve/dead-slinky-accident.json` |
@@ -1261,9 +1315,23 @@ No idea marked posted, held or deleted is ever made again, and neither is a near
 | Do you know why giant ships have a secret bulb under the front? | new |  |  | hidden reason behind a machine, like airplane wing tips (1K) |  |
 | Do you know why ship speed is measured in knots? | new |  |  | nautical word origin, like port and starboard (1.3K) |  |
 | Do you know why ships have a red light and a green light? | new |  |  | nautical sequel to port and starboard (1.3K) |  |
+| short-bic-pen-cap-hole | new |  |  | Reveals a life-saving safety feature hidden in plain sight on the world's most chewed office item. |  |
+| short-boxer-crab-anemones | new |  |  | A tiny crab wielding living venomous boxing gloves to fight off predators is instantly fascinating. |  |
+| short-calendar-leap-year | new |  |  | viewers love learning timekeeping secrets |  |
+| short-calendar-months | new |  |  | Origin stories of everyday concepts satisfy natural curiosity. |  |
+| short-cargo-ship-plimsoll-line | new |  |  | The painted gauge on every cargo vessel has a dark origin that saved countless sailors from sinking. |  |
+| short-click-beetle-jump | new |  |  | A beetle that catapults itself high into the air with a loud snap without using its legs surprises viewers. |  |
+| short-cruise-ship-anchors | new |  |  | Massive scale objects on water hold high visual curiosity. |  |
+| short-eye-floaters-shadows | new |  |  | Almost everyone has noticed transparent floating squiggles drifting across their vision when looking at a blue sky. |  |
+| short-goosebumps-skin | new |  |  | People want to know why their own bodies react automatically to cold. |  |
+| short-hognose-snake-play-dead | new |  |  | Audiences are fascinated by bizarre survival tricks like playing dead. |  |
 | short-honey-badger-defend | new |  |  | viewers love to see a small creature take on big predators |  |
+| short-human-blinking | new |  |  | Everyone notices blinking once it is pointed out. |  |
+| short-porcupine-quills | new |  |  | Viewers love learning how animals use natural armor to stop predators. |  |
 | short-ship-hull-zinc-blocks | new |  |  | The clever chemistry trick shipbuilders use to stop multi-million-dollar steel hulls from dissolving in the ocean. |  |
+| short-ship-propellers | new |  |  | Engineering secrets behind marine vessels attract tech fans. |  |
 | short-shopping-cart-nest | new |  |  | viewers like engineering secrets behind normal tools |  |
+| short-stomach-cell-replace | new |  |  | viewers are fascinated by hidden body processes |  |
 | short-traffic-light-red | new |  |  | viewers enjoy finding out the history of daily objects |  |
 | Do you know why an hour has 60 minutes? | new |  |  | history: surprising reason |  |
 | Why do hungry predators leave the skunk alone? | new |  |  | animal weapon, chapter of the posted animal weapons film |  |

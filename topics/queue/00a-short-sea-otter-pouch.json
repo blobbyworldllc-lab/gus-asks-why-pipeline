@@ -1,0 +1,56 @@
+{
+ "title": "Why do sea otters keep a rock in a loose pocket under their arm?",
+ "description": "Why do sea otters keep a rock in a loose pocket under their arm?\nNew why, every day. #Shorts #ScienceFacts",
+ "tags": [
+  "why",
+  "science facts",
+  "weird animal defense"
+ ],
+ "lines": [
+  "Why do sea otters tuck a favorite rock into 1 loose arm pouch while swimming?",
+  "How? It uses that pouch to stash a stone.",
+  "Here's the trick. The otter dives down to find shells.",
+  "It smashes hard clams open on that rock so it can eat because it lacks sharp teeth."
+ ],
+ "subject": "weird animal defenses",
+ "why_views": "Viewers love learning clever animal survival habits.",
+ "facts": [
+  {
+   "claim": "Sea otters have a loose pouch of skin under their forearm where they store a favorite rock.",
+   "source": "https://www.smithsonianmag.com/smart-news/sea-otters-have-loose-skin-under-their-arms-that-acts-like-a-pocket-180964724/"
+  }
+ ],
+ "story": {
+  "setup": 0,
+  "problem": 0,
+  "build_up": [
+   1
+  ],
+  "key_action": 2,
+  "reveal": 2,
+  "number": 0,
+  "payoff": 3,
+  "loop": true
+ },
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "otter rock pouch"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "stores a stone"
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "smashes hard clams"
+  }
+ ],
+ "narrator": {
+  "tts": "kokoro",
+  "voice": "af_heart"
+ }
+}

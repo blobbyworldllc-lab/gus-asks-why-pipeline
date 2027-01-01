@@ -1,0 +1,76 @@
+{
+ "title": "Why do safety matches have 1 chemical tip that lights on fire?",
+ "description": "Why do safety matches have 1 chemical tip that lights on fire?\nNew why, every day. #Shorts #ScienceFacts",
+ "tags": [
+  "why",
+  "science facts",
+  "inventions"
+ ],
+ "lines": [
+  "Why do safety matches have 1 chemical tip that lights on fire?",
+  "How? Friction rubs red phosphorus and potassium chlorate together.",
+  "Here's the trick. The rough strip on the box is required.",
+  "It ignites because separated chemicals combine only when scratched."
+ ],
+ "subject": "inventions",
+ "why_views": "Accidental or clever invention histories are viral favorites.",
+ "facts": [
+  {
+   "claim": "Safety matches separate reactive chemicals between the matchhead and striking strip to prevent accidental ignition.",
+   "source": "https://www.compoundchem.com/2014/11/06/matches/"
+  }
+ ],
+ "story": {
+  "setup": 0,
+  "problem": 0,
+  "build_up": [
+   1
+  ],
+  "key_action": 2,
+  "reveal": 2,
+  "number": 0,
+  "payoff": 3,
+  "loop": true
+ },
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "match chemical tip"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "friction rubs mix"
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "rough strip required"
+  }
+ ],
+ "draw": {
+  "theme": "lab",
+  "hook": {
+   "emoji": "🔥",
+   "question": "WHY DO MATCHES LIGHT?"
+  },
+  "middle": {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "🧪",
+     "label": "CHEMICALS"
+    },
+    {
+     "emoji": "📦",
+     "label": "ROUGH STRIP"
+    }
+   ]
+  },
+  "payoff": {
+   "emoji": "✨",
+   "answer": "IGNITES WHEN CHEMICALS COMBINE"
+  }
+ }
+}
