@@ -200,7 +200,7 @@ def add_stages(ask=None, queue: Path = Q, per_run: int = STAGE_PER_RUN, check=la
             try:
                 st = (ask(stage_prompt(spec, err)) or {}).get("stage")
             except Exception as e:                  # noqa: BLE001
-                err = f"no answer: {type(e).__name__}"
+                err = f"no answer: {type(e).__name__}: {str(e)[:160]}"
                 st = None
             if not isinstance(st, dict):
                 err = err or "the reply had no stage object"

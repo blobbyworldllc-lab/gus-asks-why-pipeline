@@ -148,14 +148,14 @@ def set_aside_losers(weights: dict, floor: int = FLOOR) -> None:
             p.rename(r / f"setaside-{name}"); print(f"set aside (losing subject {sj}): {name}")
 
 
-def promote_reserve(need=4):
+def promote_reserve(need=6):
     """Last resort so a slot is never lost to an empty queue (2027-01-01: Gemini 503 in refill,
-    queue 0, both slots skipped). When fewer than 2 scripts are queued after refill, bring back
-    set-aside scripts first (they passed every gate when queued; only their subject was losing),
-    then plain reserve scripts. Dead scripts stay dead. Nothing is deleted."""
+    queue 0, both slots skipped). When fewer than 4 scripts are queued after refill, bring back
+    set-aside scripts first (they passed every gate when queued; only their subject was losing,
+    or a broken storyboard step set them aside), then plain reserve scripts. Dead stay dead."""
     q, r = ROOT / "topics" / "queue", ROOT / "topics" / "reserve"
     q.mkdir(parents=True, exist_ok=True)
-    if len(list(q.glob("*.json"))) >= 2 or not r.exists():
+    if len(list(q.glob("*.json"))) >= 4 or not r.exists():
         return
     pool = sorted(r.glob("setaside-*.json")) + [p for p in sorted(r.glob("*.json"))
                                                 if not p.name.startswith(("dead-", "setaside-"))]
