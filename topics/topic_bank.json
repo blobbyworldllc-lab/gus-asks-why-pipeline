@@ -525,6 +525,18 @@
    "pattern": "body",
    "why": "Everyday bodily quirks give viewers an instant \"aha!\" moment.",
    "by": "refill"
+  },
+  {
+   "id": "short-traffic-cone-orange",
+   "pattern": "everyday things",
+   "why": "Quick answers to trivial daily questions drive high replays.",
+   "by": "refill"
+  },
+  {
+   "id": "short-pager-beeper-code",
+   "pattern": "history",
+   "why": "Retro tech history triggers instant nostalgia and engagement.",
+   "by": "refill"
   }
  ],
  "blocked": [

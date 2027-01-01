@@ -1,10 +1,10 @@
 {
- "updated": "2027-01-01 16:43 ET",
+ "updated": "2027-01-01 17:08 ET",
  "counts": {
   "posted": 18,
   "held": 1,
   "deleted": 1,
-  "queued": 2,
+  "queued": 4,
   "reserve": 58
  },
  "ideas": [
@@ -280,15 +280,39 @@
    ]
   },
   {
+   "id": "short-traffic-cone-orange",
+   "title": "Why are traffic cones painted with 2 white bands?",
+   "status": "queued",
+   "date": "2027-01-02",
+   "video_id": "",
+   "why": "Quick answers to trivial daily questions drive high replays.",
+   "proof": "",
+   "scripts": [
+    "queue/00b-short-traffic-cone-orange.json"
+   ]
+  },
+  {
+   "id": "short-pager-beeper-code",
+   "title": "Why did old pagers use a 911 emergency code?",
+   "status": "queued",
+   "date": "2027-01-03",
+   "video_id": "",
+   "why": "Retro tech history triggers instant nostalgia and engagement.",
+   "proof": "",
+   "scripts": [
+    "queue/04-short-pager-beeper-code.json"
+   ]
+  },
+  {
    "id": "short-peacock-mantis-vision",
    "title": "How do peacock mantis shrimp see 12 colors?",
    "status": "queued",
-   "date": "2027-01-02",
+   "date": "2027-01-03",
    "video_id": "",
    "why": "People are fascinated by superhuman biological senses in unusual animals.",
    "proof": "",
    "scripts": [
-    "queue/00b-short-peacock-mantis-vision.json"
+    "queue/02-short-peacock-mantis-vision.json"
    ]
   },
   {
@@ -3114,7 +3138,49 @@
    "topic": "short-human-nail-growth"
   },
   {
-   "file": "queue/00b-short-peacock-mantis-vision.json",
+   "file": "queue/00b-short-traffic-cone-orange.json",
+   "title": "Why are traffic cones painted with 2 white bands?",
+   "status": "queued",
+   "lines": [
+    "Why do modern traffic cones always feature 2 reflective white bands?",
+    "How? Reflective tape wraps around the plastic shell to bounce light.",
+    "Here's the trick. Headlights hit the stripes and glow in the dark.",
+    "Drivers see them clearly because the reflective bands shine brightly at night."
+   ],
+   "scenes": [
+    {
+     "caption": "2 reflective bands",
+     "seconds": 7
+    },
+    {
+     "caption": "Bounces headlights",
+     "seconds": 7
+    },
+    {
+     "caption": "Shines at night",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science facts",
+    "everyday things"
+   ],
+   "facts": [
+    {
+     "claim": "Safety cones typically feature 2 retroreflective bands for night visibility.",
+     "source": "https://mutcd.fhwa.dot.gov/htm/2009/part6/part6f.htm"
+    }
+   ],
+   "why_views": "Quick answers to trivial daily questions drive high replays.",
+   "subject": "everyday things",
+   "order": 2,
+   "planned_date": "2027-01-02",
+   "slot": "18:30",
+   "topic": "short-traffic-cone-orange"
+  },
+  {
+   "file": "queue/02-short-peacock-mantis-vision.json",
    "title": "How do peacock mantis shrimp see 12 colors?",
    "status": "queued",
    "lines": [
@@ -3150,10 +3216,52 @@
    ],
    "why_views": "People are fascinated by superhuman biological senses in unusual animals.",
    "subject": "weird animal defenses",
-   "order": 2,
-   "planned_date": "2027-01-02",
-   "slot": "18:30",
+   "order": 3,
+   "planned_date": "2027-01-03",
+   "slot": "12:00",
    "topic": "short-peacock-mantis-vision"
+  },
+  {
+   "file": "queue/04-short-pager-beeper-code.json",
+   "title": "Why did old pagers use a 911 emergency code?",
+   "status": "queued",
+   "lines": [
+    "Why did early pager users dial a 911 code for urgent messages?",
+    "How? The numeric display flashed digits to signal an emergency call.",
+    "But phones were rare, so quick numbers replaced spoken words.",
+    "People understood the panic because the standard digits meant immediate trouble."
+   ],
+   "scenes": [
+    {
+     "caption": "911 pager code",
+     "seconds": 7
+    },
+    {
+     "caption": "Flashed digits",
+     "seconds": 7
+    },
+    {
+     "caption": "Signals emergency",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science facts",
+    "history"
+   ],
+   "facts": [
+    {
+     "claim": "Early pager users relied on numeric codes like 911 to signal urgent emergencies.",
+     "source": "https://www.smithsonianmag.com/innovation/history-pager-beeper-180976523/"
+    }
+   ],
+   "why_views": "Retro tech history triggers instant nostalgia and engagement.",
+   "subject": "history",
+   "order": 4,
+   "planned_date": "2027-01-03",
+   "slot": "18:30",
+   "topic": "short-pager-beeper-code"
   },
   {
    "file": "reserve/dead-axolotl-regrow.json",
@@ -5292,7 +5400,7 @@
   }
  ],
  "channel": {
-  "checked": "2027-01-01 21:38Z",
+  "checked": "2027-01-01 22:06Z",
   "source": "YouTube Data API + YouTube Analytics API",
   "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
   "subscribers": 32,
@@ -5309,7 +5417,7 @@
     "title": "How Does an Electric Eel Knock Out Fish Without Touching?",
     "published": "2026-12-31",
     "privacy": "public",
-    "views": 472,
+    "views": 471,
     "likes": 4,
     "comments": 0
    },
@@ -5341,7 +5449,7 @@
     "title": "Why do hungry predators leave the skunk alone?",
     "published": "2026-12-30",
     "privacy": "public",
-    "views": 393,
+    "views": 387,
     "likes": 3,
     "comments": 0
    },

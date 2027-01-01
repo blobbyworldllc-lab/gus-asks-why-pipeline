@@ -77,8 +77,8 @@
    "answer": "BLOOD VESSELS SUPPLY NUTRIENTS"
   }
  },
- "stage_error": "ValueError: g_stage: scene 2 beat 1 (lunge): no actor 'right' to hit",
- "stage_tries": 2,
+ "stage_error": "LAYOUT PROBLEM: layout check failed in scene 2:g_stage at t=2.74s (video 13.40s): tag 'Fingernail' is in the Shorts buttons (right 15%, 55-85% height) [600,1018-922,1093]",
+ "stage_tries": 4,
  "narrator": {
   "tts": "kokoro",
   "voice": "af_heart"

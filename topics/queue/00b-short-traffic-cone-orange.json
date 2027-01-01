@@ -1,0 +1,77 @@
+{
+ "title": "Why are traffic cones painted with 2 white bands?",
+ "description": "Why are traffic cones painted with 2 white bands?\nNew why, every day. #Shorts #ScienceFacts",
+ "tags": [
+  "why",
+  "science facts",
+  "everyday things"
+ ],
+ "lines": [
+  "Why do modern traffic cones always feature 2 reflective white bands?",
+  "How? Reflective tape wraps around the plastic shell to bounce light.",
+  "Here's the trick. Headlights hit the stripes and glow in the dark.",
+  "Drivers see them clearly because the reflective bands shine brightly at night."
+ ],
+ "subject": "everyday things",
+ "why_views": "Quick answers to trivial daily questions drive high replays.",
+ "facts": [
+  {
+   "claim": "Safety cones typically feature 2 retroreflective bands for night visibility.",
+   "source": "https://mutcd.fhwa.dot.gov/htm/2009/part6/part6f.htm"
+  }
+ ],
+ "story": {
+  "setup": 0,
+  "problem": 0,
+  "build_up": [
+   1
+  ],
+  "key_action": 1,
+  "reveal": 2,
+  "number": 0,
+  "payoff": 3,
+  "loop": true
+ },
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "2 reflective bands"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "Bounces headlights"
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "Shines at night"
+  }
+ ],
+ "draw": {
+  "theme": "city",
+  "hook": {
+   "emoji": "🚧",
+   "question": "WHY ARE CONES ORANGE?"
+  },
+  "middle": {
+   "painter": "g_labels",
+   "emoji": "🚧",
+   "labels": [
+    "PLASTIC SHELL",
+    "WHITE BANDS"
+   ]
+  },
+  "payoff": {
+   "emoji": "💡",
+   "answer": "HEADLIGHTS HIT STRIPES AND GLOW"
+  }
+ },
+ "stage_error": "ValueError: g_stage: scene 1: the narration says an action the picture doesn't act out (owner: what we say is what the animation does): 'wraps' in \"Reflective tape wraps around the plastic shell to bounce light.\"",
+ "stage_tries": 2,
+ "narrator": {
+  "tts": "kokoro",
+  "voice": "af_heart"
+ }
+}

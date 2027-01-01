@@ -7,20 +7,20 @@ Scored Shorts: 57. Retention: needs re-sign-in: channel key lacks yt-analytics.r
 | arm | Shorts | median score | status |
 |---|---|---|---|
 | 12:00 | 6 | 2.67 | best |
-| 18:30 | 8 | 0.721 | retired |
+| 18:30 | 8 | 0.731 | retired |
 
 ## length
 | arm | Shorts | median score | status |
 |---|---|---|---|
 | short | 1 | 0.447 | testing |
 | medium | 9 | 2.962 | best |
-| long | 4 | 1.581 | retired |
+| long | 4 | 1.585 | retired |
 
 ## hook
 | arm | Shorts | median score | status |
 |---|---|---|---|
 | do you know question | 11 | 2.757 | best |
-| direct question | 3 | 0.786 | live |
+| direct question | 3 | 0.794 | live |
 | fact first, then question | 0 | - | untested |
 
 ## title
@@ -38,7 +38,7 @@ Scored Shorts: 57. Retention: needs re-sign-in: channel key lacks yt-analytics.r
 | weird animal defenses | 8 | 1.368 | live |
 | animals | 10 | 0.736 | retired |
 | space | 4 | 0.731 | retired |
-| food | 3 | 0.656 | live |
+| food | 3 | 0.667 | live |
 | body | 11 | 1.246 | live |
 | history | 1 | 3.965 | testing |
 | inventions | 3 | 1.068 | live |
@@ -46,15 +46,15 @@ Scored Shorts: 57. Retention: needs re-sign-in: channel key lacks yt-analytics.r
 | everyday things | 6 | 1.21 | live |
 | ships | 3 | 1.376 | best |
 | what if | 1 | 0.095 | testing |
-| other | 2 | 0.915 | live |
+| other | 2 | 0.905 | live |
 
 ## voice
 | arm | Shorts | median score | status |
 |---|---|---|---|
-| af_heart | 14 | 1.581 | best |
+| af_heart | 14 | 1.585 | best |
 | af_bella | 0 | - | untested |
 
 ## Next Shorts
 - Short 21: best arms -> length=medium, hook=do you know question, title=why, voice=af_heart
 - Short 22: best arms -> length=medium, hook=do you know question, title=why, voice=af_heart
-- Queued first: short-human-nail-growth, short-peacock-mantis-vision
+- Queued first: short-human-nail-growth, short-traffic-cone-orange

@@ -4,5 +4,7 @@
   "gemini",
   "gpt-4.1"
  ],
- "failed": {}
+ "failed": {
+  "gpt-4.1": "NotJSON"
+ }
 }

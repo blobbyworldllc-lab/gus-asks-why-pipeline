@@ -1,0 +1,233 @@
+{
+ "title": "How do peacock mantis shrimp see 12 colors?",
+ "description": "How do peacock mantis shrimp see 12 colors?\nNew why, every day. #Shorts #ScienceFacts",
+ "tags": [
+  "why",
+  "science facts",
+  "weird animal defense"
+ ],
+ "lines": [
+  "How do peacock mantis shrimp see 12 color channels to spot hidden prey?",
+  "How? Their complex eyes use specialized photoreceptors to process unique wavelengths.",
+  "Here's the trick, most animals only use 3 or 4 color channels to see the world.",
+  "They do this because seeing ultra-violet light helps them detect camouflaged enemies underwater."
+ ],
+ "subject": "weird animal defenses",
+ "why_views": "People are fascinated by superhuman biological senses in unusual animals.",
+ "facts": [
+  {
+   "claim": "Peacock mantis shrimp have eyes that can see 12 color channels, compared to just 3 in humans.",
+   "source": "https://www.nationalgeographic.com/animals/invertebrates/facts/peacock-mantis-shrimp"
+  }
+ ],
+ "story": {
+  "setup": 0,
+  "problem": 0,
+  "build_up": [
+   1
+  ],
+  "key_action": 2,
+  "reveal": 2,
+  "number": 0,
+  "payoff": 3,
+  "loop": true
+ },
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "mantis shrimp see 12 colors"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "complex eyes process wavelengths"
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "detect camouflaged enemies"
+  }
+ ],
+ "draw": {
+  "theme": "reef",
+  "hook": {
+   "emoji": "🦐",
+   "question": "HOW DO MANTIS SHRIMPS SEE?"
+  },
+  "middle": {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "👀",
+     "label": "COMPLEX EYES"
+    },
+    {
+     "emoji": "🔬",
+     "label": "PHOTORECEPTORS"
+    },
+    {
+     "emoji": "🌈",
+     "label": "PROCESS WAVELENGTHS"
+    }
+   ]
+  },
+  "payoff": {
+   "emoji": "🎨",
+   "answer": "MOST ANIMALS ONLY USE 3 OR 4 COLORS"
+  }
+ },
+ "narrator": {
+  "tts": "kokoro",
+  "voice": "af_heart"
+ },
+ "stage": {
+  "theme": "reef",
+  "acting": true,
+  "hook": {
+   "beats": [
+    {
+     "do": "enter",
+     "id": "hero",
+     "emoji": "🦐",
+     "x": 540,
+     "y": 820,
+     "size": 380,
+     "at": 0
+    },
+    {
+     "do": "tag",
+     "id": "hero",
+     "text": "Channel",
+     "at": 0.4
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "wave",
+     "at": 1.2
+    }
+   ]
+  },
+  "middle": {
+   "beats": [
+    {
+     "do": "move",
+     "id": "hero",
+     "x": 340,
+     "y": 820,
+     "at": 0.6
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "think",
+     "at": 2.0
+    }
+   ]
+  },
+  "middle2": {
+   "beats": [
+    {
+     "do": "move",
+     "id": "hero",
+     "x": 720,
+     "y": 820,
+     "at": 0.6
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "cheer",
+     "at": 2.0
+    },
+    {
+     "do": "lunge",
+     "id": "hero",
+     "to": "hero",
+     "say": "trick"
+    }
+   ]
+  },
+  "payoff": {
+   "beats": [
+    {
+     "do": "note",
+     "text": "THEY DO THIS BECAUSE SEEING",
+     "x": 610,
+     "y": 1320,
+     "style": "answer",
+     "at": 0.5
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "cheer",
+     "at": 0.8
+    },
+    {
+     "do": "exit",
+     "id": "hero",
+     "at": 4.0
+    },
+    {
+     "do": "enter",
+     "id": "hero",
+     "emoji": "🦐",
+     "x": 540,
+     "y": 820,
+     "size": 380,
+     "at": 4.6
+    }
+   ]
+  }
+ },
+ "gate1": {
+  "lines_hash": "e0e40b5b829d352c",
+  "rubric": "v3",
+  "reviewers": {
+   "gemini": {
+    "overall": 6.8,
+    "items": {
+     "topic_potential": 8.5,
+     "hook": 8.0,
+     "what": 7.0,
+     "number": 6.0,
+     "how": 6.5,
+     "interesting": 7.0,
+     "clarity": 7.0,
+     "dialogue": 6.5,
+     "payoff_loop": 7.0,
+     "storyboard": 7.0,
+     "cold_open": 6.0
+    },
+    "fixes": [
+     "Rewrite line 1 title to match the exact spoken question: 'Why do peacock mantis shrimp see 12 colors?'",
+     "Simplify the explanation in line 1 to plain words a 10-year-old understands ('They have twelve color types in their eyes, while we only have three.')",
+     "Add a concrete checked number for distance or speed in the facts and script, and make sure the title matches the plain question rule ('How do peacock mantis shrimp see 12 colors?')."
+    ]
+   },
+   "gemini-check": {
+    "overall": 6.8,
+    "items": {
+     "topic_potential": 9.0,
+     "hook": 8.0,
+     "what": 8.5,
+     "number": 5.0,
+     "how": 6.0,
+     "interesting": 7.0,
+     "clarity": 7.0,
+     "dialogue": 6.5,
+     "payoff_loop": 7.0,
+     "storyboard": 6.0,
+     "cold_open": 7.5
+    },
+    "fixes": [
+     "Line 2 fix: 'How? Instead of 3 or 4 like us, each eye has 12 separate color receptors.'",
+     "Line 3 fix: 'This lets them spot hidden prey and glowing signals that other animals are completely blind to.'",
+     "Storyboard fix: Add a visual comparison showing a human's 3 color cones next to the mantis shrimp's 12 photoreceptors."
+    ]
+   }
+  }
+ }
+}

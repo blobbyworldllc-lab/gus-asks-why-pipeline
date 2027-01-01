@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01 21:43Z",
+ "updated": "2027-01-01 22:08Z",
  "scored_shorts": 57,
  "alarm": {
   "state": "ALARM: views down",
@@ -16,7 +16,7 @@
    },
    "18:30": {
     "n": 8,
-    "median": 0.721,
+    "median": 0.731,
     "status": "retired"
    }
   },
@@ -33,7 +33,7 @@
    },
    "long": {
     "n": 4,
-    "median": 1.581,
+    "median": 1.585,
     "status": "retired"
    }
   },
@@ -45,7 +45,7 @@
    },
    "direct question": {
     "n": 3,
-    "median": 0.786,
+    "median": 0.794,
     "status": "live"
    },
    "fact first, then question": {
@@ -99,7 +99,7 @@
    },
    "food": {
     "n": 3,
-    "median": 0.656,
+    "median": 0.667,
     "status": "live"
    },
    "body": {
@@ -139,14 +139,14 @@
    },
    "other": {
     "n": 2,
-    "median": 0.915,
+    "median": 0.905,
     "status": "live"
    }
   },
   "voice": {
    "af_heart": {
     "n": 14,
-    "median": 1.581,
+    "median": 1.585,
     "status": "best"
    },
    "af_bella": {
@@ -180,6 +180,6 @@
  ],
  "picked": [
   "short-human-nail-growth",
-  "short-peacock-mantis-vision"
+  "short-traffic-cone-orange"
  ]
 }
