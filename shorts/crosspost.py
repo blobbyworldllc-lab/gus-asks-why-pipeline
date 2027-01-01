@@ -99,6 +99,20 @@ def facebook_reel(sec: dict, video: Path, text: str) -> str:
     return vid
 
 
+def meta_page_is_gus(sec: dict) -> bool:
+    """Brand separation: Meta path only if the Page is Gus's own, never Blobby/Ledger."""
+    try:
+        r = requests.get(f"{GRAPH}/{sec['META_PAGE_ID']}",
+                         params={"fields": "name", "access_token": sec["META_PAGE_TOKEN"]}, timeout=15).json()
+        name = r.get("name", "")
+        ok = is_gus_channel(name)
+        print(f"meta page '{name}': {'Gus, posting' if ok else 'SKIP - not a Gus page (brand separation)'}")
+        return ok
+    except Exception as e:
+        print(f"meta page check failed ({e}); skipping Meta path (fail closed)")
+        return False
+
+
 def resolve_ig_user_id(sec: dict) -> str:
     if sec.get("META_IG_USER_ID"):
         return sec["META_IG_USER_ID"]
@@ -169,7 +183,7 @@ RELEASE_TAG = "crosspost-media"   # public release on this repo that hosts each 
 KEEP_ASSETS = 40
 
 
-def public_video_url(sec: dict, video: Path) -> str:
+def public_video_url(sec: dict, video: Path, video_id: str = "") -> str:
     """Host the mp4 as an asset on this repo's public 'crosspost-media' release and return its download link, so
     Buffer can fetch the actual video. Free (GitHub's own storage); keeps the newest KEEP_ASSETS files."""
     repo = os.environ.get("GITHUB_REPOSITORY", "")
@@ -187,7 +201,7 @@ def public_video_url(sec: dict, video: Path) -> str:
                 "body": "Short videos hosted for cross-posting. Old files are removed automatically."})
         r.raise_for_status()
         rel = r.json()
-        name = f"{int(time.time())}-{video.name}"
+        name = f"{video_id or int(time.time())}-{video.name}"
         up = requests.post(rel["upload_url"].split("{")[0], params={"name": name}, timeout=600,
                            headers={**hdr, "Content-Type": "video/mp4"}, data=video.read_bytes())
         up.raise_for_status()
@@ -318,13 +332,18 @@ def buffer_post(sec: dict, rec: dict, text: str) -> dict[str, str]:
                 if media is None:
                     media = buffer_assets(hdr, thumb, video_url)
                 msg = text[:265] if svc == "twitter" else text
-                inp: dict = {"channelId": ch["id"], "text": msg, "mode": "addToQueue", "schedulingType": "automatic"}
+                inp: dict = {"channelId": ch["id"], "text": msg, "mode": rec.get("buffer_mode", "shareNow"), "schedulingType": "automatic"}
                 if media:
                     inp["assets"] = media
                 try:
                     res = _gql(hdr, mut, {"input": inp})
                     cp = res.get("createPost") or {}
                     pid = (cp.get("post") or {}).get("id")
+                    if not pid and inp.get("mode") == "shareNow":   # immediate publish refused: queue it instead
+                        print(f"buffer {svc} shareNow refused ({cp.get('message', '')}); queueing")
+                        inp["mode"] = "addToQueue"
+                        cp = _gql(hdr, mut, {"input": inp}).get("createPost") or {}
+                        pid = (cp.get("post") or {}).get("id")
                     if not pid and media and svc not in BUFFER_VIDEO_ONLY:   # text-capable channel: retry plain text
                         print(f"buffer {svc} refused the video ({cp.get('message', '')}); posting text and link")
                         inp.pop("assets", None)
@@ -357,7 +376,7 @@ def main(argv: list[str]) -> int:
         return 0
     text = caption(rec)
     out: dict = {}
-    if sec.get("META_PAGE_ID") and sec.get("META_PAGE_TOKEN"):
+    if sec.get("META_PAGE_ID") and sec.get("META_PAGE_TOKEN") and meta_page_is_gus(sec):
         try:
             out["facebook"] = facebook_reel(sec, video, text)
         except Exception as e:
@@ -378,7 +397,7 @@ def main(argv: list[str]) -> int:
             print(f"instagram failed: {e}")
     if any(sec.get(k) for k in BUFFER_KEYS):
         try:
-            rec.setdefault("video_url", public_video_url(sec, video))
+            rec.setdefault("video_url", public_video_url(sec, video, rec.get("video_id", "")))
             out.update(buffer_post(sec, rec, text))
         except Exception as e:
             print(f"buffer failed: {e}")
