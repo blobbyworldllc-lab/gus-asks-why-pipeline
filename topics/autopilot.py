@@ -289,7 +289,11 @@ def add_stages(ask=None, queue: Path = Q, per_run: int = STAGE_PER_RUN, check=la
         if len(done) >= per_run or time.time() - t0 > BUDGET_S:
             break
         spec = _load(p)
-        if not flow.storyboard_ok(spec) or flow.facts_ok(spec) or story_base(spec) or flow.title_ok(spec):
+        if not flow.storyboard_ok(spec):
+            continue
+        skip = flow.facts_ok(spec) + story_base(spec) + flow.title_ok(spec)
+        if skip:   # never silent (2027-01-01 run 72: 4 scripts skipped, no reason in the log)
+            print(f"storyboard skipped for {p.name}: {'; '.join(skip)[:200]}")
             continue
         if not 3 <= len(spec.get("lines", [])) <= 5 or spec.get("stage_tries", 0) >= STAGE_TRIES:
             continue

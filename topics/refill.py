@@ -199,7 +199,7 @@ Write {sum(want.values())} NEW scripts, exactly this many per subject (subjects 
 {hint}Every fact must be true and widely accepted science. No made-up numbers. Family-friendly: no graphic death or gore.
 Do NOT use any of these topics or anything close to them: {', '.join(used)}.
 Each script has 3 to 5 short spoken lines (each under 25 words), plain spoken words, no puns or filler (owner 2026-12-28 rubric, topics/RUBRIC.md):
- line 1: the set-up and hook: NAME the character (the animal or thing) with one checked trait, and ask the question the Short answers (a "?"); it MUST contain a concrete number in digits (like 3, 40, 1,000) that a listed fact source backs up — a script with no number is rejected unread; never start with "Do you know"; never "this fish", say its name
+ line 1: the set-up and hook: NAME the character (the animal or thing) with one checked trait, and ask the question the Short answers (a "?"); it MUST contain a concrete number in digits (like 3, 40, 1,000), and that exact number in digits must also appear inside one of your "facts" claims — a script whose number is not in a fact claim is rejected unread (2027-01-01: every queued script died on this); never start with "Do you know"; never "this fish", say its name
  then: HOW it works, the actual mechanism, in plain words a 10-year-old follows ("How? It ...")
  then: a twist line that starts with "But" or "Here's the trick" so the reveal lands
  last: the payoff that states the answer plainly (for a "why" question say the reason with "because" or "so"); no "Now you know", no outro
@@ -208,7 +208,7 @@ Each script has 3 to 5 short spoken lines (each under 25 words), plain spoken wo
  Gross things (poop, pee, vomit, blood, guts, slime) stay out of captions; the picture shows them only as a tiny cute icon.
 Before writing, follow every item of this list (the fixes our reviewers keep asking for):
 {(ROOT / "topics" / "COMMON_FIXES.md").read_text()}
-Return JSON: {{"scripts":[{{"id":"short-kebab-case-id","title":"a direct Why/How question under 60 chars naming the one odd thing, like the 1K+ Shorts: Why do wombats poop in cubes? / How do Death Valley rocks move by themselves? Never start with Do you know",
+Return JSON: {{"scripts":[{{"id":"short-kebab-case-id","title":"a direct Why/How question of at most 55 characters (count them; over 60 is rejected unread) naming the one odd thing, like the 1K+ Shorts: Why do wombats poop in cubes? / How do Death Valley rocks move by themselves? Never start with Do you know",
 "subject":"one of: {', '.join(want)}","why_views":"one line why viewers will watch","lines":["...","...","..."],
 "facts":[{{"claim":"the number or mechanism, as the source says it","source":"https URL of a reliable page that says it"}}],
 "story":{{"setup":0,"problem":0,"build_up":[1],"key_action":2,"reveal":2,"number":0,"payoff":2,"loop":true}} (line numbers from 0 that carry each beat of the story template, topics/flow.py story_ok; payoff is the last line; number is a line with the number in digits),
@@ -240,6 +240,13 @@ Return JSON: {{"scripts":[{{"id":"short-kebab-case-id","title":"a direct Why/How
                 "story": s.get("story") if isinstance(s.get("story"), dict) else {},
                 "scenes": [{"file": f"scene{j+1}.mp4", "seconds": 7, "caption": c[:40]}
                            for j, c in enumerate((s.get("captions") or ["", "", ""])[:3])]}
+        # flow stage checks the storyboard step silently skips on (2027-01-01 run 72): catch them here, loudly
+        digits = set(re.findall(r"\d[\d,.]*", " ".join(spec["lines"])))
+        claim_digits = set(re.findall(r"\d[\d,.]*", " ".join(f.get("claim", "") for f in spec["facts"])))
+        if len(spec["title"]) > 60:
+            print(f"dropped {sid}: title {len(spec['title'])} chars (max 60)"); continue
+        if digits and not digits & claim_digits:
+            print(f"dropped {sid}: number {sorted(digits)} not in any fact claim {sorted(claim_digits)}"); continue
         bank["approved"].append({"id": sid, "pattern": s.get("subject", ""), "why": s.get("why_views", ""), "by": "refill"})
         bank_p.write_text(json.dumps(bank, indent=1) + "\n")   # topic gate reads the file: 2027-01-01 every 10/10 script died here
         try:
