@@ -1,0 +1,57 @@
+"""Buffer audit + backfill for Gus Asks Why (owner 2027-01-01: existing videos never crossposted).
+
+  python shorts/buffer_backfill.py --audit        list connected Buffer channels per token, post nothing
+  python shorts/buffer_backfill.py --limit 5      crosspost newest public Shorts not yet in inbox/buffer_posted.json
+
+Dedup is inbox/buffer_posted.json (video_id:channel_id), written by crosspost.buffer_post.
+Video-only channels (Instagram/TikTok) need a public mp4 link; without one they are skipped and
+logged, text channels (X/Threads/Facebook/Pinterest/LinkedIn) get title + YouTube link + thumbnail.
+Run in GitHub Actions (ALL_SECRETS holds the Buffer tokens); never prints token values.
+"""
+from __future__ import annotations
+import json, os, sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).parent))
+os.environ["CROSSPOST_ENABLED"] = "1"
+import crosspost
+
+ROOT = Path(__file__).resolve().parents[1]
+
+def audit(sec):
+    for k in crosspost.BUFFER_KEYS:
+        tok = sec.get(k)
+        if not tok:
+            print(f"{k}: not set"); continue
+        hdr = {"Authorization": f"Bearer {tok}", "Content-Type": "application/json"}
+        try:
+            orgs = crosspost._gql(hdr, "{ account { organizations { id } } }")["account"]["organizations"]
+            for org in orgs:
+                chs = crosspost._gql(hdr, "query($orgId: OrganizationId!){ channels(input:{organizationId:$orgId}){ id service name } }",
+                                     {"orgId": org["id"]})["channels"]
+                for c in chs:
+                    print(f"{k}: {c.get('service')} '{c.get('name')}'")
+                if not chs: print(f"{k}: no channels connected")
+        except Exception as e:
+            print(f"{k}: FAILED {e}  (token dead or channel needs re-authorize in Buffer)")
+
+def main(argv):
+    sec = crosspost.secrets()
+    if "--audit" in argv:
+        audit(sec); return 0
+    limit = int(argv[argv.index("--limit") + 1]) if "--limit" in argv else 5
+    stats = json.loads((ROOT / "topics" / "stats.json").read_text())
+    vids = [(v.get("published", ""), vid, v) for vid, v in stats.get("videos", {}).items()
+            if v.get("privacy") == "public" and vid != "TCNaS3OJams"]  # duplicate eel, being privated
+    vids.sort(reverse=True)
+    done = 0
+    for _, vid, v in vids:
+        if done >= limit: break
+        rec = {"video_id": vid, "title": v.get("title", ""), "privacy": "public"}
+        out = crosspost.buffer_post(sec, rec, crosspost.caption(rec))
+        print(f"backfill {vid} '{v.get('title')}': {sorted(out) or 'nothing new (dedup/skip)'}")
+        if out: done += 1
+    print(f"backfilled {done} video(s)")
+    return 0
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv[1:]))
