@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31 13:34 ET",
+ "updated": "2027-01-01 10:39 ET",
  "counts": {
   "posted": 18,
   "held": 1,
@@ -96,7 +96,7 @@
    "scripts": [
     "used/2026-12-25-1200-00a-horned-lizard-blood.json"
    ],
-   "views": 1286
+   "views": 1287
   },
   {
    "id": "00b-what-if-oxygen-vanished",
@@ -148,7 +148,7 @@
    "scripts": [
     "used/2026-12-27-1200-00a-phone-hello.json"
    ],
-   "views": 1014
+   "views": 1015
   },
   {
    "id": "00b-airplane-window-hole",
@@ -174,7 +174,7 @@
    "scripts": [
     "used/2026-12-28-1830-14-archerfish.json"
    ],
-   "views": 254
+   "views": 256
   },
   {
    "id": "25-hagfish-slime",
@@ -226,7 +226,7 @@
    "scripts": [
     "used/2026-12-31-1830-00a-octopus-ink.json"
    ],
-   "views": 0
+   "views": 230
   },
   {
    "id": "01-electric-eel-shock",
@@ -239,7 +239,7 @@
    "scripts": [
     "used/2026-12-31-1200-01-electric-eel-shock.json"
    ],
-   "views": 5
+   "views": 60
   },
   {
    "id": "onion",
@@ -1977,7 +1977,7 @@
    "video_id": "ZNjbeBJUEtM",
    "topic": "00a-horned-lizard-blood",
    "note": "Uploaded with a publish time; goes public at the slot.",
-   "views": 1286
+   "views": 1287
   },
   {
    "file": "used/2026-12-25-1830-00b-what-if-oxygen-vanished.json",
@@ -2137,7 +2137,7 @@
    "video_id": "T3sCbR8JEUI",
    "topic": "00a-phone-hello",
    "note": "Uploaded with a publish time; goes public at the slot.",
-   "views": 1014
+   "views": 1015
   },
   {
    "file": "used/2026-12-27-1830-00b-airplane-window-hole.json",
@@ -2292,7 +2292,7 @@
    "video_id": "bjNq-H98HO4",
    "topic": "14-archerfish",
    "note": "Uploaded with a publish time; goes public at the slot.",
-   "views": 254
+   "views": 256
   },
   {
    "file": "used/2026-12-30-1200-00a-skunk-spray.json",
@@ -2424,7 +2424,7 @@
    "video_id": "TCNaS3OJams",
    "topic": "01-electric-eel-shock",
    "note": "Uploaded with a publish time; goes public at the slot.",
-   "views": 5
+   "views": 60
   },
   {
    "file": "used/2026-12-31-1830-00a-octopus-ink.json",
@@ -2464,7 +2464,7 @@
    "video_id": "T5_wVW3emI0",
    "topic": "00a-octopus-ink",
    "note": "Uploaded with a publish time; goes public at the slot.",
-   "views": 0
+   "views": 230
   },
   {
    "file": "reserve/dead-brain-freeze.json",
@@ -3620,16 +3620,24 @@
   }
  ],
  "channel": {
-  "checked": "2026-12-31 18:34Z",
+  "checked": "2027-01-01 15:38Z",
   "source": "YouTube Data API + YouTube Analytics API",
   "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
   "subscribers": 32,
   "videos": {
+   "T5_wVW3emI0": {
+    "title": "Why Does an Octopus Squirt Ink?",
+    "published": "2026-12-31",
+    "privacy": "public",
+    "views": 230,
+    "likes": 1,
+    "comments": 0
+   },
    "QP5IQKfpfqM": {
     "title": "How Does an Electric Eel Knock Out Fish Without Touching?",
     "published": "2026-12-31",
     "privacy": "public",
-    "views": 162,
+    "views": 464,
     "likes": 4,
     "comments": 0
    },
@@ -3637,15 +3645,7 @@
     "title": "How Does an Electric Eel Knock Out Fish Without Touching?",
     "published": "2026-12-31",
     "privacy": "public",
-    "views": 5,
-    "likes": 0,
-    "comments": 0
-   },
-   "T5_wVW3emI0": {
-    "title": "Why Does an Octopus Squirt Ink?",
-    "published": "2026-12-31",
-    "privacy": "private",
-    "views": 0,
+    "views": 60,
     "likes": 0,
     "comments": 0
    },
@@ -3653,7 +3653,7 @@
     "title": "Why does the pufferfish blow up like a balloon?",
     "published": "2026-12-30",
     "privacy": "public",
-    "views": 90,
+    "views": 98,
     "likes": 1,
     "comments": 0
    },
@@ -3669,8 +3669,8 @@
     "title": "Why do hungry predators leave the skunk alone?",
     "published": "2026-12-30",
     "privacy": "public",
-    "views": 138,
-    "likes": 2,
+    "views": 341,
+    "likes": 4,
     "comments": 0
    },
    "nCEGjeYk4aw": {
@@ -3693,7 +3693,7 @@
     "title": "Why Does a Lizard Squirt Blood at Coyotes? 10 Wild Animal Weapons",
     "published": "2026-12-30",
     "privacy": "public",
-    "views": 34,
+    "views": 38,
     "likes": 3,
     "comments": 0
    },
@@ -3701,7 +3701,7 @@
     "title": "How Does The Archerfish Hit Bugs 5 Feet Away?",
     "published": "2026-12-28",
     "privacy": "public",
-    "views": 254,
+    "views": 256,
     "likes": 2,
     "comments": 0
    },
@@ -3725,7 +3725,7 @@
     "title": "Why do we say hello when we answer the phone?",
     "published": "2026-12-27",
     "privacy": "public",
-    "views": 1014,
+    "views": 1015,
     "likes": 10,
     "comments": 0
    },
@@ -3757,7 +3757,7 @@
     "title": "Why does this lizard squirt blood from its eyes?",
     "published": "2026-12-25",
     "privacy": "public",
-    "views": 1286,
+    "views": 1287,
     "likes": 11,
     "comments": 0
    },

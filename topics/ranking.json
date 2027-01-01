@@ -1,23 +1,23 @@
 {
- "checked": "2026-12-31 18:34Z",
+ "checked": "2027-01-01 15:38Z",
  "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
  "method": "views vs Shorts posted within 4 days x avg % watched vs channel median; winner 2+ Shorts and score >= 1.2, loser 3+ and < 0.75",
  "subjects": {
   "weird animal defenses": {
-   "n": 7,
-   "score": 1.38,
+   "n": 8,
+   "score": 1.37,
    "status": "winner",
    "weight": 3,
-   "views": 6307,
+   "views": 6346,
    "avg_view_pct": null,
    "best": "Why does this beetle shoot boiling spray from its bottom?"
   },
   "animals": {
    "n": 10,
-   "score": 0.7,
+   "score": 0.74,
    "status": "loser",
    "weight": 0,
-   "views": 2248,
+   "views": 2250,
    "avg_view_pct": null,
    "best": "How does a starfish with no brain find its way home?"
   },
@@ -32,9 +32,9 @@
   },
   "food": {
    "n": 3,
-   "score": 0.45,
-   "status": "loser",
-   "weight": 0,
+   "score": 0.76,
+   "status": "testing",
+   "weight": 1,
    "views": 1294,
    "avg_view_pct": null,
    "best": "How do microwave ovens heat food without getting hot?"
@@ -50,10 +50,10 @@
   },
   "history": {
    "n": 1,
-   "score": 3.93,
+   "score": 3.95,
    "status": "testing",
    "weight": 1,
-   "views": 1014,
+   "views": 1015,
    "avg_view_pct": null,
    "best": "Why do we say hello when we answer the phone?"
   },
@@ -101,6 +101,15 @@
    "views": 74,
    "avg_view_pct": null,
    "best": "What if all the oxygen on Earth vanished for 5 seconds?"
+  },
+  "other": {
+   "n": 2,
+   "score": 0.83,
+   "status": "unplaced",
+   "weight": 0,
+   "views": 439,
+   "avg_view_pct": null,
+   "best": "Why do hungry predators leave the skunk alone?"
   }
  },
  "videos": {
@@ -147,10 +156,10 @@
   "T3sCbR8JEUI": {
    "title": "Why do we say hello when we answer the phone?",
    "subject": "history",
-   "views": 1014,
-   "rel_views": 3.93,
+   "views": 1015,
+   "rel_views": 3.949,
    "rel_retention": 1.0,
-   "score": 3.93
+   "score": 3.949
   },
   "UABSTzOLu8c": {
    "title": "Why do your feet get pins and needles when they fall asleep?",
@@ -164,17 +173,17 @@
    "title": "Why do airplane windows have a tiny hole?",
    "subject": "everyday things",
    "views": 952,
-   "rel_views": 3.69,
+   "rel_views": 3.704,
    "rel_retention": 1.0,
-   "score": 3.69
+   "score": 3.704
   },
   "ZNjbeBJUEtM": {
    "title": "Why does this lizard squirt blood from its eyes?",
    "subject": "weird animal defenses",
-   "views": 1286,
-   "rel_views": 2.96,
+   "views": 1287,
+   "rel_views": 2.962,
    "rel_retention": 1.0,
-   "score": 2.96
+   "score": 2.962
   },
   "6MBE6p7_vtc": {
    "title": "Why do solar flares happen on the Sun?",
@@ -204,9 +213,9 @@
    "title": "Why Do Sharks Give Up On The Hagfish?",
    "subject": "animals",
    "views": 611,
-   "rel_views": 2.368,
+   "rel_views": 2.377,
    "rel_retention": 1.0,
-   "score": 2.368
+   "score": 2.377
   },
   "wLngxGNeaOE": {
    "title": "Why do you suddenly twitch and feel like you're falling asleep?",
@@ -255,6 +264,14 @@
    "rel_views": 1.352,
    "rel_retention": 1.0,
    "score": 1.352
+  },
+  "1p1DGZ2DiZU": {
+   "title": "Why do hungry predators leave the skunk alone?",
+   "subject": "other",
+   "views": 341,
+   "rel_views": 1.327,
+   "rel_retention": 1.0,
+   "score": 1.327
   },
   "8qkCqbiPXk4": {
    "title": "Why do rattlesnakes miss this tiny rat?",
@@ -360,6 +377,22 @@
    "rel_retention": 1.0,
    "score": 0.875
   },
+  "bjNq-H98HO4": {
+   "title": "How Does The Archerfish Hit Bugs 5 Feet Away?",
+   "subject": "animals",
+   "views": 256,
+   "rel_views": 0.855,
+   "rel_retention": 1.0,
+   "score": 0.855
+  },
+  "vQAb-xd4TDM": {
+   "title": "Why does honey never go bad?",
+   "subject": "food",
+   "views": 258,
+   "rel_views": 0.757,
+   "rel_retention": 1.0,
+   "score": 0.757
+  },
   "10usT8Nat1Y": {
    "title": "How do chameleons actually change color?",
    "subject": "animals",
@@ -391,6 +424,14 @@
    "rel_views": 0.667,
    "rel_retention": 1.0,
    "score": 0.667
+  },
+  "vRYgK2LQnng": {
+   "title": "Why can't you tickle yourself?",
+   "subject": "body",
+   "views": 207,
+   "rel_views": 0.607,
+   "rel_retention": 1.0,
+   "score": 0.607
   },
   "CIHr7Er-eUk": {
    "title": "Why does Australia's Uluru change colors?",
@@ -432,14 +473,6 @@
    "rel_retention": 1.0,
    "score": 0.447
   },
-  "bjNq-H98HO4": {
-   "title": "How Does The Archerfish Hit Bugs 5 Feet Away?",
-   "subject": "animals",
-   "views": 254,
-   "rel_views": 0.416,
-   "rel_retention": 1.0,
-   "score": 0.416
-  },
   "vJWe9-y1rmU": {
    "title": "How does a shrimp punch as fast as a bullet?",
    "subject": "weird animal defenses",
@@ -464,21 +497,13 @@
    "rel_retention": 1.0,
    "score": 0.333
   },
-  "vQAb-xd4TDM": {
-   "title": "Why does honey never go bad?",
-   "subject": "food",
-   "views": 258,
-   "rel_views": 0.33,
+  "oa0qKe7ZiRA": {
+   "title": "Why does the pufferfish blow up like a balloon?",
+   "subject": "other",
+   "views": 98,
+   "rel_views": 0.327,
    "rel_retention": 1.0,
-   "score": 0.33
-  },
-  "vRYgK2LQnng": {
-   "title": "Why can't you tickle yourself?",
-   "subject": "body",
-   "views": 207,
-   "rel_views": 0.265,
-   "rel_retention": 1.0,
-   "score": 0.265
+   "score": 0.327
   },
   "RYd40FrWInQ": {
    "title": "How do ancient trees in Petrified Forest turn into solid rock?",
@@ -511,6 +536,14 @@
    "rel_views": 0.133,
    "rel_retention": 1.0,
    "score": 0.133
+  },
+  "_E6Uf1nRtbo": {
+   "title": "Why Does a Lizard Squirt Blood at Coyotes? 10 Wild Animal Weapons",
+   "subject": "weird animal defenses",
+   "views": 38,
+   "rel_views": 0.127,
+   "rel_retention": 1.0,
+   "score": 0.127
   },
   "iw9KMGOmqo0": {
    "title": "Why are flamingos pink? They aren't born that way",

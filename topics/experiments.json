@@ -1,22 +1,22 @@
 {
- "updated": "2026-12-31 18:34Z",
- "scored_shorts": 54,
+ "updated": "2027-01-01 15:39Z",
+ "scored_shorts": 57,
  "alarm": {
-  "state": "ok",
-  "median_last7": 434.5,
+  "state": "ALARM: views down",
+  "median_last7": 258,
   "median_prior7": 377,
-  "change_pct": 15.3
+  "change_pct": -31.6
  },
  "factors": {
   "slot": {
    "12:00": {
     "n": 6,
-    "median": 2.664,
+    "median": 2.67,
     "status": "best"
    },
    "18:30": {
     "n": 8,
-    "median": 0.431,
+    "median": 0.806,
     "status": "retired"
    }
   },
@@ -28,12 +28,12 @@
    },
    "medium": {
     "n": 9,
-    "median": 2.96,
+    "median": 2.962,
     "status": "best"
    },
    "long": {
     "n": 4,
-    "median": 1.392,
+    "median": 1.616,
     "status": "retired"
    }
   },
@@ -45,7 +45,7 @@
    },
    "direct question": {
     "n": 3,
-    "median": 0.416,
+    "median": 0.855,
     "status": "live"
    },
    "fact first, then question": {
@@ -56,13 +56,13 @@
   },
   "title": {
    "why": {
-    "n": 40,
-    "median": 1.25,
+    "n": 43,
+    "median": 1.246,
     "status": "best"
    },
    "how": {
     "n": 12,
-    "median": 0.699,
+    "median": 0.736,
     "status": "retired"
    },
    "do you know": {
@@ -83,13 +83,13 @@
   },
   "topic": {
    "weird animal defenses": {
-    "n": 7,
-    "median": 1.383,
-    "status": "best"
+    "n": 8,
+    "median": 1.368,
+    "status": "live"
    },
    "animals": {
     "n": 10,
-    "median": 0.699,
+    "median": 0.736,
     "status": "retired"
    },
    "space": {
@@ -99,7 +99,7 @@
    },
    "food": {
     "n": 3,
-    "median": 0.447,
+    "median": 0.757,
     "status": "live"
    },
    "body": {
@@ -109,7 +109,7 @@
    },
    "history": {
     "n": 1,
-    "median": 3.93,
+    "median": 3.949,
     "status": "testing"
    },
    "inventions": {
@@ -130,18 +130,23 @@
    "ships": {
     "n": 3,
     "median": 1.376,
-    "status": "live"
+    "status": "best"
    },
    "what if": {
     "n": 1,
     "median": 0.095,
     "status": "testing"
+   },
+   "other": {
+    "n": 2,
+    "median": 0.827,
+    "status": "live"
    }
   },
   "voice": {
    "af_heart": {
     "n": 14,
-    "median": 1.407,
+    "median": 1.616,
     "status": "best"
    },
    "af_bella": {
