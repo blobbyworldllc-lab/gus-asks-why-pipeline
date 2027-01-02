@@ -46,6 +46,7 @@ sys.path.insert(0, str(TOPICS))
 def load(d: Path) -> tuple[dict, list[dict]]:
     """The plan, with its intro and outro scenes (plan["_intro"], plan["_outro"]) when it has them, and its chapters."""
     plan = json.loads((d / "plan.json").read_text())
+    plan["_slug"] = d.name
     specs = []
     for name in plan["chapters"]:
         s = json.loads((d / "chapters" / name).read_text())
@@ -151,6 +152,8 @@ def problems(plan: dict, specs: list[dict], used: set[str] | None = None) -> lis
         for j in range(i + 1, len(casts)):
             if casts[i] and casts[i] == casts[j]:
                 out.append(f"chapters {i + 1} and {j + 1} have the same cast")
+    import ideas                             # owner 2027-01-02: never a duplicate concept, long videos too
+    out += ideas.long_duplicates(plan.get("_slug", ""), plan.get("title", ""), specs)
     dup = weekly.no_repeats(spoken(plan, specs))
     if dup:
         out.append(f"a line is said twice: {dup[0][0][:60]!r} / {dup[0][1][:60]!r}")

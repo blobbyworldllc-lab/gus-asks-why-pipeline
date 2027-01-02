@@ -118,10 +118,21 @@ def topic_gate(spec):
     import re as _re
     topic = topic_of(spec["queue_file"]) if spec.get("queue_file") else \
         _re.sub(r"-\d{4}-\d{2}-\d{2}-(\d{4}|preview|x)$", "", spec.get("id", ""))
-    why = duplicate_of(topic, spec["title"])
+    why = duplicate_of(topic, spec["title"], spec=spec)
     if why:
         raise SystemExit(f"TOPIC GATE FAILED: idea already made - {why} (see topics/DATABASE.md)")
     print("topic gate: ok")
+
+def film_dup_gate(spec):
+    """A Short cut from a posted film is allowed once, never when that chapter is already its own Short on the
+    channel (owner 2027-01-02: "check all the existing videos. Make sure you're not posting duplicate ones")."""
+    sys.path.insert(0, str(ROOT / "topics"))
+    from ideas import duplicate_of, topic_of
+    why = duplicate_of(topic_of(spec.get("queue_file") or spec.get("id", "")), spec["title"], spec=spec)
+    if why:
+        raise SystemExit(f"DUPLICATE GATE FAILED: film cut {spec['title']!r} {why}")
+    print("duplicate gate: ok")
+
 
 def winner_gate(spec):
     """HARD GATE (owner 2026-12-17, no human preview any more): winning title, no textbook topic,
@@ -264,7 +275,9 @@ def main() -> int:
     early = record_path(spec["date"], spec.get("publish_time_et", "18:30"))
     if early.exists():      # a slot already posted: nothing to check or build (a later inbox push must not fail on it)
         print(f"{spec['date']} {spec.get('publish_time_et', '18:30')} already done — skipping"); return 0
-    if not spec.get("film_cut"):     # a film cut's words passed the film's gates and Vijay's yes already
+    if spec.get("film_cut"):         # a film cut's words passed the film's gates; it still posts only once
+        film_dup_gate(spec)
+    else:
         excitement_gate(spec)
         answer_gate(spec)
         clean_gate(spec)

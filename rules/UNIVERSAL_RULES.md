@@ -45,6 +45,9 @@ them by default. Gus Asks Why and Unseen Ledger already follow them. Change them
 - Real animation: bodies and limbs act; never still pictures nudging slightly; 3D-style depth where it helps.
 - No idle hopping, bobbing or shaking in place (Dec 30, 2026): a move goes somewhere or changes size; a hop to the
   same spot never counts as acting a word, and more than one per Short fails the storyboard check.
+- Never a duplicate concept (Jan 2, 2027): before scripting, building and posting, compare the subject plus its
+  question and answer with every existing upload (public, private, scheduled) and the queue; a long video
+  with every other posted long video and its chapters.
 - A Short whose topic is a chapter of a posted long video is cut from that video (9:16, question on top, the
   film's link below), never drawn again (Dec 30, 2026).
 - Steady camera (`steady.py`): motion comes from characters and objects; never shake, zoom-punch, bounce or

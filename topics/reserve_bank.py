@@ -230,7 +230,7 @@ def ensure(queue: Path | None = None, reserve: Path | None = None) -> list[str]:
         sid = spec["reserve_seed"]
         if any(k["topic"] == sid for k in known):
             continue
-        if duplicate_of(sid, spec["title"], known):
+        if duplicate_of(sid, spec["title"], known, spec=spec):
             continue
         if deterministic_ok(spec):
             continue

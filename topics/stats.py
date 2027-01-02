@@ -71,6 +71,7 @@ def main() -> int:
             s = v.get("statistics", {})
             vids[v["id"]] = {"title": v["snippet"]["title"], "published": v["snippet"]["publishedAt"][:10],
                              "privacy": v["status"]["privacyStatus"], "views": int(s.get("viewCount", 0)),
+                             "description": v["snippet"].get("description", "")[:600],   # for the duplicate check
                              "likes": int(s.get("likeCount", 0)), "comments": int(s.get("commentCount", 0))}
     start = min([v["published"] for v in vids.values()] or [dt.date.today().isoformat()])
     ret, status = retention(creds, start)
