@@ -1,4 +1,4 @@
 ﻿{
     "status":  "failed",
-    "output":  "HttpError 403 Forbidden calling youtubeanalytics.googleapis.com/v2/reports (ids=channel==MINE). Either the wrong profile/account was selected instead of the Gus Asks Why channel, or the YouTube Analytics API is not enabled in GCP project 979421786313."
+    "output":  "HttpError 403 Forbidden on youtubeanalytics.googleapis.com/v2/reports (ids=channel==MINE) even with endDate=2027-01-02. User reports the YouTube Analytics permission checkbox never appeared in the OAuth consent window after selecting gusaskswhy@gmail.com."
 }
