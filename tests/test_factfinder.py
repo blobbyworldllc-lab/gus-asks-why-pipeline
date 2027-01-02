@@ -79,6 +79,7 @@ def test_rank_keeps_channel_topics_drops_avoided_and_copies():
 
 def test_run_end_to_end_offline_and_hint(tmp_path, monkeypatch):
     monkeypatch.setattr(factfinder, "OUT", tmp_path / "fact_candidates.json")
+    monkeypatch.setattr(factfinder, "EXTRA_PAGES", (factfinder.UNUSUAL_PAGE,))
     out = factfinder.run(dt.date(2027, 1, 2), fetch=fake, known=[])
     assert out["found"] == 4 and out["verified"] == 1
     assert out["pages"] == [f"{factfinder.DYK_NOW} (1)", f"{factfinder.DYK_PAGE} (3)", f"{factfinder.UNUSUAL_PAGE} (1)"]
@@ -109,7 +110,8 @@ def test_rendered_pages_are_parsed_templates_included():
          "found_in": "Wikipedia Unusual articles"}]
 
 
-def test_find_prefers_the_rendered_page_and_names_api_errors(capsys):
+def test_find_prefers_the_rendered_page_and_names_api_errors(capsys, monkeypatch):
+    monkeypatch.setattr(factfinder, "EXTRA_PAGES", (factfinder.UNUSUAL_PAGE,))
     def f(params):
         if params["page"] == factfinder.DYK_PAGE:
             return {"parse": {"text": DYK_HTML, "wikitext": "{{Did you know/Queue}}"}}
@@ -151,6 +153,7 @@ def test_grim_facts_are_never_offered():
 
 def test_daily_checks_go_to_the_most_promising_hooks_first(tmp_path, monkeypatch):
     monkeypatch.setattr(factfinder, "OUT", tmp_path / "fact_candidates.json")
+    monkeypatch.setattr(factfinder, "EXTRA_PAGES", (factfinder.UNUSUAL_PAGE,))
     monkeypatch.setattr(factfinder, "MAX_CHECKS", 1)
     islands = "".join(f"| [[Island {i}]] || A small island in a lake with {i} houses on it.\n" for i in range(30))
     wt = islands + "| [[Bombardier beetle]] || A beetle that sprays boiling chemicals at ants from its rear.\n"
@@ -183,3 +186,29 @@ def test_one_lucky_short_does_not_steer_the_ranking():
     r = factfinder.rank_candidates(c, learned, known=[])
     assert r[0]["article"] == "Bombardier beetle"
     assert factfinder.weight(learned["effects"]["topic"]["history"]) == 1.0
+
+
+def test_the_leaks_from_the_live_run_are_all_refused():
+    leaks = ["A Christian chapel decorated by the bones of approximately 40,000 people.",
+             "According to Japanese folklore, if you keep a household item for 100 years, it may grow a face and teeth.",
+             "In the 1980s, violent conflicts between ice-cream vendors left six people dead.",
+             "A mining town where most of the residents live underground, with glow-in-the-dark golf.",
+             "Yes, you can die from a broken heart.",
+             "Sure, it might have given your kids cancer, but the shoes had enough toe room."]
+    assert factfinder.rank_candidates([{"hook": h, "article": "X"} for h in leaks], {"effects": {}}, known=[]) == []
+    ok = factfinder.rank_candidates([{"hook": "the axolotl can regrow its heart and parts of its brain?",
+                                      "article": "Axolotl"}], {"effects": {}}, known=[])
+    assert [c["subject"] for c in ok] == ["animals"]
+
+
+def test_unusual_articles_is_off_by_default():
+    assert factfinder.UNUSUAL_PAGE not in factfinder.EXTRA_PAGES
+
+
+def test_facts_from_a_switched_off_source_leave_the_list(tmp_path, monkeypatch):
+    monkeypatch.setattr(factfinder, "OUT", tmp_path / "fact_candidates.json")
+    old = {"hook": "A beetle that sprays boiling chemicals at ants from its rear.", "article": "Bombardier beetle",
+           "found_in": "Wikipedia Unusual articles", "url": "u", "source": "https://www.nature.com/b"}
+    (tmp_path / "fact_candidates.json").write_text(json.dumps({"checked": [old]}))
+    out = factfinder.run(dt.date(2027, 1, 2), fetch=lambda p: {"parse": {"text": "", "wikitext": ""}}, known=[])
+    assert out["verified"] == 0 and out["candidates"] == []
