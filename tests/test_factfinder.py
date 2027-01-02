@@ -83,7 +83,7 @@ def test_run_end_to_end_offline_and_hint(tmp_path, monkeypatch):
     assert out["found"] == 4 and out["verified"] == 1
     assert out["pages"] == [f"{factfinder.DYK_NOW} (1)", f"{factfinder.DYK_PAGE} (3)", f"{factfinder.UNUSUAL_PAGE} (1)"]
     again = factfinder.run(dt.date(2027, 1, 2), fetch=fake, known=[])
-    assert again["newly_checked"] == 2        # the verified hook is cached; the footballer is never checked
+    assert again["newly_checked"] == 1   # lizard cached; the footballer and the river (a place) are never checked
     hint = factfinder.writer_hint(json.loads((tmp_path / "fact_candidates.json").read_text()))
     assert "horned lizard" in hint and "https://www.nps.gov/lizard" in hint
 
@@ -162,3 +162,24 @@ def test_daily_checks_go_to_the_most_promising_hooks_first(tmp_path, monkeypatch
         return {"query": {"pages": [{"missing": True}]}}
     factfinder.run(dt.date(2027, 1, 2), fetch=f, known=[])
     assert asked == ["Bombardier beetle"]
+
+
+def test_idioms_and_grim_stories_never_pass_as_animal_facts():
+    c = [{"hook": "If you're going to blow up the enemy, don't run into the crater right after and let them shoot you "
+                  "like fish in a barrel.", "article": "Battle of the Crater"},
+         {"hook": "The only way to stop the UFOs from poisoning your food is to inject yourself with animal blood and "
+                  "eat human brains.", "article": "Richard Chase"},
+         {"hook": "A beetle that sprays boiling chemicals at ants from its rear.", "article": "Bombardier beetle"}]
+    r = factfinder.rank_candidates(c, {"effects": {}}, known=[])
+    assert [x["article"] for x in r] == ["Bombardier beetle"]
+    assert factfinder.subject_of("the troops ran into the crater like fish in a barrel", "Battle of the Crater") == "other"
+
+
+def test_one_lucky_short_does_not_steer_the_ranking():
+    learned = {"effects": {"topic": {"history": {"n": 1, "x_views": 1.58, "verdict": "neutral"},
+                                     "weird animal defenses": {"n": 9, "x_views": 1.52, "verdict": "favor"}}}}
+    c = [{"hook": "the only shrine where three presidents are gods?", "article": "Daijingu Temple"},
+         {"hook": "A beetle that sprays boiling chemicals at ants from its rear.", "article": "Bombardier beetle"}]
+    r = factfinder.rank_candidates(c, learned, known=[])
+    assert r[0]["article"] == "Bombardier beetle"
+    assert factfinder.weight(learned["effects"]["topic"]["history"]) == 1.0

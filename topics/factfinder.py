@@ -42,8 +42,12 @@ whom with would your yours first only called known named""".split())
 SUPER = re.compile(r"\b(only|first|largest|biggest|fastest|slowest|longest|smallest|tiniest|oldest|deadliest|"
                    r"loudest|strongest|hottest|coldest|survive[sd]?|without|never|backwards|explod\w*|glows?)\b")
 GRIM = re.compile(r"\b(kill\w*|death|deaths|died|dies|murder\w*|war|wars|massacre\w*|executed|suicide|bomb\w*|"
-                  r"shot dead|genocide|corpse\w*)\b")   # the writer's rule: family-friendly, no graphic death
-BAD_REF = re.compile(r"wikipedia\.org|wikimedia\.org|wikidata\.org|archive\.org/web|google\.com/books\?id=$")
+                  r"shot dead|genocide|corpse\w*|battle\w*|soldiers?|troops|nazis?|mortality|cannibal\w*|"
+                  r"human brains?|serial|assassin\w*|terror\w*|hoax\w*|blow up the enemy|starv\w*|eat (?:your|their) friends|"
+                  r"crash\w*|drown\w*)\b")   # the writer's rule: family-friendly, no graphic death
+BAD_REF = re.compile(r"wikipedia\.org|wikimedia\.org|wikidata\.org|archive\.org/web|google\.com/books\?id=$|"
+                     r"facebook\.com|youtube\.com|twitter\.com|x\.com/|instagram\.com|reddit\.com|tiktok\.com|"
+                     r"toolforge\.org|viaf\.org|worldcat\.org")
 
 
 def _get(params: dict, fetch=None) -> dict:
@@ -203,7 +207,8 @@ def hook_score(hook: str) -> float:
     import prior
     low = hook.lower()
     s = 0.0
-    if re.search(dict(prior.FAMILIES)["animal_other"], low) and re.search(dict(prior.FAMILIES)["animal_extreme"], low):
+    if re.search(dict(prior.FAMILIES)["animal_other"], " ".join(low.split()[:6])) and \
+            re.search(dict(prior.FAMILIES)["animal_extreme"], low):
         s += 1.5
     if re.search(r"\d", hook):
         s += 0.5
@@ -214,11 +219,32 @@ def hook_score(hook: str) -> float:
     return s
 
 
-def subject_of(hook: str) -> str:
+BODY = re.compile(r"\b(fingers?|toes?|stomach|skin|brain|ears?|eyes?|teeth|tooth|tongue|heart|bones?|muscles?|"
+                  r"sneez\w*|hiccups?|yawn\w*|sweat\w*|goosebumps|saliva|hair|nails?|lungs?|blink\w*)\b")
+
+
+def subject_of(hook: str, article: str = "") -> str:
+    """The Short's subject, from strong signals only; anything else is "other" and never offered. An animal counts
+    only when the article is about it or the hook opens with it ("A beetle that ..."), so an idiom ("like fish in a
+    barrel") never makes a battle an animal fact; the body needs a body part, not just "you". Places, history and
+    inventions are left out: places flopped on this channel and the other two have too few Shorts to trust."""
     import prior
     import rank
-    animal = re.search(dict(prior.FAMILIES)["animal_other"], hook.lower())   # rank's word list misses lizards
-    return rank.refine("animals" if animal else rank.classify(hook), hook)
+    low = hook.lower()
+    pat = dict(prior.FAMILIES)["animal_other"]             # rank's word list misses lizards
+    if re.search(pat, article.lower()) or re.search(pat, " ".join(low.split()[:6])):
+        return rank.refine("animals", hook)
+    if BODY.search(low):
+        return "body"
+    for subj, p in rank.KEYWORDS:
+        if subj in ("space", "food", "everyday things") and re.search(p, low):
+            return subj
+    return "other"
+
+
+def weight(cell: dict) -> float:
+    """Views multiplier of a learned pattern, used only once 3+ Shorts back it (one lucky Short decides nothing)."""
+    return cell.get("x_views", 1.0) if cell.get("n", 0) >= 3 or cell.get("verdict") not in (None, "neutral") else 1.0
 
 
 def rank_candidates(cands: list[dict], learned: dict | None = None, known: list | None = None) -> list[dict]:
@@ -230,8 +256,8 @@ def rank_candidates(cands: list[dict], learned: dict | None = None, known: list 
     tab = learned.get("effects", {})
     out = []
     for c in cands:
-        subj = subject_of(c["hook"])
-        if subj == "other" or GRIM.search(c["hook"].lower()):
+        subj = subject_of(c["hook"], c.get("article", ""))
+        if subj == "other" or GRIM.search(c["hook"].lower()) or BAD_REF.search(c.get("source", "")):
             continue
         fam = prior.family(c["hook"])
         t_eff, f_eff = tab.get("topic", {}).get(subj, {}), tab.get("family", {}).get(fam, {})
@@ -240,7 +266,7 @@ def rank_candidates(cands: list[dict], learned: dict | None = None, known: list 
         slug = re.sub(r"[^a-z0-9]+", "-", c["article"].lower()).strip("-")
         if known is not None and duplicate_of(slug, c["hook"], known):
             continue
-        score = hook_score(c["hook"]) + 2 * (t_eff.get("x_views", 1.0) - 1) + (f_eff.get("x_views", 1.0) - 1)
+        score = hook_score(c["hook"]) + 2 * (weight(t_eff) - 1) + (weight(f_eff) - 1)
         out.append(dict(c, subject=subj, family=fam, score=round(score, 3), hook_score=hook_score(c["hook"])))
     return sorted(out, key=lambda c: -c["score"])
 
@@ -288,9 +314,10 @@ def writer_hint(data: dict | None = None) -> str:
     if not top:
         return ""
     lines = [f"- {c['hook']} (subject: {c['subject']}; checked in {c['url']}; cite {c['source']})" for c in top]
-    return ("Start from these checked surprising facts first (found in Wikipedia's curated lists, confirmed in the "
-            "article and its cited reference; put that reference in \"facts\"; skip any that would copy a posted "
-            "Short):\n" + "\n".join(lines))
+    return ("Checked surprising facts you may build on (from Wikipedia's curated lists, confirmed in the article and "
+            "its cited reference; if you use one, put that reference in \"facts\"). Use one only if it is a real, "
+            "visual why/how our viewers reward (a strange animal trick, a clever reason behind an everyday thing, an "
+            "odd thing the body does); skip folklore, people and places:\n" + "\n".join(lines))
 
 
 def main() -> int:
