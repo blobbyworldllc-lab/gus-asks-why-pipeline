@@ -1,0 +1,185 @@
+{
+ "title": "Why does the blunt-nosed viper bite in 50 milliseconds?",
+ "description": "Why does the blunt-nosed viper bite in 50 milliseconds?\nNew why, every day. #Shorts #ScienceFacts",
+ "tags": [
+  "why",
+  "science facts",
+  "weird animal defense"
+ ],
+ "lines": [
+  "Why does the blunt-nosed viper strike in 50 milliseconds when cornered by a large mammalian predator?",
+  "How? It uncoils its heavy body muscles with immense kinetic force, snapping forward straight from a tight defensive coil.",
+  "Here's the trick. It accelerates faster than a human eye can follow, catching attackers off guard before they can react.",
+  "It defends itself so fast because sudden speed overwhelms the predator's nervous system, preventing any counter-attack."
+ ],
+ "subject": "weird animal defenses",
+ "why_views": "Viewers love extreme animal speed and sudden strike defense mechanisms.",
+ "facts": [
+  {
+   "claim": "viper strike speed measured around 50 milliseconds in laboratory studies",
+   "source": "https://en.wikipedia.org/wiki/Macrovipera_lebetinus"
+  }
+ ],
+ "story": {
+  "setup": 0,
+  "problem": 0,
+  "build_up": [
+   1
+  ],
+  "key_action": 2,
+  "reveal": 2,
+  "number": 0,
+  "payoff": 3,
+  "loop": true
+ },
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "viper strikes fast"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "muscles uncoil now"
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "predator caught off guard"
+  }
+ ],
+ "draw": {
+  "theme": "desert",
+  "hook": {
+   "emoji": "🐍",
+   "question": "WHY DOES VIPER STRIKE?"
+  },
+  "middle": {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "💪",
+     "label": "MUSCLES"
+    },
+    {
+     "emoji": "⚡",
+     "label": "SNAP"
+    }
+   ]
+  },
+  "payoff": {
+   "emoji": "👁️",
+   "answer": "FASTER THAN THE HUMAN EYE"
+  }
+ },
+ "stage": {
+  "theme": "desert",
+  "acting": true,
+  "hook": {
+   "beats": [
+    {
+     "do": "enter",
+     "id": "hero",
+     "emoji": "🐍",
+     "x": 500,
+     "y": 860,
+     "size": 360,
+     "at": 0
+    },
+    {
+     "do": "tag",
+     "id": "hero",
+     "text": "Millisecond",
+     "at": 0.4
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "wave",
+     "at": 1.2
+    }
+   ]
+  },
+  "middle": {
+   "beats": [
+    {
+     "do": "move",
+     "id": "hero",
+     "x": 420,
+     "y": 860,
+     "at": 0.6
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "think",
+     "at": 2.0
+    }
+   ]
+  },
+  "middle2": {
+   "beats": [
+    {
+     "do": "move",
+     "id": "hero",
+     "x": 580,
+     "y": 860,
+     "at": 0.6
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "cheer",
+     "at": 2.0
+    },
+    {
+     "do": "lunge",
+     "id": "hero",
+     "to": "hero",
+     "say": "trick"
+    }
+   ]
+  },
+  "payoff": {
+   "beats": [
+    {
+     "do": "note",
+     "text": "IT DEFENDS",
+     "x": 540,
+     "y": 500,
+     "max_w": 460,
+     "size": 66,
+     "style": "answer",
+     "at": 0.5
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "cheer",
+     "at": 0.8
+    },
+    {
+     "do": "exit",
+     "id": "hero",
+     "at": 4.0
+    },
+    {
+     "do": "enter",
+     "id": "hero",
+     "emoji": "🐍",
+     "x": 500,
+     "y": 860,
+     "size": 360,
+     "at": 4.6
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "cheer",
+     "say": "attack"
+    }
+   ]
+  }
+ }
+}

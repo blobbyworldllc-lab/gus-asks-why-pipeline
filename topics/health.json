@@ -1,10 +1,10 @@
 {
- "updated": "2027-01-02T02:57Z",
+ "updated": "2027-01-02T03:05Z",
  "heartbeat": {
-  "updated": "2027-01-02T02:57Z",
+  "updated": "2027-01-02T03:05Z",
   "state": "ok",
   "last_public": "2026-12-31T23:30Z",
-  "hours_since_last_public": 27.5,
+  "hours_since_last_public": 27.6,
   "next_scheduled": "2027-01-02T17:00Z",
   "rule": "stale = no Short public in 36 h and none scheduled in the next 24 h: dispatch auto_short.yml"
  },
@@ -19,7 +19,6 @@
    "scripts": 5
   },
   "fixes": [
-   "queue: 9 scripts. Auto: topics/refill.py writes more at the next daily run.",
    "ALERT ready: only 2 Short(s) ready to post (1 days); the daily run is writing, drawing and reviewing more, free",
    "views: -78.5% (258 vs 1198 median views). Auto: ranking drops losing topics, experiments test one factor in 5.",
    "data: % watched not pulled. OWNER: one YouTube sign-in with the analytics permission.",
@@ -33,8 +32,8 @@
   "views_change_pct": -78.5,
   "ready_days": 1.0,
   "ready": [
-   "08-short-cow-four-stomachs.json",
-   "09-short-bat-echolocation.json"
+   "11-short-cow-four-stomachs.json",
+   "12-short-bat-echolocation.json"
   ]
  },
  "revenue": {

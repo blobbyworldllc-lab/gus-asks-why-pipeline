@@ -669,6 +669,24 @@
    "pattern": "ships",
    "why": "Heavy ship mechanics trigger strong visual engagement.",
    "by": "refill"
+  },
+  {
+   "id": "short-blunt-nosed-viper-strike",
+   "pattern": "weird animal defenses",
+   "why": "Viewers love extreme animal speed and sudden strike defense mechanisms.",
+   "by": "refill"
+  },
+  {
+   "id": "short-bombay-duck-defense",
+   "pattern": "weird animal defenses",
+   "why": "Viewers enjoy learning bizarre survival tricks used by unusual marine creatures.",
+   "by": "refill"
+  },
+  {
+   "id": "short-human-saliva-production",
+   "pattern": "body",
+   "why": "Surprising facts about everyday bodily functions hook curious viewers instantly.",
+   "by": "refill"
   }
  ],
  "blocked": [

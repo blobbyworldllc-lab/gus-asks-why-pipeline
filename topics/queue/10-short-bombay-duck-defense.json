@@ -1,0 +1,78 @@
+{
+ "title": "Why does the Bombay duck inflate when startled?",
+ "description": "Why does the Bombay duck inflate when startled?\nNew why, every day. #Shorts #ScienceFacts",
+ "tags": [
+  "why",
+  "science facts",
+  "weird animal defense"
+ ],
+ "lines": [
+  "Why does the Bombay duck puff up to 2 times its resting size when threatened by predatory fish?",
+  "How? It rapidly swallows surrounding water into its elastic stomach chamber, stretching its soft body outward.",
+  "Here's the trick. The sudden size increase makes it look far too large and dangerous to swallow whole.",
+  "It survives because bigger prey is harder to fit into a predator's mouth, forcing them to swim away."
+ ],
+ "subject": "weird animal defenses",
+ "why_views": "Viewers enjoy learning bizarre survival tricks used by unusual marine creatures.",
+ "facts": [
+  {
+   "claim": "Bombay duck body can expand up to 2 times its normal size",
+   "source": "https://en.wikipedia.org/wiki/Bombay_duck"
+  }
+ ],
+ "story": {
+  "setup": 0,
+  "problem": 0,
+  "build_up": [
+   1
+  ],
+  "key_action": 2,
+  "reveal": 2,
+  "number": 0,
+  "payoff": 3,
+  "loop": true
+ },
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "fish puffs up"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "water fills stomach"
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "too big to eat"
+  }
+ ],
+ "draw": {
+  "theme": "ocean",
+  "hook": {
+   "emoji": "🐟",
+   "question": "WHY DOES BOMBAY DUCK PUFF?"
+  },
+  "middle": {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "💧",
+     "label": "WATER"
+    },
+    {
+     "emoji": "🎈",
+     "label": "STRETCH"
+    }
+   ]
+  },
+  "payoff": {
+   "emoji": "🦈",
+   "answer": "TOO BIG FOR PREDATORS"
+  }
+ },
+ "stage_error": "ValueError: g_stage: scene 1: the narration says an action the picture doesn't act out (owner: what we say is what the animation does): 'swallows' in \"It rapidly swallows surrounding water into its elastic stomach chamber, stretching its soft body outward.\"",
+ "stage_tries": 1
+}

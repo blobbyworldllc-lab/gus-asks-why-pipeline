@@ -1,0 +1,185 @@
+{
+ "title": "Why does the human mouth produce 1 liter of spit daily?",
+ "description": "Why does the human mouth produce 1 liter of spit daily?\nNew why, every day. #Shorts #ScienceFacts",
+ "tags": [
+  "why",
+  "science facts",
+  "body"
+ ],
+ "lines": [
+  "Why does the human mouth continuously secrete up to 1 liter of watery saliva every single day?",
+  "How? Three major pairs of glands filter blood plasma, extracting water and digestive enzymes constantly.",
+  "Here's the trick. This moisture coats every morsel of food, softening it before it reaches the stomach.",
+  "Your body makes it so you can swallow dry food easily and protect your teeth from decay."
+ ],
+ "subject": "body",
+ "why_views": "Surprising facts about everyday bodily functions hook curious viewers instantly.",
+ "facts": [
+  {
+   "claim": "human body produces about 1 liter of saliva per day",
+   "source": "https://en.wikipedia.org/wiki/Salivary_gland"
+  }
+ ],
+ "story": {
+  "setup": 0,
+  "problem": 0,
+  "build_up": [
+   1
+  ],
+  "key_action": 2,
+  "reveal": 2,
+  "number": 0,
+  "payoff": 3,
+  "loop": true
+ },
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "mouth makes spit"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "glands filter plasma"
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "food softens right down"
+  }
+ ],
+ "draw": {
+  "theme": "lab",
+  "hook": {
+   "emoji": "👄",
+   "question": "WHY MAKE 1 LITER OF SPIT?"
+  },
+  "middle": {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "🩸",
+     "label": "BLOOD"
+    },
+    {
+     "emoji": "🧪",
+     "label": "GLANDS"
+    }
+   ]
+  },
+  "payoff": {
+   "emoji": "🍞",
+   "answer": "SOFTENS FOOD FOR SWALLOWING"
+  }
+ },
+ "stage": {
+  "theme": "lab",
+  "acting": true,
+  "hook": {
+   "beats": [
+    {
+     "do": "enter",
+     "id": "hero",
+     "emoji": "👄",
+     "x": 500,
+     "y": 860,
+     "size": 360,
+     "at": 0
+    },
+    {
+     "do": "tag",
+     "id": "hero",
+     "text": "Continuously",
+     "at": 0.4
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "wave",
+     "at": 1.2
+    }
+   ]
+  },
+  "middle": {
+   "beats": [
+    {
+     "do": "move",
+     "id": "hero",
+     "x": 420,
+     "y": 860,
+     "at": 0.6
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "think",
+     "at": 2.0
+    }
+   ]
+  },
+  "middle2": {
+   "beats": [
+    {
+     "do": "move",
+     "id": "hero",
+     "x": 580,
+     "y": 860,
+     "at": 0.6
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "cheer",
+     "at": 2.0
+    },
+    {
+     "do": "lunge",
+     "id": "hero",
+     "to": "hero",
+     "say": "trick"
+    }
+   ]
+  },
+  "payoff": {
+   "beats": [
+    {
+     "do": "note",
+     "text": "YOUR BODY",
+     "x": 540,
+     "y": 500,
+     "max_w": 460,
+     "size": 66,
+     "style": "answer",
+     "at": 0.5
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "cheer",
+     "at": 0.8
+    },
+    {
+     "do": "exit",
+     "id": "hero",
+     "at": 4.0
+    },
+    {
+     "do": "enter",
+     "id": "hero",
+     "emoji": "👄",
+     "x": 500,
+     "y": 860,
+     "size": 360,
+     "at": 4.6
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "cheer",
+     "say": "swallow"
+    }
+   ]
+  }
+ }
+}

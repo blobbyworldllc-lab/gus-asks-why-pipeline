@@ -1,13 +1,26 @@
 {
  "updated": "2027-01-02",
  "pages": [
+  "Template:Did you know (9)",
   "Wikipedia:Recent additions (0)",
   "Wikipedia:Unusual articles (4388)"
  ],
- "found": 4388,
+ "found": 4397,
  "newly_checked": 40,
- "verified": 26,
+ "verified": 45,
  "candidates": [
+  {
+   "hook": "the history of Paraguay has seen the country at war with every one of its neighbors?",
+   "article": "History of Paraguay",
+   "found_in": "Wikipedia Did you know",
+   "url": "https://en.wikipedia.org/wiki/History_of_Paraguay",
+   "source": "https://books.google.com/books?id=nP9SAAAAcAAJ",
+   "word_share": 1.0,
+   "checked": "2027-01-02",
+   "subject": "history",
+   "family": "other",
+   "score": 1.03
+  },
   {
    "hook": "A naturally occurring plume of saltwater that is blood red thanks to its high iron oxide content.",
    "article": "Blood Falls",
@@ -19,6 +32,18 @@
    "subject": "body",
    "family": "other",
    "score": 0.55
+  },
+  {
+   "hook": "A massive complex of tunnels underneath Beijing, built in the Cold War as a nuclear bomb shelter, fitted with facilities such as schools, clinics, factories and even an ice rink.",
+   "article": "Underground City (Beijing)",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Underground_City_(Beijing)",
+   "source": "https://geohack.toolforge.org/geohack.php?pagename=Underground_City_(Beijing)&params=39.899885_N_116.406122_E_",
+   "word_share": 0.77,
+   "checked": "2027-01-02",
+   "subject": "everyday things",
+   "family": "other",
+   "score": 0.33
   },
   {
    "hook": "A lake in northwestern Cameroon that released gas in 1986, killing 1,746 people. One of three known gassy lakes, the others being Lake Monoun and Lake Kivu.",
@@ -33,6 +58,30 @@
    "score": 0.26
   },
   {
+   "hook": "A short-lived Soviet research station in Antarctica that is now completely covered by snow – save for a small bust of Vladimir Lenin peeking out the ground.",
+   "article": "Pole of Inaccessibility research station",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Pole_of_Inaccessibility_research_station",
+   "source": "https://hdl.handle.net/1811%2F38761",
+   "word_share": 0.62,
+   "checked": "2027-01-02",
+   "subject": "everyday things",
+   "family": "weather_space",
+   "score": 0.07
+  },
+  {
+   "hook": "An island where cats outnumber humans 36:1. Weirdly not the only cat island in Japan (see Tashirojima).",
+   "article": "Aoshima, Ehime",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Aoshima,_Ehime",
+   "source": "https://www.theatlantic.com/photo/2015/03/a-visit-to-aoshima-a-cat-island-in-japan/386647/",
+   "word_share": 0.83,
+   "checked": "2027-01-02",
+   "subject": "animals",
+   "family": "animal_other",
+   "score": -0.01
+  },
+  {
    "hook": "An \"island\" located at exactly 0°N and 0°E.",
    "article": "Null Island",
    "found_in": "Wikipedia Unusual articles",
@@ -43,6 +92,78 @@
    "subject": "places",
    "family": "other",
    "score": -0.31
+  },
+  {
+   "hook": "A flaming, 70 m (230 ft) wide, 30 m (98 ft) deep crater in the middle of the Karakum Desert, on fire since 1971.",
+   "article": "Darvaza gas crater",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Darvaza_gas_crater",
+   "source": "https://www.bbc.com/reel/video/p08vxl52/how-the-soviets-accidentally-discovered-the-gates-of-hell-",
+   "word_share": 0.83,
+   "checked": "2027-01-02",
+   "subject": "places",
+   "family": "other",
+   "score": -0.31
+  },
+  {
+   "hook": "A lesser-known island in the Indian Ocean, subject of the April 1, 1977 Guardian.",
+   "article": "San Serriffe",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/San_Serriffe",
+   "source": "https://www.theguardian.com/crosswords/cryptic/24662",
+   "word_share": 0.86,
+   "checked": "2027-01-02",
+   "subject": "places",
+   "family": "other",
+   "score": -0.31
+  },
+  {
+   "hook": "The Communist Chinese government elects delegates to represent an island it has never owned or controlled.",
+   "article": "Taiwan (People's Republic of China province)",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Taiwan_(People's_Republic_of_China_province)",
+   "source": "https://books.google.com/books?id=J6lzCgAAQBAJ&pg=PA68",
+   "word_share": 0.8,
+   "checked": "2027-01-02",
+   "subject": "places",
+   "family": "other",
+   "score": -0.31
+  },
+  {
+   "hook": "A small island and external territory of Australia close to Indonesia that is mainly known for having up to 100 million crabs migrate to spawn there every year.",
+   "article": "Christmas Island",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Christmas_Island",
+   "source": "https://www.christmas.net.au/experiences/beaches.html",
+   "word_share": 1.0,
+   "checked": "2027-01-02",
+   "subject": "animals",
+   "family": "other",
+   "score": -0.47
+  },
+  {
+   "hook": "Bế Văn Đàn used his body to support a comrade's machine gun and instructed him to \"fire at will\"?",
+   "article": "Bế Văn Đàn",
+   "found_in": "Wikipedia Did you know",
+   "url": "https://en.wikipedia.org/wiki/Bế_Văn_Đàn",
+   "source": "https://nvsk.vnanet.vn/be-van-dan-6884.vna",
+   "word_share": 1.0,
+   "checked": "2027-01-02",
+   "subject": "inventions",
+   "family": "other",
+   "score": -0.73
+  },
+  {
+   "hook": "That's not a giant robot looming in Bangkok; it's just a bank's headquarters.",
+   "article": "Robot Building",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Robot_Building",
+   "source": "https://books.google.com/books?id=1SSWwAtgkB8C&pg=PA197&sig=SUp5lvq2gUbYKvVeqCnY5UvtvsE#PPA197,M1",
+   "word_share": 0.6,
+   "checked": "2027-01-02",
+   "subject": "inventions",
+   "family": "other",
+   "score": -0.73
   },
   {
    "hook": "Like islands, but they don't exist.",
@@ -81,6 +202,30 @@
    "score": -0.81
   },
   {
+   "hook": "An erotic-themed sculpture park on Jeju Island in South Korea.",
+   "article": "Love Land (South Korea)",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Love_Land_(South_Korea)",
+   "source": "https://maps.google.com/maps?q=680-26,+Jeju-si,+Jeju,+Corea+del+Sur&hl=es&ll=33.451903,126.490263&spn=0.003827,0.008256&sll=33.397626,126.563187&sspn=0.490135,1.056747&oq=680-26&t=h&gl=es&hq=680-26,+Jeju-si,+Jeju,+Corea+del+Sur&z=18",
+   "word_share": 1.0,
+   "checked": "2027-01-02",
+   "subject": "places",
+   "family": "other",
+   "score": -0.81
+  },
+  {
+   "hook": "A small lake in the Himalayas known for mysteriously having hundreds of ancient human skeletons along its edges.",
+   "article": "Roopkund",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Roopkund",
+   "source": "https://www.isba8.de/fileadmin/congress/media/isba2018/druckelemente/ISBA2018%20Programm.pdf",
+   "word_share": 0.67,
+   "checked": "2027-01-02",
+   "subject": "places",
+   "family": "other",
+   "score": -0.81
+  },
+  {
    "hook": "A beach on the Southern African coast, near an urban residential area, known for being home to a colony of several thousand penguins.",
    "article": "Boulders Beach",
    "found_in": "Wikipedia Unusual articles",
@@ -105,6 +250,54 @@
    "score": -0.97
   },
   {
+   "hook": "a sanctuary in the Ligurian Sea has one of the highest densities of whales and dolphins in the Mediterranean?",
+   "article": "Ligurian Sea Cetacean Sanctuary",
+   "found_in": "Wikipedia Did you know",
+   "url": "https://en.wikipedia.org/wiki/Ligurian_Sea_Cetacean_Sanctuary",
+   "source": "https://pelagos-sanctuary.org/download/175/resoconto-attivita/10060/pelagos_resoconto-attivita-2016.pdf",
+   "word_share": 1.0,
+   "checked": "2027-01-02",
+   "subject": "animals",
+   "family": "other",
+   "score": -0.97
+  },
+  {
+   "hook": "The Bermuda Triangle of birds.",
+   "article": "Jatinga",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Jatinga",
+   "source": "https://geohack.toolforge.org/geohack.php?pagename=Jatinga&params=25.1149_N_92.9437_E_",
+   "word_share": 1.0,
+   "checked": "2027-01-02",
+   "subject": "animals",
+   "family": "other",
+   "score": -0.97
+  },
+  {
+   "hook": "Mimetic architecture in Hyderabad: a building shaped like a humongous fish.",
+   "article": "National Fisheries Development Board building",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/National_Fisheries_Development_Board_building",
+   "source": "https://www.cnn.com/style/article/mimetic-architecture-osm/index.html",
+   "word_share": 0.67,
+   "checked": "2027-01-02",
+   "subject": "animals",
+   "family": "animal_other",
+   "score": -1.01
+  },
+  {
+   "hook": "A Chinese temple most notable for having living snakes within its compounds. It also has a snake breeding area.",
+   "article": "Snake Temple",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Snake_Temple",
+   "source": "https://www.tripsavvy.com/a-tour-of-the-snake-temple-1629643",
+   "word_share": 0.67,
+   "checked": "2027-01-02",
+   "subject": "animals",
+   "family": "animal_other",
+   "score": -1.01
+  },
+  {
    "hook": "A region surrounding a volcano in Ethiopia, known for its alien-looking bright colours, and populated by vast salt plains and extremely hot acidic sulfur-emitting hot springs that, according to some studies, lack even the smallest microbes. There is a now-abandoned town of the same name nearby, which formerly held the record of the hottest inhabited place on Earth.",
    "article": "Dallol (hydrothermal system)",
    "found_in": "Wikipedia Unusual articles",
@@ -127,6 +320,42 @@
    "subject": "places",
    "family": "other",
    "score": -1.31
+  },
+  {
+   "hook": "A small island in the Bay of Bengal, known for being inhabited by a virtually uncontacted isolationist tribe who attack all outsiders who attempt to land on their island. The Indian government leaves them alone, outlawing all travel to the island – although that hasn't stopped some foolish travellers from trying.",
+   "article": "North Sentinel Island",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/North_Sentinel_Island",
+   "source": "https://books.google.com/books?id=OuGgAAAAMAAJ&pg=PA257",
+   "word_share": 0.76,
+   "checked": "2027-01-02",
+   "subject": "places",
+   "family": "other",
+   "score": -1.31
+  },
+  {
+   "hook": "An entire island that is considered a kami in the Shinto religion, and is continuously inhabited by lone Shinto priests who spend ten-day shifts guarding the shrine on the island. Women are prohibited due to their menstruation, as blood is considered impure in Shinto.",
+   "article": "Okinoshima (Fukuoka)",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Okinoshima_(Fukuoka)",
+   "source": "https://viaf.org/viaf/256606521",
+   "word_share": 0.88,
+   "checked": "2027-01-02",
+   "subject": "places",
+   "family": "other",
+   "score": -1.31
+  },
+  {
+   "hook": "A massive legged arch built in the capital of Turkmenistan by its eccentric former dictator to commemorate the fact that Turkmenistan is officially neutral. Also used to feature a gold-plated statue of him on top that constantly rotated so that it always faced the sun.",
+   "article": "Neutrality Monument",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Neutrality_Monument",
+   "source": "https://www.bbc.co.uk/news/world-asia-pacific-11095257",
+   "word_share": 0.61,
+   "checked": "2027-01-02",
+   "subject": "space",
+   "family": "weather_space",
+   "score": -1.47
   },
   {
    "hook": "A Yemeni island that is geographically part of Africa, and is known as \"the most alien-looking place on Earth\" due to its strange flora. This includes the \"dragon blood tree\" and a tree which produces cucumbers.",
@@ -374,6 +603,177 @@
    "url": "https://en.wikipedia.org/wiki/McMurdo_Dry_Valleys",
    "source": "https://climatemodeling.science.energy.gov/sites/default/files/highlights/original-article/Hoffman,%20Fountain,%20Liston%20-%202014%20-%20Journal%20of%20Glaciology.pdf",
    "word_share": 0.78,
+   "checked": "2027-01-02"
+  },
+  {
+   "hook": "the history of Paraguay has seen the country at war with every one of its neighbors?",
+   "article": "History of Paraguay",
+   "found_in": "Wikipedia Did you know",
+   "url": "https://en.wikipedia.org/wiki/History_of_Paraguay",
+   "source": "https://books.google.com/books?id=nP9SAAAAcAAJ",
+   "word_share": 1.0,
+   "checked": "2027-01-02"
+  },
+  {
+   "hook": "a sanctuary in the Ligurian Sea has one of the highest densities of whales and dolphins in the Mediterranean?",
+   "article": "Ligurian Sea Cetacean Sanctuary",
+   "found_in": "Wikipedia Did you know",
+   "url": "https://en.wikipedia.org/wiki/Ligurian_Sea_Cetacean_Sanctuary",
+   "source": "https://pelagos-sanctuary.org/download/175/resoconto-attivita/10060/pelagos_resoconto-attivita-2016.pdf",
+   "word_share": 1.0,
+   "checked": "2027-01-02"
+  },
+  {
+   "hook": "Bế Văn Đàn used his body to support a comrade's machine gun and instructed him to \"fire at will\"?",
+   "article": "Bế Văn Đàn",
+   "found_in": "Wikipedia Did you know",
+   "url": "https://en.wikipedia.org/wiki/Bế_Văn_Đàn",
+   "source": "https://nvsk.vnanet.vn/be-van-dan-6884.vna",
+   "word_share": 1.0,
+   "checked": "2027-01-02"
+  },
+  {
+   "hook": "A short-lived Soviet research station in Antarctica that is now completely covered by snow – save for a small bust of Vladimir Lenin peeking out the ground.",
+   "article": "Pole of Inaccessibility research station",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Pole_of_Inaccessibility_research_station",
+   "source": "https://hdl.handle.net/1811%2F38761",
+   "word_share": 0.62,
+   "checked": "2027-01-02"
+  },
+  {
+   "hook": "An island where cats outnumber humans 36:1. Weirdly not the only cat island in Japan (see Tashirojima).",
+   "article": "Aoshima, Ehime",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Aoshima,_Ehime",
+   "source": "https://www.theatlantic.com/photo/2015/03/a-visit-to-aoshima-a-cat-island-in-japan/386647/",
+   "word_share": 0.83,
+   "checked": "2027-01-02"
+  },
+  {
+   "hook": "A small island and external territory of Australia close to Indonesia that is mainly known for having up to 100 million crabs migrate to spawn there every year.",
+   "article": "Christmas Island",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Christmas_Island",
+   "source": "https://www.christmas.net.au/experiences/beaches.html",
+   "word_share": 1.0,
+   "checked": "2027-01-02"
+  },
+  {
+   "hook": "A flaming, 70 m (230 ft) wide, 30 m (98 ft) deep crater in the middle of the Karakum Desert, on fire since 1971.",
+   "article": "Darvaza gas crater",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Darvaza_gas_crater",
+   "source": "https://www.bbc.com/reel/video/p08vxl52/how-the-soviets-accidentally-discovered-the-gates-of-hell-",
+   "word_share": 0.83,
+   "checked": "2027-01-02"
+  },
+  {
+   "hook": "The Bermuda Triangle of birds.",
+   "article": "Jatinga",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Jatinga",
+   "source": "https://geohack.toolforge.org/geohack.php?pagename=Jatinga&params=25.1149_N_92.9437_E_",
+   "word_share": 1.0,
+   "checked": "2027-01-02"
+  },
+  {
+   "hook": "An erotic-themed sculpture park on Jeju Island in South Korea.",
+   "article": "Love Land (South Korea)",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Love_Land_(South_Korea)",
+   "source": "https://maps.google.com/maps?q=680-26,+Jeju-si,+Jeju,+Corea+del+Sur&hl=es&ll=33.451903,126.490263&spn=0.003827,0.008256&sll=33.397626,126.563187&sspn=0.490135,1.056747&oq=680-26&t=h&gl=es&hq=680-26,+Jeju-si,+Jeju,+Corea+del+Sur&z=18",
+   "word_share": 1.0,
+   "checked": "2027-01-02"
+  },
+  {
+   "hook": "Mimetic architecture in Hyderabad: a building shaped like a humongous fish.",
+   "article": "National Fisheries Development Board building",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/National_Fisheries_Development_Board_building",
+   "source": "https://www.cnn.com/style/article/mimetic-architecture-osm/index.html",
+   "word_share": 0.67,
+   "checked": "2027-01-02"
+  },
+  {
+   "hook": "A small island in the Bay of Bengal, known for being inhabited by a virtually uncontacted isolationist tribe who attack all outsiders who attempt to land on their island. The Indian government leaves them alone, outlawing all travel to the island – although that hasn't stopped some foolish travellers from trying.",
+   "article": "North Sentinel Island",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/North_Sentinel_Island",
+   "source": "https://books.google.com/books?id=OuGgAAAAMAAJ&pg=PA257",
+   "word_share": 0.76,
+   "checked": "2027-01-02"
+  },
+  {
+   "hook": "A massive legged arch built in the capital of Turkmenistan by its eccentric former dictator to commemorate the fact that Turkmenistan is officially neutral. Also used to feature a gold-plated statue of him on top that constantly rotated so that it always faced the sun.",
+   "article": "Neutrality Monument",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Neutrality_Monument",
+   "source": "https://www.bbc.co.uk/news/world-asia-pacific-11095257",
+   "word_share": 0.61,
+   "checked": "2027-01-02"
+  },
+  {
+   "hook": "An entire island that is considered a kami in the Shinto religion, and is continuously inhabited by lone Shinto priests who spend ten-day shifts guarding the shrine on the island. Women are prohibited due to their menstruation, as blood is considered impure in Shinto.",
+   "article": "Okinoshima (Fukuoka)",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Okinoshima_(Fukuoka)",
+   "source": "https://viaf.org/viaf/256606521",
+   "word_share": 0.88,
+   "checked": "2027-01-02"
+  },
+  {
+   "hook": "That's not a giant robot looming in Bangkok; it's just a bank's headquarters.",
+   "article": "Robot Building",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Robot_Building",
+   "source": "https://books.google.com/books?id=1SSWwAtgkB8C&pg=PA197&sig=SUp5lvq2gUbYKvVeqCnY5UvtvsE#PPA197,M1",
+   "word_share": 0.6,
+   "checked": "2027-01-02"
+  },
+  {
+   "hook": "A small lake in the Himalayas known for mysteriously having hundreds of ancient human skeletons along its edges.",
+   "article": "Roopkund",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Roopkund",
+   "source": "https://www.isba8.de/fileadmin/congress/media/isba2018/druckelemente/ISBA2018%20Programm.pdf",
+   "word_share": 0.67,
+   "checked": "2027-01-02"
+  },
+  {
+   "hook": "A lesser-known island in the Indian Ocean, subject of the April 1, 1977 Guardian.",
+   "article": "San Serriffe",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/San_Serriffe",
+   "source": "https://www.theguardian.com/crosswords/cryptic/24662",
+   "word_share": 0.86,
+   "checked": "2027-01-02"
+  },
+  {
+   "hook": "A Chinese temple most notable for having living snakes within its compounds. It also has a snake breeding area.",
+   "article": "Snake Temple",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Snake_Temple",
+   "source": "https://www.tripsavvy.com/a-tour-of-the-snake-temple-1629643",
+   "word_share": 0.67,
+   "checked": "2027-01-02"
+  },
+  {
+   "hook": "The Communist Chinese government elects delegates to represent an island it has never owned or controlled.",
+   "article": "Taiwan (People's Republic of China province)",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Taiwan_(People's_Republic_of_China_province)",
+   "source": "https://books.google.com/books?id=J6lzCgAAQBAJ&pg=PA68",
+   "word_share": 0.8,
+   "checked": "2027-01-02"
+  },
+  {
+   "hook": "A massive complex of tunnels underneath Beijing, built in the Cold War as a nuclear bomb shelter, fitted with facilities such as schools, clinics, factories and even an ice rink.",
+   "article": "Underground City (Beijing)",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Underground_City_(Beijing)",
+   "source": "https://geohack.toolforge.org/geohack.php?pagename=Underground_City_(Beijing)&params=39.899885_N_116.406122_E_",
+   "word_share": 0.77,
    "checked": "2027-01-02"
   }
  ]
