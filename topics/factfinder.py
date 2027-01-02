@@ -3,7 +3,7 @@ finders like encyclopedia, whatever open sources are available that can find the
 
 Free and daily, no Claude, no key: called by topics/refill.py before the writer. Writes topics/fact_candidates.json.
 1. Find (from the rendered pages, so hooks kept in templates and subpages count): Wikipedia's "Did you know" hooks (editors pick the most surprising new fact of an article, each hook
-   must be cited there; the live page and the last 3 monthly archives) and Wikipedia's "Unusual articles" list.
+   must be cited there; the Main Page set and Recent additions) and Wikipedia's "Unusual articles" list.
    Both through the free MediaWiki API (en.wikipedia.org/w/api.php), no login.
 2. Check against a second source: the article itself. Its plain text must contain every number in the hook and
    at least 60% of the hook's content words; and the article must list at least one outside reference
@@ -33,6 +33,7 @@ API = "https://en.wikipedia.org/w/api.php"
 WIKI = "https://en.wikipedia.org/wiki/"
 UA = "GusAsksWhyFactFinder/1.0 (https://github.com/blobbyworldllc-lab/gus-asks-why-pipeline)"
 DYK_PAGE, UNUSUAL_PAGE = "Wikipedia:Recent additions", "Wikipedia:Unusual articles"
+DYK_NOW = "Template:Did you know"          # the set on the Main Page right now
 MAX_CHECKS, TOP, HINT_N, WORD_SHARE = 40, 30, 6, 0.6
 STOP = set("""about above after again against because been before being below between both could doing during
 each every from further have having here into itself more most other ought over same should some such than that
@@ -108,11 +109,12 @@ def parse_dyk_html(page: str) -> list[dict]:
     out = []
     for li in re.findall(r"<li[^>]*>(.*?)</li>", page, flags=re.S):
         text = _strip_html(li)
-        if not re.match(r"\.\.\.\s*that\b", text):
+        m = re.match(r"\W{0,4}(?:\.\.\.|\u2026)\s*that\b", text)
+        if not m:
             continue
         bold = (re.search(r"<b>\s*(?:<i>)?\s*<a [^>]*title=\"([^\"#]+)\"", li)
                 or re.search(r"<a [^>]*title=\"([^\"#]+)\"", li))
-        hook = re.sub(r"^\.\.\.\s*that\s+", "", text).rstrip(" ?") + "?"
+        hook = text[m.end():].strip().rstrip(" ?") + "?"
         if bold and 20 <= len(hook) <= 260:
             out.append({"hook": hook, "article": bold.group(1).strip(), "found_in": "Wikipedia Did you know"})
     return out
@@ -144,30 +146,25 @@ def _page(page: str, fetch=None) -> tuple[str, str]:
     return txt, wt
 
 
-def months(today: dt.date, n: int = 3) -> list[str]:
-    out, d = [], today.replace(day=1)
-    for _ in range(n):
-        d = (d - dt.timedelta(days=1)).replace(day=1)
-        out.append(f"{DYK_PAGE}/{d.year}/{d.strftime('%B')}")
-    return out
-
-
 def find(today: dt.date, fetch=None) -> tuple[list[dict], list[str]]:
     """Hooks from the rendered pages (Wikipedia builds both from templates and subpages), wikitext as a fallback."""
     found, checked = [], []
-    for page, html_p, wt_p in [(p, parse_dyk_html, parse_dyk) for p in [DYK_PAGE] + months(today)] + \
+    for page, html_p, wt_p in [(p, parse_dyk_html, parse_dyk) for p in (DYK_NOW, DYK_PAGE)] + \
                               [(UNUSUAL_PAGE, parse_unusual_html, parse_unusual)]:
         try:
             txt, wt = _page(page, fetch)
             got = html_p(txt) or wt_p(wt)
+            if not got:                                     # say what the page looked like, so a format change is seen
+                i = txt.find("that")
+                print(f"factfinder: {page} gave 0 hooks; sample: {re.sub(chr(10), ' ', txt[max(0, i - 120):i + 60])!r}")
             found += got
             checked.append(f"{page} ({len(got)})")
         except Exception as e:                              # noqa: BLE001 a missing archive month is normal
             print(f"factfinder: {page} skipped ({str(e)[:80]})")
     seen, out = set(), []
     for c in found:
-        if c["hook"] not in seen:
-            seen.add(c["hook"]); out.append(c)
+        if c["hook"].lower() not in seen:
+            seen.add(c["hook"].lower()); out.append(c)
     return out, checked
 
 
@@ -215,6 +212,13 @@ def hook_score(hook: str) -> float:
     return s
 
 
+def subject_of(hook: str) -> str:
+    import prior
+    import rank
+    animal = re.search(dict(prior.FAMILIES)["animal_other"], hook.lower())   # rank's word list misses lizards
+    return rank.refine("animals" if animal else rank.classify(hook), hook)
+
+
 def rank_candidates(cands: list[dict], learned: dict | None = None, known: list | None = None) -> list[dict]:
     import learn
     import prior
@@ -224,8 +228,7 @@ def rank_candidates(cands: list[dict], learned: dict | None = None, known: list 
     tab = learned.get("effects", {})
     out = []
     for c in cands:
-        animal = re.search(dict(prior.FAMILIES)["animal_other"], c["hook"].lower())   # rank's word list misses lizards
-        subj = rank.refine("animals" if animal else rank.classify(c["hook"]), c["hook"])
+        subj = subject_of(c["hook"])
         if subj == "other":
             continue
         fam = prior.family(c["hook"])
@@ -253,8 +256,8 @@ def run(today: dt.date | None = None, fetch=None, known=None) -> dict:
     found, pages = find(today, fetch)
     checked, n = list(old.values()), 0
     for c in found:
-        if c["hook"] in old or n >= MAX_CHECKS:
-            continue
+        if c["hook"] in old or n >= MAX_CHECKS or subject_of(c["hook"]) == "other":
+            continue                                        # a footballer or a building: not worth a check
         n += 1
         try:
             v = verify(c, fetch)
@@ -275,7 +278,7 @@ def run(today: dt.date | None = None, fetch=None, known=None) -> dict:
 
 def writer_hint(data: dict | None = None) -> str:
     data = data if data is not None else (json.loads(OUT.read_text()) if OUT.exists() else {})
-    top = data.get("candidates", [])[:HINT_N]
+    top = [c for c in data.get("candidates", []) if c.get("score", 0) > 0][:HINT_N]   # only what our numbers back
     if not top:
         return ""
     lines = [f"- {c['hook']} (subject: {c['subject']}; checked in {c['url']}; cite {c['source']})" for c in top]
