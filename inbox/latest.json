@@ -1,71 +1,176 @@
 {
- "title": "Why Does an Octopus Squirt Ink?",
- "description": "No shell, no bones, and a hungry seal diving at it. So the octopus blasts a cloud of ink and a fake octopus made of ink, then jets away.\nOh, and it has 3 hearts.\n#Shorts #Why #octopus #animalfacts\n\nFrom our full film, 10 Wild Animal Weapons: https://www.youtube.com/watch?v=_E6Uf1nRtbo",
+ "title": "How do bats fly in total darkness?",
+ "description": "A single bat can catch up to 1,000 insects in an hour using echolocation. How do bats fly in total darkness?\nNew why, every day. #Shorts #ScienceFacts",
  "tags": [
-  "octopus",
-  "animal facts",
-  "Shorts"
+  "why",
+  "science facts"
  ],
  "lines": [
-  "Why does an octopus squirt ink? It has no shell and no bones. Basically, it's a soft snack with arms.",
-  "And a hungry seal just spotted it. The seal dives straight at the octopus.",
-  "So the octopus squeezes a sac of black ink and blasts it out through its funnel.",
-  "The ink spreads into a dark cloud, and some comes out as a thick blob about the size of the octopus itself: a fake octopus!",
-  "The seal bites the fake, while the real octopus jets away. Oh, and get this: it has 3 hearts, and one of them stops beating, right then. That's why it squirts ink: the seal grabs a cloud."
+  "How do bats fly in total darkness and still catch 1,000 tiny insects?",
+  "How? A bat sends out high squeaks and listens for echoes bouncing back.",
+  "It works because each echo tells the bat exactly where a moth is.",
+  "So the bat sees with sound, and dinner never escapes."
  ],
+ "subject": "animals",
+ "why_views": "proven why/how shape, reserve bank",
  "facts": [
   {
-   "claim": "Octopuses shoot ink through their funnel; mixed with mucus it forms a dark cloud or a thick blob, a smoke-screen or decoy; octopuses have three hearts.",
-   "source": "https://en.wikipedia.org/wiki/Octopus"
-  },
-  {
-   "claim": "Some ink clouds (pseudomorphs, 'false bodies') are roughly the same volume as the octopus and look like it; predators attack them by mistake while the octopus jets away.",
-   "source": "https://en.wikipedia.org/wiki/Cephalopod_ink"
-  },
-  {
-   "claim": "The octopus's systemic heart stops while it swims by jet propulsion.",
-   "source": "https://en.wikipedia.org/wiki/Octopus"
+   "claim": "A single bat can catch up to 1,000 insects in an hour using echolocation.",
+   "source": "https://www.bats.org.uk/about-bats/why-bats-matter"
   }
  ],
- "slot": "18:30",
- "film_cut": "media/film_cuts/octopus-ink.mp4",
- "film": "2027-01-03-animal-weapons",
- "film_chapter": "08-octopus.json",
- "note": "Cut from the posted film, never drawn again (owner 2026-12-30)",
- "narrator": {
-  "tts": "kokoro",
-  "voice": "af_heart"
+ "story": {
+  "setup": 0,
+  "problem": 0,
+  "build_up": [
+   1
+  ],
+  "key_action": 2,
+  "reveal": 2,
+  "number": 0,
+  "payoff": 3,
+  "loop": true
  },
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": ""
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": ""
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": ""
+  }
+ ],
  "draw": {
-  "theme": "ocean",
+  "theme": "night",
   "hook": {
-   "emoji": "🐙",
-   "question": "WHY DOES IT SQUIRT INK?"
+   "emoji": "🦇",
+   "question": "How do bats fly in total darkness?"
   },
   "middle": {
-   "painter": "g_chain",
-   "steps": [
+   "painter": "g_labels",
+   "emoji": "🦇",
+   "labels": [
+    "How do bats fly in total darkness?"
+   ]
+  },
+  "payoff": {
+   "emoji": "🦇",
+   "answer": "So the bat sees with sound, and dinner never escapes."
+  }
+ },
+ "reserve_seed": "short-bat-echolocation",
+ "stage": {
+  "theme": "night",
+  "acting": true,
+  "hook": {
+   "beats": [
     {
-     "emoji": "🦭",
-     "label": "HUNGRY SEAL ATTACKS"
+     "do": "enter",
+     "id": "hero",
+     "emoji": "🦇",
+     "x": 460,
+     "y": 820,
+     "size": 380,
+     "at": 0
     },
     {
-     "emoji": "🖤",
-     "label": "BLASTS BLACK INK"
+     "do": "tag",
+     "id": "hero",
+     "text": "Darkne",
+     "at": 0.4
     },
     {
-     "emoji": "🎭",
-     "label": "MAKES A FAKE DECOY"
+     "do": "act",
+     "id": "hero",
+     "pose": "wave",
+     "at": 1.2
+    }
+   ]
+  },
+  "middle": {
+   "beats": [
+    {
+     "do": "move",
+     "id": "hero",
+     "x": 340,
+     "y": 820,
+     "at": 0.6
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "think",
+     "at": 2.0
+    }
+   ]
+  },
+  "middle2": {
+   "beats": [
+    {
+     "do": "move",
+     "id": "hero",
+     "x": 620,
+     "y": 820,
+     "at": 0.6
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "cheer",
+     "at": 2.0
+    },
+    {
+     "do": "lunge",
+     "id": "hero",
+     "to": "hero",
+     "say": "because"
     }
    ]
   },
   "payoff": {
-   "emoji": "☁️",
-   "answer": "THE SEAL GRABS A CLOUD"
+   "beats": [
+    {
+     "do": "note",
+     "text": "SO THE BAT",
+     "x": 460,
+     "y": 1080,
+     "style": "answer",
+     "at": 0.5
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "cheer",
+     "at": 0.8
+    },
+    {
+     "do": "exit",
+     "id": "hero",
+     "at": 4.0
+    },
+    {
+     "do": "enter",
+     "id": "hero",
+     "emoji": "🦇",
+     "x": 460,
+     "y": 820,
+     "size": 380,
+     "at": 4.6
+    }
+   ]
   }
  },
- "id": "octopus-ink-2026-12-31-1830",
- "date": "2026-12-31",
+ "id": "short-bat-echolocation-2027-01-02-1830",
+ "date": "2027-01-02",
  "publish_time_et": "18:30",
- "queue_file": "00a-octopus-ink.json"
+ "queue_file": "97-short-bat-echolocation.json",
+ "engine": "code"
 }

@@ -54,7 +54,19 @@
  "draw": {
   "theme": "night",
   "hook": {
-   "emoji": "\ud83e\udd87"
+   "emoji": "\ud83e\udd87",
+   "question": "How do bats fly in total darkness?"
+  },
+  "middle": {
+   "painter": "g_labels",
+   "emoji": "\ud83e\udd87",
+   "labels": [
+    "How do bats fly in total darkness?"
+   ]
+  },
+  "payoff": {
+   "emoji": "\ud83e\udd87",
+   "answer": "So the bat sees with sound, and dinner never escapes."
   }
  },
  "reserve_seed": "short-bat-echolocation",
@@ -162,5 +174,5 @@
  "id": "short-bat-echolocation-2027-01-02-1830",
  "date": "2027-01-02",
  "publish_time_et": "18:30",
- "queue_file": "04-short-bat-echolocation.json"
+ "queue_file": "97-short-bat-echolocation.json"
 }

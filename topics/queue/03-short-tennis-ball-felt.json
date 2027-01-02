@@ -73,6 +73,6 @@
    "answer": "FELT SLOWS FLIGHT THROUGH AIR"
   }
  },
- "stage_error": "LAYOUT PROBLEM: layout check failed in scene 3:g_stage at t=0.78s (video 14.00s): hero 🎾 [449,648-792,991] overlaps note 'IT FLIES STRAIGHT' [232,948-688,1193]; tag 'Feature' [455,1017-709,1091] overlaps note 'IT FLIES STRAIGHT' [232,948-688,1193]",
- "stage_tries": 1
+ "stage_error": "LAYOUT PROBLEM: layout check failed in scene 3:g_stage at t=0.78s (video 14.00s): hero 🎾 [449,648-792,991] overlaps note 'IT FLIES STRAIGHT' [244,948-676,1193]; tag 'Feature' [467,1017-697,1091] overlaps note 'IT FLIES STRAIGHT' [244,948-676,1193]",
+ "stage_tries": 3
 }

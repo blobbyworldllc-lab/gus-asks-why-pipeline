@@ -77,8 +77,8 @@
    "answer": "BLOOD VESSELS SUPPLY NUTRIENTS"
   }
  },
- "stage_error": "LAYOUT PROBLEM: layout check failed in scene 3:g_stage at t=0.82s (video 17.30s): hero 💅 [449,649-791,991] overlaps note 'IT WORKS BECAUSE' [234,948-686,1192]; tag 'Fingernail' [426,1017-738,1091] overlaps note 'IT WORKS BECAUSE' [234,948-686,1192]",
- "stage_tries": 7,
+ "stage_error": "LAYOUT PROBLEM: layout check failed in scene 3:g_stage at t=0.82s (video 17.30s): hero 💅 [449,649-791,991] overlaps note 'IT WORKS BECAUSE' [249,948-671,1192]; tag 'Fingernail' [440,1017-724,1091] overlaps note 'IT WORKS BECAUSE' [249,948-671,1192]",
+ "stage_tries": 9,
  "narrator": {
   "tts": "kokoro",
   "voice": "af_heart"

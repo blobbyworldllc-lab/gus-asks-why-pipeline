@@ -69,6 +69,6 @@
    "answer": "FINAL DIGIT CHECKS ERRORS"
   }
  },
- "stage_error": "LAYOUT PROBLEM: layout check failed in scene 3:g_stage at t=0.81s (video 13.70s): hero 💳 [449,648-792,991] overlaps note 'IT PROCESSES SECURELY' [232,971-688,1172]; tag 'Display' [460,1017-704,1091] overlaps note 'IT PROCESSES SECURELY' [232,971-688,1172]",
- "stage_tries": 1
+ "stage_error": "LAYOUT PROBLEM: layout check failed in scene 3:g_stage at t=0.81s (video 13.70s): hero 💳 [449,648-792,991] overlaps note 'IT PROCESSES SECURELY' [233,965-687,1177]; tag 'Display' [470,1017-694,1091] overlaps note 'IT PROCESSES SECURELY' [233,965-687,1177]",
+ "stage_tries": 3
 }

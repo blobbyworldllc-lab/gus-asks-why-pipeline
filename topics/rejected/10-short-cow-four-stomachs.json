@@ -1,0 +1,166 @@
+{
+ "title": "Why do cows have 4 stomachs?",
+ "description": "Cattle have a 4-chambered stomach: rumen, reticulum, omasum and abomasum. Why do cows have 4 stomachs?\nNew why, every day. #Shorts #ScienceFacts",
+ "tags": [
+  "why",
+  "science facts"
+ ],
+ "lines": [
+  "Why do cows have 4 stomachs to digest grass with a secret trick?",
+  "How? The first chamber stores grass, then the cow chews it again as cud.",
+  "It works because microbes in the rumen break tough grass fibers down.",
+  "So one stomach became 4 chambers, and grass turns into milk."
+ ],
+ "subject": "animals",
+ "why_views": "proven why/how shape, reserve bank",
+ "facts": [
+  {
+   "claim": "Cattle have a 4-chambered stomach: rumen, reticulum, omasum and abomasum.",
+   "source": "https://www.britannica.com/animal/cow"
+  }
+ ],
+ "story": {
+  "setup": 0,
+  "problem": 0,
+  "build_up": [
+   1
+  ],
+  "key_action": 2,
+  "reveal": 2,
+  "number": 0,
+  "payoff": 3,
+  "loop": true
+ },
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": ""
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": ""
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": ""
+  }
+ ],
+ "draw": {
+  "theme": "forest",
+  "hook": {
+   "emoji": "🐄"
+  }
+ },
+ "reserve_seed": "short-cow-four-stomachs",
+ "stage": {
+  "theme": "forest",
+  "acting": true,
+  "hook": {
+   "beats": [
+    {
+     "do": "enter",
+     "id": "hero",
+     "emoji": "🐄",
+     "x": 460,
+     "y": 820,
+     "size": 380,
+     "at": 0
+    },
+    {
+     "do": "tag",
+     "id": "hero",
+     "text": "Stomach",
+     "at": 0.4
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "wave",
+     "at": 1.2
+    }
+   ]
+  },
+  "middle": {
+   "beats": [
+    {
+     "do": "move",
+     "id": "hero",
+     "x": 340,
+     "y": 820,
+     "at": 0.6
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "think",
+     "at": 2.0
+    }
+   ]
+  },
+  "middle2": {
+   "beats": [
+    {
+     "do": "move",
+     "id": "hero",
+     "x": 620,
+     "y": 820,
+     "at": 0.6
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "cheer",
+     "at": 2.0
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "cheer",
+     "say": "break"
+    },
+    {
+     "do": "lunge",
+     "id": "hero",
+     "to": "hero",
+     "say": "because"
+    }
+   ]
+  },
+  "payoff": {
+   "beats": [
+    {
+     "do": "note",
+     "text": "SO ONE STOMACH",
+     "x": 460,
+     "y": 1080,
+     "style": "answer",
+     "at": 0.5
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "cheer",
+     "at": 0.8
+    },
+    {
+     "do": "exit",
+     "id": "hero",
+     "at": 4.0
+    },
+    {
+     "do": "enter",
+     "id": "hero",
+     "emoji": "🐄",
+     "x": 460,
+     "y": 820,
+     "size": 380,
+     "at": 4.6
+    }
+   ]
+  }
+ },
+ "rejected_why": "2027-01-02 18:30: Command '['/opt/hostedtoolcache/Python/3.12.16/x64/bin/python', '/home/runner/work/gus-asks-why-pipeline/gus-asks-why-pipeline/codeart/make_short.py', '/home/runner/work/gus-asks-why-pipeline/gus-asks-why-pipeline/daily/2027-01-02/code_script.json', '--out', '/home/runner/work/gus-asks-why-pipeline/"
+}

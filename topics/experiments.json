@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02 00:00Z",
+ "updated": "2027-01-02 00:03Z",
  "scored_shorts": 59,
  "alarm": {
   "state": "ALARM: views down",
@@ -16,7 +16,7 @@
    },
    "18:30": {
     "n": 9,
-    "median": 0.655,
+    "median": 0.656,
     "status": "retired"
    }
   },
@@ -33,7 +33,7 @@
    },
    "long": {
     "n": 5,
-    "median": 0.785,
+    "median": 0.786,
     "status": "retired"
    }
   },
@@ -99,7 +99,7 @@
    },
    "food": {
     "n": 3,
-    "median": 0.655,
+    "median": 0.656,
     "status": "live"
    },
    "body": {
@@ -139,14 +139,14 @@
    },
    "other": {
     "n": 2,
-    "median": 0.917,
+    "median": 0.915,
     "status": "live"
    }
   },
   "voice": {
    "af_heart": {
     "n": 15,
-    "median": 0.785,
+    "median": 0.786,
     "status": "best"
    },
    "af_bella": {

@@ -68,6 +68,6 @@
    "answer": "QUICK DIGITS MEANT EMERGENCY"
   }
  },
- "stage_error": "LAYOUT PROBLEM: layout check failed in scene 3:g_stage at t=0.75s (video 14.30s): tag 'Message' [441,1017-723,1091] overlaps note 'PEOPLE UNDERSTOOD THE' [152,1001-768,1138]",
- "stage_tries": 5
+ "stage_error": "LAYOUT PROBLEM: layout check failed in scene 3:g_stage at t=0.75s (video 14.30s): hero 📟 [449,648-791,991] overlaps note 'PEOPLE UNDERSTOOD THE' [234,976-686,1162]; tag 'Message' [452,1017-712,1091] overlaps note 'PEOPLE UNDERSTOOD THE' [234,976-686,1162]",
+ "stage_tries": 7
 }

@@ -155,5 +155,6 @@
     }
    ]
   }
- }
+ },
+ "rejected_why": "2027-01-02 12:00: Command '['/opt/hostedtoolcache/Python/3.12.16/x64/bin/python', '/home/runner/work/gus-asks-why-pipeline/gus-asks-why-pipeline/codeart/make_short.py', '/home/runner/work/gus-asks-why-pipeline/gus-asks-why-pipeline/daily/2027-01-02/code_script.json', '--out', '/home/runner/work/gus-asks-why-pipeline/"
 }

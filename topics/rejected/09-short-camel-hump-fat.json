@@ -1,22 +1,22 @@
 {
- "title": "Why do cows have 4 stomachs?",
- "description": "Cattle have a 4-chambered stomach: rumen, reticulum, omasum and abomasum. Why do cows have 4 stomachs?\nNew why, every day. #Shorts #ScienceFacts",
+ "title": "How do camels survive 7 days without water?",
+ "description": "Camels can go 7 days or more without water; the hump stores fat. How do camels survive 7 days without water?\nNew why, every day. #Shorts #ScienceFacts",
  "tags": [
   "why",
   "science facts"
  ],
  "lines": [
-  "Why do cows have 4 stomachs to digest grass with a secret trick?",
-  "How? The first chamber stores grass, then the cow chews it again as cud.",
-  "It works because microbes in the rumen break tough grass fibers down.",
-  "So one stomach became 4 chambers, and grass turns into milk."
+  "How do camels survive 7 days in the hotter desert without water?",
+  "How? The hump stores fat, not water, and the body burns it slowly.",
+  "It works because burning fat releases energy and a little water too.",
+  "So the camel carries its own lunch across the desert."
  ],
  "subject": "animals",
  "why_views": "proven why/how shape, reserve bank",
  "facts": [
   {
-   "claim": "Cattle have a 4-chambered stomach: rumen, reticulum, omasum and abomasum.",
-   "source": "https://www.britannica.com/animal/cow"
+   "claim": "Camels can go 7 days or more without water; the hump stores fat.",
+   "source": "https://www.britannica.com/animal/camel"
   }
  ],
  "story": {
@@ -49,21 +49,21 @@
   }
  ],
  "draw": {
-  "theme": "forest",
+  "theme": "desert",
   "hook": {
-   "emoji": "🐄"
+   "emoji": "🐪"
   }
  },
- "reserve_seed": "short-cow-four-stomachs",
+ "reserve_seed": "short-camel-hump-fat",
  "stage": {
-  "theme": "forest",
+  "theme": "desert",
   "acting": true,
   "hook": {
    "beats": [
     {
      "do": "enter",
      "id": "hero",
-     "emoji": "🐄",
+     "emoji": "🐪",
      "x": 460,
      "y": 820,
      "size": 380,
@@ -72,7 +72,7 @@
     {
      "do": "tag",
      "id": "hero",
-     "text": "Stomach",
+     "text": "Survive",
      "at": 0.4
     },
     {
@@ -116,15 +116,10 @@
      "at": 2.0
     },
     {
-     "do": "act",
+     "do": "spray",
      "id": "hero",
-     "pose": "cheer",
-     "say": "break"
-    },
-    {
-     "do": "lunge",
-     "id": "hero",
-     "to": "hero",
+     "x": 760,
+     "y": 820,
      "say": "because"
     }
    ]
@@ -133,7 +128,7 @@
    "beats": [
     {
      "do": "note",
-     "text": "SO ONE STOMACH",
+     "text": "SO THE CAMEL",
      "x": 460,
      "y": 1080,
      "style": "answer",
@@ -153,7 +148,7 @@
     {
      "do": "enter",
      "id": "hero",
-     "emoji": "🐄",
+     "emoji": "🐪",
      "x": 460,
      "y": 820,
      "size": 380,
@@ -161,5 +156,6 @@
     }
    ]
   }
- }
+ },
+ "rejected_why": "2027-01-02 18:30: Command '['/opt/hostedtoolcache/Python/3.12.16/x64/bin/python', '/home/runner/work/gus-asks-why-pipeline/gus-asks-why-pipeline/codeart/make_short.py', '/home/runner/work/gus-asks-why-pipeline/gus-asks-why-pipeline/daily/2027-01-02/code_script.json', '--out', '/home/runner/work/gus-asks-why-pipeline/"
 }

@@ -69,6 +69,6 @@
    "answer": "MASSIVE AREA ABSORBS OXYGEN FAST"
   }
  },
- "stage_error": "LAYOUT PROBLEM: layout check failed in scene 3:g_stage at t=0.78s (video 14.00s): hero 🫁 [449,648-792,991] overlaps note 'IT WORKS SO' [234,948-686,1193]; tag 'Surface' [457,1017-707,1091] overlaps note 'IT WORKS SO' [234,948-686,1193]",
- "stage_tries": 1
+ "stage_error": "LAYOUT PROBLEM: layout check failed in scene 3:g_stage at t=0.78s (video 14.00s): hero 🫁 [449,648-792,991] overlaps note 'IT WORKS SO' [234,948-686,1193]; tag 'Surface' [466,1017-698,1091] overlaps note 'IT WORKS SO' [234,948-686,1193]",
+ "stage_tries": 3
 }

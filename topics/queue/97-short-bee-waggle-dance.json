@@ -51,7 +51,19 @@
  "draw": {
   "theme": "forest",
   "hook": {
-   "emoji": "🐝"
+   "emoji": "🐝",
+   "question": "How do bees tell others where flowers are?"
+  },
+  "middle": {
+   "painter": "g_labels",
+   "emoji": "🐝",
+   "labels": [
+    "How do bees tell others where flowers are?"
+   ]
+  },
+  "payoff": {
+   "emoji": "🐝",
+   "answer": "So one dance is a map every bee can read."
   }
  },
  "reserve_seed": "short-bee-waggle-dance",

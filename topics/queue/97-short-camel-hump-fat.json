@@ -51,7 +51,19 @@
  "draw": {
   "theme": "desert",
   "hook": {
-   "emoji": "🐪"
+   "emoji": "🐪",
+   "question": "How do camels survive 7 days without water?"
+  },
+  "middle": {
+   "painter": "g_labels",
+   "emoji": "🐪",
+   "labels": [
+    "How do camels survive 7 days without water?"
+   ]
+  },
+  "payoff": {
+   "emoji": "🐪",
+   "answer": "So the camel carries its own lunch across the desert."
   }
  },
  "reserve_seed": "short-camel-hump-fat",
