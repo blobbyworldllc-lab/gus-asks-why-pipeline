@@ -18,6 +18,21 @@ DAILY = ROOT / "topics" / "stats_daily.json"
 ANALYTICS_SCOPE = "https://www.googleapis.com/auth/yt-analytics.readonly"
 
 
+def analytics_creds(channel: str):
+    """The read-only YouTube Analytics key (repo secret YT_ANALYTICS_<CHANNEL>), or None if it isn't saved."""
+    import os
+    import re
+    raw = json.loads(os.environ.get("ALL_SECRETS", "{}")).get("YT_ANALYTICS_" + re.sub(r"[^A-Z0-9]", "_", channel.upper()))
+    if not raw:
+        return None
+    from google.oauth2.credentials import Credentials
+    from google.auth.transport.requests import Request
+    c = Credentials.from_authorized_user_info(json.loads(raw.lstrip("\ufeff")))
+    if not c.valid:
+        c.refresh(Request())
+    return c
+
+
 def retention(creds, start: str) -> tuple[dict, str]:
     """{video_id: {"avg_view_pct", "avg_view_s", "analytics_views"}} and a status line.
 
@@ -55,6 +70,7 @@ def main() -> int:
     creds = channel_creds("Gus Asks Why")
     if not creds.valid:
         creds.refresh(Request())
+    acreds = analytics_creds("Gus Asks Why") or creds   # read-only analytics key, when saved (connect_channel --analytics-only)
     yt = build("youtube", "v3", credentials=creds, cache_discovery=False)
     ch = yt.channels().list(part="contentDetails,statistics", mine=True).execute()["items"][0]
     uploads = ch["contentDetails"]["relatedPlaylists"]["uploads"]
@@ -82,7 +98,7 @@ def main() -> int:
             except Exception:                                  # noqa: BLE001
                 pass
     start = min([v["published"] for v in vids.values()] or [dt.date.today().isoformat()])
-    ret, status = retention(creds, start)
+    ret, status = retention(acreds, start)
     for vid, extra in ret.items():
         if vid in vids:
             vids[vid].update(extra)
@@ -105,7 +121,7 @@ def main() -> int:
     try:   # growth curve of every video and, with the analytics key, retention curves and drop-offs
         import analytics
         analytics.save(analytics.HIST, analytics.record(json.loads(OUT.read_text()), analytics.load(analytics.HIST, None)))
-        status += " | deep: " + analytics.deep(creds, vids)
+        status += " | deep: " + analytics.deep(acreds, vids)
     except Exception as e:                                     # noqa: BLE001 never blocks the day's Shorts
         print(f"analytics skipped: {e}")
     print(f"stats: {len(vids)} videos, retention {status}")
