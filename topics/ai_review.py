@@ -55,7 +55,7 @@ def reviewers() -> dict:
     cred = credentials()
     if cred:
         out["gpt-4.1"] = lambda prompt, c=cred: ask_openai(c, prompt)
-    gk = sec.get("GEMINI_API_KEY") or ((sec.get("GEMINI_API_KEYS") or "").replace(",", " ").split() or [""])[0]
+    gk = (sec.get("GEMINI_API_KEY") or ((sec.get("GEMINI_API_KEYS") or "").replace(",", " ").split() or [""])[0]).replace("\ufeff", "").strip()
     if gk:
         def gem(prompt, k=gk):
             import refill
@@ -71,7 +71,7 @@ def second_gemini() -> dict:
     """A second, separate Gemini reviewer (another model when the key lists one, and a stricter first-time-viewer
     brief), used only when GPT-4.1 cannot score, so Gate 1 still has two reviewers at 8 and posting never stalls."""
     sec = _secrets()
-    gk = sec.get("GEMINI_API_KEY") or ((sec.get("GEMINI_API_KEYS") or "").replace(",", " ").split() or [""])[0]
+    gk = (sec.get("GEMINI_API_KEY") or ((sec.get("GEMINI_API_KEYS") or "").replace(",", " ").split() or [""])[0]).replace("\ufeff", "").strip()
     if not gk:
         return {}
 
@@ -314,7 +314,7 @@ def video_run(folder: Path = VIDEO_DIR) -> list[str]:
     (packet.json with its script_hash). Marks go to gate_scores.json video[script_hash] as reviewer 'gemini'.
     Gemini alone never passes the video gate: if it scores 8+, the one Claude final review is worth running."""
     sec = _secrets()
-    k = sec.get("GEMINI_API_KEY") or ((sec.get("GEMINI_API_KEYS") or "").replace(",", " ").split() or [""])[0]
+    k = (sec.get("GEMINI_API_KEY") or ((sec.get("GEMINI_API_KEYS") or "").replace(",", " ").split() or [""])[0]).replace("\ufeff", "").strip()
     if not folder.exists():
         return []
     scores, done = gates.load(), []

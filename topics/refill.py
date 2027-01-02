@@ -37,7 +37,7 @@ FAMILIES = [  # owner 2026-12-17: "Everything can be there" - rotate all of thes
 
 def key():
     sec = json.loads(os.environ.get("ALL_SECRETS", "{}"))
-    k = sec.get("GEMINI_API_KEY") or ((sec.get("GEMINI_API_KEYS") or "").replace(",", " ").split() or [""])[0]
+    k = (sec.get("GEMINI_API_KEY") or ((sec.get("GEMINI_API_KEYS") or "").replace(",", " ").split() or [""])[0]).replace("\ufeff", "").strip()
     if not k:
         raise RuntimeError("no GEMINI_API_KEY")
     return k

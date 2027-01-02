@@ -107,8 +107,10 @@ def narrate(script: dict, cache: Path):
     scenes, pieces, t = [], [], 0.0
     nar = script.get("narrator") or {}             # per-Short narrator (voice test); default is the channel voice
     n_engine, n_voice = nar.get("tts"), nar.get("voice")
-    for sc in script["scenes"]:
+    for si, sc in enumerate(script["scenes"]):
         lead, tail = sc.get("lead", 0.10), sc.get("tail", 0.22)
+        if si == len(script["scenes"]) - 1:        # the voice ends before the last 0.3 s (run.ending), never mid-word
+            tail = max(tail, END_TAIL)
         start, cur = t, lead
         starts, durs = [0.0] * len(sc["lines"]), [0.0] * len(sc["lines"])
         last_pause = 0.0
@@ -145,6 +147,24 @@ def narrate(script: dict, cache: Path):
         i = int(st * SR)
         voice[i:i + len(a)] += a
     return scenes, total, voice
+
+
+END_TAIL = 0.65           # seconds after the last word (more than END_QUIET + END_FADE, so no word is faded) (run 53257628318: cow Short failed the ending check)
+END_FADE = 0.25           # the sea bed and effects fade out over 0.25 s ...
+END_QUIET = 0.35          # ... and the last 0.35 s is silent, so run.ending (last 0.3 s under -35 dB) always passes
+
+
+def end_fade(a: np.ndarray, sr: int = None, seconds: float = END_FADE, quiet: float = END_QUIET) -> np.ndarray:
+    """Fade the whole mix out and leave the last `quiet` seconds silent, whatever bed plays under it."""
+    sr = sr or SR
+    q, n = min(len(a), int(quiet * sr)), int(seconds * sr)
+    out = a.astype(np.float32, copy=True)
+    if q:
+        out[len(out) - q:] = 0.0
+    n = min(n, len(out) - q)
+    if n > 0:
+        out[len(out) - q - n:len(out) - q] *= np.linspace(1.0, 0.0, n, dtype=np.float32)
+    return out
 
 
 def talk_envelope(voice: np.ndarray, n_frames: int) -> np.ndarray:
@@ -416,7 +436,7 @@ def mix(voice, total, scenes, cues, out: Path) -> Path:
         seg = fx[i:i + len(s)]
         seg += s[:len(seg)].astype(np.float32)
     (out / "sfx.json").write_text(json.dumps(sorted({name for _, name in cues})))   # checked by run.check
-    total_mix = voice * 1.0 + sea * 0.10 * seag + fx      # no music bed (owner's rule)
+    total_mix = end_fade(voice * 1.0 + sea * 0.10 * seag + fx)      # no music bed (owner's rule)
     raw = out / "mix_raw.wav"
     write_wav(raw, total_mix / max(1e-6, np.max(np.abs(total_mix))) * 0.9)
     # two-pass loudness normalisation to -14 LUFS, true peak -1.5 dB
