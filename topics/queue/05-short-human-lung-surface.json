@@ -1,0 +1,74 @@
+{
+ "title": "Why are human lungs the size of a court?",
+ "description": "Why are human lungs the size of a court?\nNew why, every day. #Shorts #ScienceFacts",
+ "tags": [
+  "why",
+  "science facts",
+  "body"
+ ],
+ "lines": [
+  "Why do human lungs pack 70 square meters of surface area inside?",
+  "How? Tiny air sacs fold up tightly within the chest cavity.",
+  "Here's the trick, this massive area absorbs oxygen fast.",
+  "It works so well because the folded sacs capture air efficiently."
+ ],
+ "subject": "body",
+ "why_views": "Scale comparisons of internal organs always hook viewers.",
+ "facts": [
+  {
+   "claim": "The surface area of human lungs is roughly 70 square meters.",
+   "source": "https://www.lung.org/lung-health-diseases/how-lungs-work"
+  }
+ ],
+ "story": {
+  "setup": 0,
+  "problem": 0,
+  "build_up": [
+   1
+  ],
+  "key_action": 2,
+  "reveal": 2,
+  "number": 0,
+  "payoff": 3,
+  "loop": true
+ },
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "Lung surface area"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "Tiny air sacs"
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "Absorbs oxygen fast"
+  }
+ ],
+ "draw": {
+  "theme": "lab",
+  "hook": {
+   "emoji": "🫁",
+   "question": "WHY LUNGS HAVE HUGE AREA?"
+  },
+  "middle": {
+   "painter": "g_labels",
+   "emoji": "🫁",
+   "labels": [
+    "TINY AIR SACS",
+    "TIGHT FOLDS",
+    "CHEST CAVITY"
+   ]
+  },
+  "payoff": {
+   "emoji": "⚡",
+   "answer": "MASSIVE AREA ABSORBS OXYGEN FAST"
+  }
+ },
+ "stage_error": "LAYOUT PROBLEM: layout check failed in scene 3:g_stage at t=0.78s (video 14.00s): hero 🫁 [449,648-792,991] overlaps note 'IT WORKS SO' [234,948-686,1193]; tag 'Surface' [457,1017-707,1091] overlaps note 'IT WORKS SO' [234,948-686,1193]",
+ "stage_tries": 1
+}

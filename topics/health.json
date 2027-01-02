@@ -1,27 +1,27 @@
 {
- "updated": "2027-01-01T22:30Z",
+ "updated": "2027-01-02T00:00Z",
  "heartbeat": {
-  "updated": "2027-01-01T22:30Z",
+  "updated": "2027-01-02T00:00Z",
   "state": "ok",
   "last_public": "2026-12-31T23:30Z",
-  "hours_since_last_public": 23.0,
+  "hours_since_last_public": 24.5,
   "next_scheduled": null,
   "rule": "stale = no Short public in 36 h and none scheduled in the next 24 h: dispatch auto_short.yml"
  },
  "health": {
-  "score": 45,
+  "score": 55,
   "parts": {
    "posting": 20,
    "key": 15,
-   "queue": 0,
+   "queue": 10,
    "views": 0,
    "data": 0,
    "scripts": 10
   },
   "fixes": [
    "posting: 4 Shorts in the last 3 days (6 expected). Auto: a failing script is set aside and the next one built (claude_inbox.run_with_retry); a late run moves to the next slot.",
-   "ALERT ready: only 0 Short(s) ready to post (0 days); the daily run is writing, drawing and reviewing more, free",
-   "views: -31.6% (258 vs 377 median views). Auto: ranking drops losing topics, experiments test one factor in 5.",
+   "ALERT ready: only 4 Short(s) ready to post (2 days); the daily run is writing, drawing and reviewing more, free",
+   "views: -78.5% (258 vs 1198 median views). Auto: ranking drops losing topics, experiments test one factor in 5.",
    "data: % watched not pulled. OWNER: one YouTube sign-in with the analytics permission."
   ],
   "key": {
@@ -29,30 +29,35 @@
    "reason": "key works",
    "retention": false
   },
-  "views_change_pct": -31.6,
-  "ready_days": 0.0,
-  "ready": []
+  "views_change_pct": -78.5,
+  "ready_days": 2.0,
+  "ready": [
+   "04-short-bat-echolocation.json",
+   "08-short-bee-waggle-dance.json",
+   "09-short-camel-hump-fat.json",
+   "10-short-cow-four-stomachs.json"
+  ]
  },
  "revenue": {
   "subscribers": 32,
-  "views_90d": 27701,
-  "views_per_day_14d": 597,
+  "views_90d": 27708,
+  "views_per_day_14d": 598,
   "subs_per_day_14d": 0.35714285714285715,
   "goals": [
    {
     "goal": "Fan Funding",
     "subscribers": "32/500",
-    "views_90d": "27,701/3,000,000",
+    "views_90d": "27,708/3,000,000",
     "views_pct": 0.92,
-    "days_at_pace": 4978,
+    "days_at_pace": 4973,
     "subs_days_at_pace": 1310
    },
    {
     "goal": "Shorts ad revenue",
     "subscribers": "32/1000",
-    "views_90d": "27,701/10,000,000",
+    "views_90d": "27,708/10,000,000",
     "views_pct": 0.28,
-    "days_at_pace": 16700,
+    "days_at_pace": 16686,
     "subs_days_at_pace": 2710
    }
   ],

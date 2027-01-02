@@ -615,6 +615,24 @@
    "pattern": "reserve",
    "why": "proven why/how shape, reserve bank",
    "by": "reserve_bank"
+  },
+  {
+   "id": "short-human-lung-surface",
+   "pattern": "body",
+   "why": "Scale comparisons of internal organs always hook viewers.",
+   "by": "refill"
+  },
+  {
+   "id": "short-tennis-ball-felt",
+   "pattern": "everyday things",
+   "why": "Everyday object secrets perform exceptionally well on shorts.",
+   "by": "refill"
+  },
+  {
+   "id": "short-credit-card-digits",
+   "pattern": "everyday things",
+   "why": "Viewers love learning the logic behind numbers they see daily.",
+   "by": "refill"
   }
  ],
  "blocked": [

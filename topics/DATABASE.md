@@ -1,6 +1,6 @@
 # Gus Asks Why database
 
-Updated 2027-01-01 17:30 ET by `topics/build_db.py` (runs by itself after every Short and refill).
+Updated 2027-01-01 19:00 ET by `topics/build_db.py` (runs by itself after every Short and refill).
 
 | Status | Scripts |
 |---|---|
@@ -8,7 +8,7 @@ Updated 2027-01-01 17:30 ET by `topics/build_db.py` (runs by itself after every 
 | held | 1 |
 | posted | 18 |
 | queued | 10 |
-| reserve | 64 |
+| reserve | 67 |
 
 ## Next to generate (in order)
 
@@ -16,27 +16,27 @@ The daily run makes these from the top, two a day (12:00 PM and 6:30 PM ET). Bef
 
 | # | Planned | Slot (ET) | Subject | Title | Why it should get views | File |
 |---|---|---|---|---|---|---|
-| 1 | 2027-01-02 | 12:00 | body | Why do human fingernails grow at 3 millimeters? | Everyday bodily quirks give viewers an instant "aha!" moment. | `queue/00a-short-human-nail-growth.json` |
-| 2 | 2027-01-02 | 18:30 | everyday things | Why are traffic cones painted with 2 white bands? | Quick answers to trivial daily questions drive high replays. | `queue/00b-short-traffic-cone-orange.json` |
-| 3 | 2027-01-03 | 12:00 | animals | How do bats fly in total darkness? | proven why/how shape, reserve bank | `queue/01-short-bat-echolocation.json` |
-| 4 | 2027-01-03 | 18:30 | history | Why did old pagers use a 911 emergency code? | Retro tech history triggers instant nostalgia and engagement. | `queue/04-short-pager-beeper-code.json` |
-| 5 | 2027-01-04 | 12:00 | animals | How do bees tell others where flowers are? | proven why/how shape, reserve bank | `queue/05-short-bee-waggle-dance.json` |
-| 6 | 2027-01-04 | 18:30 | animals | How do camels survive 7 days without water? | proven why/how shape, reserve bank | `queue/06-short-camel-hump-fat.json` |
-| 7 | 2027-01-05 | 12:00 | animals | Why do cows have 4 stomachs? | proven why/how shape, reserve bank | `queue/07-short-cow-four-stomachs.json` |
-| 8 | 2027-01-05 | 18:30 | animals | Why do fireflies flash in 1 secret code? | proven why/how shape, reserve bank | `queue/08-short-firefly-flash-code.json` |
-| 9 | 2027-01-06 | 12:00 | animals | How do geckos stick to smooth walls? | proven why/how shape, reserve bank | `queue/09-short-gecko-sticky-feet.json` |
-| 10 | 2027-01-06 | 18:30 | animals | Why does a mantis shrimp have 16 color receptors? | proven why/how shape, reserve bank | `queue/10-short-mantis-shrimp-eyes.json` |
+| 1 | 2027-01-02 | 12:00 | everyday things | Why are traffic cones painted with 2 white bands? | Quick answers to trivial daily questions drive high replays. | `queue/00a-short-traffic-cone-orange.json` |
+| 2 | 2027-01-02 | 18:30 | body | Why do human fingernails grow at 3 millimeters? | Everyday bodily quirks give viewers an instant "aha!" moment. | `queue/00b-short-human-nail-growth.json` |
+| 3 | 2027-01-03 | 12:00 | everyday things | Why do tennis balls have 2 fuzzy curves? | Everyday object secrets perform exceptionally well on shorts. | `queue/03-short-tennis-ball-felt.json` |
+| 4 | 2027-01-03 | 18:30 | animals | How do bats fly in total darkness? | proven why/how shape, reserve bank | `queue/04-short-bat-echolocation.json` |
+| 5 | 2027-01-04 | 12:00 | body | Why are human lungs the size of a court? | Scale comparisons of internal organs always hook viewers. | `queue/05-short-human-lung-surface.json` |
+| 6 | 2027-01-04 | 18:30 | everyday things | Why do credit cards have 16 front numbers? | Viewers love learning the logic behind numbers they see daily. | `queue/06-short-credit-card-digits.json` |
+| 7 | 2027-01-05 | 12:00 | history | Why did old pagers use a 911 emergency code? | Retro tech history triggers instant nostalgia and engagement. | `queue/07-short-pager-beeper-code.json` |
+| 8 | 2027-01-05 | 18:30 | animals | How do bees tell others where flowers are? | proven why/how shape, reserve bank | `queue/08-short-bee-waggle-dance.json` |
+| 9 | 2027-01-06 | 12:00 | animals | How do camels survive 7 days without water? | proven why/how shape, reserve bank | `queue/09-short-camel-hump-fat.json` |
+| 10 | 2027-01-06 | 18:30 | animals | Why do cows have 4 stomachs? | proven why/how shape, reserve bank | `queue/10-short-cow-four-stomachs.json` |
 
 ## Channel results
 
-Views read 2027-01-01 22:28Z (YouTube Data API + YouTube Analytics API). Refreshed by itself every day.
+Views read 2027-01-01 23:56Z (YouTube Data API + YouTube Analytics API). Refreshed by itself every day.
 
 | Views | Title | Video |
 |---|---|---|
 | 1,397 | Why do sailors say port and starboard, not left and right? | [tvnnZuHAZN4](https://youtube.com/shorts/tvnnZuHAZN4) |
 | 1,372 | Why do wombats poop in cubes? | [34DJFvviHSw](https://youtube.com/shorts/34DJFvviHSw) |
 | 1,353 | Why is every North Carolina lighthouse dressed differently? | [AQsK47D1n6U](https://youtube.com/shorts/AQsK47D1n6U) |
-| 1,287 | Why does this lizard squirt blood from its eyes? | [ZNjbeBJUEtM](https://youtube.com/shorts/ZNjbeBJUEtM) |
+| 1,289 | Why does this lizard squirt blood from its eyes? | [ZNjbeBJUEtM](https://youtube.com/shorts/ZNjbeBJUEtM) |
 | 1,260 | Why do your fingers wrinkle in water? | [iSSsoSIFuog](https://youtube.com/shorts/iSSsoSIFuog) |
 | 1,254 | Why does the sea cucumber shoot out its own guts? | [SRxQWBusEqw](https://youtube.com/shorts/SRxQWBusEqw) |
 | 1,198 | Why do ships have one red light and one green light? | [4pxE3iY06iU](https://youtube.com/shorts/4pxE3iY06iU) |
@@ -54,14 +54,14 @@ Views read 2027-01-01 22:28Z (YouTube Data API + YouTube Analytics API). Refresh
 | 943 | Why doesn't your stomach acid digest your own stomach? | [ZG64bjPmdSA](https://youtube.com/shorts/ZG64bjPmdSA) |
 | 611 | Why Do Sharks Give Up On The Hagfish? | [lLj7BxSnIoM](https://youtube.com/shorts/lLj7BxSnIoM) |
 | 548 | Why do solar flares happen on the Sun? | [6MBE6p7_vtc](https://youtube.com/shorts/6MBE6p7_vtc) |
-| 472 | How Does an Electric Eel Knock Out Fish Without Touching? | [QP5IQKfpfqM](https://youtube.com/shorts/QP5IQKfpfqM) |
-| 393 | Why do hungry predators leave the skunk alone? | [1p1DGZ2DiZU](https://youtube.com/shorts/1p1DGZ2DiZU) |
+| 475 | How Does an Electric Eel Knock Out Fish Without Touching? | [QP5IQKfpfqM](https://youtube.com/shorts/QP5IQKfpfqM) |
+| 394 | Why do hungry predators leave the skunk alone? | [1p1DGZ2DiZU](https://youtube.com/shorts/1p1DGZ2DiZU) |
 | 377 | Why does this beetle shoot boiling spray from its bottom? | [YRtxTZx8lV8](https://youtube.com/shorts/YRtxTZx8lV8) |
 | 356 | How do rangers predict Old Faithful in Yellowstone? | [Ltx74vUPK8I](https://youtube.com/shorts/Ltx74vUPK8I) |
 | 258 | Why does honey never go bad? | [vQAb-xd4TDM](https://youtube.com/shorts/vQAb-xd4TDM) |
 | 256 | How Does The Archerfish Hit Bugs 5 Feet Away? | [bjNq-H98HO4](https://youtube.com/shorts/bjNq-H98HO4) |
 | 242 | Why do stars twinkle at night, but planets don't? | [YOP4DsEJkh4](https://youtube.com/shorts/YOP4DsEJkh4) |
-| 237 | Why Does an Octopus Squirt Ink? | [T5_wVW3emI0](https://youtube.com/shorts/T5_wVW3emI0) |
+| 238 | Why Does an Octopus Squirt Ink? | [T5_wVW3emI0](https://youtube.com/shorts/T5_wVW3emI0) |
 | 212 | Why can't quicksand actually pull you all the way under? | [0Zrx-YI3uWw](https://youtube.com/shorts/0Zrx-YI3uWw) |
 | 210 | How do ancient trees in Petrified Forest turn into solid rock? | [RYd40FrWInQ](https://youtube.com/shorts/RYd40FrWInQ) |
 | 207 | Why can't you tickle yourself? | [vRYgK2LQnng](https://youtube.com/shorts/vRYgK2LQnng) |
@@ -129,16 +129,16 @@ Views read 2027-01-01 22:28Z (YouTube Data API + YouTube Analytics API). Refresh
 | 18 | posted | 2026-12-31 | 18:30 | Why Does an Octopus Squirt Ink? | [T5_wVW3emI0](https://youtube.com/shorts/T5_wVW3emI0) | `used/2026-12-31-1830-00a-octopus-ink.json` |
 | 19 | held | 2026-12-16 | 18:30 | Do you know why onions make you cry? | [6q-jBFpk74s](https://youtube.com/shorts/6q-jBFpk74s) | `history/2026-12-16-1830-onion.json` |
 | 20 | deleted | 2026-12-16 | 18:30 | Do you know why sloths climb all the way down just to poop? | [kCSLsvXADSw](https://youtube.com/shorts/kCSLsvXADSw) | `used/2026-12-16-1830-sloth-poop.json` |
-| 21 | queued | planned 2027-01-02 | 12:00 | Why do human fingernails grow at 3 millimeters? |  | `queue/00a-short-human-nail-growth.json` |
-| 22 | queued | planned 2027-01-02 | 18:30 | Why are traffic cones painted with 2 white bands? |  | `queue/00b-short-traffic-cone-orange.json` |
-| 23 | queued | planned 2027-01-03 | 12:00 | How do bats fly in total darkness? |  | `queue/01-short-bat-echolocation.json` |
-| 24 | queued | planned 2027-01-03 | 18:30 | Why did old pagers use a 911 emergency code? |  | `queue/04-short-pager-beeper-code.json` |
-| 25 | queued | planned 2027-01-04 | 12:00 | How do bees tell others where flowers are? |  | `queue/05-short-bee-waggle-dance.json` |
-| 26 | queued | planned 2027-01-04 | 18:30 | How do camels survive 7 days without water? |  | `queue/06-short-camel-hump-fat.json` |
-| 27 | queued | planned 2027-01-05 | 12:00 | Why do cows have 4 stomachs? |  | `queue/07-short-cow-four-stomachs.json` |
-| 28 | queued | planned 2027-01-05 | 18:30 | Why do fireflies flash in 1 secret code? |  | `queue/08-short-firefly-flash-code.json` |
-| 29 | queued | planned 2027-01-06 | 12:00 | How do geckos stick to smooth walls? |  | `queue/09-short-gecko-sticky-feet.json` |
-| 30 | queued | planned 2027-01-06 | 18:30 | Why does a mantis shrimp have 16 color receptors? |  | `queue/10-short-mantis-shrimp-eyes.json` |
+| 21 | queued | planned 2027-01-02 | 12:00 | Why are traffic cones painted with 2 white bands? |  | `queue/00a-short-traffic-cone-orange.json` |
+| 22 | queued | planned 2027-01-02 | 18:30 | Why do human fingernails grow at 3 millimeters? |  | `queue/00b-short-human-nail-growth.json` |
+| 23 | queued | planned 2027-01-03 | 12:00 | Why do tennis balls have 2 fuzzy curves? |  | `queue/03-short-tennis-ball-felt.json` |
+| 24 | queued | planned 2027-01-03 | 18:30 | How do bats fly in total darkness? |  | `queue/04-short-bat-echolocation.json` |
+| 25 | queued | planned 2027-01-04 | 12:00 | Why are human lungs the size of a court? |  | `queue/05-short-human-lung-surface.json` |
+| 26 | queued | planned 2027-01-04 | 18:30 | Why do credit cards have 16 front numbers? |  | `queue/06-short-credit-card-digits.json` |
+| 27 | queued | planned 2027-01-05 | 12:00 | Why did old pagers use a 911 emergency code? |  | `queue/07-short-pager-beeper-code.json` |
+| 28 | queued | planned 2027-01-05 | 18:30 | How do bees tell others where flowers are? |  | `queue/08-short-bee-waggle-dance.json` |
+| 29 | queued | planned 2027-01-06 | 12:00 | How do camels survive 7 days without water? |  | `queue/09-short-camel-hump-fat.json` |
+| 30 | queued | planned 2027-01-06 | 18:30 | Why do cows have 4 stomachs? |  | `queue/10-short-cow-four-stomachs.json` |
 | 31 | reserve |  |  | How does the axolotl grow back a lost leg? |  | `reserve/dead-axolotl-regrow.json` |
 | 32 | reserve |  |  | Why Does Ice Cream Give You Brain Freeze? |  | `reserve/dead-brain-freeze.json` |
 | 33 | reserve |  |  | How do cats always land on their feet? |  | `reserve/dead-cats-land-feet.json` |
@@ -194,15 +194,18 @@ Views read 2027-01-01 22:28Z (YouTube Data API + YouTube Analytics API). Refresh
 | 83 | reserve |  |  | What if you jumped into a tunnel through the Earth? |  | `reserve/dead-what-if-tunnel-through-earth.json` |
 | 84 | reserve |  |  | Do you know why jeans have a tiny pocket? |  | `reserve/jeans-tiny-pocket.json` |
 | 85 | reserve |  |  | Do you know why manhole covers are round? |  | `reserve/manhole-round.json` |
-| 86 | reserve |  |  | Why does metal feel colder than wood? |  | `reserve/seed-short-metal-feels-cold.json` |
-| 87 | reserve |  |  | How do owls turn their heads 270 degrees? |  | `reserve/seed-short-owl-head-turn.json` |
-| 88 | reserve |  |  | Why do penguins huddle in 1 big group? |  | `reserve/seed-short-penguin-huddle.json` |
-| 89 | reserve |  |  | How do spiders walk across ceilings? |  | `reserve/seed-short-spider-ceiling-walk.json` |
-| 90 | reserve |  |  | How does a Venus flytrap snap shut so fast? |  | `reserve/seed-short-venus-flytrap-snap.json` |
-| 91 | reserve |  |  | Why do zebras have black and white stripes? |  | `reserve/seed-short-zebra-stripes-flies.json` |
-| 92 | reserve |  |  | Why does an octopus have three hearts and blue blood? |  | `reserve/setaside-octopus-three-hearts.json` |
-| 93 | reserve |  |  | Why is this lake in Australia bubblegum pink? |  | `reserve/setaside-pink-lake.json` |
-| 94 | reserve |  |  | How does a tiny shrimp snap so hard the water flashes? |  | `reserve/setaside-pistol-shrimp.json` |
+| 86 | reserve |  |  | Why do fireflies flash in 1 secret code? |  | `reserve/seed-short-firefly-flash-code.json` |
+| 87 | reserve |  |  | How do geckos stick to smooth walls? |  | `reserve/seed-short-gecko-sticky-feet.json` |
+| 88 | reserve |  |  | Why does a mantis shrimp have 16 color receptors? |  | `reserve/seed-short-mantis-shrimp-eyes.json` |
+| 89 | reserve |  |  | Why does metal feel colder than wood? |  | `reserve/seed-short-metal-feels-cold.json` |
+| 90 | reserve |  |  | How do owls turn their heads 270 degrees? |  | `reserve/seed-short-owl-head-turn.json` |
+| 91 | reserve |  |  | Why do penguins huddle in 1 big group? |  | `reserve/seed-short-penguin-huddle.json` |
+| 92 | reserve |  |  | How do spiders walk across ceilings? |  | `reserve/seed-short-spider-ceiling-walk.json` |
+| 93 | reserve |  |  | How does a Venus flytrap snap shut so fast? |  | `reserve/seed-short-venus-flytrap-snap.json` |
+| 94 | reserve |  |  | Why do zebras have black and white stripes? |  | `reserve/seed-short-zebra-stripes-flies.json` |
+| 95 | reserve |  |  | Why does an octopus have three hearts and blue blood? |  | `reserve/setaside-octopus-three-hearts.json` |
+| 96 | reserve |  |  | Why is this lake in Australia bubblegum pink? |  | `reserve/setaside-pink-lake.json` |
+| 97 | reserve |  |  | How does a tiny shrimp snap so hard the water flashes? |  | `reserve/setaside-pistol-shrimp.json` |
 
 ## Screenplays
 
@@ -301,7 +304,7 @@ _Uploaded with a publish time; goes public at the slot._
 
 _Uploaded with a publish time; goes public at the slot._
 
-**Views:** 1,287
+**Views:** 1,289
 
 | Scene | Narration | Caption |
 |---|---|---|
@@ -498,7 +501,7 @@ _Uploaded with a publish time; goes public at the slot._
 
 _Uploaded with a publish time; goes public at the slot._
 
-**Views:** 237
+**Views:** 238
 
 | Scene | Narration | Caption |
 |---|---|---|
@@ -539,23 +542,9 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 | 2 | About once a week, a sloth creeps down... slowly... all the way to the ground. It is the most dangerous trip of its week! | Once a week... sloooowly |
 | 3 | Then boom! One giant poop at the bottom of its tree. Scientists still argue why. Now you know the weirdest bathroom trip in the jungle! | BOOM! Mystery poop! |
 
-### 21. Why do human fingernails grow at 3 millimeters?
+### 21. Why are traffic cones painted with 2 white bands?
 
-**Status:** queued · **Date:** 2027-01-02 · **Slot:** 12:00 ET · **File:** `queue/00a-short-human-nail-growth.json`
-
-| Scene | Narration | Caption |
-|---|---|---|
-| 1 | Why do human fingernails grow at 3 millimeters every month without stopping? | fingernails grow 3 millimeters monthly |
-| 2 | How? New keratin cells push older hardened cells outward from the nail matrix. | keratin cells push outward |
-| 3 | Here's the trick, blood vessels supply constant nutrients to keep the growth cycle active. | protects sensitive fingertips |
-| 4 | It works because fingernails evolved to protect sensitive fingertips from constant daily impacts. |  |
-
-**Facts:**
-- {'claim': 'Human fingernails grow at an average rate of about 3 millimeters per month.', 'source': 'https://www.healthline.com/health/how-fast-do-nails-grow'}
-
-### 22. Why are traffic cones painted with 2 white bands?
-
-**Status:** queued · **Date:** 2027-01-02 · **Slot:** 18:30 ET · **File:** `queue/00b-short-traffic-cone-orange.json`
+**Status:** queued · **Date:** 2027-01-02 · **Slot:** 12:00 ET · **File:** `queue/00a-short-traffic-cone-orange.json`
 
 | Scene | Narration | Caption |
 |---|---|---|
@@ -567,9 +556,37 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 **Facts:**
 - {'claim': 'Safety cones typically feature 2 retroreflective bands for night visibility.', 'source': 'https://mutcd.fhwa.dot.gov/htm/2009/part6/part6f.htm'}
 
-### 23. How do bats fly in total darkness?
+### 22. Why do human fingernails grow at 3 millimeters?
 
-**Status:** queued · **Date:** 2027-01-03 · **Slot:** 12:00 ET · **File:** `queue/01-short-bat-echolocation.json`
+**Status:** queued · **Date:** 2027-01-02 · **Slot:** 18:30 ET · **File:** `queue/00b-short-human-nail-growth.json`
+
+| Scene | Narration | Caption |
+|---|---|---|
+| 1 | Why do human fingernails grow at 3 millimeters every month without stopping? | fingernails grow 3 millimeters monthly |
+| 2 | How? New keratin cells push older hardened cells outward from the nail matrix. | keratin cells push outward |
+| 3 | Here's the trick, blood vessels supply constant nutrients to keep the growth cycle active. | protects sensitive fingertips |
+| 4 | It works because fingernails evolved to protect sensitive fingertips from constant daily impacts. |  |
+
+**Facts:**
+- {'claim': 'Human fingernails grow at an average rate of about 3 millimeters per month.', 'source': 'https://www.healthline.com/health/how-fast-do-nails-grow'}
+
+### 23. Why do tennis balls have 2 fuzzy curves?
+
+**Status:** queued · **Date:** 2027-01-03 · **Slot:** 12:00 ET · **File:** `queue/03-short-tennis-ball-felt.json`
+
+| Scene | Narration | Caption |
+|---|---|---|
+| 1 | Why do tennis balls feature 2 wiggly seams stamped into the felt? | Tennis ball seams |
+| 2 | How? Two rubber pieces are glued together around those lines. | Rubber halves join |
+| 3 | Here's the trick, the felt slows flight through the air. | Steadies the spin |
+| 4 | It flies straight because the seams steady the spin. |  |
+
+**Facts:**
+- {'claim': 'A tennis ball is made of 2 rubber halves joined along a curved seam.', 'source': 'https://www.itftennis.com/en/about-us/itf-the-game/rules-of-tennis/'}
+
+### 24. How do bats fly in total darkness?
+
+**Status:** queued · **Date:** 2027-01-03 · **Slot:** 18:30 ET · **File:** `queue/04-short-bat-echolocation.json`
 
 | Scene | Narration | Caption |
 |---|---|---|
@@ -581,9 +598,37 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 **Facts:**
 - {'claim': 'A single bat can catch up to 1,000 insects in an hour using echolocation.', 'source': 'https://www.bats.org.uk/about-bats/why-bats-matter'}
 
-### 24. Why did old pagers use a 911 emergency code?
+### 25. Why are human lungs the size of a court?
 
-**Status:** queued · **Date:** 2027-01-03 · **Slot:** 18:30 ET · **File:** `queue/04-short-pager-beeper-code.json`
+**Status:** queued · **Date:** 2027-01-04 · **Slot:** 12:00 ET · **File:** `queue/05-short-human-lung-surface.json`
+
+| Scene | Narration | Caption |
+|---|---|---|
+| 1 | Why do human lungs pack 70 square meters of surface area inside? | Lung surface area |
+| 2 | How? Tiny air sacs fold up tightly within the chest cavity. | Tiny air sacs |
+| 3 | Here's the trick, this massive area absorbs oxygen fast. | Absorbs oxygen fast |
+| 4 | It works so well because the folded sacs capture air efficiently. |  |
+
+**Facts:**
+- {'claim': 'The surface area of human lungs is roughly 70 square meters.', 'source': 'https://www.lung.org/lung-health-diseases/how-lungs-work'}
+
+### 26. Why do credit cards have 16 front numbers?
+
+**Status:** queued · **Date:** 2027-01-04 · **Slot:** 18:30 ET · **File:** `queue/06-short-credit-card-digits.json`
+
+| Scene | Narration | Caption |
+|---|---|---|
+| 1 | Why do bank cards display 16 digits across the front surface? | Card digits count |
+| 2 | How? Each block shows the network, bank, and user account. | Bank codes match |
+| 3 | Here's the trick, the final digit checks for scanning errors. | Prevents payment errors |
+| 4 | It processes securely because the code prevents payment mistakes. |  |
+
+**Facts:**
+- {'claim': 'Standard credit card numbers consist of 16 digits.', 'source': 'https://www.iso.org/standard/81617.html'}
+
+### 27. Why did old pagers use a 911 emergency code?
+
+**Status:** queued · **Date:** 2027-01-05 · **Slot:** 12:00 ET · **File:** `queue/07-short-pager-beeper-code.json`
 
 | Scene | Narration | Caption |
 |---|---|---|
@@ -595,9 +640,9 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 **Facts:**
 - {'claim': 'Early pager users relied on numeric codes like 911 to signal urgent emergencies.', 'source': 'https://www.smithsonianmag.com/innovation/history-pager-beeper-180976523/'}
 
-### 25. How do bees tell others where flowers are?
+### 28. How do bees tell others where flowers are?
 
-**Status:** queued · **Date:** 2027-01-04 · **Slot:** 12:00 ET · **File:** `queue/05-short-bee-waggle-dance.json`
+**Status:** queued · **Date:** 2027-01-05 · **Slot:** 18:30 ET · **File:** `queue/08-short-bee-waggle-dance.json`
 
 | Scene | Narration | Caption |
 |---|---|---|
@@ -609,9 +654,9 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 **Facts:**
 - {'claim': 'The waggle dance of 1 honeybee encodes direction and distance to flowers.', 'source': 'https://www.britannica.com/animal/honeybee'}
 
-### 26. How do camels survive 7 days without water?
+### 29. How do camels survive 7 days without water?
 
-**Status:** queued · **Date:** 2027-01-04 · **Slot:** 18:30 ET · **File:** `queue/06-short-camel-hump-fat.json`
+**Status:** queued · **Date:** 2027-01-06 · **Slot:** 12:00 ET · **File:** `queue/09-short-camel-hump-fat.json`
 
 | Scene | Narration | Caption |
 |---|---|---|
@@ -623,9 +668,9 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 **Facts:**
 - {'claim': 'Camels can go 7 days or more without water; the hump stores fat.', 'source': 'https://www.britannica.com/animal/camel'}
 
-### 27. Why do cows have 4 stomachs?
+### 30. Why do cows have 4 stomachs?
 
-**Status:** queued · **Date:** 2027-01-05 · **Slot:** 12:00 ET · **File:** `queue/07-short-cow-four-stomachs.json`
+**Status:** queued · **Date:** 2027-01-06 · **Slot:** 18:30 ET · **File:** `queue/10-short-cow-four-stomachs.json`
 
 | Scene | Narration | Caption |
 |---|---|---|
@@ -636,48 +681,6 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 
 **Facts:**
 - {'claim': 'Cattle have a 4-chambered stomach: rumen, reticulum, omasum and abomasum.', 'source': 'https://www.britannica.com/animal/cow'}
-
-### 28. Why do fireflies flash in 1 secret code?
-
-**Status:** queued · **Date:** 2027-01-05 · **Slot:** 18:30 ET · **File:** `queue/08-short-firefly-flash-code.json`
-
-| Scene | Narration | Caption |
-|---|---|---|
-| 1 | Why do fireflies flash a code of 1 pattern per species? |  |
-| 2 | How? A chemical reaction in the abdomen makes cold light with almost no heat. |  |
-| 3 | It works because each species flashes its own timing pattern to find a mate. |  |
-| 4 | So the light is a name tag in the dark. |  |
-
-**Facts:**
-- {'claim': 'Each firefly species has 1 distinct flash pattern used to find mates.', 'source': 'https://www.britannica.com/animal/firefly'}
-
-### 29. How do geckos stick to smooth walls?
-
-**Status:** queued · **Date:** 2027-01-06 · **Slot:** 12:00 ET · **File:** `queue/09-short-gecko-sticky-feet.json`
-
-| Scene | Narration | Caption |
-|---|---|---|
-| 1 | How do geckos stick to walls with 1,000,000 tiny hairs, upside down? |  |
-| 2 | How? Each toe has tiny hairs that split into 1,000 smaller tips. |  |
-| 3 | It works because weak molecular forces add up across every tip. |  |
-| 4 | So the gecko holds on with physics, not glue. |  |
-
-**Facts:**
-- {'claim': 'A gecko foot has about 1,000,000 toe hairs that split into about 1,000 spatula tips each, creating van der Waals adhesion.', 'source': 'https://www.britannica.com/animal/gecko'}
-
-### 30. Why does a mantis shrimp have 16 color receptors?
-
-**Status:** queued · **Date:** 2027-01-06 · **Slot:** 18:30 ET · **File:** `queue/10-short-mantis-shrimp-eyes.json`
-
-| Scene | Narration | Caption |
-|---|---|---|
-| 1 | Why does a mantis shrimp see colors with 16 receptors in its eyes? |  |
-| 2 | How? Humans use 3 receptors, but this shrimp samples light with 16. |  |
-| 3 | It works because its brain reads color faster, without mixing shades. |  |
-| 4 | So the shrimp sees a secret rainbow we never will. |  |
-
-**Facts:**
-- {'claim': 'Mantis shrimps have 16 types of color receptors, compared with 3 in humans.', 'source': 'https://www.britannica.com/animal/mantis-shrimp'}
 
 ### 31. How does the axolotl grow back a lost leg?
 
@@ -1399,7 +1402,49 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 | 2 | A square lid can tip sideways... and drop right into the hole! A round lid can never fall through. | A square lid can fall in! |
 | 3 | Boom! It rolls easily and fits any way you drop it. Now you know the secret shape keeping streets safe! | BOOM! Round never falls! |
 
-### 86. Why does metal feel colder than wood?
+### 86. Why do fireflies flash in 1 secret code?
+
+**Status:** reserve · **File:** `reserve/seed-short-firefly-flash-code.json`
+
+| Scene | Narration | Caption |
+|---|---|---|
+| 1 | Why do fireflies flash a code of 1 pattern per species? |  |
+| 2 | How? A chemical reaction in the abdomen makes cold light with almost no heat. |  |
+| 3 | It works because each species flashes its own timing pattern to find a mate. |  |
+| 4 | So the light is a name tag in the dark. |  |
+
+**Facts:**
+- {'claim': 'Each firefly species has 1 distinct flash pattern used to find mates.', 'source': 'https://www.britannica.com/animal/firefly'}
+
+### 87. How do geckos stick to smooth walls?
+
+**Status:** reserve · **File:** `reserve/seed-short-gecko-sticky-feet.json`
+
+| Scene | Narration | Caption |
+|---|---|---|
+| 1 | How do geckos stick to walls with 1,000,000 tiny hairs, upside down? |  |
+| 2 | How? Each toe has tiny hairs that split into 1,000 smaller tips. |  |
+| 3 | It works because weak molecular forces add up across every tip. |  |
+| 4 | So the gecko holds on with physics, not glue. |  |
+
+**Facts:**
+- {'claim': 'A gecko foot has about 1,000,000 toe hairs that split into about 1,000 spatula tips each, creating van der Waals adhesion.', 'source': 'https://www.britannica.com/animal/gecko'}
+
+### 88. Why does a mantis shrimp have 16 color receptors?
+
+**Status:** reserve · **File:** `reserve/seed-short-mantis-shrimp-eyes.json`
+
+| Scene | Narration | Caption |
+|---|---|---|
+| 1 | Why does a mantis shrimp see colors with 16 receptors in its eyes? |  |
+| 2 | How? Humans use 3 receptors, but this shrimp samples light with 16. |  |
+| 3 | It works because its brain reads color faster, without mixing shades. |  |
+| 4 | So the shrimp sees a secret rainbow we never will. |  |
+
+**Facts:**
+- {'claim': 'Mantis shrimps have 16 types of color receptors, compared with 3 in humans.', 'source': 'https://www.britannica.com/animal/mantis-shrimp'}
+
+### 89. Why does metal feel colder than wood?
 
 **Status:** reserve · **File:** `reserve/seed-short-metal-feels-cold.json`
 
@@ -1413,7 +1458,7 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 **Facts:**
 - {'claim': 'At the same 20 degrees, metal feels colder because it conducts heat away from skin faster than wood.', 'source': 'https://www.britannica.com/science/thermal-conduction'}
 
-### 87. How do owls turn their heads 270 degrees?
+### 90. How do owls turn their heads 270 degrees?
 
 **Status:** reserve · **File:** `reserve/seed-short-owl-head-turn.json`
 
@@ -1427,7 +1472,7 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 **Facts:**
 - {'claim': 'Owls can rotate their heads up to 270 degrees and have 14 cervical vertebrae.', 'source': 'https://www.britannica.com/animal/owl'}
 
-### 88. Why do penguins huddle in 1 big group?
+### 91. Why do penguins huddle in 1 big group?
 
 **Status:** reserve · **File:** `reserve/seed-short-penguin-huddle.json`
 
@@ -1441,7 +1486,7 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 **Facts:**
 - {'claim': 'Emperor penguins huddle in 1 rotating group so each bird takes a turn in the warm center.', 'source': 'https://www.britannica.com/animal/emperor-penguin'}
 
-### 89. How do spiders walk across ceilings?
+### 92. How do spiders walk across ceilings?
 
 **Status:** reserve · **File:** `reserve/seed-short-spider-ceiling-walk.json`
 
@@ -1455,7 +1500,7 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 **Facts:**
 - {'claim': 'Spiders walk on ceilings using adhesive hairs on their 8 legs.', 'source': 'https://www.britannica.com/animal/spider'}
 
-### 90. How does a Venus flytrap snap shut so fast?
+### 93. How does a Venus flytrap snap shut so fast?
 
 **Status:** reserve · **File:** `reserve/seed-short-venus-flytrap-snap.json`
 
@@ -1469,7 +1514,7 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 **Facts:**
 - {'claim': 'A Venus flytrap closes in about 100 milliseconds after 2 trigger hairs are touched.', 'source': 'https://www.britannica.com/plant/Venus-flytrap'}
 
-### 91. Why do zebras have black and white stripes?
+### 94. Why do zebras have black and white stripes?
 
 **Status:** reserve · **File:** `reserve/seed-short-zebra-stripes-flies.json`
 
@@ -1483,7 +1528,7 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 **Facts:**
 - {'claim': 'Experiments show biting flies land far less often on striped surfaces; 1 striped pattern disrupts landing.', 'source': 'https://www.nature.com/articles/s41598-019-45308-9'}
 
-### 92. Why does an octopus have three hearts and blue blood?
+### 95. Why does an octopus have three hearts and blue blood?
 
 **Status:** reserve · **File:** `reserve/setaside-octopus-three-hearts.json`
 
@@ -1493,7 +1538,7 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 | 2 | Two hearts pump blood to its gills... and the third pushes blood to the rest of its body... | Two for the gills, one for the body |
 | 3 | Boom! Its blood is blue because it carries copper instead of iron. Now you know the octopus is a real-life alien of the sea! | BOOM! Blue copper power! |
 
-### 93. Why is this lake in Australia bubblegum pink?
+### 96. Why is this lake in Australia bubblegum pink?
 
 **Status:** reserve · **File:** `reserve/setaside-pink-lake.json`
 
@@ -1508,7 +1553,7 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 - It is very salty, and salt-loving algae (Dunaliella salina) and microbes live in it.
 - They make red-pink pigments, which give the lake its pink color.
 
-### 94. How does a tiny shrimp snap so hard the water flashes?
+### 97. How does a tiny shrimp snap so hard the water flashes?
 
 **Status:** reserve · **File:** `reserve/setaside-pistol-shrimp.json`
 
@@ -1544,16 +1589,16 @@ No idea marked posted, held or deleted is ever made again, and neither is a near
 | How Does an Electric Eel Knock Out Fish Without Touching? | posted | 2026-12-31 | [TCNaS3OJams](https://youtube.com/shorts/TCNaS3OJams) |  | `used/2026-12-31-1200-01-electric-eel-shock.json` |
 | Do you know why onions make you cry? | held | 2026-12-16 | [6q-jBFpk74s](https://youtube.com/shorts/6q-jBFpk74s) |  | `history/2026-12-16-1830-onion.json` |
 | Do you know why sloths climb all the way down just to poop? | deleted | 2026-12-16 | [kCSLsvXADSw](https://youtube.com/shorts/kCSLsvXADSw) | weird animal habit | `used/2026-12-16-1830-sloth-poop.json` |
-| Why do human fingernails grow at 3 millimeters? | queued | 2027-01-02 |  | Everyday bodily quirks give viewers an instant "aha!" moment. | `queue/00a-short-human-nail-growth.json` |
-| Why are traffic cones painted with 2 white bands? | queued | 2027-01-02 |  | Quick answers to trivial daily questions drive high replays. | `queue/00b-short-traffic-cone-orange.json` |
-| How do bats fly in total darkness? | queued | 2027-01-03 |  | proven why/how shape, reserve bank | `queue/01-short-bat-echolocation.json` |
-| Why did old pagers use a 911 emergency code? | queued | 2027-01-03 |  | Retro tech history triggers instant nostalgia and engagement. | `queue/04-short-pager-beeper-code.json` |
-| How do bees tell others where flowers are? | queued | 2027-01-04 |  | proven why/how shape, reserve bank | `queue/05-short-bee-waggle-dance.json` |
-| How do camels survive 7 days without water? | queued | 2027-01-04 |  | proven why/how shape, reserve bank | `queue/06-short-camel-hump-fat.json` |
-| Why do cows have 4 stomachs? | queued | 2027-01-05 |  | proven why/how shape, reserve bank | `queue/07-short-cow-four-stomachs.json` |
-| Why do fireflies flash in 1 secret code? | queued | 2027-01-05 |  | proven why/how shape, reserve bank | `queue/08-short-firefly-flash-code.json` |
-| How do geckos stick to smooth walls? | queued | 2027-01-06 |  | proven why/how shape, reserve bank | `queue/09-short-gecko-sticky-feet.json` |
-| Why does a mantis shrimp have 16 color receptors? | queued | 2027-01-06 |  | proven why/how shape, reserve bank | `queue/10-short-mantis-shrimp-eyes.json` |
+| Why do human fingernails grow at 3 millimeters? | queued | 2027-01-02 |  | Everyday bodily quirks give viewers an instant "aha!" moment. | `queue/00b-short-human-nail-growth.json` |
+| Why are traffic cones painted with 2 white bands? | queued | 2027-01-02 |  | Quick answers to trivial daily questions drive high replays. | `queue/00a-short-traffic-cone-orange.json` |
+| How do bats fly in total darkness? | queued | 2027-01-03 |  | proven why/how shape, reserve bank | `queue/04-short-bat-echolocation.json` |
+| Why do tennis balls have 2 fuzzy curves? | queued | 2027-01-03 |  | Everyday object secrets perform exceptionally well on shorts. | `queue/03-short-tennis-ball-felt.json` |
+| Why do credit cards have 16 front numbers? | queued | 2027-01-04 |  | Viewers love learning the logic behind numbers they see daily. | `queue/06-short-credit-card-digits.json` |
+| Why are human lungs the size of a court? | queued | 2027-01-04 |  | Scale comparisons of internal organs always hook viewers. | `queue/05-short-human-lung-surface.json` |
+| How do bees tell others where flowers are? | queued | 2027-01-05 |  | proven why/how shape, reserve bank | `queue/08-short-bee-waggle-dance.json` |
+| Why did old pagers use a 911 emergency code? | queued | 2027-01-05 |  | Retro tech history triggers instant nostalgia and engagement. | `queue/07-short-pager-beeper-code.json` |
+| How do camels survive 7 days without water? | queued | 2027-01-06 |  | proven why/how shape, reserve bank | `queue/09-short-camel-hump-fat.json` |
+| Why do cows have 4 stomachs? | queued | 2027-01-06 |  | proven why/how shape, reserve bank | `queue/10-short-cow-four-stomachs.json` |
 | How does the axolotl grow back a lost leg? | reserve |  |  |  | `reserve/dead-axolotl-regrow.json` |
 | Why Does Ice Cream Give You Brain Freeze? | reserve |  |  |  | `reserve/dead-brain-freeze.json` |
 | How do cats always land on their feet? | reserve |  |  |  | `reserve/dead-cats-land-feet.json` |
@@ -1609,6 +1654,9 @@ No idea marked posted, held or deleted is ever made again, and neither is a near
 | What if you jumped into a tunnel through the Earth? | reserve |  |  |  | `reserve/dead-what-if-tunnel-through-earth.json` |
 | Do you know why jeans have a tiny pocket? | reserve |  |  | clever everyday reason | `reserve/jeans-tiny-pocket.json` |
 | Do you know why manhole covers are round? | reserve |  |  | clever everyday reason | `reserve/manhole-round.json` |
+| Why do fireflies flash in 1 secret code? | reserve |  |  |  | `reserve/seed-short-firefly-flash-code.json` |
+| How do geckos stick to smooth walls? | reserve |  |  |  | `reserve/seed-short-gecko-sticky-feet.json` |
+| Why does a mantis shrimp have 16 color receptors? | reserve |  |  |  | `reserve/seed-short-mantis-shrimp-eyes.json` |
 | Why does metal feel colder than wood? | reserve |  |  |  | `reserve/seed-short-metal-feels-cold.json` |
 | How do owls turn their heads 270 degrees? | reserve |  |  |  | `reserve/seed-short-owl-head-turn.json` |
 | Why do penguins huddle in 1 big group? | reserve |  |  |  | `reserve/seed-short-penguin-huddle.json` |
@@ -1668,10 +1716,13 @@ No idea marked posted, held or deleted is ever made again, and neither is a near
 | short-electrical-plug-holes | new |  |  | Viewers see power plugs every single day but rarely know the clever mechanical lock hidden inside the wall. |  |
 | short-eye-blind-spot | new |  |  | Discovering an invisible hole in your own eyesight provokes immediate curiosity and self-testing. |  |
 | short-eye-floaters-shadows | new |  |  | Almost everyone has noticed transparent floating squiggles drifting across their vision when looking at a blue sky. |  |
+| short-firefly-flash-code | new |  |  | proven why/how shape, reserve bank |  |
+| short-gecko-sticky-feet | new |  |  | proven why/how shape, reserve bank |  |
 | short-goosebumps-skin | new |  |  | People want to know why their own bodies react automatically to cold. |  |
 | short-hognose-snake-play-dead | new |  |  | Audiences are fascinated by bizarre survival tricks like playing dead. |  |
 | short-honey-badger-defend | new |  |  | viewers love to see a small creature take on big predators |  |
 | short-human-blinking | new |  |  | Everyone notices blinking once it is pointed out. |  |
+| short-mantis-shrimp-eyes | new |  |  | proven why/how shape, reserve bank |  |
 | short-metal-feels-cold | new |  |  | proven why/how shape, reserve bank |  |
 | short-milk-jug-dimple | new |  |  | Everyone handles milk jugs weekly without realizing the circular dent is an engineered safety valve. |  |
 | short-owl-head-turn | new |  |  | proven why/how shape, reserve bank |  |

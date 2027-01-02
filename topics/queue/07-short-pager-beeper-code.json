@@ -68,6 +68,6 @@
    "answer": "QUICK DIGITS MEANT EMERGENCY"
   }
  },
- "stage_error": "LAYOUT PROBLEM: layout check failed in scene 3:g_stage at t=0.75s (video 14.30s): note 'PEOPLE UNDERSTOOD THE' [152,1241-768,1378] overlaps Gus [116,1195-295,1536]",
- "stage_tries": 4
+ "stage_error": "LAYOUT PROBLEM: layout check failed in scene 3:g_stage at t=0.75s (video 14.30s): tag 'Message' [441,1017-723,1091] overlaps note 'PEOPLE UNDERSTOOD THE' [152,1001-768,1138]",
+ "stage_tries": 5
 }

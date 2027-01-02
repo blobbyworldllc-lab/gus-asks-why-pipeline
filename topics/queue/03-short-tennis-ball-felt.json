@@ -1,0 +1,78 @@
+{
+ "title": "Why do tennis balls have 2 fuzzy curves?",
+ "description": "Why do tennis balls have 2 fuzzy curves?\nNew why, every day. #Shorts #ScienceFacts",
+ "tags": [
+  "why",
+  "science facts",
+  "everyday things"
+ ],
+ "lines": [
+  "Why do tennis balls feature 2 wiggly seams stamped into the felt?",
+  "How? Two rubber pieces are glued together around those lines.",
+  "Here's the trick, the felt slows flight through the air.",
+  "It flies straight because the seams steady the spin."
+ ],
+ "subject": "everyday things",
+ "why_views": "Everyday object secrets perform exceptionally well on shorts.",
+ "facts": [
+  {
+   "claim": "A tennis ball is made of 2 rubber halves joined along a curved seam.",
+   "source": "https://www.itftennis.com/en/about-us/itf-the-game/rules-of-tennis/"
+  }
+ ],
+ "story": {
+  "setup": 0,
+  "problem": 0,
+  "build_up": [
+   1
+  ],
+  "key_action": 2,
+  "reveal": 2,
+  "number": 0,
+  "payoff": 3,
+  "loop": true
+ },
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "Tennis ball seams"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "Rubber halves join"
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "Steadies the spin"
+  }
+ ],
+ "draw": {
+  "theme": "city",
+  "hook": {
+   "emoji": "🎾",
+   "question": "WHY TENNIS BALLS HAVE SEAMS?"
+  },
+  "middle": {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "🟢",
+     "label": "RUBBER HALVES"
+    },
+    {
+     "emoji": "🔗",
+     "label": "GLUED TOGETHER"
+    }
+   ]
+  },
+  "payoff": {
+   "emoji": "✈️",
+   "answer": "FELT SLOWS FLIGHT THROUGH AIR"
+  }
+ },
+ "stage_error": "LAYOUT PROBLEM: layout check failed in scene 3:g_stage at t=0.78s (video 14.00s): hero 🎾 [449,648-792,991] overlaps note 'IT FLIES STRAIGHT' [232,948-688,1193]; tag 'Feature' [455,1017-709,1091] overlaps note 'IT FLIES STRAIGHT' [232,948-688,1193]",
+ "stage_tries": 1
+}

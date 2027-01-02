@@ -1,22 +1,22 @@
 {
- "updated": "2027-01-01 22:30Z",
- "scored_shorts": 57,
+ "updated": "2027-01-02 00:00Z",
+ "scored_shorts": 59,
  "alarm": {
   "state": "ALARM: views down",
   "median_last7": 258,
-  "median_prior7": 377,
-  "change_pct": -31.6
+  "median_prior7": 1198,
+  "change_pct": -78.5
  },
  "factors": {
   "slot": {
    "12:00": {
     "n": 6,
-    "median": 2.67,
+    "median": 2.672,
     "status": "best"
    },
    "18:30": {
-    "n": 8,
-    "median": 0.721,
+    "n": 9,
+    "median": 0.655,
     "status": "retired"
    }
   },
@@ -28,12 +28,12 @@
    },
    "medium": {
     "n": 9,
-    "median": 2.962,
+    "median": 2.967,
     "status": "best"
    },
    "long": {
-    "n": 4,
-    "median": 1.581,
+    "n": 5,
+    "median": 0.785,
     "status": "retired"
    }
   },
@@ -44,9 +44,9 @@
     "status": "best"
    },
    "direct question": {
-    "n": 3,
-    "median": 0.786,
-    "status": "live"
+    "n": 4,
+    "median": 0.667,
+    "status": "retired"
    },
    "fact first, then question": {
     "n": 0,
@@ -56,14 +56,14 @@
   },
   "title": {
    "why": {
-    "n": 43,
-    "median": 1.246,
+    "n": 44,
+    "median": 1.214,
     "status": "best"
    },
    "how": {
-    "n": 12,
-    "median": 0.736,
-    "status": "retired"
+    "n": 13,
+    "median": 0.741,
+    "status": "live"
    },
    "do you know": {
     "n": 1,
@@ -83,7 +83,7 @@
   },
   "topic": {
    "weird animal defenses": {
-    "n": 8,
+    "n": 10,
     "median": 1.368,
     "status": "live"
    },
@@ -99,7 +99,7 @@
    },
    "food": {
     "n": 3,
-    "median": 0.656,
+    "median": 0.655,
     "status": "live"
    },
    "body": {
@@ -139,14 +139,14 @@
    },
    "other": {
     "n": 2,
-    "median": 0.915,
+    "median": 0.917,
     "status": "live"
    }
   },
   "voice": {
    "af_heart": {
-    "n": 14,
-    "median": 1.581,
+    "n": 15,
+    "median": 0.785,
     "status": "best"
    },
    "af_bella": {
@@ -179,7 +179,7 @@
   }
  ],
  "picked": [
-  "short-human-nail-growth",
-  "short-traffic-cone-orange"
+  "short-traffic-cone-orange",
+  "short-human-nail-growth"
  ]
 }
