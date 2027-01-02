@@ -1,0 +1,11 @@
+{
+  "id": "gus-buffer-key-2027-01-02",
+  "from": "antigravity-cloud-runner",
+  "project": "gusaskswhy-yt-shorts",
+  "channel": "Gus Asks Why (@GusAsksWhy)",
+  "repo": "blobbyworldllc-lab/gus-asks-why-pipeline",
+  "status": "replied",
+  "timestamp": "2027-01-02T14:03:21.213821Z",
+  "workflow_output": null,
+  "reply": "Gemini reply error: 'ascii' codec can't encode character '\\ufeff' in position 57: ordinal not in range(128)"
+}
