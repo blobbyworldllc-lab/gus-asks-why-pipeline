@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02 03:13Z",
+ "updated": "2027-01-02 03:18Z",
  "shorts": 57,
  "passed_first_test": 19,
  "effects": {
@@ -14,7 +14,7 @@
    },
    "how": {
     "n": 13,
-    "effect": -0.398,
+    "effect": -0.397,
     "x_views": 0.76,
     "passed_first_test": 3,
     "median_kept_3s": null,
@@ -40,7 +40,7 @@
   "title_case": {
    "Title Case": {
     "n": 4,
-    "effect": 0.095,
+    "effect": 0.097,
     "x_views": 1.07,
     "passed_first_test": 0,
     "median_kept_3s": null,
@@ -84,7 +84,7 @@
    },
    "number": {
     "n": 2,
-    "effect": -0.937,
+    "effect": -0.936,
     "x_views": 0.52,
     "passed_first_test": 0,
     "median_kept_3s": null,
@@ -136,7 +136,7 @@
    },
    "body": {
     "n": 13,
-    "effect": 0.528,
+    "effect": 0.529,
     "x_views": 1.44,
     "passed_first_test": 4,
     "median_kept_3s": null,
@@ -210,7 +210,7 @@
    },
    "food": {
     "n": 3,
-    "effect": -0.34,
+    "effect": -0.339,
     "x_views": 0.79,
     "passed_first_test": 1,
     "median_kept_3s": null,
@@ -294,7 +294,7 @@
    },
    "medium": {
     "n": 9,
-    "effect": 0.42,
+    "effect": 0.421,
     "x_views": 1.34,
     "passed_first_test": 4,
     "median_kept_3s": null,
@@ -312,7 +312,7 @@
   "hook": {
    "direct question": {
     "n": 6,
-    "effect": -0.561,
+    "effect": -0.56,
     "x_views": 0.68,
     "passed_first_test": 0,
     "median_kept_3s": null,
@@ -320,15 +320,15 @@
    },
    "fact first, then question": {
     "n": 1,
-    "effect": 0.182,
-    "x_views": 1.13,
+    "effect": 0.184,
+    "x_views": 1.14,
     "passed_first_test": 0,
     "median_kept_3s": null,
     "verdict": "neutral"
    },
    "do you know question": {
     "n": 11,
-    "effect": 0.203,
+    "effect": 0.204,
     "x_views": 1.15,
     "passed_first_test": 5,
     "median_kept_3s": null,
@@ -338,15 +338,15 @@
   "slot": {
    "18:30": {
     "n": 10,
-    "effect": -0.313,
-    "x_views": 0.8,
+    "effect": -0.312,
+    "x_views": 0.81,
     "passed_first_test": 3,
     "median_kept_3s": null,
     "verdict": "neutral"
    },
    "12:00": {
     "n": 8,
-    "effect": 0.246,
+    "effect": 0.247,
     "x_views": 1.19,
     "passed_first_test": 2,
     "median_kept_3s": null,

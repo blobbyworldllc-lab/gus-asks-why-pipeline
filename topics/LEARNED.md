@@ -1,4 +1,4 @@
-# What our numbers teach (updated 2027-01-02 03:13Z, written by topics/learn.py)
+# What our numbers teach (updated 2027-01-02 03:18Z, written by topics/learn.py)
 
 57 Shorts scored; 19 passed the Shorts feed's first test (700+ views).
 Tiers: {'small pool': 17, 'feed test failed': 22, 'first-pool ceiling': 19}. Median share of lifetime views in the first 48 hours: 0.997. Winners stall between [943, 1397] views; none has broken out yet.
@@ -8,8 +8,8 @@ Retention: blocked: channel key lacks yt-analytics.readonly (owner: one sign-in,
 | pattern | value | Shorts | x views | passed test | kept at 3 s | verdict |
 |---|---|---|---|---|---|---|
 | title | why | 42 | 1.05 | 16 | - | neutral |
-| title | do you know | 1 | 0.76 | 0 | - | neutral |
 | title | how | 13 | 0.76 | 3 | - | neutral |
+| title | do you know | 1 | 0.76 | 0 | - | neutral |
 | title | what if | 1 | 0.46 | 0 | - | neutral |
 | title_case | Title Case | 4 | 1.07 | 0 | - | neutral |
 | title_case | sentence case | 53 | 0.91 | 19 | - | neutral |
@@ -44,10 +44,10 @@ Retention: blocked: channel key lacks yt-analytics.readonly (owner: one sign-in,
 | length | short | 1 | 0.76 | 0 | - | neutral |
 | length | long | 8 | 0.72 | 1 | - | neutral |
 | hook | do you know question | 11 | 1.15 | 5 | - | neutral |
-| hook | fact first, then question | 1 | 1.13 | 0 | - | neutral |
+| hook | fact first, then question | 1 | 1.14 | 0 | - | neutral |
 | hook | direct question | 6 | 0.68 | 0 | - | neutral |
 | slot | 12:00 | 8 | 1.19 | 2 | - | neutral |
-| slot | 18:30 | 10 | 0.8 | 3 | - | neutral |
+| slot | 18:30 | 10 | 0.81 | 3 | - | neutral |
 
 ## Fed into the next scripts
 Our own viewers reward: a title that says 'this' (1.88x views, 4 Shorts); 'body' topics (1.44x views, 13 Shorts); 'weird animal defenses' topics (1.52x views, 9 Shorts). Lean into these.

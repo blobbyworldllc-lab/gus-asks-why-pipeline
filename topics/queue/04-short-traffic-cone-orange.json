@@ -69,7 +69,7 @@
   }
  },
  "stage_error": "ValueError: g_stage: scene 1: the narration says an action the picture doesn't act out (owner: what we say is what the animation does): 'wraps' in \"Reflective tape wraps around the plastic shell to bounce light.\"",
- "stage_tries": 16,
+ "stage_tries": 17,
  "narrator": {
   "tts": "kokoro",
   "voice": "af_heart"
