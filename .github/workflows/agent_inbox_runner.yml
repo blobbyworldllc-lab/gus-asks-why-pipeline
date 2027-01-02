@@ -1,0 +1,70 @@
+﻿name: Agent Inbox Runner (Cloud Bridge)
+
+on:
+  push:
+    paths:
+      - 'agent_inbox/*.json'
+      - '!agent_inbox/*.result.json'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  process-inbox:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Process pending agent_inbox tasks
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import datetime as dt, json, pathlib, subprocess
+
+          inbox = pathlib.Path("agent_inbox")
+          for task_file in sorted(inbox.glob("*.json")):
+              if task_file.name.endswith(".result.json"):
+                  continue
+              result_file = inbox / f"{task_file.stem}.result.json"
+              if result_file.exists():
+                  continue
+              data = json.loads(task_file.read_text(encoding="utf-8"))
+              if data.get("status") != "pending":
+                  continue
+              task_id = data.get("id", task_file.stem)
+              summary = {
+                  "id": task_id,
+                  "from": "antigravity-cloud-runner",
+                  "project": data.get("project"),
+                  "channel": data.get("channel"),
+                  "repo": data.get("repo"),
+                  "status": "received",
+                  "timestamp": dt.datetime.now(dt.timezone.utc).isoformat().replace("+00:00", "Z"),
+                  "output": "Task received by GitHub Actions cloud bridge. Non-interactive actions execute here automatically; interactive OAuth logins require one-time local browser sign-in."
+              }
+              # Auto-trigger workflow_dispatch if requested cleanly via trigger_workflow field
+              wf = data.get("trigger_workflow")
+              if wf:
+                  cmd = ["gh", "workflow", "run", wf]
+                  for k, v in (data.get("inputs") or {}).items():
+                      cmd += ["-f", f"{k}={v}"]
+                  res = subprocess.run(cmd, capture_output=True, text=True)
+                  summary["status"] = "done" if res.returncode == 0 else "failed"
+                  summary["output"] = (res.stdout + "\n" + res.stderr).strip()
+              result_file.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+              print(f"Wrote {result_file}")
+          PY
+
+      - name: Commit result files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add agent_inbox/*.result.json || true
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(agent-inbox): post cloud runner results [skip ci]"
+            git push
+          fi
