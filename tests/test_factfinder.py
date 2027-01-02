@@ -35,6 +35,10 @@ def fake(params):
         page = params["page"]
         if page == factfinder.DYK_PAGE:
             return {"parse": {"text": "<div>{{Did you know}}</div>", "wikitext": DYK}}
+        if page == factfinder.DYK_NOW:
+            return {"parse": {"text": "<ul><li>\u2026 that the <b><a href='x' title=\"Pistol shrimp\">pistol shrimp</a></b> "
+                                      "snaps its claw so fast it makes a bubble hotter than 4,000 degrees?</li></ul>",
+                              "wikitext": ""}}
         if page == factfinder.UNUSUAL_PAGE:
             return {"parse": {"text": "", "wikitext": UNUSUAL}}
         return {"error": {"code": "missingtitle"}}
@@ -77,17 +81,11 @@ def test_run_end_to_end_offline_and_hint(tmp_path, monkeypatch):
     monkeypatch.setattr(factfinder, "OUT", tmp_path / "fact_candidates.json")
     out = factfinder.run(dt.date(2027, 1, 2), fetch=fake, known=[])
     assert out["found"] == 4 and out["verified"] == 1
-    assert out["pages"] == [f"{factfinder.DYK_PAGE} (3)", f"{factfinder.UNUSUAL_PAGE} (1)"]
+    assert out["pages"] == [f"{factfinder.DYK_NOW} (1)", f"{factfinder.DYK_PAGE} (3)", f"{factfinder.UNUSUAL_PAGE} (1)"]
     again = factfinder.run(dt.date(2027, 1, 2), fetch=fake, known=[])
-    assert again["newly_checked"] == 3                            # the verified hook is cached, not fetched again
+    assert again["newly_checked"] == 2        # the verified hook is cached; the footballer is never checked
     hint = factfinder.writer_hint(json.loads((tmp_path / "fact_candidates.json").read_text()))
     assert "horned lizard" in hint and "https://www.nps.gov/lizard" in hint
-
-
-def test_archives_are_the_last_three_months():
-    assert factfinder.months(dt.date(2027, 1, 2)) == ["Wikipedia:Recent additions/2026/December",
-                                                      "Wikipedia:Recent additions/2026/November",
-                                                      "Wikipedia:Recent additions/2026/October"]
 
 
 DYK_HTML = """<div class="mw-parser-output"><ul>
@@ -120,4 +118,19 @@ def test_find_prefers_the_rendered_page_and_names_api_errors(capsys):
         return {"error": {"code": "missingtitle"}}
     found, pages = factfinder.find(dt.date(2027, 1, 2), f)
     assert len(found) == 3 and pages == [f"{factfinder.DYK_PAGE} (2)", f"{factfinder.UNUSUAL_PAGE} (1)"]
-    assert "skipped (missingtitle)" in capsys.readouterr().out
+    assert "skipped (missingtitle)" in capsys.readouterr().out   # the API's own error code is logged
+
+
+def test_hint_keeps_only_facts_our_numbers_back():
+    data = {"candidates": [{"hook": "a pink lake?", "subject": "places", "url": "u", "source": "s", "score": -0.8},
+                           {"hook": "a toad that throws up?", "subject": "weird animal defenses", "url": "u",
+                            "source": "s", "score": 1.2}]}
+    h = factfinder.writer_hint(data)
+    assert "toad" in h and "pink lake" not in h
+    assert factfinder.writer_hint({"candidates": data["candidates"][:1]}) == ""
+
+
+def test_a_page_with_no_hooks_logs_a_sample(capsys):
+    f = lambda params: {"parse": {"text": "<p>Some new layout that we do not know yet</p>", "wikitext": ""}}
+    found, _ = factfinder.find(dt.date(2027, 1, 2), f)
+    assert found == [] and "gave 0 hooks; sample:" in capsys.readouterr().out
