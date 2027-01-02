@@ -1,11 +1,11 @@
 {
- "updated": "2027-01-01 22:05 ET",
+ "updated": "2027-01-01 22:08 ET",
  "counts": {
   "posted": 20,
   "held": 1,
   "deleted": 1,
-  "queued": 12,
-  "reserve": 67
+  "queued": 10,
+  "reserve": 69
  },
  "ideas": [
   {
@@ -342,6 +342,18 @@
    ]
   },
   {
+   "id": "short-nasal-cycle-one-nostril",
+   "title": "Why does your nose block 1 nostril at a time?",
+   "status": "queued",
+   "date": "2027-01-04",
+   "video_id": "",
+   "why": "Body topics generate 1.44x higher views on our channel.",
+   "proof": "",
+   "scripts": [
+    "queue/06-short-nasal-cycle-one-nostril.json"
+   ]
+  },
+  {
    "id": "short-sea-cucumber-shield",
    "title": "Why do sea cucumbers eject internal organs?",
    "status": "queued",
@@ -350,19 +362,7 @@
    "why": "Viewers love bizarre survival tactics that sound fake but are 100 percent real biology.",
    "proof": "",
    "scripts": [
-    "queue/06-short-sea-cucumber-shield.json"
-   ]
-  },
-  {
-   "id": "short-tugboat-front-tires",
-   "title": "Why do tugboats carry 4 tires on their bow?",
-   "status": "queued",
-   "date": "2027-01-04",
-   "video_id": "",
-   "why": "Heavy ship mechanics trigger strong visual engagement.",
-   "proof": "",
-   "scripts": [
-    "queue/05-short-tugboat-front-tires.json"
+    "queue/05-short-sea-cucumber-shield.json"
    ]
   },
   {
@@ -378,15 +378,15 @@
    ]
   },
   {
-   "id": "short-nasal-cycle-one-nostril",
-   "title": "Why does your nose block 1 nostril at a time?",
+   "id": "short-tugboat-front-tires",
+   "title": "Why do tugboats carry 4 tires on their bow?",
    "status": "queued",
    "date": "2027-01-05",
    "video_id": "",
-   "why": "Body topics generate 1.44x higher views on our channel.",
+   "why": "Heavy ship mechanics trigger strong visual engagement.",
    "proof": "",
    "scripts": [
-    "queue/07-short-nasal-cycle-one-nostril.json"
+    "queue/07-short-tugboat-front-tires.json"
    ]
   },
   {
@@ -411,30 +411,6 @@
    "proof": "",
    "scripts": [
     "queue/09-short-human-saliva-production.json"
-   ]
-  },
-  {
-   "id": "short-bat-echolocation",
-   "title": "How do bats fly in total darkness?",
-   "status": "queued",
-   "date": "2027-01-07",
-   "video_id": "",
-   "why": "proven why/how shape, reserve bank",
-   "proof": "",
-   "scripts": [
-    "queue/12-short-bat-echolocation.json"
-   ]
-  },
-  {
-   "id": "short-cow-four-stomachs",
-   "title": "Why do cows have 4 stomachs?",
-   "status": "queued",
-   "date": "2027-01-07",
-   "video_id": "",
-   "why": "proven why/how shape, reserve bank",
-   "proof": "",
-   "scripts": [
-    "queue/11-short-cow-four-stomachs.json"
    ]
   },
   {
@@ -1242,6 +1218,30 @@
    ]
   },
   {
+   "id": "setaside-short-bat-echolocation",
+   "title": "How do bats fly in total darkness?",
+   "status": "reserve",
+   "date": "",
+   "video_id": "",
+   "why": "",
+   "proof": "",
+   "scripts": [
+    "reserve/setaside-short-bat-echolocation.json"
+   ]
+  },
+  {
+   "id": "setaside-short-cow-four-stomachs",
+   "title": "Why do cows have 4 stomachs?",
+   "status": "reserve",
+   "date": "",
+   "video_id": "",
+   "why": "",
+   "proof": "",
+   "scripts": [
+    "reserve/setaside-short-cow-four-stomachs.json"
+   ]
+  },
+  {
    "id": "airplane-window-hole",
    "title": "Why is there a tiny hole in airplane windows?",
    "status": "new",
@@ -1632,6 +1632,16 @@
    "scripts": []
   },
   {
+   "id": "short-bat-echolocation",
+   "title": "",
+   "status": "new",
+   "date": "",
+   "video_id": "",
+   "why": "proven why/how shape, reserve bank",
+   "proof": "",
+   "scripts": []
+  },
+  {
    "id": "short-bee-waggle-dance",
    "title": "",
    "status": "new",
@@ -1718,6 +1728,16 @@
    "date": "",
    "video_id": "",
    "why": "A beetle that catapults itself high into the air with a loud snap without using its legs surprises viewers.",
+   "proof": "",
+   "scripts": []
+  },
+  {
+   "id": "short-cow-four-stomachs",
+   "title": "",
+   "status": "new",
+   "date": "",
+   "video_id": "",
+   "why": "proven why/how shape, reserve bank",
    "proof": "",
    "scripts": []
   },
@@ -3750,49 +3770,7 @@
    "topic": "short-traffic-cone-orange"
   },
   {
-   "file": "queue/05-short-tugboat-front-tires.json",
-   "title": "Why do tugboats carry 4 tires on their bow?",
-   "status": "queued",
-   "lines": [
-    "Why do heavy harbor tugboats carry 4 giant rubber tires along their front bow?",
-    "How? Tugboats don't just pull big cargo ships; they push directly against steel hulls.",
-    "But without padding, the immense crushing force would dent both vessels.",
-    "The rubber tires act as soft fenders, so the tugboat safely transfers massive pushing force."
-   ],
-   "scenes": [
-    {
-     "caption": "Why carry 4 tires?",
-     "seconds": 7
-    },
-    {
-     "caption": "Tugboats push big ships",
-     "seconds": 7
-    },
-    {
-     "caption": "Force would dent hulls",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "why",
-    "science facts",
-    "ships"
-   ],
-   "facts": [
-    {
-     "claim": "Tugboats mount 4 or more large rubber tires on their bow as shock-absorbing fenders while pushing ships.",
-     "source": "https://www.maritime-executive.com/article/tugboat-fender-design-and-safety"
-    }
-   ],
-   "why_views": "Heavy ship mechanics trigger strong visual engagement.",
-   "subject": "ships",
-   "order": 5,
-   "planned_date": "2027-01-04",
-   "slot": "12:00",
-   "topic": "short-tugboat-front-tires"
-  },
-  {
-   "file": "queue/06-short-sea-cucumber-shield.json",
+   "file": "queue/05-short-sea-cucumber-shield.json",
    "title": "Why do sea cucumbers eject internal organs?",
    "status": "queued",
    "lines": [
@@ -3828,13 +3806,13 @@
    ],
    "why_views": "Viewers love bizarre survival tactics that sound fake but are 100 percent real biology.",
    "subject": "weird animal defenses",
-   "order": 6,
+   "order": 5,
    "planned_date": "2027-01-04",
-   "slot": "18:30",
+   "slot": "12:00",
    "topic": "short-sea-cucumber-shield"
   },
   {
-   "file": "queue/07-short-nasal-cycle-one-nostril.json",
+   "file": "queue/06-short-nasal-cycle-one-nostril.json",
    "title": "Why does your nose block 1 nostril at a time?",
    "status": "queued",
    "lines": [
@@ -3870,10 +3848,52 @@
    ],
    "why_views": "Body topics generate 1.44x higher views on our channel.",
    "subject": "body",
+   "order": 6,
+   "planned_date": "2027-01-04",
+   "slot": "18:30",
+   "topic": "short-nasal-cycle-one-nostril"
+  },
+  {
+   "file": "queue/07-short-tugboat-front-tires.json",
+   "title": "Why do tugboats carry 4 tires on their bow?",
+   "status": "queued",
+   "lines": [
+    "Why do heavy harbor tugboats carry 4 giant rubber tires along their front bow?",
+    "How? Tugboats don't just pull big cargo ships; they push directly against steel hulls.",
+    "But without padding, the immense crushing force would dent both vessels.",
+    "The rubber tires act as soft fenders, so the tugboat safely transfers massive pushing force."
+   ],
+   "scenes": [
+    {
+     "caption": "Why carry 4 tires?",
+     "seconds": 7
+    },
+    {
+     "caption": "Tugboats push big ships",
+     "seconds": 7
+    },
+    {
+     "caption": "Force would dent hulls",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science facts",
+    "ships"
+   ],
+   "facts": [
+    {
+     "claim": "Tugboats mount 4 or more large rubber tires on their bow as shock-absorbing fenders while pushing ships.",
+     "source": "https://www.maritime-executive.com/article/tugboat-fender-design-and-safety"
+    }
+   ],
+   "why_views": "Heavy ship mechanics trigger strong visual engagement.",
+   "subject": "ships",
    "order": 7,
    "planned_date": "2027-01-05",
    "slot": "12:00",
-   "topic": "short-nasal-cycle-one-nostril"
+   "topic": "short-tugboat-front-tires"
   },
   {
    "file": "queue/08-short-blunt-nosed-viper-strike.json",
@@ -4000,88 +4020,6 @@
    "planned_date": "2027-01-06",
    "slot": "18:30",
    "topic": "short-bombay-duck-defense"
-  },
-  {
-   "file": "queue/11-short-cow-four-stomachs.json",
-   "title": "Why do cows have 4 stomachs?",
-   "status": "queued",
-   "lines": [
-    "Why do cows have 4 stomachs to digest grass with a secret trick?",
-    "How? The first chamber stores grass, then the cow chews it again as cud.",
-    "It works because microbes in the rumen break tough grass fibers down.",
-    "So one stomach became 4 chambers, and grass turns into milk."
-   ],
-   "scenes": [
-    {
-     "caption": "",
-     "seconds": 7
-    },
-    {
-     "caption": "",
-     "seconds": 7
-    },
-    {
-     "caption": "",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "why",
-    "science facts"
-   ],
-   "facts": [
-    {
-     "claim": "Cattle have a 4-chambered stomach: rumen, reticulum, omasum and abomasum.",
-     "source": "https://www.britannica.com/animal/cow"
-    }
-   ],
-   "why_views": "proven why/how shape, reserve bank",
-   "subject": "animals",
-   "order": 11,
-   "planned_date": "2027-01-07",
-   "slot": "12:00",
-   "topic": "short-cow-four-stomachs"
-  },
-  {
-   "file": "queue/12-short-bat-echolocation.json",
-   "title": "How do bats fly in total darkness?",
-   "status": "queued",
-   "lines": [
-    "How do bats fly in total darkness and still catch 1,000 tiny insects?",
-    "How? A bat sends out high squeaks and listens for echoes bouncing back.",
-    "It works because each echo tells the bat exactly where a moth is.",
-    "So the bat sees with sound, and dinner never escapes."
-   ],
-   "scenes": [
-    {
-     "caption": "",
-     "seconds": 7
-    },
-    {
-     "caption": "",
-     "seconds": 7
-    },
-    {
-     "caption": "",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "why",
-    "science facts"
-   ],
-   "facts": [
-    {
-     "claim": "A single bat can catch up to 1,000 insects in an hour using echolocation.",
-     "source": "https://www.bats.org.uk/about-bats/why-bats-matter"
-    }
-   ],
-   "why_views": "proven why/how shape, reserve bank",
-   "subject": "animals",
-   "order": 12,
-   "planned_date": "2027-01-07",
-   "slot": "18:30",
-   "topic": "short-bat-echolocation"
   },
   {
    "file": "reserve/dead-axolotl-regrow.json",
@@ -6559,10 +6497,86 @@
    "why_views": "Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake)",
    "subject": "animals",
    "topic": "setaside-pistol-shrimp"
+  },
+  {
+   "file": "reserve/setaside-short-bat-echolocation.json",
+   "title": "How do bats fly in total darkness?",
+   "status": "reserve",
+   "lines": [
+    "How do bats fly in total darkness and still catch 1,000 tiny insects?",
+    "How? A bat sends out high squeaks and listens for echoes bouncing back.",
+    "It works because each echo tells the bat exactly where a moth is.",
+    "So the bat sees with sound, and dinner never escapes."
+   ],
+   "scenes": [
+    {
+     "caption": "",
+     "seconds": 7
+    },
+    {
+     "caption": "",
+     "seconds": 7
+    },
+    {
+     "caption": "",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science facts"
+   ],
+   "facts": [
+    {
+     "claim": "A single bat can catch up to 1,000 insects in an hour using echolocation.",
+     "source": "https://www.bats.org.uk/about-bats/why-bats-matter"
+    }
+   ],
+   "why_views": "proven why/how shape, reserve bank",
+   "subject": "animals",
+   "topic": "setaside-short-bat-echolocation"
+  },
+  {
+   "file": "reserve/setaside-short-cow-four-stomachs.json",
+   "title": "Why do cows have 4 stomachs?",
+   "status": "reserve",
+   "lines": [
+    "Why do cows have 4 stomachs to digest grass with a secret trick?",
+    "How? The first chamber stores grass, then the cow chews it again as cud.",
+    "It works because microbes in the rumen break tough grass fibers down.",
+    "So one stomach became 4 chambers, and grass turns into milk."
+   ],
+   "scenes": [
+    {
+     "caption": "",
+     "seconds": 7
+    },
+    {
+     "caption": "",
+     "seconds": 7
+    },
+    {
+     "caption": "",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science facts"
+   ],
+   "facts": [
+    {
+     "claim": "Cattle have a 4-chambered stomach: rumen, reticulum, omasum and abomasum.",
+     "source": "https://www.britannica.com/animal/cow"
+    }
+   ],
+   "why_views": "proven why/how shape, reserve bank",
+   "subject": "animals",
+   "topic": "setaside-short-cow-four-stomachs"
   }
  ],
  "channel": {
-  "checked": "2027-01-02 03:03Z",
+  "checked": "2027-01-02 03:07Z",
   "source": "YouTube Data API + YouTube Analytics API",
   "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
   "subscribers": 32,
@@ -6641,7 +6655,7 @@
     "title": "Why do hungry predators leave the skunk alone?",
     "published": "2026-12-30",
     "privacy": "public",
-    "views": 394,
+    "views": 395,
     "description": "A skunk warns first, then fires a stinking spray up to 10 feet, right in a predator's face. People can smell it 3.5 miles away.\nWhy hungry dogs, foxes and coyotes leave a small, slow skunk alone.\n#Shorts #Why #skunk #animalfacts\n\nFrom our full film, 10 Wild Animal Weapons: https://www.youtube.com/watch?v=_E6Uf1nRtbo",
     "likes": 3,
     "comments": 0,

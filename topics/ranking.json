@@ -1,5 +1,5 @@
 {
- "checked": "2027-01-02 03:03Z",
+ "checked": "2027-01-02 03:07Z",
  "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
  "method": "views vs Shorts posted within 4 days x avg % watched vs channel median; winner 2+ Shorts and score >= 1.2, loser 3+ and < 0.75",
  "subjects": {
@@ -32,7 +32,7 @@
   },
   "food": {
    "n": 3,
-   "score": 0.66,
+   "score": 0.65,
    "status": "loser",
    "weight": 0,
    "views": 1294,
@@ -107,7 +107,7 @@
    "score": 0.92,
    "status": "unplaced",
    "weight": 0,
-   "views": 492,
+   "views": 493,
    "avg_view_pct": null,
    "best": "Why do hungry predators leave the skunk alone?"
   }
@@ -236,10 +236,10 @@
   "1p1DGZ2DiZU": {
    "title": "Why do hungry predators leave the skunk alone?",
    "subject": "other",
-   "views": 394,
-   "rel_views": 1.533,
+   "views": 395,
+   "rel_views": 1.537,
    "rel_retention": 1.0,
-   "score": 1.533
+   "score": 1.537
   },
   "Ov2uuHSsMZM": {
    "title": "Why do you shiver when you have a high fever?",
@@ -253,9 +253,9 @@
    "title": "How Does an Electric Eel Knock Out Fish Without Touching?",
    "subject": "weird animal defenses",
    "views": 475,
-   "rel_views": 1.462,
+   "rel_views": 1.459,
    "rel_retention": 1.0,
-   "score": 1.462
+   "score": 1.459
   },
   "QyPVo5PbCjU": {
    "title": "Why do toads throw up this beetle?",
@@ -389,9 +389,9 @@
    "title": "How Does The Archerfish Hit Bugs 5 Feet Away?",
    "subject": "animals",
    "views": 256,
-   "rel_views": 0.785,
+   "rel_views": 0.784,
    "rel_retention": 1.0,
-   "score": 0.785
+   "score": 0.784
   },
   "10usT8Nat1Y": {
    "title": "How do chameleons actually change color?",
@@ -405,9 +405,9 @@
    "title": "Why does honey never go bad?",
    "subject": "food",
    "views": 258,
-   "rel_views": 0.655,
+   "rel_views": 0.653,
    "rel_retention": 1.0,
-   "score": 0.655
+   "score": 0.653
   },
   "r12whD5wVHw": {
    "title": "How do fire ants weave themselves into floating living rafts?",
@@ -437,9 +437,9 @@
    "title": "Why Does an Octopus Squirt Ink?",
    "subject": "weird animal defenses",
    "views": 238,
-   "rel_views": 0.548,
+   "rel_views": 0.547,
    "rel_retention": 1.0,
-   "score": 0.548
+   "score": 0.547
   },
   "CIHr7Er-eUk": {
    "title": "Why does Australia's Uluru change colors?",
@@ -453,9 +453,9 @@
    "title": "Why can't you tickle yourself?",
    "subject": "body",
    "views": 207,
-   "rel_views": 0.525,
+   "rel_views": 0.524,
    "rel_retention": 1.0,
-   "score": 0.525
+   "score": 0.524
   },
   "9LuJ-AjdzHY": {
    "title": "Do you know why popcorn pops?",
@@ -501,9 +501,9 @@
    "title": "Why does the pufferfish blow up like a balloon?",
    "subject": "other",
    "views": 98,
-   "rel_views": 0.301,
+   "rel_views": 0.3,
    "rel_retention": 1.0,
-   "score": 0.301
+   "score": 0.3
   },
   "EpV-XwlsdRo": {
    "title": "How do water bears survive extreme conditions?",
@@ -549,9 +549,9 @@
    "title": "Why Does a Lizard Squirt Blood at Coyotes? 10 Wild Animal Weapons",
    "subject": "weird animal defenses",
    "views": 39,
-   "rel_views": 0.12,
+   "rel_views": 0.119,
    "rel_retention": 1.0,
-   "score": 0.12
+   "score": 0.119
   },
   "iw9KMGOmqo0": {
    "title": "Why are flamingos pink? They aren't born that way",

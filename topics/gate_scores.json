@@ -2219,6 +2219,54 @@
      ]
     }
    }
+  },
+  "short-bombay-duck-defense.json": {
+   "lines_hash": "bd23727964722776",
+   "rubric": "v3",
+   "reviewers": {
+    "gemini": {
+     "overall": 7.4,
+     "items": {
+      "topic_potential": 8.5,
+      "hook": 8.0,
+      "what": 8.0,
+      "number": 8.0,
+      "how": 8.0,
+      "interesting": 8.0,
+      "clarity": 8.0,
+      "dialogue": 7.5,
+      "payoff_loop": 7.5,
+      "storyboard": 7.5,
+      "cold_open": 7.0
+     },
+     "fixes": [
+      "Line 1 fix: shorten the question title/spoken text to match the frame 0 title precisely and sound more conversational ('Why does the Bombay duck puff up to twice its size?').",
+      "Storyboard fix: Fix the typo in the note string ('STOMAC' to 'STOMACH') and ensure the water swallowing visual clearly demonstrates the body swelling out 2x in size as stated.",
+      "Payoff fix: Refine the final line to directly loop back into the first question smoothly without redundant wording."
+     ]
+    },
+    "gemini-check": {
+     "overall": 6.8,
+     "items": {
+      "topic_potential": 8.0,
+      "hook": 7.0,
+      "what": 8.0,
+      "number": 7.0,
+      "how": 7.0,
+      "interesting": 7.0,
+      "clarity": 7.0,
+      "dialogue": 7.0,
+      "payoff_loop": 6.0,
+      "storyboard": 6.0,
+      "cold_open": 7.0
+     },
+     "fixes": [
+      "Title: Why Does The Bombay Duck Puff Up So Big?",
+      "Rewrite line 1: Why does the Bombay duck puff up to twice its size when a predator attacks?",
+      "Rewrite the storyboard: Ensure the shark performs a clear stalking move before the fish puffs up, and ensure the fish visibly grows 2x its size on screen."
+     ]
+    }
+   }
   }
  },
  "video": {
@@ -2744,6 +2792,9 @@
   ],
   "short-human-saliva-production.json": [
    "a4447b6a99c24bb3"
+  ],
+  "short-bombay-duck-defense.json": [
+   "bd23727964722776"
   ]
  }
 }

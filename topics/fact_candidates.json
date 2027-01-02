@@ -2,24 +2,25 @@
  "updated": "2027-01-02",
  "pages": [
   "Template:Did you know (9)",
-  "Wikipedia:Recent additions (0)",
+  "Wikipedia:Recent additions (18)",
   "Wikipedia:Unusual articles (4388)"
  ],
- "found": 4397,
+ "found": 4415,
  "newly_checked": 40,
- "verified": 45,
+ "verified": 57,
  "candidates": [
   {
-   "hook": "the history of Paraguay has seen the country at war with every one of its neighbors?",
-   "article": "History of Paraguay",
-   "found_in": "Wikipedia Did you know",
-   "url": "https://en.wikipedia.org/wiki/History_of_Paraguay",
-   "source": "https://books.google.com/books?id=nP9SAAAAcAAJ",
+   "hook": "A Swedish village, populated by Swedes, who speak an ancient Swedish dialect, in Ukraine.",
+   "article": "Gammalsvenskby",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Gammalsvenskby",
+   "source": "https://scancan.net/rudling_1_15.htm",
    "word_share": 1.0,
    "checked": "2027-01-02",
    "subject": "history",
    "family": "other",
-   "score": 1.03
+   "score": 1.03,
+   "hook_score": 0.0
   },
   {
    "hook": "A naturally occurring plume of saltwater that is blood red thanks to its high iron oxide content.",
@@ -31,31 +32,8 @@
    "checked": "2027-01-02",
    "subject": "body",
    "family": "other",
-   "score": 0.55
-  },
-  {
-   "hook": "A massive complex of tunnels underneath Beijing, built in the Cold War as a nuclear bomb shelter, fitted with facilities such as schools, clinics, factories and even an ice rink.",
-   "article": "Underground City (Beijing)",
-   "found_in": "Wikipedia Unusual articles",
-   "url": "https://en.wikipedia.org/wiki/Underground_City_(Beijing)",
-   "source": "https://geohack.toolforge.org/geohack.php?pagename=Underground_City_(Beijing)&params=39.899885_N_116.406122_E_",
-   "word_share": 0.77,
-   "checked": "2027-01-02",
-   "subject": "everyday things",
-   "family": "other",
-   "score": 0.33
-  },
-  {
-   "hook": "A lake in northwestern Cameroon that released gas in 1986, killing 1,746 people. One of three known gassy lakes, the others being Lake Monoun and Lake Kivu.",
-   "article": "Lake Nyos",
-   "found_in": "Wikipedia Unusual articles",
-   "url": "https://en.wikipedia.org/wiki/Lake_Nyos",
-   "source": "https://www.theguardian.com/naturaldisasters/story/0,7369,1579123,00.html",
-   "word_share": 0.8,
-   "checked": "2027-01-02",
-   "subject": "places",
-   "family": "body",
-   "score": 0.26
+   "score": 0.55,
+   "hook_score": 0.0
   },
   {
    "hook": "A short-lived Soviet research station in Antarctica that is now completely covered by snow – save for a small bust of Vladimir Lenin peeking out the ground.",
@@ -67,7 +45,8 @@
    "checked": "2027-01-02",
    "subject": "everyday things",
    "family": "weather_space",
-   "score": 0.07
+   "score": 0.07,
+   "hook_score": 0.0
   },
   {
    "hook": "An island where cats outnumber humans 36:1. Weirdly not the only cat island in Japan (see Tashirojima).",
@@ -79,7 +58,8 @@
    "checked": "2027-01-02",
    "subject": "animals",
    "family": "animal_other",
-   "score": -0.01
+   "score": -0.01,
+   "hook_score": 1.0
   },
   {
    "hook": "An \"island\" located at exactly 0°N and 0°E.",
@@ -91,7 +71,8 @@
    "checked": "2027-01-02",
    "subject": "places",
    "family": "other",
-   "score": -0.31
+   "score": -0.31,
+   "hook_score": 0.5
   },
   {
    "hook": "A flaming, 70 m (230 ft) wide, 30 m (98 ft) deep crater in the middle of the Karakum Desert, on fire since 1971.",
@@ -103,7 +84,8 @@
    "checked": "2027-01-02",
    "subject": "places",
    "family": "other",
-   "score": -0.31
+   "score": -0.31,
+   "hook_score": 0.5
   },
   {
    "hook": "A lesser-known island in the Indian Ocean, subject of the April 1, 1977 Guardian.",
@@ -115,7 +97,8 @@
    "checked": "2027-01-02",
    "subject": "places",
    "family": "other",
-   "score": -0.31
+   "score": -0.31,
+   "hook_score": 0.5
   },
   {
    "hook": "The Communist Chinese government elects delegates to represent an island it has never owned or controlled.",
@@ -127,7 +110,21 @@
    "checked": "2027-01-02",
    "subject": "places",
    "family": "other",
-   "score": -0.31
+   "score": -0.31,
+   "hook_score": 0.5
+  },
+  {
+   "hook": "A lake in southern Germany that only occasionally contains water.",
+   "article": "Eichener See",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Eichener_See",
+   "source": "https://www.welt.de/wissenschaft/umwelt/article13817322/Ein-See-taucht-aus-dem-Nichts-auf-und-verschwindet.html",
+   "word_share": 0.8,
+   "checked": "2027-01-02",
+   "subject": "places",
+   "family": "other",
+   "score": -0.31,
+   "hook_score": 0.5
   },
   {
    "hook": "A small island and external territory of Australia close to Indonesia that is mainly known for having up to 100 million crabs migrate to spawn there every year.",
@@ -139,7 +136,21 @@
    "checked": "2027-01-02",
    "subject": "animals",
    "family": "other",
-   "score": -0.47
+   "score": -0.47,
+   "hook_score": 0.5
+  },
+  {
+   "hook": "A 50-foot-high bridge that dogs keep jumping off.",
+   "article": "Overtoun Bridge",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Overtoun_Bridge",
+   "source": "https://www.nytimes.com/2019/03/27/world/europe/scotland-overtoun-bridge-dog-suicide.html",
+   "word_share": 1.0,
+   "checked": "2027-01-02",
+   "subject": "animals",
+   "family": "other",
+   "score": -0.47,
+   "hook_score": 0.5
   },
   {
    "hook": "Bế Văn Đàn used his body to support a comrade's machine gun and instructed him to \"fire at will\"?",
@@ -151,7 +162,8 @@
    "checked": "2027-01-02",
    "subject": "inventions",
    "family": "other",
-   "score": -0.73
+   "score": -0.73,
+   "hook_score": 0.0
   },
   {
    "hook": "That's not a giant robot looming in Bangkok; it's just a bank's headquarters.",
@@ -163,7 +175,8 @@
    "checked": "2027-01-02",
    "subject": "inventions",
    "family": "other",
-   "score": -0.73
+   "score": -0.73,
+   "hook_score": 0.0
   },
   {
    "hook": "Like islands, but they don't exist.",
@@ -175,7 +188,8 @@
    "checked": "2027-01-02",
    "subject": "places",
    "family": "other",
-   "score": -0.81
+   "score": -0.81,
+   "hook_score": 0.0
   },
   {
    "hook": "Islands in lakes in islands in lakes in islands…",
@@ -187,7 +201,8 @@
    "checked": "2027-01-02",
    "subject": "places",
    "family": "other",
-   "score": -0.81
+   "score": -0.81,
+   "hook_score": 0.0
   },
   {
    "hook": "A lake in Senegal that is naturally pink and is one of the saltiest lakes in the world.",
@@ -199,7 +214,8 @@
    "checked": "2027-01-02",
    "subject": "places",
    "family": "other",
-   "score": -0.81
+   "score": -0.81,
+   "hook_score": 0.0
   },
   {
    "hook": "An erotic-themed sculpture park on Jeju Island in South Korea.",
@@ -211,7 +227,8 @@
    "checked": "2027-01-02",
    "subject": "places",
    "family": "other",
-   "score": -0.81
+   "score": -0.81,
+   "hook_score": 0.0
   },
   {
    "hook": "A small lake in the Himalayas known for mysteriously having hundreds of ancient human skeletons along its edges.",
@@ -223,7 +240,73 @@
    "checked": "2027-01-02",
    "subject": "places",
    "family": "other",
-   "score": -0.81
+   "score": -0.81,
+   "hook_score": 0.0
+  },
+  {
+   "hook": "An island off the coast of Croatia that is naturally shaped like a heart symbol.",
+   "article": "Galešnjak",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Galešnjak",
+   "source": "https://www.telegraph.co.uk/news/newstopics/howaboutthat/4588838/Heart-shaped-island-highlighted-by-Google-Earth-becomes-hit-with-lovers.html",
+   "word_share": 0.86,
+   "checked": "2027-01-02",
+   "subject": "places",
+   "family": "other",
+   "score": -0.81,
+   "hook_score": 0.0
+  },
+  {
+   "hook": "The island that disappeared. And rose again. And sank again. And rose again. And sank again.",
+   "article": "Graham Island (Mediterranean Sea)",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Graham_Island_(Mediterranean_Sea)",
+   "source": "https://geohack.toolforge.org/geohack.php?pagename=Graham_Island_(Mediterranean_Sea)&params=37_10_N_12_43_E_type:isle",
+   "word_share": 1.0,
+   "checked": "2027-01-02",
+   "subject": "places",
+   "family": "other",
+   "score": -0.81,
+   "hook_score": 0.0
+  },
+  {
+   "hook": "An uninhabited river island which switches sovereignty between France and Spain every six months.",
+   "article": "Pheasant Island",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Pheasant_Island",
+   "source": "https://viaf.org/viaf/237492134",
+   "word_share": 0.88,
+   "checked": "2027-01-02",
+   "subject": "places",
+   "family": "other",
+   "score": -0.81,
+   "hook_score": 0.0
+  },
+  {
+   "hook": "A castle built partially inside the mouth of a nearby cave.",
+   "article": "Predjama Castle",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Predjama_Castle",
+   "source": "https://www.dnevnik.si/1042578395",
+   "word_share": 0.67,
+   "checked": "2027-01-02",
+   "subject": "places",
+   "family": "other",
+   "score": -0.81,
+   "hook_score": 0.0
+  },
+  {
+   "hook": "A post office located on the ocean floor off the coast of a small town in Norway - luckily, it's a dry post office.",
+   "article": "Risør Underwater Post Office",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Risør_Underwater_Post_Office",
+   "source": "https://geohack.toolforge.org/geohack.php?pagename=Ris%C3%B8r_Underwater_Post_Office&params=58_43_22_N_9_14_20_E_region:NO_type:landmark",
+   "word_share": 0.75,
+   "checked": "2027-01-02",
+   "subject": "places",
+   "family": "other",
+   "score": -0.81,
+   "hook_score": 0.0
   },
   {
    "hook": "A beach on the Southern African coast, near an urban residential area, known for being home to a colony of several thousand penguins.",
@@ -235,7 +318,8 @@
    "checked": "2027-01-02",
    "subject": "animals",
    "family": "other",
-   "score": -0.97
+   "score": -0.97,
+   "hook_score": 0.0
   },
   {
    "hook": "Not the acclaimed cartoon that aired on Disney Channel; this is an outdoor museum that was created by a reclusive outsider artist who decorated her inherited house with over 300 glass and concrete sculptures of owls, camels, peacocks, pyramids, and other forms.",
@@ -247,7 +331,8 @@
    "checked": "2027-01-02",
    "subject": "animals",
    "family": "other",
-   "score": -0.97
+   "score": -0.97,
+   "hook_score": 0.0
   },
   {
    "hook": "a sanctuary in the Ligurian Sea has one of the highest densities of whales and dolphins in the Mediterranean?",
@@ -259,7 +344,8 @@
    "checked": "2027-01-02",
    "subject": "animals",
    "family": "other",
-   "score": -0.97
+   "score": -0.97,
+   "hook_score": 0.0
   },
   {
    "hook": "The Bermuda Triangle of birds.",
@@ -271,7 +357,8 @@
    "checked": "2027-01-02",
    "subject": "animals",
    "family": "other",
-   "score": -0.97
+   "score": -0.97,
+   "hook_score": 0.0
   },
   {
    "hook": "Mimetic architecture in Hyderabad: a building shaped like a humongous fish.",
@@ -283,7 +370,8 @@
    "checked": "2027-01-02",
    "subject": "animals",
    "family": "animal_other",
-   "score": -1.01
+   "score": -1.01,
+   "hook_score": 0.0
   },
   {
    "hook": "A Chinese temple most notable for having living snakes within its compounds. It also has a snake breeding area.",
@@ -295,79 +383,21 @@
    "checked": "2027-01-02",
    "subject": "animals",
    "family": "animal_other",
-   "score": -1.01
+   "score": -1.01,
+   "hook_score": 0.0
   },
   {
-   "hook": "A region surrounding a volcano in Ethiopia, known for its alien-looking bright colours, and populated by vast salt plains and extremely hot acidic sulfur-emitting hot springs that, according to some studies, lack even the smallest microbes. There is a now-abandoned town of the same name nearby, which formerly held the record of the hottest inhabited place on Earth.",
-   "article": "Dallol (hydrothermal system)",
-   "found_in": "Wikipedia Unusual articles",
-   "url": "https://en.wikipedia.org/wiki/Dallol_(hydrothermal_system)",
-   "source": "https://goldschmidtabstracts.info/2017/291.pdf",
-   "word_share": 0.67,
+   "hook": "Brett Ratcliffe named three beetle species after the dragons of Daenerys Targaryen?",
+   "article": "Brett Ratcliffe",
+   "found_in": "Wikipedia Did you know",
+   "url": "https://en.wikipedia.org/wiki/Brett_Ratcliffe",
+   "source": "https://news.unl.edu/article/ratcliffe-retires-after-55-years-at-nebraska",
+   "word_share": 1.0,
    "checked": "2027-01-02",
-   "subject": "places",
-   "family": "weather_space",
-   "score": -1.07
-  },
-  {
-   "hook": "Following the Egypt–Israel peace treaty, the United Nations gave several tons of blue paint to a Belgian artist, so he could commemorate it by painting a line of boulders in the Sinai Desert blue.",
-   "article": "Blue Desert",
-   "found_in": "Wikipedia Unusual articles",
-   "url": "https://en.wikipedia.org/wiki/Blue_Desert",
-   "source": "https://www.bbc.com/travel/story/20180626-the-egyptian-hike-thats-rewriting-history",
-   "word_share": 0.88,
-   "checked": "2027-01-02",
-   "subject": "places",
-   "family": "other",
-   "score": -1.31
-  },
-  {
-   "hook": "A small island in the Bay of Bengal, known for being inhabited by a virtually uncontacted isolationist tribe who attack all outsiders who attempt to land on their island. The Indian government leaves them alone, outlawing all travel to the island – although that hasn't stopped some foolish travellers from trying.",
-   "article": "North Sentinel Island",
-   "found_in": "Wikipedia Unusual articles",
-   "url": "https://en.wikipedia.org/wiki/North_Sentinel_Island",
-   "source": "https://books.google.com/books?id=OuGgAAAAMAAJ&pg=PA257",
-   "word_share": 0.76,
-   "checked": "2027-01-02",
-   "subject": "places",
-   "family": "other",
-   "score": -1.31
-  },
-  {
-   "hook": "An entire island that is considered a kami in the Shinto religion, and is continuously inhabited by lone Shinto priests who spend ten-day shifts guarding the shrine on the island. Women are prohibited due to their menstruation, as blood is considered impure in Shinto.",
-   "article": "Okinoshima (Fukuoka)",
-   "found_in": "Wikipedia Unusual articles",
-   "url": "https://en.wikipedia.org/wiki/Okinoshima_(Fukuoka)",
-   "source": "https://viaf.org/viaf/256606521",
-   "word_share": 0.88,
-   "checked": "2027-01-02",
-   "subject": "places",
-   "family": "other",
-   "score": -1.31
-  },
-  {
-   "hook": "A massive legged arch built in the capital of Turkmenistan by its eccentric former dictator to commemorate the fact that Turkmenistan is officially neutral. Also used to feature a gold-plated statue of him on top that constantly rotated so that it always faced the sun.",
-   "article": "Neutrality Monument",
-   "found_in": "Wikipedia Unusual articles",
-   "url": "https://en.wikipedia.org/wiki/Neutrality_Monument",
-   "source": "https://www.bbc.co.uk/news/world-asia-pacific-11095257",
-   "word_share": 0.61,
-   "checked": "2027-01-02",
-   "subject": "space",
-   "family": "weather_space",
-   "score": -1.47
-  },
-  {
-   "hook": "A Yemeni island that is geographically part of Africa, and is known as \"the most alien-looking place on Earth\" due to its strange flora. This includes the \"dragon blood tree\" and a tree which produces cucumbers.",
-   "article": "Socotra",
-   "found_in": "Wikipedia Unusual articles",
-   "url": "https://en.wikipedia.org/wiki/Socotra",
-   "source": "https://www.createspace.com/4153268",
-   "word_share": 0.87,
-   "checked": "2027-01-02",
-   "subject": "places",
-   "family": "weather_space",
-   "score": -1.57
+   "subject": "animals",
+   "family": "animal_other",
+   "score": -1.01,
+   "hook_score": 0.0
   }
  ],
  "checked": [
@@ -774,6 +804,114 @@
    "url": "https://en.wikipedia.org/wiki/Underground_City_(Beijing)",
    "source": "https://geohack.toolforge.org/geohack.php?pagename=Underground_City_(Beijing)&params=39.899885_N_116.406122_E_",
    "word_share": 0.77,
+   "checked": "2027-01-02"
+  },
+  {
+   "hook": "Brett Ratcliffe named three beetle species after the dragons of Daenerys Targaryen?",
+   "article": "Brett Ratcliffe",
+   "found_in": "Wikipedia Did you know",
+   "url": "https://en.wikipedia.org/wiki/Brett_Ratcliffe",
+   "source": "https://news.unl.edu/article/ratcliffe-retires-after-55-years-at-nebraska",
+   "word_share": 1.0,
+   "checked": "2027-01-02"
+  },
+  {
+   "hook": "A lake in southern Germany that only occasionally contains water.",
+   "article": "Eichener See",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Eichener_See",
+   "source": "https://www.welt.de/wissenschaft/umwelt/article13817322/Ein-See-taucht-aus-dem-Nichts-auf-und-verschwindet.html",
+   "word_share": 0.8,
+   "checked": "2027-01-02"
+  },
+  {
+   "hook": "Located on Eilean Mór, this lighthouse to the west of Scotland is the subject of an enduring mystery over the disappearance of its keepers in 1900.",
+   "article": "Flannan Isles Lighthouse",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Flannan_Isles_Lighthouse",
+   "source": "https://canmore.org.uk/site/306416/archtor-caiplie-firth-of-forth",
+   "word_share": 0.67,
+   "checked": "2027-01-02"
+  },
+  {
+   "hook": "An island off the coast of Croatia that is naturally shaped like a heart symbol.",
+   "article": "Galešnjak",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Galešnjak",
+   "source": "https://www.telegraph.co.uk/news/newstopics/howaboutthat/4588838/Heart-shaped-island-highlighted-by-Google-Earth-becomes-hit-with-lovers.html",
+   "word_share": 0.86,
+   "checked": "2027-01-02"
+  },
+  {
+   "hook": "A Swedish village, populated by Swedes, who speak an ancient Swedish dialect, in Ukraine.",
+   "article": "Gammalsvenskby",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Gammalsvenskby",
+   "source": "https://scancan.net/rudling_1_15.htm",
+   "word_share": 1.0,
+   "checked": "2027-01-02"
+  },
+  {
+   "hook": "The island that disappeared. And rose again. And sank again. And rose again. And sank again.",
+   "article": "Graham Island (Mediterranean Sea)",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Graham_Island_(Mediterranean_Sea)",
+   "source": "https://geohack.toolforge.org/geohack.php?pagename=Graham_Island_(Mediterranean_Sea)&params=37_10_N_12_43_E_type:isle",
+   "word_share": 1.0,
+   "checked": "2027-01-02"
+  },
+  {
+   "hook": "Formerly a lake, it had so much nuclear waste dumped into it that it's now completely dry and possibly the most polluted place on earth.",
+   "article": "Lake Karachay",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Lake_Karachay",
+   "source": "https://nuclear-news.net/information/nuclear-history/nuclear-history-the-forgotten-disaster/",
+   "word_share": 0.78,
+   "checked": "2027-01-02"
+  },
+  {
+   "hook": "A lighthouse built on this island led to a redefinition of the border between Sweden and Finland.",
+   "article": "Märket",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Märket",
+   "source": "https://www.youtube.com/watch?v=ytNqj9QfG70",
+   "word_share": 0.86,
+   "checked": "2027-01-02"
+  },
+  {
+   "hook": "A 50-foot-high bridge that dogs keep jumping off.",
+   "article": "Overtoun Bridge",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Overtoun_Bridge",
+   "source": "https://www.nytimes.com/2019/03/27/world/europe/scotland-overtoun-bridge-dog-suicide.html",
+   "word_share": 1.0,
+   "checked": "2027-01-02"
+  },
+  {
+   "hook": "An uninhabited river island which switches sovereignty between France and Spain every six months.",
+   "article": "Pheasant Island",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Pheasant_Island",
+   "source": "https://viaf.org/viaf/237492134",
+   "word_share": 0.88,
+   "checked": "2027-01-02"
+  },
+  {
+   "hook": "A castle built partially inside the mouth of a nearby cave.",
+   "article": "Predjama Castle",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Predjama_Castle",
+   "source": "https://www.dnevnik.si/1042578395",
+   "word_share": 0.67,
+   "checked": "2027-01-02"
+  },
+  {
+   "hook": "A post office located on the ocean floor off the coast of a small town in Norway - luckily, it's a dry post office.",
+   "article": "Risør Underwater Post Office",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Risør_Underwater_Post_Office",
+   "source": "https://geohack.toolforge.org/geohack.php?pagename=Ris%C3%B8r_Underwater_Post_Office&params=58_43_22_N_9_14_20_E_region:NO_type:landmark",
+   "word_share": 0.75,
    "checked": "2027-01-02"
   }
  ]
