@@ -251,6 +251,8 @@ def _youtube():
 def main() -> int:
     global PHASE
     PHASE = "check"
+    from shorts.daily import inbox_state       # daily.yml's git add stages nothing if one named file is missing
+    inbox_state.ensure()
     try:        # owner 2027-01-02, hard rule: only one copy of an idea is live; never ask him
         from shorts.daily import set_private
         for r in set_private.dedupe(_youtube()):
@@ -263,6 +265,13 @@ def main() -> int:
         t = json.loads(priv_trig.read_text())
         if set_private.pending(t):
             set_private.run(t, _youtube())
+            return 0
+    now_trig = INBOX / "publish_now.json"     # owner 2027-01-02 "I need to post now": a scheduled Short goes out early
+    if now_trig.exists():
+        from shorts.daily import publish_now
+        t = json.loads(now_trig.read_text())
+        if publish_now.pending(t):
+            publish_now.run(t, _youtube())
             return 0
     clip_trig = INBOX / "post_clip.json"      # Shorts cut from a posted film (shorts/daily/post_clip.py)
     if clip_trig.exists():

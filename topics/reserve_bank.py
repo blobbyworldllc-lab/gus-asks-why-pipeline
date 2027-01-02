@@ -27,6 +27,7 @@ import flow  # noqa: E402
 import gates  # noqa: E402
 
 RESERVE_FLOOR = 10
+READY_TARGET = 4      # 2 days of both slots (owner 2027-01-02: "Why did the queues not auto fill")
 # Mirrors codeart/topics/stage.py ACTION_WORDS (kept small: reserve lines avoid most).
 ACTION_WORDS = set("""punch hit hits smash crack cracks break breaks fire fires shoot shoots spray sprays
 squirt spit bite bites grab wrap swallow eat gulp blow puff zap sting jump leap swim run flee hide chase
@@ -214,9 +215,42 @@ def seed_specs() -> list[dict]:
     return [with_stage(spec_for(s)) for s in SEEDS]
 
 
+def restage(p: Path, spec: dict) -> dict:
+    """A banked seed keeps the stage it was drawn with. When the layout rules moved on (Jan 2: every payoff note
+    of 8 banked seeds overlapped Gus, so none could ever be promoted and the queue ran dry), draw it again from its
+    SEEDS line with today's fallback stage and save it if that passes."""
+    seed = next((s for s in SEEDS if s[0] == spec.get("reserve_seed")), None)
+    if not seed:
+        return spec
+    fresh = with_stage(spec_for(seed))
+    if not deterministic_ok(fresh):
+        p.write_text(json.dumps(fresh, indent=1, ensure_ascii=False))
+        print(f"reserve seed re-staged with the current layout: {p.name}")
+        return fresh
+    return spec
+
+
+def postable(q: Path) -> int:
+    """Queued scripts that can post without a model reviewer: reserve seeds clearing the deterministic floor, or
+    any script already passing every stage. Stuck scripts (a failing storyboard) do not count."""
+    import flow as _flow
+    n, scores = 0, None
+    for p in sorted(q.glob("*.json")):
+        try:
+            spec = json.loads(p.read_text())
+            if spec.get("reserve_seed"):
+                n += not deterministic_ok(spec)
+                continue
+            scores = scores or gates.load()
+            n += _flow.before_build(p.name, spec, scores)[0]
+        except Exception:                                # noqa: BLE001 an unreadable script is not postable
+            continue
+    return n
+
+
 def ensure(queue: Path | None = None, reserve: Path | None = None) -> list[str]:
-    """Seed reserve files, then promote duplicate-checked seeds until the queue holds
-    RESERVE_FLOOR scripts. Returns promoted names. Never overwrites, never duplicates."""
+    """Seed reserve files, then promote duplicate-checked seeds until the queue holds RESERVE_FLOOR scripts AND
+    READY_TARGET of them can post (2 days). Returns promoted names. Never duplicates a posted idea."""
     q = queue or ROOT / "topics" / "queue"
     r = reserve or ROOT / "topics" / "reserve"
     q.mkdir(parents=True, exist_ok=True)
@@ -247,12 +281,17 @@ def ensure(queue: Path | None = None, reserve: Path | None = None) -> list[str]:
         known.append({"topic": sid, "title": spec["title"], "status": "queued",
                       "date": "", "video_id": "", "redo": ""})
     promoted = []
+    posted = made()
     for p in sorted(r.glob("seed-*.json")):
-        if len(list(q.glob("*.json"))) >= RESERVE_FLOOR:
+        if len(list(q.glob("*.json"))) >= RESERVE_FLOOR and postable(q) >= READY_TARGET:
             break
         spec = json.loads(p.read_text())
         if deterministic_ok(spec):
-            continue
+            spec = restage(p, spec)
+            if deterministic_ok(spec):
+                continue
+        if duplicate_of(spec["reserve_seed"], spec["title"], posted, spec=spec):
+            continue                                    # posted since it was banked: never promote a copy
         name = f"97-{spec['reserve_seed']}.json"
         if (q / name).exists():
             continue
