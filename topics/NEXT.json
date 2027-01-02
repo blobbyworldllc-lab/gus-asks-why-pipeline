@@ -1,22 +1,22 @@
 {
- "title": "How do camels survive 7 days without water?",
- "description": "Camels can go 7 days or more without water; the hump stores fat. How do camels survive 7 days without water?\nNew why, every day. #Shorts #ScienceFacts",
+ "title": "Why do cows have 4 stomachs?",
+ "description": "Cattle have a 4-chambered stomach: rumen, reticulum, omasum and abomasum. Why do cows have 4 stomachs?\nNew why, every day. #Shorts #ScienceFacts",
  "tags": [
   "why",
   "science facts"
  ],
  "lines": [
-  "How do camels survive 7 days in the hotter desert without water?",
-  "How? The hump stores fat, not water, and the body burns it slowly.",
-  "It works because burning fat releases energy and a little water too.",
-  "So the camel carries its own lunch across the desert."
+  "Why do cows have 4 stomachs to digest grass with a secret trick?",
+  "How? The first chamber stores grass, then the cow chews it again as cud.",
+  "It works because microbes in the rumen break tough grass fibers down.",
+  "So one stomach became 4 chambers, and grass turns into milk."
  ],
  "subject": "animals",
  "why_views": "proven why/how shape, reserve bank",
  "facts": [
   {
-   "claim": "Camels can go 7 days or more without water; the hump stores fat.",
-   "source": "https://www.britannica.com/animal/camel"
+   "claim": "Cattle have a 4-chambered stomach: rumen, reticulum, omasum and abomasum.",
+   "source": "https://www.britannica.com/animal/cow"
   }
  ],
  "story": {
@@ -36,49 +36,49 @@
    "file": "scene1.mp4",
    "seconds": 7,
    "caption": "",
-   "scene_prompt": "Gus Asks Why cartoon style, same Gus face every scene, 9:16 vertical, bright pastel, clear motion. Show exactly this: How do camels survive 7 days in the hotter desert without water? No text in the picture."
+   "scene_prompt": "Gus Asks Why cartoon style, same Gus face every scene, 9:16 vertical, bright pastel, clear motion. Show exactly this: Why do cows have 4 stomachs to digest grass with a secret trick? No text in the picture."
   },
   {
    "file": "scene2.mp4",
    "seconds": 7,
    "caption": "",
-   "scene_prompt": "Gus Asks Why cartoon style, same Gus face every scene, 9:16 vertical, bright pastel, clear motion. Show exactly this: How? The hump stores fat, not water, and the body burns it slowly. No text in the picture."
+   "scene_prompt": "Gus Asks Why cartoon style, same Gus face every scene, 9:16 vertical, bright pastel, clear motion. Show exactly this: How? The first chamber stores grass, then the cow chews it again as cud. No text in the picture."
   },
   {
    "file": "scene3.mp4",
    "seconds": 7,
    "caption": "",
-   "scene_prompt": "Gus Asks Why cartoon style, same Gus face every scene, 9:16 vertical, bright pastel, clear motion. Show exactly this: It works because burning fat releases energy and a little water too. No text in the picture."
+   "scene_prompt": "Gus Asks Why cartoon style, same Gus face every scene, 9:16 vertical, bright pastel, clear motion. Show exactly this: It works because microbes in the rumen break tough grass fibers down. No text in the picture."
   }
  ],
  "draw": {
-  "theme": "desert",
+  "theme": "forest",
   "hook": {
-   "emoji": "\ud83d\udc2a",
-   "question": "How do camels survive 7 days without water?"
+   "emoji": "\ud83d\udc04",
+   "question": "Why do cows have 4 stomachs?"
   },
   "middle": {
    "painter": "g_labels",
-   "emoji": "\ud83d\udc2a",
+   "emoji": "\ud83d\udc04",
    "labels": [
-    "How do camels survive 7 days without water?"
+    "Why do cows have 4 stomachs?"
    ]
   },
   "payoff": {
-   "emoji": "\ud83d\udc2a",
-   "answer": "So the camel carries its own lunch across the desert."
+   "emoji": "\ud83d\udc04",
+   "answer": "So one stomach became 4 chambers, and grass turns into milk."
   }
  },
- "reserve_seed": "short-camel-hump-fat",
+ "reserve_seed": "short-cow-four-stomachs",
  "stage": {
-  "theme": "desert",
+  "theme": "forest",
   "acting": true,
   "hook": {
    "beats": [
     {
      "do": "enter",
      "id": "hero",
-     "emoji": "\ud83d\udc2a",
+     "emoji": "\ud83d\udc04",
      "x": 500,
      "y": 860,
      "size": 360,
@@ -87,7 +87,7 @@
     {
      "do": "tag",
      "id": "hero",
-     "text": "Survive",
+     "text": "Stomach",
      "at": 0.4
     },
     {
@@ -131,10 +131,15 @@
      "at": 2.0
     },
     {
-     "do": "spray",
+     "do": "act",
      "id": "hero",
-     "x": 760,
-     "y": 860,
+     "pose": "cheer",
+     "say": "break"
+    },
+    {
+     "do": "lunge",
+     "id": "hero",
+     "to": "hero",
      "say": "because"
     }
    ]
@@ -143,7 +148,7 @@
    "beats": [
     {
      "do": "note",
-     "text": "SO THE",
+     "text": "SO ONE",
      "x": 540,
      "y": 500,
      "max_w": 460,
@@ -165,7 +170,7 @@
     {
      "do": "enter",
      "id": "hero",
-     "emoji": "\ud83d\udc2a",
+     "emoji": "\ud83d\udc04",
      "x": 500,
      "y": 860,
      "size": 360,
@@ -174,8 +179,8 @@
    ]
   }
  },
- "id": "short-camel-hump-fat-2027-01-02-1200",
- "date": "2027-01-02",
- "publish_time_et": "12:00",
- "queue_file": "05-short-camel-hump-fat.json"
+ "id": "short-cow-four-stomachs-2027-01-03-1830",
+ "date": "2027-01-03",
+ "publish_time_et": "18:30",
+ "queue_file": "97-short-cow-four-stomachs.json"
 }

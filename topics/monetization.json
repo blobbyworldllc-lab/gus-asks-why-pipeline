@@ -1,9 +1,9 @@
 {
  "updated": "2027-01-02",
  "subscribers": 32,
- "shorts_views_90d": 27647,
- "watch_hours": 1.9,
- "watch_hours_estimated": true,
+ "shorts_views_90d": 27648,
+ "watch_hours": 0.0,
+ "watch_hours_estimated": false,
  "shorts_views_a_day_14d": 608.1,
  "subscribers_a_day_14d": 0.357,
  "terms": "current terms; applications from 2027-02-01 need 8,000 hours or 20M Shorts views",
@@ -14,15 +14,15 @@
    "watch_hours": 3000,
    "shorts_views_90d": 3000000,
    "have_subscribers": 32,
-   "have_shorts_views_90d": 27647,
-   "have_watch_hours": 1.9,
+   "have_shorts_views_90d": 27648,
+   "have_watch_hours": 0.0,
    "days_for_subscribers": 1311,
    "days_for_shorts_views": null,
    "projected": null,
    "views_a_day_needed": 33333,
    "subscribers_pct": 6.4,
    "shorts_views_pct": 0.92,
-   "watch_hours_pct": 0.06
+   "watch_hours_pct": 0.0
   },
   {
    "goal": "Ad revenue (Partner Program)",
@@ -30,15 +30,15 @@
    "watch_hours": 4000,
    "shorts_views_90d": 10000000,
    "have_subscribers": 32,
-   "have_shorts_views_90d": 27647,
-   "have_watch_hours": 1.9,
+   "have_shorts_views_90d": 27648,
+   "have_watch_hours": 0.0,
    "days_for_subscribers": 2711,
    "days_for_shorts_views": null,
    "projected": null,
    "views_a_day_needed": 111111,
    "subscribers_pct": 3.2,
    "shorts_views_pct": 0.28,
-   "watch_hours_pct": 0.05
+   "watch_hours_pct": 0.0
   }
  ]
 }

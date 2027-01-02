@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02 06:02Z",
+ "updated": "2027-01-02 06:03Z",
  "shorts": 57,
  "passed_first_test": 19,
  "effects": {
@@ -9,7 +9,7 @@
     "effect": 0.077,
     "x_views": 1.05,
     "passed_first_test": 16,
-    "median_kept_3s": 0.946,
+    "median_kept_3s": 0.948,
     "median_pct_watched": 51.2,
     "verdict": "neutral"
    },
@@ -18,7 +18,7 @@
     "effect": -0.398,
     "x_views": 0.76,
     "passed_first_test": 3,
-    "median_kept_3s": 0.978,
+    "median_kept_3s": 0.974,
     "median_pct_watched": 42.2,
     "verdict": "neutral"
    },
@@ -27,7 +27,7 @@
     "effect": -1.132,
     "x_views": 0.46,
     "passed_first_test": 0,
-    "median_kept_3s": null,
+    "median_kept_3s": 0.815,
     "median_pct_watched": 64.1,
     "verdict": "neutral"
    },
@@ -44,10 +44,10 @@
   "title_case": {
    "Title Case": {
     "n": 4,
-    "effect": 0.095,
+    "effect": 0.096,
     "x_views": 1.07,
     "passed_first_test": 0,
-    "median_kept_3s": 0.885,
+    "median_kept_3s": 0.896,
     "median_pct_watched": 62.5,
     "verdict": "neutral"
    },
@@ -56,7 +56,7 @@
     "effect": -0.141,
     "x_views": 0.91,
     "passed_first_test": 19,
-    "median_kept_3s": 0.954,
+    "median_kept_3s": 0.951,
     "median_pct_watched": 46.6,
     "verdict": "neutral"
    }
@@ -67,7 +67,7 @@
     "effect": -0.23,
     "x_views": 0.85,
     "passed_first_test": 16,
-    "median_kept_3s": 0.96,
+    "median_kept_3s": 0.951,
     "median_pct_watched": 49.1,
     "verdict": "neutral"
    },
@@ -87,7 +87,7 @@
     "effect": -0.06,
     "x_views": 0.96,
     "passed_first_test": 19,
-    "median_kept_3s": 0.948,
+    "median_kept_3s": 0.951,
     "median_pct_watched": 46.6,
     "verdict": "neutral"
    },
@@ -96,7 +96,7 @@
     "effect": -0.937,
     "x_views": 0.52,
     "passed_first_test": 0,
-    "median_kept_3s": null,
+    "median_kept_3s": 0.861,
     "median_pct_watched": 67.0,
     "verdict": "neutral"
    }
@@ -107,7 +107,7 @@
     "effect": -0.245,
     "x_views": 0.84,
     "passed_first_test": 8,
-    "median_kept_3s": 0.948,
+    "median_kept_3s": 0.946,
     "median_pct_watched": 46.6,
     "verdict": "neutral"
    },
@@ -116,7 +116,7 @@
     "effect": -0.016,
     "x_views": 0.99,
     "passed_first_test": 11,
-    "median_kept_3s": 0.958,
+    "median_kept_3s": 0.951,
     "median_pct_watched": 49.9,
     "verdict": "neutral"
    }
@@ -127,7 +127,7 @@
     "effect": 0.041,
     "x_views": 1.03,
     "passed_first_test": 5,
-    "median_kept_3s": 0.936,
+    "median_kept_3s": 0.93,
     "median_pct_watched": 44.5,
     "verdict": "neutral"
    },
@@ -136,7 +136,7 @@
     "effect": -0.265,
     "x_views": 0.83,
     "passed_first_test": 1,
-    "median_kept_3s": 0.934,
+    "median_kept_3s": 0.98,
     "median_pct_watched": 55.1,
     "verdict": "neutral"
    },
@@ -154,7 +154,7 @@
     "effect": 0.528,
     "x_views": 1.44,
     "passed_first_test": 4,
-    "median_kept_3s": 0.95,
+    "median_kept_3s": 0.956,
     "median_pct_watched": 54.7,
     "verdict": "favor"
    },
@@ -163,7 +163,7 @@
     "effect": -0.719,
     "x_views": 0.61,
     "passed_first_test": 1,
-    "median_kept_3s": 0.978,
+    "median_kept_3s": 0.947,
     "median_pct_watched": 53.8,
     "verdict": "neutral"
    },
@@ -181,7 +181,7 @@
     "effect": -0.716,
     "x_views": 0.61,
     "passed_first_test": 1,
-    "median_kept_3s": 0.969,
+    "median_kept_3s": 0.937,
     "median_pct_watched": 45.7,
     "verdict": "neutral"
    }
@@ -192,7 +192,7 @@
     "effect": 0.604,
     "x_views": 1.52,
     "passed_first_test": 5,
-    "median_kept_3s": 0.936,
+    "median_kept_3s": 0.93,
     "median_pct_watched": 46.6,
     "verdict": "favor"
    },
@@ -201,7 +201,7 @@
     "effect": -0.279,
     "x_views": 0.82,
     "passed_first_test": 0,
-    "median_kept_3s": 0.893,
+    "median_kept_3s": 0.947,
     "median_pct_watched": 42.2,
     "verdict": "neutral"
    },
@@ -210,7 +210,7 @@
     "effect": -0.781,
     "x_views": 0.58,
     "passed_first_test": 1,
-    "median_kept_3s": 0.934,
+    "median_kept_3s": 0.98,
     "median_pct_watched": 47.5,
     "verdict": "neutral"
    },
@@ -219,7 +219,7 @@
     "effect": 0.293,
     "x_views": 1.23,
     "passed_first_test": 2,
-    "median_kept_3s": 0.96,
+    "median_kept_3s": 0.948,
     "median_pct_watched": 54.7,
     "verdict": "neutral"
    },
@@ -246,7 +246,7 @@
     "effect": 0.423,
     "x_views": 1.34,
     "passed_first_test": 3,
-    "median_kept_3s": 0.96,
+    "median_kept_3s": 0.956,
     "median_pct_watched": 49.5,
     "verdict": "neutral"
    },
@@ -255,7 +255,7 @@
     "effect": -1.132,
     "x_views": 0.46,
     "passed_first_test": 0,
-    "median_kept_3s": null,
+    "median_kept_3s": 0.815,
     "median_pct_watched": 64.1,
     "verdict": "neutral"
    },
@@ -273,7 +273,7 @@
     "effect": -0.601,
     "x_views": 0.66,
     "passed_first_test": 1,
-    "median_kept_3s": 0.969,
+    "median_kept_3s": 0.927,
     "median_pct_watched": 45.7,
     "verdict": "neutral"
    },
@@ -282,7 +282,7 @@
     "effect": -0.486,
     "x_views": 0.71,
     "passed_first_test": 0,
-    "median_kept_3s": 0.984,
+    "median_kept_3s": 0.956,
     "median_pct_watched": 45.6,
     "verdict": "neutral"
    },
@@ -302,7 +302,7 @@
     "effect": -0.106,
     "x_views": 0.93,
     "passed_first_test": 19,
-    "median_kept_3s": 0.954,
+    "median_kept_3s": 0.948,
     "median_pct_watched": 50.6,
     "verdict": "neutral"
    },
@@ -311,7 +311,7 @@
     "effect": -0.279,
     "x_views": 0.82,
     "passed_first_test": 0,
-    "median_kept_3s": 0.893,
+    "median_kept_3s": 0.947,
     "median_pct_watched": 42.2,
     "verdict": "neutral"
    }
@@ -322,7 +322,7 @@
     "effect": -0.472,
     "x_views": 0.72,
     "passed_first_test": 1,
-    "median_kept_3s": 0.893,
+    "median_kept_3s": 0.907,
     "median_pct_watched": 48.5,
     "verdict": "neutral"
    },
@@ -331,7 +331,7 @@
     "effect": 0.42,
     "x_views": 1.34,
     "passed_first_test": 4,
-    "median_kept_3s": 0.921,
+    "median_kept_3s": 0.912,
     "median_pct_watched": 62.0,
     "verdict": "neutral"
    },
@@ -348,10 +348,10 @@
   "hook": {
    "direct question": {
     "n": 6,
-    "effect": -0.561,
+    "effect": -0.56,
     "x_views": 0.68,
     "passed_first_test": 0,
-    "median_kept_3s": 0.889,
+    "median_kept_3s": 0.893,
     "median_pct_watched": 55.1,
     "verdict": "neutral"
    },
@@ -369,7 +369,7 @@
     "effect": 0.203,
     "x_views": 1.15,
     "passed_first_test": 5,
-    "median_kept_3s": 0.925,
+    "median_kept_3s": 0.916,
     "median_pct_watched": 59.9,
     "verdict": "neutral"
    }
@@ -380,7 +380,7 @@
     "effect": -0.313,
     "x_views": 0.8,
     "passed_first_test": 3,
-    "median_kept_3s": 0.931,
+    "median_kept_3s": 0.921,
     "median_pct_watched": 59.9,
     "verdict": "neutral"
    },
@@ -389,7 +389,7 @@
     "effect": 0.246,
     "x_views": 1.19,
     "passed_first_test": 2,
-    "median_kept_3s": 0.893,
+    "median_kept_3s": 0.889,
     "median_pct_watched": 55.1,
     "verdict": "neutral"
    }
@@ -397,10 +397,10 @@
   "video_length": {
    "31-45 s": {
     "n": 26,
-    "effect": -0.112,
+    "effect": -0.111,
     "x_views": 0.93,
     "passed_first_test": 5,
-    "median_kept_3s": 0.974,
+    "median_kept_3s": 0.966,
     "median_pct_watched": 43.4,
     "verdict": "neutral"
    },
@@ -426,13 +426,14 @@
  },
  "drop_off": {
   "by_beat": {
-   "hook": 6,
+   "middle": 1,
+   "hook": 9,
    "payoff": 2
   },
   "worst_beat": "hook",
-  "median_kept_3s": 0.948,
-  "median_drop_s": 6.2,
-  "drops": 21,
+  "median_kept_3s": 0.9484999999999999,
+  "median_drop_s": 5.95,
+  "drops": 44,
   "median_watched_s": 16.0
  },
  "stall": {
@@ -513,6 +514,6 @@
    "rel_views": 0.133
   }
  ],
- "retention": "ok: 25 curves pulled, 25 on file",
+ "retention": "ok: 31 curves pulled, 56 on file",
  "writer_hint": "Our own viewers reward: a title that says 'this' (1.88x views, 4 Shorts); 'body' topics (1.44x views, 13 Shorts); 'weird animal defenses' topics (1.52x views, 9 Shorts). Lean into these.\nOur viewers watch a median 16 s: Shorts up to 30 s keep 56% watched, over 45 s only 42%. Keep the whole script to 30 s or less.\nThe most viewers leave at about second 6: by then the picture must already show the strange thing and the question must be asked.\nMost viewers leave during the 'hook' line: keep it under 15 words and show the action on screen as it is said."
 }

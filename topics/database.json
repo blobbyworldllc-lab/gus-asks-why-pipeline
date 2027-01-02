@@ -1,11 +1,11 @@
 {
- "updated": "2027-01-02 01:01 ET",
+ "updated": "2027-01-02 01:03 ET",
  "counts": {
-  "posted": 20,
+  "posted": 21,
   "held": 1,
   "deleted": 1,
-  "queued": 10,
-  "reserve": 69
+  "queued": 5,
+  "reserve": 66
  },
  "ideas": [
   {
@@ -227,7 +227,7 @@
    "scripts": [
     "used/2026-12-31-1830-00a-octopus-ink.json"
    ],
-   "views": 238
+   "views": 239
   },
   {
    "id": "01-electric-eel-shock",
@@ -269,6 +269,18 @@
    "views": 5
   },
   {
+   "id": "05-short-bat-echolocation",
+   "title": "How do bats fly in total darkness?",
+   "status": "posted",
+   "date": "2027-01-03",
+   "video_id": "",
+   "why": "",
+   "proof": "",
+   "scripts": [
+    "used/2027-01-03-1200-05-short-bat-echolocation.json"
+   ]
+  },
+  {
    "id": "onion",
    "title": "Do you know why onions make you cry?",
    "status": "held",
@@ -294,15 +306,15 @@
    ]
   },
   {
-   "id": "short-fulmar-chick-oil-spray",
-   "title": "Why does a fulmar chick shoot oil 2 meters?",
+   "id": "short-nasal-cycle-one-nostril",
+   "title": "Why does your nose block 1 nostril at a time?",
    "status": "queued",
    "date": "2027-01-02",
    "video_id": "",
-   "why": "Weird animal defense topics yield 1.52x higher views.",
+   "why": "Body topics generate 1.44x higher views on our channel.",
    "proof": "",
    "scripts": [
-    "queue/00b-short-fulmar-chick-oil-spray.json"
+    "queue/00b-short-nasal-cycle-one-nostril.json"
    ]
   },
   {
@@ -318,15 +330,15 @@
    ]
   },
   {
-   "id": "short-human-stale-breath",
-   "title": "Why does morning breath happen to everyone?",
+   "id": "seed-short-firefly-flash-code",
+   "title": "Why do fireflies flash in 1 secret code?",
    "status": "queued",
    "date": "2027-01-03",
    "video_id": "",
-   "why": "Relatable everyday bodily quirks make viewers stay to learn the hidden microscopic cause.",
+   "why": "",
    "proof": "",
    "scripts": [
-    "queue/01-short-human-stale-breath.json"
+    "queue/03-seed-short-firefly-flash-code.json"
    ]
   },
   {
@@ -338,79 +350,19 @@
    "why": "Quick answers to trivial daily questions drive high replays.",
    "proof": "",
    "scripts": [
-    "queue/03-short-traffic-cone-orange.json"
+    "queue/01-short-traffic-cone-orange.json"
    ]
   },
   {
-   "id": "short-nasal-cycle-one-nostril",
-   "title": "Why does your nose block 1 nostril at a time?",
+   "id": "short-cow-four-stomachs",
+   "title": "Why do cows have 4 stomachs?",
    "status": "queued",
    "date": "2027-01-04",
    "video_id": "",
-   "why": "Body topics generate 1.44x higher views on our channel.",
+   "why": "proven why/how shape, reserve bank",
    "proof": "",
    "scripts": [
-    "queue/04-short-nasal-cycle-one-nostril.json"
-   ]
-  },
-  {
-   "id": "short-tugboat-front-tires",
-   "title": "Why do tugboats carry 4 tires on their bow?",
-   "status": "queued",
-   "date": "2027-01-04",
-   "video_id": "",
-   "why": "Heavy ship mechanics trigger strong visual engagement.",
-   "proof": "",
-   "scripts": [
-    "queue/05-short-tugboat-front-tires.json"
-   ]
-  },
-  {
-   "id": "short-human-saliva-production",
-   "title": "Why does the human mouth produce 1 liter of spit daily?",
-   "status": "queued",
-   "date": "2027-01-05",
-   "video_id": "",
-   "why": "Surprising facts about everyday bodily functions hook curious viewers instantly.",
-   "proof": "",
-   "scripts": [
-    "queue/06-short-human-saliva-production.json"
-   ]
-  },
-  {
-   "id": "short-sea-cucumber-shield",
-   "title": "Why do sea cucumbers eject internal organs?",
-   "status": "queued",
-   "date": "2027-01-05",
-   "video_id": "",
-   "why": "Viewers love bizarre survival tactics that sound fake but are 100 percent real biology.",
-   "proof": "",
-   "scripts": [
-    "queue/08-short-sea-cucumber-shield.json"
-   ]
-  },
-  {
-   "id": "short-blunt-nosed-viper-strike",
-   "title": "Why does the blunt-nosed viper bite in 50 milliseconds?",
-   "status": "queued",
-   "date": "2027-01-06",
-   "video_id": "",
-   "why": "Viewers love extreme animal speed and sudden strike defense mechanisms.",
-   "proof": "",
-   "scripts": [
-    "queue/09-short-blunt-nosed-viper-strike.json"
-   ]
-  },
-  {
-   "id": "short-bombay-duck-defense",
-   "title": "Why does the Bombay duck inflate when startled?",
-   "status": "queued",
-   "date": "2027-01-06",
-   "video_id": "",
-   "why": "Viewers enjoy learning bizarre survival tricks used by unusual marine creatures.",
-   "proof": "",
-   "scripts": [
-    "queue/10-short-bombay-duck-defense.json"
+    "queue/06-short-cow-four-stomachs.json"
    ]
   },
   {
@@ -1074,18 +1026,6 @@
    ]
   },
   {
-   "id": "seed-short-firefly-flash-code",
-   "title": "Why do fireflies flash in 1 secret code?",
-   "status": "reserve",
-   "date": "",
-   "video_id": "",
-   "why": "",
-   "proof": "",
-   "scripts": [
-    "reserve/seed-short-firefly-flash-code.json"
-   ]
-  },
-  {
    "id": "seed-short-gecko-sticky-feet",
    "title": "How do geckos stick to smooth walls?",
    "status": "reserve",
@@ -1215,30 +1155,6 @@
    "proof": "",
    "scripts": [
     "reserve/setaside-pistol-shrimp.json"
-   ]
-  },
-  {
-   "id": "setaside-short-bat-echolocation",
-   "title": "How do bats fly in total darkness?",
-   "status": "reserve",
-   "date": "",
-   "video_id": "",
-   "why": "",
-   "proof": "",
-   "scripts": [
-    "reserve/setaside-short-bat-echolocation.json"
-   ]
-  },
-  {
-   "id": "setaside-short-cow-four-stomachs",
-   "title": "Why do cows have 4 stomachs?",
-   "status": "reserve",
-   "date": "",
-   "video_id": "",
-   "why": "",
-   "proof": "",
-   "scripts": [
-    "reserve/setaside-short-cow-four-stomachs.json"
    ]
   },
   {
@@ -1662,6 +1578,26 @@
    "scripts": []
   },
   {
+   "id": "short-blunt-nosed-viper-strike",
+   "title": "",
+   "status": "new",
+   "date": "",
+   "video_id": "",
+   "why": "Viewers love extreme animal speed and sudden strike defense mechanisms.",
+   "proof": "",
+   "scripts": []
+  },
+  {
+   "id": "short-bombay-duck-defense",
+   "title": "",
+   "status": "new",
+   "date": "",
+   "video_id": "",
+   "why": "Viewers enjoy learning bizarre survival tricks used by unusual marine creatures.",
+   "proof": "",
+   "scripts": []
+  },
+  {
    "id": "short-boxer-crab-anemones",
    "title": "",
    "status": "new",
@@ -1732,16 +1668,6 @@
    "scripts": []
   },
   {
-   "id": "short-cow-four-stomachs",
-   "title": "",
-   "status": "new",
-   "date": "",
-   "video_id": "",
-   "why": "proven why/how shape, reserve bank",
-   "proof": "",
-   "scripts": []
-  },
-  {
    "id": "short-credit-card-digits",
    "title": "",
    "status": "new",
@@ -1798,6 +1724,16 @@
    "date": "",
    "video_id": "",
    "why": "proven why/how shape, reserve bank",
+   "proof": "",
+   "scripts": []
+  },
+  {
+   "id": "short-fulmar-chick-oil-spray",
+   "title": "",
+   "status": "new",
+   "date": "",
+   "video_id": "",
+   "why": "Weird animal defense topics yield 1.52x higher views.",
    "proof": "",
    "scripts": []
   },
@@ -1868,6 +1804,26 @@
    "date": "",
    "video_id": "",
    "why": "Everyday bodily quirks give viewers an instant \"aha!\" moment.",
+   "proof": "",
+   "scripts": []
+  },
+  {
+   "id": "short-human-saliva-production",
+   "title": "",
+   "status": "new",
+   "date": "",
+   "video_id": "",
+   "why": "Surprising facts about everyday bodily functions hook curious viewers instantly.",
+   "proof": "",
+   "scripts": []
+  },
+  {
+   "id": "short-human-stale-breath",
+   "title": "",
+   "status": "new",
+   "date": "",
+   "video_id": "",
+   "why": "Relatable everyday bodily quirks make viewers stay to learn the hidden microscopic cause.",
    "proof": "",
    "scripts": []
   },
@@ -1968,6 +1924,16 @@
    "date": "",
    "video_id": "",
    "why": "Viewers love learning how animals use natural armor to stop predators.",
+   "proof": "",
+   "scripts": []
+  },
+  {
+   "id": "short-sea-cucumber-shield",
+   "title": "",
+   "status": "new",
+   "date": "",
+   "video_id": "",
+   "why": "Viewers love bizarre survival tactics that sound fake but are 100 percent real biology.",
    "proof": "",
    "scripts": []
   },
@@ -2078,6 +2044,16 @@
    "date": "",
    "video_id": "",
    "why": "viewers enjoy finding out the history of daily objects",
+   "proof": "",
+   "scripts": []
+  },
+  {
+   "id": "short-tugboat-front-tires",
+   "title": "",
+   "status": "new",
+   "date": "",
+   "video_id": "",
+   "why": "Heavy ship mechanics trigger strong visual engagement.",
    "proof": "",
    "scripts": []
   },
@@ -3513,7 +3489,7 @@
    "video_id": "T5_wVW3emI0",
    "topic": "00a-octopus-ink",
    "note": "Uploaded with a publish time; goes public at the slot.",
-   "views": 238
+   "views": 239
   },
   {
    "file": "used/2027-01-02-1200-05-short-camel-hump-fat.json",
@@ -3602,6 +3578,48 @@
    "views": 5
   },
   {
+   "file": "used/2027-01-03-1200-05-short-bat-echolocation.json",
+   "title": "How do bats fly in total darkness?",
+   "status": "posted",
+   "lines": [
+    "How do bats fly in total darkness and still catch 1,000 tiny insects?",
+    "How? A bat sends out high squeaks and listens for echoes bouncing back.",
+    "It works because each echo tells the bat exactly where a moth is.",
+    "So the bat sees with sound, and dinner never escapes."
+   ],
+   "scenes": [
+    {
+     "caption": "",
+     "seconds": 7
+    },
+    {
+     "caption": "",
+     "seconds": 7
+    },
+    {
+     "caption": "",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science facts"
+   ],
+   "facts": [
+    {
+     "claim": "A single bat can catch up to 1,000 insects in an hour using echolocation.",
+     "source": "https://www.bats.org.uk/about-bats/why-bats-matter"
+    }
+   ],
+   "why_views": "proven why/how shape, reserve bank",
+   "subject": "animals",
+   "date": "2027-01-03",
+   "slot": "12:00",
+   "video_id": "",
+   "topic": "05-short-bat-echolocation",
+   "note": "Uploaded with a publish time; goes public at the slot."
+  },
+  {
    "file": "queue/00a-short-spanish-ribbed-newt-ribs.json",
    "title": "Why does this newt push 8 ribs out of its body?",
    "status": "queued",
@@ -3644,133 +3662,7 @@
    "topic": "short-spanish-ribbed-newt-ribs"
   },
   {
-   "file": "queue/00b-short-fulmar-chick-oil-spray.json",
-   "title": "Why does a fulmar chick shoot oil 2 meters?",
-   "status": "queued",
-   "lines": [
-    "Why does a northern fulmar chick shoot stomach oil 2 meters across its nest at intruders?",
-    "How? It stores rich stomach oil from digested fish inside its proventriculus organ.",
-    "But when a predator approaches, the chick vomits the foul liquid directly at the attacker.",
-    "The sticky oil ruins the predator's feather insulation, so the intruder retreats to clean itself."
-   ],
-   "scenes": [
-    {
-     "caption": "Why shoot oil 2 meters?",
-     "seconds": 7
-    },
-    {
-     "caption": "Stomach stores fish oil",
-     "seconds": 7
-    },
-    {
-     "caption": "Chick vomits at attacker",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "why",
-    "science facts",
-    "weird animal defense"
-   ],
-   "facts": [
-    {
-     "claim": "Northern fulmar chicks can shoot foul stomach oil up to 2 meters away to protect their nests.",
-     "source": "https://www.britannica.com/animal/fulmar"
-    }
-   ],
-   "why_views": "Weird animal defense topics yield 1.52x higher views.",
-   "subject": "weird animal defenses",
-   "order": 2,
-   "planned_date": "2027-01-02",
-   "slot": "18:30",
-   "topic": "short-fulmar-chick-oil-spray"
-  },
-  {
-   "file": "queue/01-short-human-stale-breath.json",
-   "title": "Why does morning breath happen to everyone?",
-   "status": "queued",
-   "lines": [
-    "Why do humans wake up with terrible breath after producing 50 percent less saliva overnight?",
-    "How? Dry mouth lets odor-making bacteria multiply rapidly in the quiet darkness.",
-    "Here's the trick: your salivary glands practically shut down while you sleep.",
-    "Bad morning breath happens because reduced saliva flow leaves sulfur compounds behind."
-   ],
-   "scenes": [
-    {
-     "caption": "50 percent less saliva",
-     "seconds": 7
-    },
-    {
-     "caption": "Bacteria multiply rapidly",
-     "seconds": 7
-    },
-    {
-     "caption": "Sulfur compounds remain",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "why",
-    "science facts",
-    "body"
-   ],
-   "facts": [
-    {
-     "claim": "Salivary gland production drops significantly during sleep, reducing output by up to 50 percent or more.",
-     "source": "https://www.mouthhealthy.org/all-topics-a-z/bad-breath"
-    }
-   ],
-   "why_views": "Relatable everyday bodily quirks make viewers stay to learn the hidden microscopic cause.",
-   "subject": "body",
-   "order": 3,
-   "planned_date": "2027-01-03",
-   "slot": "12:00",
-   "topic": "short-human-stale-breath"
-  },
-  {
-   "file": "queue/03-short-traffic-cone-orange.json",
-   "title": "Why are traffic cones painted with 2 white bands?",
-   "status": "queued",
-   "lines": [
-    "Why do modern traffic cones always feature 2 reflective white bands?",
-    "How? Reflective tape wraps around the plastic shell to bounce light.",
-    "Here's the trick. Headlights hit the stripes and glow in the dark.",
-    "Drivers see them clearly because the reflective bands shine brightly at night."
-   ],
-   "scenes": [
-    {
-     "caption": "2 reflective bands",
-     "seconds": 7
-    },
-    {
-     "caption": "Bounces headlights",
-     "seconds": 7
-    },
-    {
-     "caption": "Shines at night",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "why",
-    "science facts",
-    "everyday things"
-   ],
-   "facts": [
-    {
-     "claim": "Safety cones typically feature 2 retroreflective bands for night visibility.",
-     "source": "https://mutcd.fhwa.dot.gov/htm/2009/part6/part6f.htm"
-    }
-   ],
-   "why_views": "Quick answers to trivial daily questions drive high replays.",
-   "subject": "everyday things",
-   "order": 4,
-   "planned_date": "2027-01-03",
-   "slot": "18:30",
-   "topic": "short-traffic-cone-orange"
-  },
-  {
-   "file": "queue/04-short-nasal-cycle-one-nostril.json",
+   "file": "queue/00b-short-nasal-cycle-one-nostril.json",
    "title": "Why does your nose block 1 nostril at a time?",
    "status": "queued",
    "lines": [
@@ -3806,220 +3698,134 @@
    ],
    "why_views": "Body topics generate 1.44x higher views on our channel.",
    "subject": "body",
-   "order": 5,
-   "planned_date": "2027-01-04",
-   "slot": "12:00",
+   "order": 2,
+   "planned_date": "2027-01-02",
+   "slot": "18:30",
    "topic": "short-nasal-cycle-one-nostril"
   },
   {
-   "file": "queue/05-short-tugboat-front-tires.json",
-   "title": "Why do tugboats carry 4 tires on their bow?",
+   "file": "queue/01-short-traffic-cone-orange.json",
+   "title": "Why are traffic cones painted with 2 white bands?",
    "status": "queued",
    "lines": [
-    "Why do heavy harbor tugboats carry 4 giant rubber tires along their front bow?",
-    "How? Tugboats don't just pull big cargo ships; they push directly against steel hulls.",
-    "But without padding, the immense crushing force would dent both vessels.",
-    "The rubber tires act as soft fenders, so the tugboat safely transfers massive pushing force."
+    "Why do modern traffic cones always feature 2 reflective white bands?",
+    "How? Reflective tape wraps around the plastic shell to bounce light.",
+    "Here's the trick. Headlights hit the stripes and glow in the dark.",
+    "Drivers see them clearly because the reflective bands shine brightly at night."
    ],
    "scenes": [
     {
-     "caption": "Why carry 4 tires?",
+     "caption": "2 reflective bands",
      "seconds": 7
     },
     {
-     "caption": "Tugboats push big ships",
+     "caption": "Bounces headlights",
      "seconds": 7
     },
     {
-     "caption": "Force would dent hulls",
+     "caption": "Shines at night",
      "seconds": 7
     }
    ],
    "tags": [
     "why",
     "science facts",
-    "ships"
+    "everyday things"
    ],
    "facts": [
     {
-     "claim": "Tugboats mount 4 or more large rubber tires on their bow as shock-absorbing fenders while pushing ships.",
-     "source": "https://www.maritime-executive.com/article/tugboat-fender-design-and-safety"
+     "claim": "Safety cones typically feature 2 retroreflective bands for night visibility.",
+     "source": "https://mutcd.fhwa.dot.gov/htm/2009/part6/part6f.htm"
     }
    ],
-   "why_views": "Heavy ship mechanics trigger strong visual engagement.",
-   "subject": "ships",
-   "order": 6,
+   "why_views": "Quick answers to trivial daily questions drive high replays.",
+   "subject": "everyday things",
+   "order": 3,
+   "planned_date": "2027-01-03",
+   "slot": "12:00",
+   "topic": "short-traffic-cone-orange"
+  },
+  {
+   "file": "queue/03-seed-short-firefly-flash-code.json",
+   "title": "Why do fireflies flash in 1 secret code?",
+   "status": "queued",
+   "lines": [
+    "Why do fireflies flash a code of 1 pattern per species?",
+    "How? A chemical reaction in the abdomen makes cold light with almost no heat.",
+    "It works because each species flashes its own timing pattern to find a mate.",
+    "So the light is a name tag in the dark."
+   ],
+   "scenes": [
+    {
+     "caption": "",
+     "seconds": 7
+    },
+    {
+     "caption": "",
+     "seconds": 7
+    },
+    {
+     "caption": "",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science facts"
+   ],
+   "facts": [
+    {
+     "claim": "Each firefly species has 1 distinct flash pattern used to find mates.",
+     "source": "https://www.britannica.com/animal/firefly"
+    }
+   ],
+   "why_views": "proven why/how shape, reserve bank",
+   "subject": "animals",
+   "order": 4,
+   "planned_date": "2027-01-03",
+   "slot": "18:30",
+   "topic": "seed-short-firefly-flash-code"
+  },
+  {
+   "file": "queue/06-short-cow-four-stomachs.json",
+   "title": "Why do cows have 4 stomachs?",
+   "status": "queued",
+   "lines": [
+    "Why do cows have 4 stomachs to digest grass with a secret trick?",
+    "How? The first chamber stores grass, then the cow chews it again as cud.",
+    "It works because microbes in the rumen break tough grass fibers down.",
+    "So one stomach became 4 chambers, and grass turns into milk."
+   ],
+   "scenes": [
+    {
+     "caption": "",
+     "seconds": 7
+    },
+    {
+     "caption": "",
+     "seconds": 7
+    },
+    {
+     "caption": "",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science facts"
+   ],
+   "facts": [
+    {
+     "claim": "Cattle have a 4-chambered stomach: rumen, reticulum, omasum and abomasum.",
+     "source": "https://www.britannica.com/animal/cow"
+    }
+   ],
+   "why_views": "proven why/how shape, reserve bank",
+   "subject": "animals",
+   "order": 5,
    "planned_date": "2027-01-04",
-   "slot": "18:30",
-   "topic": "short-tugboat-front-tires"
-  },
-  {
-   "file": "queue/06-short-human-saliva-production.json",
-   "title": "Why does the human mouth produce 1 liter of spit daily?",
-   "status": "queued",
-   "lines": [
-    "Why does the human mouth continuously secrete up to 1 liter of watery saliva every single day?",
-    "How? Three major pairs of glands filter blood plasma, extracting water and digestive enzymes constantly.",
-    "Here's the trick. This moisture coats every morsel of food, softening it before it reaches the stomach.",
-    "Your body makes it so you can swallow dry food easily and protect your teeth from decay."
-   ],
-   "scenes": [
-    {
-     "caption": "mouth makes spit",
-     "seconds": 7
-    },
-    {
-     "caption": "glands filter plasma",
-     "seconds": 7
-    },
-    {
-     "caption": "food softens right down",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "why",
-    "science facts",
-    "body"
-   ],
-   "facts": [
-    {
-     "claim": "human body produces about 1 liter of saliva per day",
-     "source": "https://en.wikipedia.org/wiki/Salivary_gland"
-    }
-   ],
-   "why_views": "Surprising facts about everyday bodily functions hook curious viewers instantly.",
-   "subject": "body",
-   "order": 7,
-   "planned_date": "2027-01-05",
    "slot": "12:00",
-   "topic": "short-human-saliva-production"
-  },
-  {
-   "file": "queue/08-short-sea-cucumber-shield.json",
-   "title": "Why do sea cucumbers eject internal organs?",
-   "status": "queued",
-   "lines": [
-    "Why do sea cucumbers shoot out 25 internal organs when threatened by a hungry crab?",
-    "How? It forces sticky threads from its rear to entangle the attacker.",
-    "Here's the trick: the animal does not die from this extreme act.",
-    "It regrows those vital tissues later because surviving the immediate bite is priority number one."
-   ],
-   "scenes": [
-    {
-     "caption": "25 organs shot out",
-     "seconds": 7
-    },
-    {
-     "caption": "Sticky threads entangle",
-     "seconds": 7
-    },
-    {
-     "caption": "Regrows tissues later",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "why",
-    "science facts",
-    "weird animal defense"
-   ],
-   "facts": [
-    {
-     "claim": "Some sea cucumbers can expel up to 25 sticky tubules or parts of their internal anatomy as a defense mechanism, later regenerating them.",
-     "source": "https://www.nationalgeographic.com/animals/invertebrates/facts/sea-cucumbers"
-    }
-   ],
-   "why_views": "Viewers love bizarre survival tactics that sound fake but are 100 percent real biology.",
-   "subject": "weird animal defenses",
-   "order": 8,
-   "planned_date": "2027-01-05",
-   "slot": "18:30",
-   "topic": "short-sea-cucumber-shield"
-  },
-  {
-   "file": "queue/09-short-blunt-nosed-viper-strike.json",
-   "title": "Why does the blunt-nosed viper bite in 50 milliseconds?",
-   "status": "queued",
-   "lines": [
-    "Why does the blunt-nosed viper strike in 50 milliseconds when cornered by a large mammalian predator?",
-    "How? It uncoils its heavy body muscles with immense kinetic force, snapping forward straight from a tight defensive coil.",
-    "Here's the trick. It accelerates faster than a human eye can follow, catching attackers off guard before they can react.",
-    "It defends itself so fast because sudden speed overwhelms the predator's nervous system, preventing any counter-attack."
-   ],
-   "scenes": [
-    {
-     "caption": "viper strikes fast",
-     "seconds": 7
-    },
-    {
-     "caption": "muscles uncoil now",
-     "seconds": 7
-    },
-    {
-     "caption": "predator caught off guard",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "why",
-    "science facts",
-    "weird animal defense"
-   ],
-   "facts": [
-    {
-     "claim": "viper strike speed measured around 50 milliseconds in laboratory studies",
-     "source": "https://en.wikipedia.org/wiki/Macrovipera_lebetinus"
-    }
-   ],
-   "why_views": "Viewers love extreme animal speed and sudden strike defense mechanisms.",
-   "subject": "weird animal defenses",
-   "order": 9,
-   "planned_date": "2027-01-06",
-   "slot": "12:00",
-   "topic": "short-blunt-nosed-viper-strike"
-  },
-  {
-   "file": "queue/10-short-bombay-duck-defense.json",
-   "title": "Why does the Bombay duck inflate when startled?",
-   "status": "queued",
-   "lines": [
-    "Why does the Bombay duck puff up to 2 times its resting size when threatened by predatory fish?",
-    "How? It rapidly swallows surrounding water into its elastic stomach chamber, stretching its soft body outward.",
-    "Here's the trick. The sudden size increase makes it look far too large and dangerous to swallow whole.",
-    "It survives because bigger prey is harder to fit into a predator's mouth, forcing them to swim away."
-   ],
-   "scenes": [
-    {
-     "caption": "fish puffs up",
-     "seconds": 7
-    },
-    {
-     "caption": "water fills stomach",
-     "seconds": 7
-    },
-    {
-     "caption": "too big to eat",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "why",
-    "science facts",
-    "weird animal defense"
-   ],
-   "facts": [
-    {
-     "claim": "Bombay duck body can expand up to 2 times its normal size",
-     "source": "https://en.wikipedia.org/wiki/Bombay_duck"
-    }
-   ],
-   "why_views": "Viewers enjoy learning bizarre survival tricks used by unusual marine creatures.",
-   "subject": "weird animal defenses",
-   "order": 10,
-   "planned_date": "2027-01-06",
-   "slot": "18:30",
-   "topic": "short-bombay-duck-defense"
+   "topic": "short-cow-four-stomachs"
   },
   {
    "file": "reserve/dead-axolotl-regrow.json",
@@ -6054,44 +5860,6 @@
    "topic": "manhole-round"
   },
   {
-   "file": "reserve/seed-short-firefly-flash-code.json",
-   "title": "Why do fireflies flash in 1 secret code?",
-   "status": "reserve",
-   "lines": [
-    "Why do fireflies flash a code of 1 pattern per species?",
-    "How? A chemical reaction in the abdomen makes cold light with almost no heat.",
-    "It works because each species flashes its own timing pattern to find a mate.",
-    "So the light is a name tag in the dark."
-   ],
-   "scenes": [
-    {
-     "caption": "",
-     "seconds": 7
-    },
-    {
-     "caption": "",
-     "seconds": 7
-    },
-    {
-     "caption": "",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "why",
-    "science facts"
-   ],
-   "facts": [
-    {
-     "claim": "Each firefly species has 1 distinct flash pattern used to find mates.",
-     "source": "https://www.britannica.com/animal/firefly"
-    }
-   ],
-   "why_views": "proven why/how shape, reserve bank",
-   "subject": "animals",
-   "topic": "seed-short-firefly-flash-code"
-  },
-  {
    "file": "reserve/seed-short-gecko-sticky-feet.json",
    "title": "How do geckos stick to smooth walls?",
    "status": "reserve",
@@ -6497,86 +6265,10 @@
    "why_views": "Weird animal power, the type that got 1K+ views here (wombat cubes, toad and beetle, rattlesnake)",
    "subject": "animals",
    "topic": "setaside-pistol-shrimp"
-  },
-  {
-   "file": "reserve/setaside-short-bat-echolocation.json",
-   "title": "How do bats fly in total darkness?",
-   "status": "reserve",
-   "lines": [
-    "How do bats fly in total darkness and still catch 1,000 tiny insects?",
-    "How? A bat sends out high squeaks and listens for echoes bouncing back.",
-    "It works because each echo tells the bat exactly where a moth is.",
-    "So the bat sees with sound, and dinner never escapes."
-   ],
-   "scenes": [
-    {
-     "caption": "",
-     "seconds": 7
-    },
-    {
-     "caption": "",
-     "seconds": 7
-    },
-    {
-     "caption": "",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "why",
-    "science facts"
-   ],
-   "facts": [
-    {
-     "claim": "A single bat can catch up to 1,000 insects in an hour using echolocation.",
-     "source": "https://www.bats.org.uk/about-bats/why-bats-matter"
-    }
-   ],
-   "why_views": "proven why/how shape, reserve bank",
-   "subject": "animals",
-   "topic": "setaside-short-bat-echolocation"
-  },
-  {
-   "file": "reserve/setaside-short-cow-four-stomachs.json",
-   "title": "Why do cows have 4 stomachs?",
-   "status": "reserve",
-   "lines": [
-    "Why do cows have 4 stomachs to digest grass with a secret trick?",
-    "How? The first chamber stores grass, then the cow chews it again as cud.",
-    "It works because microbes in the rumen break tough grass fibers down.",
-    "So one stomach became 4 chambers, and grass turns into milk."
-   ],
-   "scenes": [
-    {
-     "caption": "",
-     "seconds": 7
-    },
-    {
-     "caption": "",
-     "seconds": 7
-    },
-    {
-     "caption": "",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "why",
-    "science facts"
-   ],
-   "facts": [
-    {
-     "claim": "Cattle have a 4-chambered stomach: rumen, reticulum, omasum and abomasum.",
-     "source": "https://www.britannica.com/animal/cow"
-    }
-   ],
-   "why_views": "proven why/how shape, reserve bank",
-   "subject": "animals",
-   "topic": "setaside-short-cow-four-stomachs"
   }
  ],
  "channel": {
-  "checked": "2027-01-02 06:01Z",
+  "checked": "2027-01-02 06:03Z",
   "source": "YouTube Data API + YouTube Analytics API",
   "retention": "ok: 61 videos",
   "subscribers": 32,
@@ -6605,7 +6297,7 @@
     "title": "Why Does an Octopus Squirt Ink?",
     "published": "2026-12-31",
     "privacy": "public",
-    "views": 238,
+    "views": 239,
     "description": "No shell, no bones, and a hungry seal diving at it. So the octopus blasts a cloud of ink and a fake octopus made of ink, then jets away.\nOh, and it has 3 hearts.\n#Shorts #Why #octopus #animalfacts\n\nFrom our full film, 10 Wild Animal Weapons: https://www.youtube.com/watch?v=_E6Uf1nRtbo",
     "likes": 1,
     "comments": 0,

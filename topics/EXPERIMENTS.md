@@ -20,7 +20,7 @@ Scored Shorts: 58. Retention: ok: 61 videos
 | arm | Shorts | median score | status |
 |---|---|---|---|
 | do you know question | 11 | 3.002 | best |
-| direct question | 4 | 0.824 | retired |
+| direct question | 4 | 0.825 | retired |
 | fact first, then question | 0 | - | untested |
 
 ## title
@@ -57,4 +57,4 @@ Scored Shorts: 58. Retention: ok: 61 videos
 ## Next Shorts
 - Short 23: best arms -> length=medium, hook=do you know question, title=why, voice=af_heart
 - Short 24: best arms -> length=medium, hook=do you know question, title=why, voice=af_heart
-- Queued first: short-spanish-ribbed-newt-ribs, short-fulmar-chick-oil-spray
+- Queued first: short-spanish-ribbed-newt-ribs, short-nasal-cycle-one-nostril

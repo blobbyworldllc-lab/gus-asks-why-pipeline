@@ -1,0 +1,180 @@
+{
+ "title": "Why do cows have 4 stomachs?",
+ "description": "Cattle have a 4-chambered stomach: rumen, reticulum, omasum and abomasum. Why do cows have 4 stomachs?\nNew why, every day. #Shorts #ScienceFacts",
+ "tags": [
+  "why",
+  "science facts"
+ ],
+ "lines": [
+  "Why do cows have 4 stomachs to digest grass with a secret trick?",
+  "How? The first chamber stores grass, then the cow chews it again as cud.",
+  "It works because microbes in the rumen break tough grass fibers down.",
+  "So one stomach became 4 chambers, and grass turns into milk."
+ ],
+ "subject": "animals",
+ "why_views": "proven why/how shape, reserve bank",
+ "facts": [
+  {
+   "claim": "Cattle have a 4-chambered stomach: rumen, reticulum, omasum and abomasum.",
+   "source": "https://www.britannica.com/animal/cow"
+  }
+ ],
+ "story": {
+  "setup": 0,
+  "problem": 0,
+  "build_up": [
+   1
+  ],
+  "key_action": 2,
+  "reveal": 2,
+  "number": 0,
+  "payoff": 3,
+  "loop": true
+ },
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": ""
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": ""
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": ""
+  }
+ ],
+ "draw": {
+  "theme": "forest",
+  "hook": {
+   "emoji": "🐄",
+   "question": "Why do cows have 4 stomachs?"
+  },
+  "middle": {
+   "painter": "g_labels",
+   "emoji": "🐄",
+   "labels": [
+    "Why do cows have 4 stomachs?"
+   ]
+  },
+  "payoff": {
+   "emoji": "🐄",
+   "answer": "So one stomach became 4 chambers, and grass turns into milk."
+  }
+ },
+ "reserve_seed": "short-cow-four-stomachs",
+ "stage": {
+  "theme": "forest",
+  "acting": true,
+  "hook": {
+   "beats": [
+    {
+     "do": "enter",
+     "id": "hero",
+     "emoji": "🐄",
+     "x": 500,
+     "y": 860,
+     "size": 360,
+     "at": 0
+    },
+    {
+     "do": "tag",
+     "id": "hero",
+     "text": "Stomach",
+     "at": 0.4
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "wave",
+     "at": 1.2
+    }
+   ]
+  },
+  "middle": {
+   "beats": [
+    {
+     "do": "move",
+     "id": "hero",
+     "x": 420,
+     "y": 860,
+     "at": 0.6
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "think",
+     "at": 2.0
+    }
+   ]
+  },
+  "middle2": {
+   "beats": [
+    {
+     "do": "move",
+     "id": "hero",
+     "x": 580,
+     "y": 860,
+     "at": 0.6
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "cheer",
+     "at": 2.0
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "cheer",
+     "say": "break"
+    },
+    {
+     "do": "lunge",
+     "id": "hero",
+     "to": "hero",
+     "say": "because"
+    }
+   ]
+  },
+  "payoff": {
+   "beats": [
+    {
+     "do": "note",
+     "text": "SO ONE",
+     "x": 540,
+     "y": 500,
+     "max_w": 460,
+     "size": 66,
+     "style": "answer",
+     "at": 0.5
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "cheer",
+     "at": 0.8
+    },
+    {
+     "do": "exit",
+     "id": "hero",
+     "at": 4.0
+    },
+    {
+     "do": "enter",
+     "id": "hero",
+     "emoji": "🐄",
+     "x": 500,
+     "y": 860,
+     "size": 360,
+     "at": 4.6
+    }
+   ]
+  }
+ },
+ "rejected_why": "2027-01-03 18:30: CODE-DRAWN SHORT FAILED ITS CHECKS - not uploading:\n  ending: the sound is still going in the last 0.3 s (-25.7 dB): it cuts off mid-word"
+}
