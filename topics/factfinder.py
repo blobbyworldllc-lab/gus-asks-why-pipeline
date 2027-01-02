@@ -2,7 +2,7 @@
 finders like encyclopedia, whatever open sources are available that can find the best interesting facts").
 
 Free and daily, no Claude, no key: called by topics/refill.py before the writer. Writes topics/fact_candidates.json.
-1. Find: Wikipedia's "Did you know" hooks (editors pick the most surprising new fact of an article, each hook
+1. Find (from the rendered pages, so hooks kept in templates and subpages count): Wikipedia's "Did you know" hooks (editors pick the most surprising new fact of an article, each hook
    must be cited there; the live page and the last 3 monthly archives) and Wikipedia's "Unusual articles" list.
    Both through the free MediaWiki API (en.wikipedia.org/w/api.php), no login.
 2. Check against a second source: the article itself. Its plain text must contain every number in the hook and
@@ -97,6 +97,53 @@ def parse_unusual(wikitext: str) -> list[dict]:
     return out
 
 
+def _strip_html(h: str) -> str:
+    import html as _h
+    h = re.sub(r"<sup[^>]*>.*?</sup>|<style[^>]*>.*?</style>", "", h, flags=re.S)
+    return clean(_h.unescape(re.sub(r"<[^>]+>", "", h)))
+
+
+def parse_dyk_html(page: str) -> list[dict]:
+    """The rendered page (templates expanded): <li>... that <b><a title="Article">...</a></b> ...?</li>."""
+    out = []
+    for li in re.findall(r"<li[^>]*>(.*?)</li>", page, flags=re.S):
+        text = _strip_html(li)
+        if not re.match(r"\.\.\.\s*that\b", text):
+            continue
+        bold = (re.search(r"<b>\s*(?:<i>)?\s*<a [^>]*title=\"([^\"#]+)\"", li)
+                or re.search(r"<a [^>]*title=\"([^\"#]+)\"", li))
+        hook = re.sub(r"^\.\.\.\s*that\s+", "", text).rstrip(" ?") + "?"
+        if bold and 20 <= len(hook) <= 260:
+            out.append({"hook": hook, "article": bold.group(1).strip(), "found_in": "Wikipedia Did you know"})
+    return out
+
+
+def parse_unusual_html(page: str) -> list[dict]:
+    """Rows of the rendered Unusual articles tables: <td><a title="Article"></td><td>what is odd</td>."""
+    out = []
+    for row in re.findall(r"<tr[^>]*>(.*?)</tr>", page, flags=re.S):
+        cells = re.findall(r"<td[^>]*>(.*?)</td>", row, flags=re.S)
+        if len(cells) < 2:
+            continue
+        a = re.search(r"<a [^>]*title=\"([^\"#]+)\"", cells[0])
+        desc = _strip_html(cells[1])
+        if a and len(desc) >= 20 and not a.group(1).startswith(("Wikipedia:", "Help:", "File:")):
+            out.append({"hook": desc, "article": a.group(1).strip(), "found_in": "Wikipedia Unusual articles"})
+    return out
+
+
+def _page(page: str, fetch=None) -> tuple[str, str]:
+    """(rendered HTML, wikitext) of a page; raises with the API's own error code when it has none."""
+    r = _get({"action": "parse", "page": page, "prop": "text|wikitext"}, fetch)
+    if "parse" not in r:
+        raise RuntimeError((r.get("error") or {}).get("code") or str(r)[:80])
+    p = r["parse"]
+    txt, wt = p.get("text", ""), p.get("wikitext", "")
+    txt = txt if isinstance(txt, str) else txt.get("*", "")
+    wt = wt if isinstance(wt, str) else wt.get("*", "")
+    return txt, wt
+
+
 def months(today: dt.date, n: int = 3) -> list[str]:
     out, d = [], today.replace(day=1)
     for _ in range(n):
@@ -106,21 +153,22 @@ def months(today: dt.date, n: int = 3) -> list[str]:
 
 
 def find(today: dt.date, fetch=None) -> tuple[list[dict], list[str]]:
+    """Hooks from the rendered pages (Wikipedia builds both from templates and subpages), wikitext as a fallback."""
     found, checked = [], []
-    for page in [DYK_PAGE] + months(today):
+    for page, html_p, wt_p in [(p, parse_dyk_html, parse_dyk) for p in [DYK_PAGE] + months(today)] + \
+                              [(UNUSUAL_PAGE, parse_unusual_html, parse_unusual)]:
         try:
-            w = _get({"action": "parse", "page": page, "prop": "wikitext"}, fetch)["parse"]["wikitext"]
-            found += parse_dyk(w if isinstance(w, str) else w.get("*", ""))
-            checked.append(page)
+            txt, wt = _page(page, fetch)
+            got = html_p(txt) or wt_p(wt)
+            found += got
+            checked.append(f"{page} ({len(got)})")
         except Exception as e:                              # noqa: BLE001 a missing archive month is normal
             print(f"factfinder: {page} skipped ({str(e)[:80]})")
-    try:
-        w = _get({"action": "parse", "page": UNUSUAL_PAGE, "prop": "wikitext"}, fetch)["parse"]["wikitext"]
-        found += parse_unusual(w if isinstance(w, str) else w.get("*", ""))
-        checked.append(UNUSUAL_PAGE)
-    except Exception as e:                                  # noqa: BLE001
-        print(f"factfinder: {UNUSUAL_PAGE} skipped ({str(e)[:80]})")
-    return found, checked
+    seen, out = set(), []
+    for c in found:
+        if c["hook"] not in seen:
+            seen.add(c["hook"]); out.append(c)
+    return out, checked
 
 
 def content_words(text: str) -> set[str]:

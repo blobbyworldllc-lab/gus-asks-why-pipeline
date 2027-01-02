@@ -34,10 +34,10 @@ def fake(params):
     if params["action"] == "parse":
         page = params["page"]
         if page == factfinder.DYK_PAGE:
-            return {"parse": {"wikitext": DYK}}
+            return {"parse": {"text": "<div>{{Did you know}}</div>", "wikitext": DYK}}
         if page == factfinder.UNUSUAL_PAGE:
-            return {"parse": {"wikitext": UNUSUAL}}
-        raise RuntimeError("missingtitle")
+            return {"parse": {"text": "", "wikitext": UNUSUAL}}
+        return {"error": {"code": "missingtitle"}}
     a = ARTICLES.get(params["titles"])
     return {"query": {"pages": [dict(a, title=params["titles"]) if a else {"missing": True}]}}
 
@@ -76,7 +76,8 @@ def test_rank_keeps_channel_topics_drops_avoided_and_copies():
 def test_run_end_to_end_offline_and_hint(tmp_path, monkeypatch):
     monkeypatch.setattr(factfinder, "OUT", tmp_path / "fact_candidates.json")
     out = factfinder.run(dt.date(2027, 1, 2), fetch=fake, known=[])
-    assert out["found"] == 4 and out["verified"] == 1 and out["pages"] == [factfinder.DYK_PAGE, factfinder.UNUSUAL_PAGE]
+    assert out["found"] == 4 and out["verified"] == 1
+    assert out["pages"] == [f"{factfinder.DYK_PAGE} (3)", f"{factfinder.UNUSUAL_PAGE} (1)"]
     again = factfinder.run(dt.date(2027, 1, 2), fetch=fake, known=[])
     assert again["newly_checked"] == 3                            # the verified hook is cached, not fetched again
     hint = factfinder.writer_hint(json.loads((tmp_path / "fact_candidates.json").read_text()))
@@ -87,3 +88,36 @@ def test_archives_are_the_last_three_months():
     assert factfinder.months(dt.date(2027, 1, 2)) == ["Wikipedia:Recent additions/2026/December",
                                                       "Wikipedia:Recent additions/2026/November",
                                                       "Wikipedia:Recent additions/2026/October"]
+
+
+DYK_HTML = """<div class="mw-parser-output"><ul>
+<li>... that the <b><a href="/wiki/Hagfish" title="Hagfish">hagfish</a></b> can fill a bucket with slime in 2&#160;minutes?<sup class="reference">[1]</sup></li>
+<li>... that <a href="/wiki/Rome" title="Rome">Rome</a> had a <b><i><a href="/wiki/Some_ship" title="Some ship">ship</a></i></b> made of bronze in 1500?</li>
+<li>Archive of older hooks</li>
+</ul></div>"""
+UNUSUAL_HTML = """<table class="wikitable"><tbody><tr><th>Article</th><th>Summary</th></tr>
+<tr><td><a href="/wiki/Boiling_River" title="Boiling River">Boiling River</a></td>
+<td>A river in Peru hot enough to cook small animals that fall in.</td></tr>
+<tr><td><a href="/wiki/Wikipedia:About" title="Wikipedia:About">About</a></td><td>not an article but a help page here</td></tr>
+</tbody></table>"""
+
+
+def test_rendered_pages_are_parsed_templates_included():
+    h = factfinder.parse_dyk_html(DYK_HTML)
+    assert [x["article"] for x in h] == ["Hagfish", "Some ship"]
+    assert h[0]["hook"] == "the hagfish can fill a bucket with slime in 2 minutes?"
+    assert factfinder.parse_unusual_html(UNUSUAL_HTML) == [
+        {"hook": "A river in Peru hot enough to cook small animals that fall in.", "article": "Boiling River",
+         "found_in": "Wikipedia Unusual articles"}]
+
+
+def test_find_prefers_the_rendered_page_and_names_api_errors(capsys):
+    def f(params):
+        if params["page"] == factfinder.DYK_PAGE:
+            return {"parse": {"text": DYK_HTML, "wikitext": "{{Did you know/Queue}}"}}
+        if params["page"] == factfinder.UNUSUAL_PAGE:
+            return {"parse": {"text": UNUSUAL_HTML, "wikitext": "{{:Wikipedia:Unusual articles/Animals}}"}}
+        return {"error": {"code": "missingtitle"}}
+    found, pages = factfinder.find(dt.date(2027, 1, 2), f)
+    assert len(found) == 3 and pages == [f"{factfinder.DYK_PAGE} (2)", f"{factfinder.UNUSUAL_PAGE} (1)"]
+    assert "skipped (missingtitle)" in capsys.readouterr().out
