@@ -278,4 +278,9 @@ check all the existing videos. Make sure you're not posting duplicate ones."
   repeats another posted film. Chapters that repeat the channel's own Shorts are the compilation format.
 - `python topics/ideas.py` lists every queued or reserve script that would be refused and every pair of uploads
   on the channel with the same concept.
+- Only one copy of an idea is ever live (owner 2027-01-02, hard rule: "Only one should be live ... Never ask me").
+  Every daily run (`claude_inbox.main`) calls `shorts/daily/set_private.py::dedupe`: uploads that share an idea
+  are grouped, the most viewed copy stays live, every other live copy is set private (never deleted) with no
+  question, checked on YouTube and recorded in `inbox/done-private-<id>.json`. A film is never grouped with the
+  Shorts of its chapters.
 
