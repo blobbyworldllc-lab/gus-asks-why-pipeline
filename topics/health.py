@@ -89,7 +89,12 @@ def revenue(stats: dict, today: dt.date) -> dict:
     old = [daily[d]["subscribers"] for d in sorted(daily) if (today - dt.date.fromisoformat(d)).days >= 14]
     sub_pace = (subs - old[-1]) / 14 if old else None
     goals = []
-    for name, need_subs, need_views in GOALS:
+    try:   # the thresholds change for new applicants on 2027-02-01 (topics/monetization.py)
+        import monetization
+        now_goals = [(g["goal"], g["subscribers"], g["shorts_views_90d"]) for g in monetization.goals(today)]
+    except Exception:                                      # noqa: BLE001
+        now_goals = GOALS
+    for name, need_subs, need_views in now_goals:
         goals.append({"goal": name, "subscribers": f"{subs}/{need_subs}", "views_90d": f"{v90:,}/{need_views:,}",
                       "views_pct": round(100 * v90 / need_views, 2),
                       "days_at_pace": (round((need_views - v90) / pace) if pace else None),
