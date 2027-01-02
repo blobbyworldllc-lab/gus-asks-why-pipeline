@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02 03:29Z",
+ "updated": "2027-01-02 06:01Z",
  "scored_shorts": 58,
  "alarm": {
   "state": "ALARM: views down",
@@ -11,41 +11,41 @@
   "slot": {
    "12:00": {
     "n": 6,
-    "median": 2.672,
+    "median": 3.319,
     "status": "best"
    },
    "18:30": {
     "n": 9,
-    "median": 0.655,
+    "median": 0.846,
     "status": "retired"
    }
   },
   "length": {
    "short": {
     "n": 1,
-    "median": 0.438,
+    "median": 0.846,
     "status": "testing"
    },
    "medium": {
     "n": 9,
-    "median": 2.967,
+    "median": 4.004,
     "status": "best"
    },
    "long": {
     "n": 5,
-    "median": 0.785,
+    "median": 1.101,
     "status": "retired"
    }
   },
   "hook": {
    "do you know question": {
     "n": 11,
-    "median": 2.757,
+    "median": 3.002,
     "status": "best"
    },
    "direct question": {
     "n": 4,
-    "median": 0.667,
+    "median": 0.824,
     "status": "retired"
    },
    "fact first, then question": {
@@ -57,22 +57,22 @@
   "title": {
    "why": {
     "n": 43,
-    "median": 1.246,
+    "median": 1.18,
     "status": "best"
    },
    "how": {
     "n": 13,
-    "median": 0.741,
-    "status": "retired"
+    "median": 0.813,
+    "status": "live"
    },
    "do you know": {
     "n": 1,
-    "median": 0.438,
+    "median": 0.846,
     "status": "testing"
    },
    "what if": {
     "n": 1,
-    "median": 0.095,
+    "median": 0.122,
     "status": "testing"
    },
    "other": {
@@ -84,69 +84,69 @@
   "topic": {
    "weird animal defenses": {
     "n": 10,
-    "median": 1.368,
+    "median": 1.135,
     "status": "live"
    },
    "animals": {
     "n": 10,
-    "median": 0.677,
+    "median": 0.63,
     "status": "retired"
    },
    "space": {
     "n": 4,
-    "median": 0.731,
+    "median": 0.815,
     "status": "retired"
    },
    "food": {
     "n": 3,
-    "median": 0.655,
+    "median": 0.813,
     "status": "live"
    },
    "body": {
     "n": 10,
-    "median": 1.373,
-    "status": "live"
+    "median": 1.559,
+    "status": "best"
    },
    "history": {
     "n": 1,
-    "median": 3.965,
+    "median": 5.86,
     "status": "testing"
    },
    "inventions": {
     "n": 3,
-    "median": 1.068,
+    "median": 0.66,
     "status": "live"
    },
    "places": {
     "n": 5,
-    "median": 0.546,
+    "median": 0.46,
     "status": "retired"
    },
    "everyday things": {
     "n": 6,
-    "median": 1.205,
+    "median": 1.477,
     "status": "live"
    },
    "ships": {
     "n": 3,
-    "median": 1.376,
-    "status": "best"
+    "median": 1.432,
+    "status": "live"
    },
    "what if": {
     "n": 1,
-    "median": 0.095,
+    "median": 0.122,
     "status": "testing"
    },
    "other": {
     "n": 2,
-    "median": 0.917,
+    "median": 0.772,
     "status": "live"
    }
   },
   "voice": {
    "af_heart": {
     "n": 15,
-    "median": 0.785,
+    "median": 1.101,
     "status": "best"
    },
    "af_bella": {

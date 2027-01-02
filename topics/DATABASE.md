@@ -1,6 +1,6 @@
 # Gus Asks Why database
 
-Updated 2027-01-01 22:29 ET by `topics/build_db.py` (runs by itself after every Short and refill).
+Updated 2027-01-02 01:01 ET by `topics/build_db.py` (runs by itself after every Short and refill).
 
 | Status | Scripts |
 |---|---|
@@ -18,18 +18,18 @@ The daily run makes these from the top, two a day (12:00 PM and 6:30 PM ET). Bef
 |---|---|---|---|---|---|---|
 | 1 | 2027-01-02 | 12:00 | weird animal defenses | Why does this newt push 8 ribs out of its body? | Viewers love extreme animal defenses, and 'this' titles get 1.88x views. | `queue/00a-short-spanish-ribbed-newt-ribs.json` |
 | 2 | 2027-01-02 | 18:30 | weird animal defenses | Why does a fulmar chick shoot oil 2 meters? | Weird animal defense topics yield 1.52x higher views. | `queue/00b-short-fulmar-chick-oil-spray.json` |
-| 3 | 2027-01-03 | 12:00 | body | Why does morning breath happen to everyone? | Relatable everyday bodily quirks make viewers stay to learn the hidden microscopic cause. | `queue/02-short-human-stale-breath.json` |
-| 4 | 2027-01-03 | 18:30 | everyday things | Why are traffic cones painted with 2 white bands? | Quick answers to trivial daily questions drive high replays. | `queue/04-short-traffic-cone-orange.json` |
-| 5 | 2027-01-04 | 12:00 | weird animal defenses | Why do sea cucumbers eject internal organs? | Viewers love bizarre survival tactics that sound fake but are 100 percent real biology. | `queue/05-short-sea-cucumber-shield.json` |
-| 6 | 2027-01-04 | 18:30 | body | Why does your nose block 1 nostril at a time? | Body topics generate 1.44x higher views on our channel. | `queue/06-short-nasal-cycle-one-nostril.json` |
-| 7 | 2027-01-05 | 12:00 | ships | Why do tugboats carry 4 tires on their bow? | Heavy ship mechanics trigger strong visual engagement. | `queue/07-short-tugboat-front-tires.json` |
-| 8 | 2027-01-05 | 18:30 | weird animal defenses | Why does the blunt-nosed viper bite in 50 milliseconds? | Viewers love extreme animal speed and sudden strike defense mechanisms. | `queue/08-short-blunt-nosed-viper-strike.json` |
-| 9 | 2027-01-06 | 12:00 | body | Why does the human mouth produce 1 liter of spit daily? | Surprising facts about everyday bodily functions hook curious viewers instantly. | `queue/09-short-human-saliva-production.json` |
+| 3 | 2027-01-03 | 12:00 | body | Why does morning breath happen to everyone? | Relatable everyday bodily quirks make viewers stay to learn the hidden microscopic cause. | `queue/01-short-human-stale-breath.json` |
+| 4 | 2027-01-03 | 18:30 | everyday things | Why are traffic cones painted with 2 white bands? | Quick answers to trivial daily questions drive high replays. | `queue/03-short-traffic-cone-orange.json` |
+| 5 | 2027-01-04 | 12:00 | body | Why does your nose block 1 nostril at a time? | Body topics generate 1.44x higher views on our channel. | `queue/04-short-nasal-cycle-one-nostril.json` |
+| 6 | 2027-01-04 | 18:30 | ships | Why do tugboats carry 4 tires on their bow? | Heavy ship mechanics trigger strong visual engagement. | `queue/05-short-tugboat-front-tires.json` |
+| 7 | 2027-01-05 | 12:00 | body | Why does the human mouth produce 1 liter of spit daily? | Surprising facts about everyday bodily functions hook curious viewers instantly. | `queue/06-short-human-saliva-production.json` |
+| 8 | 2027-01-05 | 18:30 | weird animal defenses | Why do sea cucumbers eject internal organs? | Viewers love bizarre survival tactics that sound fake but are 100 percent real biology. | `queue/08-short-sea-cucumber-shield.json` |
+| 9 | 2027-01-06 | 12:00 | weird animal defenses | Why does the blunt-nosed viper bite in 50 milliseconds? | Viewers love extreme animal speed and sudden strike defense mechanisms. | `queue/09-short-blunt-nosed-viper-strike.json` |
 | 10 | 2027-01-06 | 18:30 | weird animal defenses | Why does the Bombay duck inflate when startled? | Viewers enjoy learning bizarre survival tricks used by unusual marine creatures. | `queue/10-short-bombay-duck-defense.json` |
 
 ## Channel results
 
-Views read 2027-01-02 03:29Z (YouTube Data API + YouTube Analytics API). Refreshed by itself every day.
+Views read 2027-01-02 06:01Z (YouTube Data API + YouTube Analytics API). Refreshed by itself every day.
 
 | Views | Title | Video |
 |---|---|---|
@@ -55,7 +55,7 @@ Views read 2027-01-02 03:29Z (YouTube Data API + YouTube Analytics API). Refresh
 | 611 | Why Do Sharks Give Up On The Hagfish? | [lLj7BxSnIoM](https://youtube.com/shorts/lLj7BxSnIoM) |
 | 548 | Why do solar flares happen on the Sun? | [6MBE6p7_vtc](https://youtube.com/shorts/6MBE6p7_vtc) |
 | 475 | How Does an Electric Eel Knock Out Fish Without Touching? | [QP5IQKfpfqM](https://youtube.com/shorts/QP5IQKfpfqM) |
-| 394 | Why do hungry predators leave the skunk alone? | [1p1DGZ2DiZU](https://youtube.com/shorts/1p1DGZ2DiZU) |
+| 395 | Why do hungry predators leave the skunk alone? | [1p1DGZ2DiZU](https://youtube.com/shorts/1p1DGZ2DiZU) |
 | 377 | Why does this beetle shoot boiling spray from its bottom? | [YRtxTZx8lV8](https://youtube.com/shorts/YRtxTZx8lV8) |
 | 356 | How do rangers predict Old Faithful in Yellowstone? | [Ltx74vUPK8I](https://youtube.com/shorts/Ltx74vUPK8I) |
 | 258 | Why does honey never go bad? | [vQAb-xd4TDM](https://youtube.com/shorts/vQAb-xd4TDM) |
@@ -135,13 +135,13 @@ Views read 2027-01-02 03:29Z (YouTube Data API + YouTube Analytics API). Refresh
 | 22 | deleted | 2026-12-16 | 18:30 | Do you know why sloths climb all the way down just to poop? | [kCSLsvXADSw](https://youtube.com/shorts/kCSLsvXADSw) | `used/2026-12-16-1830-sloth-poop.json` |
 | 23 | queued | planned 2027-01-02 | 12:00 | Why does this newt push 8 ribs out of its body? |  | `queue/00a-short-spanish-ribbed-newt-ribs.json` |
 | 24 | queued | planned 2027-01-02 | 18:30 | Why does a fulmar chick shoot oil 2 meters? |  | `queue/00b-short-fulmar-chick-oil-spray.json` |
-| 25 | queued | planned 2027-01-03 | 12:00 | Why does morning breath happen to everyone? |  | `queue/02-short-human-stale-breath.json` |
-| 26 | queued | planned 2027-01-03 | 18:30 | Why are traffic cones painted with 2 white bands? |  | `queue/04-short-traffic-cone-orange.json` |
-| 27 | queued | planned 2027-01-04 | 12:00 | Why do sea cucumbers eject internal organs? |  | `queue/05-short-sea-cucumber-shield.json` |
-| 28 | queued | planned 2027-01-04 | 18:30 | Why does your nose block 1 nostril at a time? |  | `queue/06-short-nasal-cycle-one-nostril.json` |
-| 29 | queued | planned 2027-01-05 | 12:00 | Why do tugboats carry 4 tires on their bow? |  | `queue/07-short-tugboat-front-tires.json` |
-| 30 | queued | planned 2027-01-05 | 18:30 | Why does the blunt-nosed viper bite in 50 milliseconds? |  | `queue/08-short-blunt-nosed-viper-strike.json` |
-| 31 | queued | planned 2027-01-06 | 12:00 | Why does the human mouth produce 1 liter of spit daily? |  | `queue/09-short-human-saliva-production.json` |
+| 25 | queued | planned 2027-01-03 | 12:00 | Why does morning breath happen to everyone? |  | `queue/01-short-human-stale-breath.json` |
+| 26 | queued | planned 2027-01-03 | 18:30 | Why are traffic cones painted with 2 white bands? |  | `queue/03-short-traffic-cone-orange.json` |
+| 27 | queued | planned 2027-01-04 | 12:00 | Why does your nose block 1 nostril at a time? |  | `queue/04-short-nasal-cycle-one-nostril.json` |
+| 28 | queued | planned 2027-01-04 | 18:30 | Why do tugboats carry 4 tires on their bow? |  | `queue/05-short-tugboat-front-tires.json` |
+| 29 | queued | planned 2027-01-05 | 12:00 | Why does the human mouth produce 1 liter of spit daily? |  | `queue/06-short-human-saliva-production.json` |
+| 30 | queued | planned 2027-01-05 | 18:30 | Why do sea cucumbers eject internal organs? |  | `queue/08-short-sea-cucumber-shield.json` |
+| 31 | queued | planned 2027-01-06 | 12:00 | Why does the blunt-nosed viper bite in 50 milliseconds? |  | `queue/09-short-blunt-nosed-viper-strike.json` |
 | 32 | queued | planned 2027-01-06 | 18:30 | Why does the Bombay duck inflate when startled? |  | `queue/10-short-bombay-duck-defense.json` |
 | 33 | reserve |  |  | How does the axolotl grow back a lost leg? |  | `reserve/dead-axolotl-regrow.json` |
 | 34 | reserve |  |  | Why Does Ice Cream Give You Brain Freeze? |  | `reserve/dead-brain-freeze.json` |
@@ -614,7 +614,7 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 
 ### 25. Why does morning breath happen to everyone?
 
-**Status:** queued · **Date:** 2027-01-03 · **Slot:** 12:00 ET · **File:** `queue/02-short-human-stale-breath.json`
+**Status:** queued · **Date:** 2027-01-03 · **Slot:** 12:00 ET · **File:** `queue/01-short-human-stale-breath.json`
 
 | Scene | Narration | Caption |
 |---|---|---|
@@ -628,7 +628,7 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 
 ### 26. Why are traffic cones painted with 2 white bands?
 
-**Status:** queued · **Date:** 2027-01-03 · **Slot:** 18:30 ET · **File:** `queue/04-short-traffic-cone-orange.json`
+**Status:** queued · **Date:** 2027-01-03 · **Slot:** 18:30 ET · **File:** `queue/03-short-traffic-cone-orange.json`
 
 | Scene | Narration | Caption |
 |---|---|---|
@@ -640,23 +640,9 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 **Facts:**
 - {'claim': 'Safety cones typically feature 2 retroreflective bands for night visibility.', 'source': 'https://mutcd.fhwa.dot.gov/htm/2009/part6/part6f.htm'}
 
-### 27. Why do sea cucumbers eject internal organs?
+### 27. Why does your nose block 1 nostril at a time?
 
-**Status:** queued · **Date:** 2027-01-04 · **Slot:** 12:00 ET · **File:** `queue/05-short-sea-cucumber-shield.json`
-
-| Scene | Narration | Caption |
-|---|---|---|
-| 1 | Why do sea cucumbers shoot out 25 internal organs when threatened by a hungry crab? | 25 organs shot out |
-| 2 | How? It forces sticky threads from its rear to entangle the attacker. | Sticky threads entangle |
-| 3 | Here's the trick: the animal does not die from this extreme act. | Regrows tissues later |
-| 4 | It regrows those vital tissues later because surviving the immediate bite is priority number one. |  |
-
-**Facts:**
-- {'claim': 'Some sea cucumbers can expel up to 25 sticky tubules or parts of their internal anatomy as a defense mechanism, later regenerating them.', 'source': 'https://www.nationalgeographic.com/animals/invertebrates/facts/sea-cucumbers'}
-
-### 28. Why does your nose block 1 nostril at a time?
-
-**Status:** queued · **Date:** 2027-01-04 · **Slot:** 18:30 ET · **File:** `queue/06-short-nasal-cycle-one-nostril.json`
+**Status:** queued · **Date:** 2027-01-04 · **Slot:** 12:00 ET · **File:** `queue/04-short-nasal-cycle-one-nostril.json`
 
 | Scene | Narration | Caption |
 |---|---|---|
@@ -668,9 +654,9 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 **Facts:**
 - {'claim': 'During the nasal cycle, congestion alternates between sides so 1 nostril rests while the other breathes.', 'source': 'https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5153200/'}
 
-### 29. Why do tugboats carry 4 tires on their bow?
+### 28. Why do tugboats carry 4 tires on their bow?
 
-**Status:** queued · **Date:** 2027-01-05 · **Slot:** 12:00 ET · **File:** `queue/07-short-tugboat-front-tires.json`
+**Status:** queued · **Date:** 2027-01-04 · **Slot:** 18:30 ET · **File:** `queue/05-short-tugboat-front-tires.json`
 
 | Scene | Narration | Caption |
 |---|---|---|
@@ -682,23 +668,9 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 **Facts:**
 - {'claim': 'Tugboats mount 4 or more large rubber tires on their bow as shock-absorbing fenders while pushing ships.', 'source': 'https://www.maritime-executive.com/article/tugboat-fender-design-and-safety'}
 
-### 30. Why does the blunt-nosed viper bite in 50 milliseconds?
+### 29. Why does the human mouth produce 1 liter of spit daily?
 
-**Status:** queued · **Date:** 2027-01-05 · **Slot:** 18:30 ET · **File:** `queue/08-short-blunt-nosed-viper-strike.json`
-
-| Scene | Narration | Caption |
-|---|---|---|
-| 1 | Why does the blunt-nosed viper strike in 50 milliseconds when cornered by a large mammalian predator? | viper strikes fast |
-| 2 | How? It uncoils its heavy body muscles with immense kinetic force, snapping forward straight from a tight defensive coil. | muscles uncoil now |
-| 3 | Here's the trick. It accelerates faster than a human eye can follow, catching attackers off guard before they can react. | predator caught off guard |
-| 4 | It defends itself so fast because sudden speed overwhelms the predator's nervous system, preventing any counter-attack. |  |
-
-**Facts:**
-- {'claim': 'viper strike speed measured around 50 milliseconds in laboratory studies', 'source': 'https://en.wikipedia.org/wiki/Macrovipera_lebetinus'}
-
-### 31. Why does the human mouth produce 1 liter of spit daily?
-
-**Status:** queued · **Date:** 2027-01-06 · **Slot:** 12:00 ET · **File:** `queue/09-short-human-saliva-production.json`
+**Status:** queued · **Date:** 2027-01-05 · **Slot:** 12:00 ET · **File:** `queue/06-short-human-saliva-production.json`
 
 | Scene | Narration | Caption |
 |---|---|---|
@@ -709,6 +681,34 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 
 **Facts:**
 - {'claim': 'human body produces about 1 liter of saliva per day', 'source': 'https://en.wikipedia.org/wiki/Salivary_gland'}
+
+### 30. Why do sea cucumbers eject internal organs?
+
+**Status:** queued · **Date:** 2027-01-05 · **Slot:** 18:30 ET · **File:** `queue/08-short-sea-cucumber-shield.json`
+
+| Scene | Narration | Caption |
+|---|---|---|
+| 1 | Why do sea cucumbers shoot out 25 internal organs when threatened by a hungry crab? | 25 organs shot out |
+| 2 | How? It forces sticky threads from its rear to entangle the attacker. | Sticky threads entangle |
+| 3 | Here's the trick: the animal does not die from this extreme act. | Regrows tissues later |
+| 4 | It regrows those vital tissues later because surviving the immediate bite is priority number one. |  |
+
+**Facts:**
+- {'claim': 'Some sea cucumbers can expel up to 25 sticky tubules or parts of their internal anatomy as a defense mechanism, later regenerating them.', 'source': 'https://www.nationalgeographic.com/animals/invertebrates/facts/sea-cucumbers'}
+
+### 31. Why does the blunt-nosed viper bite in 50 milliseconds?
+
+**Status:** queued · **Date:** 2027-01-06 · **Slot:** 12:00 ET · **File:** `queue/09-short-blunt-nosed-viper-strike.json`
+
+| Scene | Narration | Caption |
+|---|---|---|
+| 1 | Why does the blunt-nosed viper strike in 50 milliseconds when cornered by a large mammalian predator? | viper strikes fast |
+| 2 | How? It uncoils its heavy body muscles with immense kinetic force, snapping forward straight from a tight defensive coil. | muscles uncoil now |
+| 3 | Here's the trick. It accelerates faster than a human eye can follow, catching attackers off guard before they can react. | predator caught off guard |
+| 4 | It defends itself so fast because sudden speed overwhelms the predator's nervous system, preventing any counter-attack. |  |
+
+**Facts:**
+- {'claim': 'viper strike speed measured around 50 milliseconds in laboratory studies', 'source': 'https://en.wikipedia.org/wiki/Macrovipera_lebetinus'}
 
 ### 32. Why does the Bombay duck inflate when startled?
 
@@ -1663,14 +1663,14 @@ No idea marked posted, held or deleted is ever made again, and neither is a near
 | Do you know why sloths climb all the way down just to poop? | deleted | 2026-12-16 | [kCSLsvXADSw](https://youtube.com/shorts/kCSLsvXADSw) | weird animal habit | `used/2026-12-16-1830-sloth-poop.json` |
 | Why does a fulmar chick shoot oil 2 meters? | queued | 2027-01-02 |  | Weird animal defense topics yield 1.52x higher views. | `queue/00b-short-fulmar-chick-oil-spray.json` |
 | Why does this newt push 8 ribs out of its body? | queued | 2027-01-02 |  | Viewers love extreme animal defenses, and 'this' titles get 1.88x views. | `queue/00a-short-spanish-ribbed-newt-ribs.json` |
-| Why does morning breath happen to everyone? | queued | 2027-01-03 |  | Relatable everyday bodily quirks make viewers stay to learn the hidden microscopic cause. | `queue/02-short-human-stale-breath.json` |
-| Why are traffic cones painted with 2 white bands? | queued | 2027-01-03 |  | Quick answers to trivial daily questions drive high replays. | `queue/04-short-traffic-cone-orange.json` |
-| Why does your nose block 1 nostril at a time? | queued | 2027-01-04 |  | Body topics generate 1.44x higher views on our channel. | `queue/06-short-nasal-cycle-one-nostril.json` |
-| Why do sea cucumbers eject internal organs? | queued | 2027-01-04 |  | Viewers love bizarre survival tactics that sound fake but are 100 percent real biology. | `queue/05-short-sea-cucumber-shield.json` |
-| Why does the blunt-nosed viper bite in 50 milliseconds? | queued | 2027-01-05 |  | Viewers love extreme animal speed and sudden strike defense mechanisms. | `queue/08-short-blunt-nosed-viper-strike.json` |
-| Why do tugboats carry 4 tires on their bow? | queued | 2027-01-05 |  | Heavy ship mechanics trigger strong visual engagement. | `queue/07-short-tugboat-front-tires.json` |
+| Why does morning breath happen to everyone? | queued | 2027-01-03 |  | Relatable everyday bodily quirks make viewers stay to learn the hidden microscopic cause. | `queue/01-short-human-stale-breath.json` |
+| Why are traffic cones painted with 2 white bands? | queued | 2027-01-03 |  | Quick answers to trivial daily questions drive high replays. | `queue/03-short-traffic-cone-orange.json` |
+| Why does your nose block 1 nostril at a time? | queued | 2027-01-04 |  | Body topics generate 1.44x higher views on our channel. | `queue/04-short-nasal-cycle-one-nostril.json` |
+| Why do tugboats carry 4 tires on their bow? | queued | 2027-01-04 |  | Heavy ship mechanics trigger strong visual engagement. | `queue/05-short-tugboat-front-tires.json` |
+| Why does the human mouth produce 1 liter of spit daily? | queued | 2027-01-05 |  | Surprising facts about everyday bodily functions hook curious viewers instantly. | `queue/06-short-human-saliva-production.json` |
+| Why do sea cucumbers eject internal organs? | queued | 2027-01-05 |  | Viewers love bizarre survival tactics that sound fake but are 100 percent real biology. | `queue/08-short-sea-cucumber-shield.json` |
+| Why does the blunt-nosed viper bite in 50 milliseconds? | queued | 2027-01-06 |  | Viewers love extreme animal speed and sudden strike defense mechanisms. | `queue/09-short-blunt-nosed-viper-strike.json` |
 | Why does the Bombay duck inflate when startled? | queued | 2027-01-06 |  | Viewers enjoy learning bizarre survival tricks used by unusual marine creatures. | `queue/10-short-bombay-duck-defense.json` |
-| Why does the human mouth produce 1 liter of spit daily? | queued | 2027-01-06 |  | Surprising facts about everyday bodily functions hook curious viewers instantly. | `queue/09-short-human-saliva-production.json` |
 | How does the axolotl grow back a lost leg? | reserve |  |  |  | `reserve/dead-axolotl-regrow.json` |
 | Why Does Ice Cream Give You Brain Freeze? | reserve |  |  |  | `reserve/dead-brain-freeze.json` |
 | How do cats always land on their feet? | reserve |  |  |  | `reserve/dead-cats-land-feet.json` |

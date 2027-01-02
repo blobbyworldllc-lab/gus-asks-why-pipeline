@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02 03:29Z",
+ "updated": "2027-01-02 06:01Z",
  "shorts": 57,
  "passed_first_test": 19,
  "effects": {
@@ -9,15 +9,15 @@
     "effect": 0.077,
     "x_views": 1.05,
     "passed_first_test": 16,
-    "median_kept_3s": null,
+    "median_kept_3s": 0.946,
     "verdict": "neutral"
    },
    "how": {
     "n": 13,
-    "effect": -0.397,
+    "effect": -0.398,
     "x_views": 0.76,
     "passed_first_test": 3,
-    "median_kept_3s": null,
+    "median_kept_3s": 0.978,
     "verdict": "neutral"
    },
    "what if": {
@@ -40,10 +40,10 @@
   "title_case": {
    "Title Case": {
     "n": 4,
-    "effect": 0.097,
+    "effect": 0.095,
     "x_views": 1.07,
     "passed_first_test": 0,
-    "median_kept_3s": null,
+    "median_kept_3s": 0.885,
     "verdict": "neutral"
    },
    "sentence case": {
@@ -51,7 +51,7 @@
     "effect": -0.141,
     "x_views": 0.91,
     "passed_first_test": 19,
-    "median_kept_3s": null,
+    "median_kept_3s": 0.954,
     "verdict": "neutral"
    }
   },
@@ -61,7 +61,7 @@
     "effect": -0.23,
     "x_views": 0.85,
     "passed_first_test": 16,
-    "median_kept_3s": null,
+    "median_kept_3s": 0.96,
     "verdict": "neutral"
    },
    "says 'this'": {
@@ -69,7 +69,7 @@
     "effect": 0.913,
     "x_views": 1.88,
     "passed_first_test": 3,
-    "median_kept_3s": null,
+    "median_kept_3s": 0.934,
     "verdict": "favor"
    }
   },
@@ -79,12 +79,12 @@
     "effect": -0.06,
     "x_views": 0.96,
     "passed_first_test": 19,
-    "median_kept_3s": null,
+    "median_kept_3s": 0.948,
     "verdict": "neutral"
    },
    "number": {
     "n": 2,
-    "effect": -0.936,
+    "effect": -0.937,
     "x_views": 0.52,
     "passed_first_test": 0,
     "median_kept_3s": null,
@@ -97,7 +97,7 @@
     "effect": -0.245,
     "x_views": 0.84,
     "passed_first_test": 8,
-    "median_kept_3s": null,
+    "median_kept_3s": 0.948,
     "verdict": "neutral"
    },
    "long title (>45)": {
@@ -105,7 +105,7 @@
     "effect": -0.016,
     "x_views": 0.99,
     "passed_first_test": 11,
-    "median_kept_3s": null,
+    "median_kept_3s": 0.958,
     "verdict": "neutral"
    }
   },
@@ -115,7 +115,7 @@
     "effect": 0.041,
     "x_views": 1.03,
     "passed_first_test": 5,
-    "median_kept_3s": null,
+    "median_kept_3s": 0.936,
     "verdict": "neutral"
    },
    "animal_other": {
@@ -123,7 +123,7 @@
     "effect": -0.265,
     "x_views": 0.83,
     "passed_first_test": 1,
-    "median_kept_3s": null,
+    "median_kept_3s": 0.934,
     "verdict": "neutral"
    },
    "other": {
@@ -131,15 +131,15 @@
     "effect": -0.202,
     "x_views": 0.87,
     "passed_first_test": 4,
-    "median_kept_3s": null,
+    "median_kept_3s": 0.961,
     "verdict": "neutral"
    },
    "body": {
     "n": 13,
-    "effect": 0.529,
+    "effect": 0.528,
     "x_views": 1.44,
     "passed_first_test": 4,
-    "median_kept_3s": null,
+    "median_kept_3s": 0.95,
     "verdict": "favor"
    },
    "weather_space": {
@@ -147,7 +147,7 @@
     "effect": -0.719,
     "x_views": 0.61,
     "passed_first_test": 1,
-    "median_kept_3s": null,
+    "median_kept_3s": 0.978,
     "verdict": "neutral"
    },
    "sea_ship": {
@@ -155,7 +155,7 @@
     "effect": 0.413,
     "x_views": 1.33,
     "passed_first_test": 3,
-    "median_kept_3s": null,
+    "median_kept_3s": 0.946,
     "verdict": "neutral"
    },
    "place": {
@@ -163,7 +163,7 @@
     "effect": -0.716,
     "x_views": 0.61,
     "passed_first_test": 1,
-    "median_kept_3s": null,
+    "median_kept_3s": 0.969,
     "verdict": "neutral"
    }
   },
@@ -173,7 +173,7 @@
     "effect": 0.604,
     "x_views": 1.52,
     "passed_first_test": 5,
-    "median_kept_3s": null,
+    "median_kept_3s": 0.936,
     "verdict": "favor"
    },
    "other": {
@@ -181,7 +181,7 @@
     "effect": -0.279,
     "x_views": 0.82,
     "passed_first_test": 0,
-    "median_kept_3s": null,
+    "median_kept_3s": 0.893,
     "verdict": "neutral"
    },
    "animals": {
@@ -189,7 +189,7 @@
     "effect": -0.781,
     "x_views": 0.58,
     "passed_first_test": 1,
-    "median_kept_3s": null,
+    "median_kept_3s": 0.934,
     "verdict": "neutral"
    },
    "everyday things": {
@@ -197,7 +197,7 @@
     "effect": 0.293,
     "x_views": 1.23,
     "passed_first_test": 2,
-    "median_kept_3s": null,
+    "median_kept_3s": 0.96,
     "verdict": "neutral"
    },
    "history": {
@@ -205,15 +205,15 @@
     "effect": 0.662,
     "x_views": 1.58,
     "passed_first_test": 1,
-    "median_kept_3s": null,
+    "median_kept_3s": 0.837,
     "verdict": "neutral"
    },
    "food": {
     "n": 3,
-    "effect": -0.339,
+    "effect": -0.34,
     "x_views": 0.79,
     "passed_first_test": 1,
-    "median_kept_3s": null,
+    "median_kept_3s": 0.943,
     "verdict": "neutral"
    },
    "body": {
@@ -221,7 +221,7 @@
     "effect": 0.423,
     "x_views": 1.34,
     "passed_first_test": 3,
-    "median_kept_3s": null,
+    "median_kept_3s": 0.96,
     "verdict": "neutral"
    },
    "what if": {
@@ -237,7 +237,7 @@
     "effect": 0.413,
     "x_views": 1.33,
     "passed_first_test": 3,
-    "median_kept_3s": null,
+    "median_kept_3s": 0.946,
     "verdict": "neutral"
    },
    "places": {
@@ -245,7 +245,7 @@
     "effect": -0.601,
     "x_views": 0.66,
     "passed_first_test": 1,
-    "median_kept_3s": null,
+    "median_kept_3s": 0.969,
     "verdict": "neutral"
    },
    "space": {
@@ -253,7 +253,7 @@
     "effect": -0.486,
     "x_views": 0.71,
     "passed_first_test": 0,
-    "median_kept_3s": null,
+    "median_kept_3s": 0.984,
     "verdict": "neutral"
    },
    "inventions": {
@@ -261,7 +261,7 @@
     "effect": -0.515,
     "x_views": 0.7,
     "passed_first_test": 2,
-    "median_kept_3s": null,
+    "median_kept_3s": 0.99,
     "verdict": "neutral"
    }
   },
@@ -271,7 +271,7 @@
     "effect": -0.106,
     "x_views": 0.93,
     "passed_first_test": 19,
-    "median_kept_3s": null,
+    "median_kept_3s": 0.954,
     "verdict": "neutral"
    },
    "film cut": {
@@ -279,7 +279,7 @@
     "effect": -0.279,
     "x_views": 0.82,
     "passed_first_test": 0,
-    "median_kept_3s": null,
+    "median_kept_3s": 0.893,
     "verdict": "neutral"
    }
   },
@@ -289,15 +289,15 @@
     "effect": -0.472,
     "x_views": 0.72,
     "passed_first_test": 1,
-    "median_kept_3s": null,
+    "median_kept_3s": 0.893,
     "verdict": "neutral"
    },
    "medium": {
     "n": 9,
-    "effect": 0.421,
+    "effect": 0.42,
     "x_views": 1.34,
     "passed_first_test": 4,
-    "median_kept_3s": null,
+    "median_kept_3s": 0.921,
     "verdict": "neutral"
    },
    "short": {
@@ -312,36 +312,36 @@
   "hook": {
    "direct question": {
     "n": 6,
-    "effect": -0.56,
+    "effect": -0.561,
     "x_views": 0.68,
     "passed_first_test": 0,
-    "median_kept_3s": null,
+    "median_kept_3s": 0.889,
     "verdict": "neutral"
    },
    "fact first, then question": {
     "n": 1,
-    "effect": 0.183,
-    "x_views": 1.14,
+    "effect": 0.182,
+    "x_views": 1.13,
     "passed_first_test": 0,
     "median_kept_3s": null,
     "verdict": "neutral"
    },
    "do you know question": {
     "n": 11,
-    "effect": 0.204,
+    "effect": 0.203,
     "x_views": 1.15,
     "passed_first_test": 5,
-    "median_kept_3s": null,
+    "median_kept_3s": 0.925,
     "verdict": "neutral"
    }
   },
   "slot": {
    "18:30": {
     "n": 10,
-    "effect": -0.312,
-    "x_views": 0.81,
+    "effect": -0.313,
+    "x_views": 0.8,
     "passed_first_test": 3,
-    "median_kept_3s": null,
+    "median_kept_3s": 0.931,
     "verdict": "neutral"
    },
    "12:00": {
@@ -349,15 +349,18 @@
     "effect": 0.246,
     "x_views": 1.19,
     "passed_first_test": 2,
-    "median_kept_3s": null,
+    "median_kept_3s": 0.893,
     "verdict": "neutral"
    }
   }
  },
  "drop_off": {
-  "by_beat": {},
-  "worst_beat": null,
-  "median_kept_3s": null
+  "by_beat": {
+   "hook": 6,
+   "payoff": 2
+  },
+  "worst_beat": "hook",
+  "median_kept_3s": 0.948
  },
  "stall": {
   "tiers": {
@@ -437,6 +440,6 @@
    "rel_views": 0.133
   }
  ],
- "retention": "blocked: channel key lacks yt-analytics.readonly (owner: one sign-in, shorts/connect_channel.py)",
- "writer_hint": "Our own viewers reward: a title that says 'this' (1.88x views, 4 Shorts); 'body' topics (1.44x views, 13 Shorts); 'weird animal defenses' topics (1.52x views, 9 Shorts). Lean into these."
+ "retention": "ok: 25 curves pulled, 25 on file",
+ "writer_hint": "Our own viewers reward: a title that says 'this' (1.88x views, 4 Shorts); 'body' topics (1.44x views, 13 Shorts); 'weird animal defenses' topics (1.52x views, 9 Shorts). Lean into these.\nMost viewers leave during the 'hook' line: keep it under 15 words and show the action on screen as it is said."
 }

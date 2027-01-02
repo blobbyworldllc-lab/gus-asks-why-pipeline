@@ -198,5 +198,53 @@
     }
    ]
   }
+ },
+ "gate1": {
+  "lines_hash": "1a99aa0e8fc2e1d4",
+  "rubric": "v3",
+  "reviewers": {
+   "gemini": {
+    "overall": 7.4,
+    "items": {
+     "topic_potential": 9.0,
+     "hook": 8.5,
+     "what": 8.0,
+     "number": 4.0,
+     "how": 8.0,
+     "interesting": 8.0,
+     "clarity": 8.5,
+     "dialogue": 8.5,
+     "payoff_loop": 8.5,
+     "storyboard": 8.5,
+     "cold_open": 7.0
+    },
+    "fixes": [
+     "Add a concrete, checked number in the script (e.g., how much weight they push or the tire diameter) with its source in facts.",
+     "Fix the cold open so a blind viewer immediately understands the subject is a tugboat and the question is clear without repeating words on screen.",
+     "Ensure the title strictly follows the rule: a plain Why / How / What if question under 60 characters."
+    ]
+   },
+   "gemini-check": {
+    "overall": 6.8,
+    "items": {
+     "topic_potential": 8.0,
+     "hook": 8.0,
+     "what": 8.0,
+     "number": 5.0,
+     "how": 7.5,
+     "interesting": 7.0,
+     "clarity": 8.0,
+     "dialogue": 7.5,
+     "payoff_loop": 7.0,
+     "storyboard": 7.5,
+     "cold_open": 7.5
+    },
+    "fixes": [
+     "Add a concrete checked number to the script, such as how much weight or pressure the rubber fenders absorb (e.g., thousands of pounds of force).",
+     "Ensure the title strictly follows the plain Why/How/What if question format and stays under 60 characters: 'Why do tugboats wear 4 tires on their bow?'",
+     "Refine the storyboard beats so the tugboat visibly presses against a steel hull on screen to clearly show the key action described in the script."
+    ]
+   }
+  }
  }
 }

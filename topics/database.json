@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01 22:29 ET",
+ "updated": "2027-01-02 01:01 ET",
  "counts": {
   "posted": 20,
   "held": 1,
@@ -326,7 +326,7 @@
    "why": "Relatable everyday bodily quirks make viewers stay to learn the hidden microscopic cause.",
    "proof": "",
    "scripts": [
-    "queue/02-short-human-stale-breath.json"
+    "queue/01-short-human-stale-breath.json"
    ]
   },
   {
@@ -338,7 +338,7 @@
    "why": "Quick answers to trivial daily questions drive high replays.",
    "proof": "",
    "scripts": [
-    "queue/04-short-traffic-cone-orange.json"
+    "queue/03-short-traffic-cone-orange.json"
    ]
   },
   {
@@ -350,43 +350,55 @@
    "why": "Body topics generate 1.44x higher views on our channel.",
    "proof": "",
    "scripts": [
-    "queue/06-short-nasal-cycle-one-nostril.json"
-   ]
-  },
-  {
-   "id": "short-sea-cucumber-shield",
-   "title": "Why do sea cucumbers eject internal organs?",
-   "status": "queued",
-   "date": "2027-01-04",
-   "video_id": "",
-   "why": "Viewers love bizarre survival tactics that sound fake but are 100 percent real biology.",
-   "proof": "",
-   "scripts": [
-    "queue/05-short-sea-cucumber-shield.json"
-   ]
-  },
-  {
-   "id": "short-blunt-nosed-viper-strike",
-   "title": "Why does the blunt-nosed viper bite in 50 milliseconds?",
-   "status": "queued",
-   "date": "2027-01-05",
-   "video_id": "",
-   "why": "Viewers love extreme animal speed and sudden strike defense mechanisms.",
-   "proof": "",
-   "scripts": [
-    "queue/08-short-blunt-nosed-viper-strike.json"
+    "queue/04-short-nasal-cycle-one-nostril.json"
    ]
   },
   {
    "id": "short-tugboat-front-tires",
    "title": "Why do tugboats carry 4 tires on their bow?",
    "status": "queued",
-   "date": "2027-01-05",
+   "date": "2027-01-04",
    "video_id": "",
    "why": "Heavy ship mechanics trigger strong visual engagement.",
    "proof": "",
    "scripts": [
-    "queue/07-short-tugboat-front-tires.json"
+    "queue/05-short-tugboat-front-tires.json"
+   ]
+  },
+  {
+   "id": "short-human-saliva-production",
+   "title": "Why does the human mouth produce 1 liter of spit daily?",
+   "status": "queued",
+   "date": "2027-01-05",
+   "video_id": "",
+   "why": "Surprising facts about everyday bodily functions hook curious viewers instantly.",
+   "proof": "",
+   "scripts": [
+    "queue/06-short-human-saliva-production.json"
+   ]
+  },
+  {
+   "id": "short-sea-cucumber-shield",
+   "title": "Why do sea cucumbers eject internal organs?",
+   "status": "queued",
+   "date": "2027-01-05",
+   "video_id": "",
+   "why": "Viewers love bizarre survival tactics that sound fake but are 100 percent real biology.",
+   "proof": "",
+   "scripts": [
+    "queue/08-short-sea-cucumber-shield.json"
+   ]
+  },
+  {
+   "id": "short-blunt-nosed-viper-strike",
+   "title": "Why does the blunt-nosed viper bite in 50 milliseconds?",
+   "status": "queued",
+   "date": "2027-01-06",
+   "video_id": "",
+   "why": "Viewers love extreme animal speed and sudden strike defense mechanisms.",
+   "proof": "",
+   "scripts": [
+    "queue/09-short-blunt-nosed-viper-strike.json"
    ]
   },
   {
@@ -399,18 +411,6 @@
    "proof": "",
    "scripts": [
     "queue/10-short-bombay-duck-defense.json"
-   ]
-  },
-  {
-   "id": "short-human-saliva-production",
-   "title": "Why does the human mouth produce 1 liter of spit daily?",
-   "status": "queued",
-   "date": "2027-01-06",
-   "video_id": "",
-   "why": "Surprising facts about everyday bodily functions hook curious viewers instantly.",
-   "proof": "",
-   "scripts": [
-    "queue/09-short-human-saliva-production.json"
    ]
   },
   {
@@ -3686,7 +3686,7 @@
    "topic": "short-fulmar-chick-oil-spray"
   },
   {
-   "file": "queue/02-short-human-stale-breath.json",
+   "file": "queue/01-short-human-stale-breath.json",
    "title": "Why does morning breath happen to everyone?",
    "status": "queued",
    "lines": [
@@ -3728,7 +3728,7 @@
    "topic": "short-human-stale-breath"
   },
   {
-   "file": "queue/04-short-traffic-cone-orange.json",
+   "file": "queue/03-short-traffic-cone-orange.json",
    "title": "Why are traffic cones painted with 2 white bands?",
    "status": "queued",
    "lines": [
@@ -3770,49 +3770,7 @@
    "topic": "short-traffic-cone-orange"
   },
   {
-   "file": "queue/05-short-sea-cucumber-shield.json",
-   "title": "Why do sea cucumbers eject internal organs?",
-   "status": "queued",
-   "lines": [
-    "Why do sea cucumbers shoot out 25 internal organs when threatened by a hungry crab?",
-    "How? It forces sticky threads from its rear to entangle the attacker.",
-    "Here's the trick: the animal does not die from this extreme act.",
-    "It regrows those vital tissues later because surviving the immediate bite is priority number one."
-   ],
-   "scenes": [
-    {
-     "caption": "25 organs shot out",
-     "seconds": 7
-    },
-    {
-     "caption": "Sticky threads entangle",
-     "seconds": 7
-    },
-    {
-     "caption": "Regrows tissues later",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "why",
-    "science facts",
-    "weird animal defense"
-   ],
-   "facts": [
-    {
-     "claim": "Some sea cucumbers can expel up to 25 sticky tubules or parts of their internal anatomy as a defense mechanism, later regenerating them.",
-     "source": "https://www.nationalgeographic.com/animals/invertebrates/facts/sea-cucumbers"
-    }
-   ],
-   "why_views": "Viewers love bizarre survival tactics that sound fake but are 100 percent real biology.",
-   "subject": "weird animal defenses",
-   "order": 5,
-   "planned_date": "2027-01-04",
-   "slot": "12:00",
-   "topic": "short-sea-cucumber-shield"
-  },
-  {
-   "file": "queue/06-short-nasal-cycle-one-nostril.json",
+   "file": "queue/04-short-nasal-cycle-one-nostril.json",
    "title": "Why does your nose block 1 nostril at a time?",
    "status": "queued",
    "lines": [
@@ -3848,13 +3806,13 @@
    ],
    "why_views": "Body topics generate 1.44x higher views on our channel.",
    "subject": "body",
-   "order": 6,
+   "order": 5,
    "planned_date": "2027-01-04",
-   "slot": "18:30",
+   "slot": "12:00",
    "topic": "short-nasal-cycle-one-nostril"
   },
   {
-   "file": "queue/07-short-tugboat-front-tires.json",
+   "file": "queue/05-short-tugboat-front-tires.json",
    "title": "Why do tugboats carry 4 tires on their bow?",
    "status": "queued",
    "lines": [
@@ -3890,55 +3848,13 @@
    ],
    "why_views": "Heavy ship mechanics trigger strong visual engagement.",
    "subject": "ships",
-   "order": 7,
-   "planned_date": "2027-01-05",
-   "slot": "12:00",
+   "order": 6,
+   "planned_date": "2027-01-04",
+   "slot": "18:30",
    "topic": "short-tugboat-front-tires"
   },
   {
-   "file": "queue/08-short-blunt-nosed-viper-strike.json",
-   "title": "Why does the blunt-nosed viper bite in 50 milliseconds?",
-   "status": "queued",
-   "lines": [
-    "Why does the blunt-nosed viper strike in 50 milliseconds when cornered by a large mammalian predator?",
-    "How? It uncoils its heavy body muscles with immense kinetic force, snapping forward straight from a tight defensive coil.",
-    "Here's the trick. It accelerates faster than a human eye can follow, catching attackers off guard before they can react.",
-    "It defends itself so fast because sudden speed overwhelms the predator's nervous system, preventing any counter-attack."
-   ],
-   "scenes": [
-    {
-     "caption": "viper strikes fast",
-     "seconds": 7
-    },
-    {
-     "caption": "muscles uncoil now",
-     "seconds": 7
-    },
-    {
-     "caption": "predator caught off guard",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "why",
-    "science facts",
-    "weird animal defense"
-   ],
-   "facts": [
-    {
-     "claim": "viper strike speed measured around 50 milliseconds in laboratory studies",
-     "source": "https://en.wikipedia.org/wiki/Macrovipera_lebetinus"
-    }
-   ],
-   "why_views": "Viewers love extreme animal speed and sudden strike defense mechanisms.",
-   "subject": "weird animal defenses",
-   "order": 8,
-   "planned_date": "2027-01-05",
-   "slot": "18:30",
-   "topic": "short-blunt-nosed-viper-strike"
-  },
-  {
-   "file": "queue/09-short-human-saliva-production.json",
+   "file": "queue/06-short-human-saliva-production.json",
    "title": "Why does the human mouth produce 1 liter of spit daily?",
    "status": "queued",
    "lines": [
@@ -3974,10 +3890,94 @@
    ],
    "why_views": "Surprising facts about everyday bodily functions hook curious viewers instantly.",
    "subject": "body",
+   "order": 7,
+   "planned_date": "2027-01-05",
+   "slot": "12:00",
+   "topic": "short-human-saliva-production"
+  },
+  {
+   "file": "queue/08-short-sea-cucumber-shield.json",
+   "title": "Why do sea cucumbers eject internal organs?",
+   "status": "queued",
+   "lines": [
+    "Why do sea cucumbers shoot out 25 internal organs when threatened by a hungry crab?",
+    "How? It forces sticky threads from its rear to entangle the attacker.",
+    "Here's the trick: the animal does not die from this extreme act.",
+    "It regrows those vital tissues later because surviving the immediate bite is priority number one."
+   ],
+   "scenes": [
+    {
+     "caption": "25 organs shot out",
+     "seconds": 7
+    },
+    {
+     "caption": "Sticky threads entangle",
+     "seconds": 7
+    },
+    {
+     "caption": "Regrows tissues later",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science facts",
+    "weird animal defense"
+   ],
+   "facts": [
+    {
+     "claim": "Some sea cucumbers can expel up to 25 sticky tubules or parts of their internal anatomy as a defense mechanism, later regenerating them.",
+     "source": "https://www.nationalgeographic.com/animals/invertebrates/facts/sea-cucumbers"
+    }
+   ],
+   "why_views": "Viewers love bizarre survival tactics that sound fake but are 100 percent real biology.",
+   "subject": "weird animal defenses",
+   "order": 8,
+   "planned_date": "2027-01-05",
+   "slot": "18:30",
+   "topic": "short-sea-cucumber-shield"
+  },
+  {
+   "file": "queue/09-short-blunt-nosed-viper-strike.json",
+   "title": "Why does the blunt-nosed viper bite in 50 milliseconds?",
+   "status": "queued",
+   "lines": [
+    "Why does the blunt-nosed viper strike in 50 milliseconds when cornered by a large mammalian predator?",
+    "How? It uncoils its heavy body muscles with immense kinetic force, snapping forward straight from a tight defensive coil.",
+    "Here's the trick. It accelerates faster than a human eye can follow, catching attackers off guard before they can react.",
+    "It defends itself so fast because sudden speed overwhelms the predator's nervous system, preventing any counter-attack."
+   ],
+   "scenes": [
+    {
+     "caption": "viper strikes fast",
+     "seconds": 7
+    },
+    {
+     "caption": "muscles uncoil now",
+     "seconds": 7
+    },
+    {
+     "caption": "predator caught off guard",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science facts",
+    "weird animal defense"
+   ],
+   "facts": [
+    {
+     "claim": "viper strike speed measured around 50 milliseconds in laboratory studies",
+     "source": "https://en.wikipedia.org/wiki/Macrovipera_lebetinus"
+    }
+   ],
+   "why_views": "Viewers love extreme animal speed and sudden strike defense mechanisms.",
+   "subject": "weird animal defenses",
    "order": 9,
    "planned_date": "2027-01-06",
    "slot": "12:00",
-   "topic": "short-human-saliva-production"
+   "topic": "short-blunt-nosed-viper-strike"
   },
   {
    "file": "queue/10-short-bombay-duck-defense.json",
@@ -6576,9 +6576,9 @@
   }
  ],
  "channel": {
-  "checked": "2027-01-02 03:29Z",
+  "checked": "2027-01-02 06:01Z",
   "source": "YouTube Data API + YouTube Analytics API",
-  "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
+  "retention": "ok: 61 videos",
   "subscribers": 32,
   "videos": {
    "_-goPID1ml4": {
@@ -6639,7 +6639,11 @@
     "description": "A slow pufferfish gulps water into a stretchy stomach and swells to 3 or 4 times its size, and its poison is up to 1,200 times deadlier than cyanide.\nWhy a big fish gives up on a pufferfish.\n#Shorts #Why #pufferfish #animalfacts\n\nFrom our full film, 10 Wild Animal Weapons: https://www.youtube.com/watch?v=_E6Uf1nRtbo",
     "likes": 1,
     "comments": 0,
-    "duration_s": 34.0
+    "duration_s": 34.0,
+    "avg_view_pct": 42.7,
+    "avg_view_s": 14.0,
+    "analytics_views": 89,
+    "subs_gained": 0
    },
    "uNzN7Yy_muU": {
     "title": "How Does an Electric Eel Knock Out Fish Without Touching?",
@@ -6655,11 +6659,15 @@
     "title": "Why do hungry predators leave the skunk alone?",
     "published": "2026-12-30",
     "privacy": "public",
-    "views": 394,
+    "views": 395,
     "description": "A skunk warns first, then fires a stinking spray up to 10 feet, right in a predator's face. People can smell it 3.5 miles away.\nWhy hungry dogs, foxes and coyotes leave a small, slow skunk alone.\n#Shorts #Why #skunk #animalfacts\n\nFrom our full film, 10 Wild Animal Weapons: https://www.youtube.com/watch?v=_E6Uf1nRtbo",
     "likes": 3,
     "comments": 0,
-    "duration_s": 40.0
+    "duration_s": 40.0,
+    "avg_view_pct": 41.7,
+    "avg_view_s": 16.0,
+    "analytics_views": 82,
+    "subs_gained": 0
    },
    "nCEGjeYk4aw": {
     "title": "Why do hungry predators leave the skunk alone?",
@@ -6669,7 +6677,11 @@
     "description": "A skunk warns first, then fires a stinking spray up to 10 feet, right in a predator's face. People can smell it 3.5 miles away.\nWhy hungry dogs, foxes and coyotes leave a small, slow skunk alone.\n#Shorts #Why #skunk #animalfacts\n\nAnimated with code. Narration is an AI voice. Emoji graphics: Fluent Emoji by Microsoft (MIT) and Twemoji (CC BY 4.0).",
     "likes": 2,
     "comments": 0,
-    "duration_s": 34.0
+    "duration_s": 34.0,
+    "avg_view_pct": 64.8,
+    "avg_view_s": 22.0,
+    "analytics_views": 61,
+    "subs_gained": 0
    },
    "D6ZGgRqw8Ds": {
     "title": "Why does the pufferfish blow up like a balloon?",
@@ -6689,7 +6701,11 @@
     "description": "A horned lizard squirts blood from its eyes, a mantis shrimp smashes a shell in one punch, and an electric eel knocks out a fish without touching it.\nGus asks why 10 animals carry the weirdest weapons in nature, from the skunk and the hagfish to the bombardier beetle, and gets real answers in plain words.\n\n0:00 Intro\n0:19 Why does this lizard squirt blood out of its eyes?\n1:04 Why do some sea cucumbers shoot out their insides?\n1:48 Why do hungry predators leave the skunk alone?\n2:30 Why do sharks give up on the hagfish?\n3:08 Why do toads throw up the bombardier beetle?\n3:51 Why does the puffer",
     "likes": 3,
     "comments": 0,
-    "duration_s": 448.0
+    "duration_s": 448.0,
+    "avg_view_pct": 22.5,
+    "avg_view_s": 100.0,
+    "analytics_views": 34,
+    "subs_gained": 1
    },
    "bjNq-H98HO4": {
     "title": "How Does The Archerfish Hit Bugs 5 Feet Away?",
@@ -6699,7 +6715,11 @@
     "description": "How does the archerfish hit a bug 5 feet away with nothing but water?\n#Shorts #Why #ScienceFacts\n\nAnimated with code. Narration is an AI voice. Emoji graphics: Fluent Emoji by Microsoft (MIT) and Twemoji (CC BY 4.0).",
     "likes": 2,
     "comments": 0,
-    "duration_s": 31.0
+    "duration_s": 31.0,
+    "avg_view_pct": 70.0,
+    "avg_view_s": 21.0,
+    "analytics_views": 255,
+    "subs_gained": 1
    },
    "lLj7BxSnIoM": {
     "title": "Why Do Sharks Give Up On The Hagfish?",
@@ -6709,7 +6729,11 @@
     "description": "When a shark bites a hagfish, the water turns to slime in under half a second.\n#Shorts #Why #ScienceFacts\n\nAnimated with code. Narration is an AI voice. Emoji graphics: Fluent Emoji by Microsoft (MIT) and Twemoji (CC BY 4.0).",
     "likes": 4,
     "comments": 0,
-    "duration_s": 30.0
+    "duration_s": 30.0,
+    "avg_view_pct": 55.1,
+    "avg_view_s": 16.0,
+    "analytics_views": 610,
+    "subs_gained": 0
    },
    "3yTIEbtz1Ug": {
     "title": "Why do airplane windows have a tiny hole?",
@@ -6719,7 +6743,11 @@
     "description": "Do you know why airplane windows have a tiny hole?\nNew why, every day. #Shorts #Why #ScienceFacts\n\nAnimated with code. Narration is an AI voice. Emoji graphics: Twemoji, CC BY 4.0.",
     "likes": 11,
     "comments": 0,
-    "duration_s": 23.0
+    "duration_s": 23.0,
+    "avg_view_pct": 53.9,
+    "avg_view_s": 12.0,
+    "analytics_views": 952,
+    "subs_gained": 2
    },
    "T3sCbR8JEUI": {
     "title": "Why do we say hello when we answer the phone?",
@@ -6729,7 +6757,11 @@
     "description": "Do you know why we say hello on the phone?\nNew why, every day. #Shorts #Why #ScienceFacts\n\nAnimated with code. Narration is an AI voice. Emoji graphics: Twemoji, CC BY 4.0.",
     "likes": 10,
     "comments": 0,
-    "duration_s": 26.0
+    "duration_s": 26.0,
+    "avg_view_pct": 73.7,
+    "avg_view_s": 19.0,
+    "analytics_views": 1014,
+    "subs_gained": 1
    },
    "vQAb-xd4TDM": {
     "title": "Why does honey never go bad?",
@@ -6739,7 +6771,11 @@
     "description": "Do you know why honey never goes bad?\nNew why, every day. #Shorts #Why #ScienceFacts\n\nAnimated with code. Narration is an AI voice. Emoji graphics: Twemoji, CC BY 4.0.",
     "likes": 6,
     "comments": 0,
-    "duration_s": 25.0
+    "duration_s": 25.0,
+    "avg_view_pct": 62.0,
+    "avg_view_s": 15.0,
+    "analytics_views": 258,
+    "subs_gained": 0
    },
    "vRYgK2LQnng": {
     "title": "Why can't you tickle yourself?",
@@ -6749,7 +6785,11 @@
     "description": "Do you know why you can't tickle yourself?\nNew why, every day. #Shorts #Why #ScienceFacts\n\nAnimated with code. Narration is an AI voice. Emoji graphics: Twemoji, CC BY 4.0.",
     "likes": 2,
     "comments": 0,
-    "duration_s": 23.0
+    "duration_s": 23.0,
+    "avg_view_pct": 79.9,
+    "avg_view_s": 18.0,
+    "analytics_views": 207,
+    "subs_gained": 0
    },
    "lip-YrFfSOw": {
     "title": "What if all the oxygen on Earth vanished for 5 seconds?",
@@ -6759,7 +6799,11 @@
     "description": "What if all the oxygen on Earth vanished for 5 seconds?\nNew why, every day. #Shorts #WhatIf #ScienceFacts\n\nAnimated with code. Narration is an AI voice. Emoji graphics: Twemoji, CC BY 4.0.",
     "likes": 4,
     "comments": 0,
-    "duration_s": 29.0
+    "duration_s": 29.0,
+    "avg_view_pct": 64.1,
+    "avg_view_s": 18.0,
+    "analytics_views": 74,
+    "subs_gained": 0
    },
    "ZNjbeBJUEtM": {
     "title": "Why does this lizard squirt blood from its eyes?",
@@ -6769,7 +6813,11 @@
     "description": "Do you know which lizard can squirt blood out of its eyes?\nNew why, every day. #Shorts #Why #ScienceFacts\n\nAnimated with code. Narration is an AI voice. Emoji graphics: Twemoji, CC BY 4.0.",
     "likes": 11,
     "comments": 0,
-    "duration_s": 23.0
+    "duration_s": 23.0,
+    "avg_view_pct": 67.4,
+    "avg_view_s": 15.0,
+    "analytics_views": 1286,
+    "subs_gained": 2
    },
    "4pxE3iY06iU": {
     "title": "Why do ships have one red light and one green light?",
@@ -6779,7 +6827,11 @@
     "description": "Do you know why ships have a red light and a green light?\nNew why, every day. #Shorts #Why #ScienceForKids\n\nAnimated with code. Narration is an AI voice. Emoji graphics: Twemoji, CC BY 4.0.",
     "likes": 7,
     "comments": 0,
-    "duration_s": 28.0
+    "duration_s": 28.0,
+    "avg_view_pct": 54.3,
+    "avg_view_s": 15.0,
+    "analytics_views": 1198,
+    "subs_gained": 0
    },
    "1xDDqZ7FX9I": {
     "title": "Why do sloths climb all the way down to poop?",
@@ -6789,7 +6841,11 @@
     "description": "Why do sloths climb all the way down to poop? Here's the answer.\nNew why, every day. #Shorts #Why #ScienceForKids\n\nAnimated with code. Narration is an AI voice. Emoji graphics: Twemoji, CC BY 4.0.",
     "likes": 1,
     "comments": 0,
-    "duration_s": 30.0
+    "duration_s": 30.0,
+    "avg_view_pct": 39.8,
+    "avg_view_s": 11.0,
+    "analytics_views": 5,
+    "subs_gained": 0
    },
    "SRxQWBusEqw": {
     "title": "Why does the sea cucumber shoot out its own guts?",
@@ -6799,7 +6855,11 @@
     "description": "Do you know which animal shoots its own guts at enemies?\nNew why, every day. #Shorts #Why #ScienceForKids\n\nAnimated with code. Narration is an AI voice. Emoji graphics: Twemoji, CC BY 4.0.",
     "likes": 7,
     "comments": 0,
-    "duration_s": 24.0
+    "duration_s": 24.0,
+    "avg_view_pct": 59.9,
+    "avg_view_s": 14.0,
+    "analytics_views": 1254,
+    "subs_gained": 0
    },
    "vJWe9-y1rmU": {
     "title": "How does a shrimp punch as fast as a bullet?",
@@ -6809,7 +6869,11 @@
     "description": "Do you know which tiny shrimp punches as fast as a bullet?\nNew why, every day. #Shorts #Why #ScienceForKids\n\nAnimated with code. Narration is an AI voice. Emoji graphics: Twemoji, CC BY 4.0.",
     "likes": 2,
     "comments": 0,
-    "duration_s": 23.0
+    "duration_s": 23.0,
+    "avg_view_pct": 46.6,
+    "avg_view_s": 10.0,
+    "analytics_views": 19,
+    "subs_gained": 1
    },
    "YRtxTZx8lV8": {
     "title": "Why does this beetle shoot boiling spray from its bottom?",
@@ -6819,7 +6883,11 @@
     "description": "Do you know which beetle can shoot a boiling explosion out of its bottom?\nNew why, every day. #Shorts #Why #ScienceForKids\n\nAnimated with code. Narration is an AI voice. Emoji graphics: Twemoji, CC BY 4.0.",
     "likes": 2,
     "comments": 0,
-    "duration_s": 25.0
+    "duration_s": 25.0,
+    "avg_view_pct": 50.6,
+    "avg_view_s": 12.0,
+    "analytics_views": 377,
+    "subs_gained": 0
    },
    "OorvwlTnkDE": {
     "title": "PREVIEW Do you know which beetle shoots a boiling explosion from its bottom?",
@@ -6829,7 +6897,11 @@
     "description": "Preview for review only. Not scheduled.",
     "likes": 1,
     "comments": 0,
-    "duration_s": 25.0
+    "duration_s": 25.0,
+    "avg_view_pct": 54.7,
+    "avg_view_s": 13.0,
+    "analytics_views": 4,
+    "subs_gained": 0
    },
    "9LuJ-AjdzHY": {
     "title": "Do you know why popcorn pops?",
@@ -6839,7 +6911,11 @@
     "description": "Why does popcorn pop? Every kernel hides a drop of water. Heat turns it to steam, pressure builds, and POP \u2014 fluffy popcorn!\nNew why, every day. #Shorts #Why #Popcorn #ScienceForKids",
     "likes": 1,
     "comments": 0,
-    "duration_s": 20.0
+    "duration_s": 20.0,
+    "avg_view_pct": 96.3,
+    "avg_view_s": 19.0,
+    "analytics_views": 21,
+    "subs_gained": 0
    },
    "6q-jBFpk74s": {
     "title": "Do you know why onions make you cry?",
@@ -6859,7 +6935,11 @@
     "description": "Why does reading in a moving car make you feel sick? Your eyes say you're sitting still, your ears feel every bump \u2014 and your brain gets two opposite messages.\nNew why, every day. #Shorts #Why #MotionSickness #ScienceForKids",
     "likes": 2,
     "comments": 0,
-    "duration_s": 19.0
+    "duration_s": 19.0,
+    "avg_view_pct": 76.6,
+    "avg_view_s": 14.0,
+    "analytics_views": 23,
+    "subs_gained": 0
    },
    "dzSRdKjYo3A": {
     "title": "Why is fog glued to the ground instead of floating high?",
@@ -6869,7 +6949,11 @@
     "description": "Fog stays glued to the ground instead of floating high because fog is defined as a cloud that touches the ground and forms at low altitudes. There is no difference between fog and clouds other than altitude, and if visible moisture begins at a height lower than 50 feet, it is defined as fog.\n\nSources: National Environmental Satellite, Data, and Information Service (NOAA NESDIS), and National Weather Service.\n\nAnimated with code. Narration is an AI voice. Emoji graphics: Twemoji, CC BY 4.0.\n\n#Shorts #GusAsksWhy",
     "likes": 1,
     "comments": 0,
-    "duration_s": 36.0
+    "duration_s": 36.0,
+    "avg_view_pct": 61.7,
+    "avg_view_s": 22.0,
+    "analytics_views": 42,
+    "subs_gained": 0
    },
    "x3BPd_2Kous": {
     "title": "Why does the star-nosed mole have a star on its face?",
@@ -6879,7 +6963,11 @@
     "description": "The star-nosed mole has a star on its face because it is a highly sensitive touch organ that helps the mole find prey. The star features 22 sensitive tentacles containing 100,000 nerve endings, allowing the mole to navigate and hunt efficiently.\n\nSources: Natural History Museum London star-nosed mole article.\n\nAnimated with code. Narration is an AI voice. Emoji graphics: Twemoji, CC BY 4.0.\n\n#Shorts #GusAsksWhy",
     "likes": 1,
     "comments": 0,
-    "duration_s": 37.0
+    "duration_s": 37.0,
+    "avg_view_pct": 60.9,
+    "avg_view_s": 22.0,
+    "analytics_views": 51,
+    "subs_gained": 0
    },
    "xwsW6rt5qZ4": {
     "title": "Why do tiny paper cuts hurt so much worse than bigger cuts?",
@@ -6889,7 +6977,11 @@
     "description": "Paper cuts hurt so much because they typically happen on sensitive areas like fingers, lips, or tongue that are packed with nerve networks. These areas can discriminate sensations of pressure, heat, cold, and injury with exceptional clarity. Because the cut depth is perfect for exposing nerve fibers without damaging them, the fibers stay fully operational and send high-definition pain signals to your brain.\n\nSources: The Ohio State University Wexner Medical Center, Scientific American.\n\nAnimated with code. Narration is an AI voice. Emoji graphics: Twemoji, CC BY 4.0.\n\n#Shorts #GusAsksWhy",
     "likes": 1,
     "comments": 0,
-    "duration_s": 44.0
+    "duration_s": 44.0,
+    "avg_view_pct": 56.5,
+    "avg_view_s": 24.0,
+    "analytics_views": 48,
+    "subs_gained": 0
    },
    "wLngxGNeaOE": {
     "title": "Why do you suddenly twitch and feel like you're falling asleep?",
@@ -6899,7 +6991,11 @@
     "description": "As you fall asleep, your brain may mistake your relaxing muscles for falling down and trigger sudden muscle movements in response. These hypnic jerks are common, harmless, and can be triggered by stress, caffeine, or being overtired.\n\nSources: National Library of Medicine PubMed Central, National Institute of Neurological Disorders and Stroke, NHS Scotland Right Decisions.\n\nAnimated with code. Narration is an AI voice. Emoji graphics: Twemoji, CC BY 4.0.\n\n#Shorts #GusAsksWhy",
     "likes": 2,
     "comments": 0,
-    "duration_s": 37.0
+    "duration_s": 37.0,
+    "avg_view_pct": 39.5,
+    "avg_view_s": 14.0,
+    "analytics_views": 92,
+    "subs_gained": 1
    },
    "Ov2uuHSsMZM": {
     "title": "Why do you shiver when you have a high fever?",
@@ -6909,7 +7005,11 @@
     "description": "You shiver when you have a high fever because the body activates the primary motor center in the posterior hypothalamus, which causes skeletal muscle contraction and shivering, leading to increased heat production. A healthy human will usually have a core body temperature of 37 +/- 0.5 degrees Celsius, while a fever is an elevation above the set point in the hypothalamus.\n\nSources: MedlinePlus Medical Encyclopedia and National Center for Biotechnology Information Bookshelf.\n\nAnimated with code. Narration is an AI voice. Emoji graphics: Twemoji, CC BY 4.0.\n\n#Shorts #GusAsksWhy",
     "likes": 1,
     "comments": 0,
-    "duration_s": 38.0
+    "duration_s": 38.0,
+    "avg_view_pct": 53.2,
+    "avg_view_s": 20.0,
+    "analytics_views": 75,
+    "subs_gained": 0
    },
    "EpV-XwlsdRo": {
     "title": "How do water bears survive extreme conditions?",
@@ -6919,7 +7019,11 @@
     "description": "Water bears, also known as tardigrades or moss piglets, survive extreme conditions by entering a dormant state called tun, where they dehydrate themselves and drastically slow their metabolism. They have lived on Earth for at least 600 million years and can withstand outer space radiation, volcanic vent conditions, absolute zero temperatures, and being fired out of a gun.\n\nSources: Penn State University News and Smithsonian Magazine.\n\nAnimated with code. Narration is an AI voice. Emoji graphics: Twemoji, CC BY 4.0.\n\n#Shorts #GusAsksWhy",
     "likes": 1,
     "comments": 0,
-    "duration_s": 55.0
+    "duration_s": 55.0,
+    "avg_view_pct": 18.0,
+    "avg_view_s": 9.0,
+    "analytics_views": 17,
+    "subs_gained": 0
    },
    "huvS9lK5cK8": {
     "title": "Why do your ears pop on an airplane?",
@@ -6929,7 +7033,11 @@
     "description": "Your ears can pop or feel blocked on an airplane because sudden changes in air pressure during takeoff and landing create a difference in pressure on either side of your eardrum. Swallowing or yawning opens your eustachian tube to let air flow and equalize pressure on both sides.\n\nSources: MedlinePlus, Cleveland Clinic, National Institute on Deafness and Other Communication Disorders.\n\nAnimated with code. Narration is an AI voice. Emoji graphics: Twemoji, CC BY 4.0.\n\n#Shorts #GusAsksWhy",
     "likes": 1,
     "comments": 0,
-    "duration_s": 43.0
+    "duration_s": 43.0,
+    "avg_view_pct": 44.0,
+    "avg_view_s": 18.0,
+    "analytics_views": 30,
+    "subs_gained": 0
    },
    "CQlrp0JCN3Q": {
     "title": "Why do storm clouds turn dark gray before it rains?",
@@ -6939,7 +7047,11 @@
     "description": "Storm clouds appear dark gray because they grow thicker and the thickness blocks more light from passing through. The tiny water droplets and ice crystals in clouds are just the right size to scatter all colors of light. The relatively flat bottoms of clouds are always a little grayer than their sides.\n\nSources: National Oceanic and Atmospheric Administration JetStream and Scientific American.\n\nAnimated with code. Narration is an AI voice. Emoji graphics: Twemoji, CC BY 4.0.\n\n#Shorts #GusAsksWhy",
     "likes": 1,
     "comments": 0,
-    "duration_s": 33.0
+    "duration_s": 33.0,
+    "avg_view_pct": 55.6,
+    "avg_view_s": 18.0,
+    "analytics_views": 44,
+    "subs_gained": 0
    },
    "UABSTzOLu8c": {
     "title": "Why do your feet get pins and needles when they fall asleep?",
@@ -6949,7 +7061,11 @@
     "description": "Feet get pins and needles because numbness and tingling can be caused by sitting or standing in the same position for a long time or pressure on peripheral nerves due to compression of a body part such as sitting with legs crossed. The medical term for this burning, itching, tingling, or prickling sensation felt in the hands, arms, legs, or feet is paresthesia.\n\nSources: MedlinePlus and National Institute of Neurological Disorders and Stroke.\n\nAnimated with code. Narration is an AI voice. Emoji graphics: Twemoji, CC BY 4.0.\n\n#Shorts #GusAsksWhy",
     "likes": 3,
     "comments": 0,
-    "duration_s": 41.0
+    "duration_s": 41.0,
+    "avg_view_pct": 42.3,
+    "avg_view_s": 17.0,
+    "analytics_views": 193,
+    "subs_gained": 1
    },
    "WbiczkweaKs": {
     "title": "Why do people get carsick when reading?",
@@ -6959,7 +7075,11 @@
     "description": "People get carsick when reading because their eyes focus on something not moving while their inner ear senses motion, creating conflicting signals that the brain cannot match. Motion sickness can start suddenly with cold sweats and a queasy feeling, which can lead to vomiting, nausea, and dizziness.\n\nSources: MedlinePlus and National Center for Biotechnology Information PMC.\n\nAnimated with code. Narration is an AI voice. Emoji graphics: Twemoji, CC BY 4.0.\n\n#Shorts #GusAsksWhy",
     "likes": 2,
     "comments": 0,
-    "duration_s": 27.0
+    "duration_s": 27.0,
+    "avg_view_pct": 56.6,
+    "avg_view_s": 15.0,
+    "analytics_views": 126,
+    "subs_gained": 0
    },
    "r12whD5wVHw": {
     "title": "How do fire ants weave themselves into floating living rafts?",
@@ -6969,7 +7089,11 @@
     "description": "Fire ants weave themselves into floating living rafts by gripping each other using a combination of their mandibles, tarsal claws, and adhesive pads on their feet. A single ant can have up to 20 legs from other ants grabbing its body, and trapped air pockets decrease their average density by 75 percent to float for weeks on flood waters.\n\nSources: PubMed Central, Scientific American, and Smithsonian Magazine.\n\nAnimated with code. Narration is an AI voice. Emoji graphics: Twemoji, CC BY 4.0.\n\n#Shorts #GusAsksWhy",
     "likes": 1,
     "comments": 0,
-    "duration_s": 49.0
+    "duration_s": 49.0,
+    "avg_view_pct": 25.1,
+    "avg_view_s": 12.0,
+    "analytics_views": 46,
+    "subs_gained": 0
    },
    "AzTMcMB3OzQ": {
     "title": "How do wood frogs freeze solid and survive?",
@@ -6979,7 +7103,11 @@
     "description": "Wood frogs survive freezing because their liver produces large amounts of glucose that flushes into every cell in its body, creating a sugar solution that stops the inside of cells from freezing and dehydrating. Instead of spending winter underwater, they hibernate in leaf litter on the forest floor and can remain frozen solid for up to eight months.\n\nSources: National Park Service (Wood Frog Page 5 and Wood Frog Page 2).\n\nAnimated with code. Narration is an AI voice. Emoji graphics: Twemoji, CC BY 4.0.\n\n#Shorts #GusAsksWhy",
     "likes": 1,
     "comments": 0,
-    "duration_s": 46.0
+    "duration_s": 46.0,
+    "avg_view_pct": 35.6,
+    "avg_view_s": 16.0,
+    "analytics_views": 42,
+    "subs_gained": 0
    },
    "0Zrx-YI3uWw": {
     "title": "Why can't quicksand actually pull you all the way under?",
@@ -6989,7 +7117,11 @@
     "description": "Quicksand is ordinary sand saturated with water, which reduces friction between sand particles. It cannot pull a person all the way under because human density is too low for a person to sink completely. If you step into quicksand, you will only sink a little deeper than your waist.\n\nSources: National Geographic and Nature.\n\nAnimated with code. Narration is an AI voice. Emoji graphics: Twemoji, CC BY 4.0.\n\n#Shorts #GusAsksWhy",
     "likes": 2,
     "comments": 0,
-    "duration_s": 30.0
+    "duration_s": 30.0,
+    "avg_view_pct": 54.7,
+    "avg_view_s": 16.0,
+    "analytics_views": 212,
+    "subs_gained": 0
    },
    "Go66_xuVxwY": {
     "title": "Why does it hail on hot summer days instead of during winter?",
@@ -6999,7 +7131,11 @@
     "description": "Hail forms inside thunderstorm updrafts, which carry raindrops into extremely cold areas of the atmosphere where they freeze. Hailstones grow by colliding with liquid water drops that freeze onto their surface. The hail falls when it becomes too heavy for the thunderstorm's updraft to support it.\n\nSources: National Severe Storms Laboratory (Hail Basics).\n\nAnimated with code. Narration is an AI voice. Emoji graphics: Twemoji, CC BY 4.0.\n\n#Shorts #GusAsksWhy",
     "likes": 2,
     "comments": 0,
-    "duration_s": 40.0
+    "duration_s": 40.0,
+    "avg_view_pct": 178.8,
+    "avg_view_s": 71.0,
+    "analytics_views": 49,
+    "subs_gained": 0
    },
    "TZFebHWVG20": {
     "title": "How does the ocean glow neon blue at night?",
@@ -7009,7 +7145,11 @@
     "description": "Bioluminescence is light produced by an organism using a chemical reaction. It is usually blue in color because this light travels best through the water. This glowing trait is very common in the ocean's pelagic zone, where 80 percent of animals living between 200 and 1,000 meters depth are bioluminescent.\n\nSources: NOAA Ocean Explorer: Bioluminescence Facts.\n\nAnimated with code. Narration is an AI voice. Emoji graphics: Twemoji, CC BY 4.0.\n\n#Shorts #GusAsksWhy",
     "likes": 3,
     "comments": 0,
-    "duration_s": 41.0
+    "duration_s": 41.0,
+    "avg_view_pct": 295.3,
+    "avg_view_s": 121.0,
+    "analytics_views": 167,
+    "subs_gained": 0
    },
    "6MBE6p7_vtc": {
     "title": "Why do solar flares happen on the Sun?",
@@ -7019,7 +7159,11 @@
     "description": "Solar flares are giant explosions on the sun that happen when the sun's magnetic fields cross over each other and reconnect. This reconnection process sends energy, light, and high speed particles into space.\n\nSources: NASA Goddard Space Flight Center Sun-Earth website.\n\nAnimated with code. Narration is an AI voice. Emoji graphics: Twemoji, CC BY 4.0.\n\n#Shorts #GusAsksWhy",
     "likes": 6,
     "comments": 0,
-    "duration_s": 35.0
+    "duration_s": 35.0,
+    "avg_view_pct": 39.3,
+    "avg_view_s": 13.0,
+    "analytics_views": 548,
+    "subs_gained": 1
    },
    "ZG64bjPmdSA": {
     "title": "Why doesn't your stomach acid digest your own stomach?",
@@ -7029,7 +7173,11 @@
     "description": "The stomach protects itself from its own digestive acid by using specialized cells to produce a protective barrier of mucus and bicarbonate. Additionally, protein-digesting enzymes are kept in an inactive form until secreted into the stomach as a safety measure.\n\nSources: Cleveland Clinic Stomach Health Guide and National Center for Biotechnology Information books.\n\nAnimated with code. Narration is an AI voice. Emoji graphics: Twemoji, CC BY 4.0.\n\n#Shorts #GusAsksWhy",
     "likes": 7,
     "comments": 0,
-    "duration_s": 45.0
+    "duration_s": 45.0,
+    "avg_view_pct": 35.9,
+    "avg_view_s": 16.0,
+    "analytics_views": 943,
+    "subs_gained": 1
    },
    "CIHr7Er-eUk": {
     "title": "Why does Australia's Uluru change colors?",
@@ -7039,7 +7187,11 @@
     "description": "Australia's giant red rock Uluru is at its most stunning and changes colors around sunrise and sunset due to golden light. Rainwater on its surface also causes the rock to change to colors like dark burgundy, shining silver, and even black. Made of sandstone, Uluru stands 348 metres high and is about half a billion years old.\n\nSources: Australian Government Department of Climate Change, Energy, the Environment and Water (Uluru-Kata Tjuta National Park official site).\n\nAnimated with code. Narration is an AI voice. Emoji graphics: Twemoji, CC BY 4.0.\n\n#Shorts #GusAsksWhy",
     "likes": 2,
     "comments": 0,
-    "duration_s": 42.0
+    "duration_s": 42.0,
+    "avg_view_pct": 31.8,
+    "avg_view_s": 13.0,
+    "analytics_views": 107,
+    "subs_gained": 0
    },
    "4-Lt4SVq48w": {
     "title": "How does a starfish with no brain find its way home?",
@@ -7049,7 +7201,11 @@
     "description": "A starfish has no brain, but most starfish have an eye at the tip of each arm. Each eye is made of up to 200 tiny light sensors. The eyesight is poor: no colour and no fine detail, just light and dark. That is enough to spot the one thing it needs, its coral reef home. When scientists took the eyes off some blue sea stars, they just wandered; starfish with eyes walked straight back to the reef. And a 2023 study in Nature found a starfish's whole body is basically a head.\n\nSources: Science News (Finally, evidence that a starfish's eyes let it see), National Geographic (Starfish spot the way hom",
     "likes": 5,
     "comments": 0,
-    "duration_s": 59.0
+    "duration_s": 59.0,
+    "avg_view_pct": 25.5,
+    "avg_view_s": 15.0,
+    "analytics_views": 962,
+    "subs_gained": 0
    },
    "WJBFZuCysoM": {
     "title": "Why do astronauts grow taller in space?",
@@ -7059,7 +7215,11 @@
     "description": "Astronauts grow taller in space because the spine's vertebra can expand and relax when not exposed to Earth's gravity. Astronauts in space can grow up to 3 percent taller during the time spent living in microgravity, meaning a 6-foot-tall person could gain as many as 2 inches while in orbit. This small height gain is short lived, and astronauts return to normal height after a few months back on Earth.\n\nSources: Scientific American article on astronauts getting taller in space.\n\nAnimated with code. Narration is an AI voice. Emoji graphics: Twemoji, CC BY 4.0.\n\n#Shorts #GusAsksWhy",
     "likes": 2,
     "comments": 0,
-    "duration_s": 38.0
+    "duration_s": 38.0,
+    "avg_view_pct": 34.0,
+    "avg_view_s": 12.0,
+    "analytics_views": 35,
+    "subs_gained": 0
    },
    "Ygl1bC7zkww": {
     "title": "Why do golf balls have dimples instead of being smooth?",
@@ -7069,7 +7229,11 @@
     "description": "Golf balls have dimples because a dimpled ball has about half the drag of a smooth ball and travels twice as far. Most golf balls have between 300 and 500 dimples, which create a thin turbulent boundary layer of air that clings to the ball's surface and radically cuts aerodynamic drag.\n\nSources: Scientific American article on how dimples in golf balls work.\n\nAnimated with code. Narration is an AI voice. Emoji graphics: Twemoji, CC BY 4.0.\n\n#Shorts #GusAsksWhy",
     "likes": 1,
     "comments": 0,
-    "duration_s": 34.0
+    "duration_s": 34.0,
+    "avg_view_pct": 40.5,
+    "avg_view_s": 13.0,
+    "analytics_views": 26,
+    "subs_gained": 0
    },
    "YOP4DsEJkh4": {
     "title": "Why do stars twinkle at night, but planets don't?",
@@ -7079,7 +7243,11 @@
     "description": "Planets don't twinkle because they are much closer to Earth than stars and appear larger, so distortion from the atmosphere doesn't affect their position as much. Stars look small because they are very far away from Earth, and we refer to them as being infinitely far away. The twinkling of stars is technically called scintillation, which comes from the Latin word for sparkle.\n\nSources: Optical Society of America, National Geographic, and Scientific American.\n\nAnimated with code. Narration is an AI voice. Emoji graphics: Twemoji, CC BY 4.0.\n\n#Shorts #GusAsksWhy",
     "likes": 4,
     "comments": 0,
-    "duration_s": 34.0
+    "duration_s": 34.0,
+    "avg_view_pct": 56.2,
+    "avg_view_s": 19.0,
+    "analytics_views": 242,
+    "subs_gained": 1
    },
    "10usT8Nat1Y": {
     "title": "How do chameleons actually change color?",
@@ -7089,7 +7257,11 @@
     "description": "Chameleons shift their color through the active tuning of guanine nanocrystals within a layer of dermal iridophores, or by pigment cells expanding and shrinking in response to messages from the brain. The outer layer of a chameleon's skin is completely see-through, letting these amazing physical shifts show right through.\n\nSources: National Geographic Kids, Optical Society of America Tutorials, and Nature Communications Journal.\n\nAnimated with code. Narration is an AI voice. Emoji graphics: Twemoji, CC BY 4.0.\n\n#Shorts #GusAsksWhy",
     "likes": 3,
     "comments": 0,
-    "duration_s": 42.0
+    "duration_s": 42.0,
+    "avg_view_pct": 57.9,
+    "avg_view_s": 24.0,
+    "analytics_views": 157,
+    "subs_gained": 0
    },
    "eD6ajtjBAuw": {
     "title": "Why is space pitch black when the sun is right there?",
@@ -7099,7 +7271,11 @@
     "description": "Space looks pitch black at night because there is no nearby bright source of light, like the Sun, to be scattered. Sunlight reaches Earth's atmosphere and is scattered in all directions by all the gases and particles in the air. If you were on the Moon, which has no atmosphere, the sky would be black both night and day.\n\nSources: Cool Cosmos at IPAC California Institute of Technology, NASA Science, NASA Space Place, and NASA Goddard Space Flight Center StarChild.\n\nAnimated with code. Narration is an AI voice. Emoji graphics: Twemoji, CC BY 4.0.\n\n#Shorts #GusAsksWhy",
     "likes": 3,
     "comments": 0,
-    "duration_s": 30.0
+    "duration_s": 30.0,
+    "avg_view_pct": 52.0,
+    "avg_view_s": 15.0,
+    "analytics_views": 194,
+    "subs_gained": 0
    },
    "8qkCqbiPXk4": {
     "title": "Why do rattlesnakes miss this tiny rat?",
@@ -7109,7 +7285,11 @@
     "description": "A rattlesnake strikes in a split second, but the desert kangaroo rat can start its jump just 38 milliseconds after the strike begins. It rockets straight up, twists in midair, steers with its long tail, and kicks the snake away. In one study, snakes struck 32 times, bit a rat 15 times, and got a meal only 7 times.\n\nSources: University of California, Riverside (High-speed videos capture how kangaroo rat escapes rattlesnake attack), National Geographic (Kangaroo rats escape rattlesnakes by kicking), Science News and KQED Science.\n\nAnimated with code. Narration is an AI voice. Emoji graphics: Twe",
     "likes": 6,
     "comments": 1,
-    "duration_s": 57.0
+    "duration_s": 57.0,
+    "avg_view_pct": 33.0,
+    "avg_view_s": 18.0,
+    "analytics_views": 968,
+    "subs_gained": 2
    },
    "QyPVo5PbCjU": {
     "title": "Why do toads throw up this beetle?",
@@ -7119,7 +7299,11 @@
     "description": "Toads swallow bombardier beetles whole. But this beetle fights back from the inside: it blasts a jet of boiling-hot chemicals, and in one study 43 percent of the beetles that could spray got thrown back up, all of them alive and well. One beetle was stuck inside for 107 minutes before it got out. Beetles with no spray left were digested.\n\nSources: National Geographic (See the amazing way a beetle survives being eaten), Smithsonian Magazine (How exploding beetles can survive being eaten alive) and Inside Science, American Institute of Physics (The bug that can survive a toad's stomach), reporti",
     "likes": 6,
     "comments": 0,
-    "duration_s": 61.0
+    "duration_s": 61.0,
+    "avg_view_pct": 42.5,
+    "avg_view_s": 25.0,
+    "analytics_views": 1031,
+    "subs_gained": 0
    },
    "xFPOeJ-kFv4": {
     "title": "Why is lightning always shaped like a jagged zig-zag?",
@@ -7129,7 +7313,11 @@
     "description": "Lightning flashes in a jagged line because air does not have uniform conductivity, causing the channel to extend to regions of higher conductivity in relatively short steps. As a result, the relatively short step size and the random distribution of such regions of higher conductivity render the channel jagged rather than smooth.\n\nSources: National Geographic Kids, NOAA National Severe Storms Laboratory, and Scientific American.\n\nAnimated with code. Narration is an AI voice. Emoji graphics: Twemoji, CC BY 4.0.\n\n#Shorts #GusAsksWhy",
     "likes": 17,
     "comments": 0,
-    "duration_s": 39.0
+    "duration_s": 39.0,
+    "avg_view_pct": 46.6,
+    "avg_view_s": 18.0,
+    "analytics_views": 1151,
+    "subs_gained": 3
    },
    "xheBrI1Drj0": {
     "title": "How do microwave ovens heat food without getting hot?",
@@ -7139,7 +7327,11 @@
     "description": "Microwave ovens heat food by using microwaves to force water and fat molecules to rotate, which creates heat. The interaction of these molecules undergoing forced rotation creates heat to cook food.\n\nSources: NASA Science Mission Directorate, Electromagnetic Spectrum: Microwaves.\n\nAnimated with code. Narration is an AI voice. Emoji graphics: Twemoji, CC BY 4.0.\n\n#Shorts #GusAsksWhy",
     "likes": 10,
     "comments": 0,
-    "duration_s": 39.0
+    "duration_s": 39.0,
+    "avg_view_pct": 37.7,
+    "avg_view_s": 14.0,
+    "analytics_views": 1015,
+    "subs_gained": 1
    },
    "Wg6L4_L9MXI": {
     "title": "Why do we yawn when we see someone else yawn?",
@@ -7149,7 +7341,11 @@
     "description": "Researchers do not know for sure why yawns are contagious, but they think it is related to empathy, our ability to understand and share the feelings of others. Adults yawn about nine times a day on average, and another term for yawning is oscitation.\n\nSources: Cleveland Clinic health articles on why we yawn and is it contagious, and body facts on yawning.\n\nAnimated with code. Narration is an AI voice. Emoji graphics: Twemoji, CC BY 4.0.\n\n#Shorts #GusAsksWhy",
     "likes": 7,
     "comments": 0,
-    "duration_s": 35.0
+    "duration_s": 35.0,
+    "avg_view_pct": 45.8,
+    "avg_view_s": 16.0,
+    "analytics_views": 945,
+    "subs_gained": 1
    },
    "6c5nTxKnHjc": {
     "title": "Why do airplane wings curl up at the tips?",
@@ -7159,7 +7355,11 @@
     "description": "Airplane wing tips curl up to reduce wingtip vortices, which are twin tornados formed by air pressure differences. High pressure on the lower surface creates a natural airflow that moves to the wingtip and curls upward around it. These winglets also reduce drag, giving the effect of an increased aspect ratio without needing to extend the actual wingspan.\n\nSources: Smithsonian Magazine (How Things Work: Winglets).\n\nAnimated with code. Narration is an AI voice. Emoji graphics: Twemoji, CC BY 4.0.\n\n#Shorts #GusAsksWhy",
     "likes": 13,
     "comments": 1,
-    "duration_s": 50.0
+    "duration_s": 50.0,
+    "avg_view_pct": 30.8,
+    "avg_view_s": 15.0,
+    "analytics_views": 1007,
+    "subs_gained": 1
    },
    "rFFnROJUYeY": {
     "title": "Why is Oregon's Crater Lake so blue?",
@@ -7189,7 +7389,11 @@
     "description": "Flamingos get their pink from carotenoids, the same pigments that color carrots and tomatoes, in the algae and tiny brine shrimp they eat. Chicks hatch grey and take a couple of years or more to turn pink, and parents can fade nearly white while feeding their chicks crop milk.\n\nSources: Smithsonian's National Zoo (\"Why are flamingos pink? And other flamingo facts\"), San Diego Zoo Wildlife Alliance (flamingo fact sheet), Los Angeles Zoo (flamingos) and Smithsonian Magazine (flamingos and make-up, from a study in Behavioral Ecology and Sociobiology).\n\nAnimated with code. Narration is an AI voice",
     "likes": 0,
     "comments": 0,
-    "duration_s": 57.0
+    "duration_s": 57.0,
+    "avg_view_pct": 57.7,
+    "avg_view_s": 32.0,
+    "analytics_views": 103,
+    "subs_gained": 1
    },
    "I5bymdBtnaw": {
     "title": "How do Death Valley's rocks move by themselves?",
@@ -7199,7 +7403,11 @@
     "description": "On Racetrack Playa in Death Valley National Park, California, rain in some rare winters makes a shallow pond that freezes into thin ice; when the sun breaks it up, a light breeze pushes the floating ice panels, and they shove the rocks across the slick mud. Scientists saw and recorded it for the first time in December 2013.\n\nSources: National Park Service (Death Valley: Racetrack Playa and the sailing stones news release), Norris et al. 2014 in PLOS ONE, and Scripps Institution of Oceanography.\n\nAnimated with code. Narration is an AI voice.\n\n#Shorts #GusAsksWhy",
     "likes": 35,
     "comments": 0,
-    "duration_s": 59.0
+    "duration_s": 59.0,
+    "avg_view_pct": 49.1,
+    "avg_view_s": 28.0,
+    "analytics_views": 1089,
+    "subs_gained": 1
    },
    "Ltx74vUPK8I": {
     "title": "How do rangers predict Old Faithful in Yellowstone?",
@@ -7209,7 +7417,11 @@
     "description": "Rangers at Yellowstone time each eruption of Old Faithful: a short eruption uses less water and heat, so the next one comes sooner, and a long one means a longer wait. About 90 percent of their predictions land within 10 minutes.\n\nSources: National Park Service (Yellowstone: Predicting Old Faithful; Explore Old Faithful; Old Faithful Geyser; Hydrothermal Features; Predict Old Faithful classroom activity).\n\nAnimated with code. Narration is an AI voice.\n\n#Shorts #GusAsksWhy",
     "likes": 14,
     "comments": 0,
-    "duration_s": 54.0
+    "duration_s": 54.0,
+    "avg_view_pct": 61.9,
+    "avg_view_s": 33.0,
+    "analytics_views": 356,
+    "subs_gained": 1
    },
    "RYd40FrWInQ": {
     "title": "How do ancient trees in Petrified Forest turn into solid rock?",
@@ -7219,7 +7431,11 @@
     "description": "Minerals and silica absorbed into the porous wood over time, crystallizing within the cellular structure and replacing the organic material. Over 200 million years ago, logs washed into an ancient river system and were buried by massive amounts of sediment.\n\nSources: National Park Service (Petrified Wood Nature and Places pages).\n\nAnimated with code. Narration is an AI voice. Emoji graphics: Twemoji, CC BY 4.0.\n\n#Shorts #GusAsksWhy",
     "likes": 2,
     "comments": 0,
-    "duration_s": 56.0
+    "duration_s": 56.0,
+    "avg_view_pct": 42.2,
+    "avg_view_s": 23.0,
+    "analytics_views": 210,
+    "subs_gained": 0
    },
    "iSSsoSIFuog": {
     "title": "Why do your fingers wrinkle in water?",
@@ -7229,7 +7445,11 @@
     "description": "Wrinkly fingers are not just soggy skin. When your hands soak, your autonomic nervous system makes blood vessels under the skin constrict, and the skin wrinkles. In a Newcastle University study, people moved wet marbles 12 percent faster with wrinkled fingers, but wrinkles made no difference with dry marbles.\n\nSources: Newcastle University (Get a grip: why we get wrinkly fingers and toes) and Smithsonian Magazine (Proven: pruney fingers give you a better grip).\n\nAnimated with code. Narration is an AI voice. Emoji graphics: Twemoji, CC BY 4.0.\n\n#Shorts #GusAsksWhy",
     "likes": 14,
     "comments": 0,
-    "duration_s": 53.0
+    "duration_s": 53.0,
+    "avg_view_pct": 68.3,
+    "avg_view_s": 36.0,
+    "analytics_views": 1260,
+    "subs_gained": 2
    },
    "g22f5GCd0OU": {
     "title": "Why don't roller coasters fall off the track upside down?",
@@ -7239,7 +7459,11 @@
     "description": "Two things keep you safe upside down. Up-stop wheels under the rail lock the train onto the track, and the train's speed around the loop presses riders into their seats. Today's loops are tall ovals, never perfect circles.\n\nSources: Smithsonian Magazine (14 Fun Facts About Roller Coasters); Encyclopaedia Britannica (Roller coaster).\n\nAnimated with code. Narration is an AI voice. Emoji graphics: Twemoji, CC BY 4.0.\n\n#Shorts #GusAsksWhy",
     "likes": 11,
     "comments": 0,
-    "duration_s": 53.0
+    "duration_s": 53.0,
+    "avg_view_pct": 36.4,
+    "avg_view_s": 19.0,
+    "analytics_views": 1194,
+    "subs_gained": 2
    },
    "_KRkZ6D0094": {
     "title": "Why is San Francisco's Golden Gate Bridge orange, not gold?",
@@ -7249,7 +7473,11 @@
     "description": "San Francisco's Golden Gate Bridge is orange because its steel arrived in a red-lead primer and architect Irving Morrow loved the colour: International Orange blends with the hills and stands out against the sea and sky. The 'Golden Gate' is the strait itself, named two years before gold was found in California.\n\nSources: Golden Gate Bridge Highway and Transportation District (goldengate.org: Color and Art Deco Styling; What's in a Name; Key Dates; Design and Construction Stats; Painting the Bridge).\n\nAnimated with code. Narration is an AI voice.\n\n#Shorts #GusAsksWhy",
     "likes": 2,
     "comments": 0,
-    "duration_s": 58.0
+    "duration_s": 58.0,
+    "avg_view_pct": 72.2,
+    "avg_view_s": 41.0,
+    "analytics_views": 20,
+    "subs_gained": 0
    },
    "34DJFvviHSw": {
     "title": "Why do wombats poop in cubes?",
@@ -7259,7 +7487,11 @@
     "description": "Wombats are the only known animal that produces cube-shaped dung. They poop in cubes because their intestines have stiffer sections and stretchier grooves that contract at different speeds to shape the feces into cubes.\n\nSources: San Diego Zoo Wildlife Explorers, National Geographic, and Smithsonian Magazine.\n\nAnimated with code. Narration is an AI voice. Emoji graphics: Twemoji, CC BY 4.0.\n\n#Shorts #GusAsksWhy",
     "likes": 14,
     "comments": 0,
-    "duration_s": 31.0
+    "duration_s": 31.0,
+    "avg_view_pct": 40.2,
+    "avg_view_s": 12.0,
+    "analytics_views": 1372,
+    "subs_gained": 0
    },
    "tvnnZuHAZN4": {
     "title": "Why do sailors say port and starboard, not left and right?",
@@ -7269,7 +7501,11 @@
     "description": "Left and right flip when you turn around, but port and starboard never change: facing the bow, port is left and starboard is right. Starboard comes from the steering oar early sailors hung on the right side, and port replaced larboard, the loading side, because larboard sounded too much like starboard, and because it was the side that faced the port, where supplies were ported aboard.\n\nSources: NOAA National Ocean Service (\"What are port and starboard?\") and the U.S. Navigation Rules, Rule 21 (33 CFR 83.21).\n\nAnimated with code. Narration is an AI voice.\n\n#Shorts #GusAsksWhy",
     "likes": 49,
     "comments": 0,
-    "duration_s": 56.0
+    "duration_s": 56.0,
+    "avg_view_pct": 51.9,
+    "avg_view_s": 29.0,
+    "analytics_views": 1397,
+    "subs_gained": 2
    },
    "drbuGht-iFE": {
     "title": "Why does the Pentagon in Virginia have five sides?",
@@ -7299,7 +7535,11 @@
     "description": "The Eiffel Tower in Paris is made of iron, and only its paint keeps the rust out, so it gets a fresh coat about every seven years: 20 times so far, about 60 tonnes of paint each time, mostly by hand. From 1968 to 2019 it was painted in three shades, darkest at the bottom, so it looked like one even colour; in 2019 it went back to the yellow-brown Gustave Eiffel chose.\n\nSources: Eiffel Tower official site, toureiffel.paris (Painting the Eiffel Tower; What colours has the Tower sported over the years; Major work to maintain the Tower) and the City of Paris, paris.fr (Les sept couleurs de la tour",
     "likes": 0,
     "comments": 0,
-    "duration_s": 59.0
+    "duration_s": 59.0,
+    "avg_view_pct": 54.9,
+    "avg_view_s": 32.0,
+    "analytics_views": 4,
+    "subs_gained": 0
    },
    "AQsK47D1n6U": {
     "title": "Why is every North Carolina lighthouse dressed differently?",
@@ -7309,7 +7549,11 @@
     "description": "On North Carolina's Outer Banks, the Graveyard of the Atlantic, every lighthouse got its own blink for the night and its own paint job for the day, so a captain could tell which one they were looking at.\n\nSources: National Park Service (Cape Hatteras National Seashore: aids to navigation FAQ, Cape Hatteras Light Station, Bodie Island Lighthouse; Cape Lookout National Seashore) and the U.S. Coast Guard Light List, Volume II.\n\nAnimated with code. Narration is an AI voice.\n\n#Shorts #GusAsksWhy",
     "likes": 55,
     "comments": 0,
-    "duration_s": 60.0
+    "duration_s": 60.0,
+    "avg_view_pct": 42.9,
+    "avg_view_s": 25.0,
+    "analytics_views": 1353,
+    "subs_gained": 1
    }
   }
  }

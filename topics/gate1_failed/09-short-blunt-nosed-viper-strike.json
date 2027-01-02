@@ -181,5 +181,53 @@
     }
    ]
   }
+ },
+ "gate1": {
+  "lines_hash": "a00b38bdde5d0203",
+  "rubric": "v3",
+  "reviewers": {
+   "gemini": {
+    "overall": 6.8,
+    "items": {
+     "topic_potential": 8.0,
+     "hook": 8.0,
+     "what": 7.5,
+     "number": 7.5,
+     "how": 7.0,
+     "interesting": 7.0,
+     "clarity": 7.0,
+     "dialogue": 7.0,
+     "payoff_loop": 7.0,
+     "storyboard": 6.5,
+     "cold_open": 6.0
+    },
+    "fixes": [
+     "Fix the cold open title line so it asks a clear question without cutting off awkwardly at 'by a'.",
+     "Ensure the predator is visibly on screen in the first 5 seconds to establish the threat, per the common fixes rule 18.",
+     "Simplify the dialogue line 3 and 4 to use 10-year-old terms instead of heavy jargon like 'overwhelms the predator's nervous system'."
+    ]
+   },
+   "gemini-check": {
+    "overall": 6.8,
+    "items": {
+     "topic_potential": 8.5,
+     "hook": 7.0,
+     "what": 7.5,
+     "number": 8.0,
+     "how": 7.0,
+     "interesting": 7.0,
+     "clarity": 7.0,
+     "dialogue": 7.0,
+     "payoff_loop": 7.0,
+     "storyboard": 6.5,
+     "cold_open": 6.5
+    },
+    "fixes": [
+     "Rewrite line 1 to be simpler for a 10-year-old: 'Why does the blunt-nosed viper strike in a flash when cornered by a big animal?'",
+     "Add the predator visually to the stage in the first 5 seconds so the cold viewer understands who or what the viper is cornered by.",
+     "Update the storyboard stage beats to show the actual strike lunge against a predator rather than self-referential actions."
+    ]
+   }
+  }
  }
 }
