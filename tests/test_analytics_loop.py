@@ -208,3 +208,25 @@ def test_stats_prefers_the_analytics_key(monkeypatch):
     assert stats.analytics_creds("Gus Asks Why") is None
     src = (ROOT / "topics" / "stats.py").read_text()
     assert "retention(acreds, start)" in src and "analytics.deep(acreds, vids)" in src
+
+
+def test_retention_lessons_reach_the_writer():
+    rs = []
+    for i in range(6):
+        rs.append({"rel_views": 1.2, "passed": True, "avg_view_pct": 65.0, "avg_view_s": 16, "duration_s": 25,
+                   "drop_s": 5.0, "features": {"video_length": "up to 30 s"}})
+        rs.append({"rel_views": 0.8, "passed": False, "avg_view_pct": 32.0, "avg_view_s": 17, "duration_s": 55,
+                   "drop_s": 7.0, "features": {"video_length": "over 45 s"}})
+    rs.append({"rel_views": 1, "passed": False, "avg_view_pct": 295.0, "avg_view_s": 121, "duration_s": 41,
+               "drop_s": 40.0, "features": {"video_length": "31-45 s"}})        # replays and an end-of-video drop
+    tab, d = learn.effects(rs), learn.drop_lessons(rs)
+    assert tab["video_length"]["up to 30 s"]["median_pct_watched"] == 65.0
+    assert tab["video_length"]["31-45 s"]["median_pct_watched"] is None
+    assert d["median_drop_s"] == 6.0 and d["drops"] == 12 and d["median_watched_s"] == 16.5
+    hint = learn.writer_hint({"effects": tab, "drop_off": d})
+    assert "keep 65% watched, over 45 s only 32%" in hint and "about second 6" in hint
+    assert "video_length" not in hint and "'up to 30 s'" not in hint
+
+
+def test_every_public_short_gets_a_curve_each_week():
+    assert analytics.DEEP_MAX >= 60
