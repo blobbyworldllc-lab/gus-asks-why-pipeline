@@ -1,0 +1,8 @@
+{
+ "video_id": "_-goPID1ml4",
+ "was": "private",
+ "was_publish_at": "2027-01-02T17:00:00Z",
+ "now": "public",
+ "url": "https://youtube.com/shorts/_-goPID1ml4",
+ "reason": "owner 2027-01-02 'I need to post now': made public by daily.yml run 53307088292, read public by run 53307127867; record written by hand because that run's git add staged nothing"
+}
