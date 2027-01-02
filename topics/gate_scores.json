@@ -2027,6 +2027,102 @@
      ]
     }
    }
+  },
+  "short-fulmar-chick-oil-spray.json": {
+   "lines_hash": "d554087ba47054db",
+   "rubric": "v3",
+   "reviewers": {
+    "gemini": {
+     "overall": 6.8,
+     "items": {
+      "topic_potential": 8.0,
+      "hook": 7.5,
+      "what": 8.0,
+      "number": 8.0,
+      "how": 7.0,
+      "interesting": 7.5,
+      "clarity": 7.0,
+      "dialogue": 7.5,
+      "payoff_loop": 7.5,
+      "storyboard": 6.5,
+      "cold_open": 6.5
+     },
+     "fixes": [
+      "Fix cold open and title: Ensure the title matches the exact spoken question, and tag the character by its name 'Fulmar chick' instead of 'Intruder' in the opening frame.",
+      "Fix storyboard action: Replace generic idle/wave beats in the first 5 seconds with an establishing predator approach or a clear set-up motion so the viewer sees the threat coming before the oil is shot.",
+      "Fix how/clarity: Simplify line 2 ('proventriculus organ') into plain 10-year-old terms like 'a special stomach' so the mechanism is instantly clear without rewinding."
+     ]
+    },
+    "gemini-check": {
+     "overall": 6.8,
+     "items": {
+      "topic_potential": 8.5,
+      "hook": 7.0,
+      "what": 8.0,
+      "number": 8.0,
+      "how": 7.0,
+      "interesting": 7.0,
+      "clarity": 7.0,
+      "dialogue": 7.5,
+      "payoff_loop": 7.0,
+      "storyboard": 6.5,
+      "cold_open": 6.5
+     },
+     "fixes": [
+      "Line 1 / Cold open: Change the on-screen tag from 'Intruder' to 'Fulmar Chick' or add a predator to clearly show who is attacking, since a stranger cannot tell what the chick is defending against from the first 5 seconds alone.",
+      "Storyboard: Introduce a predator character (like a gull or skua) entering the stage in the first 2 seconds to make the threat and the chick's defensive action visually clear instead of having the hero lunge at itself.",
+      "Line 2: Simplify 'proventriculus organ' to plain words a 10-year-old understands immediately, such as 'a special stomach organ'."
+     ]
+    }
+   }
+  },
+  "short-tugboat-front-tires.json": {
+   "lines_hash": "1a99aa0e8fc2e1d4",
+   "rubric": "v3",
+   "reviewers": {
+    "gemini": {
+     "overall": 7.4,
+     "items": {
+      "topic_potential": 9.0,
+      "hook": 8.5,
+      "what": 8.0,
+      "number": 4.0,
+      "how": 8.0,
+      "interesting": 8.0,
+      "clarity": 8.5,
+      "dialogue": 8.5,
+      "payoff_loop": 8.5,
+      "storyboard": 8.5,
+      "cold_open": 7.0
+     },
+     "fixes": [
+      "Add a concrete, checked number in the script (e.g., how much weight they push or the tire diameter) with its source in facts.",
+      "Fix the cold open so a blind viewer immediately understands the subject is a tugboat and the question is clear without repeating words on screen.",
+      "Ensure the title strictly follows the rule: a plain Why / How / What if question under 60 characters."
+     ]
+    },
+    "gemini-check": {
+     "overall": 6.8,
+     "items": {
+      "topic_potential": 8.0,
+      "hook": 8.0,
+      "what": 8.0,
+      "number": 5.0,
+      "how": 7.5,
+      "interesting": 7.0,
+      "clarity": 8.0,
+      "dialogue": 7.5,
+      "payoff_loop": 7.0,
+      "storyboard": 7.5,
+      "cold_open": 7.5
+     },
+     "fixes": [
+      "Add a concrete checked number to the script, such as how much weight or pressure the rubber fenders absorb (e.g., thousands of pounds of force).",
+      "Ensure the title strictly follows the plain Why/How/What if question format and stays under 60 characters: 'Why do tugboats wear 4 tires on their bow?'",
+      "Refine the storyboard beats so the tugboat visibly presses against a steel hull on screen to clearly show the key action described in the script."
+     ]
+    }
+   }
   }
  },
  "video": {
@@ -2540,6 +2636,12 @@
   ],
   "short-human-stale-breath.json": [
    "bf88c8e32cf13bb7"
+  ],
+  "short-fulmar-chick-oil-spray.json": [
+   "d554087ba47054db"
+  ],
+  "short-tugboat-front-tires.json": [
+   "1a99aa0e8fc2e1d4"
   ]
  }
 }

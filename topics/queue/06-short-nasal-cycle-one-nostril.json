@@ -1,0 +1,78 @@
+{
+ "title": "Why does your nose block 1 nostril at a time?",
+ "description": "Why does your nose block 1 nostril at a time?\nNew why, every day. #Shorts #ScienceFacts",
+ "tags": [
+  "why",
+  "science facts",
+  "body"
+ ],
+ "lines": [
+  "Why does your body swell 1 nostril shut while you breathe?",
+  "How? Your nervous system inflates erectile tissue inside one side of your nose.",
+  "But here's the trick: switching airflow every few hours prevents your nasal lining from drying out.",
+  "It also sharpens smell, because certain scents absorb better in slow moving air."
+ ],
+ "subject": "body",
+ "why_views": "Body topics generate 1.44x higher views on our channel.",
+ "facts": [
+  {
+   "claim": "During the nasal cycle, congestion alternates between sides so 1 nostril rests while the other breathes.",
+   "source": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5153200/"
+  }
+ ],
+ "story": {
+  "setup": 0,
+  "problem": 0,
+  "build_up": [
+   1
+  ],
+  "key_action": 2,
+  "reveal": 2,
+  "number": 0,
+  "payoff": 3,
+  "loop": true
+ },
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "Why swell 1 nostril shut?"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "Tissue inflates inside nose"
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "Switching prevents drying out"
+  }
+ ],
+ "draw": {
+  "theme": "lab",
+  "hook": {
+   "emoji": "👃",
+   "question": "WHY DO NOSTRILS SWELL?"
+  },
+  "middle": {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "💨",
+     "label": "SWITCH AIRFLOW"
+    },
+    {
+     "emoji": "👃",
+     "label": "PREVENT DRYING"
+    }
+   ]
+  },
+  "payoff": {
+   "emoji": "✨",
+   "answer": "SHARPENS SENSE OF SMELL"
+  }
+ },
+ "stage_error": "ValueError: g_stage: scene 1: the narration says an action the picture doesn't act out (owner: what we say is what the animation does): 'inflates' in \"Your nervous system inflates erectile tissue inside one side of your nose.\"",
+ "stage_tries": 1
+}

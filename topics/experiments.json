@@ -1,6 +1,6 @@
 {
- "updated": "2027-01-02 00:37Z",
- "scored_shorts": 59,
+ "updated": "2027-01-02 02:53Z",
+ "scored_shorts": 58,
  "alarm": {
   "state": "ALARM: views down",
   "median_last7": 258,
@@ -23,7 +23,7 @@
   "length": {
    "short": {
     "n": 1,
-    "median": 0.447,
+    "median": 0.438,
     "status": "testing"
    },
    "medium": {
@@ -56,18 +56,18 @@
   },
   "title": {
    "why": {
-    "n": 44,
-    "median": 1.214,
+    "n": 43,
+    "median": 1.246,
     "status": "best"
    },
    "how": {
     "n": 13,
     "median": 0.741,
-    "status": "live"
+    "status": "retired"
    },
    "do you know": {
     "n": 1,
-    "median": 0.447,
+    "median": 0.438,
     "status": "testing"
    },
    "what if": {
@@ -89,7 +89,7 @@
    },
    "animals": {
     "n": 10,
-    "median": 0.736,
+    "median": 0.677,
     "status": "retired"
    },
    "space": {
@@ -103,8 +103,8 @@
     "status": "live"
    },
    "body": {
-    "n": 11,
-    "median": 1.246,
+    "n": 10,
+    "median": 1.373,
     "status": "live"
    },
    "history": {
@@ -124,7 +124,7 @@
    },
    "everyday things": {
     "n": 6,
-    "median": 1.21,
+    "median": 1.205,
     "status": "live"
    },
    "ships": {
@@ -158,7 +158,7 @@
  },
  "next": [
   {
-   "short": 22,
+   "short": 23,
    "test_factor": null,
    "want": {
     "length": "medium",
@@ -168,7 +168,7 @@
    }
   },
   {
-   "short": 23,
+   "short": 24,
    "test_factor": null,
    "want": {
     "length": "medium",
@@ -179,7 +179,7 @@
   }
  ],
  "picked": [
-  "short-traffic-cone-orange",
-  "short-sea-cucumber-shield"
+  "short-spanish-ribbed-newt-ribs",
+  "short-fulmar-chick-oil-spray"
  ]
 }

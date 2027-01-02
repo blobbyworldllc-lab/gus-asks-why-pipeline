@@ -1,0 +1,82 @@
+{
+ "title": "Why does this newt push 8 ribs out of its body?",
+ "description": "Why does this newt push 8 ribs out of its body?\nNew why, every day. #Shorts #ScienceFacts",
+ "tags": [
+  "why",
+  "science facts",
+  "weird animal defense"
+ ],
+ "lines": [
+  "Why does the Spanish ribbed newt push 8 sharp ribs through its skin when attacked?",
+  "How? It swings its ribs forward until the bones puncture its own sides.",
+  "But here's the trick: the sharp rib tips get coated in poison as they break through.",
+  "The predator gets a mouth full of venomous spikes, so it drops the newt immediately."
+ ],
+ "subject": "weird animal defenses",
+ "why_views": "Viewers love extreme animal defenses, and 'this' titles get 1.88x views.",
+ "facts": [
+  {
+   "claim": "The Spanish ribbed newt pushes 8 or more sharp ribs through its skin to create venomous defense spikes when threatened.",
+   "source": "https://www.sciencedaily.com/releases/2009/08/090821171810.htm"
+  }
+ ],
+ "story": {
+  "setup": 0,
+  "problem": 0,
+  "build_up": [
+   1
+  ],
+  "key_action": 2,
+  "reveal": 2,
+  "number": 0,
+  "payoff": 3,
+  "loop": true
+ },
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "Why push 8 ribs out?"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "Ribs swing forward"
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "Ribs puncture skin"
+  }
+ ],
+ "draw": {
+  "theme": "ocean",
+  "hook": {
+   "emoji": "🦎",
+   "question": "WHY DO RIBS PIERCE SKIN?"
+  },
+  "middle": {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "🦴",
+     "label": "SWING RIBS FORWARD"
+    },
+    {
+     "emoji": "🧪",
+     "label": "COAT IN POISON"
+    }
+   ]
+  },
+  "payoff": {
+   "emoji": "💥",
+   "answer": "PREDATOR DROPS NEWT"
+  }
+ },
+ "stage_error": "ValueError: g_stage: scene 3: the narration says an action the picture doesn't act out (owner: what we say is what the animation does): 'drops' in \"The predator gets a mouth full of venomous spikes, so it drops the newt immediately.\"",
+ "stage_tries": 1,
+ "narrator": {
+  "tts": "kokoro",
+  "voice": "af_heart"
+ }
+}

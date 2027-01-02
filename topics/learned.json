@@ -1,12 +1,12 @@
 {
- "updated": "2027-01-02 02:43Z",
- "shorts": 58,
+ "updated": "2027-01-02 02:51Z",
+ "shorts": 57,
  "passed_first_test": 19,
  "effects": {
   "title": {
    "why": {
-    "n": 43,
-    "effect": 0.073,
+    "n": 42,
+    "effect": 0.077,
     "x_views": 1.05,
     "passed_first_test": 16,
     "median_kept_3s": null,
@@ -14,8 +14,8 @@
    },
    "how": {
     "n": 13,
-    "effect": -0.34,
-    "x_views": 0.79,
+    "effect": -0.397,
+    "x_views": 0.76,
     "passed_first_test": 3,
     "median_kept_3s": null,
     "verdict": "neutral"
@@ -30,7 +30,7 @@
    },
    "do you know": {
     "n": 1,
-    "effect": -0.387,
+    "effect": -0.397,
     "x_views": 0.76,
     "passed_first_test": 0,
     "median_kept_3s": null,
@@ -47,9 +47,9 @@
     "verdict": "neutral"
    },
    "sentence case": {
-    "n": 54,
-    "effect": -0.124,
-    "x_views": 0.92,
+    "n": 53,
+    "effect": -0.141,
+    "x_views": 0.91,
     "passed_first_test": 19,
     "median_kept_3s": null,
     "verdict": "neutral"
@@ -57,17 +57,17 @@
   },
   "this_in_title": {
    "names it": {
-    "n": 54,
-    "effect": -0.214,
-    "x_views": 0.86,
+    "n": 53,
+    "effect": -0.23,
+    "x_views": 0.85,
     "passed_first_test": 16,
     "median_kept_3s": null,
     "verdict": "neutral"
    },
    "says 'this'": {
     "n": 4,
-    "effect": 0.93,
-    "x_views": 1.91,
+    "effect": 0.913,
+    "x_views": 1.88,
     "passed_first_test": 3,
     "median_kept_3s": null,
     "verdict": "favor"
@@ -75,9 +75,9 @@
   },
   "number_in_title": {
    "no number": {
-    "n": 56,
-    "effect": -0.045,
-    "x_views": 0.97,
+    "n": 55,
+    "effect": -0.06,
+    "x_views": 0.96,
     "passed_first_test": 19,
     "median_kept_3s": null,
     "verdict": "neutral"
@@ -93,8 +93,8 @@
   },
   "title_length": {
    "short title (<=45)": {
-    "n": 26,
-    "effect": -0.251,
+    "n": 25,
+    "effect": -0.245,
     "x_views": 0.84,
     "passed_first_test": 8,
     "median_kept_3s": null,
@@ -102,8 +102,8 @@
    },
    "long title (>45)": {
     "n": 32,
-    "effect": 0.019,
-    "x_views": 1.01,
+    "effect": -0.016,
+    "x_views": 0.99,
     "passed_first_test": 11,
     "median_kept_3s": null,
     "verdict": "neutral"
@@ -112,16 +112,16 @@
   "family": {
    "animal_extreme": {
     "n": 9,
-    "effect": 0.054,
-    "x_views": 1.04,
+    "effect": 0.041,
+    "x_views": 1.03,
     "passed_first_test": 5,
     "median_kept_3s": null,
     "verdict": "neutral"
    },
    "animal_other": {
     "n": 10,
-    "effect": -0.195,
-    "x_views": 0.87,
+    "effect": -0.265,
+    "x_views": 0.83,
     "passed_first_test": 1,
     "median_kept_3s": null,
     "verdict": "neutral"
@@ -135,17 +135,17 @@
     "verdict": "neutral"
    },
    "body": {
-    "n": 14,
-    "effect": 0.459,
-    "x_views": 1.37,
+    "n": 13,
+    "effect": 0.529,
+    "x_views": 1.44,
     "passed_first_test": 4,
     "median_kept_3s": null,
-    "verdict": "neutral"
+    "verdict": "favor"
    },
    "weather_space": {
     "n": 9,
-    "effect": -0.684,
-    "x_views": 0.62,
+    "effect": -0.719,
+    "x_views": 0.61,
     "passed_first_test": 1,
     "median_kept_3s": null,
     "verdict": "neutral"
@@ -170,8 +170,8 @@
   "topic": {
    "weird animal defenses": {
     "n": 9,
-    "effect": 0.617,
-    "x_views": 1.53,
+    "effect": 0.604,
+    "x_views": 1.52,
     "passed_first_test": 5,
     "median_kept_3s": null,
     "verdict": "favor"
@@ -186,16 +186,16 @@
    },
    "animals": {
     "n": 10,
-    "effect": -0.711,
-    "x_views": 0.61,
+    "effect": -0.781,
+    "x_views": 0.58,
     "passed_first_test": 1,
     "median_kept_3s": null,
     "verdict": "neutral"
    },
    "everyday things": {
     "n": 6,
-    "effect": 0.345,
-    "x_views": 1.27,
+    "effect": 0.293,
+    "x_views": 1.23,
     "passed_first_test": 2,
     "median_kept_3s": null,
     "verdict": "neutral"
@@ -210,16 +210,16 @@
    },
    "food": {
     "n": 3,
-    "effect": -0.333,
+    "effect": -0.339,
     "x_views": 0.79,
     "passed_first_test": 1,
     "median_kept_3s": null,
     "verdict": "neutral"
    },
    "body": {
-    "n": 11,
-    "effect": 0.341,
-    "x_views": 1.27,
+    "n": 10,
+    "effect": 0.423,
+    "x_views": 1.34,
     "passed_first_test": 3,
     "median_kept_3s": null,
     "verdict": "neutral"
@@ -267,9 +267,9 @@
   },
   "format": {
    "drawn Short": {
-    "n": 56,
-    "effect": -0.091,
-    "x_views": 0.94,
+    "n": 55,
+    "effect": -0.106,
+    "x_views": 0.93,
     "passed_first_test": 19,
     "median_kept_3s": null,
     "verdict": "neutral"
@@ -294,15 +294,15 @@
    },
    "medium": {
     "n": 9,
-    "effect": 0.434,
-    "x_views": 1.35,
+    "effect": 0.421,
+    "x_views": 1.34,
     "passed_first_test": 4,
     "median_kept_3s": null,
     "verdict": "neutral"
    },
    "short": {
     "n": 1,
-    "effect": -0.387,
+    "effect": -0.397,
     "x_views": 0.76,
     "passed_first_test": 0,
     "median_kept_3s": null,
@@ -328,8 +328,8 @@
    },
    "do you know question": {
     "n": 11,
-    "effect": 0.217,
-    "x_views": 1.16,
+    "effect": 0.204,
+    "x_views": 1.15,
     "passed_first_test": 5,
     "median_kept_3s": null,
     "verdict": "neutral"
@@ -338,7 +338,7 @@
   "slot": {
    "18:30": {
     "n": 10,
-    "effect": -0.306,
+    "effect": -0.312,
     "x_views": 0.81,
     "passed_first_test": 3,
     "median_kept_3s": null,
@@ -346,7 +346,7 @@
    },
    "12:00": {
     "n": 8,
-    "effect": 0.256,
+    "effect": 0.246,
     "x_views": 1.19,
     "passed_first_test": 2,
     "median_kept_3s": null,
@@ -362,7 +362,7 @@
  "stall": {
   "tiers": {
    "small pool": 17,
-   "feed test failed": 23,
+   "feed test failed": 22,
    "first-pool ceiling": 19
   },
   "median_share_48h": 0.997,
@@ -416,27 +416,27 @@
    "id": "EpV-XwlsdRo",
    "title": "How do water bears survive extreme conditions?",
    "views": 17,
-   "rel_views": 0.333
+   "rel_views": 0.27
   },
   {
    "id": "vJWe9-y1rmU",
    "title": "How does a shrimp punch as fast as a bullet?",
    "views": 19,
-   "rel_views": 0.396
+   "rel_views": 0.384
   },
   {
    "id": "9LuJ-AjdzHY",
    "title": "Do you know why popcorn pops?",
    "views": 21,
-   "rel_views": 0.447
+   "rel_views": 0.438
   },
   {
-   "id": "Zx2-y9X8Bt8",
-   "title": "Why reading in a car makes you sick",
-   "views": 23,
-   "rel_views": 0.479
+   "id": "Ygl1bC7zkww",
+   "title": "Why do golf balls have dimples instead of being smooth?",
+   "views": 26,
+   "rel_views": 0.133
   }
  ],
- "retention": "not pulled",
- "writer_hint": "Our own viewers reward: a title that says 'this' (1.91x views, 4 Shorts); 'weird animal defenses' topics (1.53x views, 9 Shorts). Lean into these."
+ "retention": "blocked: channel key lacks yt-analytics.readonly (owner: one sign-in, shorts/connect_channel.py)",
+ "writer_hint": "Our own viewers reward: a title that says 'this' (1.88x views, 4 Shorts); 'body' topics (1.44x views, 13 Shorts); 'weird animal defenses' topics (1.52x views, 9 Shorts). Lean into these."
 }

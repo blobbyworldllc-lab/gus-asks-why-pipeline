@@ -1,0 +1,183 @@
+{
+ "title": "Why does a fulmar chick shoot oil 2 meters?",
+ "description": "Why does a fulmar chick shoot oil 2 meters?\nNew why, every day. #Shorts #ScienceFacts",
+ "tags": [
+  "why",
+  "science facts",
+  "weird animal defense"
+ ],
+ "lines": [
+  "Why does a northern fulmar chick shoot stomach oil 2 meters across its nest at intruders?",
+  "How? It stores rich stomach oil from digested fish inside its proventriculus organ.",
+  "But when a predator approaches, the chick vomits the foul liquid directly at the attacker.",
+  "The sticky oil ruins the predator's feather insulation, so the intruder retreats to clean itself."
+ ],
+ "subject": "weird animal defenses",
+ "why_views": "Weird animal defense topics yield 1.52x higher views.",
+ "facts": [
+  {
+   "claim": "Northern fulmar chicks can shoot foul stomach oil up to 2 meters away to protect their nests.",
+   "source": "https://www.britannica.com/animal/fulmar"
+  }
+ ],
+ "story": {
+  "setup": 0,
+  "problem": 0,
+  "build_up": [
+   1
+  ],
+  "key_action": 2,
+  "reveal": 2,
+  "number": 0,
+  "payoff": 3,
+  "loop": true
+ },
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "Why shoot oil 2 meters?"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "Stomach stores fish oil"
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "Chick vomits at attacker"
+  }
+ ],
+ "draw": {
+  "theme": "ocean",
+  "hook": {
+   "emoji": "🐥",
+   "question": "WHY DO CHICKS SPRAY OIL?"
+  },
+  "middle": {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "🐟",
+     "label": "STORE STOMACH OIL"
+    },
+    {
+     "emoji": "🤮",
+     "label": "VOMIT AT ATTACKER"
+    }
+   ]
+  },
+  "payoff": {
+   "emoji": "🪶",
+   "answer": "RUINS FEATHER INSULATION"
+  }
+ },
+ "stage": {
+  "theme": "ocean",
+  "acting": true,
+  "hook": {
+   "beats": [
+    {
+     "do": "enter",
+     "id": "hero",
+     "emoji": "🐥",
+     "x": 500,
+     "y": 860,
+     "size": 360,
+     "at": 0
+    },
+    {
+     "do": "tag",
+     "id": "hero",
+     "text": "Intruder",
+     "at": 0.4
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "wave",
+     "at": 1.2
+    }
+   ]
+  },
+  "middle": {
+   "beats": [
+    {
+     "do": "move",
+     "id": "hero",
+     "x": 420,
+     "y": 860,
+     "at": 0.6
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "think",
+     "at": 2.0
+    }
+   ]
+  },
+  "middle2": {
+   "beats": [
+    {
+     "do": "move",
+     "id": "hero",
+     "x": 580,
+     "y": 860,
+     "at": 0.6
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "cheer",
+     "at": 2.0
+    },
+    {
+     "do": "lunge",
+     "id": "hero",
+     "to": "hero",
+     "at": 1.0
+    }
+   ]
+  },
+  "payoff": {
+   "beats": [
+    {
+     "do": "note",
+     "text": "THE STICKY",
+     "x": 540,
+     "y": 500,
+     "max_w": 460,
+     "size": 66,
+     "style": "answer",
+     "at": 0.5
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "cheer",
+     "at": 0.8
+    },
+    {
+     "do": "exit",
+     "id": "hero",
+     "at": 4.0
+    },
+    {
+     "do": "enter",
+     "id": "hero",
+     "emoji": "🐥",
+     "x": 500,
+     "y": 860,
+     "size": 360,
+     "at": 4.6
+    }
+   ]
+  }
+ },
+ "narrator": {
+  "tts": "kokoro",
+  "voice": "af_heart"
+ }
+}

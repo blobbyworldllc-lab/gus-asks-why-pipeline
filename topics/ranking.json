@@ -1,5 +1,5 @@
 {
- "checked": "2027-01-02 00:34Z",
+ "checked": "2027-01-02 02:51Z",
  "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
  "method": "views vs Shorts posted within 4 days x avg % watched vs channel median; winner 2+ Shorts and score >= 1.2, loser 3+ and < 0.75",
  "subjects": {
@@ -14,7 +14,7 @@
   },
   "animals": {
    "n": 10,
-   "score": 0.74,
+   "score": 0.68,
    "status": "loser",
    "weight": 0,
    "views": 2250,
@@ -40,11 +40,11 @@
    "best": "How do microwave ovens heat food without getting hot?"
   },
   "body": {
-   "n": 11,
-   "score": 1.25,
+   "n": 10,
+   "score": 1.37,
    "status": "winner",
    "weight": 3,
-   "views": 3942,
+   "views": 3919,
    "avg_view_pct": null,
    "best": "Why doesn't your stomach acid digest your own stomach?"
   },
@@ -117,9 +117,9 @@
    "title": "Why does this beetle shoot boiling spray from its bottom?",
    "subject": "weird animal defenses",
    "views": 377,
-   "rel_views": 8.976,
+   "rel_views": 8.378,
    "rel_retention": 1.0,
-   "score": 8.976
+   "score": 8.378
   },
   "SRxQWBusEqw": {
    "title": "Why does the sea cucumber shoot out its own guts?",
@@ -149,9 +149,9 @@
    "title": "Why can't quicksand actually pull you all the way under?",
    "subject": "everyday things",
    "views": 212,
-   "rel_views": 4.24,
+   "rel_views": 4.157,
    "rel_retention": 1.0,
-   "score": 4.24
+   "score": 4.157
   },
   "T3sCbR8JEUI": {
    "title": "Why do we say hello when we answer the phone?",
@@ -165,9 +165,9 @@
    "title": "Why do your feet get pins and needles when they fall asleep?",
    "subject": "body",
    "views": 193,
-   "rel_views": 3.86,
+   "rel_views": 3.784,
    "rel_retention": 1.0,
-   "score": 3.86
+   "score": 3.784
   },
   "3yTIEbtz1Ug": {
    "title": "Why do airplane windows have a tiny hole?",
@@ -205,9 +205,9 @@
    "title": "Why do people get carsick when reading?",
    "subject": "body",
    "views": 126,
-   "rel_views": 2.52,
+   "rel_views": 2.471,
    "rel_retention": 1.0,
-   "score": 2.52
+   "score": 2.471
   },
   "lLj7BxSnIoM": {
    "title": "Why Do Sharks Give Up On The Hagfish?",
@@ -221,9 +221,9 @@
    "title": "Why do you suddenly twitch and feel like you're falling asleep?",
    "subject": "body",
    "views": 92,
-   "rel_views": 1.957,
+   "rel_views": 1.917,
    "rel_retention": 1.0,
-   "score": 1.957
+   "score": 1.917
   },
   "xFPOeJ-kFv4": {
    "title": "Why is lightning always shaped like a jagged zig-zag?",
@@ -245,9 +245,9 @@
    "title": "Why do you shiver when you have a high fever?",
    "subject": "body",
    "views": 75,
-   "rel_views": 1.531,
+   "rel_views": 1.5,
    "rel_retention": 1.0,
-   "score": 1.531
+   "score": 1.5
   },
   "QP5IQKfpfqM": {
    "title": "How Does an Electric Eel Knock Out Fish Without Touching?",
@@ -321,14 +321,6 @@
    "rel_retention": 1.0,
    "score": 1.155
   },
-  "x3BPd_2Kous": {
-   "title": "Why does the star-nosed mole have a star on its face?",
-   "subject": "animals",
-   "views": 51,
-   "rel_views": 1.109,
-   "rel_retention": 1.0,
-   "score": 1.109
-  },
   "AQsK47D1n6U": {
    "title": "Why is every North Carolina lighthouse dressed differently?",
    "subject": "ships",
@@ -336,6 +328,14 @@
    "rel_views": 1.103,
    "rel_retention": 1.0,
    "score": 1.103
+  },
+  "x3BPd_2Kous": {
+   "title": "Why does the star-nosed mole have a star on its face?",
+   "subject": "animals",
+   "views": 51,
+   "rel_views": 1.085,
+   "rel_retention": 1.0,
+   "score": 1.085
   },
   "xheBrI1Drj0": {
    "title": "How do microwave ovens heat food without getting hot?",
@@ -361,14 +361,6 @@
    "rel_retention": 1.0,
    "score": 1.064
   },
-  "xwsW6rt5qZ4": {
-   "title": "Why do tiny paper cuts hurt so much worse than bigger cuts?",
-   "subject": "body",
-   "views": 48,
-   "rel_views": 1.011,
-   "rel_retention": 1.0,
-   "score": 1.011
-  },
   "Wg6L4_L9MXI": {
    "title": "Why do we yawn when we see someone else yawn?",
    "subject": "body",
@@ -377,13 +369,21 @@
    "rel_retention": 1.0,
    "score": 1.002
   },
+  "xwsW6rt5qZ4": {
+   "title": "Why do tiny paper cuts hurt so much worse than bigger cuts?",
+   "subject": "body",
+   "views": 48,
+   "rel_views": 0.98,
+   "rel_retention": 1.0,
+   "score": 0.98
+  },
   "dzSRdKjYo3A": {
    "title": "Why is fog glued to the ground instead of floating high?",
    "subject": "everyday things",
    "views": 42,
-   "rel_views": 0.875,
+   "rel_views": 0.866,
    "rel_retention": 1.0,
-   "score": 0.875
+   "score": 0.866
   },
   "bjNq-H98HO4": {
    "title": "How Does The Archerfish Hit Bugs 5 Feet Away?",
@@ -401,30 +401,6 @@
    "rel_retention": 1.0,
    "score": 0.741
   },
-  "r12whD5wVHw": {
-   "title": "How do fire ants weave themselves into floating living rafts?",
-   "subject": "animals",
-   "views": 46,
-   "rel_views": 0.73,
-   "rel_retention": 1.0,
-   "score": 0.73
-  },
-  "CQlrp0JCN3Q": {
-   "title": "Why do storm clouds turn dark gray before it rains?",
-   "subject": "everyday things",
-   "views": 44,
-   "rel_views": 0.698,
-   "rel_retention": 1.0,
-   "score": 0.698
-  },
-  "AzTMcMB3OzQ": {
-   "title": "How do wood frogs freeze solid and survive?",
-   "subject": "animals",
-   "views": 42,
-   "rel_views": 0.667,
-   "rel_retention": 1.0,
-   "score": 0.667
-  },
   "vQAb-xd4TDM": {
    "title": "Why does honey never go bad?",
    "subject": "food",
@@ -432,6 +408,30 @@
    "rel_views": 0.655,
    "rel_retention": 1.0,
    "score": 0.655
+  },
+  "r12whD5wVHw": {
+   "title": "How do fire ants weave themselves into floating living rafts?",
+   "subject": "animals",
+   "views": 46,
+   "rel_views": 0.613,
+   "rel_retention": 1.0,
+   "score": 0.613
+  },
+  "CQlrp0JCN3Q": {
+   "title": "Why do storm clouds turn dark gray before it rains?",
+   "subject": "everyday things",
+   "views": 44,
+   "rel_views": 0.587,
+   "rel_retention": 1.0,
+   "score": 0.587
+  },
+  "AzTMcMB3OzQ": {
+   "title": "How do wood frogs freeze solid and survive?",
+   "subject": "animals",
+   "views": 42,
+   "rel_views": 0.56,
+   "rel_retention": 1.0,
+   "score": 0.56
   },
   "T5_wVW3emI0": {
    "title": "Why Does an Octopus Squirt Ink?",
@@ -457,45 +457,37 @@
    "rel_retention": 1.0,
    "score": 0.525
   },
-  "Zx2-y9X8Bt8": {
-   "title": "Why reading in a car makes you sick",
-   "subject": "body",
-   "views": 23,
-   "rel_views": 0.479,
+  "9LuJ-AjdzHY": {
+   "title": "Do you know why popcorn pops?",
+   "subject": "food",
+   "views": 21,
+   "rel_views": 0.438,
    "rel_retention": 1.0,
-   "score": 0.479
-  },
-  "huvS9lK5cK8": {
-   "title": "Why do your ears pop on an airplane?",
-   "subject": "body",
-   "views": 30,
-   "rel_views": 0.476,
-   "rel_retention": 1.0,
-   "score": 0.476
+   "score": 0.438
   },
   "Go66_xuVxwY": {
    "title": "Why does it hail on hot summer days instead of during winter?",
    "subject": "everyday things",
    "views": 49,
-   "rel_views": 0.458,
+   "rel_views": 0.421,
    "rel_retention": 1.0,
-   "score": 0.458
+   "score": 0.421
   },
-  "9LuJ-AjdzHY": {
-   "title": "Do you know why popcorn pops?",
-   "subject": "food",
-   "views": 21,
-   "rel_views": 0.447,
+  "huvS9lK5cK8": {
+   "title": "Why do your ears pop on an airplane?",
+   "subject": "body",
+   "views": 30,
+   "rel_views": 0.4,
    "rel_retention": 1.0,
-   "score": 0.447
+   "score": 0.4
   },
   "vJWe9-y1rmU": {
    "title": "How does a shrimp punch as fast as a bullet?",
    "subject": "weird animal defenses",
    "views": 19,
-   "rel_views": 0.396,
+   "rel_views": 0.384,
    "rel_retention": 1.0,
-   "score": 0.396
+   "score": 0.384
   },
   "Ltx74vUPK8I": {
    "title": "How do rangers predict Old Faithful in Yellowstone?",
@@ -505,14 +497,6 @@
    "rel_retention": 1.0,
    "score": 0.37
   },
-  "EpV-XwlsdRo": {
-   "title": "How do water bears survive extreme conditions?",
-   "subject": "animals",
-   "views": 17,
-   "rel_views": 0.333,
-   "rel_retention": 1.0,
-   "score": 0.333
-  },
   "oa0qKe7ZiRA": {
    "title": "Why does the pufferfish blow up like a balloon?",
    "subject": "other",
@@ -520,6 +504,14 @@
    "rel_views": 0.301,
    "rel_retention": 1.0,
    "score": 0.301
+  },
+  "EpV-XwlsdRo": {
+   "title": "How do water bears survive extreme conditions?",
+   "subject": "animals",
+   "views": 17,
+   "rel_views": 0.27,
+   "rel_retention": 1.0,
+   "score": 0.27
   },
   "RYd40FrWInQ": {
    "title": "How do ancient trees in Petrified Forest turn into solid rock?",
