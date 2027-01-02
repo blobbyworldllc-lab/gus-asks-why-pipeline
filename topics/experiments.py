@@ -188,7 +188,12 @@ def writer_hint() -> str:
 def match(spec: dict, want: dict) -> int:
     f = features(spec)
     weight = {"topic": 3, "length": 2, "hook": 2, "title": 1}
-    return sum(w for k, w in weight.items() if f.get(k) == want.get(k))
+    base = sum(w for k, w in weight.items() if f.get(k) == want.get(k))
+    try:   # what our own numbers reward or skip (topics/learn.py): favored scripts post first
+        import learn
+        return base + learn.bonus(spec)
+    except Exception:                                          # noqa: BLE001
+        return base
 
 
 def apply(targets: list[dict]) -> list[str]:

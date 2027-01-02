@@ -1,0 +1,89 @@
+"""Free open-source fact finder (owner 2027-01-02: "interesting fact finders like encyclopedia, whatever open
+sources are available"). Offline: the MediaWiki API is faked."""
+import datetime as dt
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "topics"))
+import factfinder  # noqa: E402
+
+DYK = """== 1 January 2027 ==
+* ... that the '''[[Texas horned lizard]]''' (pictured) can squirt blood from its eyes up to 5 feet to scare coyotes?
+* ... that '''[[John Smith (footballer)|John Smith]]''' scored in 1923?
+* ... that the '''[[Pistol shrimp]]''' snaps its claw so fast it makes a bubble hotter than 4,000 degrees?
+"""
+UNUSUAL = """{| class="wikitable"
+|-
+| [[Boiling River]]
+| A river in Peru hot enough to cook small animals that fall in.
+|}"""
+ARTICLES = {
+    "Texas horned lizard": {"extract": "The Texas horned lizard can squirt a stream of blood from its eyes, reaching "
+                            "up to 5 feet, to scare predators such as coyotes and dogs.",
+                            "extlinks": [{"url": "https://en.wikipedia.org/wiki/X"}, {"url": "https://www.nps.gov/lizard"}]},
+    "Pistol shrimp": {"extract": "The pistol shrimp snaps its claw, making a bubble; it collapses with a flash.",
+                      "extlinks": [{"url": "https://www.nature.com/shrimp"}]},        # 4,000 is not in the article
+    "Boiling River": {"extract": "The Boiling River in Peru is hot enough to cook small animals that fall in it.",
+                      "extlinks": []},                                             # no outside reference
+}
+
+
+def fake(params):
+    if params["action"] == "parse":
+        page = params["page"]
+        if page == factfinder.DYK_PAGE:
+            return {"parse": {"wikitext": DYK}}
+        if page == factfinder.UNUSUAL_PAGE:
+            return {"parse": {"wikitext": UNUSUAL}}
+        raise RuntimeError("missingtitle")
+    a = ARTICLES.get(params["titles"])
+    return {"query": {"pages": [dict(a, title=params["titles"]) if a else {"missing": True}]}}
+
+
+def test_parse_dyk_and_unusual():
+    hooks = factfinder.parse_dyk(DYK)
+    assert hooks[0]["article"] == "Texas horned lizard" and hooks[0]["hook"].startswith("the Texas horned lizard can")
+    assert "(pictured)" not in hooks[0]["hook"] and hooks[1]["article"] == "John Smith (footballer)"
+    u = factfinder.parse_unusual(UNUSUAL)
+    assert u == [{"hook": "A river in Peru hot enough to cook small animals that fall in.", "article": "Boiling River",
+                  "found_in": "Wikipedia Unusual articles"}]
+
+
+def test_verify_needs_the_article_to_agree_and_an_outside_reference():
+    lizard, _, shrimp = factfinder.parse_dyk(DYK)
+    v = factfinder.verify(lizard, fake)
+    assert v["source"] == "https://www.nps.gov/lizard" and v["url"].endswith("Texas_horned_lizard")
+    assert factfinder.verify(shrimp, fake) is None                # its number is not in the article
+    river = factfinder.parse_unusual(UNUSUAL)[0]
+    assert factfinder.verify(river, fake) is None                 # no outside reference
+
+
+def test_rank_keeps_channel_topics_drops_avoided_and_copies():
+    c = [{"hook": "the Texas horned lizard can squirt blood from its eyes up to 5 feet?", "article": "Texas horned lizard"},
+         {"hook": "John Smith scored in 1923?", "article": "John Smith"},
+         {"hook": "storm clouds turn dark because they are thick?", "article": "Cumulonimbus"}]
+    learned = {"effects": {"family": {"weather_space": {"verdict": "avoid", "x_views": 0.4}},
+                           "topic": {"weird animal defenses": {"verdict": "favor", "x_views": 1.5}}}}
+    r = factfinder.rank_candidates(c, learned, known=[])
+    assert [x["article"] for x in r] == ["Texas horned lizard"] and r[0]["subject"] == "weird animal defenses"
+    posted = [{"topic": "horned-lizard-blood", "title": "Why does this horned lizard squirt blood from its eyes?",
+               "status": "posted", "date": "2026-12-25", "video_id": "ZNjbeBJUEtM", "redo": ""}]
+    assert factfinder.rank_candidates(c, learned, known=posted) == []
+
+
+def test_run_end_to_end_offline_and_hint(tmp_path, monkeypatch):
+    monkeypatch.setattr(factfinder, "OUT", tmp_path / "fact_candidates.json")
+    out = factfinder.run(dt.date(2027, 1, 2), fetch=fake, known=[])
+    assert out["found"] == 4 and out["verified"] == 1 and out["pages"] == [factfinder.DYK_PAGE, factfinder.UNUSUAL_PAGE]
+    again = factfinder.run(dt.date(2027, 1, 2), fetch=fake, known=[])
+    assert again["newly_checked"] == 3                            # the verified hook is cached, not fetched again
+    hint = factfinder.writer_hint(json.loads((tmp_path / "fact_candidates.json").read_text()))
+    assert "horned lizard" in hint and "https://www.nps.gov/lizard" in hint
+
+
+def test_archives_are_the_last_three_months():
+    assert factfinder.months(dt.date(2027, 1, 2)) == ["Wikipedia:Recent additions/2026/December",
+                                                      "Wikipedia:Recent additions/2026/November",
+                                                      "Wikipedia:Recent additions/2026/October"]

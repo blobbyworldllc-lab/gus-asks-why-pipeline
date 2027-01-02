@@ -12,6 +12,7 @@ import datetime as dt, json, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "topics"))
 OUT = ROOT / "topics" / "stats.json"
 DAILY = ROOT / "topics" / "stats_daily.json"
 ANALYTICS_SCOPE = "https://www.googleapis.com/auth/yt-analytics.readonly"
@@ -66,13 +67,20 @@ def main() -> int:
             break
     vids = {}
     for k in range(0, len(ids), 50):
-        r = yt.videos().list(part="snippet,statistics,status", id=",".join(ids[k:k + 50])).execute()
+        r = yt.videos().list(part="snippet,statistics,status,contentDetails", id=",".join(ids[k:k + 50])).execute()
         for v in r["items"]:
             s = v.get("statistics", {})
             vids[v["id"]] = {"title": v["snippet"]["title"], "published": v["snippet"]["publishedAt"][:10],
                              "privacy": v["status"]["privacyStatus"], "views": int(s.get("viewCount", 0)),
                              "description": v["snippet"].get("description", "")[:600],   # for the duplicate check
                              "likes": int(s.get("likeCount", 0)), "comments": int(s.get("commentCount", 0))}
+            try:   # length, so a drop-off second can be tied to its script line (topics/analytics.py)
+                import analytics
+                d = analytics.parse_duration((v.get("contentDetails") or {}).get("duration"))
+                if d:
+                    vids[v["id"]]["duration_s"] = d
+            except Exception:                                  # noqa: BLE001
+                pass
     start = min([v["published"] for v in vids.values()] or [dt.date.today().isoformat()])
     ret, status = retention(creds, start)
     for vid, extra in ret.items():
@@ -94,6 +102,12 @@ def main() -> int:
                                      "views": sum(v["views"] for v in pub),
                                      "median_view_pct": pcts[len(pcts) // 2] if pcts else None}
     DAILY.write_text(json.dumps(dict(sorted(daily.items())), indent=1) + "\n")
+    try:   # growth curve of every video and, with the analytics key, retention curves and drop-offs
+        import analytics
+        analytics.save(analytics.HIST, analytics.record(json.loads(OUT.read_text()), analytics.load(analytics.HIST, None)))
+        status += " | deep: " + analytics.deep(creds, vids)
+    except Exception as e:                                     # noqa: BLE001 never blocks the day's Shorts
+        print(f"analytics skipped: {e}")
     print(f"stats: {len(vids)} videos, retention {status}")
     return 0
 

@@ -1,0 +1,442 @@
+{
+ "updated": "2027-01-02 02:43Z",
+ "shorts": 58,
+ "passed_first_test": 19,
+ "effects": {
+  "title": {
+   "why": {
+    "n": 43,
+    "effect": 0.073,
+    "x_views": 1.05,
+    "passed_first_test": 16,
+    "median_kept_3s": null,
+    "verdict": "neutral"
+   },
+   "how": {
+    "n": 13,
+    "effect": -0.34,
+    "x_views": 0.79,
+    "passed_first_test": 3,
+    "median_kept_3s": null,
+    "verdict": "neutral"
+   },
+   "what if": {
+    "n": 1,
+    "effect": -1.132,
+    "x_views": 0.46,
+    "passed_first_test": 0,
+    "median_kept_3s": null,
+    "verdict": "neutral"
+   },
+   "do you know": {
+    "n": 1,
+    "effect": -0.387,
+    "x_views": 0.76,
+    "passed_first_test": 0,
+    "median_kept_3s": null,
+    "verdict": "neutral"
+   }
+  },
+  "title_case": {
+   "Title Case": {
+    "n": 4,
+    "effect": 0.097,
+    "x_views": 1.07,
+    "passed_first_test": 0,
+    "median_kept_3s": null,
+    "verdict": "neutral"
+   },
+   "sentence case": {
+    "n": 54,
+    "effect": -0.124,
+    "x_views": 0.92,
+    "passed_first_test": 19,
+    "median_kept_3s": null,
+    "verdict": "neutral"
+   }
+  },
+  "this_in_title": {
+   "names it": {
+    "n": 54,
+    "effect": -0.214,
+    "x_views": 0.86,
+    "passed_first_test": 16,
+    "median_kept_3s": null,
+    "verdict": "neutral"
+   },
+   "says 'this'": {
+    "n": 4,
+    "effect": 0.93,
+    "x_views": 1.91,
+    "passed_first_test": 3,
+    "median_kept_3s": null,
+    "verdict": "favor"
+   }
+  },
+  "number_in_title": {
+   "no number": {
+    "n": 56,
+    "effect": -0.045,
+    "x_views": 0.97,
+    "passed_first_test": 19,
+    "median_kept_3s": null,
+    "verdict": "neutral"
+   },
+   "number": {
+    "n": 2,
+    "effect": -0.936,
+    "x_views": 0.52,
+    "passed_first_test": 0,
+    "median_kept_3s": null,
+    "verdict": "neutral"
+   }
+  },
+  "title_length": {
+   "short title (<=45)": {
+    "n": 26,
+    "effect": -0.251,
+    "x_views": 0.84,
+    "passed_first_test": 8,
+    "median_kept_3s": null,
+    "verdict": "neutral"
+   },
+   "long title (>45)": {
+    "n": 32,
+    "effect": 0.019,
+    "x_views": 1.01,
+    "passed_first_test": 11,
+    "median_kept_3s": null,
+    "verdict": "neutral"
+   }
+  },
+  "family": {
+   "animal_extreme": {
+    "n": 9,
+    "effect": 0.054,
+    "x_views": 1.04,
+    "passed_first_test": 5,
+    "median_kept_3s": null,
+    "verdict": "neutral"
+   },
+   "animal_other": {
+    "n": 10,
+    "effect": -0.195,
+    "x_views": 0.87,
+    "passed_first_test": 1,
+    "median_kept_3s": null,
+    "verdict": "neutral"
+   },
+   "other": {
+    "n": 9,
+    "effect": -0.202,
+    "x_views": 0.87,
+    "passed_first_test": 4,
+    "median_kept_3s": null,
+    "verdict": "neutral"
+   },
+   "body": {
+    "n": 14,
+    "effect": 0.459,
+    "x_views": 1.37,
+    "passed_first_test": 4,
+    "median_kept_3s": null,
+    "verdict": "neutral"
+   },
+   "weather_space": {
+    "n": 9,
+    "effect": -0.684,
+    "x_views": 0.62,
+    "passed_first_test": 1,
+    "median_kept_3s": null,
+    "verdict": "neutral"
+   },
+   "sea_ship": {
+    "n": 3,
+    "effect": 0.413,
+    "x_views": 1.33,
+    "passed_first_test": 3,
+    "median_kept_3s": null,
+    "verdict": "neutral"
+   },
+   "place": {
+    "n": 4,
+    "effect": -0.716,
+    "x_views": 0.61,
+    "passed_first_test": 1,
+    "median_kept_3s": null,
+    "verdict": "neutral"
+   }
+  },
+  "topic": {
+   "weird animal defenses": {
+    "n": 9,
+    "effect": 0.617,
+    "x_views": 1.53,
+    "passed_first_test": 5,
+    "median_kept_3s": null,
+    "verdict": "favor"
+   },
+   "other": {
+    "n": 2,
+    "effect": -0.279,
+    "x_views": 0.82,
+    "passed_first_test": 0,
+    "median_kept_3s": null,
+    "verdict": "neutral"
+   },
+   "animals": {
+    "n": 10,
+    "effect": -0.711,
+    "x_views": 0.61,
+    "passed_first_test": 1,
+    "median_kept_3s": null,
+    "verdict": "neutral"
+   },
+   "everyday things": {
+    "n": 6,
+    "effect": 0.345,
+    "x_views": 1.27,
+    "passed_first_test": 2,
+    "median_kept_3s": null,
+    "verdict": "neutral"
+   },
+   "history": {
+    "n": 1,
+    "effect": 0.662,
+    "x_views": 1.58,
+    "passed_first_test": 1,
+    "median_kept_3s": null,
+    "verdict": "neutral"
+   },
+   "food": {
+    "n": 3,
+    "effect": -0.333,
+    "x_views": 0.79,
+    "passed_first_test": 1,
+    "median_kept_3s": null,
+    "verdict": "neutral"
+   },
+   "body": {
+    "n": 11,
+    "effect": 0.341,
+    "x_views": 1.27,
+    "passed_first_test": 3,
+    "median_kept_3s": null,
+    "verdict": "neutral"
+   },
+   "what if": {
+    "n": 1,
+    "effect": -1.132,
+    "x_views": 0.46,
+    "passed_first_test": 0,
+    "median_kept_3s": null,
+    "verdict": "neutral"
+   },
+   "ships": {
+    "n": 3,
+    "effect": 0.413,
+    "x_views": 1.33,
+    "passed_first_test": 3,
+    "median_kept_3s": null,
+    "verdict": "neutral"
+   },
+   "places": {
+    "n": 5,
+    "effect": -0.601,
+    "x_views": 0.66,
+    "passed_first_test": 1,
+    "median_kept_3s": null,
+    "verdict": "neutral"
+   },
+   "space": {
+    "n": 4,
+    "effect": -0.486,
+    "x_views": 0.71,
+    "passed_first_test": 0,
+    "median_kept_3s": null,
+    "verdict": "neutral"
+   },
+   "inventions": {
+    "n": 3,
+    "effect": -0.515,
+    "x_views": 0.7,
+    "passed_first_test": 2,
+    "median_kept_3s": null,
+    "verdict": "neutral"
+   }
+  },
+  "format": {
+   "drawn Short": {
+    "n": 56,
+    "effect": -0.091,
+    "x_views": 0.94,
+    "passed_first_test": 19,
+    "median_kept_3s": null,
+    "verdict": "neutral"
+   },
+   "film cut": {
+    "n": 2,
+    "effect": -0.279,
+    "x_views": 0.82,
+    "passed_first_test": 0,
+    "median_kept_3s": null,
+    "verdict": "neutral"
+   }
+  },
+  "length": {
+   "long": {
+    "n": 8,
+    "effect": -0.472,
+    "x_views": 0.72,
+    "passed_first_test": 1,
+    "median_kept_3s": null,
+    "verdict": "neutral"
+   },
+   "medium": {
+    "n": 9,
+    "effect": 0.434,
+    "x_views": 1.35,
+    "passed_first_test": 4,
+    "median_kept_3s": null,
+    "verdict": "neutral"
+   },
+   "short": {
+    "n": 1,
+    "effect": -0.387,
+    "x_views": 0.76,
+    "passed_first_test": 0,
+    "median_kept_3s": null,
+    "verdict": "neutral"
+   }
+  },
+  "hook": {
+   "direct question": {
+    "n": 6,
+    "effect": -0.56,
+    "x_views": 0.68,
+    "passed_first_test": 0,
+    "median_kept_3s": null,
+    "verdict": "neutral"
+   },
+   "fact first, then question": {
+    "n": 1,
+    "effect": 0.183,
+    "x_views": 1.14,
+    "passed_first_test": 0,
+    "median_kept_3s": null,
+    "verdict": "neutral"
+   },
+   "do you know question": {
+    "n": 11,
+    "effect": 0.217,
+    "x_views": 1.16,
+    "passed_first_test": 5,
+    "median_kept_3s": null,
+    "verdict": "neutral"
+   }
+  },
+  "slot": {
+   "18:30": {
+    "n": 10,
+    "effect": -0.306,
+    "x_views": 0.81,
+    "passed_first_test": 3,
+    "median_kept_3s": null,
+    "verdict": "neutral"
+   },
+   "12:00": {
+    "n": 8,
+    "effect": 0.256,
+    "x_views": 1.19,
+    "passed_first_test": 2,
+    "median_kept_3s": null,
+    "verdict": "neutral"
+   }
+  }
+ },
+ "drop_off": {
+  "by_beat": {},
+  "worst_beat": null,
+  "median_kept_3s": null
+ },
+ "stall": {
+  "tiers": {
+   "small pool": 17,
+   "feed test failed": 23,
+   "first-pool ceiling": 19
+  },
+  "median_share_48h": 0.997,
+  "median_stall_day": 2.0,
+  "ceiling_range": [
+   943,
+   1397
+  ],
+  "still_growing": []
+ },
+ "best": [
+  {
+   "id": "tvnnZuHAZN4",
+   "title": "Why do sailors say port and starboard, not left and right?",
+   "views": 1397,
+   "rel_views": 1.376
+  },
+  {
+   "id": "34DJFvviHSw",
+   "title": "Why do wombats poop in cubes?",
+   "views": 1372,
+   "rel_views": 1.352
+  },
+  {
+   "id": "AQsK47D1n6U",
+   "title": "Why is every North Carolina lighthouse dressed differently?",
+   "views": 1353,
+   "rel_views": 1.103
+  },
+  {
+   "id": "ZNjbeBJUEtM",
+   "title": "Why does this lizard squirt blood from its eyes?",
+   "views": 1289,
+   "rel_views": 2.967
+  },
+  {
+   "id": "iSSsoSIFuog",
+   "title": "Why do your fingers wrinkle in water?",
+   "views": 1260,
+   "rel_views": 1.246
+  }
+ ],
+ "worst": [
+  {
+   "id": "1xDDqZ7FX9I",
+   "title": "Why do sloths climb all the way down to poop?",
+   "views": 5,
+   "rel_views": 0.006
+  },
+  {
+   "id": "EpV-XwlsdRo",
+   "title": "How do water bears survive extreme conditions?",
+   "views": 17,
+   "rel_views": 0.333
+  },
+  {
+   "id": "vJWe9-y1rmU",
+   "title": "How does a shrimp punch as fast as a bullet?",
+   "views": 19,
+   "rel_views": 0.396
+  },
+  {
+   "id": "9LuJ-AjdzHY",
+   "title": "Do you know why popcorn pops?",
+   "views": 21,
+   "rel_views": 0.447
+  },
+  {
+   "id": "Zx2-y9X8Bt8",
+   "title": "Why reading in a car makes you sick",
+   "views": 23,
+   "rel_views": 0.479
+  }
+ ],
+ "retention": "not pulled",
+ "writer_hint": "Our own viewers reward: a title that says 'this' (1.91x views, 4 Shorts); 'weird animal defenses' topics (1.53x views, 9 Shorts). Lean into these."
+}

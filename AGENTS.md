@@ -284,3 +284,25 @@ check all the existing videos. Make sure you're not posting duplicate ones."
   question, checked on YouTube and recorded in `inbox/done-private-<id>.json`. A film is never grouped with the
   Shorts of its chapters.
 
+
+## The analytics loop (owner 2027-01-02: "learning from the past videos, identifying which video stopped where with views ... getting monetizing value out of these channels is the goal")
+Runs in the daily job (`topics/refill.py`), free, no Claude:
+- `topics/stats.py` pulls every upload (now with its length) and `topics/analytics.py` adds a daily point to
+  `topics/view_history.json` (backfilled from every committed stats.json since 2026-12-17). `growth()` gives the day
+  each video stopped gaining views and its tier; as of 2027-01-02 every Short got 99.7% (median) of its views in 48
+  hours and no Short grew after day 2: 23 of 59 failed the feed's first test (under 150), 19 stopped at the first
+  pool's ceiling (943-1,397). Breaking that ceiling is the goal.
+- With the analytics permission on the channel key (owner's one sign-in, `shorts/connect_channel.py`),
+  `analytics.deep()` pulls each video's retention curve, % still watching at 3 s, the second most viewers leave and
+  the script line and story beat spoken then, traffic sources and watch minutes (`topics/retention.json`).
+- `topics/learn.py` scores every pattern (title opener, "this" in the title, Title Case, numbers, subject, family,
+  format, length, hook, slot, voice) against neighbours' views and writes `topics/LEARNED.md`. Its verdicts are
+  used, not just reported: `writer_hint()` in the writer's prompt, `refuse()` drops new scripts in a blocked pattern,
+  `bonus()` moves favored scripts up in `topics/experiments.py::match`, and the worst drop-off beat is named to the
+  writer.
+- `topics/factfinder.py` feeds the writer checked facts from Wikipedia's Did you know and Unusual articles (the
+  article must agree and cite an outside source, which becomes the script's fact source), deduplicated and ranked by
+  the learned results.
+- `topics/monetization.py` writes `topics/MONETIZATION.md`: subscribers, 90-day Shorts views and long-video watch
+  hours against the Partner Program thresholds (new applicants from 2027-02-01: 1,000 subscribers and 8,000 hours or
+  20M Shorts views; Fan Funding: 500 and 3,000 hours or 3M), the views a day each needs and the projected date.

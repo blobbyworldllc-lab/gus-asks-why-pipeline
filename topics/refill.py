@@ -201,6 +201,12 @@ def run(minimum, make, retry=True):
         hint = hint + "\n" if hint else ""
     except Exception:
         hint = ""
+    for mod in ("learn", "factfinder"):   # what our numbers reward (topics/learn.py), checked facts (topics/factfinder.py)
+        try:
+            extra = __import__(mod).writer_hint()
+            hint += extra + "\n" if extra else ""
+        except Exception as e:                                 # noqa: BLE001
+            print(f"{mod} hint skipped: {e}")
     prompt = f"""You write 20-second YouTube Shorts scripts for a general audience of curious teens and adults, channel "Gus Asks Why" (not a kids channel).
 Write {sum(want.values())} NEW scripts, exactly this many per subject (subjects ranked by what our viewers watch longest and most):
 {chr(10).join(f'- {c} x {fam[s]}' for s, c in want.items())}
@@ -241,6 +247,12 @@ Return JSON: {{"scripts":[{{"id":"short-kebab-case-id","title":"a direct Why/How
         if len(added) >= make or not sid or sid not in ok or sid in used or not 3 <= len(s.get("lines", [])) <= 5:
             continue
         why = duplicate_of(sid, s.get("title", ""), known, spec=s)
+        if not why:
+            try:   # a pattern our own results block (topics/learn.py)
+                import learn
+                why = learn.refuse(dict(s, lines=s.get("lines") or []))
+            except Exception:                                  # noqa: BLE001
+                why = ""
         if why:
             print(f"dropped {sid}: {why}"); continue
         spec = {"title": s["title"], "description": s["title"] + "\nNew why, every day. #Shorts #ScienceFacts",
@@ -295,6 +307,16 @@ if __name__ == "__main__":
         scorer_check.main()
     except (Exception, SystemExit) as e:
         print(f"scorer check skipped: {e}")
+    try:  # what the channel's numbers teach: stalls, drop-offs, patterns viewers reward or skip (topics/learn.py)
+        import learn
+        learn.main()
+    except (Exception, SystemExit) as e:
+        print(f"learning skipped: {e}")
+    try:  # checked surprising facts from open encyclopedias for the writer (topics/factfinder.py)
+        import factfinder
+        factfinder.run()
+    except (Exception, SystemExit) as e:
+        print(f"fact finder skipped: {e}")
     try:  # dead scripts out of the queue, so the writer refills when few can still post (topics/autopilot.py)
         import autopilot
         autopilot.prune()
@@ -359,3 +381,8 @@ if __name__ == "__main__":
         health.main()
     except (Exception, SystemExit) as e:
         print(f"health check skipped: {e}")
+    try:  # road to the Partner Program: thresholds, 90-day views, projected date (topics/MONETIZATION.md)
+        import monetization
+        monetization.main()
+    except (Exception, SystemExit) as e:
+        print(f"monetization tracker skipped: {e}")
