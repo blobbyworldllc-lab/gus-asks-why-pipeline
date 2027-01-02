@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02 06:01Z",
+ "updated": "2027-01-02 06:02Z",
  "shorts": 57,
  "passed_first_test": 19,
  "effects": {
@@ -10,6 +10,7 @@
     "x_views": 1.05,
     "passed_first_test": 16,
     "median_kept_3s": 0.946,
+    "median_pct_watched": 51.2,
     "verdict": "neutral"
    },
    "how": {
@@ -18,6 +19,7 @@
     "x_views": 0.76,
     "passed_first_test": 3,
     "median_kept_3s": 0.978,
+    "median_pct_watched": 42.2,
     "verdict": "neutral"
    },
    "what if": {
@@ -26,6 +28,7 @@
     "x_views": 0.46,
     "passed_first_test": 0,
     "median_kept_3s": null,
+    "median_pct_watched": 64.1,
     "verdict": "neutral"
    },
    "do you know": {
@@ -34,6 +37,7 @@
     "x_views": 0.76,
     "passed_first_test": 0,
     "median_kept_3s": null,
+    "median_pct_watched": 96.3,
     "verdict": "neutral"
    }
   },
@@ -44,6 +48,7 @@
     "x_views": 1.07,
     "passed_first_test": 0,
     "median_kept_3s": 0.885,
+    "median_pct_watched": 62.5,
     "verdict": "neutral"
    },
    "sentence case": {
@@ -52,6 +57,7 @@
     "x_views": 0.91,
     "passed_first_test": 19,
     "median_kept_3s": 0.954,
+    "median_pct_watched": 46.6,
     "verdict": "neutral"
    }
   },
@@ -62,6 +68,7 @@
     "x_views": 0.85,
     "passed_first_test": 16,
     "median_kept_3s": 0.96,
+    "median_pct_watched": 49.1,
     "verdict": "neutral"
    },
    "says 'this'": {
@@ -70,6 +77,7 @@
     "x_views": 1.88,
     "passed_first_test": 3,
     "median_kept_3s": 0.934,
+    "median_pct_watched": 46.5,
     "verdict": "favor"
    }
   },
@@ -80,6 +88,7 @@
     "x_views": 0.96,
     "passed_first_test": 19,
     "median_kept_3s": 0.948,
+    "median_pct_watched": 46.6,
     "verdict": "neutral"
    },
    "number": {
@@ -88,6 +97,7 @@
     "x_views": 0.52,
     "passed_first_test": 0,
     "median_kept_3s": null,
+    "median_pct_watched": 67.0,
     "verdict": "neutral"
    }
   },
@@ -98,6 +108,7 @@
     "x_views": 0.84,
     "passed_first_test": 8,
     "median_kept_3s": 0.948,
+    "median_pct_watched": 46.6,
     "verdict": "neutral"
    },
    "long title (>45)": {
@@ -106,6 +117,7 @@
     "x_views": 0.99,
     "passed_first_test": 11,
     "median_kept_3s": 0.958,
+    "median_pct_watched": 49.9,
     "verdict": "neutral"
    }
   },
@@ -116,6 +128,7 @@
     "x_views": 1.03,
     "passed_first_test": 5,
     "median_kept_3s": 0.936,
+    "median_pct_watched": 44.5,
     "verdict": "neutral"
    },
    "animal_other": {
@@ -124,6 +137,7 @@
     "x_views": 0.83,
     "passed_first_test": 1,
     "median_kept_3s": 0.934,
+    "median_pct_watched": 55.1,
     "verdict": "neutral"
    },
    "other": {
@@ -132,6 +146,7 @@
     "x_views": 0.87,
     "passed_first_test": 4,
     "median_kept_3s": 0.961,
+    "median_pct_watched": 41.1,
     "verdict": "neutral"
    },
    "body": {
@@ -140,6 +155,7 @@
     "x_views": 1.44,
     "passed_first_test": 4,
     "median_kept_3s": 0.95,
+    "median_pct_watched": 54.7,
     "verdict": "favor"
    },
    "weather_space": {
@@ -148,6 +164,7 @@
     "x_views": 0.61,
     "passed_first_test": 1,
     "median_kept_3s": 0.978,
+    "median_pct_watched": 53.8,
     "verdict": "neutral"
    },
    "sea_ship": {
@@ -156,6 +173,7 @@
     "x_views": 1.33,
     "passed_first_test": 3,
     "median_kept_3s": 0.946,
+    "median_pct_watched": 51.9,
     "verdict": "neutral"
    },
    "place": {
@@ -164,6 +182,7 @@
     "x_views": 0.61,
     "passed_first_test": 1,
     "median_kept_3s": 0.969,
+    "median_pct_watched": 45.7,
     "verdict": "neutral"
    }
   },
@@ -174,6 +193,7 @@
     "x_views": 1.52,
     "passed_first_test": 5,
     "median_kept_3s": 0.936,
+    "median_pct_watched": 46.6,
     "verdict": "favor"
    },
    "other": {
@@ -182,6 +202,7 @@
     "x_views": 0.82,
     "passed_first_test": 0,
     "median_kept_3s": 0.893,
+    "median_pct_watched": 42.2,
     "verdict": "neutral"
    },
    "animals": {
@@ -190,6 +211,7 @@
     "x_views": 0.58,
     "passed_first_test": 1,
     "median_kept_3s": 0.934,
+    "median_pct_watched": 47.5,
     "verdict": "neutral"
    },
    "everyday things": {
@@ -198,6 +220,7 @@
     "x_views": 1.23,
     "passed_first_test": 2,
     "median_kept_3s": 0.96,
+    "median_pct_watched": 54.7,
     "verdict": "neutral"
    },
    "history": {
@@ -206,6 +229,7 @@
     "x_views": 1.58,
     "passed_first_test": 1,
     "median_kept_3s": 0.837,
+    "median_pct_watched": 73.7,
     "verdict": "neutral"
    },
    "food": {
@@ -214,6 +238,7 @@
     "x_views": 0.79,
     "passed_first_test": 1,
     "median_kept_3s": 0.943,
+    "median_pct_watched": 62.0,
     "verdict": "neutral"
    },
    "body": {
@@ -222,6 +247,7 @@
     "x_views": 1.34,
     "passed_first_test": 3,
     "median_kept_3s": 0.96,
+    "median_pct_watched": 49.5,
     "verdict": "neutral"
    },
    "what if": {
@@ -230,6 +256,7 @@
     "x_views": 0.46,
     "passed_first_test": 0,
     "median_kept_3s": null,
+    "median_pct_watched": 64.1,
     "verdict": "neutral"
    },
    "ships": {
@@ -238,6 +265,7 @@
     "x_views": 1.33,
     "passed_first_test": 3,
     "median_kept_3s": 0.946,
+    "median_pct_watched": 51.9,
     "verdict": "neutral"
    },
    "places": {
@@ -246,6 +274,7 @@
     "x_views": 0.66,
     "passed_first_test": 1,
     "median_kept_3s": 0.969,
+    "median_pct_watched": 45.7,
     "verdict": "neutral"
    },
    "space": {
@@ -254,6 +283,7 @@
     "x_views": 0.71,
     "passed_first_test": 0,
     "median_kept_3s": 0.984,
+    "median_pct_watched": 45.6,
     "verdict": "neutral"
    },
    "inventions": {
@@ -262,6 +292,7 @@
     "x_views": 0.7,
     "passed_first_test": 2,
     "median_kept_3s": 0.99,
+    "median_pct_watched": 36.4,
     "verdict": "neutral"
    }
   },
@@ -272,6 +303,7 @@
     "x_views": 0.93,
     "passed_first_test": 19,
     "median_kept_3s": 0.954,
+    "median_pct_watched": 50.6,
     "verdict": "neutral"
    },
    "film cut": {
@@ -280,6 +312,7 @@
     "x_views": 0.82,
     "passed_first_test": 0,
     "median_kept_3s": 0.893,
+    "median_pct_watched": 42.2,
     "verdict": "neutral"
    }
   },
@@ -290,6 +323,7 @@
     "x_views": 0.72,
     "passed_first_test": 1,
     "median_kept_3s": 0.893,
+    "median_pct_watched": 48.5,
     "verdict": "neutral"
    },
    "medium": {
@@ -298,6 +332,7 @@
     "x_views": 1.34,
     "passed_first_test": 4,
     "median_kept_3s": 0.921,
+    "median_pct_watched": 62.0,
     "verdict": "neutral"
    },
    "short": {
@@ -306,6 +341,7 @@
     "x_views": 0.76,
     "passed_first_test": 0,
     "median_kept_3s": null,
+    "median_pct_watched": 96.3,
     "verdict": "neutral"
    }
   },
@@ -316,6 +352,7 @@
     "x_views": 0.68,
     "passed_first_test": 0,
     "median_kept_3s": 0.889,
+    "median_pct_watched": 55.1,
     "verdict": "neutral"
    },
    "fact first, then question": {
@@ -324,6 +361,7 @@
     "x_views": 1.13,
     "passed_first_test": 0,
     "median_kept_3s": null,
+    "median_pct_watched": null,
     "verdict": "neutral"
    },
    "do you know question": {
@@ -332,6 +370,7 @@
     "x_views": 1.15,
     "passed_first_test": 5,
     "median_kept_3s": 0.925,
+    "median_pct_watched": 59.9,
     "verdict": "neutral"
    }
   },
@@ -342,6 +381,7 @@
     "x_views": 0.8,
     "passed_first_test": 3,
     "median_kept_3s": 0.931,
+    "median_pct_watched": 59.9,
     "verdict": "neutral"
    },
    "12:00": {
@@ -350,6 +390,36 @@
     "x_views": 1.19,
     "passed_first_test": 2,
     "median_kept_3s": 0.893,
+    "median_pct_watched": 55.1,
+    "verdict": "neutral"
+   }
+  },
+  "video_length": {
+   "31-45 s": {
+    "n": 26,
+    "effect": -0.112,
+    "x_views": 0.93,
+    "passed_first_test": 5,
+    "median_kept_3s": 0.974,
+    "median_pct_watched": 43.4,
+    "verdict": "neutral"
+   },
+   "up to 30 s": {
+    "n": 16,
+    "effect": 0.088,
+    "x_views": 1.06,
+    "passed_first_test": 5,
+    "median_kept_3s": 0.921,
+    "median_pct_watched": 55.9,
+    "verdict": "neutral"
+   },
+   "over 45 s": {
+    "n": 15,
+    "effect": -0.332,
+    "x_views": 0.79,
+    "passed_first_test": 9,
+    "median_kept_3s": 0.972,
+    "median_pct_watched": 42.2,
     "verdict": "neutral"
    }
   }
@@ -360,7 +430,10 @@
    "payoff": 2
   },
   "worst_beat": "hook",
-  "median_kept_3s": 0.948
+  "median_kept_3s": 0.948,
+  "median_drop_s": 6.2,
+  "drops": 21,
+  "median_watched_s": 16.0
  },
  "stall": {
   "tiers": {
@@ -441,5 +514,5 @@
   }
  ],
  "retention": "ok: 25 curves pulled, 25 on file",
- "writer_hint": "Our own viewers reward: a title that says 'this' (1.88x views, 4 Shorts); 'body' topics (1.44x views, 13 Shorts); 'weird animal defenses' topics (1.52x views, 9 Shorts). Lean into these.\nMost viewers leave during the 'hook' line: keep it under 15 words and show the action on screen as it is said."
+ "writer_hint": "Our own viewers reward: a title that says 'this' (1.88x views, 4 Shorts); 'body' topics (1.44x views, 13 Shorts); 'weird animal defenses' topics (1.52x views, 9 Shorts). Lean into these.\nOur viewers watch a median 16 s: Shorts up to 30 s keep 56% watched, over 45 s only 42%. Keep the whole script to 30 s or less.\nThe most viewers leave at about second 6: by then the picture must already show the strange thing and the question must be asked.\nMost viewers leave during the 'hook' line: keep it under 15 words and show the action on screen as it is said."
 }

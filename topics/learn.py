@@ -122,7 +122,12 @@ def rows(today: dt.date | None = None) -> list[dict]:
             f["slot"] = slots.get(v["id"]) or s["slot"]
         g = analytics.growth(hist.get("videos", {}).get(v["id"], {}), today)
         r = ret.get(v["id"], {})
+        dur = v.get("duration_s") or r.get("duration_s")
+        if dur:
+            f["video_length"] = "up to 30 s" if dur <= 30 else "31-45 s" if dur <= 45 else "over 45 s"
         out.append({"id": v["id"], "title": v["title"], "published": v["published"], "views": v["views"],
+                    "avg_view_pct": v.get("avg_view_pct"), "avg_view_s": v.get("avg_view_s"), "duration_s": dur,
+                    "drop_s": r.get("drop_s"),
                     "rel_views": v["rel_views"], "passed": v["views"] >= PASS_VIEWS, "tier": analytics.tier(v["views"]),
                     "stall_day": g.get("stall_day"), "kept_3s": r.get("kept_3s"), "drop_line": r.get("drop_line"),
                     "features": f})
@@ -134,7 +139,9 @@ def effects(rs: list[dict]) -> dict:
     for r in rs:
         lr = math.log2(max(r["rel_views"], 0.02))
         for f, a in r["features"].items():
-            x = tab.setdefault(f, {}).setdefault(a, {"n": 0, "sum": 0.0, "passed": 0, "kept": []})
+            x = tab.setdefault(f, {}).setdefault(a, {"n": 0, "sum": 0.0, "passed": 0, "kept": [], "pct": []})
+            if r.get("avg_view_pct") is not None and r["avg_view_pct"] <= 150:   # over 150% is replays, not watching
+                x["pct"].append(r["avg_view_pct"])
             x["n"] += 1
             x["sum"] += lr
             x["passed"] += r["passed"]
@@ -150,6 +157,7 @@ def effects(rs: list[dict]) -> dict:
                        "favor" if x["n"] >= MIN_N and eff >= FAVOR else "neutral")
             out[f][a] = {"n": x["n"], "effect": eff, "x_views": round(2 ** eff, 2), "passed_first_test": x["passed"],
                          "median_kept_3s": round(statistics.median(x["kept"]), 3) if x["kept"] else None,
+                         "median_pct_watched": round(statistics.median(x["pct"]), 1) if x["pct"] else None,
                          "verdict": verdict}
     return out
 
@@ -163,7 +171,12 @@ def drop_lessons(rs: list[dict]) -> dict:
             beats[d["beat"]] = beats.get(d["beat"], 0) + 1
     worst = max(beats, key=beats.get) if beats else None
     kept = [r["kept_3s"] for r in rs if r.get("kept_3s") is not None]
-    return {"by_beat": beats, "worst_beat": worst, "median_kept_3s": statistics.median(kept) if kept else None}
+    drops = [r["drop_s"] for r in rs if r.get("drop_s") is not None and r.get("duration_s")
+             and r["drop_s"] < 0.9 * r["duration_s"]]                       # the end of the video is not a drop-off
+    watched = [r["avg_view_s"] for r in rs if r.get("avg_view_s") and (r.get("avg_view_pct") or 0) <= 150]
+    return {"by_beat": beats, "worst_beat": worst, "median_kept_3s": statistics.median(kept) if kept else None,
+            "median_drop_s": statistics.median(drops) if drops else None, "drops": len(drops),
+            "median_watched_s": statistics.median(watched) if watched else None}
 
 
 def spec_features(spec: dict) -> dict:
@@ -205,7 +218,7 @@ def writer_hint(learned: dict | None = None) -> str:
     fav, avo = [], []
     for f, arms in tab.items():
         for a, x in arms.items():
-            if f in ("slot", "voice", "format"):
+            if f in ("slot", "voice", "format", "video_length"):
                 continue                               # not the writer's choice
             phrase = say.get(f, "{a}").format(a=a) + f" ({x['x_views']}x views, {x['n']} Shorts)"
             (fav if x["verdict"] == "favor" else avo if x["verdict"] in ("avoid", "block") else []).append(phrase)
@@ -215,6 +228,15 @@ def writer_hint(learned: dict | None = None) -> str:
     if avo:
         out.append("Our own viewers skip: " + "; ".join(avo) + ". Do not write these.")
     d = learned.get("drop_off", {})
+    vl = tab.get("video_length", {})
+    short, long_ = vl.get("up to 30 s", {}), vl.get("over 45 s", {})
+    if d.get("median_watched_s") and short.get("median_pct_watched") and long_.get("median_pct_watched"):
+        out.append(f"Our viewers watch a median {d['median_watched_s']:.0f} s: Shorts up to 30 s keep "
+                   f"{short['median_pct_watched']:.0f}% watched, over 45 s only {long_['median_pct_watched']:.0f}%. "
+                   "Keep the whole script to 30 s or less.")
+    if d.get("median_drop_s") and d.get("drops", 0) >= 5:
+        out.append(f"The most viewers leave at about second {d['median_drop_s']:.0f}: by then the picture must already "
+                   "show the strange thing and the question must be asked.")
     if d.get("worst_beat"):
         out.append(f"Most viewers leave during the '{d['worst_beat']}' line: keep it under 15 words and show the "
                    "action on screen as it is said.")
@@ -243,11 +265,11 @@ def main(today: dt.date | None = None) -> dict:
           f" Winners stall between {st.get('ceiling_range')} views; none has broken out yet."
           if st.get("ceiling_range") else "", f"Retention: {learned['retention']}", "",
           "## Patterns (effect = log2 of views vs neighbours, shrunk; x views = times a neighbour's views)",
-          "| pattern | value | Shorts | x views | passed test | kept at 3 s | verdict |", "|---|---|---|---|---|---|---|"]
+          "| pattern | value | Shorts | x views | passed test | % watched | verdict |", "|---|---|---|---|---|---|---|"]
     for f, arms in tab.items():
         for a, x in sorted(arms.items(), key=lambda kv: -kv[1]["effect"]):
             md.append(f"| {f} | {a} | {x['n']} | {x['x_views']} | {x['passed_first_test']} | "
-                      f"{x['median_kept_3s'] if x['median_kept_3s'] is not None else '-'} | {x['verdict']} |")
+                      f"{x['median_pct_watched'] if x['median_pct_watched'] is not None else '-'} | {x['verdict']} |")
     md += ["", "## Fed into the next scripts", learned["writer_hint"] or "- nothing decisive yet", "",
            "## Best and worst", *[f"- {r['views']:,} views: {r['title']}" for r in learned["best"]], "- ...",
            *[f"- {r['views']:,} views: {r['title']}" for r in learned["worst"]]]

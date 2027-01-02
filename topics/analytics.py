@@ -31,7 +31,7 @@ ANALYTICS_SCOPE = "https://www.googleapis.com/auth/yt-analytics.readonly"
 STALL_PCT, STALL_MIN = 0.02, 5          # a day adding under 2% of the total and under 5 views is flat
 TIERS = ((150, "feed test failed"), (700, "small pool"), (1500, "first-pool ceiling"))
 BROKE_OUT = "broke out"
-DEEP_MAX = 25                           # videos whose curve is pulled per run (API quota is 10,000 units a day)
+DEEP_MAX = 80                           # videos whose curve is pulled per run: every public Short (2 calls each, far under quota)
 DEEP_EVERY_DAYS = 7                     # a curve is refreshed once a week; a new Short waits 3 days (data lag)
 
 
