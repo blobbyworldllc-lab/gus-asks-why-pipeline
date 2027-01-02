@@ -205,19 +205,24 @@ SAFE = {"hook": "❓", "payoff": "💡", "middle": "👀"}
 
 
 def safe_icons(d: dict, ok=lambda e: False) -> dict:
-    """Swap every icon that ok() rejects for a plain one Twemoji always has (default: swap them all)."""
-    d = json.loads(json.dumps(d))
-    if not ok(d["hook"]["emoji"]):
-        d["hook"]["emoji"] = SAFE["hook"]
-    if not ok(d["payoff"]["emoji"]):
-        d["payoff"]["emoji"] = SAFE["payoff"]
+    """Swap every icon that ok() rejects for a plain one Twemoji always has (default: swap them all).
+    Tolerates missing hook/middle/payoff/emoji (run 78: reserve bat draw had only hook emoji,
+    KeyError 'payoff' killed both slots) by filling plain defaults."""
+    d = json.loads(json.dumps(d or {}))
+    for part in ("hook", "middle", "payoff"):
+        if not isinstance(d.get(part), dict):
+            d[part] = {}
+        d[part].setdefault("emoji", SAFE[part])
+        if not ok(d[part]["emoji"]):
+            d[part]["emoji"] = SAFE[part]
+    d["hook"].setdefault("question", "")
+    d["payoff"].setdefault("answer", "")
     m = d["middle"]
     if "steps" in m:
         for k, st in enumerate(m["steps"]):
+            st.setdefault("emoji", FILL_STEPS[k % len(FILL_STEPS)])
             if not ok(st["emoji"]):
                 st["emoji"] = FILL_STEPS[k % len(FILL_STEPS)]
-    elif "emoji" in m and not ok(m["emoji"]):
-        m["emoji"] = SAFE["middle"]
     return d
 
 
@@ -286,6 +291,16 @@ def ensure(spec: dict) -> dict:
     if not spec.get("draw"):
         spec["draw"] = plan(spec)
         spec["draw_source"] = "autoplan"
+    d = spec["draw"]
+    lines = spec.get("lines") or []
+    if isinstance(d, dict):
+        hook = d.setdefault("hook", {}); pay = d.setdefault("payoff", {})
+        if not hook.get("question"):
+            hook["question"] = _hook(lines[0]) if lines else spec.get("title", "")
+        if not pay.get("answer"):
+            pay["answer"] = _answer(lines[-1]) if lines else spec.get("title", "")
+        if not pay.get("emoji"):
+            pay["emoji"] = hook.get("emoji") or SAFE["payoff"]
     spec["draw"] = safe_icons(spec["draw"], _fetchable)
     spec["engine"] = "code"
     return spec

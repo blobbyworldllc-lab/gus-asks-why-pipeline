@@ -162,7 +162,26 @@ import gates  # the quality gates (owner 2026-12-28): topic first, then the fini
 scores = gates.load()
 waiting = []
 pick = None
+# Different topic per slot (run 78: both slots picked bat): exclude topics already done today
+# (either slot record) and the topic in the previous NEXT.json for today.
+_today_topics = set()
+for _rec in (ROOT / "inbox").glob(f"done-{a.date}*.json"):
+    try:
+        _d = json.loads(_rec.read_text())
+        for _k in ("topic", "queue_file", "id", "title"):
+            if _d.get(_k): _today_topics.add(str(_d[_k]).lower())
+    except Exception: pass
+try:
+    _prev = json.loads((ROOT / "topics" / "NEXT.json").read_text())
+    if _prev.get("date") == a.date and _prev.get("publish_time_et") != a.slot:
+        for _k in ("queue_file", "title"):
+            if _prev.get(_k): _today_topics.add(str(_prev[_k]).lower())
+except Exception: pass
 for p in queue:
+    _spec0 = json.loads(p.read_text())
+    if p.name.lower() in _today_topics or str(_spec0.get("title","")).lower() in _today_topics:
+        waiting.append(f"{p.name} (already used in another slot today)")
+        continue
     spec_g = json.loads(p.read_text())
     if spec_g.get("slot") and spec_g["slot"] != a.slot:     # a Short promised to another slot waits for it
         waiting.append(f"{p.name} (kept for the {spec_g['slot']} slot)")

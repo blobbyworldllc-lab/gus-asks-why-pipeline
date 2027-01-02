@@ -12,7 +12,7 @@ The file keeps its name because .github/workflows/auto_short.yml calls it (workf
 Usage: python shorts/gemini_scenes.py [--probe]   (--probe only says which renderer is in use)
 """
 from __future__ import annotations
-import json, sys
+import json, subprocess, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -40,7 +40,30 @@ def main(argv: list[str]) -> int:
         (ROOT / "inbox" / "latest.json").write_text(json.dumps(spec, indent=1, ensure_ascii=False))
         print(f"film cut Short: {spec['film_cut']} posts as-is, no draw plan")
         return 0
-    autoplan.ensure(spec)
+    try:
+        autoplan.ensure(spec)
+    except Exception as e:
+        # Build failure must not fail the run (run 78): set this script aside, pick next
+        # reserve/queued script for same slot/date, retry up to 3 times.
+        print(f"draw plan failed for {spec.get('queue_file')}: {type(e).__name__}: {e} - trying next script")
+        q = ROOT / "topics" / "queue" / str(spec.get("queue_file", ""))
+        if q.exists():
+            rej = ROOT / "topics" / "rejected"; rej.mkdir(parents=True, exist_ok=True)
+            d = json.loads(q.read_text()); d["rejected_why"] = f"draw plan: {e}"[:300]
+            (rej / q.name).write_text(json.dumps(d, indent=1, ensure_ascii=False)); q.unlink()
+        tries = int(spec.get("_draw_retries", 0))
+        if tries >= 3:
+            raise
+        r = subprocess.run([sys.executable, str(ROOT / "topics" / "next.py"), "--slot",
+                            spec.get("publish_time_et", "18:30"), "--date", spec.get("date", "")])
+        if r.returncode == 3:
+            return 0
+        if r.returncode != 0:
+            raise
+        nxt = json.loads((ROOT / "topics" / "NEXT.json").read_text())
+        nxt["_draw_retries"] = tries + 1
+        (ROOT / "topics" / "NEXT.json").write_text(json.dumps(nxt, indent=1, ensure_ascii=False))
+        return main(argv)
     for sc in spec.get("scenes", []):
         sc.pop("scene_prompt", None)
         sc.pop("image", None)

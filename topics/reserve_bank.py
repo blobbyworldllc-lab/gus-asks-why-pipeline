@@ -149,7 +149,9 @@ def spec_for(seed) -> dict:
                       "reveal": 2, "number": 0, "payoff": 3, "loop": True},
             "scenes": [{"file": f"scene{j + 1}.mp4", "seconds": 7, "caption": ""}
                        for j in range(3)],
-            "draw": {"theme": theme, "hook": {"emoji": emoji}},
+            "draw": {"theme": theme, "hook": {"emoji": emoji, "question": title},
+                     "middle": {"painter": "g_labels", "emoji": emoji, "labels": [title]},
+                     "payoff": {"emoji": emoji, "answer": lines[-1]}},
             "reserve_seed": sid}
 
 
