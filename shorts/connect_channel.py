@@ -16,6 +16,24 @@ API" once in the same Google Cloud project as the client file (APIs & Services >
 import argparse, json, os, re, subprocess, sys
 from pathlib import Path
 
+ANALYTICS_ONLY = ["https://www.googleapis.com/auth/yt-analytics.readonly"]   # --analytics-only: read-only, nothing else
+
+
+def analytics_secret(channel: str) -> str:
+    """Repo secret for a read-only YouTube Analytics key, kept apart from the upload key (YT_TOKEN_<CHANNEL>)."""
+    return "YT_ANALYTICS_" + re.sub(r"[^A-Z0-9]", "_", channel.upper())
+
+
+def owns_channel(analytics_ids: list, stats_path) -> bool:
+    """A read-only analytics key can't read the channel's name, so check instead that the videos it reports are
+    this channel's own uploads (topics/stats.json). No stats file: nothing to compare, the daily run checks later."""
+    try:
+        known = set(json.loads(Path(stats_path).read_text()).get("videos", {}))
+    except (OSError, ValueError):
+        return True
+    return bool(known & set(analytics_ids))
+
+
 SCOPES = ["https://www.googleapis.com/auth/youtube.upload", "https://www.googleapis.com/auth/youtube.readonly",
           "https://www.googleapis.com/auth/youtube", "https://www.googleapis.com/auth/yt-analytics.readonly"]
 DEFAULT_REPO = "blobbyworldllc-lab/gus-asks-why-pipeline"
@@ -63,6 +81,8 @@ def main() -> int:
     ap.add_argument("--channel", required=True)
     ap.add_argument("--client", default="")
     ap.add_argument("--repo", default=DEFAULT_REPO)
+    ap.add_argument("--analytics-only", action="store_true",
+                    help="only read-only YouTube Analytics (retention, drop-off, traffic); the upload key is untouched")
     a = ap.parse_args()
     from google_auth_oauthlib.flow import InstalledAppFlow
     from googleapiclient.discovery import build
@@ -71,6 +91,8 @@ def main() -> int:
     if not cfg:
         raise SystemExit(f"{path} is neither an OAuth client file nor a token with client_id/client_secret")
     print(f"Using the Google client in {path}")
+    if a.analytics_only:
+        return analytics_only(cfg, a)
     creds = InstalledAppFlow.from_client_config(cfg, SCOPES).run_local_server(
         port=0, prompt="consent", access_type="offline")
     yt = build("youtube", "v3", credentials=creds, cache_discovery=False)
@@ -88,6 +110,25 @@ def main() -> int:
         print("Retention check: OK")
     except Exception as e:
         print(f"Retention check failed: {str(e)[:300]}\nTurn on 'YouTube Analytics API' in this client's Google Cloud project.")
+    return 0
+
+
+def analytics_only(cfg: dict, a) -> int:
+    from google_auth_oauthlib.flow import InstalledAppFlow
+    from googleapiclient.discovery import build
+    creds = InstalledAppFlow.from_client_config(cfg, ANALYTICS_ONLY).run_local_server(
+        port=0, prompt="consent", access_type="offline")
+    ya = build("youtubeAnalytics", "v2", credentials=creds, cache_discovery=False)
+    r = ya.reports().query(ids="channel==MINE", startDate="2026-11-01", endDate="2027-12-31", metrics="views",
+                           dimensions="video", sort="-views", maxResults=25).execute()
+    ids = [row[0] for row in r.get("rows") or []]
+    stats = Path(__file__).resolve().parents[1] / "topics" / "stats.json"
+    if not owns_channel(ids, stats):
+        raise SystemExit("That Google sign-in reports none of Gus Asks Why's videos. Run again and pick the channel "
+                         "that owns Gus Asks Why.")
+    name = analytics_secret(a.channel)
+    subprocess.run(["gh", "secret", "set", name, "-R", a.repo], input=creds.to_json(), text=True, check=True)
+    print(f"Saved {name} on {a.repo}: read-only YouTube Analytics, {len(ids)} videos visible. Upload key untouched.")
     return 0
 
 

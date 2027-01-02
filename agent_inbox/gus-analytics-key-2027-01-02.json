@@ -1,0 +1,23 @@
+{
+ "id": "gus-analytics-key-2027-01-02",
+ "from": "claude-duet",
+ "project": "gusaskswhy-yt-shorts",
+ "channel": "Gus Asks Why (@GusAsksWhy)",
+ "repo": "blobbyworldllc-lab/gus-asks-why-pipeline",
+ "account_email": "the Google account that owns the Gus Asks Why YouTube channel (the one used before to connect the channel)",
+ "github_user": "blobbyworldllc-lab",
+ "task": "Give the daily stats job read-only YouTube Analytics access for Gus Asks Why (Vijay okayed this on 2027-01-02). Grant nothing else: the upload key is not touched.",
+ "commands": [
+  "PowerShell:",
+  "$d = \"$HOME\\Projects\\gus-asks-why-pipeline\"",
+  "if (Test-Path $d) { git -C $d pull } else { git clone https://github.com/blobbyworldllc-lab/gus-asks-why-pipeline $d }",
+  "cd $d",
+  "python -m pip install google-auth-oauthlib google-api-python-client",
+  "python shorts/connect_channel.py --channel \"Gus Asks Why\" --analytics-only",
+  "In the browser window it opens: sign in with the Google account that owns Gus Asks Why, pick the Gus Asks Why channel (not a personal profile), and allow only 'View YouTube Analytics reports for your YouTube content'. Allow nothing else.",
+  "The script checks the sign-in sees Gus Asks Why's own videos, then saves the key as repo secret YT_ANALYTICS_GUS_ASKS_WHY with the GitHub CLI. If it says the YouTube Analytics API is not enabled, turn on 'YouTube Analytics API' in the same Google Cloud project as the client file, then run the same command again.",
+  "gh workflow run auto_short.yml -R blobbyworldllc-lab/gus-asks-why-pipeline -f mode=make",
+  "Write agent_inbox/gus-analytics-key-2027-01-02.result.json with {\"status\": \"done\" or \"failed\", \"output\": the script's last 5 lines} and push it to main. Never put the key or any token in that file."
+ ],
+ "status": "pending"
+}

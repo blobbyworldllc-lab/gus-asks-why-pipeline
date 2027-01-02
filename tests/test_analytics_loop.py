@@ -182,10 +182,29 @@ def test_daily_job_runs_the_loop():
     assert src.index("learn.main()") < src.index("run(a.min, a.make)")       # lessons before the writer writes
     assert "learn.bonus(spec)" in (ROOT / "topics" / "experiments.py").read_text()
     stats = (ROOT / "topics" / "stats.py").read_text()
-    assert "contentDetails" in stats and "analytics.deep(creds, vids)" in stats and "analytics.record(" in stats
+    assert "contentDetails" in stats and "analytics.deep(acreds, vids)" in stats and "analytics.record(" in stats
 
 
 def test_history_is_backfilled_and_covers_the_winners():
     h = json.loads((ROOT / "topics" / "view_history.json").read_text())
     assert len(h["videos"]) >= 59
     assert min(h["videos"]["ZNjbeBJUEtM"]["points"]) <= "2026-12-25"
+
+
+def test_analytics_only_key_is_read_only_and_kept_apart(tmp_path):
+    sys.path.insert(0, str(ROOT / "shorts"))
+    import connect_channel
+    assert connect_channel.ANALYTICS_ONLY == ["https://www.googleapis.com/auth/yt-analytics.readonly"]
+    assert connect_channel.analytics_secret("Gus Asks Why") == "YT_ANALYTICS_GUS_ASKS_WHY"
+    stats = tmp_path / "stats.json"
+    stats.write_text(json.dumps({"videos": {"ZNjbeBJUEtM": {}, "SRxQWBusEqw": {}}}))
+    assert connect_channel.owns_channel(["SRxQWBusEqw", "other"], stats)
+    assert not connect_channel.owns_channel(["someone-elses"], stats)   # signed in to the wrong channel: not saved
+
+
+def test_stats_prefers_the_analytics_key(monkeypatch):
+    import stats
+    monkeypatch.setenv("ALL_SECRETS", "{}")
+    assert stats.analytics_creds("Gus Asks Why") is None
+    src = (ROOT / "topics" / "stats.py").read_text()
+    assert "retention(acreds, start)" in src and "analytics.deep(acreds, vids)" in src
