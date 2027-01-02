@@ -257,9 +257,12 @@ def run(today: dt.date | None = None, fetch=None, known=None) -> dict:
     old = {c["hook"]: c for c in (json.loads(OUT.read_text()).get("checked", []) if OUT.exists() else [])}
     found, pages = find(today, fetch)
     checked, n = list(old.values()), 0
-    for c in found:
-        if c["hook"] in old or n >= MAX_CHECKS or subject_of(c["hook"]) == "other":
-            continue                                        # a footballer or a building: not worth a check
+    # the daily checks go to the most promising hooks first (our numbers x hook), not the page's order,
+    # so an animal's strange defence is checked before the thousandth island
+    todo = rank_candidates([c for c in found if c["hook"] not in old], known=None)
+    for c in todo:
+        if n >= MAX_CHECKS:
+            break
         n += 1
         try:
             v = verify(c, fetch)
