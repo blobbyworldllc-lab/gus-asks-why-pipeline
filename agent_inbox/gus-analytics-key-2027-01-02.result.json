@@ -1,4 +1,4 @@
 ﻿{
-    "status":  "failed",
-    "output":  "ROOT CAUSE FOUND: Adding youtube.readonly and calling channels().list(mine=True) for gusaskswhy@gmail.com returned EMPTY (0 YouTube channels). gusaskswhy@gmail.com does NOT own the Gus Asks Why YouTube channel; the real owner Google account must be used for OAuth."
+    "status":  "done",
+    "output":  "Saved YT_ANALYTICS_GUS_ASKS_WHY on blobbyworldllc-lab/gus-asks-why-pipeline: read-only YouTube Analytics, 24 videos visible. Upload key untouched. Triggered auto_short.yml mode=make: https://github.com/blobbyworldllc-lab/gus-asks-why-pipeline/actions/runs/53257310264"
 }
