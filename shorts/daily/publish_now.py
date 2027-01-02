@@ -8,6 +8,7 @@ only recorded. Each video is done once: inbox/done-publish-<id>.json records it,
 from __future__ import annotations
 
 import json
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -26,6 +27,17 @@ def scheduled(status: dict) -> bool:
     """Private with a real publish time: built and scheduled by the pipeline, not held."""
     at = status.get("publishAt") or ""
     return status.get("privacyStatus") == "private" and bool(at) and not at.startswith("2030")
+
+
+def read_back(yt, vid: str, tries: int = 6, wait: float = 5.0) -> dict:
+    """YouTube can still read private for a few seconds after the update (run 53307088292 read private,
+    the next run 20 s later read public). Read again before calling it a failure."""
+    for i in range(tries):
+        now = yt.videos().list(part="status", id=vid).execute()["items"][0]["status"]
+        if now.get("privacyStatus") == "public" or i == tries - 1:
+            return now
+        time.sleep(wait)
+    return now
 
 
 def run(trig: dict, yt) -> list[dict]:
@@ -47,7 +59,7 @@ def run(trig: dict, yt) -> list[dict]:
             if "containsSyntheticMedia" in before:
                 status["containsSyntheticMedia"] = before["containsSyntheticMedia"]
             yt.videos().update(part="status", body={"id": v["id"], "status": status}).execute()
-        now = yt.videos().list(part="status", id=v["id"]).execute()["items"][0]["status"]
+        now = read_back(yt, v["id"])
         if now.get("privacyStatus") != "public":
             raise SystemExit(f"PUBLISH NOW FAILED: {v['id']} still reads {now.get('privacyStatus')}")
         rec = {"video_id": v["id"], "was": before.get("privacyStatus"), "was_publish_at": before.get("publishAt"),

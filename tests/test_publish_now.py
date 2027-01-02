@@ -79,3 +79,34 @@ def test_missing_video_fails_loudly(tmp_path, monkeypatch):
 def test_inbox_runner_handles_the_trigger():
     src = (ROOT / "shorts" / "daily" / "claude_inbox.py").read_text()
     assert "publish_now.json" in src and "publish_now.run" in src
+
+
+def test_read_back_waits_for_youtube_to_catch_up(tmp_path, monkeypatch):
+    """Run 53307088292: the update took, but the first read still said private."""
+    monkeypatch.setattr(publish_now, "INBOX", tmp_path)
+    monkeypatch.setattr(publish_now.time, "sleep", lambda s: None)
+    yt = FakeYT({"a": dict(SCHED)})
+    reads = {"n": 0}
+    real_list = yt.list
+
+    def lagging(part, id):
+        reads["n"] += 1
+        if reads["n"] == 2:                          # the first read after the update is stale
+            return _Req(lambda: {"items": [{"id": id, "status": dict(SCHED)}]})
+        return real_list(part, id)
+    yt.list = lagging
+    got = publish_now.run({"videos": [{"id": "a"}]}, yt)
+    assert got[0]["now"] == "public" and reads["n"] == 3
+
+
+def test_state_files_exist_so_the_workflow_can_stage_records(tmp_path):
+    import json
+    import inbox_state
+    assert sorted(inbox_state.ensure(tmp_path)) == ["buffer_posted.json", "instagram_posted.json"]
+    assert json.loads((tmp_path / "instagram_posted.json").read_text()) == {"posted_video_ids": [], "daily_counts": {}}
+    (tmp_path / "buffer_posted.json").write_text('{"v:c": "p"}')
+    assert inbox_state.ensure(tmp_path) == [] and "v:c" in (tmp_path / "buffer_posted.json").read_text()
+    wf = (ROOT / ".github" / "workflows" / "daily.yml").read_text()
+    for name in inbox_state.EMPTY:
+        assert f"inbox/{name}" in wf
+    assert "inbox_state.ensure()" in (ROOT / "shorts" / "daily" / "claude_inbox.py").read_text()

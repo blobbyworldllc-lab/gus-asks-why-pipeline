@@ -251,6 +251,8 @@ def _youtube():
 def main() -> int:
     global PHASE
     PHASE = "check"
+    from shorts.daily import inbox_state       # daily.yml's git add stages nothing if one named file is missing
+    inbox_state.ensure()
     try:        # owner 2027-01-02, hard rule: only one copy of an idea is live; never ask him
         from shorts.daily import set_private
         for r in set_private.dedupe(_youtube()):
