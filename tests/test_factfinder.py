@@ -124,9 +124,11 @@ def test_find_prefers_the_rendered_page_and_names_api_errors(capsys):
 def test_hint_keeps_only_facts_our_numbers_back():
     data = {"candidates": [{"hook": "a pink lake?", "subject": "places", "url": "u", "source": "s", "score": -0.8},
                            {"hook": "a toad that throws up?", "subject": "weird animal defenses", "url": "u",
-                            "source": "s", "score": 1.2}]}
+                            "source": "s", "score": 1.2, "hook_score": 1.5},
+                           {"hook": "Paraguay fought all its neighbours?", "subject": "history", "url": "u", "source": "s",
+                            "score": 1.0, "hook_score": 0}]}
     h = factfinder.writer_hint(data)
-    assert "toad" in h and "pink lake" not in h
+    assert "toad" in h and "pink lake" not in h and "Paraguay" not in h
     assert factfinder.writer_hint({"candidates": data["candidates"][:1]}) == ""
 
 
@@ -134,3 +136,14 @@ def test_a_page_with_no_hooks_logs_a_sample(capsys):
     f = lambda params: {"parse": {"text": "<p>Some new layout that we do not know yet</p>", "wikitext": ""}}
     found, _ = factfinder.find(dt.date(2027, 1, 2), f)
     assert found == [] and "gave 0 hooks; sample:" in capsys.readouterr().out
+
+
+def test_pages_are_read_through_redirects():
+    seen = []
+    factfinder.find(dt.date(2027, 1, 2), lambda p: seen.append(p) or {"parse": {"text": "", "wikitext": ""}})
+    assert all(p.get("redirects") == 1 for p in seen)
+
+
+def test_grim_facts_are_never_offered():
+    c = [{"hook": "a lake in Cameroon released gas in 1986, killing 1,746 people?", "article": "Lake Nyos"}]
+    assert factfinder.rank_candidates(c, {"effects": {}}, known=[]) == []
