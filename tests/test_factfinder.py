@@ -147,3 +147,18 @@ def test_pages_are_read_through_redirects():
 def test_grim_facts_are_never_offered():
     c = [{"hook": "a lake in Cameroon released gas in 1986, killing 1,746 people?", "article": "Lake Nyos"}]
     assert factfinder.rank_candidates(c, {"effects": {}}, known=[]) == []
+
+
+def test_daily_checks_go_to_the_most_promising_hooks_first(tmp_path, monkeypatch):
+    monkeypatch.setattr(factfinder, "OUT", tmp_path / "fact_candidates.json")
+    monkeypatch.setattr(factfinder, "MAX_CHECKS", 1)
+    islands = "".join(f"| [[Island {i}]] || A small island in a lake with {i} houses on it.\n" for i in range(30))
+    wt = islands + "| [[Bombardier beetle]] || A beetle that sprays boiling chemicals at ants from its rear.\n"
+    asked = []
+    def f(p):
+        if p["action"] == "parse":
+            return {"parse": {"text": "", "wikitext": wt if p["page"] == factfinder.UNUSUAL_PAGE else ""}}
+        asked.append(p["titles"])
+        return {"query": {"pages": [{"missing": True}]}}
+    factfinder.run(dt.date(2027, 1, 2), fetch=f, known=[])
+    assert asked == ["Bombardier beetle"]
