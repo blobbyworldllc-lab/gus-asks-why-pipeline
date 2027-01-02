@@ -334,7 +334,8 @@ def main() -> int:
         _os.environ["CROSSPOST_ENABLED"] = "1"
         from crosspost import main as _xpost
         _rec = work / "record.json"
-        _rec.write_text(json.dumps({"video_id": resp["id"], "title": spec["title"], "privacy": "public"}))
+        _rec.write_text(json.dumps({"video_id": resp["id"], "title": spec["title"], "privacy": "public",
+                                    "publish_at": when.isoformat()}))   # Buffer posts when YouTube does
         _xpost([str(out), str(_rec)])
     except Exception as e:
         print(f"crosspost failed (YouTube schedule kept): {e}")
