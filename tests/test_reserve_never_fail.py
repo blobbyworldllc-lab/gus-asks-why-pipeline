@@ -29,7 +29,7 @@ def test_fallback_layout_safe_and_acted():
             for b in blk.get("beats") or []:
                 assert b.get("x", 0) <= 800
                 if b["do"] == "note":
-                    assert b["x"] <= 500 and len(b["text"]) <= 24
+                    assert (b["x"], b["y"]) == (autopilot.NOTE_X, autopilot.NOTE_Y) and len(b["text"]) <= 18
 
 
 def test_outage_marks_only_for_reserve_at_floor():

@@ -169,12 +169,10 @@ def layout_safe(spec: dict) -> list[str]:
                 probs.append(f"{part} {b.get('do')} x={x} too close to Shorts buttons")
             if isinstance(y, (int, float)) and y > 1450:
                 probs.append(f"{part} {b.get('do')} y={y} in bottom zone")
-            if b.get("do") == "note":
-                if len(str(b.get("text", ""))) > 24:
-                    probs.append(f"{part} note too long: {b.get('text')!r}")
-                if isinstance(x, (int, float)) and x > 540:
-                    probs.append(f"{part} note x={x} may leave the frame")
-    return probs
+            if b.get("do") == "note" and len(str(b.get("text", ""))) > 18:
+                probs.append(f"{part} note too long: {b.get('text')!r}")
+    import autopilot
+    return probs + autopilot.geometry_problems(spec)
 
 
 def acted_ok(spec: dict) -> list[str]:

@@ -165,6 +165,10 @@ def make_video(spec, work: Path) -> Path:
         return out
     # Every Short is code-drawn now (owner 2026-12-22: zero Gemini picture calls). A script with no
     # "draw" block gets a free plan built in code from its own narration (codeart/autoplan.py).
+    if spec.get("stage"):  # run 79: repair geometry at build, a queued old stage never re-renders overlapping
+        sys.path.insert(0, str(ROOT / "topics"))
+        import autopilot
+        spec["stage"] = autopilot.repair_stage(spec, spec["stage"])
     sys.path.insert(0, str(ROOT / "codeart"))
     import autoplan
     autoplan.ensure(spec)
@@ -326,10 +330,12 @@ def main() -> int:
     return 0
 
 
-def run_with_retry(max_tries: int = 2) -> int:
+def run_with_retry(max_tries: int | None = None) -> int:
     """A script that fails a gate or its render is set aside (topics/rejected/, with the reason) and the next
-    queued script is built for the same slot, up to max_tries times (owner 2026-12-23: a posting failure gets
-    fixed without him; Dec 18-23 one failing script cost every slot). Upload failures are not retried here."""
+    queued script is built for the same slot (owner 2026-12-23). Default tries = queue length
+    (run 79: stopping at 3 topics wasted a slot while reserve topics remained). Upload failures not retried."""
+    if max_tries is None:
+        max_tries = max(1, len(list((ROOT / "topics" / "queue").glob("*.json"))))
     for attempt in range(max_tries + 1):
         try:
             return main()
