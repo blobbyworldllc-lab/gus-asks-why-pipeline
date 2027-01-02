@@ -1931,6 +1931,102 @@
      ]
     }
    }
+  },
+  "short-sea-cucumber-shield.json": {
+   "lines_hash": "350e5644505526cc",
+   "rubric": "v3",
+   "reviewers": {
+    "gemini": {
+     "overall": 7.0,
+     "items": {
+      "topic_potential": 9.0,
+      "hook": 8.0,
+      "what": 8.5,
+      "number": 8.5,
+      "how": 8.0,
+      "interesting": 8.0,
+      "clarity": 8.0,
+      "dialogue": 8.0,
+      "payoff_loop": 7.0,
+      "storyboard": 8.0,
+      "cold_open": 6.5
+     },
+     "fixes": [
+      "Fix 1: Change the title to 'Why Do Sea Cucumbers Eject 25 Organs?' to match rule 1 (plain Why question under 60 characters).",
+      "Fix 2: In the first spoken line, make sure the question is asked completely without cutting off at the end ('Why do sea cucumbers shoot out 25 internal organs when threatened by a hungry crab?').",
+      "Fix 3: Adjust the payoff line so it naturally leads back into the first line of the question instead of ending abruptly."
+     ]
+    },
+    "gemini-check": {
+     "overall": 7.0,
+     "items": {
+      "topic_potential": 8.5,
+      "hook": 7.5,
+      "what": 8.0,
+      "number": 7.5,
+      "how": 7.5,
+      "interesting": 7.5,
+      "clarity": 7.5,
+      "dialogue": 8.0,
+      "payoff_loop": 7.0,
+      "storyboard": 7.5,
+      "cold_open": 7.0
+     },
+     "fixes": [
+      "Change the title to a plain Why/How question under 60 characters like 'Why Do Sea Cucumbers Eject Organs?'.",
+      "Fix the cold open so the spoken line matches the title and frame 0 clearly asks 'Why do sea cucumbers shoot out 25 internal organs?'.",
+      "Ensure the loop smoothly connects the payoff back to the opening question without breaking flow."
+     ]
+    }
+   }
+  },
+  "short-human-stale-breath.json": {
+   "lines_hash": "bf88c8e32cf13bb7",
+   "rubric": "v3",
+   "reviewers": {
+    "gemini": {
+     "overall": 5.8,
+     "items": {
+      "topic_potential": 8.5,
+      "hook": 6.0,
+      "what": 8.0,
+      "number": 7.5,
+      "how": 6.0,
+      "interesting": 6.5,
+      "clarity": 6.0,
+      "dialogue": 6.5,
+      "payoff_loop": 6.0,
+      "storyboard": 5.0,
+      "cold_open": 4.5
+     },
+     "fixes": [
+      "Cold Open & Line 1: Simplify line 1 to 'Why do humans wake up with terrible morning breath?' and put the question on screen at 0.0s with character tag 'Human' instead of 'Producing'.",
+      "Story Order (Cause before Result): Explain salivary glands shutting down by 50% first, then dry mouth letting bacteria multiply to create smelly sulfur gas.",
+      "Storyboard Acting: Remove invalid self-lunge and static pose beats; show saliva levels dropping by 50% and bacteria spreading visually as described."
+     ]
+    },
+    "gemini-check": {
+     "overall": 6.8,
+     "items": {
+      "topic_potential": 9.0,
+      "hook": 7.0,
+      "what": 8.0,
+      "number": 8.5,
+      "how": 7.0,
+      "interesting": 7.5,
+      "clarity": 7.0,
+      "dialogue": 7.5,
+      "payoff_loop": 7.0,
+      "storyboard": 7.0,
+      "cold_open": 6.0
+     },
+     "fixes": [
+      "Fix line 1 to ask the question naturally and state the character name: 'Why do humans wake up with terrible breath after producing 50 percent less saliva overnight?'",
+      "Fix the cold open frame 0 to clearly show a sleeping human character with a text label naming them and the exact title question on screen instead of cutting off at 'Producing'.",
+      "Fix the story order to explain the mechanism step by step clearly without repeating the saliva drop point out of sequence."
+     ]
+    }
+   }
   }
  },
  "video": {
@@ -2438,6 +2534,12 @@
   ],
   "short-pager-beeper-code.json": [
    "2e06053a5b225dad"
+  ],
+  "short-sea-cucumber-shield.json": [
+   "350e5644505526cc"
+  ],
+  "short-human-stale-breath.json": [
+   "bf88c8e32cf13bb7"
   ]
  }
 }

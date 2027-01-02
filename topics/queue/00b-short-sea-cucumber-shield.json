@@ -1,0 +1,221 @@
+{
+ "title": "Why do sea cucumbers eject internal organs?",
+ "description": "Why do sea cucumbers eject internal organs?\nNew why, every day. #Shorts #ScienceFacts",
+ "tags": [
+  "why",
+  "science facts",
+  "weird animal defense"
+ ],
+ "lines": [
+  "Why do sea cucumbers shoot out 25 internal organs when threatened by a hungry crab?",
+  "How? It forces sticky threads from its rear to entangle the attacker.",
+  "Here's the trick: the animal does not die from this extreme act.",
+  "It regrows those vital tissues later because surviving the immediate bite is priority number one."
+ ],
+ "subject": "weird animal defenses",
+ "why_views": "Viewers love bizarre survival tactics that sound fake but are 100 percent real biology.",
+ "facts": [
+  {
+   "claim": "Some sea cucumbers can expel up to 25 sticky tubules or parts of their internal anatomy as a defense mechanism, later regenerating them.",
+   "source": "https://www.nationalgeographic.com/animals/invertebrates/facts/sea-cucumbers"
+  }
+ ],
+ "story": {
+  "setup": 0,
+  "problem": 0,
+  "build_up": [
+   1
+  ],
+  "key_action": 1,
+  "reveal": 2,
+  "number": 0,
+  "payoff": 3,
+  "loop": true
+ },
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "25 organs shot out"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "Sticky threads entangle"
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "Regrows tissues later"
+  }
+ ],
+ "draw": {
+  "theme": "ocean",
+  "hook": {
+   "emoji": "🥒",
+   "question": "WHY DO THEY SHOOT ORGANS?"
+  },
+  "middle": {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "🦀",
+     "label": "CRAB ATTACK"
+    },
+    {
+     "emoji": "🧵",
+     "label": "STICKY THREADS"
+    }
+   ]
+  },
+  "payoff": {
+   "emoji": "🔄",
+   "answer": "IT REGROWS ORGANS LATER"
+  }
+ },
+ "stage": {
+  "theme": "ocean",
+  "acting": true,
+  "hook": {
+   "gus_mood": "smile",
+   "gus_arm": "shrug",
+   "beats": [
+    {
+     "do": "enter",
+     "id": "cuke",
+     "emoji": "draw:sea_cucumber",
+     "size": 260,
+     "at": 0.0,
+     "x": 330,
+     "y": 860
+    },
+    {
+     "do": "enter",
+     "id": "crab",
+     "emoji": "draw:crab",
+     "size": 260,
+     "x": 700,
+     "y": 860,
+     "at": 0.0
+    },
+    {
+     "do": "tag",
+     "id": "cuke",
+     "text": "CUCUMBERS",
+     "at": 0.0,
+     "dy": -280
+    },
+    {
+     "do": "act",
+     "id": "crab",
+     "pose": "cheer",
+     "say": "hungry",
+     "dur": 1.2
+    },
+    {
+     "do": "act",
+     "id": "cuke",
+     "pose": "cheer",
+     "at": 1.0
+    },
+    {
+     "do": "note",
+     "text": "25 ORGANS SHOT",
+     "x": 540,
+     "y": 500,
+     "style": "pop",
+     "size": 60,
+     "max_w": 460,
+     "say": "organs"
+    }
+   ]
+  },
+  "middle": {
+   "beats": [
+    {
+     "do": "untag",
+     "id": "cuke",
+     "at": 0.4
+    },
+    {
+     "do": "tag",
+     "id": "cuke",
+     "text": "THREADS",
+     "say": "threads",
+     "dy": -280
+    },
+    {
+     "do": "spray",
+     "id": "cuke",
+     "to": "crab",
+     "x": 300,
+     "y": 800,
+     "color": "goo",
+     "say": "sticky",
+     "dur": 1.2
+    }
+   ]
+  },
+  "middle2": {
+   "gus_arm": "point",
+   "beats": [
+    {
+     "do": "untag",
+     "id": "cuke",
+     "at": 0.4
+    },
+    {
+     "do": "act",
+     "id": "cuke",
+     "pose": "think",
+     "say": "trick",
+     "dur": 1.5
+    },
+    {
+     "do": "note",
+     "text": "SURVIVES EXTREME A",
+     "x": 540,
+     "y": 500,
+     "style": "pop",
+     "size": 60,
+     "max_w": 460,
+     "say": "extreme"
+    }
+   ]
+  },
+  "payoff": {
+   "gus_mood": "smile",
+   "gus_arm": "point",
+   "beats": [
+    {
+     "do": "act",
+     "id": "cuke",
+     "pose": "cheer",
+     "say": "tissues",
+     "dur": 1.5
+    },
+    {
+     "do": "note",
+     "text": "REGROWS ORGANS LAT",
+     "x": 540,
+     "y": 500,
+     "style": "answer",
+     "size": 66,
+     "max_w": 460,
+     "say": "regrows"
+    },
+    {
+     "do": "exit",
+     "id": "crab",
+     "to": "left",
+     "say": "bite",
+     "dur": 1.0
+    }
+   ]
+  }
+ },
+ "narrator": {
+  "tts": "kokoro",
+  "voice": "af_heart"
+ }
+}

@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02 00:28Z",
+ "updated": "2027-01-02 00:37Z",
  "scored_shorts": 59,
  "alarm": {
   "state": "ALARM: views down",
@@ -11,12 +11,12 @@
   "slot": {
    "12:00": {
     "n": 6,
-    "median": 2.67,
+    "median": 2.672,
     "status": "best"
    },
    "18:30": {
     "n": 9,
-    "median": 0.656,
+    "median": 0.655,
     "status": "retired"
    }
   },
@@ -28,12 +28,12 @@
    },
    "medium": {
     "n": 9,
-    "median": 2.962,
+    "median": 2.967,
     "status": "best"
    },
    "long": {
     "n": 5,
-    "median": 0.786,
+    "median": 0.785,
     "status": "retired"
    }
   },
@@ -45,7 +45,7 @@
    },
    "direct question": {
     "n": 4,
-    "median": 0.666,
+    "median": 0.667,
     "status": "retired"
    },
    "fact first, then question": {
@@ -99,7 +99,7 @@
    },
    "food": {
     "n": 3,
-    "median": 0.656,
+    "median": 0.655,
     "status": "live"
    },
    "body": {
@@ -139,14 +139,14 @@
    },
    "other": {
     "n": 2,
-    "median": 0.915,
+    "median": 0.917,
     "status": "live"
    }
   },
   "voice": {
    "af_heart": {
     "n": 15,
-    "median": 0.786,
+    "median": 0.785,
     "status": "best"
    },
    "af_bella": {
@@ -158,7 +158,7 @@
  },
  "next": [
   {
-   "short": 21,
+   "short": 22,
    "test_factor": null,
    "want": {
     "length": "medium",
@@ -168,7 +168,7 @@
    }
   },
   {
-   "short": 22,
+   "short": 23,
    "test_factor": null,
    "want": {
     "length": "medium",
@@ -180,6 +180,6 @@
  ],
  "picked": [
   "short-traffic-cone-orange",
-  "short-human-nail-growth"
+  "short-sea-cucumber-shield"
  ]
 }

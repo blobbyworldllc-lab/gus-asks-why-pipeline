@@ -633,6 +633,18 @@
    "pattern": "everyday things",
    "why": "Viewers love learning the logic behind numbers they see daily.",
    "by": "refill"
+  },
+  {
+   "id": "short-sea-cucumber-shield",
+   "pattern": "weird animal defenses",
+   "why": "Viewers love bizarre survival tactics that sound fake but are 100 percent real biology.",
+   "by": "refill"
+  },
+  {
+   "id": "short-human-stale-breath",
+   "pattern": "body",
+   "why": "Relatable everyday bodily quirks make viewers stay to learn the hidden microscopic cause.",
+   "by": "refill"
   }
  ],
  "blocked": [

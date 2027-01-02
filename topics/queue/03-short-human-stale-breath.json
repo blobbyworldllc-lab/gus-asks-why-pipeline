@@ -1,0 +1,179 @@
+{
+ "title": "Why does morning breath happen to everyone?",
+ "description": "Why does morning breath happen to everyone?\nNew why, every day. #Shorts #ScienceFacts",
+ "tags": [
+  "why",
+  "science facts",
+  "body"
+ ],
+ "lines": [
+  "Why do humans wake up with terrible breath after producing 50 percent less saliva overnight?",
+  "How? Dry mouth lets odor-making bacteria multiply rapidly in the quiet darkness.",
+  "Here's the trick: your salivary glands practically shut down while you sleep.",
+  "Bad morning breath happens because reduced saliva flow leaves sulfur compounds behind."
+ ],
+ "subject": "body",
+ "why_views": "Relatable everyday bodily quirks make viewers stay to learn the hidden microscopic cause.",
+ "facts": [
+  {
+   "claim": "Salivary gland production drops significantly during sleep, reducing output by up to 50 percent or more.",
+   "source": "https://www.mouthhealthy.org/all-topics-a-z/bad-breath"
+  }
+ ],
+ "story": {
+  "setup": 0,
+  "problem": 0,
+  "build_up": [
+   1
+  ],
+  "key_action": 1,
+  "reveal": 2,
+  "number": 0,
+  "payoff": 3,
+  "loop": true
+ },
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "50 percent less saliva"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "Bacteria multiply rapidly"
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "Sulfur compounds remain"
+  }
+ ],
+ "draw": {
+  "theme": "lab",
+  "hook": {
+   "emoji": "😴",
+   "question": "WHY MORNING BREATH?"
+  },
+  "middle": {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "💧",
+     "label": "LESS SALIVA"
+    },
+    {
+     "emoji": "🦠",
+     "label": "BACTERIA MULTIPLY"
+    }
+   ]
+  },
+  "payoff": {
+   "emoji": "💨",
+   "answer": "SULFUR COMPOUNDS LEFT BEHIND"
+  }
+ },
+ "stage": {
+  "theme": "lab",
+  "acting": true,
+  "hook": {
+   "beats": [
+    {
+     "do": "enter",
+     "id": "hero",
+     "emoji": "😴",
+     "x": 500,
+     "y": 860,
+     "size": 360,
+     "at": 0
+    },
+    {
+     "do": "tag",
+     "id": "hero",
+     "text": "Producing",
+     "at": 0.4
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "wave",
+     "at": 1.2
+    }
+   ]
+  },
+  "middle": {
+   "beats": [
+    {
+     "do": "move",
+     "id": "hero",
+     "x": 420,
+     "y": 860,
+     "at": 0.6
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "think",
+     "at": 2.0
+    },
+    {
+     "do": "lunge",
+     "id": "hero",
+     "to": "hero",
+     "at": 1.0
+    }
+   ]
+  },
+  "middle2": {
+   "beats": [
+    {
+     "do": "move",
+     "id": "hero",
+     "x": 580,
+     "y": 860,
+     "at": 0.6
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "cheer",
+     "at": 2.0
+    }
+   ]
+  },
+  "payoff": {
+   "beats": [
+    {
+     "do": "note",
+     "text": "BAD MORNING",
+     "x": 540,
+     "y": 500,
+     "max_w": 460,
+     "size": 66,
+     "style": "answer",
+     "at": 0.5
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "cheer",
+     "at": 0.8
+    },
+    {
+     "do": "exit",
+     "id": "hero",
+     "at": 4.0
+    },
+    {
+     "do": "enter",
+     "id": "hero",
+     "emoji": "😴",
+     "x": 500,
+     "y": 860,
+     "size": 360,
+     "at": 4.6
+    }
+   ]
+  }
+ }
+}

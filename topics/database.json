@@ -1,10 +1,10 @@
 {
- "updated": "2027-01-01 19:29 ET",
+ "updated": "2027-01-01 19:38 ET",
  "counts": {
-  "posted": 19,
+  "posted": 20,
   "held": 1,
   "deleted": 1,
-  "queued": 3,
+  "queued": 4,
   "reserve": 67
  },
  "ideas": [
@@ -97,7 +97,7 @@
    "scripts": [
     "used/2026-12-25-1200-00a-horned-lizard-blood.json"
    ],
-   "views": 1287
+   "views": 1289
   },
   {
    "id": "00b-what-if-oxygen-vanished",
@@ -227,7 +227,7 @@
    "scripts": [
     "used/2026-12-31-1830-00a-octopus-ink.json"
    ],
-   "views": 237
+   "views": 238
   },
   {
    "id": "01-electric-eel-shock",
@@ -243,6 +243,18 @@
    "views": 71
   },
   {
+   "id": "05-short-camel-hump-fat",
+   "title": "How do camels survive 7 days without water?",
+   "status": "posted",
+   "date": "2027-01-02",
+   "video_id": "_-goPID1ml4",
+   "why": "",
+   "proof": "",
+   "scripts": [
+    "used/2027-01-02-1200-05-short-camel-hump-fat.json"
+   ]
+  },
+  {
    "id": "97-short-bee-waggle-dance",
    "title": "How do bees tell others where flowers are?",
    "status": "posted",
@@ -252,7 +264,8 @@
    "proof": "",
    "scripts": [
     "used/2027-01-02-1830-97-short-bee-waggle-dance.json"
-   ]
+   ],
+   "views": 2
   },
   {
    "id": "onion",
@@ -280,15 +293,15 @@
    ]
   },
   {
-   "id": "short-camel-hump-fat",
-   "title": "How do camels survive 7 days without water?",
+   "id": "short-sea-cucumber-shield",
+   "title": "Why do sea cucumbers eject internal organs?",
    "status": "queued",
    "date": "2027-01-02",
    "video_id": "",
-   "why": "proven why/how shape, reserve bank",
+   "why": "Viewers love bizarre survival tactics that sound fake but are 100 percent real biology.",
    "proof": "",
    "scripts": [
-    "queue/97-short-camel-hump-fat.json"
+    "queue/00b-short-sea-cucumber-shield.json"
    ]
   },
   {
@@ -312,7 +325,19 @@
    "why": "proven why/how shape, reserve bank",
    "proof": "",
    "scripts": [
-    "queue/97-short-cow-four-stomachs.json"
+    "queue/06-short-cow-four-stomachs.json"
+   ]
+  },
+  {
+   "id": "short-human-stale-breath",
+   "title": "Why does morning breath happen to everyone?",
+   "status": "queued",
+   "date": "2027-01-03",
+   "video_id": "",
+   "why": "Relatable everyday bodily quirks make viewers stay to learn the hidden microscopic cause.",
+   "proof": "",
+   "scripts": [
+    "queue/03-short-human-stale-breath.json"
    ]
   },
   {
@@ -1566,6 +1591,16 @@
    "date": "",
    "video_id": "",
    "why": "Origin stories of everyday concepts satisfy natural curiosity.",
+   "proof": "",
+   "scripts": []
+  },
+  {
+   "id": "short-camel-hump-fat",
+   "title": "",
+   "status": "new",
+   "date": "",
+   "video_id": "",
+   "why": "proven why/how shape, reserve bank",
    "proof": "",
    "scripts": []
   },
@@ -2884,7 +2919,7 @@
    "video_id": "ZNjbeBJUEtM",
    "topic": "00a-horned-lizard-blood",
    "note": "Uploaded with a publish time; goes public at the slot.",
-   "views": 1287
+   "views": 1289
   },
   {
    "file": "used/2026-12-25-1830-00b-what-if-oxygen-vanished.json",
@@ -3371,7 +3406,49 @@
    "video_id": "T5_wVW3emI0",
    "topic": "00a-octopus-ink",
    "note": "Uploaded with a publish time; goes public at the slot.",
-   "views": 237
+   "views": 238
+  },
+  {
+   "file": "used/2027-01-02-1200-05-short-camel-hump-fat.json",
+   "title": "How do camels survive 7 days without water?",
+   "status": "posted",
+   "lines": [
+    "How do camels survive 7 days in the hotter desert without water?",
+    "How? The hump stores fat, not water, and the body burns it slowly.",
+    "It works because burning fat releases energy and a little water too.",
+    "So the camel carries its own lunch across the desert."
+   ],
+   "scenes": [
+    {
+     "caption": "",
+     "seconds": 7
+    },
+    {
+     "caption": "",
+     "seconds": 7
+    },
+    {
+     "caption": "",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science facts"
+   ],
+   "facts": [
+    {
+     "claim": "Camels can go 7 days or more without water; the hump stores fat.",
+     "source": "https://www.britannica.com/animal/camel"
+    }
+   ],
+   "why_views": "proven why/how shape, reserve bank",
+   "subject": "animals",
+   "date": "2027-01-02",
+   "slot": "12:00",
+   "video_id": "_-goPID1ml4",
+   "topic": "05-short-camel-hump-fat",
+   "note": "Uploaded with a publish time; goes public at the slot."
   },
   {
    "file": "used/2027-01-02-1830-97-short-bee-waggle-dance.json",
@@ -3413,7 +3490,8 @@
    "slot": "18:30",
    "video_id": "GsMffBr-hcA",
    "topic": "97-short-bee-waggle-dance",
-   "note": "Uploaded with a publish time; goes public at the slot."
+   "note": "Uploaded with a publish time; goes public at the slot.",
+   "views": 2
   },
   {
    "file": "queue/00a-short-traffic-cone-orange.json",
@@ -3458,48 +3536,91 @@
    "topic": "short-traffic-cone-orange"
   },
   {
-   "file": "queue/97-short-camel-hump-fat.json",
-   "title": "How do camels survive 7 days without water?",
+   "file": "queue/00b-short-sea-cucumber-shield.json",
+   "title": "Why do sea cucumbers eject internal organs?",
    "status": "queued",
    "lines": [
-    "How do camels survive 7 days in the hotter desert without water?",
-    "How? The hump stores fat, not water, and the body burns it slowly.",
-    "It works because burning fat releases energy and a little water too.",
-    "So the camel carries its own lunch across the desert."
+    "Why do sea cucumbers shoot out 25 internal organs when threatened by a hungry crab?",
+    "How? It forces sticky threads from its rear to entangle the attacker.",
+    "Here's the trick: the animal does not die from this extreme act.",
+    "It regrows those vital tissues later because surviving the immediate bite is priority number one."
    ],
    "scenes": [
     {
-     "caption": "",
+     "caption": "25 organs shot out",
      "seconds": 7
     },
     {
-     "caption": "",
+     "caption": "Sticky threads entangle",
      "seconds": 7
     },
     {
-     "caption": "",
+     "caption": "Regrows tissues later",
      "seconds": 7
     }
    ],
    "tags": [
     "why",
-    "science facts"
+    "science facts",
+    "weird animal defense"
    ],
    "facts": [
     {
-     "claim": "Camels can go 7 days or more without water; the hump stores fat.",
-     "source": "https://www.britannica.com/animal/camel"
+     "claim": "Some sea cucumbers can expel up to 25 sticky tubules or parts of their internal anatomy as a defense mechanism, later regenerating them.",
+     "source": "https://www.nationalgeographic.com/animals/invertebrates/facts/sea-cucumbers"
     }
    ],
-   "why_views": "proven why/how shape, reserve bank",
-   "subject": "animals",
+   "why_views": "Viewers love bizarre survival tactics that sound fake but are 100 percent real biology.",
+   "subject": "weird animal defenses",
    "order": 2,
    "planned_date": "2027-01-02",
    "slot": "18:30",
-   "topic": "short-camel-hump-fat"
+   "topic": "short-sea-cucumber-shield"
   },
   {
-   "file": "queue/97-short-cow-four-stomachs.json",
+   "file": "queue/03-short-human-stale-breath.json",
+   "title": "Why does morning breath happen to everyone?",
+   "status": "queued",
+   "lines": [
+    "Why do humans wake up with terrible breath after producing 50 percent less saliva overnight?",
+    "How? Dry mouth lets odor-making bacteria multiply rapidly in the quiet darkness.",
+    "Here's the trick: your salivary glands practically shut down while you sleep.",
+    "Bad morning breath happens because reduced saliva flow leaves sulfur compounds behind."
+   ],
+   "scenes": [
+    {
+     "caption": "50 percent less saliva",
+     "seconds": 7
+    },
+    {
+     "caption": "Bacteria multiply rapidly",
+     "seconds": 7
+    },
+    {
+     "caption": "Sulfur compounds remain",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science facts",
+    "body"
+   ],
+   "facts": [
+    {
+     "claim": "Salivary gland production drops significantly during sleep, reducing output by up to 50 percent or more.",
+     "source": "https://www.mouthhealthy.org/all-topics-a-z/bad-breath"
+    }
+   ],
+   "why_views": "Relatable everyday bodily quirks make viewers stay to learn the hidden microscopic cause.",
+   "subject": "body",
+   "order": 3,
+   "planned_date": "2027-01-03",
+   "slot": "12:00",
+   "topic": "short-human-stale-breath"
+  },
+  {
+   "file": "queue/06-short-cow-four-stomachs.json",
    "title": "Why do cows have 4 stomachs?",
    "status": "queued",
    "lines": [
@@ -3534,9 +3655,9 @@
    ],
    "why_views": "proven why/how shape, reserve bank",
    "subject": "animals",
-   "order": 3,
+   "order": 4,
    "planned_date": "2027-01-03",
-   "slot": "12:00",
+   "slot": "18:30",
    "topic": "short-cow-four-stomachs"
   },
   {
@@ -6018,16 +6139,24 @@
   }
  ],
  "channel": {
-  "checked": "2027-01-02 00:27Z",
+  "checked": "2027-01-02 00:34Z",
   "source": "YouTube Data API + YouTube Analytics API",
   "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
   "subscribers": 32,
   "videos": {
+   "GsMffBr-hcA": {
+    "title": "How do bees tell others where flowers are?",
+    "published": "2027-01-02",
+    "privacy": "private",
+    "views": 2,
+    "likes": 0,
+    "comments": 0
+   },
    "T5_wVW3emI0": {
     "title": "Why Does an Octopus Squirt Ink?",
     "published": "2026-12-31",
     "privacy": "public",
-    "views": 237,
+    "views": 238,
     "likes": 1,
     "comments": 0
    },
@@ -6067,7 +6196,7 @@
     "title": "Why do hungry predators leave the skunk alone?",
     "published": "2026-12-30",
     "privacy": "public",
-    "views": 393,
+    "views": 394,
     "likes": 3,
     "comments": 0
    },
@@ -6155,7 +6284,7 @@
     "title": "Why does this lizard squirt blood from its eyes?",
     "published": "2026-12-25",
     "privacy": "public",
-    "views": 1287,
+    "views": 1289,
     "likes": 11,
     "comments": 0
    },

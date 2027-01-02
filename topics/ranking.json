@@ -1,5 +1,5 @@
 {
- "checked": "2027-01-02 00:27Z",
+ "checked": "2027-01-02 00:34Z",
  "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
  "method": "views vs Shorts posted within 4 days x avg % watched vs channel median; winner 2+ Shorts and score >= 1.2, loser 3+ and < 0.75",
  "subjects": {
@@ -8,7 +8,7 @@
    "score": 1.37,
    "status": "winner",
    "weight": 3,
-   "views": 7059,
+   "views": 7062,
    "avg_view_pct": null,
    "best": "Why does this beetle shoot boiling spray from its bottom?"
   },
@@ -104,10 +104,10 @@
   },
   "other": {
    "n": 2,
-   "score": 0.91,
+   "score": 0.92,
    "status": "unplaced",
    "weight": 0,
-   "views": 491,
+   "views": 492,
    "avg_view_pct": null,
    "best": "Why do hungry predators leave the skunk alone?"
   }
@@ -180,10 +180,10 @@
   "ZNjbeBJUEtM": {
    "title": "Why does this lizard squirt blood from its eyes?",
    "subject": "weird animal defenses",
-   "views": 1287,
-   "rel_views": 2.962,
+   "views": 1289,
+   "rel_views": 2.967,
    "rel_retention": 1.0,
-   "score": 2.962
+   "score": 2.967
   },
   "6MBE6p7_vtc": {
    "title": "Why do solar flares happen on the Sun?",
@@ -233,6 +233,14 @@
    "rel_retention": 1.0,
    "score": 1.544
   },
+  "1p1DGZ2DiZU": {
+   "title": "Why do hungry predators leave the skunk alone?",
+   "subject": "other",
+   "views": 394,
+   "rel_views": 1.533,
+   "rel_retention": 1.0,
+   "score": 1.533
+  },
   "Ov2uuHSsMZM": {
    "title": "Why do you shiver when you have a high fever?",
    "subject": "body",
@@ -241,21 +249,13 @@
    "rel_retention": 1.0,
    "score": 1.531
   },
-  "1p1DGZ2DiZU": {
-   "title": "Why do hungry predators leave the skunk alone?",
-   "subject": "other",
-   "views": 393,
-   "rel_views": 1.529,
-   "rel_retention": 1.0,
-   "score": 1.529
-  },
   "QP5IQKfpfqM": {
    "title": "How Does an Electric Eel Knock Out Fish Without Touching?",
    "subject": "weird animal defenses",
    "views": 475,
-   "rel_views": 1.464,
+   "rel_views": 1.462,
    "rel_retention": 1.0,
-   "score": 1.464
+   "score": 1.462
   },
   "QyPVo5PbCjU": {
    "title": "Why do toads throw up this beetle?",
@@ -389,9 +389,9 @@
    "title": "How Does The Archerfish Hit Bugs 5 Feet Away?",
    "subject": "animals",
    "views": 256,
-   "rel_views": 0.786,
+   "rel_views": 0.785,
    "rel_retention": 1.0,
-   "score": 0.786
+   "score": 0.785
   },
   "10usT8Nat1Y": {
    "title": "How do chameleons actually change color?",
@@ -429,17 +429,17 @@
    "title": "Why does honey never go bad?",
    "subject": "food",
    "views": 258,
-   "rel_views": 0.656,
+   "rel_views": 0.655,
    "rel_retention": 1.0,
-   "score": 0.656
+   "score": 0.655
   },
   "T5_wVW3emI0": {
    "title": "Why Does an Octopus Squirt Ink?",
    "subject": "weird animal defenses",
-   "views": 237,
-   "rel_views": 0.546,
+   "views": 238,
+   "rel_views": 0.548,
    "rel_retention": 1.0,
-   "score": 0.546
+   "score": 0.548
   },
   "CIHr7Er-eUk": {
    "title": "Why does Australia's Uluru change colors?",
@@ -453,9 +453,9 @@
    "title": "Why can't you tickle yourself?",
    "subject": "body",
    "views": 207,
-   "rel_views": 0.527,
+   "rel_views": 0.525,
    "rel_retention": 1.0,
-   "score": 0.527
+   "score": 0.525
   },
   "Zx2-y9X8Bt8": {
    "title": "Why reading in a car makes you sick",
