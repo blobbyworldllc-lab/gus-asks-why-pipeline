@@ -149,7 +149,7 @@ Rules (a code check rejects the storyboard if any fails):
 - The stage opens (hook, at 0) with the main character entered, big (size 300-420), and tagged with its name.
 - Actors stay between x 150 and 850 and y 650 and 1000. Nothing in y 176-330 (captions), nothing in the right 15% between
   y 1056 and 1632 (Shorts buttons), nothing over Gus (x 100-300, y 1180-1540) or the bottom 20%.
-- Notes ("note"): short UPPERCASE text, at x 610 y 1320 (style "pop") or x 540 y 470; the payoff has one note with
+- Notes ("note"): short UPPERCASE text, at x 540 y 500 (top safe zone, below captions, above hero); payoff note with
   style "answer" that states the answer. No two actors or a panel and an actor overlap.
 - True relative sizes: a predator bigger than its prey when that is true. Never repeat the same action twice.
 - theme is one of sky, ocean, desert, forest, night, lab, city, snow, reef; set "acting": true.
@@ -171,6 +171,47 @@ Reply with only JSON: {{"stage": {{"theme": "...", "acting": true, {', '.join(f'
 
 _STOP = {"why","how","what","does","do","the","and","can","its","into","with","for","from","this","that","they",
          "their","when","who","are","was","has","have","weigh","every","times","each","inside","without"}
+
+# Guaranteed geometry (run 79: hero overlapped payoff note "SO THE BEE/COW/CAMEL" scene 3, safe
+# re-render same): caption band y176-330, note box centred (540,500), hero centre y860, tag under
+# hero, Gus box x115-295/y1161-1536, Shorts buttons x>=918/y1056-1632, bottom zone y>=1536.
+NOTE_X, NOTE_Y, HERO_Y = 540, 500, 860
+def _box(cx, cy, w, h): return (cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2)
+def _overlap(a, b):  # codeart/layout.py::_overlap, verbatim depth rule
+    return max(0.0, min(min(a[2], b[2]) - max(a[0], b[0]), min(a[3], b[3]) - max(a[1], b[1])))
+def _note_box(b):
+    return _box(b.get("x", NOTE_X), b.get("y", NOTE_Y), 460, 240) if b.get("style") == "answer" else _box(b.get("x", NOTE_X), b.get("y", NOTE_Y), 526, 96)
+def geometry_problems(spec: dict) -> list[str]:
+    """Simulate layout_check boxes per scene: actors+tags+notes+Gus vs each other/caption/UI/frame."""
+    stage, probs, actors = spec.get("stage") or {}, [], {}
+    parts = [p for p in ("hook", "middle", "middle2", "middle3", "payoff") if isinstance(stage.get(p), dict)]
+    for part in parts:
+        notes = []
+        for b in stage[part].get("beats") or []:
+            if b.get("do") in ("enter", "move") and b.get("id"):
+                a = actors.setdefault(b["id"], {"x": 500, "y": HERO_Y, "size": 360, "tag": None})
+                if isinstance(b.get("x"), (int, float)): a["x"] = b["x"]
+                if isinstance(b.get("y"), (int, float)): a["y"] = b["y"]
+                if isinstance(b.get("size"), (int, float)): a["size"] = b["size"]
+            elif b.get("do") == "tag" and b.get("id") in actors: actors[b["id"]]["tag"] = b.get("text", "")
+            elif b.get("do") == "untag" and b.get("id") in actors: actors[b["id"]]["tag"] = None
+            elif b.get("do") == "exit": actors.pop(b.get("id"), None)
+            elif b.get("do") == "note": notes.append(b)
+        items = [("Gus", (115, 1161, 295, 1536))]
+        for aid, a in actors.items():
+            items.append((f"hero {aid}", _box(a["x"], a["y"], a["size"], a["size"])))
+            if a.get("tag"):
+                items.append((f"tag {a['tag']!r}", _box(a["x"], a["y"] + a["size"] / 2 + 44, min(450, 60 + 28 * len(a["tag"])), 74)))
+        items += [(f"note {b.get('text','')!r}", _note_box(b)) for b in notes]
+        for name, box in items:
+            if name != "Gus":
+                if box[0] < 8 or box[1] < 8 or box[2] > 1072 or box[3] > 1912: probs.append(f"{part} {name} leaves frame {box}")
+                for zname, z in (("caption band", (0, 176, 1080, 330)), ("Shorts buttons", (918, 1056, 1080, 1632)), ("bottom zone", (0, 1536, 1080, 1920))):
+                    if _overlap(box, z) > 2: probs.append(f"{part} {name} in {zname}")
+        for i, (n1, b1) in enumerate(items):
+            for n2, b2 in items[i + 1:]:
+                if _overlap(b1, b2) > 2: probs.append(f"{part} {n1} overlaps {n2}")
+    return probs
 
 def repair_stage(spec: dict, st: dict) -> dict:
     """Deterministic fixes for the story checks Gemini keeps missing (2027-01-01: all 9 queued scripts stuck at
@@ -204,16 +245,31 @@ def repair_stage(spec: dict, st: dict) -> dict:
                 _pos[b["id"]] = (b["x"], b["y"])
             kept.append(b)
         beats[part] = kept
-    for part in parts:  # panels overlap actors (2027-01-01 mantis layout fail): drop, actor tells story
+    _actor_ids = list(dict.fromkeys(b["id"] for part in parts for b in beats[part] if b["do"] == "enter" and b.get("id")))
+    _slots = {1: [(500, 360)], 2: [(330, 260), (700, 260)], 3: [(260, 200), (540, 200), (800, 200)]}.get(len(_actor_ids), [(500, 360)])
+    _slot = {aid: _slots[min(i, len(_slots) - 1)] for i, aid in enumerate(_actor_ids)}
+    for part in parts:  # panels overlap actors: drop; guaranteed geometry for note/tag/hero (run 79)
         beats[part] = [b for b in beats[part] if b["do"] != "panel"]
+        _seen_note = False
+        kept = []
         for b in beats[part]:
-            if isinstance(b.get("x"), (int, float)): b["x"] = min(max(b["x"], 200), 760)
-            if b["do"] == "note":  # run 76: long note left frame / tag in Shorts buttons
-                b["x"] = min(b.get("x", 460) if isinstance(b.get("x"), (int, float)) else 460, 500)
-                b["y"] = min(b.get("y", 1320) if isinstance(b.get("y"), (int, float)) else 1320, 1400)
-                b["text"] = " ".join(str(b.get("text", "")).split()[:3])[:24]
-            if isinstance(b.get("y"), (int, float)): b["y"] = min(max(b["y"], 680), 980)
-            if isinstance(b.get("size"), (int, float)): b["size"] = min(max(b["size"], 160), 420)
+            if b["do"] == "note":
+                if _seen_note: continue  # one note per scene, in the top safe zone
+                _seen_note = True
+                b.update({"x": NOTE_X, "y": NOTE_Y, "max_w": 460, "size": 66 if b.get("style") == "answer" else 60})
+                if b.get("style") == "question": b["style"] = "pop"
+                b["text"] = " ".join(str(b.get("text", "")).split()[:3])[:18].rstrip()
+            elif b["do"] in ("enter", "move") and b.get("id") in _slot:
+                sx, ssize = _slot[b["id"]]
+                # single hero may move a little for acting; box/tag stay clear of note/Gus/buttons
+                b["x"] = min(max(b["x"], 420), 580) if len(_actor_ids) == 1 and isinstance(b.get("x"), (int, float)) else sx
+                b["y"] = HERO_Y
+                if b["do"] == "enter" or isinstance(b.get("size"), (int, float)): b["size"] = ssize
+            elif isinstance(b.get("x"), (int, float)):
+                b["x"] = min(max(b["x"], 200), 760)
+                if isinstance(b.get("y"), (int, float)): b["y"] = min(max(b["y"], 680), 980)
+            kept.append(b)
+        beats[part] = kept
     actors = [b["id"] for part in parts for b in beats[part] if b["do"] == "enter" and b.get("id")]
     for part in parts:  # lunge/bite at a non-actor ('right', 2027-01-01 nail) -> blast reveal
         for b in beats[part]:
@@ -222,7 +278,7 @@ def repair_stage(spec: dict, st: dict) -> dict:
                 b.clear(); b.update({"do": "blast", "id": actors[0] if actors else "hero", **keep})
     main = actors[0] if actors else "hero"
     if not actors:   # nothing entered: a big hero emoji in the hook beats an empty stage
-        beats["hook"].insert(0, {"do": "enter", "id": main, "emoji": "⭐", "x": 540, "y": 820, "size": 360, "at": 0})
+        beats["hook"].insert(0, {"do": "enter", "id": main, "emoji": "⭐", "x": 500, "y": HERO_Y, "size": 360, "at": 0})
         actors = [main]
     # 1. hook tag: text must be a word spoken in line 1 (flow.story_ok)
     line0 = lines[0].lower() if lines else ""
@@ -251,7 +307,7 @@ def repair_stage(spec: dict, st: dict) -> dict:
         if any(w in line for w in ("electric", "shock", "zap", "sting")):
             beat = {"do": "zap", "id": main}
         elif any(w in line for w in ("spray", "squirt", "water", "ink")):
-            beat = {"do": "spray", "id": main, "x": 760, "y": 820}
+            beat = {"do": "spray", "id": main, "x": 760, "y": HERO_Y}
         elif len(actors) > 1:
             beat = {"do": "lunge", "id": main, "to": actors[1]}
         else:
@@ -266,9 +322,9 @@ def repair_stage(spec: dict, st: dict) -> dict:
     if pay and not any(b["do"] in ("enter", "exit") for b in pay[-3:]):
         pay.append({"do": "exit", "id": actors[-1], "at": 4.5})
     if pay and not any(b["do"] == "note" and b.get("style") == "answer" for b in pay):
-        ans = " ".join((lines[-1] if lines else "").split()[:3]).strip("?.!,").upper()[:24]
+        ans = " ".join((lines[-1] if lines else "").split()[:2]).strip("?.!,").upper()[:18]
         if ans:
-            pay.insert(0, {"do": "note", "text": ans, "x": 460, "y": 1080, "style": "answer", "at": 0.5})  # above/right of Gus (nail/pager overlap)
+            pay.insert(0, {"do": "note", "text": ans, "x": NOTE_X, "y": NOTE_Y, "max_w": 460, "size": 66, "style": "answer", "at": 0.5})  # top safe zone (run 79)
     for part in parts:
         st[part]["beats"] = beats[part]
     st.setdefault("acting", True)
@@ -292,14 +348,14 @@ def fallback_stage(spec: dict) -> dict:
     for i, part in enumerate(parts):
         # hero/tag stay x<=620: tag under hero never reaches Shorts buttons (x>=918, run 76)
         if part == "hook":
-            beats = [{"do": "enter", "id": "hero", "emoji": emoji, "x": 460, "y": 820, "size": 380, "at": 0},
+            beats = [{"do": "enter", "id": "hero", "emoji": emoji, "x": 500, "y": HERO_Y, "size": 360, "at": 0},
                      {"do": "act", "id": "hero", "pose": "wave", "at": 1.2}]
         elif part == "payoff":
             beats = [{"do": "act", "id": "hero", "pose": "cheer", "at": 0.8},
                      {"do": "exit", "id": "hero", "at": 4.0},
-                     {"do": "enter", "id": "hero", "emoji": emoji, "x": 460, "y": 820, "size": 380, "at": 4.6}]
+                     {"do": "enter", "id": "hero", "emoji": emoji, "x": 500, "y": HERO_Y, "size": 360, "at": 4.6}]
         else:
-            beats = [{"do": "move", "id": "hero", "x": 340 if i % 2 else 620, "y": 820, "at": 0.6},
+            beats = [{"do": "move", "id": "hero", "x": 420 if i % 2 else 580, "y": HERO_Y, "at": 0.6},
                      {"do": "act", "id": "hero", "pose": "think" if i % 2 else "cheer", "at": 2.0}]
         line = lines[i] if i < len(lines) else ""
         if not line.strip().endswith("?"):  # act every narrated action word on that word
