@@ -41,6 +41,8 @@ their theirs them then there these they this those through under until very were
 whom with would your yours first only called known named""".split())
 SUPER = re.compile(r"\b(only|first|largest|biggest|fastest|slowest|longest|smallest|tiniest|oldest|deadliest|"
                    r"loudest|strongest|hottest|coldest|survive[sd]?|without|never|backwards|explod\w*|glows?)\b")
+GRIM = re.compile(r"\b(kill\w*|death|deaths|died|dies|murder\w*|war|wars|massacre\w*|executed|suicide|bomb\w*|"
+                  r"shot dead|genocide|corpse\w*)\b")   # the writer's rule: family-friendly, no graphic death
 BAD_REF = re.compile(r"wikipedia\.org|wikimedia\.org|wikidata\.org|archive\.org/web|google\.com/books\?id=$")
 
 
@@ -136,7 +138,7 @@ def parse_unusual_html(page: str) -> list[dict]:
 
 def _page(page: str, fetch=None) -> tuple[str, str]:
     """(rendered HTML, wikitext) of a page; raises with the API's own error code when it has none."""
-    r = _get({"action": "parse", "page": page, "prop": "text|wikitext"}, fetch)
+    r = _get({"action": "parse", "page": page, "prop": "text|wikitext", "redirects": 1}, fetch)   # Recent additions is a redirect
     if "parse" not in r:
         raise RuntimeError((r.get("error") or {}).get("code") or str(r)[:80])
     p = r["parse"]
@@ -229,7 +231,7 @@ def rank_candidates(cands: list[dict], learned: dict | None = None, known: list 
     out = []
     for c in cands:
         subj = subject_of(c["hook"])
-        if subj == "other":
+        if subj == "other" or GRIM.search(c["hook"].lower()):
             continue
         fam = prior.family(c["hook"])
         t_eff, f_eff = tab.get("topic", {}).get(subj, {}), tab.get("family", {}).get(fam, {})
@@ -239,7 +241,7 @@ def rank_candidates(cands: list[dict], learned: dict | None = None, known: list 
         if known is not None and duplicate_of(slug, c["hook"], known):
             continue
         score = hook_score(c["hook"]) + 2 * (t_eff.get("x_views", 1.0) - 1) + (f_eff.get("x_views", 1.0) - 1)
-        out.append(dict(c, subject=subj, family=fam, score=round(score, 3)))
+        out.append(dict(c, subject=subj, family=fam, score=round(score, 3), hook_score=hook_score(c["hook"])))
     return sorted(out, key=lambda c: -c["score"])
 
 
@@ -278,7 +280,8 @@ def run(today: dt.date | None = None, fetch=None, known=None) -> dict:
 
 def writer_hint(data: dict | None = None) -> str:
     data = data if data is not None else (json.loads(OUT.read_text()) if OUT.exists() else {})
-    top = [c for c in data.get("candidates", []) if c.get("score", 0) > 0][:HINT_N]   # only what our numbers back
+    # only what our numbers back (positive score) and that has a hook: an extreme animal act, a number or a superlative
+    top = [c for c in data.get("candidates", []) if c.get("score", 0) > 0 and c.get("hook_score", 0) >= 0.5][:HINT_N]
     if not top:
         return ""
     lines = [f"- {c['hook']} (subject: {c['subject']}; checked in {c['url']}; cite {c['source']})" for c in top]
