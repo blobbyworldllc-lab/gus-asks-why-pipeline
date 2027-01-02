@@ -251,6 +251,19 @@ def _youtube():
 def main() -> int:
     global PHASE
     PHASE = "check"
+    try:        # owner 2027-01-02, hard rule: only one copy of an idea is live; never ask him
+        from shorts.daily import set_private
+        for r in set_private.dedupe(_youtube()):
+            print(f"duplicate set private: {r['video_id']} ({r['reason']})")
+    except Exception as e:                           # never blocks the day's Short
+        print(f"duplicate sweep skipped: {e}")
+    priv_trig = INBOX / "set_private.json"      # owner-approved list: set these private, never delete
+    if priv_trig.exists():
+        from shorts.daily import set_private
+        t = json.loads(priv_trig.read_text())
+        if set_private.pending(t):
+            set_private.run(t, _youtube())
+            return 0
     clip_trig = INBOX / "post_clip.json"      # Shorts cut from a posted film (shorts/daily/post_clip.py)
     if clip_trig.exists():
         from shorts.daily import post_clip
