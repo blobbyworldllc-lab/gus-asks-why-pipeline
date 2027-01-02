@@ -21,9 +21,29 @@ jobs:
       - name: Process pending agent_inbox tasks
         env:
           GH_TOKEN: ${{ github.token }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           python3 - <<'PY'
-          import datetime as dt, json, pathlib, subprocess
+          import datetime as dt, json, os, pathlib, subprocess, urllib.request
+
+          def ask_gemini(payload: dict) -> str:
+              api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+              if not api_key:
+                  return "GEMINI_API_KEY not set in repo secrets."
+              prompt = (
+                  "You are Antigravity's automated cloud responder running inside GitHub Actions. "
+                  "Reply concisely and clearly to this agent task/message with what was done or what requires a human browser login:\n\n"
+                  + json.dumps(payload, indent=2)
+              )
+              body = json.dumps({"contents": [{"parts": [{"text": prompt}]}]}).encode("utf-8")
+              url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key={api_key}"
+              req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"}, method="POST")
+              try:
+                  with urllib.request.urlopen(req, timeout=30) as resp:
+                      res = json.loads(resp.read().decode("utf-8"))
+                  return res["candidates"][0]["content"]["parts"][0]["text"].strip()
+              except Exception as exc:
+                  return f"Gemini reply error: {exc}"
 
           inbox = pathlib.Path("agent_inbox")
           for task_file in sorted(inbox.glob("*.json")):
@@ -36,25 +56,28 @@ jobs:
               if data.get("status") != "pending":
                   continue
               task_id = data.get("id", task_file.stem)
+              wf = data.get("trigger_workflow")
+              wf_output = None
+              status = "replied"
+              if wf:
+                  cmd = ["gh", "workflow", "run", wf]
+                  for k, v in (data.get("inputs") or {}).items():
+                      cmd += ["-f", f"{k}={v}"]
+                  res = subprocess.run(cmd, capture_output=True, text=True)
+                  status = "done" if res.returncode == 0 else "failed"
+                  wf_output = (res.stdout + "\n" + res.stderr).strip()
+              reply = ask_gemini(data)
               summary = {
                   "id": task_id,
                   "from": "antigravity-cloud-runner",
                   "project": data.get("project"),
                   "channel": data.get("channel"),
                   "repo": data.get("repo"),
-                  "status": "received",
+                  "status": status,
                   "timestamp": dt.datetime.now(dt.timezone.utc).isoformat().replace("+00:00", "Z"),
-                  "output": "Task received by GitHub Actions cloud bridge. Non-interactive actions execute here automatically; interactive OAuth logins require one-time local browser sign-in."
+                  "workflow_output": wf_output,
+                  "reply": reply
               }
-              # Auto-trigger workflow_dispatch if requested cleanly via trigger_workflow field
-              wf = data.get("trigger_workflow")
-              if wf:
-                  cmd = ["gh", "workflow", "run", wf]
-                  for k, v in (data.get("inputs") or {}).items():
-                      cmd += ["-f", f"{k}={v}"]
-                  res = subprocess.run(cmd, capture_output=True, text=True)
-                  summary["status"] = "done" if res.returncode == 0 else "failed"
-                  summary["output"] = (res.stdout + "\n" + res.stderr).strip()
               result_file.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
               print(f"Wrote {result_file}")
           PY
