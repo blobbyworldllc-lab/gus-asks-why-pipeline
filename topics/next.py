@@ -109,16 +109,34 @@ def _film(p: Path) -> bool:
 # build yet, run the storyboard writer + free reviews here, in this same run, then re-scan. Gates are
 # unchanged: a script still needs storyboard + story + title + Gate 1 + Gate 2 at PASS before it builds.
 sys.path.insert(0, str(ROOT / "topics"))
-try:
-    import flow as _flow
-    import gates as _gates
-    _scores = _gates.load()
-    _ready = any(_flow.before_build(p.name, json.loads(p.read_text()), _scores)[0] for p in queue)
-except Exception as e:                  # noqa: BLE001 the scan below still decides
-    print(f"self-heal readiness check skipped: {type(e).__name__}: {str(e)[:200]}")
-    _ready = True
-if not _ready:
-    print("nothing queued has passed every stage yet: storyboarding + reviewing in this run before the slot")
+def _ready_count(q) -> int:
+    """Distinct topics that pass every stage. Run 80: 12:00 built nothing (ready 0, Gate 1
+    set-asides) yet 18:30 scheduled the bee — self-heal ran only when NOTHING was ready,
+    so the first slot could drain/set aside scripts and still miss, and only the second
+    slot's heal made a reserve seed ready. Both slots fill only if >=2 are ready BEFORE
+    the slot loop picks (one per slot, different topics)."""
+    try:
+        import flow as _flow
+        import gates as _gates
+        _scores = _gates.load()
+        seen, n = set(), 0
+        for p in q:
+            spec = json.loads(p.read_text())
+            key = str(spec.get("title") or p.name).lower()
+            if key in seen:
+                continue
+            if _flow.before_build(p.name, spec, _scores)[0]:
+                seen.add(key); n += 1
+        return n
+    except Exception as e:                  # noqa: BLE001 the scan below still decides
+        print(f"self-heal readiness check skipped: {type(e).__name__}: {str(e)[:200]}")
+        return 99
+for _round in range(2):
+    _n = _ready_count(queue)
+    print(f"ready to post: {_n} Short(s) before {a.slot} slot (need 2 for both slots)")
+    if _n >= 2:
+        break
+    print("fewer than 2 ready: reserve + storyboarding + reviewing in this run before the slot")
     import time as _time
     for _label, _fn in (("reserve bank", lambda: __import__("reserve_bank").ensure()),
                         ("storyboards", lambda: __import__("autopilot").add_stages()),
@@ -129,6 +147,9 @@ if not _ready:
         except (Exception, SystemExit) as e:   # noqa: BLE001 one broken step never costs the slot scan
             print(f"self-heal {_label} skipped: {type(e).__name__}: {str(e)[:300]}")
     queue = load_queue()
+    if not queue:
+        print("topic queue is empty after self-heal: nothing to build for this slot")
+        sys.exit(DRY)
 queue = order_queue(queue)
 # skip (and set aside) any script whose idea was already posted, held or deleted, or a near copy
 sys.path.insert(0, str(ROOT / "topics"))
@@ -217,6 +238,10 @@ for p in queue:
         why = prescreen(json.loads(p.read_text()), p, a)
     if not why:
         pick = p; break
+    if spec_g.get("reserve_seed"):   # never set aside a reserve seed: it waits for the next heal/slot
+        waiting.append(f"{p.name} (reserve kept: {why})")
+        print(f"reserve kept, not set aside: {p.name}: {why}")
+        continue
     (ROOT / "topics" / "rejected").mkdir(exist_ok=True)
     p.rename(ROOT / "topics" / "rejected" / p.name)
     print(f"skipped {p.name}: {why}")
