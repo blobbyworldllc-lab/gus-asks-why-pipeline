@@ -1,6 +1,6 @@
 # Gus Asks Why database
 
-Updated 2027-01-01 22:19 ET by `topics/build_db.py` (runs by itself after every Short and refill).
+Updated 2027-01-01 22:29 ET by `topics/build_db.py` (runs by itself after every Short and refill).
 
 | Status | Scripts |
 |---|---|
@@ -29,7 +29,7 @@ The daily run makes these from the top, two a day (12:00 PM and 6:30 PM ET). Bef
 
 ## Channel results
 
-Views read 2027-01-02 03:18Z (YouTube Data API + YouTube Analytics API). Refreshed by itself every day.
+Views read 2027-01-02 03:29Z (YouTube Data API + YouTube Analytics API). Refreshed by itself every day.
 
 | Views | Title | Video |
 |---|---|---|
@@ -54,7 +54,7 @@ Views read 2027-01-02 03:18Z (YouTube Data API + YouTube Analytics API). Refresh
 | 943 | Why doesn't your stomach acid digest your own stomach? | [ZG64bjPmdSA](https://youtube.com/shorts/ZG64bjPmdSA) |
 | 611 | Why Do Sharks Give Up On The Hagfish? | [lLj7BxSnIoM](https://youtube.com/shorts/lLj7BxSnIoM) |
 | 548 | Why do solar flares happen on the Sun? | [6MBE6p7_vtc](https://youtube.com/shorts/6MBE6p7_vtc) |
-| 476 | How Does an Electric Eel Knock Out Fish Without Touching? | [QP5IQKfpfqM](https://youtube.com/shorts/QP5IQKfpfqM) |
+| 475 | How Does an Electric Eel Knock Out Fish Without Touching? | [QP5IQKfpfqM](https://youtube.com/shorts/QP5IQKfpfqM) |
 | 394 | Why do hungry predators leave the skunk alone? | [1p1DGZ2DiZU](https://youtube.com/shorts/1p1DGZ2DiZU) |
 | 377 | Why does this beetle shoot boiling spray from its bottom? | [YRtxTZx8lV8](https://youtube.com/shorts/YRtxTZx8lV8) |
 | 356 | How do rangers predict Old Faithful in Yellowstone? | [Ltx74vUPK8I](https://youtube.com/shorts/Ltx74vUPK8I) |

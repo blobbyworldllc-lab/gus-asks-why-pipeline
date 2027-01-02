@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02 03:18Z",
+ "updated": "2027-01-02 03:29Z",
  "shorts": 57,
  "passed_first_test": 19,
  "effects": {
@@ -320,7 +320,7 @@
    },
    "fact first, then question": {
     "n": 1,
-    "effect": 0.184,
+    "effect": 0.183,
     "x_views": 1.14,
     "passed_first_test": 0,
     "median_kept_3s": null,
@@ -346,7 +346,7 @@
    },
    "12:00": {
     "n": 8,
-    "effect": 0.247,
+    "effect": 0.246,
     "x_views": 1.19,
     "passed_first_test": 2,
     "median_kept_3s": null,

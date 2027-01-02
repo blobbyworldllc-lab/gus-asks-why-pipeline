@@ -1,4 +1,4 @@
-# What our numbers teach (updated 2027-01-02 03:18Z, written by topics/learn.py)
+# What our numbers teach (updated 2027-01-02 03:29Z, written by topics/learn.py)
 
 57 Shorts scored; 19 passed the Shorts feed's first test (700+ views).
 Tiers: {'small pool': 17, 'feed test failed': 22, 'first-pool ceiling': 19}. Median share of lifetime views in the first 48 hours: 0.997. Winners stall between [943, 1397] views; none has broken out yet.

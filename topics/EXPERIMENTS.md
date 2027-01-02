@@ -20,7 +20,7 @@ Scored Shorts: 58. Retention: needs re-sign-in: channel key lacks yt-analytics.r
 | arm | Shorts | median score | status |
 |---|---|---|---|
 | do you know question | 11 | 2.757 | best |
-| direct question | 4 | 0.666 | retired |
+| direct question | 4 | 0.667 | retired |
 | fact first, then question | 0 | - | untested |
 
 ## title

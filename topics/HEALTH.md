@@ -1,4 +1,4 @@
-# Gus Asks Why health (2027-01-02T03:19Z, written by topics/health.py)
+# Gus Asks Why health (2027-01-02T03:29Z, written by topics/health.py)
 
 Heartbeat: **ok** (last public 2026-12-31T23:30Z, next 2027-01-02T17:00Z)
 Health score: **50/100** posting 30, key 15, queue 0, views 0, data 0, scripts 5
@@ -10,8 +10,8 @@ Health score: **50/100** posting 30, key 15, queue 0, views 0, data 0, scripts 5
 - scripts: 4 set aside in 7 days. Auto: the writer's rules and prompts follow the gates.
 
 ## Revenue
-Subscribers 32, Shorts views in 90 days 27,686, 598 views a day lately.
+Subscribers 32, Shorts views in 90 days 27,685, 598 views a day lately.
 | goal | subscribers | 90-day views | % of views | days at this pace |
 |---|---|---|---|---|
-| Fan Funding | 32/500 | 27,686/3,000,000 | 0.92% | 4973 |
-| Ad revenue (Partner Program) | 32/1000 | 27,686/10,000,000 | 0.28% | 16684 |
+| Fan Funding | 32/500 | 27,685/3,000,000 | 0.92% | 4973 |
+| Ad revenue (Partner Program) | 32/1000 | 27,685/10,000,000 | 0.28% | 16686 |
