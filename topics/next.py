@@ -211,7 +211,7 @@ for p in queue:
         import flow
         ok, why_g = flow.film_cut_ok(spec_g)
         if ok:
-            why_g = duplicate_of(topic_of(p.name), spec_g.get("title", ""))   # a cut posts once, like any Short
+            why_g = duplicate_of(topic_of(p.name), spec_g.get("title", ""), spec=spec_g)   # a cut posts once, like any Short
             ok = not why_g
         if ok:
             pick = p; break
@@ -230,7 +230,7 @@ for p in queue:
     if not ok:                                            # a stage not passed yet: it waits, it is not built
         waiting.append(f"{p.name} ({why_g})")
         continue
-    why = duplicate_of(topic_of(p.name), json.loads(p.read_text()).get("title", ""))
+    why = duplicate_of(topic_of(p.name), spec_g.get("title", ""), spec=spec_g)
     if not why:   # winner gate (owner 2026-12-17): only winning, cool, non-textbook topics get made
         from winner import problems
         why = "; ".join(problems(json.loads(p.read_text())))

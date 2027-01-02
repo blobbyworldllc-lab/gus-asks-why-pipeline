@@ -240,7 +240,7 @@ Return JSON: {{"scripts":[{{"id":"short-kebab-case-id","title":"a direct Why/How
         sid = re.sub(r"[^a-z0-9-]", "", s.get("id", "").lower())[:40]
         if len(added) >= make or not sid or sid not in ok or sid in used or not 3 <= len(s.get("lines", [])) <= 5:
             continue
-        why = duplicate_of(sid, s.get("title", ""), known)
+        why = duplicate_of(sid, s.get("title", ""), known, spec=s)
         if why:
             print(f"dropped {sid}: {why}"); continue
         spec = {"title": s["title"], "description": s["title"] + "\nNew why, every day. #Shorts #ScienceFacts",

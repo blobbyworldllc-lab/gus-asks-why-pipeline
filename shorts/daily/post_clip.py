@@ -31,7 +31,7 @@ def duplicate_reason(c: dict) -> str:
     sys.path.insert(0, str(ROOT / "topics"))
     from ideas import duplicate_of
     exclude = {c["replaces"]} if c.get("replaces") else set()
-    return duplicate_of(c["key"].removesuffix("-film-cut"), c.get("title", ""),
+    return duplicate_of(c["key"].removesuffix("-film-cut"), c.get("title", ""), spec=dict(c, film_cut=c.get("clip")),
                         exclude_video_ids=exclude)
 
 

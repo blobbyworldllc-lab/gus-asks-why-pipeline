@@ -260,3 +260,22 @@ specific portion", and "the two characters jumping, like shaking without anythin
   acting a word, and more than one per Short fails `codeart/topics/stage.py::link` before any render. The Dec 30
   skunk (8 hops) and pufferfish (3) storyboards fail it (`tests/test_film_cut_and_idle.py`).
 
+## Never a duplicate concept (owner 2027-01-02, every channel)
+"and hopefully you're making sure you're not posting duplicate concepts again and again", "Any channel, you have to
+check all the existing videos. Make sure you're not posting duplicate ones."
+- `topics/ideas.py::duplicate_of(topic, title, spec=spec)` compares the concept, not only the title: the subject
+  (its rarest title words: skunk, eel, Uluru) plus the question and the first sentence that answers it
+  (`core_words`). Two videos are the same concept when they share a subject word and more than half of the smaller
+  concept (`same_concept`). An octopus's three hearts and its ink are different; Uluru and a chameleon both
+  "change color" but share no subject.
+- It checks against every upload on the channel (`topics/stats.json`, pulled by the YouTube API: public, private,
+  scheduled, with descriptions), every inbox done record, the used scripts, and the queue and reserve.
+- It runs before scripting (`refill.py`, `reserve_bank.py`), before building (`next.py` prescreen,
+  `claude_inbox.topic_gate`, and `film_dup_gate` for film cuts) and before posting (`post_clip.duplicate_reason`).
+- A Short cut from a posted film is not a copy of that film (long videos are skipped for film cuts), so a chapter
+  posts once as a cut, never when that chapter already has its own Short on the channel.
+- Long videos: `ideas.long_duplicates` in `compilation.problems` blocks a film whose question or any chapter
+  repeats another posted film. Chapters that repeat the channel's own Shorts are the compilation format.
+- `python topics/ideas.py` lists every queued or reserve script that would be refused and every pair of uploads
+  on the channel with the same concept.
+
