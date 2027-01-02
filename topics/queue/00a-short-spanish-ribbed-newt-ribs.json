@@ -74,7 +74,7 @@
   }
  },
  "stage_error": "ValueError: g_stage: scene 3: the narration says an action the picture doesn't act out (owner: what we say is what the animation does): 'drops' in \"The predator gets a mouth full of venomous spikes, so it drops the newt immediately.\"",
- "stage_tries": 1,
+ "stage_tries": 2,
  "narrator": {
   "tts": "kokoro",
   "voice": "af_heart"

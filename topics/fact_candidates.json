@@ -1,12 +1,380 @@
 {
  "updated": "2027-01-02",
  "pages": [
-  "Wikipedia:Recent additions",
-  "Wikipedia:Unusual articles"
+  "Wikipedia:Recent additions (0)",
+  "Wikipedia:Unusual articles (4388)"
  ],
- "found": 0,
- "newly_checked": 0,
- "verified": 0,
- "candidates": [],
- "checked": []
+ "found": 4388,
+ "newly_checked": 40,
+ "verified": 26,
+ "candidates": [
+  {
+   "hook": "A naturally occurring plume of saltwater that is blood red thanks to its high iron oxide content.",
+   "article": "Blood Falls",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Blood_Falls",
+   "source": "https://science.nasa.gov/science-news/science-at-nasa/2001/ast05jan_1/",
+   "word_share": 0.62,
+   "checked": "2027-01-02",
+   "subject": "body",
+   "family": "other",
+   "score": 0.55
+  },
+  {
+   "hook": "A lake in northwestern Cameroon that released gas in 1986, killing 1,746 people. One of three known gassy lakes, the others being Lake Monoun and Lake Kivu.",
+   "article": "Lake Nyos",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Lake_Nyos",
+   "source": "https://www.theguardian.com/naturaldisasters/story/0,7369,1579123,00.html",
+   "word_share": 0.8,
+   "checked": "2027-01-02",
+   "subject": "places",
+   "family": "body",
+   "score": 0.26
+  },
+  {
+   "hook": "An \"island\" located at exactly 0°N and 0°E.",
+   "article": "Null Island",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Null_Island",
+   "source": "https://www.wsj.com/articles/if-you-cant-follow-directions-youll-end-up-on-null-island-1468422251",
+   "word_share": 0.67,
+   "checked": "2027-01-02",
+   "subject": "places",
+   "family": "other",
+   "score": -0.31
+  },
+  {
+   "hook": "Like islands, but they don't exist.",
+   "article": "Phantom island",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Phantom_island",
+   "source": "https://books.google.com/books?id=UIUOAAAAQAAJ&pg=PA47",
+   "word_share": 1.0,
+   "checked": "2027-01-02",
+   "subject": "places",
+   "family": "other",
+   "score": -0.81
+  },
+  {
+   "hook": "Islands in lakes in islands in lakes in islands…",
+   "article": "Recursive islands and lakes",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Recursive_islands_and_lakes",
+   "source": "https://www.livescience.com/33679-world-largest-island-lake-island-lake-island-google-earth.html",
+   "word_share": 1.0,
+   "checked": "2027-01-02",
+   "subject": "places",
+   "family": "other",
+   "score": -0.81
+  },
+  {
+   "hook": "A lake in Senegal that is naturally pink and is one of the saltiest lakes in the world.",
+   "article": "Lake Retba",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Lake_Retba",
+   "source": "https://online.wsj.com/news/articles/SB10001424052702303824204579423691350888338",
+   "word_share": 0.6,
+   "checked": "2027-01-02",
+   "subject": "places",
+   "family": "other",
+   "score": -0.81
+  },
+  {
+   "hook": "A beach on the Southern African coast, near an urban residential area, known for being home to a colony of several thousand penguins.",
+   "article": "Boulders Beach",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Boulders_Beach",
+   "source": "https://geohack.toolforge.org/geohack.php?pagename=Boulders_Beach&params=34.197_S_18.451_E_",
+   "word_share": 0.7,
+   "checked": "2027-01-02",
+   "subject": "animals",
+   "family": "other",
+   "score": -0.97
+  },
+  {
+   "hook": "Not the acclaimed cartoon that aired on Disney Channel; this is an outdoor museum that was created by a reclusive outsider artist who decorated her inherited house with over 300 glass and concrete sculptures of owls, camels, peacocks, pyramids, and other forms.",
+   "article": "The Owl House (museum)",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/The_Owl_House_(museum)",
+   "source": "https://www.phillymagicgardens.org/public-programs/education/other-visionary-environments/#HelenMartins",
+   "word_share": 0.67,
+   "checked": "2027-01-02",
+   "subject": "animals",
+   "family": "other",
+   "score": -0.97
+  },
+  {
+   "hook": "A region surrounding a volcano in Ethiopia, known for its alien-looking bright colours, and populated by vast salt plains and extremely hot acidic sulfur-emitting hot springs that, according to some studies, lack even the smallest microbes. There is a now-abandoned town of the same name nearby, which formerly held the record of the hottest inhabited place on Earth.",
+   "article": "Dallol (hydrothermal system)",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Dallol_(hydrothermal_system)",
+   "source": "https://goldschmidtabstracts.info/2017/291.pdf",
+   "word_share": 0.67,
+   "checked": "2027-01-02",
+   "subject": "places",
+   "family": "weather_space",
+   "score": -1.07
+  },
+  {
+   "hook": "Following the Egypt–Israel peace treaty, the United Nations gave several tons of blue paint to a Belgian artist, so he could commemorate it by painting a line of boulders in the Sinai Desert blue.",
+   "article": "Blue Desert",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Blue_Desert",
+   "source": "https://www.bbc.com/travel/story/20180626-the-egyptian-hike-thats-rewriting-history",
+   "word_share": 0.88,
+   "checked": "2027-01-02",
+   "subject": "places",
+   "family": "other",
+   "score": -1.31
+  },
+  {
+   "hook": "A Yemeni island that is geographically part of Africa, and is known as \"the most alien-looking place on Earth\" due to its strange flora. This includes the \"dragon blood tree\" and a tree which produces cucumbers.",
+   "article": "Socotra",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Socotra",
+   "source": "https://www.createspace.com/4153268",
+   "word_share": 0.87,
+   "checked": "2027-01-02",
+   "subject": "places",
+   "family": "weather_space",
+   "score": -1.57
+  }
+ ],
+ "checked": [
+  {
+   "hook": "Laid bare in many places around the world. May have given their name to Manchester.",
+   "article": "Breast-shaped hill",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Breast-shaped_hill",
+   "source": "https://www.panoramio.com/photo/4116",
+   "word_share": 0.8,
+   "checked": "2027-01-02"
+  },
+  {
+   "hook": "A hill that gives the illusion of objects rolling up it.",
+   "article": "Gravity hill",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Gravity_hill",
+   "source": "https://books.google.com/books?id=PCO8d0hhzK4C&pg=PA114",
+   "word_share": 0.75,
+   "checked": "2027-01-02"
+  },
+  {
+   "hook": "An \"island\" located at exactly 0°N and 0°E.",
+   "article": "Null Island",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Null_Island",
+   "source": "https://www.wsj.com/articles/if-you-cant-follow-directions-youll-end-up-on-null-island-1468422251",
+   "word_share": 0.67,
+   "checked": "2027-01-02"
+  },
+  {
+   "hook": "Like islands, but they don't exist.",
+   "article": "Phantom island",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Phantom_island",
+   "source": "https://books.google.com/books?id=UIUOAAAAQAAJ&pg=PA47",
+   "word_share": 1.0,
+   "checked": "2027-01-02"
+  },
+  {
+   "hook": "Islands in lakes in islands in lakes in islands…",
+   "article": "Recursive islands and lakes",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Recursive_islands_and_lakes",
+   "source": "https://www.livescience.com/33679-world-largest-island-lake-island-lake-island-google-earth.html",
+   "word_share": 1.0,
+   "checked": "2027-01-02"
+  },
+  {
+   "hook": "Various houses built solely out of spite for their neighbors.",
+   "article": "Spite house",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Spite_house",
+   "source": "https://books.google.com/books?id=Rn49AAAAIAAJ&pg=PA730&dq=defendant+conceived+the+oppressive+and+unlawful+idea+of+rendering+plaintiff's+home+obnoxious+and+unendurable+to+himself+and+family",
+   "word_share": 0.67,
+   "checked": "2027-01-02"
+  },
+  {
+   "hook": "An imaginary circle that contains the majority of the world's population, popularized on Reddit.",
+   "article": "Valeriepieris circle",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Valeriepieris_circle",
+   "source": "https://www.cntraveler.com/story/more-than-half-the-worlds-population-lives-inside-this-circle",
+   "word_share": 0.86,
+   "checked": "2027-01-02"
+  },
+  {
+   "hook": "An aeroplane-themed villa in the capital of Nigeria.",
+   "article": "Abuja Airplane House",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Abuja_Airplane_House",
+   "source": "https://www.nbcnews.com/id/wbna15773967",
+   "word_share": 0.6,
+   "checked": "2027-01-02"
+  },
+  {
+   "hook": "Following the Egypt–Israel peace treaty, the United Nations gave several tons of blue paint to a Belgian artist, so he could commemorate it by painting a line of boulders in the Sinai Desert blue.",
+   "article": "Blue Desert",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Blue_Desert",
+   "source": "https://www.bbc.com/travel/story/20180626-the-egyptian-hike-thats-rewriting-history",
+   "word_share": 0.88,
+   "checked": "2027-01-02"
+  },
+  {
+   "hook": "A beach on the Southern African coast, near an urban residential area, known for being home to a colony of several thousand penguins.",
+   "article": "Boulders Beach",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Boulders_Beach",
+   "source": "https://geohack.toolforge.org/geohack.php?pagename=Boulders_Beach&params=34.197_S_18.451_E_",
+   "word_share": 0.7,
+   "checked": "2027-01-02"
+  },
+  {
+   "hook": "An area of the Democratic Republic of the Congo closer to the capitals of 17 other countries than to its own capital.",
+   "article": "Congo Pedicle",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Congo_Pedicle",
+   "source": "https://geohack.toolforge.org/geohack.php?pagename=Congo_Pedicle&params=12_17_S_28_34_E_",
+   "word_share": 1.0,
+   "checked": "2027-01-02"
+  },
+  {
+   "hook": "A region surrounding a volcano in Ethiopia, known for its alien-looking bright colours, and populated by vast salt plains and extremely hot acidic sulfur-emitting hot springs that, according to some studies, lack even the smallest microbes. There is a now-abandoned town of the same name nearby, which formerly held the record of the hottest inhabited place on Earth.",
+   "article": "Dallol (hydrothermal system)",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Dallol_(hydrothermal_system)",
+   "source": "https://goldschmidtabstracts.info/2017/291.pdf",
+   "word_share": 0.67,
+   "checked": "2027-01-02"
+  },
+  {
+   "hook": "A compound housing Fela Kuti, his family, band musicians and recording studio, which he declared independent and used to criticize the Nigerian military junta of the 1970s. They responded by raiding it with over a thousand soldiers, setting it alight, and throwing Fela's mother out of the window.",
+   "article": "Kalakuta Republic",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Kalakuta_Republic",
+   "source": "https://www.theguardian.com/music/2007/jul/25/popandrock.worldmusic",
+   "word_share": 0.71,
+   "checked": "2027-01-02"
+  },
+  {
+   "hook": "A lake in northwestern Cameroon that released gas in 1986, killing 1,746 people. One of three known gassy lakes, the others being Lake Monoun and Lake Kivu.",
+   "article": "Lake Nyos",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Lake_Nyos",
+   "source": "https://www.theguardian.com/naturaldisasters/story/0,7369,1579123,00.html",
+   "word_share": 0.8,
+   "checked": "2027-01-02"
+  },
+  {
+   "hook": "A lake in Senegal that is naturally pink and is one of the saltiest lakes in the world.",
+   "article": "Lake Retba",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Lake_Retba",
+   "source": "https://online.wsj.com/news/articles/SB10001424052702303824204579423691350888338",
+   "word_share": 0.6,
+   "checked": "2027-01-02"
+  },
+  {
+   "hook": "Mauritania's entire national rail network consists of a single line connecting the centre of the country's iron mining industry with the port city of Nouadhibou. Said line is also home to the world's longest and heaviest trains, filled with iron ore and as long as 3 kilometres (1.9 mi) in length.",
+   "article": "Mauritania Railway",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Mauritania_Railway",
+   "source": "https://www.youtube.com/watch?v=jEo-ykjmHgg",
+   "word_share": 0.68,
+   "checked": "2027-01-02"
+  },
+  {
+   "hook": "The former site of the world's only natural nuclear fission reactors.",
+   "article": "Oklo",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Oklo",
+   "source": "https://archive.org/details/symmetrybeautifu00lede/page/40",
+   "word_share": 0.83,
+   "checked": "2027-01-02"
+  },
+  {
+   "hook": "A Yemeni island that is geographically part of Africa, and is known as \"the most alien-looking place on Earth\" due to its strange flora. This includes the \"dragon blood tree\" and a tree which produces cucumbers.",
+   "article": "Socotra",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Socotra",
+   "source": "https://www.createspace.com/4153268",
+   "word_share": 0.87,
+   "checked": "2027-01-02"
+  },
+  {
+   "hook": "Not the acclaimed cartoon that aired on Disney Channel; this is an outdoor museum that was created by a reclusive outsider artist who decorated her inherited house with over 300 glass and concrete sculptures of owls, camels, peacocks, pyramids, and other forms.",
+   "article": "The Owl House (museum)",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/The_Owl_House_(museum)",
+   "source": "https://www.phillymagicgardens.org/public-programs/education/other-visionary-environments/#HelenMartins",
+   "word_share": 0.67,
+   "checked": "2027-01-02"
+  },
+  {
+   "hook": "An entire women's-only village in Kenya established in response to violence against women in Samburu tribal society.",
+   "article": "Umoja, Kenya",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Umoja,_Kenya",
+   "source": "https://viaf.org/viaf/143221131",
+   "word_share": 0.8,
+   "checked": "2027-01-02"
+  },
+  {
+   "hook": "A naturally occurring plume of saltwater that is blood red thanks to its high iron oxide content.",
+   "article": "Blood Falls",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Blood_Falls",
+   "source": "https://science.nasa.gov/science-news/science-at-nasa/2001/ast05jan_1/",
+   "word_share": 0.62,
+   "checked": "2027-01-02"
+  },
+  {
+   "hook": "Yes, the continent was actually affected by the pandemic.",
+   "article": "COVID-19 pandemic in Antarctica",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/COVID-19_pandemic_in_Antarctica",
+   "source": "https://www.bas.ac.uk/media-post/british-antarctic-survey-response-to-covid-19/",
+   "word_share": 0.75,
+   "checked": "2027-01-02"
+  },
+  {
+   "hook": "The only two civilian settlements in Antarctica.",
+   "article": "Esperanza Base",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Esperanza_Base",
+   "source": "https://www.youtube.com/watch?v=nWOcJM0th6U",
+   "word_share": 1.0,
+   "checked": "2027-01-02"
+  },
+  {
+   "hook": "There aren't any wildfires, but it's the windiest place on Earth and liquid water is hard to obtain.",
+   "article": "Firefighting in Antarctica",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Firefighting_in_Antarctica",
+   "source": "https://antarcticsun.usap.gov/features/contenthandler.cfm?id=2384",
+   "word_share": 1.0,
+   "checked": "2027-01-02"
+  },
+  {
+   "hook": "Google Street View: Available for literally all continents on Earth.",
+   "article": "Google Street View in Antarctica",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/Google_Street_View_in_Antarctica",
+   "source": "https://www.theguardian.com/technology/2010/sep/30/google-street-view-map-antarctica",
+   "word_share": 0.67,
+   "checked": "2027-01-02"
+  },
+  {
+   "hook": "An area of Antarctica that contains an extremely saline body of water and has not experienced rainfall for over two million years.",
+   "article": "McMurdo Dry Valleys",
+   "found_in": "Wikipedia Unusual articles",
+   "url": "https://en.wikipedia.org/wiki/McMurdo_Dry_Valleys",
+   "source": "https://climatemodeling.science.energy.gov/sites/default/files/highlights/original-article/Hoffman,%20Fountain,%20Liston%20-%202014%20-%20Journal%20of%20Glaciology.pdf",
+   "word_share": 0.78,
+   "checked": "2027-01-02"
+  }
+ ]
 }

@@ -1,6 +1,6 @@
 # Gus Asks Why database
 
-Updated 2027-01-01 21:53 ET by `topics/build_db.py` (runs by itself after every Short and refill).
+Updated 2027-01-01 21:57 ET by `topics/build_db.py` (runs by itself after every Short and refill).
 
 | Status | Scripts |
 |---|---|
@@ -18,17 +18,17 @@ The daily run makes these from the top, two a day (12:00 PM and 6:30 PM ET). Bef
 |---|---|---|---|---|---|---|
 | 1 | 2027-01-02 | 12:00 | weird animal defenses | Why does this newt push 8 ribs out of its body? | Viewers love extreme animal defenses, and 'this' titles get 1.88x views. | `queue/00a-short-spanish-ribbed-newt-ribs.json` |
 | 2 | 2027-01-02 | 18:30 | weird animal defenses | Why does a fulmar chick shoot oil 2 meters? | Weird animal defense topics yield 1.52x higher views. | `queue/00b-short-fulmar-chick-oil-spray.json` |
-| 3 | 2027-01-03 | 12:00 | weird animal defenses | Why do sea cucumbers eject internal organs? | Viewers love bizarre survival tactics that sound fake but are 100 percent real biology. | `queue/01-short-sea-cucumber-shield.json` |
-| 4 | 2027-01-03 | 18:30 | body | Why does morning breath happen to everyone? | Relatable everyday bodily quirks make viewers stay to learn the hidden microscopic cause. | `queue/02-short-human-stale-breath.json` |
-| 5 | 2027-01-04 | 12:00 | everyday things | Why are traffic cones painted with 2 white bands? | Quick answers to trivial daily questions drive high replays. | `queue/03-short-traffic-cone-orange.json` |
-| 6 | 2027-01-04 | 18:30 | ships | Why do tugboats carry 4 tires on their bow? | Heavy ship mechanics trigger strong visual engagement. | `queue/05-short-tugboat-front-tires.json` |
-| 7 | 2027-01-05 | 12:00 | body | Why does your nose block 1 nostril at a time? | Body topics generate 1.44x higher views on our channel. | `queue/06-short-nasal-cycle-one-nostril.json` |
+| 3 | 2027-01-03 | 12:00 | body | Why does morning breath happen to everyone? | Relatable everyday bodily quirks make viewers stay to learn the hidden microscopic cause. | `queue/02-short-human-stale-breath.json` |
+| 4 | 2027-01-03 | 18:30 | everyday things | Why are traffic cones painted with 2 white bands? | Quick answers to trivial daily questions drive high replays. | `queue/03-short-traffic-cone-orange.json` |
+| 5 | 2027-01-04 | 12:00 | ships | Why do tugboats carry 4 tires on their bow? | Heavy ship mechanics trigger strong visual engagement. | `queue/05-short-tugboat-front-tires.json` |
+| 6 | 2027-01-04 | 18:30 | body | Why does your nose block 1 nostril at a time? | Body topics generate 1.44x higher views on our channel. | `queue/06-short-nasal-cycle-one-nostril.json` |
+| 7 | 2027-01-05 | 12:00 | weird animal defenses | Why do sea cucumbers eject internal organs? | Viewers love bizarre survival tactics that sound fake but are 100 percent real biology. | `queue/07-short-sea-cucumber-shield.json` |
 | 8 | 2027-01-05 | 18:30 | animals | Why do cows have 4 stomachs? | proven why/how shape, reserve bank | `queue/08-short-cow-four-stomachs.json` |
 | 9 | 2027-01-06 | 12:00 | animals | How do bats fly in total darkness? | proven why/how shape, reserve bank | `queue/09-short-bat-echolocation.json` |
 
 ## Channel results
 
-Views read 2027-01-02 02:51Z (YouTube Data API + YouTube Analytics API). Refreshed by itself every day.
+Views read 2027-01-02 02:56Z (YouTube Data API + YouTube Analytics API). Refreshed by itself every day.
 
 | Views | Title | Video |
 |---|---|---|
@@ -93,8 +93,8 @@ Views read 2027-01-02 02:51Z (YouTube Data API + YouTube Analytics API). Refresh
 | 20 | Why is San Francisco's Golden Gate Bridge orange, not gold? | [_KRkZ6D0094](https://youtube.com/shorts/_KRkZ6D0094) |
 | 19 | How does a shrimp punch as fast as a bullet? | [vJWe9-y1rmU](https://youtube.com/shorts/vJWe9-y1rmU) |
 | 17 | How do water bears survive extreme conditions? | [EpV-XwlsdRo](https://youtube.com/shorts/EpV-XwlsdRo) |
+| 5 | How do bees tell others where flowers are? | [GsMffBr-hcA](https://youtube.com/shorts/GsMffBr-hcA) |
 | 5 | Why do sloths climb all the way down to poop? | [1xDDqZ7FX9I](https://youtube.com/shorts/1xDDqZ7FX9I) |
-| 4 | How do bees tell others where flowers are? | [GsMffBr-hcA](https://youtube.com/shorts/GsMffBr-hcA) |
 | 4 | PREVIEW Do you know which beetle shoots a boiling explosion from its bottom? | [OorvwlTnkDE](https://youtube.com/shorts/OorvwlTnkDE) |
 | 4 | Why does Paris keep repainting the Eiffel Tower? | [1bo0agQRtzA](https://youtube.com/shorts/1bo0agQRtzA) |
 | 0 | How do camels survive 7 days without water? | [_-goPID1ml4](https://youtube.com/shorts/_-goPID1ml4) |
@@ -134,11 +134,11 @@ Views read 2027-01-02 02:51Z (YouTube Data API + YouTube Analytics API). Refresh
 | 22 | deleted | 2026-12-16 | 18:30 | Do you know why sloths climb all the way down just to poop? | [kCSLsvXADSw](https://youtube.com/shorts/kCSLsvXADSw) | `used/2026-12-16-1830-sloth-poop.json` |
 | 23 | queued | planned 2027-01-02 | 12:00 | Why does this newt push 8 ribs out of its body? |  | `queue/00a-short-spanish-ribbed-newt-ribs.json` |
 | 24 | queued | planned 2027-01-02 | 18:30 | Why does a fulmar chick shoot oil 2 meters? |  | `queue/00b-short-fulmar-chick-oil-spray.json` |
-| 25 | queued | planned 2027-01-03 | 12:00 | Why do sea cucumbers eject internal organs? |  | `queue/01-short-sea-cucumber-shield.json` |
-| 26 | queued | planned 2027-01-03 | 18:30 | Why does morning breath happen to everyone? |  | `queue/02-short-human-stale-breath.json` |
-| 27 | queued | planned 2027-01-04 | 12:00 | Why are traffic cones painted with 2 white bands? |  | `queue/03-short-traffic-cone-orange.json` |
-| 28 | queued | planned 2027-01-04 | 18:30 | Why do tugboats carry 4 tires on their bow? |  | `queue/05-short-tugboat-front-tires.json` |
-| 29 | queued | planned 2027-01-05 | 12:00 | Why does your nose block 1 nostril at a time? |  | `queue/06-short-nasal-cycle-one-nostril.json` |
+| 25 | queued | planned 2027-01-03 | 12:00 | Why does morning breath happen to everyone? |  | `queue/02-short-human-stale-breath.json` |
+| 26 | queued | planned 2027-01-03 | 18:30 | Why are traffic cones painted with 2 white bands? |  | `queue/03-short-traffic-cone-orange.json` |
+| 27 | queued | planned 2027-01-04 | 12:00 | Why do tugboats carry 4 tires on their bow? |  | `queue/05-short-tugboat-front-tires.json` |
+| 28 | queued | planned 2027-01-04 | 18:30 | Why does your nose block 1 nostril at a time? |  | `queue/06-short-nasal-cycle-one-nostril.json` |
+| 29 | queued | planned 2027-01-05 | 12:00 | Why do sea cucumbers eject internal organs? |  | `queue/07-short-sea-cucumber-shield.json` |
 | 30 | queued | planned 2027-01-05 | 18:30 | Why do cows have 4 stomachs? |  | `queue/08-short-cow-four-stomachs.json` |
 | 31 | queued | planned 2027-01-06 | 12:00 | How do bats fly in total darkness? |  | `queue/09-short-bat-echolocation.json` |
 | 32 | reserve |  |  | How does the axolotl grow back a lost leg? |  | `reserve/dead-axolotl-regrow.json` |
@@ -542,7 +542,7 @@ _Uploaded with a publish time; goes public at the slot._
 
 _Uploaded with a publish time; goes public at the slot._
 
-**Views:** 4
+**Views:** 5
 
 | Scene | Narration | Caption |
 |---|---|---|
@@ -608,23 +608,9 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 **Facts:**
 - {'claim': 'Northern fulmar chicks can shoot foul stomach oil up to 2 meters away to protect their nests.', 'source': 'https://www.britannica.com/animal/fulmar'}
 
-### 25. Why do sea cucumbers eject internal organs?
+### 25. Why does morning breath happen to everyone?
 
-**Status:** queued · **Date:** 2027-01-03 · **Slot:** 12:00 ET · **File:** `queue/01-short-sea-cucumber-shield.json`
-
-| Scene | Narration | Caption |
-|---|---|---|
-| 1 | Why do sea cucumbers shoot out 25 internal organs when threatened by a hungry crab? | 25 organs shot out |
-| 2 | How? It forces sticky threads from its rear to entangle the attacker. | Sticky threads entangle |
-| 3 | Here's the trick: the animal does not die from this extreme act. | Regrows tissues later |
-| 4 | It regrows those vital tissues later because surviving the immediate bite is priority number one. |  |
-
-**Facts:**
-- {'claim': 'Some sea cucumbers can expel up to 25 sticky tubules or parts of their internal anatomy as a defense mechanism, later regenerating them.', 'source': 'https://www.nationalgeographic.com/animals/invertebrates/facts/sea-cucumbers'}
-
-### 26. Why does morning breath happen to everyone?
-
-**Status:** queued · **Date:** 2027-01-03 · **Slot:** 18:30 ET · **File:** `queue/02-short-human-stale-breath.json`
+**Status:** queued · **Date:** 2027-01-03 · **Slot:** 12:00 ET · **File:** `queue/02-short-human-stale-breath.json`
 
 | Scene | Narration | Caption |
 |---|---|---|
@@ -636,9 +622,9 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 **Facts:**
 - {'claim': 'Salivary gland production drops significantly during sleep, reducing output by up to 50 percent or more.', 'source': 'https://www.mouthhealthy.org/all-topics-a-z/bad-breath'}
 
-### 27. Why are traffic cones painted with 2 white bands?
+### 26. Why are traffic cones painted with 2 white bands?
 
-**Status:** queued · **Date:** 2027-01-04 · **Slot:** 12:00 ET · **File:** `queue/03-short-traffic-cone-orange.json`
+**Status:** queued · **Date:** 2027-01-03 · **Slot:** 18:30 ET · **File:** `queue/03-short-traffic-cone-orange.json`
 
 | Scene | Narration | Caption |
 |---|---|---|
@@ -650,9 +636,9 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 **Facts:**
 - {'claim': 'Safety cones typically feature 2 retroreflective bands for night visibility.', 'source': 'https://mutcd.fhwa.dot.gov/htm/2009/part6/part6f.htm'}
 
-### 28. Why do tugboats carry 4 tires on their bow?
+### 27. Why do tugboats carry 4 tires on their bow?
 
-**Status:** queued · **Date:** 2027-01-04 · **Slot:** 18:30 ET · **File:** `queue/05-short-tugboat-front-tires.json`
+**Status:** queued · **Date:** 2027-01-04 · **Slot:** 12:00 ET · **File:** `queue/05-short-tugboat-front-tires.json`
 
 | Scene | Narration | Caption |
 |---|---|---|
@@ -664,9 +650,9 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 **Facts:**
 - {'claim': 'Tugboats mount 4 or more large rubber tires on their bow as shock-absorbing fenders while pushing ships.', 'source': 'https://www.maritime-executive.com/article/tugboat-fender-design-and-safety'}
 
-### 29. Why does your nose block 1 nostril at a time?
+### 28. Why does your nose block 1 nostril at a time?
 
-**Status:** queued · **Date:** 2027-01-05 · **Slot:** 12:00 ET · **File:** `queue/06-short-nasal-cycle-one-nostril.json`
+**Status:** queued · **Date:** 2027-01-04 · **Slot:** 18:30 ET · **File:** `queue/06-short-nasal-cycle-one-nostril.json`
 
 | Scene | Narration | Caption |
 |---|---|---|
@@ -677,6 +663,20 @@ _Never stated why sloths climb down. Owner asked to delete it Dec 16; gone from 
 
 **Facts:**
 - {'claim': 'During the nasal cycle, congestion alternates between sides so 1 nostril rests while the other breathes.', 'source': 'https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5153200/'}
+
+### 29. Why do sea cucumbers eject internal organs?
+
+**Status:** queued · **Date:** 2027-01-05 · **Slot:** 12:00 ET · **File:** `queue/07-short-sea-cucumber-shield.json`
+
+| Scene | Narration | Caption |
+|---|---|---|
+| 1 | Why do sea cucumbers shoot out 25 internal organs when threatened by a hungry crab? | 25 organs shot out |
+| 2 | How? It forces sticky threads from its rear to entangle the attacker. | Sticky threads entangle |
+| 3 | Here's the trick: the animal does not die from this extreme act. | Regrows tissues later |
+| 4 | It regrows those vital tissues later because surviving the immediate bite is priority number one. |  |
+
+**Facts:**
+- {'claim': 'Some sea cucumbers can expel up to 25 sticky tubules or parts of their internal anatomy as a defense mechanism, later regenerating them.', 'source': 'https://www.nationalgeographic.com/animals/invertebrates/facts/sea-cucumbers'}
 
 ### 30. Why do cows have 4 stomachs?
 
@@ -1618,11 +1618,11 @@ No idea marked posted, held or deleted is ever made again, and neither is a near
 | Why does a fulmar chick shoot oil 2 meters? | queued | 2027-01-02 |  | Weird animal defense topics yield 1.52x higher views. | `queue/00b-short-fulmar-chick-oil-spray.json` |
 | Why does this newt push 8 ribs out of its body? | queued | 2027-01-02 |  | Viewers love extreme animal defenses, and 'this' titles get 1.88x views. | `queue/00a-short-spanish-ribbed-newt-ribs.json` |
 | Why does morning breath happen to everyone? | queued | 2027-01-03 |  | Relatable everyday bodily quirks make viewers stay to learn the hidden microscopic cause. | `queue/02-short-human-stale-breath.json` |
-| Why do sea cucumbers eject internal organs? | queued | 2027-01-03 |  | Viewers love bizarre survival tactics that sound fake but are 100 percent real biology. | `queue/01-short-sea-cucumber-shield.json` |
-| Why are traffic cones painted with 2 white bands? | queued | 2027-01-04 |  | Quick answers to trivial daily questions drive high replays. | `queue/03-short-traffic-cone-orange.json` |
+| Why are traffic cones painted with 2 white bands? | queued | 2027-01-03 |  | Quick answers to trivial daily questions drive high replays. | `queue/03-short-traffic-cone-orange.json` |
+| Why does your nose block 1 nostril at a time? | queued | 2027-01-04 |  | Body topics generate 1.44x higher views on our channel. | `queue/06-short-nasal-cycle-one-nostril.json` |
 | Why do tugboats carry 4 tires on their bow? | queued | 2027-01-04 |  | Heavy ship mechanics trigger strong visual engagement. | `queue/05-short-tugboat-front-tires.json` |
 | Why do cows have 4 stomachs? | queued | 2027-01-05 |  | proven why/how shape, reserve bank | `queue/08-short-cow-four-stomachs.json` |
-| Why does your nose block 1 nostril at a time? | queued | 2027-01-05 |  | Body topics generate 1.44x higher views on our channel. | `queue/06-short-nasal-cycle-one-nostril.json` |
+| Why do sea cucumbers eject internal organs? | queued | 2027-01-05 |  | Viewers love bizarre survival tactics that sound fake but are 100 percent real biology. | `queue/07-short-sea-cucumber-shield.json` |
 | How do bats fly in total darkness? | queued | 2027-01-06 |  | proven why/how shape, reserve bank | `queue/09-short-bat-echolocation.json` |
 | How does the axolotl grow back a lost leg? | reserve |  |  |  | `reserve/dead-axolotl-regrow.json` |
 | Why Does Ice Cream Give You Brain Freeze? | reserve |  |  |  | `reserve/dead-brain-freeze.json` |

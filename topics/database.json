@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01 21:53 ET",
+ "updated": "2027-01-01 21:57 ET",
  "counts": {
   "posted": 20,
   "held": 1,
@@ -266,7 +266,7 @@
    "scripts": [
     "used/2027-01-02-1830-97-short-bee-waggle-dance.json"
    ],
-   "views": 4
+   "views": 5
   },
   {
    "id": "onion",
@@ -330,27 +330,27 @@
    ]
   },
   {
-   "id": "short-sea-cucumber-shield",
-   "title": "Why do sea cucumbers eject internal organs?",
-   "status": "queued",
-   "date": "2027-01-03",
-   "video_id": "",
-   "why": "Viewers love bizarre survival tactics that sound fake but are 100 percent real biology.",
-   "proof": "",
-   "scripts": [
-    "queue/01-short-sea-cucumber-shield.json"
-   ]
-  },
-  {
    "id": "short-traffic-cone-orange",
    "title": "Why are traffic cones painted with 2 white bands?",
    "status": "queued",
-   "date": "2027-01-04",
+   "date": "2027-01-03",
    "video_id": "",
    "why": "Quick answers to trivial daily questions drive high replays.",
    "proof": "",
    "scripts": [
     "queue/03-short-traffic-cone-orange.json"
+   ]
+  },
+  {
+   "id": "short-nasal-cycle-one-nostril",
+   "title": "Why does your nose block 1 nostril at a time?",
+   "status": "queued",
+   "date": "2027-01-04",
+   "video_id": "",
+   "why": "Body topics generate 1.44x higher views on our channel.",
+   "proof": "",
+   "scripts": [
+    "queue/06-short-nasal-cycle-one-nostril.json"
    ]
   },
   {
@@ -378,15 +378,15 @@
    ]
   },
   {
-   "id": "short-nasal-cycle-one-nostril",
-   "title": "Why does your nose block 1 nostril at a time?",
+   "id": "short-sea-cucumber-shield",
+   "title": "Why do sea cucumbers eject internal organs?",
    "status": "queued",
    "date": "2027-01-05",
    "video_id": "",
-   "why": "Body topics generate 1.44x higher views on our channel.",
+   "why": "Viewers love bizarre survival tactics that sound fake but are 100 percent real biology.",
    "proof": "",
    "scripts": [
-    "queue/06-short-nasal-cycle-one-nostril.json"
+    "queue/07-short-sea-cucumber-shield.json"
    ]
   },
   {
@@ -3543,7 +3543,7 @@
    "video_id": "GsMffBr-hcA",
    "topic": "97-short-bee-waggle-dance",
    "note": "Uploaded with a publish time; goes public at the slot.",
-   "views": 4
+   "views": 5
   },
   {
    "file": "queue/00a-short-spanish-ribbed-newt-ribs.json",
@@ -3630,48 +3630,6 @@
    "topic": "short-fulmar-chick-oil-spray"
   },
   {
-   "file": "queue/01-short-sea-cucumber-shield.json",
-   "title": "Why do sea cucumbers eject internal organs?",
-   "status": "queued",
-   "lines": [
-    "Why do sea cucumbers shoot out 25 internal organs when threatened by a hungry crab?",
-    "How? It forces sticky threads from its rear to entangle the attacker.",
-    "Here's the trick: the animal does not die from this extreme act.",
-    "It regrows those vital tissues later because surviving the immediate bite is priority number one."
-   ],
-   "scenes": [
-    {
-     "caption": "25 organs shot out",
-     "seconds": 7
-    },
-    {
-     "caption": "Sticky threads entangle",
-     "seconds": 7
-    },
-    {
-     "caption": "Regrows tissues later",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "why",
-    "science facts",
-    "weird animal defense"
-   ],
-   "facts": [
-    {
-     "claim": "Some sea cucumbers can expel up to 25 sticky tubules or parts of their internal anatomy as a defense mechanism, later regenerating them.",
-     "source": "https://www.nationalgeographic.com/animals/invertebrates/facts/sea-cucumbers"
-    }
-   ],
-   "why_views": "Viewers love bizarre survival tactics that sound fake but are 100 percent real biology.",
-   "subject": "weird animal defenses",
-   "order": 3,
-   "planned_date": "2027-01-03",
-   "slot": "12:00",
-   "topic": "short-sea-cucumber-shield"
-  },
-  {
    "file": "queue/02-short-human-stale-breath.json",
    "title": "Why does morning breath happen to everyone?",
    "status": "queued",
@@ -3708,9 +3666,9 @@
    ],
    "why_views": "Relatable everyday bodily quirks make viewers stay to learn the hidden microscopic cause.",
    "subject": "body",
-   "order": 4,
+   "order": 3,
    "planned_date": "2027-01-03",
-   "slot": "18:30",
+   "slot": "12:00",
    "topic": "short-human-stale-breath"
   },
   {
@@ -3750,9 +3708,9 @@
    ],
    "why_views": "Quick answers to trivial daily questions drive high replays.",
    "subject": "everyday things",
-   "order": 5,
-   "planned_date": "2027-01-04",
-   "slot": "12:00",
+   "order": 4,
+   "planned_date": "2027-01-03",
+   "slot": "18:30",
    "topic": "short-traffic-cone-orange"
   },
   {
@@ -3792,9 +3750,9 @@
    ],
    "why_views": "Heavy ship mechanics trigger strong visual engagement.",
    "subject": "ships",
-   "order": 6,
+   "order": 5,
    "planned_date": "2027-01-04",
-   "slot": "18:30",
+   "slot": "12:00",
    "topic": "short-tugboat-front-tires"
   },
   {
@@ -3834,10 +3792,52 @@
    ],
    "why_views": "Body topics generate 1.44x higher views on our channel.",
    "subject": "body",
+   "order": 6,
+   "planned_date": "2027-01-04",
+   "slot": "18:30",
+   "topic": "short-nasal-cycle-one-nostril"
+  },
+  {
+   "file": "queue/07-short-sea-cucumber-shield.json",
+   "title": "Why do sea cucumbers eject internal organs?",
+   "status": "queued",
+   "lines": [
+    "Why do sea cucumbers shoot out 25 internal organs when threatened by a hungry crab?",
+    "How? It forces sticky threads from its rear to entangle the attacker.",
+    "Here's the trick: the animal does not die from this extreme act.",
+    "It regrows those vital tissues later because surviving the immediate bite is priority number one."
+   ],
+   "scenes": [
+    {
+     "caption": "25 organs shot out",
+     "seconds": 7
+    },
+    {
+     "caption": "Sticky threads entangle",
+     "seconds": 7
+    },
+    {
+     "caption": "Regrows tissues later",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science facts",
+    "weird animal defense"
+   ],
+   "facts": [
+    {
+     "claim": "Some sea cucumbers can expel up to 25 sticky tubules or parts of their internal anatomy as a defense mechanism, later regenerating them.",
+     "source": "https://www.nationalgeographic.com/animals/invertebrates/facts/sea-cucumbers"
+    }
+   ],
+   "why_views": "Viewers love bizarre survival tactics that sound fake but are 100 percent real biology.",
+   "subject": "weird animal defenses",
    "order": 7,
    "planned_date": "2027-01-05",
    "slot": "12:00",
-   "topic": "short-nasal-cycle-one-nostril"
+   "topic": "short-sea-cucumber-shield"
   },
   {
    "file": "queue/08-short-cow-four-stomachs.json",
@@ -6400,7 +6400,7 @@
   }
  ],
  "channel": {
-  "checked": "2027-01-02 02:51Z",
+  "checked": "2027-01-02 02:56Z",
   "source": "YouTube Data API + YouTube Analytics API",
   "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
   "subscribers": 32,
@@ -6419,7 +6419,7 @@
     "title": "How do bees tell others where flowers are?",
     "published": "2027-01-02",
     "privacy": "private",
-    "views": 4,
+    "views": 5,
     "description": "The waggle dance of 1 honeybee encodes direction and distance to flowers. How do bees tell others where flowers are?\nNew why, every day. #Shorts #ScienceFacts\n\nAnimated with code. Narration is an AI voice. Emoji graphics: Fluent Emoji by Microsoft (MIT) and Twemoji (CC BY 4.0).",
     "likes": 0,
     "comments": 0,

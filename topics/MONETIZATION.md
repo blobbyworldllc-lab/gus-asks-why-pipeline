@@ -1,7 +1,7 @@
 # Gus Asks Why: road to monetization (updated 2027-01-02, written daily by topics/monetization.py)
 
 Subscribers **32**; Shorts views in the last 90 days **27,646**; long-video watch hours **1.9** (estimate until the analytics key allows).
-Pace over the last 14 days: 607.9 Shorts views a day, 0.357 subscribers a day. Terms: current terms; applications from 2027-02-01 need 8,000 hours or 20M Shorts views.
+Pace over the last 14 days: 608.0 Shorts views a day, 0.357 subscribers a day. Terms: current terms; applications from 2027-02-01 need 8,000 hours or 20M Shorts views.
 
 | goal | subscribers | Shorts views (90 days) | watch hours (365 days) | views a day needed | projected at this pace |
 |---|---|---|---|---|---|
