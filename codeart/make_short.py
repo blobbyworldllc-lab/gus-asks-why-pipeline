@@ -436,7 +436,9 @@ def mix(voice, total, scenes, cues, out: Path) -> Path:
         seg = fx[i:i + len(s)]
         seg += s[:len(seg)].astype(np.float32)
     (out / "sfx.json").write_text(json.dumps(sorted({name for _, name in cues})))   # checked by run.check
-    total_mix = end_fade(voice * 1.0 + sea * 0.10 * seag + fx)      # no music bed (owner's rule)
+    # the voice buffer runs 1 s past the video; cut it to the video's length first, so the quiet ending is the
+    # video's own last 0.35 s (run 53258475514: a fade on the buffer's end left -25.7 dB in the video's last 0.3 s)
+    total_mix = end_fade((voice * 1.0 + sea * 0.10 * seag + fx)[:int(total * SR)])   # no music bed (owner's rule)
     raw = out / "mix_raw.wav"
     write_wav(raw, total_mix / max(1e-6, np.max(np.abs(total_mix))) * 0.9)
     # two-pass loudness normalisation to -14 LUFS, true peak -1.5 dB

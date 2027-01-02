@@ -38,3 +38,26 @@ def test_gemini_key_survives_a_byte_order_mark(monkeypatch):
     assert refill.key() == "AIzaTEST"
     src = (ROOT / "topics" / "ai_review.py").read_text()
     assert src.count('.replace("\\ufeff", "").strip()') == 3
+
+
+def test_a_real_mix_under_a_sea_bed_passes_the_ending_check(tmp_path):
+    """End to end, as run 53258475514 built the cow Short: sea bed on, voice buffer 1 s longer than the video."""
+    import importlib.util
+    import subprocess
+    import make_short
+    spec = importlib.util.spec_from_file_location("codeart_run_t", ROOT / "codeart" / "run.py")
+    run = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(run)
+    total, sr = 6.0, make_short.SR
+    voice = np.zeros(int(total * sr) + sr, np.float32)
+    voice[sr:int(4.5 * sr)] = 0.3 * np.sin(np.arange(int(3.5 * sr)) / sr * 2 * np.pi * 220)
+    painter = sorted(make_short.SEA_SCENES)[0]
+    audio = make_short.mix(voice, total, [{"start": 0.0, "dur": total, "painter": painter}], [], tmp_path)
+    vid = tmp_path / "v.mp4"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", f"color=c=blue:s=108x192:d={total}",
+                    "-i", str(audio), "-c:v", "libx264", "-c:a", "aac", "-shortest", str(vid)], check=True)
+    assert run.ending(vid) == []
+    import soundfile as sf
+    a, rate = sf.read(str(audio))
+    assert abs(len(a) / rate - total) < 0.01            # the mix ends where the video ends, not 1 s later
+    assert float(np.max(np.abs(a[-int(0.3 * rate):]))) < 1e-3   # so the video's own last 0.3 s is silent
