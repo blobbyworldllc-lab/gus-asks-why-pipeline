@@ -2,13 +2,15 @@
 finders like encyclopedia, whatever open sources are available that can find the best interesting facts").
 
 Free and daily, no Claude, no key: called by topics/refill.py before the writer. Writes topics/fact_candidates.json.
-1. Find (from the rendered pages, so hooks kept in templates and subpages count): Wikipedia's "Did you know" hooks (editors pick the most surprising new fact of an article, each hook
-   must be cited there; the Main Page set and Recent additions) and Wikipedia's "Unusual articles" list.
-   Both through the free MediaWiki API (en.wikipedia.org/w/api.php), no login.
+1. Find (from the rendered pages, so hooks kept in templates count): Wikipedia's "Did you know" hooks (editors pick
+   the most surprising new fact of an article, each hook must be cited there; the Main Page set and Recent
+   additions), through the free MediaWiki API (en.wikipedia.org/w/api.php), no login. The "Unusual articles"
+   parser is kept but off (EXTRA_PAGES): that list is mostly places, people and crime stories.
 2. Check against a second source: the article itself. Its plain text must contain every number in the hook and
    at least 60% of the hook's content words; and the article must list at least one outside reference
    (a non-Wikipedia https link), which becomes the fact's source for the script. Unchecked hooks are dropped.
-3. Keep only what fits the channel: a subject topics/rank.py can place (not "other"), no pattern our results
+3. Keep only what fits the channel: an animal, a body part (not a person), space or food (subject_of), nothing
+   grim (GRIM), a real outside source, no pattern our results
    block or avoid (topics/learn.py), and not a copy of anything posted, queued or in reserve
    (topics/ideas.py duplicate_of, the same concept check as every script).
 4. Rank with our own numbers: the subject's and family's views multiplier from topics/learn.py, plus a hook
@@ -34,6 +36,9 @@ WIKI = "https://en.wikipedia.org/wiki/"
 UA = "GusAsksWhyFactFinder/1.0 (https://github.com/blobbyworldllc-lab/gus-asks-why-pipeline)"
 DYK_PAGE, UNUSUAL_PAGE = "Wikipedia:Recent additions", "Wikipedia:Unusual articles"
 DYK_NOW = "Template:Did you know"          # the set on the Main Page right now
+# Unusual articles was read on 2027-01-02 (4,388 rows) and is mostly places, people and crime stories: none of the
+# top 10 fit a family-friendly why/how Short, so it is off by default; its parser stays for a narrower list.
+EXTRA_PAGES: tuple = ()
 MAX_CHECKS, TOP, HINT_N, WORD_SHARE = 40, 30, 6, 0.6
 STOP = set("""about above after again against because been before being below between both could doing during
 each every from further have having here into itself more most other ought over same should some such than that
@@ -44,7 +49,8 @@ SUPER = re.compile(r"\b(only|first|largest|biggest|fastest|slowest|longest|small
 GRIM = re.compile(r"\b(kill\w*|death|deaths|died|dies|murder\w*|war|wars|massacre\w*|executed|suicide|bomb\w*|"
                   r"shot dead|genocide|corpse\w*|battle\w*|soldiers?|troops|nazis?|mortality|cannibal\w*|"
                   r"human brains?|serial|assassin\w*|terror\w*|hoax\w*|blow up the enemy|starv\w*|eat (?:your|their) friends|"
-                  r"crash\w*|drown\w*)\b")   # the writer's rule: family-friendly, no graphic death
+                  r"crash\w*|drown\w*|dead|die|cancer|drugs?|stolen|crime\w*|prison\w*|police|skulls?|ossuar\w*|"
+                  r"bones of|graves?|tombs?|funeral\w*|sex\w*|naked|nude|tortur\w*|wine|beer|alcohol\w*|vodka|pulled out)\b")   # the writer's rule: family-friendly, no graphic death
 BAD_REF = re.compile(r"wikipedia\.org|wikimedia\.org|wikidata\.org|archive\.org/web|google\.com/books\?id=$|"
                      r"facebook\.com|youtube\.com|twitter\.com|x\.com/|instagram\.com|reddit\.com|tiktok\.com|"
                      r"toolforge\.org|viaf\.org|worldcat\.org")
@@ -156,7 +162,7 @@ def find(today: dt.date, fetch=None) -> tuple[list[dict], list[str]]:
     """Hooks from the rendered pages (Wikipedia builds both from templates and subpages), wikitext as a fallback."""
     found, checked = [], []
     for page, html_p, wt_p in [(p, parse_dyk_html, parse_dyk) for p in (DYK_NOW, DYK_PAGE)] + \
-                              [(UNUSUAL_PAGE, parse_unusual_html, parse_unusual)]:
+                              [(p, parse_unusual_html, parse_unusual) for p in EXTRA_PAGES]:
         try:
             txt, wt = _page(page, fetch)
             got = html_p(txt) or wt_p(wt)
@@ -223,6 +229,17 @@ BODY = re.compile(r"\b(fingers?|toes?|stomach|skin|brain|ears?|eyes?|teeth|tooth
                   r"sneez\w*|hiccups?|yawn\w*|sweat\w*|goosebumps|saliva|hair|nails?|lungs?|blink\w*)\b")
 
 
+ANIMAL = re.compile(r"\b(species|genus|animals?|mammals?|reptiles?|amphibians?|insects?|birds?|fish|frogs?|toads?|"
+                    r"snakes?|lizards?|geckos?|beetles?|ants?|bees?|wasps?|moths?|butterfl\w+|spiders?|scorpions?|"
+                    r"crabs?|shrimps?|lobsters?|worms?|snails?|slugs?|whales?|dolphins?|sharks?|rays?|eels?|bats?|"
+                    r"owls?|parrots?|monkeys?|apes?|rats?|mice|squirrels?|deer|axolotls?|salamanders?|newts?|turtles?|"
+                    r"tortoises?|crocodiles?|alligators?|jellyfish|squids?|octopus\w*|corals?|mosquito\w*|flies|"
+                    r"caterpillars?|penguins?|seals?|otters?|foxes|fox|wolves|wolf|bears?|camels?|hippos?\w*|"
+                    r"elephants?|giraffes?|sloths?|wombats?|hagfish|sea cucumbers?|starfish|pufferfish)\b")
+PEOPLE = re.compile(r"\b(people|person|residents|players?|songs?|priests?|kings?|queens?|presidents?|ministers?|"
+                    r"comedians?|artists?|authors?|folklore|legend|myths?|church|chapel|temple|shrine|town|village)\b")
+
+
 def subject_of(hook: str, article: str = "") -> str:
     """The Short's subject, from strong signals only; anything else is "other" and never offered. An animal counts
     only when the article is about it or the hook opens with it ("A beetle that ..."), so an idiom ("like fish in a
@@ -232,12 +249,13 @@ def subject_of(hook: str, article: str = "") -> str:
     import rank
     low = hook.lower()
     pat = dict(prior.FAMILIES)["animal_other"]             # rank's word list misses lizards
-    if re.search(pat, article.lower()) or re.search(pat, " ".join(low.split()[:6])):
+    opening = " ".join(low.split()[:6])
+    if any(re.search(p, t) for p in (pat, ANIMAL.pattern) for t in (article.lower(), opening)):
         return rank.refine("animals", hook)
-    if BODY.search(low):
+    if BODY.search(low) and not PEOPLE.search(low):
         return "body"
     for subj, p in rank.KEYWORDS:
-        if subj in ("space", "food", "everyday things") and re.search(p, low):
+        if subj in ("space", "food") and re.search(p, low):
             return subj
     return "other"
 
@@ -282,7 +300,8 @@ def run(today: dt.date | None = None, fetch=None, known=None) -> dict:
     today = today or dt.date.today()
     old = {c["hook"]: c for c in (json.loads(OUT.read_text()).get("checked", []) if OUT.exists() else [])}
     found, pages = find(today, fetch)
-    checked, n = list(old.values()), 0
+    live = {"Wikipedia Did you know"} | ({"Wikipedia Unusual articles"} if UNUSUAL_PAGE in EXTRA_PAGES else set())
+    checked, n = [c for c in old.values() if c.get("found_in") in live], 0   # a source switched off leaves the list
     # the daily checks go to the most promising hooks first (our numbers x hook), not the page's order,
     # so an animal's strange defence is checked before the thousandth island
     todo = rank_candidates([c for c in found if c["hook"] not in old], known=None)

@@ -300,9 +300,10 @@ Runs in the daily job (`topics/refill.py`), free, no Claude:
   used, not just reported: `writer_hint()` in the writer's prompt, `refuse()` drops new scripts in a blocked pattern,
   `bonus()` moves favored scripts up in `topics/experiments.py::match`, and the worst drop-off beat is named to the
   writer.
-- `topics/factfinder.py` feeds the writer checked facts from Wikipedia's Did you know and Unusual articles (the
-  article must agree and cite an outside source, which becomes the script's fact source), deduplicated and ranked by
-  the learned results.
+- `topics/factfinder.py` feeds the writer checked facts from Wikipedia's Did you know (the article must agree and
+  cite an outside source, which becomes the script's fact source): only animals, body parts, space and food, nothing
+  grim, no copies, ranked by the learned results. Unusual articles was tried live on 2027-01-02 and switched off: it
+  is mostly places, people and crime stories.
 - `topics/monetization.py` writes `topics/MONETIZATION.md`: subscribers, 90-day Shorts views and long-video watch
   hours against the Partner Program thresholds (new applicants from 2027-02-01: 1,000 subscribers and 8,000 hours or
   20M Shorts views; Fan Funding: 500 and 3,000 hours or 3M), the views a day each needs and the projected date.
