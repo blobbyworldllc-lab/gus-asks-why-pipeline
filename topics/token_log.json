@@ -316,5 +316,23 @@
   "short": "daily run",
   "what": "free review of 2 script(s) by gpt-4.1, gemini",
   "claude_tokens": 0
+ },
+ {
+  "date": "2027-01-02",
+  "short": "daily run",
+  "what": "free review of 3 script(s) by gpt-4.1, gemini",
+  "claude_tokens": 0
+ },
+ {
+  "date": "2027-01-02",
+  "short": "daily run",
+  "what": "free review of 1 script(s) by gpt-4.1, gemini",
+  "claude_tokens": 0
+ },
+ {
+  "date": "2027-01-02",
+  "short": "daily run",
+  "what": "free review of 1 script(s) by gpt-4.1, gemini",
+  "claude_tokens": 0
  }
 ]

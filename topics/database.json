@@ -1,10 +1,10 @@
 {
- "updated": "2027-01-02 01:15 ET",
+ "updated": "2027-01-02 01:30 ET",
  "counts": {
-  "posted": 21,
+  "posted": 23,
   "held": 1,
   "deleted": 1,
-  "queued": 6,
+  "queued": 5,
   "reserve": 66
  },
  "ideas": [
@@ -269,15 +269,39 @@
    "views": 5
   },
   {
+   "id": "04-short-cow-four-stomachs",
+   "title": "Why do cows have 4 stomachs?",
+   "status": "posted",
+   "date": "2027-01-03",
+   "video_id": "7PEAzKkX4Dg",
+   "why": "",
+   "proof": "",
+   "scripts": [
+    "used/2027-01-03-1830-04-short-cow-four-stomachs.json"
+   ]
+  },
+  {
    "id": "05-short-bat-echolocation",
    "title": "How do bats fly in total darkness?",
    "status": "posted",
    "date": "2027-01-03",
-   "video_id": "",
+   "video_id": "QdknV4U116w",
    "why": "",
    "proof": "",
    "scripts": [
     "used/2027-01-03-1200-05-short-bat-echolocation.json"
+   ]
+  },
+  {
+   "id": "07-short-firefly-flash-code",
+   "title": "Why do fireflies flash in 1 secret code?",
+   "status": "posted",
+   "date": "2027-01-03",
+   "video_id": "QdknV4U116w",
+   "why": "",
+   "proof": "",
+   "scripts": [
+    "used/2027-01-03-1200-07-short-firefly-flash-code.json"
    ]
   },
   {
@@ -330,15 +354,15 @@
    ]
   },
   {
-   "id": "short-everyday-shopping-cart",
-   "title": "Why do shopping carts have 4 wheels that drift?",
+   "id": "short-skin-sheds-dead-cells",
+   "title": "Why do humans shed 30000 skin cells every minute?",
    "status": "queued",
    "date": "2027-01-03",
    "video_id": "",
-   "why": "Daily objects reveal surprising engineering secrets that satisfy everyday curiosity.",
+   "why": "Viewers love surprising body facts about their own skin.",
    "proof": "",
    "scripts": [
-    "queue/03-short-everyday-shopping-cart.json"
+    "queue/03-short-skin-sheds-dead-cells.json"
    ]
   },
   {
@@ -350,31 +374,19 @@
    "why": "Quick answers to trivial daily questions drive high replays.",
    "proof": "",
    "scripts": [
-    "queue/01-short-traffic-cone-orange.json"
+    "queue/02-short-traffic-cone-orange.json"
    ]
   },
   {
-   "id": "seed-short-firefly-flash-code",
-   "title": "Why do fireflies flash in 1 secret code?",
+   "id": "short-body-shiver-warmth",
+   "title": "Why do humans shiver 5 times faster when cold?",
    "status": "queued",
    "date": "2027-01-04",
    "video_id": "",
-   "why": "",
+   "why": "Body topics keep viewers hooked with relatable physical reactions.",
    "proof": "",
    "scripts": [
-    "queue/04-seed-short-firefly-flash-code.json"
-   ]
-  },
-  {
-   "id": "short-cow-four-stomachs",
-   "title": "Why do cows have 4 stomachs?",
-   "status": "queued",
-   "date": "2027-01-04",
-   "video_id": "",
-   "why": "proven why/how shape, reserve bank",
-   "proof": "",
-   "scripts": [
-    "queue/06-short-cow-four-stomachs.json"
+    "queue/05-short-body-shiver-warmth.json"
    ]
   },
   {
@@ -1680,6 +1692,16 @@
    "scripts": []
   },
   {
+   "id": "short-cow-four-stomachs",
+   "title": "",
+   "status": "new",
+   "date": "",
+   "video_id": "",
+   "why": "proven why/how shape, reserve bank",
+   "proof": "",
+   "scripts": []
+  },
+  {
    "id": "short-credit-card-digits",
    "title": "",
    "status": "new",
@@ -1706,6 +1728,16 @@
    "date": "",
    "video_id": "",
    "why": "Viewers see power plugs every single day but rarely know the clever mechanical lock hidden inside the wall.",
+   "proof": "",
+   "scripts": []
+  },
+  {
+   "id": "short-everyday-shopping-cart",
+   "title": "",
+   "status": "new",
+   "date": "",
+   "video_id": "",
+   "why": "Daily objects reveal surprising engineering secrets that satisfy everyday curiosity.",
    "proof": "",
    "scripts": []
   },
@@ -3627,8 +3659,92 @@
    "subject": "animals",
    "date": "2027-01-03",
    "slot": "12:00",
-   "video_id": "",
+   "video_id": "QdknV4U116w",
    "topic": "05-short-bat-echolocation",
+   "note": "Uploaded with a publish time; goes public at the slot."
+  },
+  {
+   "file": "used/2027-01-03-1200-07-short-firefly-flash-code.json",
+   "title": "Why do fireflies flash in 1 secret code?",
+   "status": "posted",
+   "lines": [
+    "Why do fireflies flash a code of 1 pattern per species?",
+    "How? A chemical reaction in the abdomen makes cold light with almost no heat.",
+    "It works because each species flashes its own timing pattern to find a mate.",
+    "So the light is a name tag in the dark."
+   ],
+   "scenes": [
+    {
+     "caption": "",
+     "seconds": 7
+    },
+    {
+     "caption": "",
+     "seconds": 7
+    },
+    {
+     "caption": "",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science facts"
+   ],
+   "facts": [
+    {
+     "claim": "Each firefly species has 1 distinct flash pattern used to find mates.",
+     "source": "https://www.britannica.com/animal/firefly"
+    }
+   ],
+   "why_views": "proven why/how shape, reserve bank",
+   "subject": "animals",
+   "date": "2027-01-03",
+   "slot": "12:00",
+   "video_id": "QdknV4U116w",
+   "topic": "07-short-firefly-flash-code",
+   "note": "Uploaded with a publish time; goes public at the slot."
+  },
+  {
+   "file": "used/2027-01-03-1830-04-short-cow-four-stomachs.json",
+   "title": "Why do cows have 4 stomachs?",
+   "status": "posted",
+   "lines": [
+    "Why do cows have 4 stomachs to digest grass with a secret trick?",
+    "How? The first chamber stores grass, then the cow chews it again as cud.",
+    "It works because microbes in the rumen break tough grass fibers down.",
+    "So one stomach became 4 chambers, and grass turns into milk."
+   ],
+   "scenes": [
+    {
+     "caption": "",
+     "seconds": 7
+    },
+    {
+     "caption": "",
+     "seconds": 7
+    },
+    {
+     "caption": "",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science facts"
+   ],
+   "facts": [
+    {
+     "claim": "Cattle have a 4-chambered stomach: rumen, reticulum, omasum and abomasum.",
+     "source": "https://www.britannica.com/animal/cow"
+    }
+   ],
+   "why_views": "proven why/how shape, reserve bank",
+   "subject": "animals",
+   "date": "2027-01-03",
+   "slot": "18:30",
+   "video_id": "7PEAzKkX4Dg",
+   "topic": "04-short-cow-four-stomachs",
    "note": "Uploaded with a publish time; goes public at the slot."
   },
   {
@@ -3716,7 +3832,7 @@
    "topic": "short-nasal-cycle-one-nostril"
   },
   {
-   "file": "queue/01-short-traffic-cone-orange.json",
+   "file": "queue/02-short-traffic-cone-orange.json",
    "title": "Why are traffic cones painted with 2 white bands?",
    "status": "queued",
    "lines": [
@@ -3758,128 +3874,88 @@
    "topic": "short-traffic-cone-orange"
   },
   {
-   "file": "queue/03-short-everyday-shopping-cart.json",
-   "title": "Why do shopping carts have 4 wheels that drift?",
+   "file": "queue/03-short-skin-sheds-dead-cells.json",
+   "title": "Why do humans shed 30000 skin cells every minute?",
    "status": "queued",
    "lines": [
-    "Why do shopping carts have 4 wheels that always drift sideways?",
-    "How? The front wheels swivel freely while the back wheels stay fixed in place.",
-    "Here's the trick: this lets heavy carts turn sharp corners in narrow store aisles.",
-    "Shopping carts have this design so they turn easily under heavy loads."
+    "Why do humans shed 30,000 dead skin cells every single minute?",
+    "How? It happens because old cells push up and flake off constantly.",
+    "Here's the trick: this steady loss makes a fresh layer grow underneath.",
+    "Your skin replaces itself completely so you stay protected against germs."
    ],
    "scenes": [
     {
-     "caption": "front wheels swivel",
+     "caption": "Why shed skin?",
      "seconds": 7
     },
     {
-     "caption": "turn sharp corners",
+     "caption": "Cells flake off",
      "seconds": 7
     },
     {
-     "caption": "turn easily under loads",
+     "caption": "New layer grows",
      "seconds": 7
     }
    ],
    "tags": [
     "why",
     "science facts",
-    "everyday things"
+    "body"
    ],
    "facts": [
     {
-     "claim": "4 wheels allow shopping carts to steer",
-     "source": "https://www.smithsonianmag.com/innovation/history-shopping-cart-180957973/"
+     "claim": "Humans shed about 30,000 to 40,000 dead skin cells every minute.",
+     "source": "https://www.ncbi.nlm.nih.gov/books/NBK548464/"
     }
    ],
-   "why_views": "Daily objects reveal surprising engineering secrets that satisfy everyday curiosity.",
-   "subject": "everyday things",
+   "why_views": "Viewers love surprising body facts about their own skin.",
+   "subject": "body",
    "order": 4,
    "planned_date": "2027-01-03",
    "slot": "18:30",
-   "topic": "short-everyday-shopping-cart"
+   "topic": "short-skin-sheds-dead-cells"
   },
   {
-   "file": "queue/04-seed-short-firefly-flash-code.json",
-   "title": "Why do fireflies flash in 1 secret code?",
+   "file": "queue/05-short-body-shiver-warmth.json",
+   "title": "Why do humans shiver 5 times faster when cold?",
    "status": "queued",
    "lines": [
-    "Why do fireflies flash a code of 1 pattern per species?",
-    "How? A chemical reaction in the abdomen makes cold light with almost no heat.",
-    "It works because each species flashes its own timing pattern to find a mate.",
-    "So the light is a name tag in the dark."
+    "Why do humans shiver rapidly up to 5 times per second when cold?",
+    "How? Your brain commands tiny muscle fibers to twitch in quick bursts.",
+    "Here's the trick: this fast movement creates internal friction.",
+    "Your body shivers so the generated heat warms up your blood."
    ],
    "scenes": [
     {
-     "caption": "",
+     "caption": "Why do we shiver?",
      "seconds": 7
     },
     {
-     "caption": "",
+     "caption": "Muscles twitch fast",
      "seconds": 7
     },
     {
-     "caption": "",
+     "caption": "Internal friction",
      "seconds": 7
     }
    ],
    "tags": [
     "why",
-    "science facts"
+    "science facts",
+    "body"
    ],
    "facts": [
     {
-     "claim": "Each firefly species has 1 distinct flash pattern used to find mates.",
-     "source": "https://www.britannica.com/animal/firefly"
+     "claim": "Shivering can cause muscles to contract about 5 times per second.",
+     "source": "https://www.ncbi.nlm.nih.gov/books/NBK538150/"
     }
    ],
-   "why_views": "proven why/how shape, reserve bank",
-   "subject": "animals",
+   "why_views": "Body topics keep viewers hooked with relatable physical reactions.",
+   "subject": "body",
    "order": 5,
    "planned_date": "2027-01-04",
    "slot": "12:00",
-   "topic": "seed-short-firefly-flash-code"
-  },
-  {
-   "file": "queue/06-short-cow-four-stomachs.json",
-   "title": "Why do cows have 4 stomachs?",
-   "status": "queued",
-   "lines": [
-    "Why do cows have 4 stomachs to digest grass with a secret trick?",
-    "How? The first chamber stores grass, then the cow chews it again as cud.",
-    "It works because microbes in the rumen break tough grass fibers down.",
-    "So one stomach became 4 chambers, and grass turns into milk."
-   ],
-   "scenes": [
-    {
-     "caption": "",
-     "seconds": 7
-    },
-    {
-     "caption": "",
-     "seconds": 7
-    },
-    {
-     "caption": "",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "why",
-    "science facts"
-   ],
-   "facts": [
-    {
-     "claim": "Cattle have a 4-chambered stomach: rumen, reticulum, omasum and abomasum.",
-     "source": "https://www.britannica.com/animal/cow"
-    }
-   ],
-   "why_views": "proven why/how shape, reserve bank",
-   "subject": "animals",
-   "order": 6,
-   "planned_date": "2027-01-04",
-   "slot": "18:30",
-   "topic": "short-cow-four-stomachs"
+   "topic": "short-body-shiver-warmth"
   },
   {
    "file": "reserve/dead-axolotl-regrow.json",
@@ -6322,7 +6398,7 @@
   }
  ],
  "channel": {
-  "checked": "2027-01-02 06:12Z",
+  "checked": "2027-01-02 06:26Z",
   "source": "YouTube Data API + YouTube Analytics API",
   "retention": "ok: 61 videos",
   "subscribers": 32,
@@ -6361,7 +6437,7 @@
     "title": "How Does an Electric Eel Knock Out Fish Without Touching?",
     "published": "2026-12-31",
     "privacy": "public",
-    "views": 475,
+    "views": 482,
     "description": "The electric eel isn't even an eel. About 80 percent of its body is electric organs, stacked like batteries, and it fires up to 860 volts at once.\nWhy a fish is stunned before the eel ever touches it.\n#Shorts #Why #electriceel #animalfacts\n\nFrom our full film, 10 Wild Animal Weapons: https://www.youtube.com/watch?v=_E6Uf1nRtbo",
     "likes": 4,
     "comments": 0,

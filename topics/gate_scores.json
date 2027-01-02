@@ -2401,6 +2401,54 @@
      ]
     }
    }
+  },
+  "short-skin-sheds-dead-cells.json": {
+   "lines_hash": "0b3cf6b7cee68986",
+   "rubric": "v3",
+   "reviewers": {
+    "gemini": {
+     "overall": 6.8,
+     "items": {
+      "topic_potential": 9.0,
+      "hook": 7.0,
+      "what": 7.0,
+      "number": 8.0,
+      "how": 6.0,
+      "interesting": 6.0,
+      "clarity": 7.0,
+      "dialogue": 8.0,
+      "payoff_loop": 6.0,
+      "storyboard": 5.0,
+      "cold_open": 5.0
+     },
+     "fixes": [
+      "Fix cold_open: Change frame 0 to include the question 'Why do humans shed 30,000 cells every minute?' on screen and ensure the character is performing a distinct action, not just entering.",
+      "Fix storyboard/acting: The current storyboard uses 'lunge' and 'cheer' which don't correlate to the biological mechanism of cell shedding; replace with an animation showing cells flaking off the character's surface to visually demonstrate the mechanism.",
+      "Fix story flow: Rewrite the middle lines to explain the mechanism (keratinization/cell turnover) rather than just stating it 'happens'; ensure the payoff leads back into the opening question."
+     ]
+    },
+    "gemini-check": {
+     "overall": 7.0,
+     "items": {
+      "topic_potential": 8.5,
+      "hook": 8.0,
+      "what": 8.0,
+      "number": 9.0,
+      "how": 7.0,
+      "interesting": 7.0,
+      "clarity": 7.5,
+      "dialogue": 7.5,
+      "payoff_loop": 7.0,
+      "storyboard": 7.0,
+      "cold_open": 6.8
+     },
+     "fixes": [
+      "Change the title and first line to a plain Why/How question under 60 characters without spelling out numbers with commas: 'Why do humans shed 30,000 skin cells every minute?'",
+      "Clarify the 'how' step by actually showing the cells flaking off or moving upward on screen instead of just talking.",
+      "Improve the cold open by having a threat or visual element moving in the first 2 seconds so the viewer instantly understands what is happening."
+     ]
+    }
+   }
   }
  },
  "video": {
@@ -2935,6 +2983,9 @@
   ],
   "short-everyday-shopping-cart.json": [
    "5f0e05623d1bcfe4"
+  ],
+  "short-skin-sheds-dead-cells.json": [
+   "0b3cf6b7cee68986"
   ]
  }
 }

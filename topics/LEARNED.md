@@ -1,4 +1,4 @@
-# What our numbers teach (updated 2027-01-02 06:12Z, written by topics/learn.py)
+# What our numbers teach (updated 2027-01-02 06:26Z, written by topics/learn.py)
 
 57 Shorts scored; 19 passed the Shorts feed's first test (700+ views).
 Tiers: {'small pool': 17, 'feed test failed': 22, 'first-pool ceiling': 19}. Median share of lifetime views in the first 48 hours: 0.997. Winners stall between [943, 1397] views; none has broken out yet.
@@ -8,8 +8,8 @@ Retention: ok: 0 curves pulled, 56 on file
 | pattern | value | Shorts | x views | passed test | % watched | verdict |
 |---|---|---|---|---|---|---|
 | title | why | 42 | 1.05 | 16 | 51.2 | neutral |
-| title | do you know | 1 | 0.76 | 0 | 96.3 | neutral |
 | title | how | 13 | 0.76 | 3 | 42.2 | neutral |
+| title | do you know | 1 | 0.76 | 0 | 96.3 | neutral |
 | title | what if | 1 | 0.46 | 0 | 64.1 | neutral |
 | title_case | Title Case | 4 | 1.07 | 0 | 62.5 | neutral |
 | title_case | sentence case | 53 | 0.91 | 19 | 46.6 | neutral |
@@ -44,7 +44,7 @@ Retention: ok: 0 curves pulled, 56 on file
 | length | short | 1 | 0.76 | 0 | 96.3 | neutral |
 | length | long | 8 | 0.72 | 1 | 48.5 | neutral |
 | hook | do you know question | 11 | 1.15 | 5 | 59.9 | neutral |
-| hook | fact first, then question | 1 | 1.13 | 0 | - | neutral |
+| hook | fact first, then question | 1 | 1.14 | 0 | - | neutral |
 | hook | direct question | 6 | 0.68 | 0 | 55.1 | neutral |
 | slot | 12:00 | 8 | 1.19 | 2 | 55.1 | neutral |
 | slot | 18:30 | 10 | 0.8 | 3 | 59.9 | neutral |

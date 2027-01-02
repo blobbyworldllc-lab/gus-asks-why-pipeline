@@ -20,7 +20,7 @@ Scored Shorts: 58. Retention: ok: 61 videos
 | arm | Shorts | median score | status |
 |---|---|---|---|
 | do you know question | 11 | 3.002 | best |
-| direct question | 4 | 0.825 | retired |
+| direct question | 4 | 0.823 | retired |
 | fact first, then question | 0 | - | untested |
 
 ## title

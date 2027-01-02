@@ -1,0 +1,82 @@
+{
+ "title": "Why do humans shiver 5 times faster when cold?",
+ "description": "Why do humans shiver 5 times faster when cold?\nNew why, every day. #Shorts #ScienceFacts",
+ "tags": [
+  "why",
+  "science facts",
+  "body"
+ ],
+ "lines": [
+  "Why do humans shiver rapidly up to 5 times per second when cold?",
+  "How? Your brain commands tiny muscle fibers to twitch in quick bursts.",
+  "Here's the trick: this fast movement creates internal friction.",
+  "Your body shivers so the generated heat warms up your blood."
+ ],
+ "subject": "body",
+ "why_views": "Body topics keep viewers hooked with relatable physical reactions.",
+ "facts": [
+  {
+   "claim": "Shivering can cause muscles to contract about 5 times per second.",
+   "source": "https://www.ncbi.nlm.nih.gov/books/NBK538150/"
+  }
+ ],
+ "story": {
+  "setup": 0,
+  "problem": 0,
+  "build_up": [
+   1
+  ],
+  "key_action": 1,
+  "reveal": 2,
+  "number": 0,
+  "payoff": 3,
+  "loop": true
+ },
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "Why do we shiver?"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "Muscles twitch fast"
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "Internal friction"
+  }
+ ],
+ "draw": {
+  "theme": "snow",
+  "hook": {
+   "emoji": "🥶",
+   "question": "WHY DO WE SHIVER?"
+  },
+  "middle": {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "🧠",
+     "label": "BRAIN COMMANDS"
+    },
+    {
+     "emoji": "⚡",
+     "label": "MUSCLES TWITCH"
+    },
+    {
+     "emoji": "🔥",
+     "label": "INTERNAL FRICTION"
+    }
+   ]
+  },
+  "payoff": {
+   "emoji": "🩸",
+   "answer": "SHIVERING GENERATES HEAT TO WARM BLOOD"
+  }
+ },
+ "stage_error": "ValueError: g_stage: scene 1: the narration says an action the picture doesn't act out (owner: what we say is what the animation does): 'bursts' in \"Your brain commands tiny muscle fibers to twitch in quick bursts.\"",
+ "stage_tries": 3
+}

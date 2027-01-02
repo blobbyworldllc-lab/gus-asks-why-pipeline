@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02 06:15Z",
+ "updated": "2027-01-02 06:28Z",
  "scored_shorts": 58,
  "alarm": {
   "state": "ALARM: views down",
@@ -45,7 +45,7 @@
    },
    "direct question": {
     "n": 4,
-    "median": 0.825,
+    "median": 0.823,
     "status": "retired"
    },
    "fact first, then question": {

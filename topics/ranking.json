@@ -1,5 +1,5 @@
 {
- "checked": "2027-01-02 06:12Z",
+ "checked": "2027-01-02 06:26Z",
  "retention": "ok: 61 videos",
  "method": "views vs Shorts posted within 4 days x avg % watched vs channel median; winner 2+ Shorts and score >= 1.2, loser 3+ and < 0.75",
  "subjects": {
@@ -8,7 +8,7 @@
    "score": 1.14,
    "status": "testing",
    "weight": 1,
-   "views": 7063,
+   "views": 7070,
    "avg_view_pct": 44.5,
    "best": "Why does this beetle shoot boiling spray from its bottom?"
   },
@@ -260,10 +260,10 @@
   "QP5IQKfpfqM": {
    "title": "How Does an Electric Eel Knock Out Fish Without Touching?",
    "subject": "weird animal defenses",
-   "views": 475,
-   "rel_views": 1.459,
+   "views": 482,
+   "rel_views": 1.481,
    "rel_retention": 1.0,
-   "score": 1.459
+   "score": 1.481
   },
   "xFPOeJ-kFv4": {
    "title": "Why is lightning always shaped like a jagged zig-zag?",
@@ -445,9 +445,9 @@
    "title": "Why Does an Octopus Squirt Ink?",
    "subject": "weird animal defenses",
    "views": 239,
-   "rel_views": 0.549,
+   "rel_views": 0.545,
    "rel_retention": 1.0,
-   "score": 0.549
+   "score": 0.545
   },
   "Ltx74vUPK8I": {
    "title": "How do rangers predict Old Faithful in Yellowstone?",

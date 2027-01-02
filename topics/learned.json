@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02 06:12Z",
+ "updated": "2027-01-02 06:26Z",
  "shorts": 57,
  "passed_first_test": 19,
  "effects": {
@@ -15,7 +15,7 @@
    },
    "how": {
     "n": 13,
-    "effect": -0.398,
+    "effect": -0.396,
     "x_views": 0.76,
     "passed_first_test": 3,
     "median_kept_3s": 0.974,
@@ -44,7 +44,7 @@
   "title_case": {
    "Title Case": {
     "n": 4,
-    "effect": 0.096,
+    "effect": 0.098,
     "x_views": 1.07,
     "passed_first_test": 0,
     "median_kept_3s": 0.896,
@@ -104,7 +104,7 @@
   "title_length": {
    "short title (<=45)": {
     "n": 25,
-    "effect": -0.245,
+    "effect": -0.246,
     "x_views": 0.84,
     "passed_first_test": 8,
     "median_kept_3s": 0.946,
@@ -113,7 +113,7 @@
    },
    "long title (>45)": {
     "n": 32,
-    "effect": -0.016,
+    "effect": -0.015,
     "x_views": 0.99,
     "passed_first_test": 11,
     "median_kept_3s": 0.951,
@@ -133,7 +133,7 @@
    },
    "animal_other": {
     "n": 10,
-    "effect": -0.265,
+    "effect": -0.263,
     "x_views": 0.83,
     "passed_first_test": 1,
     "median_kept_3s": 0.98,
@@ -189,7 +189,7 @@
   "topic": {
    "weird animal defenses": {
     "n": 9,
-    "effect": 0.604,
+    "effect": 0.605,
     "x_views": 1.52,
     "passed_first_test": 5,
     "median_kept_3s": 0.93,
@@ -319,7 +319,7 @@
   "length": {
    "long": {
     "n": 8,
-    "effect": -0.472,
+    "effect": -0.471,
     "x_views": 0.72,
     "passed_first_test": 1,
     "median_kept_3s": 0.907,
@@ -348,7 +348,7 @@
   "hook": {
    "direct question": {
     "n": 6,
-    "effect": -0.56,
+    "effect": -0.561,
     "x_views": 0.68,
     "passed_first_test": 0,
     "median_kept_3s": 0.893,
@@ -357,8 +357,8 @@
    },
    "fact first, then question": {
     "n": 1,
-    "effect": 0.182,
-    "x_views": 1.13,
+    "effect": 0.189,
+    "x_views": 1.14,
     "passed_first_test": 0,
     "median_kept_3s": null,
     "median_pct_watched": null,
@@ -377,7 +377,7 @@
   "slot": {
    "18:30": {
     "n": 10,
-    "effect": -0.313,
+    "effect": -0.314,
     "x_views": 0.8,
     "passed_first_test": 3,
     "median_kept_3s": 0.921,
@@ -386,7 +386,7 @@
    },
    "12:00": {
     "n": 8,
-    "effect": 0.246,
+    "effect": 0.248,
     "x_views": 1.19,
     "passed_first_test": 2,
     "median_kept_3s": 0.889,

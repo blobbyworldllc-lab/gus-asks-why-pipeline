@@ -74,7 +74,7 @@
   }
  },
  "stage_error": "ValueError: g_stage: scene 1: the narration says an action the picture doesn't act out (owner: what we say is what the animation does): 'inflates' in \"Your nervous system inflates erectile tissue inside one side of your nose.\"",
- "stage_tries": 16,
+ "stage_tries": 19,
  "narrator": {
   "tts": "kokoro",
   "voice": "af_heart"

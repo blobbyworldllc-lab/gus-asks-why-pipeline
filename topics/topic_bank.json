@@ -693,6 +693,18 @@
    "pattern": "everyday things",
    "why": "Daily objects reveal surprising engineering secrets that satisfy everyday curiosity.",
    "by": "refill"
+  },
+  {
+   "id": "short-skin-sheds-dead-cells",
+   "pattern": "body",
+   "why": "Viewers love surprising body facts about their own skin.",
+   "by": "refill"
+  },
+  {
+   "id": "short-body-shiver-warmth",
+   "pattern": "body",
+   "why": "Body topics keep viewers hooked with relatable physical reactions.",
+   "by": "refill"
   }
  ],
  "blocked": [
