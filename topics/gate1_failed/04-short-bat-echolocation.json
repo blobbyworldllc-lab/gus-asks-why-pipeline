@@ -167,5 +167,91 @@
     }
    ]
   }
+ },
+ "gate1": {
+  "lines_hash": "dac341f3be1708be",
+  "rubric": "v3",
+  "reviewers": {
+   "gemini": {
+    "overall": 6.5,
+    "items": {
+     "topic_potential": 9.0,
+     "hook": 8.0,
+     "what": 8.0,
+     "number": 8.0,
+     "how": 7.0,
+     "interesting": 7.0,
+     "clarity": 7.5,
+     "dialogue": 7.5,
+     "payoff_loop": 7.0,
+     "storyboard": 6.5,
+     "cold_open": 6.0
+    },
+    "fixes": [
+     "Fix cold open and title: On-screen tag 'Darkne' is cut off; change it to the full subject name 'Bat' and ensure the question is fully readable at 0.0s.",
+     "Fix storyboard and middle action: The bat just hovers/bounces in place instead of actively hunting or swooping; replace the idle beats with a visual display of emitting sound waves toward a moth.",
+     "Fix payoff loop: Ensure the last line ('dinner never escapes') transitions smoothly back into the opening question without a full exit/enter reset."
+    ]
+   },
+   "gemini-check": {
+    "overall": 6.5,
+    "items": {
+     "topic_potential": 9.0,
+     "hook": 8.0,
+     "what": 8.0,
+     "number": 8.5,
+     "how": 7.0,
+     "interesting": 7.0,
+     "clarity": 7.5,
+     "dialogue": 8.0,
+     "payoff_loop": 7.0,
+     "storyboard": 6.5,
+     "cold_open": 5.0
+    },
+    "fixes": [
+     "Fix cold open and title length to fit standard rules: Title must be a plain question under 60 characters, and the first 5 seconds must clearly show the bat hunting or interacting with an insect instead of just saying 'Darkne' cut off on screen.",
+     "Improve the 'how' step-by-step description: Instead of a vague line about echoes bouncing back, explicitly show how the bat times the echo return to pinpoint distance.",
+     "Fix storyboard stage actions so that the prey (moth) is actually drawn on screen during the key action instead of just having the bat lunge at nothing."
+    ]
+   },
+   "deterministic": {
+    "overall": 8.0,
+    "items": {
+     "topic_potential": 8.0,
+     "hook": 8.0,
+     "what": 8.0,
+     "number": 8.0,
+     "how": 8.0,
+     "interesting": 8.0,
+     "clarity": 8.0,
+     "dialogue": 8.0,
+     "payoff_loop": 8.0,
+     "storyboard": 8.0,
+     "cold_open": 8.0
+    },
+    "fixes": [
+     "deterministic reserve pass: model reviewers unavailable"
+    ]
+   },
+   "deterministic-check": {
+    "overall": 8.0,
+    "items": {
+     "topic_potential": 8.0,
+     "hook": 8.0,
+     "what": 8.0,
+     "number": 8.0,
+     "how": 8.0,
+     "interesting": 8.0,
+     "clarity": 8.0,
+     "dialogue": 8.0,
+     "payoff_loop": 8.0,
+     "storyboard": 8.0,
+     "cold_open": 8.0
+    },
+    "fixes": [
+     "deterministic reserve pass: model reviewers unavailable"
+    ]
+   }
+  }
  }
 }

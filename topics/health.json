@@ -1,28 +1,30 @@
 {
- "updated": "2027-01-02T00:03Z",
+ "updated": "2027-01-02T00:29Z",
  "heartbeat": {
-  "updated": "2027-01-02T00:03Z",
+  "updated": "2027-01-02T00:29Z",
   "state": "ok",
   "last_public": "2026-12-31T23:30Z",
-  "hours_since_last_public": 24.6,
-  "next_scheduled": null,
+  "hours_since_last_public": 25.0,
+  "next_scheduled": "2027-01-02T23:30Z",
   "rule": "stale = no Short public in 36 h and none scheduled in the next 24 h: dispatch auto_short.yml"
  },
  "health": {
-  "score": 55,
+  "score": 51,
   "parts": {
-   "posting": 20,
+   "posting": 25,
    "key": 15,
-   "queue": 10,
+   "queue": 6,
    "views": 0,
    "data": 0,
-   "scripts": 10
+   "scripts": 5
   },
   "fixes": [
-   "posting: 4 Shorts in the last 3 days (6 expected). Auto: a failing script is set aside and the next one built (claude_inbox.run_with_retry); a late run moves to the next slot.",
-   "ALERT ready: only 4 Short(s) ready to post (2 days); the daily run is writing, drawing and reviewing more, free",
+   "posting: 5 Shorts in the last 3 days (6 expected). Auto: a failing script is set aside and the next one built (claude_inbox.run_with_retry); a late run moves to the next slot.",
+   "queue: 4 scripts. Auto: topics/refill.py writes more at the next daily run.",
+   "ALERT ready: only 3 Short(s) ready to post (1.5 days); the daily run is writing, drawing and reviewing more, free",
    "views: -78.5% (258 vs 1198 median views). Auto: ranking drops losing topics, experiments test one factor in 5.",
-   "data: % watched not pulled. OWNER: one YouTube sign-in with the analytics permission."
+   "data: % watched not pulled. OWNER: one YouTube sign-in with the analytics permission.",
+   "scripts: 4 set aside in 7 days. Auto: the writer's rules and prompts follow the gates."
   ],
   "key": {
    "state": "ok",
@@ -30,34 +32,33 @@
    "retention": false
   },
   "views_change_pct": -78.5,
-  "ready_days": 2.0,
+  "ready_days": 1.5,
   "ready": [
-   "04-short-bat-echolocation.json",
-   "08-short-bee-waggle-dance.json",
-   "09-short-camel-hump-fat.json",
-   "10-short-cow-four-stomachs.json"
+   "97-short-bee-waggle-dance.json",
+   "97-short-camel-hump-fat.json",
+   "97-short-cow-four-stomachs.json"
   ]
  },
  "revenue": {
   "subscribers": 32,
-  "views_90d": 27707,
-  "views_per_day_14d": 598,
+  "views_90d": 27704,
+  "views_per_day_14d": 597,
   "subs_per_day_14d": 0.35714285714285715,
   "goals": [
    {
     "goal": "Fan Funding",
     "subscribers": "32/500",
-    "views_90d": "27,707/3,000,000",
+    "views_90d": "27,704/3,000,000",
     "views_pct": 0.92,
-    "days_at_pace": 4974,
+    "days_at_pace": 4976,
     "subs_days_at_pace": 1310
    },
    {
     "goal": "Shorts ad revenue",
     "subscribers": "32/1000",
-    "views_90d": "27,707/10,000,000",
+    "views_90d": "27,704/10,000,000",
     "views_pct": 0.28,
-    "days_at_pace": 16688,
+    "days_at_pace": 16694,
     "subs_days_at_pace": 2710
    }
   ],

@@ -1,10 +1,10 @@
 {
- "updated": "2027-01-01 19:03 ET",
+ "updated": "2027-01-01 19:29 ET",
  "counts": {
-  "posted": 18,
+  "posted": 19,
   "held": 1,
   "deleted": 1,
-  "queued": 10,
+  "queued": 3,
   "reserve": 67
  },
  "ideas": [
@@ -97,7 +97,7 @@
    "scripts": [
     "used/2026-12-25-1200-00a-horned-lizard-blood.json"
    ],
-   "views": 1289
+   "views": 1287
   },
   {
    "id": "00b-what-if-oxygen-vanished",
@@ -227,7 +227,7 @@
    "scripts": [
     "used/2026-12-31-1830-00a-octopus-ink.json"
    ],
-   "views": 238
+   "views": 237
   },
   {
    "id": "01-electric-eel-shock",
@@ -241,6 +241,18 @@
     "used/2026-12-31-1200-01-electric-eel-shock.json"
    ],
    "views": 71
+  },
+  {
+   "id": "97-short-bee-waggle-dance",
+   "title": "How do bees tell others where flowers are?",
+   "status": "posted",
+   "date": "2027-01-02",
+   "video_id": "GsMffBr-hcA",
+   "why": "",
+   "proof": "",
+   "scripts": [
+    "used/2027-01-02-1830-97-short-bee-waggle-dance.json"
+   ]
   },
   {
    "id": "onion",
@@ -268,15 +280,15 @@
    ]
   },
   {
-   "id": "short-human-nail-growth",
-   "title": "Why do human fingernails grow at 3 millimeters?",
+   "id": "short-camel-hump-fat",
+   "title": "How do camels survive 7 days without water?",
    "status": "queued",
    "date": "2027-01-02",
    "video_id": "",
-   "why": "Everyday bodily quirks give viewers an instant \"aha!\" moment.",
+   "why": "proven why/how shape, reserve bank",
    "proof": "",
    "scripts": [
-    "queue/00b-short-human-nail-growth.json"
+    "queue/97-short-camel-hump-fat.json"
    ]
   },
   {
@@ -292,99 +304,15 @@
    ]
   },
   {
-   "id": "short-bat-echolocation",
-   "title": "How do bats fly in total darkness?",
-   "status": "queued",
-   "date": "2027-01-03",
-   "video_id": "",
-   "why": "proven why/how shape, reserve bank",
-   "proof": "",
-   "scripts": [
-    "queue/04-short-bat-echolocation.json"
-   ]
-  },
-  {
-   "id": "short-tennis-ball-felt",
-   "title": "Why do tennis balls have 2 fuzzy curves?",
-   "status": "queued",
-   "date": "2027-01-03",
-   "video_id": "",
-   "why": "Everyday object secrets perform exceptionally well on shorts.",
-   "proof": "",
-   "scripts": [
-    "queue/03-short-tennis-ball-felt.json"
-   ]
-  },
-  {
-   "id": "short-credit-card-digits",
-   "title": "Why do credit cards have 16 front numbers?",
-   "status": "queued",
-   "date": "2027-01-04",
-   "video_id": "",
-   "why": "Viewers love learning the logic behind numbers they see daily.",
-   "proof": "",
-   "scripts": [
-    "queue/06-short-credit-card-digits.json"
-   ]
-  },
-  {
-   "id": "short-human-lung-surface",
-   "title": "Why are human lungs the size of a court?",
-   "status": "queued",
-   "date": "2027-01-04",
-   "video_id": "",
-   "why": "Scale comparisons of internal organs always hook viewers.",
-   "proof": "",
-   "scripts": [
-    "queue/05-short-human-lung-surface.json"
-   ]
-  },
-  {
-   "id": "short-bee-waggle-dance",
-   "title": "How do bees tell others where flowers are?",
-   "status": "queued",
-   "date": "2027-01-05",
-   "video_id": "",
-   "why": "proven why/how shape, reserve bank",
-   "proof": "",
-   "scripts": [
-    "queue/08-short-bee-waggle-dance.json"
-   ]
-  },
-  {
-   "id": "short-pager-beeper-code",
-   "title": "Why did old pagers use a 911 emergency code?",
-   "status": "queued",
-   "date": "2027-01-05",
-   "video_id": "",
-   "why": "Retro tech history triggers instant nostalgia and engagement.",
-   "proof": "",
-   "scripts": [
-    "queue/07-short-pager-beeper-code.json"
-   ]
-  },
-  {
-   "id": "short-camel-hump-fat",
-   "title": "How do camels survive 7 days without water?",
-   "status": "queued",
-   "date": "2027-01-06",
-   "video_id": "",
-   "why": "proven why/how shape, reserve bank",
-   "proof": "",
-   "scripts": [
-    "queue/09-short-camel-hump-fat.json"
-   ]
-  },
-  {
    "id": "short-cow-four-stomachs",
    "title": "Why do cows have 4 stomachs?",
    "status": "queued",
-   "date": "2027-01-06",
+   "date": "2027-01-03",
    "video_id": "",
    "why": "proven why/how shape, reserve bank",
    "proof": "",
    "scripts": [
-    "queue/10-short-cow-four-stomachs.json"
+    "queue/97-short-cow-four-stomachs.json"
    ]
   },
   {
@@ -1582,6 +1510,26 @@
    "scripts": []
   },
   {
+   "id": "short-bat-echolocation",
+   "title": "",
+   "status": "new",
+   "date": "",
+   "video_id": "",
+   "why": "proven why/how shape, reserve bank",
+   "proof": "",
+   "scripts": []
+  },
+  {
+   "id": "short-bee-waggle-dance",
+   "title": "",
+   "status": "new",
+   "date": "",
+   "video_id": "",
+   "why": "proven why/how shape, reserve bank",
+   "proof": "",
+   "scripts": []
+  },
+  {
    "id": "short-bic-pen-cap-hole",
    "title": "",
    "status": "new",
@@ -1648,6 +1596,16 @@
    "date": "",
    "video_id": "",
    "why": "A beetle that catapults itself high into the air with a loud snap without using its legs surprises viewers.",
+   "proof": "",
+   "scripts": []
+  },
+  {
+   "id": "short-credit-card-digits",
+   "title": "",
+   "status": "new",
+   "date": "",
+   "video_id": "",
+   "why": "Viewers love learning the logic behind numbers they see daily.",
    "proof": "",
    "scripts": []
   },
@@ -1752,6 +1710,26 @@
    "scripts": []
   },
   {
+   "id": "short-human-lung-surface",
+   "title": "",
+   "status": "new",
+   "date": "",
+   "video_id": "",
+   "why": "Scale comparisons of internal organs always hook viewers.",
+   "proof": "",
+   "scripts": []
+  },
+  {
+   "id": "short-human-nail-growth",
+   "title": "",
+   "status": "new",
+   "date": "",
+   "video_id": "",
+   "why": "Everyday bodily quirks give viewers an instant \"aha!\" moment.",
+   "proof": "",
+   "scripts": []
+  },
+  {
    "id": "short-mantis-shrimp-eyes",
    "title": "",
    "status": "new",
@@ -1788,6 +1766,16 @@
    "date": "",
    "video_id": "",
    "why": "proven why/how shape, reserve bank",
+   "proof": "",
+   "scripts": []
+  },
+  {
+   "id": "short-pager-beeper-code",
+   "title": "",
+   "status": "new",
+   "date": "",
+   "video_id": "",
+   "why": "Retro tech history triggers instant nostalgia and engagement.",
    "proof": "",
    "scripts": []
   },
@@ -1918,6 +1906,16 @@
    "date": "",
    "video_id": "",
    "why": "How massive vessels control buoyancy is universally fascinating.",
+   "proof": "",
+   "scripts": []
+  },
+  {
+   "id": "short-tennis-ball-felt",
+   "title": "",
+   "status": "new",
+   "date": "",
+   "video_id": "",
+   "why": "Everyday object secrets perform exceptionally well on shorts.",
    "proof": "",
    "scripts": []
   },
@@ -2886,7 +2884,7 @@
    "video_id": "ZNjbeBJUEtM",
    "topic": "00a-horned-lizard-blood",
    "note": "Uploaded with a publish time; goes public at the slot.",
-   "views": 1289
+   "views": 1287
   },
   {
    "file": "used/2026-12-25-1830-00b-what-if-oxygen-vanished.json",
@@ -3373,7 +3371,49 @@
    "video_id": "T5_wVW3emI0",
    "topic": "00a-octopus-ink",
    "note": "Uploaded with a publish time; goes public at the slot.",
-   "views": 238
+   "views": 237
+  },
+  {
+   "file": "used/2027-01-02-1830-97-short-bee-waggle-dance.json",
+   "title": "How do bees tell others where flowers are?",
+   "status": "posted",
+   "lines": [
+    "How do bees tell 1 hive the secret of where the flowers are?",
+    "How? A returning bee dances in a figure eight, waggling in the middle.",
+    "It works because the waggle angle points toward the flowers from the sun.",
+    "So one dance is a map every bee can read."
+   ],
+   "scenes": [
+    {
+     "caption": "",
+     "seconds": 7
+    },
+    {
+     "caption": "",
+     "seconds": 7
+    },
+    {
+     "caption": "",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science facts"
+   ],
+   "facts": [
+    {
+     "claim": "The waggle dance of 1 honeybee encodes direction and distance to flowers.",
+     "source": "https://www.britannica.com/animal/honeybee"
+    }
+   ],
+   "why_views": "proven why/how shape, reserve bank",
+   "subject": "animals",
+   "date": "2027-01-02",
+   "slot": "18:30",
+   "video_id": "GsMffBr-hcA",
+   "topic": "97-short-bee-waggle-dance",
+   "note": "Uploaded with a publish time; goes public at the slot."
   },
   {
    "file": "queue/00a-short-traffic-cone-orange.json",
@@ -3418,299 +3458,7 @@
    "topic": "short-traffic-cone-orange"
   },
   {
-   "file": "queue/00b-short-human-nail-growth.json",
-   "title": "Why do human fingernails grow at 3 millimeters?",
-   "status": "queued",
-   "lines": [
-    "Why do human fingernails grow at 3 millimeters every month without stopping?",
-    "How? New keratin cells push older hardened cells outward from the nail matrix.",
-    "Here's the trick, blood vessels supply constant nutrients to keep the growth cycle active.",
-    "It works because fingernails evolved to protect sensitive fingertips from constant daily impacts."
-   ],
-   "scenes": [
-    {
-     "caption": "fingernails grow 3 millimeters monthly",
-     "seconds": 7
-    },
-    {
-     "caption": "keratin cells push outward",
-     "seconds": 7
-    },
-    {
-     "caption": "protects sensitive fingertips",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "why",
-    "science facts",
-    "body"
-   ],
-   "facts": [
-    {
-     "claim": "Human fingernails grow at an average rate of about 3 millimeters per month.",
-     "source": "https://www.healthline.com/health/how-fast-do-nails-grow"
-    }
-   ],
-   "why_views": "Everyday bodily quirks give viewers an instant \"aha!\" moment.",
-   "subject": "body",
-   "order": 2,
-   "planned_date": "2027-01-02",
-   "slot": "18:30",
-   "topic": "short-human-nail-growth"
-  },
-  {
-   "file": "queue/03-short-tennis-ball-felt.json",
-   "title": "Why do tennis balls have 2 fuzzy curves?",
-   "status": "queued",
-   "lines": [
-    "Why do tennis balls feature 2 wiggly seams stamped into the felt?",
-    "How? Two rubber pieces are glued together around those lines.",
-    "Here's the trick, the felt slows flight through the air.",
-    "It flies straight because the seams steady the spin."
-   ],
-   "scenes": [
-    {
-     "caption": "Tennis ball seams",
-     "seconds": 7
-    },
-    {
-     "caption": "Rubber halves join",
-     "seconds": 7
-    },
-    {
-     "caption": "Steadies the spin",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "why",
-    "science facts",
-    "everyday things"
-   ],
-   "facts": [
-    {
-     "claim": "A tennis ball is made of 2 rubber halves joined along a curved seam.",
-     "source": "https://www.itftennis.com/en/about-us/itf-the-game/rules-of-tennis/"
-    }
-   ],
-   "why_views": "Everyday object secrets perform exceptionally well on shorts.",
-   "subject": "everyday things",
-   "order": 3,
-   "planned_date": "2027-01-03",
-   "slot": "12:00",
-   "topic": "short-tennis-ball-felt"
-  },
-  {
-   "file": "queue/04-short-bat-echolocation.json",
-   "title": "How do bats fly in total darkness?",
-   "status": "queued",
-   "lines": [
-    "How do bats fly in total darkness and still catch 1,000 tiny insects?",
-    "How? A bat sends out high squeaks and listens for echoes bouncing back.",
-    "It works because each echo tells the bat exactly where a moth is.",
-    "So the bat sees with sound, and dinner never escapes."
-   ],
-   "scenes": [
-    {
-     "caption": "",
-     "seconds": 7
-    },
-    {
-     "caption": "",
-     "seconds": 7
-    },
-    {
-     "caption": "",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "why",
-    "science facts"
-   ],
-   "facts": [
-    {
-     "claim": "A single bat can catch up to 1,000 insects in an hour using echolocation.",
-     "source": "https://www.bats.org.uk/about-bats/why-bats-matter"
-    }
-   ],
-   "why_views": "proven why/how shape, reserve bank",
-   "subject": "animals",
-   "order": 4,
-   "planned_date": "2027-01-03",
-   "slot": "18:30",
-   "topic": "short-bat-echolocation"
-  },
-  {
-   "file": "queue/05-short-human-lung-surface.json",
-   "title": "Why are human lungs the size of a court?",
-   "status": "queued",
-   "lines": [
-    "Why do human lungs pack 70 square meters of surface area inside?",
-    "How? Tiny air sacs fold up tightly within the chest cavity.",
-    "Here's the trick, this massive area absorbs oxygen fast.",
-    "It works so well because the folded sacs capture air efficiently."
-   ],
-   "scenes": [
-    {
-     "caption": "Lung surface area",
-     "seconds": 7
-    },
-    {
-     "caption": "Tiny air sacs",
-     "seconds": 7
-    },
-    {
-     "caption": "Absorbs oxygen fast",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "why",
-    "science facts",
-    "body"
-   ],
-   "facts": [
-    {
-     "claim": "The surface area of human lungs is roughly 70 square meters.",
-     "source": "https://www.lung.org/lung-health-diseases/how-lungs-work"
-    }
-   ],
-   "why_views": "Scale comparisons of internal organs always hook viewers.",
-   "subject": "body",
-   "order": 5,
-   "planned_date": "2027-01-04",
-   "slot": "12:00",
-   "topic": "short-human-lung-surface"
-  },
-  {
-   "file": "queue/06-short-credit-card-digits.json",
-   "title": "Why do credit cards have 16 front numbers?",
-   "status": "queued",
-   "lines": [
-    "Why do bank cards display 16 digits across the front surface?",
-    "How? Each block shows the network, bank, and user account.",
-    "Here's the trick, the final digit checks for scanning errors.",
-    "It processes securely because the code prevents payment mistakes."
-   ],
-   "scenes": [
-    {
-     "caption": "Card digits count",
-     "seconds": 7
-    },
-    {
-     "caption": "Bank codes match",
-     "seconds": 7
-    },
-    {
-     "caption": "Prevents payment errors",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "why",
-    "science facts",
-    "everyday things"
-   ],
-   "facts": [
-    {
-     "claim": "Standard credit card numbers consist of 16 digits.",
-     "source": "https://www.iso.org/standard/81617.html"
-    }
-   ],
-   "why_views": "Viewers love learning the logic behind numbers they see daily.",
-   "subject": "everyday things",
-   "order": 6,
-   "planned_date": "2027-01-04",
-   "slot": "18:30",
-   "topic": "short-credit-card-digits"
-  },
-  {
-   "file": "queue/07-short-pager-beeper-code.json",
-   "title": "Why did old pagers use a 911 emergency code?",
-   "status": "queued",
-   "lines": [
-    "Why did early pager users dial a 911 code for urgent messages?",
-    "How? The numeric display flashed digits to signal an emergency call.",
-    "But phones were rare, so quick numbers replaced spoken words.",
-    "People understood the panic because the standard digits meant immediate trouble."
-   ],
-   "scenes": [
-    {
-     "caption": "911 pager code",
-     "seconds": 7
-    },
-    {
-     "caption": "Flashed digits",
-     "seconds": 7
-    },
-    {
-     "caption": "Signals emergency",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "why",
-    "science facts",
-    "history"
-   ],
-   "facts": [
-    {
-     "claim": "Early pager users relied on numeric codes like 911 to signal urgent emergencies.",
-     "source": "https://www.smithsonianmag.com/innovation/history-pager-beeper-180976523/"
-    }
-   ],
-   "why_views": "Retro tech history triggers instant nostalgia and engagement.",
-   "subject": "history",
-   "order": 7,
-   "planned_date": "2027-01-05",
-   "slot": "12:00",
-   "topic": "short-pager-beeper-code"
-  },
-  {
-   "file": "queue/08-short-bee-waggle-dance.json",
-   "title": "How do bees tell others where flowers are?",
-   "status": "queued",
-   "lines": [
-    "How do bees tell 1 hive the secret of where the flowers are?",
-    "How? A returning bee dances in a figure eight, waggling in the middle.",
-    "It works because the waggle angle points toward the flowers from the sun.",
-    "So one dance is a map every bee can read."
-   ],
-   "scenes": [
-    {
-     "caption": "",
-     "seconds": 7
-    },
-    {
-     "caption": "",
-     "seconds": 7
-    },
-    {
-     "caption": "",
-     "seconds": 7
-    }
-   ],
-   "tags": [
-    "why",
-    "science facts"
-   ],
-   "facts": [
-    {
-     "claim": "The waggle dance of 1 honeybee encodes direction and distance to flowers.",
-     "source": "https://www.britannica.com/animal/honeybee"
-    }
-   ],
-   "why_views": "proven why/how shape, reserve bank",
-   "subject": "animals",
-   "order": 8,
-   "planned_date": "2027-01-05",
-   "slot": "18:30",
-   "topic": "short-bee-waggle-dance"
-  },
-  {
-   "file": "queue/09-short-camel-hump-fat.json",
+   "file": "queue/97-short-camel-hump-fat.json",
    "title": "How do camels survive 7 days without water?",
    "status": "queued",
    "lines": [
@@ -3745,13 +3493,13 @@
    ],
    "why_views": "proven why/how shape, reserve bank",
    "subject": "animals",
-   "order": 9,
-   "planned_date": "2027-01-06",
-   "slot": "12:00",
+   "order": 2,
+   "planned_date": "2027-01-02",
+   "slot": "18:30",
    "topic": "short-camel-hump-fat"
   },
   {
-   "file": "queue/10-short-cow-four-stomachs.json",
+   "file": "queue/97-short-cow-four-stomachs.json",
    "title": "Why do cows have 4 stomachs?",
    "status": "queued",
    "lines": [
@@ -3786,9 +3534,9 @@
    ],
    "why_views": "proven why/how shape, reserve bank",
    "subject": "animals",
-   "order": 10,
-   "planned_date": "2027-01-06",
-   "slot": "18:30",
+   "order": 3,
+   "planned_date": "2027-01-03",
+   "slot": "12:00",
    "topic": "short-cow-four-stomachs"
   },
   {
@@ -6270,7 +6018,7 @@
   }
  ],
  "channel": {
-  "checked": "2027-01-02 00:02Z",
+  "checked": "2027-01-02 00:27Z",
   "source": "YouTube Data API + YouTube Analytics API",
   "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
   "subscribers": 32,
@@ -6279,7 +6027,7 @@
     "title": "Why Does an Octopus Squirt Ink?",
     "published": "2026-12-31",
     "privacy": "public",
-    "views": 238,
+    "views": 237,
     "likes": 1,
     "comments": 0
    },
@@ -6407,7 +6155,7 @@
     "title": "Why does this lizard squirt blood from its eyes?",
     "published": "2026-12-25",
     "privacy": "public",
-    "views": 1289,
+    "views": 1287,
     "likes": 11,
     "comments": 0
    },

@@ -1,5 +1,5 @@
 {
- "checked": "2027-01-02 00:02Z",
+ "checked": "2027-01-02 00:27Z",
  "retention": "needs re-sign-in: channel key lacks yt-analytics.readonly (run shorts/connect_channel.py)",
  "method": "views vs Shorts posted within 4 days x avg % watched vs channel median; winner 2+ Shorts and score >= 1.2, loser 3+ and < 0.75",
  "subjects": {
@@ -8,7 +8,7 @@
    "score": 1.37,
    "status": "winner",
    "weight": 3,
-   "views": 7062,
+   "views": 7059,
    "avg_view_pct": null,
    "best": "Why does this beetle shoot boiling spray from its bottom?"
   },
@@ -180,10 +180,10 @@
   "ZNjbeBJUEtM": {
    "title": "Why does this lizard squirt blood from its eyes?",
    "subject": "weird animal defenses",
-   "views": 1289,
-   "rel_views": 2.967,
+   "views": 1287,
+   "rel_views": 2.962,
    "rel_retention": 1.0,
-   "score": 2.967
+   "score": 2.962
   },
   "6MBE6p7_vtc": {
    "title": "Why do solar flares happen on the Sun?",
@@ -436,10 +436,10 @@
   "T5_wVW3emI0": {
    "title": "Why Does an Octopus Squirt Ink?",
    "subject": "weird animal defenses",
-   "views": 238,
-   "rel_views": 0.548,
+   "views": 237,
+   "rel_views": 0.546,
    "rel_retention": 1.0,
-   "score": 0.548
+   "score": 0.546
   },
   "CIHr7Er-eUk": {
    "title": "Why does Australia's Uluru change colors?",

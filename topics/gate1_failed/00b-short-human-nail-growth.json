@@ -1,0 +1,235 @@
+{
+ "title": "Why do human fingernails grow at 3 millimeters?",
+ "description": "Why do human fingernails grow at 3 millimeters?\nNew why, every day. #Shorts #ScienceFacts",
+ "tags": [
+  "why",
+  "science facts",
+  "body"
+ ],
+ "lines": [
+  "Why do human fingernails grow at 3 millimeters every month without stopping?",
+  "How? New keratin cells push older hardened cells outward from the nail matrix.",
+  "Here's the trick, blood vessels supply constant nutrients to keep the growth cycle active.",
+  "It works because fingernails evolved to protect sensitive fingertips from constant daily impacts."
+ ],
+ "subject": "body",
+ "why_views": "Everyday bodily quirks give viewers an instant \"aha!\" moment.",
+ "facts": [
+  {
+   "claim": "Human fingernails grow at an average rate of about 3 millimeters per month.",
+   "source": "https://www.healthline.com/health/how-fast-do-nails-grow"
+  }
+ ],
+ "story": {
+  "setup": 0,
+  "problem": 0,
+  "build_up": [
+   1
+  ],
+  "key_action": 2,
+  "reveal": 2,
+  "number": 0,
+  "payoff": 3,
+  "loop": true
+ },
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "fingernails grow 3 millimeters monthly"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "keratin cells push outward"
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "protects sensitive fingertips"
+  }
+ ],
+ "draw": {
+  "theme": "lab",
+  "hook": {
+   "emoji": "💅",
+   "question": "WHY DO FINGERNAILS GROW?"
+  },
+  "middle": {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "🧬",
+     "label": "NEW KERATIN CELLS"
+    },
+    {
+     "emoji": "➡️",
+     "label": "PUSH OLD CELLS OUT"
+    },
+    {
+     "emoji": "🛡️",
+     "label": "HARDEN INTO NAIL"
+    }
+   ]
+  },
+  "payoff": {
+   "emoji": "❤️",
+   "answer": "BLOOD VESSELS SUPPLY NUTRIENTS"
+  }
+ },
+ "narrator": {
+  "tts": "kokoro",
+  "voice": "af_heart"
+ },
+ "stage": {
+  "theme": "lab",
+  "acting": true,
+  "hook": {
+   "beats": [
+    {
+     "do": "enter",
+     "id": "hero",
+     "emoji": "💅",
+     "x": 500,
+     "y": 860,
+     "size": 360,
+     "at": 0
+    },
+    {
+     "do": "tag",
+     "id": "hero",
+     "text": "Fingernail",
+     "at": 0.4
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "wave",
+     "at": 1.2
+    }
+   ]
+  },
+  "middle": {
+   "beats": [
+    {
+     "do": "move",
+     "id": "hero",
+     "x": 420,
+     "y": 860,
+     "at": 0.6
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "think",
+     "at": 2.0
+    }
+   ]
+  },
+  "middle2": {
+   "beats": [
+    {
+     "do": "move",
+     "id": "hero",
+     "x": 580,
+     "y": 860,
+     "at": 0.6
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "cheer",
+     "at": 2.0
+    },
+    {
+     "do": "lunge",
+     "id": "hero",
+     "to": "hero",
+     "say": "trick"
+    }
+   ]
+  },
+  "payoff": {
+   "beats": [
+    {
+     "do": "note",
+     "text": "IT WORKS",
+     "x": 540,
+     "y": 500,
+     "max_w": 460,
+     "size": 66,
+     "style": "answer",
+     "at": 0.5
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "cheer",
+     "at": 0.8
+    },
+    {
+     "do": "exit",
+     "id": "hero",
+     "at": 4.0
+    },
+    {
+     "do": "enter",
+     "id": "hero",
+     "emoji": "💅",
+     "x": 500,
+     "y": 860,
+     "size": 360,
+     "at": 4.6
+    }
+   ]
+  }
+ },
+ "gate1": {
+  "lines_hash": "b38bf71bd7e22ebe",
+  "rubric": "v3",
+  "reviewers": {
+   "gemini": {
+    "overall": 7.0,
+    "items": {
+     "topic_potential": 8.0,
+     "hook": 8.0,
+     "what": 8.5,
+     "number": 9.0,
+     "how": 7.0,
+     "interesting": 7.0,
+     "clarity": 7.0,
+     "dialogue": 7.0,
+     "payoff_loop": 7.0,
+     "storyboard": 7.0,
+     "cold_open": 6.5
+    },
+    "fixes": [
+     "Rewrite the title to match a plain Why/How question format without repeating the number awkwardly: \"Why do human fingernails never stop growing?\"",
+     "Improve the cold open in the first 5 seconds so the character instantly acts out the question rather than just waving, clearly showing the nail pushing outward.",
+     "Replace the dense scientific explanation in line 2 with simpler 10-year-old terms: \"New cells squeeze the older ones out, pushing the hard nail forward step by step.”"
+    ]
+   },
+   "gemini-check": {
+    "overall": 6.8,
+    "items": {
+     "topic_potential": 8.0,
+     "hook": 7.0,
+     "what": 8.0,
+     "number": 8.5,
+     "how": 7.0,
+     "interesting": 6.5,
+     "clarity": 7.0,
+     "dialogue": 7.0,
+     "payoff_loop": 6.5,
+     "storyboard": 7.0,
+     "cold_open": 6.0
+    },
+    "fixes": [
+     "Fix title and opening line to include a complete question: 'Why do human fingernails grow 3 millimeters every month without stopping?'",
+     "Rewrite line 3 ('blood vessels supply constant nutrients') into plain 10-year-old terms: 'New cells push the old ones forward, hardening them into the nail you see.'",
+     "Adjust the loop and payoff so the final line directly answers why they keep growing and smoothly transitions back to the starting question without an abrupt exit."
+    ]
+   }
+  }
+ }
+}

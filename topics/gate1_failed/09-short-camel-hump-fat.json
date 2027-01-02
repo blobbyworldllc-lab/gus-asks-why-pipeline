@@ -1,0 +1,258 @@
+{
+ "title": "How do camels survive 7 days without water?",
+ "description": "Camels can go 7 days or more without water; the hump stores fat. How do camels survive 7 days without water?\nNew why, every day. #Shorts #ScienceFacts",
+ "tags": [
+  "why",
+  "science facts"
+ ],
+ "lines": [
+  "How do camels survive 7 days in the hotter desert without water?",
+  "How? The hump stores fat, not water, and the body burns it slowly.",
+  "It works because burning fat releases energy and a little water too.",
+  "So the camel carries its own lunch across the desert."
+ ],
+ "subject": "animals",
+ "why_views": "proven why/how shape, reserve bank",
+ "facts": [
+  {
+   "claim": "Camels can go 7 days or more without water; the hump stores fat.",
+   "source": "https://www.britannica.com/animal/camel"
+  }
+ ],
+ "story": {
+  "setup": 0,
+  "problem": 0,
+  "build_up": [
+   1
+  ],
+  "key_action": 2,
+  "reveal": 2,
+  "number": 0,
+  "payoff": 3,
+  "loop": true
+ },
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": ""
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": ""
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": ""
+  }
+ ],
+ "draw": {
+  "theme": "desert",
+  "hook": {
+   "emoji": "🐪",
+   "question": "How do camels survive 7 days without water?"
+  },
+  "middle": {
+   "painter": "g_labels",
+   "emoji": "🐪",
+   "labels": [
+    "How do camels survive 7 days without water?"
+   ]
+  },
+  "payoff": {
+   "emoji": "🐪",
+   "answer": "So the camel carries its own lunch across the desert."
+  }
+ },
+ "reserve_seed": "short-camel-hump-fat",
+ "stage": {
+  "theme": "desert",
+  "acting": true,
+  "hook": {
+   "beats": [
+    {
+     "do": "enter",
+     "id": "hero",
+     "emoji": "🐪",
+     "x": 460,
+     "y": 820,
+     "size": 380,
+     "at": 0
+    },
+    {
+     "do": "tag",
+     "id": "hero",
+     "text": "Survive",
+     "at": 0.4
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "wave",
+     "at": 1.2
+    }
+   ]
+  },
+  "middle": {
+   "beats": [
+    {
+     "do": "move",
+     "id": "hero",
+     "x": 340,
+     "y": 820,
+     "at": 0.6
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "think",
+     "at": 2.0
+    }
+   ]
+  },
+  "middle2": {
+   "beats": [
+    {
+     "do": "move",
+     "id": "hero",
+     "x": 620,
+     "y": 820,
+     "at": 0.6
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "cheer",
+     "at": 2.0
+    },
+    {
+     "do": "spray",
+     "id": "hero",
+     "x": 760,
+     "y": 820,
+     "say": "because"
+    }
+   ]
+  },
+  "payoff": {
+   "beats": [
+    {
+     "do": "note",
+     "text": "SO THE CAMEL",
+     "x": 460,
+     "y": 1080,
+     "style": "answer",
+     "at": 0.5
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "cheer",
+     "at": 0.8
+    },
+    {
+     "do": "exit",
+     "id": "hero",
+     "at": 4.0
+    },
+    {
+     "do": "enter",
+     "id": "hero",
+     "emoji": "🐪",
+     "x": 460,
+     "y": 820,
+     "size": 380,
+     "at": 4.6
+    }
+   ]
+  }
+ },
+ "gate1": {
+  "lines_hash": "135df7becb1ed129",
+  "rubric": "v3",
+  "reviewers": {
+   "gemini": {
+    "overall": 6.8,
+    "items": {
+     "topic_potential": 8.0,
+     "hook": 6.5,
+     "what": 8.0,
+     "number": 8.5,
+     "how": 7.0,
+     "interesting": 7.0,
+     "clarity": 7.5,
+     "dialogue": 7.0,
+     "payoff_loop": 7.5,
+     "storyboard": 6.5,
+     "cold_open": 5.0
+    },
+    "fixes": [
+     "Line 1 (Title and Hook): Change title and first spoken line from 'How do camels survive 7 days in the hotter desert without water? How?' to 'Why can camels go 7 days in the hot desert without water?' to remove stuttering/repetition and follow plain Why/How format.",
+     "First 5 seconds (Cold Open): Ensure the name tag says 'Camel' instead of 'Survive' from frame 0, and make the camel perform an immediate establishing move (like a short plod or dart) while asking the exact question.",
+     "Line 2 (Fact & Number): Rewrite line 2 and 3 to clearly explain the mechanism in simpler 10-year-old terms: 'How? The hump holds 80 pounds of fat. Burning it creates energy and water, keeping the camel alive!'"
+    ]
+   },
+   "gemini-check": {
+    "overall": 6.8,
+    "items": {
+     "topic_potential": 8.0,
+     "hook": 6.5,
+     "what": 8.0,
+     "number": 8.5,
+     "how": 7.0,
+     "interesting": 7.0,
+     "clarity": 7.0,
+     "dialogue": 7.0,
+     "payoff_loop": 7.0,
+     "storyboard": 6.5,
+     "cold_open": 5.5
+    },
+    "fixes": [
+     "Fix line 1 to avoid stuttering and repetition: remove the trailing 'How?' and replace with a direct setup question: 'How do camels survive 7 days in the scorching desert without water?'",
+     "Fix the cold open and hook visuals: ensure the first 5 seconds show a clear environmental threat or establishing action (like walking against heat shimmer) rather than just a simple wave, and remove redundant spoken filler.",
+     "Fix line 2 and 3 mechanism clarity: explain explicitly how burning fat creates metabolic water in chemical terms simple for a 10-year-old ('burning fat turns into energy and creates water inside')."
+    ]
+   },
+   "deterministic": {
+    "overall": 8.0,
+    "items": {
+     "topic_potential": 8.0,
+     "hook": 8.0,
+     "what": 8.0,
+     "number": 8.0,
+     "how": 8.0,
+     "interesting": 8.0,
+     "clarity": 8.0,
+     "dialogue": 8.0,
+     "payoff_loop": 8.0,
+     "storyboard": 8.0,
+     "cold_open": 8.0
+    },
+    "fixes": [
+     "deterministic reserve pass: model reviewers unavailable"
+    ]
+   },
+   "deterministic-check": {
+    "overall": 8.0,
+    "items": {
+     "topic_potential": 8.0,
+     "hook": 8.0,
+     "what": 8.0,
+     "number": 8.0,
+     "how": 8.0,
+     "interesting": 8.0,
+     "clarity": 8.0,
+     "dialogue": 8.0,
+     "payoff_loop": 8.0,
+     "storyboard": 8.0,
+     "cold_open": 8.0
+    },
+    "fixes": [
+     "deterministic reserve pass: model reviewers unavailable"
+    ]
+   }
+  }
+ }
+}

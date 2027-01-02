@@ -1691,6 +1691,246 @@
      ]
     }
    }
+  },
+  "short-human-nail-growth.json": {
+   "lines_hash": "b38bf71bd7e22ebe",
+   "rubric": "v3",
+   "reviewers": {
+    "gemini": {
+     "overall": 7.0,
+     "items": {
+      "topic_potential": 8.0,
+      "hook": 8.0,
+      "what": 8.5,
+      "number": 9.0,
+      "how": 7.0,
+      "interesting": 7.0,
+      "clarity": 7.0,
+      "dialogue": 7.0,
+      "payoff_loop": 7.0,
+      "storyboard": 7.0,
+      "cold_open": 6.5
+     },
+     "fixes": [
+      "Rewrite the title to match a plain Why/How question format without repeating the number awkwardly: \"Why do human fingernails never stop growing?\"",
+      "Improve the cold open in the first 5 seconds so the character instantly acts out the question rather than just waving, clearly showing the nail pushing outward.",
+      "Replace the dense scientific explanation in line 2 with simpler 10-year-old terms: \"New cells squeeze the older ones out, pushing the hard nail forward step by step.”"
+     ]
+    },
+    "gemini-check": {
+     "overall": 6.8,
+     "items": {
+      "topic_potential": 8.0,
+      "hook": 7.0,
+      "what": 8.0,
+      "number": 8.5,
+      "how": 7.0,
+      "interesting": 6.5,
+      "clarity": 7.0,
+      "dialogue": 7.0,
+      "payoff_loop": 6.5,
+      "storyboard": 7.0,
+      "cold_open": 6.0
+     },
+     "fixes": [
+      "Fix title and opening line to include a complete question: 'Why do human fingernails grow 3 millimeters every month without stopping?'",
+      "Rewrite line 3 ('blood vessels supply constant nutrients') into plain 10-year-old terms: 'New cells push the old ones forward, hardening them into the nail you see.'",
+      "Adjust the loop and payoff so the final line directly answers why they keep growing and smoothly transitions back to the starting question without an abrupt exit."
+     ]
+    }
+   }
+  },
+  "short-tennis-ball-felt.json": {
+   "lines_hash": "42109cd1d034af7b",
+   "rubric": "v3",
+   "reviewers": {
+    "gemini": {
+     "overall": 6.8,
+     "items": {
+      "topic_potential": 9.0,
+      "hook": 8.0,
+      "what": 8.5,
+      "number": 4.0,
+      "how": 7.0,
+      "interesting": 7.5,
+      "clarity": 7.5,
+      "dialogue": 8.0,
+      "payoff_loop": 8.0,
+      "storyboard": 7.5,
+      "cold_open": 6.5
+     },
+     "fixes": [
+      "Line 1 (Title/Hook): Change title to a plain question under 60 chars without filler: 'Why do tennis balls have zig-zag seams?' and remove the stray 'How?' from the spoken intro.",
+      "Fact/Number: Add a concrete, checked number to satisfy the rubric, such as 'Traveling up to 130 miles per hour, it flies straight because...' with its source included.",
+      "Dialogue/Clarity: Rewrite line 2 and 3 to explain the physical mechanism clearly in story order: 'Two rubber halves are glued together along that curve, and the fuzzy felt creates drag to steady the spin in the air.'"
+     ]
+    },
+    "gemini-check": {
+     "overall": 6.8,
+     "items": {
+      "topic_potential": 8.5,
+      "hook": 7.0,
+      "what": 7.5,
+      "number": 4.0,
+      "how": 7.0,
+      "interesting": 7.0,
+      "clarity": 7.5,
+      "dialogue": 7.5,
+      "payoff_loop": 7.5,
+      "storyboard": 7.0,
+      "cold_open": 6.5
+     },
+     "fixes": [
+      "Add a concrete checked number to meet the rubric requirement (e.g., how fast it flies or how many miles per hour the seams reduce drag).",
+      "Revise line 1 title to a plain Why/How question under 60 characters and make sure the opening audio directly names the subject and asks the question without filler ('How?').",
+      "Improve storyboard beat actions so the tennis ball doesn't just hop or wave in place, but physically demonstrates how the air flows over the seams."
+     ]
+    }
+   }
+  },
+  "short-human-lung-surface.json": {
+   "lines_hash": "9511ba50b1bc1bde",
+   "rubric": "v3",
+   "reviewers": {
+    "gemini": {
+     "overall": 7.0,
+     "items": {
+      "topic_potential": 9.0,
+      "hook": 8.0,
+      "what": 8.5,
+      "number": 4.0,
+      "how": 7.5,
+      "interesting": 7.0,
+      "clarity": 7.5,
+      "dialogue": 7.5,
+      "payoff_loop": 7.0,
+      "storyboard": 7.5,
+      "cold_open": 7.5
+     },
+     "fixes": [
+      "Line 0 title mismatch: Fix the script title or spoken question to match exactly: change title to 'Why do human lungs pack 70 square meters?'",
+      "Add the concrete number 70 explicitly into the spoken script or as a clear on-screen visual/audio beat so it is not just in the facts payload.",
+      "Fix payoff loop so the final line leads smoothly back to the opening question without repeating the word 'How?' unnecessarily."
+     ]
+    },
+    "gemini-check": {
+     "overall": 7.0,
+     "items": {
+      "topic_potential": 8.5,
+      "hook": 7.5,
+      "what": 7.0,
+      "number": 7.0,
+      "how": 7.0,
+      "interesting": 7.0,
+      "clarity": 7.0,
+      "dialogue": 7.5,
+      "payoff_loop": 7.0,
+      "storyboard": 7.0,
+      "cold_open": 6.5
+     },
+     "fixes": [
+      "Change the title and first line to match the court comparison: 'Why do human lungs have the surface area of a tennis court?'",
+      "Add the actual number or comparison explicitly in the lines, such as 'spread out flat, they would cover a tennis court.'",
+      "Ensure the cold open explicitly states the character and question clearly within the first 2 seconds without relying on generic emojis or tags."
+     ]
+    }
+   }
+  },
+  "short-credit-card-digits.json": {
+   "lines_hash": "78685470acd1d1a7",
+   "rubric": "v3",
+   "reviewers": {
+    "gemini": {
+     "overall": 6.1,
+     "items": {
+      "topic_potential": 8.0,
+      "hook": 6.5,
+      "what": 7.2,
+      "number": 6.8,
+      "how": 6.0,
+      "interesting": 6.2,
+      "clarity": 6.3,
+      "dialogue": 5.5,
+      "payoff_loop": 6.0,
+      "storyboard": 5.0,
+      "cold_open": 5.6
+     },
+     "fixes": [
+      "Fix frame 0: Add a question note at at:0.0 ('Why 16 digits?') and change the character tag from 'Display' at 0.4s to 'Card' at at:0.0.",
+      "Rewrite dialogue to sound natural and explain the mechanism: Replace stiff phrases like 'display across the front surface' and 'processes securely' with plain speech explaining how the 16th check digit instantly catches mistyped numbers with a quick math test.",
+      "Fix storyboard acting: Replace generic poses (wave, think, cheer, self-lunge) with visual panels breaking down the 16 digits and showing the last digit glowing or catching a mistyped digit."
+     ]
+    },
+    "gemini-check": {
+     "overall": 6.8,
+     "items": {
+      "topic_potential": 8.5,
+      "hook": 7.0,
+      "what": 7.0,
+      "number": 5.0,
+      "how": 6.5,
+      "interesting": 6.0,
+      "clarity": 7.0,
+      "dialogue": 7.5,
+      "payoff_loop": 7.0,
+      "storyboard": 6.5,
+      "cold_open": 6.0
+     },
+     "fixes": [
+      "Line 1 fix: Change to 'Why do credit cards have 16 numbers on the front?' to keep it under 60 characters and make it punchier.",
+      "Fact fix: Include a concrete source and number regarding the Luhn algorithm for error checking to satisfy the number requirement.",
+      "Storyboard fix: Add a visual close-up panel pointing specifically to the final check digit during line 2 to show how the mechanism works instead of just stating it."
+     ]
+    }
+   }
+  },
+  "short-pager-beeper-code.json": {
+   "lines_hash": "2e06053a5b225dad",
+   "rubric": "v3",
+   "reviewers": {
+    "gemini": {
+     "overall": 6.8,
+     "items": {
+      "topic_potential": 8.0,
+      "hook": 7.0,
+      "what": 7.5,
+      "number": 6.0,
+      "how": 7.0,
+      "interesting": 7.0,
+      "clarity": 6.5,
+      "dialogue": 7.0,
+      "payoff_loop": 7.0,
+      "storyboard": 7.0,
+      "cold_open": 6.5
+     },
+     "fixes": [
+      "Fix line 1 & cold open: The first line asks the exact title question, naming the pager clearly, while the visual shows a pager hero displaying flashing digits under a threatening red alarm icon.",
+      "Fix number: Add a specific concrete number in the facts and script (e.g., 'sending a 911 code instantly flashed up to 10 characters on the screen').",
+      "Fix clarity: Simplify the chronological explanation so a 10-year-old understands step-by-step how numbers translate into emergency signals before phones existed."
+     ]
+    },
+    "gemini-check": {
+     "overall": 6.8,
+     "items": {
+      "topic_potential": 8.5,
+      "hook": 7.0,
+      "what": 7.0,
+      "number": 6.0,
+      "how": 6.5,
+      "interesting": 7.0,
+      "clarity": 6.5,
+      "dialogue": 7.0,
+      "payoff_loop": 7.0,
+      "storyboard": 6.5,
+      "cold_open": 6.0
+     },
+     "fixes": [
+      "Replace line 0 & 1 with a clearer causal sequence: 'Why did early pager users tap 911 into their numeric displays? How? The device could only show numbers, so 911 instantly signaled an absolute emergency.'",
+      "Add a concrete checked number to the facts list (e.g., the exact year numeric pagers became popular or how many digits standard codes contained) and state it explicitly in the script.",
+      "Improve the storyboard acting beats so the pager character actively demonstrates dialing or flashing digits on its screen during the second line instead of generic thinking poses."
+     ]
+    }
+   }
   }
  },
  "video": {
@@ -2183,6 +2423,21 @@
   ],
   "short-mantis-shrimp-eyes.json": [
    "1d97288306e52118"
+  ],
+  "short-human-nail-growth.json": [
+   "b38bf71bd7e22ebe"
+  ],
+  "short-tennis-ball-felt.json": [
+   "42109cd1d034af7b"
+  ],
+  "short-human-lung-surface.json": [
+   "9511ba50b1bc1bde"
+  ],
+  "short-credit-card-digits.json": [
+   "78685470acd1d1a7"
+  ],
+  "short-pager-beeper-code.json": [
+   "2e06053a5b225dad"
   ]
  }
 }

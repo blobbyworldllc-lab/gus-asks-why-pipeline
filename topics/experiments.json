@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02 00:03Z",
+ "updated": "2027-01-02 00:28Z",
  "scored_shorts": 59,
  "alarm": {
   "state": "ALARM: views down",
@@ -11,7 +11,7 @@
   "slot": {
    "12:00": {
     "n": 6,
-    "median": 2.672,
+    "median": 2.67,
     "status": "best"
    },
    "18:30": {
@@ -28,7 +28,7 @@
    },
    "medium": {
     "n": 9,
-    "median": 2.967,
+    "median": 2.962,
     "status": "best"
    },
    "long": {
@@ -45,7 +45,7 @@
    },
    "direct question": {
     "n": 4,
-    "median": 0.667,
+    "median": 0.666,
     "status": "retired"
    },
    "fact first, then question": {

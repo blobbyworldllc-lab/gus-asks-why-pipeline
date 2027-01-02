@@ -1,0 +1,239 @@
+{
+ "title": "Why do tennis balls have 2 fuzzy curves?",
+ "description": "Why do tennis balls have 2 fuzzy curves?\nNew why, every day. #Shorts #ScienceFacts",
+ "tags": [
+  "why",
+  "science facts",
+  "everyday things"
+ ],
+ "lines": [
+  "Why do tennis balls feature 2 wiggly seams stamped into the felt?",
+  "How? Two rubber pieces are glued together around those lines.",
+  "Here's the trick, the felt slows flight through the air.",
+  "It flies straight because the seams steady the spin."
+ ],
+ "subject": "everyday things",
+ "why_views": "Everyday object secrets perform exceptionally well on shorts.",
+ "facts": [
+  {
+   "claim": "A tennis ball is made of 2 rubber halves joined along a curved seam.",
+   "source": "https://www.itftennis.com/en/about-us/itf-the-game/rules-of-tennis/"
+  }
+ ],
+ "story": {
+  "setup": 0,
+  "problem": 0,
+  "build_up": [
+   1
+  ],
+  "key_action": 2,
+  "reveal": 2,
+  "number": 0,
+  "payoff": 3,
+  "loop": true
+ },
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "Tennis ball seams"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "Rubber halves join"
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "Steadies the spin"
+  }
+ ],
+ "draw": {
+  "theme": "city",
+  "hook": {
+   "emoji": "🎾",
+   "question": "WHY TENNIS BALLS HAVE SEAMS?"
+  },
+  "middle": {
+   "painter": "g_chain",
+   "steps": [
+    {
+     "emoji": "🟢",
+     "label": "RUBBER HALVES"
+    },
+    {
+     "emoji": "🔗",
+     "label": "GLUED TOGETHER"
+    }
+   ]
+  },
+  "payoff": {
+   "emoji": "✈️",
+   "answer": "FELT SLOWS FLIGHT THROUGH AIR"
+  }
+ },
+ "stage": {
+  "theme": "city",
+  "acting": true,
+  "hook": {
+   "beats": [
+    {
+     "do": "enter",
+     "id": "hero",
+     "emoji": "🎾",
+     "x": 500,
+     "y": 860,
+     "size": 360,
+     "at": 0
+    },
+    {
+     "do": "tag",
+     "id": "hero",
+     "text": "Feature",
+     "at": 0.4
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "wave",
+     "at": 1.2
+    }
+   ]
+  },
+  "middle": {
+   "beats": [
+    {
+     "do": "move",
+     "id": "hero",
+     "x": 420,
+     "y": 860,
+     "at": 0.6
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "think",
+     "at": 2.0
+    }
+   ]
+  },
+  "middle2": {
+   "beats": [
+    {
+     "do": "move",
+     "id": "hero",
+     "x": 580,
+     "y": 860,
+     "at": 0.6
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "cheer",
+     "at": 2.0
+    },
+    {
+     "do": "lunge",
+     "id": "hero",
+     "to": "hero",
+     "say": "trick"
+    }
+   ]
+  },
+  "payoff": {
+   "beats": [
+    {
+     "do": "note",
+     "text": "IT FLIES",
+     "x": 540,
+     "y": 500,
+     "max_w": 460,
+     "size": 66,
+     "style": "answer",
+     "at": 0.5
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "cheer",
+     "at": 0.8
+    },
+    {
+     "do": "exit",
+     "id": "hero",
+     "at": 4.0
+    },
+    {
+     "do": "enter",
+     "id": "hero",
+     "emoji": "🎾",
+     "x": 500,
+     "y": 860,
+     "size": 360,
+     "at": 4.6
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "cheer",
+     "say": "flies"
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "cheer",
+     "say": "spin"
+    }
+   ]
+  }
+ },
+ "gate1": {
+  "lines_hash": "42109cd1d034af7b",
+  "rubric": "v3",
+  "reviewers": {
+   "gemini": {
+    "overall": 6.8,
+    "items": {
+     "topic_potential": 9.0,
+     "hook": 8.0,
+     "what": 8.5,
+     "number": 4.0,
+     "how": 7.0,
+     "interesting": 7.5,
+     "clarity": 7.5,
+     "dialogue": 8.0,
+     "payoff_loop": 8.0,
+     "storyboard": 7.5,
+     "cold_open": 6.5
+    },
+    "fixes": [
+     "Line 1 (Title/Hook): Change title to a plain question under 60 chars without filler: 'Why do tennis balls have zig-zag seams?' and remove the stray 'How?' from the spoken intro.",
+     "Fact/Number: Add a concrete, checked number to satisfy the rubric, such as 'Traveling up to 130 miles per hour, it flies straight because...' with its source included.",
+     "Dialogue/Clarity: Rewrite line 2 and 3 to explain the physical mechanism clearly in story order: 'Two rubber halves are glued together along that curve, and the fuzzy felt creates drag to steady the spin in the air.'"
+    ]
+   },
+   "gemini-check": {
+    "overall": 6.8,
+    "items": {
+     "topic_potential": 8.5,
+     "hook": 7.0,
+     "what": 7.5,
+     "number": 4.0,
+     "how": 7.0,
+     "interesting": 7.0,
+     "clarity": 7.5,
+     "dialogue": 7.5,
+     "payoff_loop": 7.5,
+     "storyboard": 7.0,
+     "cold_open": 6.5
+    },
+    "fixes": [
+     "Add a concrete checked number to meet the rubric requirement (e.g., how fast it flies or how many miles per hour the seams reduce drag).",
+     "Revise line 1 title to a plain Why/How question under 60 characters and make sure the opening audio directly names the subject and asks the question without filler ('How?').",
+     "Improve storyboard beat actions so the tennis ball doesn't just hop or wave in place, but physically demonstrates how the air flows over the seams."
+    ]
+   }
+  }
+ }
+}

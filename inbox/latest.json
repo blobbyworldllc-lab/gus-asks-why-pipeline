@@ -1,22 +1,22 @@
 {
- "title": "How do bats fly in total darkness?",
- "description": "A single bat can catch up to 1,000 insects in an hour using echolocation. How do bats fly in total darkness?\nNew why, every day. #Shorts #ScienceFacts",
+ "title": "How do bees tell others where flowers are?",
+ "description": "The waggle dance of 1 honeybee encodes direction and distance to flowers. How do bees tell others where flowers are?\nNew why, every day. #Shorts #ScienceFacts",
  "tags": [
   "why",
   "science facts"
  ],
  "lines": [
-  "How do bats fly in total darkness and still catch 1,000 tiny insects?",
-  "How? A bat sends out high squeaks and listens for echoes bouncing back.",
-  "It works because each echo tells the bat exactly where a moth is.",
-  "So the bat sees with sound, and dinner never escapes."
+  "How do bees tell 1 hive the secret of where the flowers are?",
+  "How? A returning bee dances in a figure eight, waggling in the middle.",
+  "It works because the waggle angle points toward the flowers from the sun.",
+  "So one dance is a map every bee can read."
  ],
  "subject": "animals",
  "why_views": "proven why/how shape, reserve bank",
  "facts": [
   {
-   "claim": "A single bat can catch up to 1,000 insects in an hour using echolocation.",
-   "source": "https://www.bats.org.uk/about-bats/why-bats-matter"
+   "claim": "The waggle dance of 1 honeybee encodes direction and distance to flowers.",
+   "source": "https://www.britannica.com/animal/honeybee"
   }
  ],
  "story": {
@@ -49,42 +49,42 @@
   }
  ],
  "draw": {
-  "theme": "night",
+  "theme": "forest",
   "hook": {
-   "emoji": "🦇",
-   "question": "How do bats fly in total darkness?"
+   "emoji": "🐝",
+   "question": "How do bees tell others where flowers are?"
   },
   "middle": {
    "painter": "g_labels",
-   "emoji": "🦇",
+   "emoji": "🐝",
    "labels": [
-    "How do bats fly in total darkness?"
+    "How do bees tell others where flowers are?"
    ]
   },
   "payoff": {
-   "emoji": "🦇",
-   "answer": "So the bat sees with sound, and dinner never escapes."
+   "emoji": "🐝",
+   "answer": "So one dance is a map every bee can read."
   }
  },
- "reserve_seed": "short-bat-echolocation",
+ "reserve_seed": "short-bee-waggle-dance",
  "stage": {
-  "theme": "night",
+  "theme": "forest",
   "acting": true,
   "hook": {
    "beats": [
     {
      "do": "enter",
      "id": "hero",
-     "emoji": "🦇",
-     "x": 460,
-     "y": 820,
-     "size": 380,
+     "emoji": "🐝",
+     "x": 500,
+     "y": 860,
+     "size": 360,
      "at": 0
     },
     {
      "do": "tag",
      "id": "hero",
-     "text": "Darkne",
+     "text": "Flower",
      "at": 0.4
     },
     {
@@ -100,8 +100,8 @@
     {
      "do": "move",
      "id": "hero",
-     "x": 340,
-     "y": 820,
+     "x": 420,
+     "y": 860,
      "at": 0.6
     },
     {
@@ -117,8 +117,8 @@
     {
      "do": "move",
      "id": "hero",
-     "x": 620,
-     "y": 820,
+     "x": 580,
+     "y": 860,
      "at": 0.6
     },
     {
@@ -139,9 +139,11 @@
    "beats": [
     {
      "do": "note",
-     "text": "SO THE BAT",
-     "x": 460,
-     "y": 1080,
+     "text": "SO ONE",
+     "x": 540,
+     "y": 500,
+     "max_w": 460,
+     "size": 66,
      "style": "answer",
      "at": 0.5
     },
@@ -159,18 +161,18 @@
     {
      "do": "enter",
      "id": "hero",
-     "emoji": "🦇",
-     "x": 460,
-     "y": 820,
-     "size": 380,
+     "emoji": "🐝",
+     "x": 500,
+     "y": 860,
+     "size": 360,
      "at": 4.6
     }
    ]
   }
  },
- "id": "short-bat-echolocation-2027-01-02-1830",
+ "id": "short-bee-waggle-dance-2027-01-02-1830",
  "date": "2027-01-02",
  "publish_time_et": "18:30",
- "queue_file": "97-short-bat-echolocation.json",
+ "queue_file": "97-short-bee-waggle-dance.json",
  "engine": "code"
 }
