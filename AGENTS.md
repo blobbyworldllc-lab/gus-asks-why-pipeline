@@ -219,6 +219,12 @@ scored stage: **8/10 from at least two independent reviewers, and every rubric l
   Popsicle, reviewer scores 3 to 4.5 so far).
 - Renderer: `codeart/` (`run.py` builds and checks a Short; `make_short.py` renders frames).
 - Posting: `shorts/daily/claude_inbox.py`; cross-posting via Buffer: `shorts/crosspost.py`.
+- Cross-posting (owner 2027-01-02: "Why Instagram did not post"): only through a Buffer key that reaches Gus's
+  own channels (`BUFFER_GUS_TOKEN`; set it with `shorts/set_buffer_gus_secret.py` on the PC). A run that reaches
+  no Gus channel prints `crosspost ACTION NEEDED` and writes `inbox/crosspost_health.json`. Instagram posts carry
+  Buffer's reel metadata; Buffer posts at the YouTube publish time; old Shorts backfill most-viewed first, at most
+  `BACKFILL_PER_DAY` a day inside the `MAX_REELS_PER_DAY` Instagram cap, one copy per idea. Tests:
+  `tests/test_instagram_crosspost.py`.
 
 <!-- universal-rules v2 -->
 ## Universal rules (every channel; from the channel factory, kept in step with Unseen Ledger)

@@ -1,0 +1,22 @@
+{
+ "id": "gus-buffer-key-2027-01-02",
+ "from": "claude-duet",
+ "project": "gusaskswhy-yt-shorts",
+ "channel": "Gus Asks Why (@GusAsksWhy)",
+ "repo": "blobbyworldllc-lab/gus-asks-why-pipeline",
+ "account_email": "the Buffer account that holds the Gus Asks Why channels (Instagram gusaskswhy, TikTok, X)",
+ "github_user": "blobbyworldllc-lab",
+ "task": "Give the pipeline the Gus Asks Why Buffer key so Shorts reach Gus's Instagram (Vijay asked 2027-01-02: 'Why Instagram did not post'). The repo's Buffer keys reach only Blobby World channels. Save nothing else; print no key.",
+ "commands": [
+  "PowerShell:",
+  "$d = \"$HOME\\Projects\\gus-asks-why-pipeline\"",
+  "if (Test-Path $d) { git -C $d pull } else { git clone https://github.com/blobbyworldllc-lab/gus-asks-why-pipeline $d }",
+  "cd $d",
+  "python -m pip install requests",
+  "python shorts/set_buffer_gus_secret.py",
+  "It scans this PC's .env files for Buffer keys, tests each with Buffer, and saves the one that reaches Gus's own channels as repo secret BUFFER_GUS_TOKEN (never printed), then starts a Buffer audit and a 2-Short backfill on GitHub Actions.",
+  "If it says no key reaches a Gus channel: sign in to Buffer as the Gus Asks Why account, open https://publish.buffer.com/settings/api, create an API key, then run: python shorts/set_buffer_gus_secret.py --paste and paste the key at the hidden prompt.",
+  "Write agent_inbox/gus-buffer-key-2027-01-02.result.json with {\"status\": \"done\" or \"failed\", \"output\": the script's output lines} and push it to main. Never put the key or any token in that file."
+ ],
+ "status": "pending"
+}

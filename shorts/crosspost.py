@@ -13,6 +13,7 @@ hosted on this repo's public 'crosspost-media' release so Buffer can fetch it.
 """
 from __future__ import annotations
 
+import datetime as dt
 import json
 import os
 import sys
@@ -23,7 +24,12 @@ import requests
 
 GRAPH = "https://graph.facebook.com/v21.0"
 STATE_FILE = Path(__file__).resolve().parents[1] / "inbox" / "instagram_posted.json"  # inbox/ is committed by workflows; shorts/ state was lost every run
-MAX_REELS_PER_DAY = 2  # owner 2027-01-01: two Shorts/day crosspost too (was 1, second slot always skipped)
+BUFFER_STATE = Path(__file__).resolve().parents[1] / "inbox" / "buffer_posted.json"    # video_id:channel_id dedup
+HEALTH_FILE = Path(__file__).resolve().parents[1] / "inbox" / "crosspost_health.json"   # which Gus channels a run reached
+# Owner 2027-01-01: two new Shorts a day cross-post. Owner 2027-01-02: old Shorts go to Instagram too, paced so
+# Instagram does not read it as spam: at most BACKFILL_PER_DAY old ones on top of the two new ones.
+BACKFILL_PER_DAY = 2
+MAX_REELS_PER_DAY = 4
 
 
 def load_state() -> dict:
@@ -58,6 +64,15 @@ def record_instagram_post(video_id: str) -> None:
     counts = state.setdefault("daily_counts", {})
     counts[today] = counts.get(today, 0) + 1
     save_state(state)
+
+
+def _clean(v) -> str:
+    """Secrets pasted from a .env or a browser can carry a BOM, zero-width chars, quotes or a newline
+    (the Gemini key had a leading BOM, PR 88). Strip them so the key reads exactly as Buffer issued it."""
+    v = str(v or "")
+    for ch in ("\ufeff", "\u200b", "\u200c", "\u200d", "\u2060"):
+        v = v.replace(ch, "")
+    return v.strip().strip("'\"").strip()
 
 
 def secrets() -> dict:
@@ -180,7 +195,7 @@ def buffer_tokens(sec: dict) -> list[tuple[str, str]]:
                                       and k not in BUFFER_KEYS)
     out, seen = [], set()
     for k in keys:
-        tok = sec.get(k)
+        tok = _clean(sec.get(k))
         if tok and tok not in seen:
             seen.add(tok); out.append((k, tok))
     return out
@@ -199,7 +214,7 @@ BUFFER_SKIP = {"youtube"}
 # These only take a video post; without a public video link they are skipped (and the log says so).
 BUFFER_VIDEO_ONLY = {"tiktok", "instagram", "youtube"}
 RELEASE_TAG = "crosspost-media"   # public release on this repo that hosts each Short's mp4 for Buffer to fetch
-KEEP_ASSETS = 40
+KEEP_ASSETS = 90   # room for the whole back catalogue while it is backfilled
 
 
 def public_video_url(sec: dict, video: Path, video_id: str = "") -> str:
@@ -262,6 +277,72 @@ def _fields(hdr: dict, name: str) -> dict:
         return {}
 
 
+_ENUM_Q = "query($n:String!){ __type(name:$n){ enumValues{ name } } }"
+
+
+def _enum(hdr: dict, name: str) -> list[str]:
+    try:
+        data = _gql(hdr, _ENUM_Q, {"n": name})
+        return [e["name"] for e in ((data.get("__type") or {}).get("enumValues") or [])]
+    except Exception:
+        return []
+
+
+IG_REEL = {"type": "reel", "shouldShareToFeed": True}
+
+
+def buffer_metadata(hdr: dict, svc: str):
+    """Buffer requires metadata.instagram {type, shouldShareToFeed} on every Instagram post; without it the post
+    is refused or never published as a Reel. Read the shape by introspection; if the schema can't be read, send
+    Buffer's documented shape (developers.buffer.com/types/InstagramPostMetadataInput)."""
+    if svc != "instagram":
+        return None
+    root = _fields(hdr, "CreatePostInput")
+    if not root:                                            # schema unreadable: documented default
+        return {"instagram": dict(IG_REEL)}
+    if "metadata" not in root:
+        return None
+    meta = _fields(hdr, _unwrap(root["metadata"])[0])
+    if "instagram" not in meta:
+        return {"instagram": dict(IG_REEL)} if not meta else None
+    igf = _fields(hdr, _unwrap(meta["instagram"])[0])
+    out = {}
+    if "type" in igf or not igf:
+        vals = _enum(hdr, _unwrap(igf["type"])[0]) if "type" in igf else []
+        out["type"] = next((v for v in vals if v.lower() == "reel"), "reel")
+    if "shouldShareToFeed" in igf or not igf:
+        out["shouldShareToFeed"] = True
+    return {"instagram": out}
+
+
+def due_at(rec: dict) -> str:
+    """ISO UTC time the Short goes public on YouTube, if that is still ahead (Buffer then posts at the same
+    moment, so the caption's YouTube link works); '' means post now."""
+    raw = rec.get("publish_at") or rec.get("publish_at_et") or ""
+    if not raw:
+        return ""
+    try:
+        t = dt.datetime.fromisoformat(str(raw).replace("Z", "+00:00"))
+    except ValueError:
+        return ""
+    if t.tzinfo is None:
+        t = t.replace(tzinfo=dt.timezone.utc)
+    t = t.astimezone(dt.timezone.utc)
+    if t <= dt.datetime.now(dt.timezone.utc) + dt.timedelta(minutes=5):
+        return ""
+    return t.strftime("%Y-%m-%dT%H:%M:%S.000Z")
+
+
+def write_health(keys: list[str], gus: list[str], services: list[str]) -> None:
+    try:
+        HEALTH_FILE.write_text(json.dumps({"date": time.strftime("%Y-%m-%d", time.gmtime()),
+                                           "keys_checked": keys, "gus_channels": sorted(set(gus)),
+                                           "all_services_seen": sorted(set(services))}, indent=1),
+                               encoding="utf-8")
+    except Exception as e:
+        print(f"crosspost health not written: {e}")
+
+
 def buffer_assets(hdr: dict, image_url: str, video_url: str):
     """Build CreatePostInput.assets in whatever shape Buffer's schema says (read by introspection), so the video
     itself is attached. Falls back to a list of {video|image: {url}} when the schema can't be read."""
@@ -299,7 +380,11 @@ def buffer_post(sec: dict, rec: dict, text: str) -> dict[str, str]:
     thumb = f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg" if vid else ""
     video_url = rec.get("video_url", "")
     posted: dict[str, str] = {}
-    _bs = Path(__file__).resolve().parents[1] / "inbox" / "buffer_posted.json"
+    _bs = BUFFER_STATE
+    keys_checked: list[str] = []
+    gus_seen: list[str] = []
+    services_seen: list[str] = []
+    when = due_at(rec)
     _done = {}
     if _bs.exists():
         try: _done = json.loads(_bs.read_text(encoding="utf-8"))
@@ -311,6 +396,7 @@ def buffer_post(sec: dict, rec: dict, text: str) -> dict[str, str]:
         "... on PostActionSuccess{ post{ id } } ... on MutationError{ message } } }"
     )
     for k, tok in buffer_tokens(sec):
+        keys_checked.append(k)
         hdr = {"Authorization": f"Bearer {tok}", "Content-Type": "application/json"}
         try:
             orgs = _gql(hdr, q_org)["account"]["organizations"]
@@ -328,6 +414,9 @@ def buffer_post(sec: dict, rec: dict, text: str) -> dict[str, str]:
             print(f"buffer {k}: connected channels: " + (", ".join(sorted({c.get('service', '?') for c in chs})) or "none"))
             for ch in chs:
                 svc = ch.get("service", "")
+                services_seen.append(svc)
+                if svc not in BUFFER_SKIP and is_gus_channel(ch.get("name")):
+                    gus_seen.append(f"{svc} {ch.get('name')}")
                 key = f"buffer_{svc}" if f"buffer_{svc}" not in posted else f"buffer_{svc}_{ch['id'][-4:]}"
                 if svc in BUFFER_SKIP:
                     continue
@@ -348,9 +437,15 @@ def buffer_post(sec: dict, rec: dict, text: str) -> dict[str, str]:
                 if media is None:
                     media = buffer_assets(hdr, thumb, video_url)
                 msg = text[:265] if svc == "twitter" else text
-                inp: dict = {"channelId": ch["id"], "text": msg, "mode": rec.get("buffer_mode", "shareNow"), "schedulingType": "automatic"}
+                mode = rec.get("buffer_mode") or ("customScheduled" if when else "shareNow")
+                inp: dict = {"channelId": ch["id"], "text": msg, "mode": mode, "schedulingType": "automatic"}
+                if mode == "customScheduled" and when:
+                    inp["dueAt"] = when
                 if media:
                     inp["assets"] = media
+                meta = buffer_metadata(hdr, svc)
+                if meta:
+                    inp["metadata"] = meta
                 try:
                     res = _gql(hdr, mut, {"input": inp})
                     cp = res.get("createPost") or {}
@@ -377,6 +472,12 @@ def buffer_post(sec: dict, rec: dict, text: str) -> dict[str, str]:
                         print(f"buffer {svc} refused: {cp.get('message', 'no post id returned')}")
                 except Exception as e:
                     print(f"buffer {svc} failed: {e}")
+    if keys_checked:
+        write_health(keys_checked, gus_seen, services_seen)
+        if not gus_seen:
+            print("crosspost ACTION NEEDED: none of the Buffer keys in this repo (" + ", ".join(keys_checked)
+                  + ") reaches a Gus channel, so nothing can go to Gus's Instagram/TikTok/X. Fix: on the PC run "
+                  "python shorts/set_buffer_gus_secret.py (sets BUFFER_GUS_TOKEN from the Gus Buffer account).")
     return posted
 
 
@@ -417,6 +518,12 @@ def main(argv: list[str]) -> int:
             out.update(buffer_post(sec, rec, text))
         except Exception as e:
             print(f"buffer failed: {e}")
+        if os.environ.get("CROSSPOST_BACKFILL", "1") != "0":   # old Shorts, paced (owner 2027-01-02)
+            try:
+                import buffer_backfill
+                buffer_backfill.backfill(sec)
+            except Exception as e:
+                print(f"buffer backfill skipped: {e}")
     print(json.dumps(out))
     print("crosspost posted to: " + (", ".join(sorted(out)) or "nothing"))
     return 0
