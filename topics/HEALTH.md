@@ -1,13 +1,13 @@
-# Gus Asks Why health (2027-01-02T06:03Z, written by topics/health.py)
+# Gus Asks Why health (2027-01-02T06:15Z, written by topics/health.py)
 
 Heartbeat: **ok** (last public 2026-12-31T23:30Z, next 2027-01-02T17:00Z)
-Health score: **65/100** posting 30, key 15, queue 5, views 0, data 10, scripts 5
+Health score: **62/100** posting 30, key 15, queue 2, views 0, data 10, scripts 5
 
 ## Fixes
 - queue: 6 scripts. Auto: topics/refill.py writes more at the next daily run.
-- ALERT ready: only 2 Short(s) ready to post (1 days); the daily run is writing, drawing and reviewing more, free
+- ALERT ready: only 1 Short(s) ready to post (0.5 days); the daily run is writing, drawing and reviewing more, free
 - views: -78.5% (258 vs 1198 median views). Auto: ranking drops losing topics, experiments test one factor in 5.
-- scripts: 4 set aside in 7 days. Auto: the writer's rules and prompts follow the gates.
+- scripts: 6 set aside in 7 days. Auto: the writer's rules and prompts follow the gates.
 
 ## Revenue
 Subscribers 32, Shorts views in 90 days 27,687, 598 views a day lately.

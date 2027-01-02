@@ -687,6 +687,12 @@
    "pattern": "body",
    "why": "Surprising facts about everyday bodily functions hook curious viewers instantly.",
    "by": "refill"
+  },
+  {
+   "id": "short-everyday-shopping-cart",
+   "pattern": "everyday things",
+   "why": "Daily objects reveal surprising engineering secrets that satisfy everyday curiosity.",
+   "by": "refill"
   }
  ],
  "blocked": [

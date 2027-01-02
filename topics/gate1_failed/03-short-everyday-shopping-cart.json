@@ -1,0 +1,235 @@
+{
+ "title": "Why do shopping carts have 4 wheels that drift?",
+ "description": "Why do shopping carts have 4 wheels that drift?\nNew why, every day. #Shorts #ScienceFacts",
+ "tags": [
+  "why",
+  "science facts",
+  "everyday things"
+ ],
+ "lines": [
+  "Why do shopping carts have 4 wheels that always drift sideways?",
+  "How? The front wheels swivel freely while the back wheels stay fixed in place.",
+  "Here's the trick: this lets heavy carts turn sharp corners in narrow store aisles.",
+  "Shopping carts have this design so they turn easily under heavy loads."
+ ],
+ "subject": "everyday things",
+ "why_views": "Daily objects reveal surprising engineering secrets that satisfy everyday curiosity.",
+ "facts": [
+  {
+   "claim": "4 wheels allow shopping carts to steer",
+   "source": "https://www.smithsonianmag.com/innovation/history-shopping-cart-180957973/"
+  }
+ ],
+ "story": {
+  "setup": 0,
+  "problem": 0,
+  "build_up": [
+   1
+  ],
+  "key_action": 1,
+  "reveal": 2,
+  "number": 0,
+  "payoff": 3,
+  "loop": true
+ },
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": "front wheels swivel"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "turn sharp corners"
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": "turn easily under loads"
+  }
+ ],
+ "draw": {
+  "theme": "city",
+  "hook": {
+   "emoji": "🛒",
+   "question": "WHY DO CARTS DRIFT?"
+  },
+  "middle": {
+   "painter": "g_labels",
+   "emoji": "🛒",
+   "labels": [
+    "FRONT WHEELS SWIVEL",
+    "BACK WHEELS FIXED"
+   ]
+  },
+  "payoff": {
+   "emoji": "↪️",
+   "answer": "LETS CARTS TURN SHARP CORNERS"
+  }
+ },
+ "stage": {
+  "theme": "city",
+  "acting": true,
+  "hook": {
+   "gus_mood": "smile",
+   "gus_arm": "shrug",
+   "beats": [
+    {
+     "do": "enter",
+     "id": "cart",
+     "emoji": "🛒",
+     "size": 360,
+     "at": 0.0,
+     "x": 500,
+     "y": 860
+    },
+    {
+     "do": "tag",
+     "id": "cart",
+     "text": "CARTS",
+     "at": 0.0,
+     "dy": -280
+    },
+    {
+     "do": "note",
+     "text": "WHY DO THEY",
+     "x": 540,
+     "y": 500,
+     "style": "pop",
+     "size": 60,
+     "max_w": 460,
+     "say": "drift"
+    }
+   ]
+  },
+  "middle": {
+   "beats": [
+    {
+     "do": "untag",
+     "id": "cart",
+     "at": 0.2
+    },
+    {
+     "do": "act",
+     "id": "cart",
+     "pose": "pull",
+     "say": "swivel"
+    },
+    {
+     "do": "note",
+     "text": "FRONT SWIVEL, BACK",
+     "x": 540,
+     "y": 500,
+     "style": "pop",
+     "size": 60,
+     "max_w": 460,
+     "say": "fixed"
+    },
+    {
+     "do": "blast",
+     "id": "cart",
+     "at": 1.0
+    }
+   ]
+  },
+  "middle2": {
+   "gus_arm": "point",
+   "beats": [
+    {
+     "do": "act",
+     "id": "cart",
+     "pose": "cheer",
+     "at": 1.0
+    },
+    {
+     "do": "note",
+     "text": "SHARP CORNERS",
+     "x": 540,
+     "y": 500,
+     "style": "pop",
+     "size": 60,
+     "max_w": 460,
+     "say": "corners"
+    }
+   ]
+  },
+  "payoff": {
+   "gus_mood": "smile",
+   "gus_arm": "up",
+   "beats": [
+    {
+     "do": "act",
+     "id": "cart",
+     "pose": "cheer",
+     "say": "easily"
+    },
+    {
+     "do": "note",
+     "text": "EASY TURNS UNDER",
+     "x": 540,
+     "y": 500,
+     "style": "answer",
+     "size": 66,
+     "max_w": 460,
+     "say": "loads"
+    },
+    {
+     "do": "exit",
+     "id": "cart",
+     "to": "right",
+     "say": "loads",
+     "dur": 1.2
+    }
+   ]
+  }
+ },
+ "gate1": {
+  "lines_hash": "5f0e05623d1bcfe4",
+  "rubric": "v3",
+  "reviewers": {
+   "gemini": {
+    "overall": 6.8,
+    "items": {
+     "topic_potential": 9.0,
+     "hook": 7.0,
+     "what": 7.0,
+     "number": 2.0,
+     "how": 8.0,
+     "interesting": 7.0,
+     "clarity": 7.0,
+     "dialogue": 7.0,
+     "payoff_loop": 6.0,
+     "storyboard": 6.0,
+     "cold_open": 5.0
+    },
+    "fixes": [
+     "Replace line 1 with 'Why do shopping carts have wheels that always drift?' to match the 60-character rule and avoid cluttering the frame.",
+     "Add a concrete number: 'A cart has 4 wheels, but the front two swivel 360 degrees, while the back two are locked in a straight line.'",
+     "Revise the payoff to explain the mechanics rather than repeating the premise: 'This offset design creates a pivot point, allowing the cart to rotate on the spot despite its weight.'"
+    ]
+   },
+   "gemini-check": {
+    "overall": 6.8,
+    "items": {
+     "topic_potential": 9.0,
+     "hook": 6.0,
+     "what": 7.0,
+     "number": 0.0,
+     "how": 7.0,
+     "interesting": 6.0,
+     "clarity": 7.0,
+     "dialogue": 7.0,
+     "payoff_loop": 6.0,
+     "storyboard": 6.0,
+     "cold_open": 5.0
+    },
+    "fixes": [
+     "Add a concrete number: 'A shopping cart's front wheels swivel 360 degrees, while the fixed back wheels act as a pivot point.'",
+     "Fix the cold open: Ensure the first 5 seconds feature the narrator Gus introducing the cart, stating the question clearly in audio, and avoiding fragmenting the sentence 'How? The'.",
+     "Restructure the storyboard: The current sequence lacks a clear 'key action' that visually differentiates the swivel vs. fixed mechanics; include a specific beat showing the cart pivoting on its rear wheels."
+    ]
+   }
+  }
+ }
+}

@@ -51,7 +51,19 @@
  "draw": {
   "theme": "night",
   "hook": {
-   "emoji": "✨"
+   "emoji": "✨",
+   "question": "Why do fireflies flash in 1 secret code?"
+  },
+  "middle": {
+   "painter": "g_labels",
+   "emoji": "✨",
+   "labels": [
+    "Why do fireflies flash in 1 secret code?"
+   ]
+  },
+  "payoff": {
+   "emoji": "✨",
+   "answer": "So the light is a name tag in the dark."
   }
  },
  "reserve_seed": "short-firefly-flash-code",
@@ -64,9 +76,9 @@
      "do": "enter",
      "id": "hero",
      "emoji": "✨",
-     "x": 460,
-     "y": 820,
-     "size": 380,
+     "x": 500,
+     "y": 860,
+     "size": 360,
      "at": 0
     },
     {
@@ -88,8 +100,8 @@
     {
      "do": "move",
      "id": "hero",
-     "x": 340,
-     "y": 820,
+     "x": 420,
+     "y": 860,
      "at": 0.6
     },
     {
@@ -105,8 +117,8 @@
     {
      "do": "move",
      "id": "hero",
-     "x": 620,
-     "y": 820,
+     "x": 580,
+     "y": 860,
      "at": 0.6
     },
     {
@@ -127,9 +139,11 @@
    "beats": [
     {
      "do": "note",
-     "text": "SO THE LIGHT",
-     "x": 460,
-     "y": 1080,
+     "text": "SO THE",
+     "x": 540,
+     "y": 500,
+     "max_w": 460,
+     "size": 66,
      "style": "answer",
      "at": 0.5
     },
@@ -148,9 +162,9 @@
      "do": "enter",
      "id": "hero",
      "emoji": "✨",
-     "x": 460,
-     "y": 820,
-     "size": 380,
+     "x": 500,
+     "y": 860,
+     "size": 360,
      "at": 4.6
     }
    ]

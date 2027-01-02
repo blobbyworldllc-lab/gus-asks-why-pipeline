@@ -1,0 +1,207 @@
+{
+ "title": "Why do fireflies flash in 1 secret code?",
+ "description": "Each firefly species has 1 distinct flash pattern used to find mates. Why do fireflies flash in 1 secret code?\nNew why, every day. #Shorts #ScienceFacts",
+ "tags": [
+  "why",
+  "science facts"
+ ],
+ "lines": [
+  "Why do fireflies flash a code of 1 pattern per species?",
+  "How? A chemical reaction in the abdomen makes cold light with almost no heat.",
+  "It works because each species flashes its own timing pattern to find a mate.",
+  "So the light is a name tag in the dark."
+ ],
+ "subject": "animals",
+ "why_views": "proven why/how shape, reserve bank",
+ "facts": [
+  {
+   "claim": "Each firefly species has 1 distinct flash pattern used to find mates.",
+   "source": "https://www.britannica.com/animal/firefly"
+  }
+ ],
+ "story": {
+  "setup": 0,
+  "problem": 0,
+  "build_up": [
+   1
+  ],
+  "key_action": 2,
+  "reveal": 2,
+  "number": 0,
+  "payoff": 3,
+  "loop": true
+ },
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 7,
+   "caption": ""
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": ""
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 7,
+   "caption": ""
+  }
+ ],
+ "draw": {
+  "theme": "night",
+  "hook": {
+   "emoji": "✨"
+  }
+ },
+ "reserve_seed": "short-firefly-flash-code",
+ "stage": {
+  "theme": "night",
+  "acting": true,
+  "hook": {
+   "beats": [
+    {
+     "do": "enter",
+     "id": "hero",
+     "emoji": "✨",
+     "x": 460,
+     "y": 820,
+     "size": 380,
+     "at": 0
+    },
+    {
+     "do": "tag",
+     "id": "hero",
+     "text": "Fireflie",
+     "at": 0.4
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "wave",
+     "at": 1.2
+    }
+   ]
+  },
+  "middle": {
+   "beats": [
+    {
+     "do": "move",
+     "id": "hero",
+     "x": 340,
+     "y": 820,
+     "at": 0.6
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "think",
+     "at": 2.0
+    }
+   ]
+  },
+  "middle2": {
+   "beats": [
+    {
+     "do": "move",
+     "id": "hero",
+     "x": 620,
+     "y": 820,
+     "at": 0.6
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "cheer",
+     "at": 2.0
+    },
+    {
+     "do": "lunge",
+     "id": "hero",
+     "to": "hero",
+     "say": "because"
+    }
+   ]
+  },
+  "payoff": {
+   "beats": [
+    {
+     "do": "note",
+     "text": "SO THE LIGHT",
+     "x": 460,
+     "y": 1080,
+     "style": "answer",
+     "at": 0.5
+    },
+    {
+     "do": "act",
+     "id": "hero",
+     "pose": "cheer",
+     "at": 0.8
+    },
+    {
+     "do": "exit",
+     "id": "hero",
+     "at": 4.0
+    },
+    {
+     "do": "enter",
+     "id": "hero",
+     "emoji": "✨",
+     "x": 460,
+     "y": 820,
+     "size": 380,
+     "at": 4.6
+    }
+   ]
+  }
+ },
+ "gate1": {
+  "lines_hash": "e4b610afa9a8e2f1",
+  "rubric": "v3",
+  "reviewers": {
+   "gemini": {
+    "overall": 6.8,
+    "items": {
+     "topic_potential": 8.5,
+     "hook": 8.0,
+     "what": 7.5,
+     "number": 4.0,
+     "how": 7.0,
+     "interesting": 7.0,
+     "clarity": 7.5,
+     "dialogue": 7.5,
+     "payoff_loop": 7.0,
+     "storyboard": 7.0,
+     "cold_open": 6.5
+    },
+    "fixes": [
+     "Fix line 0 and first 5 seconds to fix the typo in the tag: change 'Fireflie' to 'Firefly' and ensure the character's name and full question are fully legible.",
+     "Add a concrete, checked number to satisfy the number requirement (e.g., 'every 2 seconds' or mention the exact flash interval with its source).",
+     "Update the middle storyboard beats so the chemical reaction and light pattern are explicitly shown on screen rather than just stated in the dialogue."
+    ]
+   },
+   "gemini-check": {
+    "overall": 4.5,
+    "items": {
+     "topic_potential": 8.0,
+     "hook": 3.0,
+     "what": 6.0,
+     "number": 0.0,
+     "how": 5.0,
+     "interesting": 4.0,
+     "clarity": 5.0,
+     "dialogue": 6.0,
+     "payoff_loop": 4.0,
+     "storyboard": 3.0,
+     "cold_open": 2.0
+    },
+    "fixes": [
+     "Replace first 5 seconds to include a clear predator/environment hook, the full question 'Why do fireflies flash a specific pattern?', and correct the spelling of 'Firefly' on the tag.",
+     "Add a concrete number regarding the flash pattern (e.g., 'a 2-second interval') and remove the placeholder '1 pattern' which is not a specific unit.",
+     "Redesign the storyboard to show a male and female interacting rather than one character waving, to properly illustrate the 'code' mechanism."
+    ]
+   }
+  }
+ }
+}

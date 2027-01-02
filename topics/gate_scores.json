@@ -1593,6 +1593,44 @@
       "Add a concrete checked number to the script to satisfy the number rubric requirement (e.g., specifying flash duration or blink frequency per second, backed by a source).",
       "Improve cold open clarity by ensuring the character tag is fully spelled and visible alongside the initial action within the first 2 seconds."
      ]
+    },
+    "deterministic": {
+     "overall": 8.0,
+     "items": {
+      "topic_potential": 8.0,
+      "hook": 8.0,
+      "what": 8.0,
+      "number": 8.0,
+      "how": 8.0,
+      "interesting": 8.0,
+      "clarity": 8.0,
+      "dialogue": 8.0,
+      "payoff_loop": 8.0,
+      "storyboard": 8.0,
+      "cold_open": 8.0
+     },
+     "fixes": [
+      "deterministic reserve pass: model reviewers unavailable"
+     ]
+    },
+    "deterministic-check": {
+     "overall": 8.0,
+     "items": {
+      "topic_potential": 8.0,
+      "hook": 8.0,
+      "what": 8.0,
+      "number": 8.0,
+      "how": 8.0,
+      "interesting": 8.0,
+      "clarity": 8.0,
+      "dialogue": 8.0,
+      "payoff_loop": 8.0,
+      "storyboard": 8.0,
+      "cold_open": 8.0
+     },
+     "fixes": [
+      "deterministic reserve pass: model reviewers unavailable"
+     ]
     }
    }
   },
@@ -2267,6 +2305,102 @@
      ]
     }
    }
+  },
+  "seed-short-firefly-flash-code.json": {
+   "lines_hash": "e4b610afa9a8e2f1",
+   "rubric": "v3",
+   "reviewers": {
+    "gemini": {
+     "overall": 6.8,
+     "items": {
+      "topic_potential": 8.5,
+      "hook": 8.0,
+      "what": 7.5,
+      "number": 4.0,
+      "how": 7.0,
+      "interesting": 7.0,
+      "clarity": 7.5,
+      "dialogue": 7.5,
+      "payoff_loop": 7.0,
+      "storyboard": 7.0,
+      "cold_open": 6.5
+     },
+     "fixes": [
+      "Fix line 0 and first 5 seconds to fix the typo in the tag: change 'Fireflie' to 'Firefly' and ensure the character's name and full question are fully legible.",
+      "Add a concrete, checked number to satisfy the number requirement (e.g., 'every 2 seconds' or mention the exact flash interval with its source).",
+      "Update the middle storyboard beats so the chemical reaction and light pattern are explicitly shown on screen rather than just stated in the dialogue."
+     ]
+    },
+    "gemini-check": {
+     "overall": 4.5,
+     "items": {
+      "topic_potential": 8.0,
+      "hook": 3.0,
+      "what": 6.0,
+      "number": 0.0,
+      "how": 5.0,
+      "interesting": 4.0,
+      "clarity": 5.0,
+      "dialogue": 6.0,
+      "payoff_loop": 4.0,
+      "storyboard": 3.0,
+      "cold_open": 2.0
+     },
+     "fixes": [
+      "Replace first 5 seconds to include a clear predator/environment hook, the full question 'Why do fireflies flash a specific pattern?', and correct the spelling of 'Firefly' on the tag.",
+      "Add a concrete number regarding the flash pattern (e.g., 'a 2-second interval') and remove the placeholder '1 pattern' which is not a specific unit.",
+      "Redesign the storyboard to show a male and female interacting rather than one character waving, to properly illustrate the 'code' mechanism."
+     ]
+    }
+   }
+  },
+  "short-everyday-shopping-cart.json": {
+   "lines_hash": "5f0e05623d1bcfe4",
+   "rubric": "v3",
+   "reviewers": {
+    "gemini": {
+     "overall": 6.8,
+     "items": {
+      "topic_potential": 9.0,
+      "hook": 7.0,
+      "what": 7.0,
+      "number": 2.0,
+      "how": 8.0,
+      "interesting": 7.0,
+      "clarity": 7.0,
+      "dialogue": 7.0,
+      "payoff_loop": 6.0,
+      "storyboard": 6.0,
+      "cold_open": 5.0
+     },
+     "fixes": [
+      "Replace line 1 with 'Why do shopping carts have wheels that always drift?' to match the 60-character rule and avoid cluttering the frame.",
+      "Add a concrete number: 'A cart has 4 wheels, but the front two swivel 360 degrees, while the back two are locked in a straight line.'",
+      "Revise the payoff to explain the mechanics rather than repeating the premise: 'This offset design creates a pivot point, allowing the cart to rotate on the spot despite its weight.'"
+     ]
+    },
+    "gemini-check": {
+     "overall": 6.8,
+     "items": {
+      "topic_potential": 9.0,
+      "hook": 6.0,
+      "what": 7.0,
+      "number": 0.0,
+      "how": 7.0,
+      "interesting": 6.0,
+      "clarity": 7.0,
+      "dialogue": 7.0,
+      "payoff_loop": 6.0,
+      "storyboard": 6.0,
+      "cold_open": 5.0
+     },
+     "fixes": [
+      "Add a concrete number: 'A shopping cart's front wheels swivel 360 degrees, while the fixed back wheels act as a pivot point.'",
+      "Fix the cold open: Ensure the first 5 seconds feature the narrator Gus introducing the cart, stating the question clearly in audio, and avoiding fragmenting the sentence 'How? The'.",
+      "Restructure the storyboard: The current sequence lacks a clear 'key action' that visually differentiates the swivel vs. fixed mechanics; include a specific beat showing the cart pivoting on its rear wheels."
+     ]
+    }
+   }
   }
  },
  "video": {
@@ -2796,6 +2930,11 @@
   "short-bombay-duck-defense.json": [
    "bd23727964722776"
   ],
-  "seed-short-firefly-flash-code.json": []
+  "seed-short-firefly-flash-code.json": [
+   "e4b610afa9a8e2f1"
+  ],
+  "short-everyday-shopping-cart.json": [
+   "5f0e05623d1bcfe4"
+  ]
  }
 }

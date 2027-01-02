@@ -1,10 +1,10 @@
 {
- "updated": "2027-01-02 01:03 ET",
+ "updated": "2027-01-02 01:15 ET",
  "counts": {
   "posted": 21,
   "held": 1,
   "deleted": 1,
-  "queued": 5,
+  "queued": 6,
   "reserve": 66
  },
  "ideas": [
@@ -330,15 +330,15 @@
    ]
   },
   {
-   "id": "seed-short-firefly-flash-code",
-   "title": "Why do fireflies flash in 1 secret code?",
+   "id": "short-everyday-shopping-cart",
+   "title": "Why do shopping carts have 4 wheels that drift?",
    "status": "queued",
    "date": "2027-01-03",
    "video_id": "",
-   "why": "",
+   "why": "Daily objects reveal surprising engineering secrets that satisfy everyday curiosity.",
    "proof": "",
    "scripts": [
-    "queue/03-seed-short-firefly-flash-code.json"
+    "queue/03-short-everyday-shopping-cart.json"
    ]
   },
   {
@@ -351,6 +351,18 @@
    "proof": "",
    "scripts": [
     "queue/01-short-traffic-cone-orange.json"
+   ]
+  },
+  {
+   "id": "seed-short-firefly-flash-code",
+   "title": "Why do fireflies flash in 1 secret code?",
+   "status": "queued",
+   "date": "2027-01-04",
+   "video_id": "",
+   "why": "",
+   "proof": "",
+   "scripts": [
+    "queue/04-seed-short-firefly-flash-code.json"
    ]
   },
   {
@@ -3746,7 +3758,49 @@
    "topic": "short-traffic-cone-orange"
   },
   {
-   "file": "queue/03-seed-short-firefly-flash-code.json",
+   "file": "queue/03-short-everyday-shopping-cart.json",
+   "title": "Why do shopping carts have 4 wheels that drift?",
+   "status": "queued",
+   "lines": [
+    "Why do shopping carts have 4 wheels that always drift sideways?",
+    "How? The front wheels swivel freely while the back wheels stay fixed in place.",
+    "Here's the trick: this lets heavy carts turn sharp corners in narrow store aisles.",
+    "Shopping carts have this design so they turn easily under heavy loads."
+   ],
+   "scenes": [
+    {
+     "caption": "front wheels swivel",
+     "seconds": 7
+    },
+    {
+     "caption": "turn sharp corners",
+     "seconds": 7
+    },
+    {
+     "caption": "turn easily under loads",
+     "seconds": 7
+    }
+   ],
+   "tags": [
+    "why",
+    "science facts",
+    "everyday things"
+   ],
+   "facts": [
+    {
+     "claim": "4 wheels allow shopping carts to steer",
+     "source": "https://www.smithsonianmag.com/innovation/history-shopping-cart-180957973/"
+    }
+   ],
+   "why_views": "Daily objects reveal surprising engineering secrets that satisfy everyday curiosity.",
+   "subject": "everyday things",
+   "order": 4,
+   "planned_date": "2027-01-03",
+   "slot": "18:30",
+   "topic": "short-everyday-shopping-cart"
+  },
+  {
+   "file": "queue/04-seed-short-firefly-flash-code.json",
    "title": "Why do fireflies flash in 1 secret code?",
    "status": "queued",
    "lines": [
@@ -3781,9 +3835,9 @@
    ],
    "why_views": "proven why/how shape, reserve bank",
    "subject": "animals",
-   "order": 4,
-   "planned_date": "2027-01-03",
-   "slot": "18:30",
+   "order": 5,
+   "planned_date": "2027-01-04",
+   "slot": "12:00",
    "topic": "seed-short-firefly-flash-code"
   },
   {
@@ -3822,9 +3876,9 @@
    ],
    "why_views": "proven why/how shape, reserve bank",
    "subject": "animals",
-   "order": 5,
+   "order": 6,
    "planned_date": "2027-01-04",
-   "slot": "12:00",
+   "slot": "18:30",
    "topic": "short-cow-four-stomachs"
   },
   {
@@ -6268,7 +6322,7 @@
   }
  ],
  "channel": {
-  "checked": "2027-01-02 06:03Z",
+  "checked": "2027-01-02 06:12Z",
   "source": "YouTube Data API + YouTube Analytics API",
   "retention": "ok: 61 videos",
   "subscribers": 32,

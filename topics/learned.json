@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02 06:03Z",
+ "updated": "2027-01-02 06:12Z",
  "shorts": 57,
  "passed_first_test": 19,
  "effects": {
@@ -514,6 +514,6 @@
    "rel_views": 0.133
   }
  ],
- "retention": "ok: 31 curves pulled, 56 on file",
+ "retention": "ok: 0 curves pulled, 56 on file",
  "writer_hint": "Our own viewers reward: a title that says 'this' (1.88x views, 4 Shorts); 'body' topics (1.44x views, 13 Shorts); 'weird animal defenses' topics (1.52x views, 9 Shorts). Lean into these.\nOur viewers watch a median 16 s: Shorts up to 30 s keep 56% watched, over 45 s only 42%. Keep the whole script to 30 s or less.\nThe most viewers leave at about second 6: by then the picture must already show the strange thing and the question must be asked.\nMost viewers leave during the 'hook' line: keep it under 15 words and show the action on screen as it is said."
 }

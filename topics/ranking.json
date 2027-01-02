@@ -1,5 +1,5 @@
 {
- "checked": "2027-01-02 06:03Z",
+ "checked": "2027-01-02 06:12Z",
  "retention": "ok: 61 videos",
  "method": "views vs Shorts posted within 4 days x avg % watched vs channel median; winner 2+ Shorts and score >= 1.2, loser 3+ and < 0.75",
  "subjects": {

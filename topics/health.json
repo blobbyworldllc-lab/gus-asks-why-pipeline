@@ -1,28 +1,28 @@
 {
- "updated": "2027-01-02T06:03Z",
+ "updated": "2027-01-02T06:15Z",
  "heartbeat": {
-  "updated": "2027-01-02T06:03Z",
+  "updated": "2027-01-02T06:15Z",
   "state": "ok",
   "last_public": "2026-12-31T23:30Z",
-  "hours_since_last_public": 30.6,
+  "hours_since_last_public": 30.8,
   "next_scheduled": "2027-01-02T17:00Z",
   "rule": "stale = no Short public in 36 h and none scheduled in the next 24 h: dispatch auto_short.yml"
  },
  "health": {
-  "score": 65,
+  "score": 62,
   "parts": {
    "posting": 30,
    "key": 15,
-   "queue": 5,
+   "queue": 2,
    "views": 0,
    "data": 10,
    "scripts": 5
   },
   "fixes": [
    "queue: 6 scripts. Auto: topics/refill.py writes more at the next daily run.",
-   "ALERT ready: only 2 Short(s) ready to post (1 days); the daily run is writing, drawing and reviewing more, free",
+   "ALERT ready: only 1 Short(s) ready to post (0.5 days); the daily run is writing, drawing and reviewing more, free",
    "views: -78.5% (258 vs 1198 median views). Auto: ranking drops losing topics, experiments test one factor in 5.",
-   "scripts: 4 set aside in 7 days. Auto: the writer's rules and prompts follow the gates."
+   "scripts: 6 set aside in 7 days. Auto: the writer's rules and prompts follow the gates."
   ],
   "key": {
    "state": "ok",
@@ -30,9 +30,8 @@
    "retention": false
   },
   "views_change_pct": -78.5,
-  "ready_days": 1.0,
+  "ready_days": 0.5,
   "ready": [
-   "05-short-bat-echolocation.json",
    "06-short-cow-four-stomachs.json"
   ]
  },
